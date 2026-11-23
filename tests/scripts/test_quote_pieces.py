@@ -47,15 +47,23 @@ def quote_pieces_takes_an_unquoted_block_whole_minus_its_attribution():
     check(f"{name}: the text before the ` — attribution` is the one key", got == ["installthepackthenrunit"], got)
 
 
-def quote_pieces_gives_nothing_for_no_quote_or_a_block_under_four_words():
-    name = "quote_pieces_gives_nothing_for_no_quote_or_a_block_under_four_words"
+def quote_pieces_gives_nothing_for_a_body_with_no_quote_lines():
+    name = "quote_pieces_gives_nothing_for_a_body_with_no_quote_lines"
     try:
         none = keys_of("# T\n\nPlain prose with no quote lines at all.\n")
-        short = keys_of('# T\n\n> "too short here"\n\n> Three words only\n')
     except ImportError as exc:
         check(f"{name}: _entry_checks.quote_pieces exists", False, exc)
         return
     check(f"{name}: a body with no `>` line has no pieces", none == [], none)
+
+
+def quote_pieces_skips_a_block_under_four_words():
+    name = "quote_pieces_skips_a_block_under_four_words"
+    try:
+        short = keys_of('# T\n\n> "too short here"\n\n> Three words only\n')
+    except ImportError as exc:
+        check(f"{name}: _entry_checks.quote_pieces exists", False, exc)
+        return
     check(f"{name}: a block shorter than four words is skipped, as in the check", short == [], short)
 
 
@@ -70,6 +78,15 @@ def raw_key_finds_a_curly_quoted_entity_piece_in_the_plain_raw():
     raw = "Some text.\n\nIt's the best way to start, they say.\n"
     check(f"{name}: the piece key is found in the raw's key (curly quotes and an entity against straight text)",
           len(got) == 1 and got[0] in raw_key(raw), (got, raw_key(raw)))
+
+
+def raw_key_lowercases_the_text_joining_its_words():
+    name = "raw_key_lowercases_the_text_joining_its_words"
+    try:
+        from _entry_checks import raw_key
+    except ImportError as exc:
+        check(f"{name}: _entry_checks.raw_key exists", False, exc)
+        return
     check(f"{name}: raw_key lower-cases and runs the words together", raw_key("Hello, World &amp; Co") == "helloworldco",
           raw_key("Hello, World &amp; Co"))
 
@@ -77,8 +94,10 @@ def raw_key_finds_a_curly_quoted_entity_piece_in_the_plain_raw():
 TESTS = (
     quote_pieces_gives_one_key_per_piece_between_ellipses,
     quote_pieces_takes_an_unquoted_block_whole_minus_its_attribution,
-    quote_pieces_gives_nothing_for_no_quote_or_a_block_under_four_words,
+    quote_pieces_gives_nothing_for_a_body_with_no_quote_lines,
+    quote_pieces_skips_a_block_under_four_words,
     raw_key_finds_a_curly_quoted_entity_piece_in_the_plain_raw,
+    raw_key_lowercases_the_text_joining_its_words,
 )
 
 

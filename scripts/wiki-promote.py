@@ -378,8 +378,12 @@ def _load_sidecar(sidecar: Path | None) -> tuple[dict, str | None, str | None]:
     if not isinstance(meta, dict):
         return {}, "sidecar is not a JSON object", None
     state = meta.get("unsure")
-    unsure = (str(state.get("reason") or "no reason given") if isinstance(state, dict) and not state.get("yes_at")
-              else None)
+    if "unsure" in meta and not isinstance(state, dict):
+        return meta, "malformed unsure in sidecar", None  # fail closed: the hint adds "fix the sidecar and re-run"
+    # only a non-blank string is a recorded yes; anything else (true, 1, " ") keeps the hold
+    yes = state.get("yes_at") if isinstance(state, dict) else None
+    unsure = (str(state.get("reason") or "no reason given") if isinstance(state, dict)
+              and not (isinstance(yes, str) and yes.strip()) else None)
     if not str(meta.get("target_folder") or "").strip():
         return meta, "sidecar names no target_folder", unsure
     # An entry the wiki-checker flagged is never promoted as flagged (checker decision, 2026-09-24). Until
@@ -494,7 +498,7 @@ def _trim_promoted_raw(entry: Path, meta: dict, vault: Path) -> None:
         raw = raw if raw.is_absolute() else topic_root / raw
         if not raw.is_file() or str(split_frontmatter(raw.read_text(encoding="utf-8"))[0].get("type") or "").strip() != "github-repo":
             return
-        got = trim_repo_raw(raw, text, list(meta.get("keep_raw_files") or []))
+        got = trim_repo_raw(raw, text, list(meta.get("keep_raw_files") or []), entry)
         if got:
             _info(f"raw trimmed: kept {got[0]} files, {got[1]} linked ({raw.name})")
     except (OSError, ValueError) as e:
@@ -809,6 +813,8 @@ def main():
                 decision = "r"
             elif choice.startswith("s"):
                 decision = "s"
+            elif unsure and not choice.startswith("p"):
+                decision = "s"  # an unsure entry needs an explicit P: an empty line or a typo is no yes
             else:
                 decision = "p"
 

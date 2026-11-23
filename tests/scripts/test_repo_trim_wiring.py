@@ -161,8 +161,12 @@ def staged_notebook(td: Path):
 
 def promotion_trims_the_raw_it_was_staged_from_keeping_named_quoted_marked_files():
     name = "promotion_trims_the_raw_it_was_staged_from_keeping_named_quoted_marked_files"
+    # docs/usage.md is named nowhere in the entry: only its `>` quote (four words or more) keeps it
+    files = {**FILES_W, "docs/usage.md": "# Usage\n\nRun the usage example before anything else.\n"}
+    entry = ("# Demo\n\nSee docs/guide.md for the start.\n\n> Run the usage example before anything else\n")
     with tempfile.TemporaryDirectory() as td:
-        vault, raw, staged = staged_notebook(Path(td))
+        vault, raw = make_notebook(Path(td), files)
+        staged = file_entry(vault, raw, "--staged", "--keep-raw-file", "src/big.py", "--folder", "research/tooling", entry=entry)
         before = raw.read_text(encoding="utf-8")
         p = promote(Path(td), vault, "--auto", "--slug", "summary")
         after = raw.read_text(encoding="utf-8")
@@ -171,9 +175,10 @@ def promotion_trims_the_raw_it_was_staged_from_keeping_named_quoted_marked_files
     check(f"{name}: the staging worked, the raw was whole before", staged.returncode == 0 and "Other notes." in before
           and "def main():" in before, (staged.returncode, (staged.stdout + staged.stderr)[-300:]))
     check(f"{name}: exit 0, the entry is promoted", p.returncode == 0 and promoted, (p.returncode, out[-500:]))
-    check(f"{name}: the raw keeps the README, the named doc and the sidecar's marked file, links the rest",
-          "## File: docs/guide.md" in after and "## Code: src/big.py" in after and "Other notes." not in after
-          and "def main():" not in after and "\ntrimmed: " in after, after[-500:])
+    check(f"{name}: the raw keeps the README, the named doc, the quoted doc and the sidecar's marked file, links the rest",
+          "## File: README.md" in after and "## File: docs/guide.md" in after and "## File: docs/usage.md" in after
+          and "Run the usage example before anything else." in after and "## Code: src/big.py" in after
+          and "Other notes." not in after and "def main():" not in after and "\ntrimmed: " in after, after[-500:])
 
 
 def promotion_whose_trim_fails_still_promotes_naming_the_warning():

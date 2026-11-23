@@ -95,15 +95,31 @@ def fetched_raw_lists_main_code_under_code_headings_in_selection_order():
         repo, vault = workspace(Path(td), STEP1_FILES)
         p = fetch(repo, vault)
         text = raw_of(vault)
-    fm = text.split("\n---\n")[0]
     check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-400:])
-    order = ["package.json", "src/app.py", "src/big.py", "src/user.mapper.ts", "src/x.locking.py"]
+    order =["package.json", "src/app.py", "src/big.py", "src/user.mapper.ts", "src/x.locking.py"]
     at = [text.find(f"## Code: {rel}\n") for rel in order]
     check(f"{name}: the manifest first, then the entry-point name, then the rest by size",
           all(a >= 0 for a in at) and at == sorted(at), at)
+
+
+def fetched_code_is_fenced_with_its_extension_whole_to_its_last_line():
+    name = "fetched_code_is_fenced_with_its_extension_whole_to_its_last_line"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), STEP1_FILES)
+        fetch(repo, vault)
+        text = raw_of(vault)
     app = STEP1_FILES["src/app.py"].rstrip()
-    check(f"{name}: src/app.py is fenced with its extension, whole to its last line",
+    check(f"{name}: src/app.py sits in a fence tagged py, with its last line",
           f"## Code: src/app.py\n\n```py\n{app}\n```\n" in text, text[-600:])
+
+
+def fetched_raw_header_counts_prose_files_code_files_plus_code_kb():
+    name = "fetched_raw_header_counts_prose_files_code_files_plus_code_kb"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), STEP1_FILES)
+        fetch(repo, vault)
+        text = raw_of(vault)
+    fm = text.split("\n---\n")[0]
     check(f"{name}: files: still counts the prose only", "\nfiles: 2\n" in fm, fm)
     check(f"{name}: code_files: counts the code sections", "\ncode_files: 5\n" in fm, fm)
     kb = re.search(r"^code_kb: ([0-9.]+)$", fm, re.M)
@@ -165,8 +181,27 @@ def code_fence_outgrows_the_longest_backtick_run_in_the_file():
 # ── step 2: the raw says what it holds and what it left out ──
 
 
-def size_summary_lists_extension_rows_plus_the_left_out_files_with_reasons():
-    name = "size_summary_lists_extension_rows_plus_the_left_out_files_with_reasons"
+def summary_of(text: str) -> str:
+    return text.split("## Size summary", 1)[1].split("\n## ", 1)[0] if "## Size summary" in text else ""
+
+
+def size_summary_lists_a_row_per_extension_counting_taken_plus_left_out_files():
+    name = "size_summary_lists_a_row_per_extension_counting_taken_plus_left_out_files"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), STEP1_FILES)
+        p1 = fetch(repo, vault)
+        full = raw_of(vault)
+    check(f"{name}: exit 0", p1.returncode == 0, p1.stderr[-300:])
+    # Every candidate counts, taken or not: .py app 90 + big 3000 + x.locking 30 + blob 24 = 3144 B (3.1 KB, 4 files);
+    # .ts user.mapper 50 B (0.0 KB, 1 file); .json package.json 40 B (0.0 KB, 1 file).
+    rows = summary_of(full)
+    check(f"{name}: a table row per extension: files in the repo and KB, taken or not",
+          "| extension | files in repo | KB |" in rows and "| .py | 4 | 3.1 |" in rows and "| .ts | 1 | 0.0 |" in rows
+          and "| .json | 1 | 0.0 |" in rows, rows)
+
+
+def left_out_list_marks_binary_plus_over_cap_files_largest_first_leaving_taken_files_out():
+    name = "left_out_list_marks_binary_plus_over_cap_files_largest_first_leaving_taken_files_out"
     with tempfile.TemporaryDirectory() as td:
         repo, vault = workspace(Path(td), STEP1_FILES)
         p1 = fetch(repo, vault)
@@ -175,21 +210,11 @@ def size_summary_lists_extension_rows_plus_the_left_out_files_with_reasons():
             old.unlink()
         p2 = fetch(repo, vault, "--max-code-kb", "0.1")
         capped = raw_of(vault)
-
-    def summary(text: str) -> str:
-        return text.split("## Size summary", 1)[1].split("\n## ", 1)[0] if "## Size summary" in text else ""
-
     check(f"{name}: both runs exit 0", p1.returncode == 0 and p2.returncode == 0, (p1.stderr + p2.stderr)[-300:])
-    # Every candidate counts, taken or not: .py app 90 + big 3000 + x.locking 30 + blob 24 = 3144 B (3.1 KB, 4 files);
-    # .ts user.mapper 50 B (0.0 KB, 1 file); .json package.json 40 B (0.0 KB, 1 file).
-    rows = summary(full)
-    check(f"{name}: a table row per extension: files in the repo and KB, taken or not",
-          "| extension | files in repo | KB |" in rows and "| .py | 4 | 3.1 |" in rows and "| .ts | 1 | 0.0 |" in rows
-          and "| .json | 1 | 0.0 |" in rows, rows)
     check(f"{name}: a file read and found binary is listed as binary",
-          "- `assets/blob.py` · 0.0 KB · binary" in rows, rows)
+          "- `assets/blob.py` · 0.0 KB · binary" in summary_of(full), summary_of(full))
     # --max-code-kb 0.1 takes package.json and src/user.mapper.ts; the other four are over the cap, the largest first.
-    cut = summary(capped)
+    cut = summary_of(capped)
     wanted = ["- `src/big.py` · 2.9 KB · over cap", "- `src/app.py` · 0.1 KB · over cap",
               "- `src/x.locking.py` · 0.0 KB · over cap", "- `assets/blob.py` · 0.0 KB · over cap"]
     at = [cut.find(w) for w in wanted]
@@ -232,44 +257,87 @@ def docs_only_repo_saves_with_the_no_code_line():
     check(f"{name}: code_files: 0 and no Code section", "\ncode_files: 0\n" in fm and "## Code:" not in text, fm)
 
 
-def repo_without_readme_saves_with_the_no_readme_line_plus_docs_plus_code():
-    name = "repo_without_readme_saves_with_the_no_readme_line_plus_docs_plus_code"
+NO_README_FILES = {"docs/guide.md": "# Guide\n\nInstall it.\n", "src/app.py": "def main():\n    pass\n# END-OF-APP\n"}
+
+
+def repo_without_readme_saves_with_the_no_readme_line():
+    name = "repo_without_readme_saves_with_the_no_readme_line"
     with tempfile.TemporaryDirectory() as td:
-        repo, vault = workspace(Path(td), {"docs/guide.md": "# Guide\n\nInstall it.\n",
-                                           "src/app.py": "def main():\n    pass\n# END-OF-APP\n"})
+        repo, vault = workspace(Path(td), NO_README_FILES)
         p = fetch(repo, vault)
         text = raw_of(vault)
     check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
     check(f"{name}: the raw says there is no README", "No README in this repository." in text, text[:600])
+
+
+def repo_without_readme_still_saves_every_prose_file_plus_the_code():
+    name = "repo_without_readme_still_saves_every_prose_file_plus_the_code"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), NO_README_FILES)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
     check(f"{name}: every prose file and the code are in the raw",
           "## File: docs/guide.md\n" in text and "## Code: src/app.py\n" in text and "# END-OF-APP" in text, text[-400:])
+
+
+CODE_ONLY_FILES = {"src/app.py": "def main():\n    pass\n# END-OF-APP\n"}
 
 
 def repo_with_code_only_saves_with_the_no_readme_line():
     name = "repo_with_code_only_saves_with_the_no_readme_line"
     with tempfile.TemporaryDirectory() as td:
-        repo, vault = workspace(Path(td), {"src/app.py": "def main():\n    pass\n# END-OF-APP\n"})
+        repo, vault = workspace(Path(td), CODE_ONLY_FILES)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: the raw says there is no README", "No README in this repository." in text, text[:600])
+
+
+def repo_with_code_only_saves_its_code_counting_no_prose_file():
+    name = "repo_with_code_only_saves_its_code_counting_no_prose_file"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), CODE_ONLY_FILES)
         p = fetch(repo, vault)
         text = raw_of(vault)
     fm = text.split("\n---\n")[0]
     check(f"{name}: exit 0, no prose and one code file", p.returncode == 0 and "\nfiles: 0\n" in fm
           and "\ncode_files: 1\n" in fm, (p.stdout + p.stderr)[-300:])
-    check(f"{name}: the raw says there is no README and holds the code",
-          "No README in this repository." in text and "## Code: src/app.py\n" in text, text[:600])
+    check(f"{name}: the code section is in the raw", "## Code: src/app.py\n" in text and "# END-OF-APP" in text, text[-400:])
+
+
+def repo_with_code_only_has_no_left_out_list():
+    name = "repo_with_code_only_has_no_left_out_list"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), CODE_ONLY_FILES)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
     check(f"{name}: nothing was left out, so no left-out list", "Left out" not in text, text[-300:])
 
 
-def code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out():
-    name = "code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out"
+CAP_FILES = {"README.md": "# Cap\n", "src/a.py": sized("a = 1", "# END-OF-A", 1024),
+             "src/b.py": sized("b = 1", "# END-OF-B", 1025)}
+
+
+def code_file_at_exactly_the_cap_is_taken_whole():
+    name = "code_file_at_exactly_the_cap_is_taken_whole"
     with tempfile.TemporaryDirectory() as td:
-        repo, vault = workspace(Path(td), {"README.md": "# Cap\n",
-                                           "src/a.py": sized("a = 1", "# END-OF-A", 1024),
-                                           "src/b.py": sized("b = 1", "# END-OF-B", 1025)})
+        repo, vault = workspace(Path(td), CAP_FILES)
         p = fetch(repo, vault, "--max-code-kb", "1")
         text = raw_of(vault)
     check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
     check(f"{name}: the 1024-byte file fits a 1 KB cap and is taken whole",
           "## Code: src/a.py\n" in text and "# END-OF-A" in text, text[-300:])
+
+
+def code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short():
+    name = "code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), CAP_FILES)
+        p = fetch(repo, vault, "--max-code-kb", "1")
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
     check(f"{name}: the 1025-byte file is left out, listed, and not cut short",
           "## Code: src/b.py" not in text and "END-OF-B" not in text and "- `src/b.py` · 1.0 KB · over cap" in text,
           text[-500:])
@@ -300,15 +368,22 @@ def clone_failure_exits_3_with_no_raw():
 
 TESTS = (
     fetched_raw_lists_main_code_under_code_headings_in_selection_order,
+    fetched_code_is_fenced_with_its_extension_whole_to_its_last_line,
+    fetched_raw_header_counts_prose_files_code_files_plus_code_kb,
     code_cap_skips_a_file_that_does_not_fit_then_takes_a_smaller_later_one,
     code_filter_leaves_out_generated_binary_test_files_but_keeps_lookalike_names,
     code_fence_outgrows_the_longest_backtick_run_in_the_file,
-    size_summary_lists_extension_rows_plus_the_left_out_files_with_reasons,
+    size_summary_lists_a_row_per_extension_counting_taken_plus_left_out_files,
+    left_out_list_marks_binary_plus_over_cap_files_largest_first_leaving_taken_files_out,
     left_out_list_stops_at_the_100_largest_then_counts_the_rest,
     docs_only_repo_saves_with_the_no_code_line,
-    repo_without_readme_saves_with_the_no_readme_line_plus_docs_plus_code,
+    repo_without_readme_saves_with_the_no_readme_line,
+    repo_without_readme_still_saves_every_prose_file_plus_the_code,
     repo_with_code_only_saves_with_the_no_readme_line,
-    code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out,
+    repo_with_code_only_saves_its_code_counting_no_prose_file,
+    repo_with_code_only_has_no_left_out_list,
+    code_file_at_exactly_the_cap_is_taken_whole,
+    code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short,
     repo_with_neither_prose_nor_code_exits_2_with_no_raw,
     clone_failure_exits_3_with_no_raw,
 )

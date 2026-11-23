@@ -66,17 +66,21 @@ def github_repo_url_names_owner_plus_repo_for_each_bare_form():
         check(f"{name}: {url}", github_repo_url(url) == ("example", "demo"), github_repo_url(url))
 
 
-def tree_issues_orgs_plus_other_hosts_are_not_taken_for_a_repo():
-    name = "tree_issues_orgs_plus_other_hosts_are_not_taken_for_a_repo"
+def github_repo_url_gives_none_for_non_repo_links():
+    name = "github_repo_url_gives_none_for_non_repo_links"
     try:
         from _source_identity import github_repo_url
     except ImportError as exc:
         check(f"{name}: _source_identity.github_repo_url exists", False, exc)
         return
-    wu = load_update()
     for url in (REPO + "/tree/main", REPO + "/issues/1", "https://github.com/orgs/example", "https://github.com/sponsors/x",
                 "https://example.com/example/demo", "https://gist.github.com/u/abc123", REPO + "/blob/main/README.md"):
         check(f"{name}: {url} is no bare repo", github_repo_url(url) is None, github_repo_url(url))
+
+
+def maybe_rewrite_url_leaves_tree_issues_orgs_plus_other_hosts_unchanged():
+    name = "maybe_rewrite_url_leaves_tree_issues_orgs_plus_other_hosts_unchanged"
+    wu = load_update()
     for url in (REPO + "/tree/main", REPO + "/issues/1", "https://github.com/orgs/example", "https://example.com/a"):
         check(f"{name}: {url} is fetched as a page, unchanged", wu.maybe_rewrite_url(url) == (url, False),
               wu.maybe_rewrite_url(url))
@@ -92,8 +96,8 @@ def blob_gist_links_rewrite_to_their_raw_file():
     check(f"{name}: a gist goes to its raw", got == ("https://gist.githubusercontent.com/u/0123abcd/raw", True), got)
 
 
-def bare_repo_url_forms_are_refused_by_fetch_only_with_the_fetcher_named():
-    name = "bare_repo_url_forms_are_refused_by_fetch_only_with_the_fetcher_named"
+def bare_repo_url_forms_exit_2_from_fetch_only_naming_the_fetcher_writing_no_raw():
+    name = "bare_repo_url_forms_exit_2_from_fetch_only_naming_the_fetcher_writing_no_raw"
     for link in (REPO, REPO + ".git", "https://www.github.com/example/demo?tab=readme", REPO + "/"):
         with tempfile.TemporaryDirectory() as td:
             vault = notebook(Path(td))
@@ -122,8 +126,8 @@ def earlier_readme_only_raw_does_not_reuse_or_lift_the_refusal():
           and after == ["2026-11-01-demo.md"], (out[-200:], after))
 
 
-def plain_source_bare_repo_url_is_refused_with_no_entry_written():
-    name = "plain_source_bare_repo_url_is_refused_with_no_entry_written"
+def plain_source_bare_repo_url_exits_2_naming_the_fetcher_writing_no_entry_or_raw():
+    name = "plain_source_bare_repo_url_exits_2_naming_the_fetcher_writing_no_entry_or_raw"
     with tempfile.TemporaryDirectory() as td:
         vault = notebook(Path(td))
         p = update(vault, "--source", REPO, "--direct", "--no-index", "--skip-integration")
@@ -150,8 +154,8 @@ def readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher():
         check(f"{name}: no entry is written", files_under(vault / "nb" / "wiki") == [], files_under(vault / "nb" / "wiki"))
 
 
-def repo_raw_filed_through_raw_path_is_filed_as_before():
-    name = "repo_raw_filed_through_raw_path_is_filed_as_before"
+def github_repo_type_raw_through_raw_path_files_the_entry():
+    name = "github_repo_type_raw_through_raw_path_files_the_entry"
     with tempfile.TemporaryDirectory() as td:
         vault = notebook(Path(td))
         raw = vault / "nb" / "raw"
@@ -169,13 +173,14 @@ def repo_raw_filed_through_raw_path_is_filed_as_before():
 
 TESTS = (
     github_repo_url_names_owner_plus_repo_for_each_bare_form,
-    tree_issues_orgs_plus_other_hosts_are_not_taken_for_a_repo,
+    github_repo_url_gives_none_for_non_repo_links,
+    maybe_rewrite_url_leaves_tree_issues_orgs_plus_other_hosts_unchanged,
     blob_gist_links_rewrite_to_their_raw_file,
-    bare_repo_url_forms_are_refused_by_fetch_only_with_the_fetcher_named,
+    bare_repo_url_forms_exit_2_from_fetch_only_naming_the_fetcher_writing_no_raw,
     earlier_readme_only_raw_does_not_reuse_or_lift_the_refusal,
-    plain_source_bare_repo_url_is_refused_with_no_entry_written,
+    plain_source_bare_repo_url_exits_2_naming_the_fetcher_writing_no_entry_or_raw,
     readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher,
-    repo_raw_filed_through_raw_path_is_filed_as_before,
+    github_repo_type_raw_through_raw_path_files_the_entry,
 )
 
 

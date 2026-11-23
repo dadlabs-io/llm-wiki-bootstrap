@@ -55,12 +55,17 @@ def make_raw(td: Path, files: dict) -> tuple[Path, str]:
     return next((vault / "nb" / "raw").glob("*.md")), commit
 
 
-def trim(raw: Path, entry: str, keep: list[str]):
-    """(the function's result, what it printed)."""
+def trim(raw: Path, entry: str, keep: list[str], *, wiki: Path | None = None, cited: str | None = None):
+    """(the function's result, what it printed). The entry is a file `current.md` in the notebook's wiki/ that cites the
+    raw by `raw_path:`, as an entry does once it is filed; `wiki` and `cited` change where it sits and what it cites."""
     from _repo_raw import trim_repo_raw
+    wiki = wiki or (raw.parent.parent if raw.parent.name == "raw" else raw.parent) / "wiki"
+    wiki.mkdir(parents=True, exist_ok=True)
+    current = wiki / "current.md"
+    current.write_text(f"---\ntitle: current\nraw_path: {cited or 'raw/' + raw.name}\n---\n\n{entry}", encoding="utf-8")
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        got = trim_repo_raw(raw, entry, keep)
+        got = trim_repo_raw(raw, entry, keep, current)
     return got, out.getvalue()
 
 
@@ -84,33 +89,85 @@ FILES_A = {
 }
 
 
-def trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest():
-    name = "trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest"
+def trimmed_files_a() -> tuple[str, str, tuple[int, int] | None, str]:
+    """FILES_A through the real fetcher, then trimmed for an entry that names docs/guide.md and `>`-quotes src/app.py, with
+    CHANGELOG.md and src/big.py marked: (the raw before, the raw after, the result, the commit)."""
     entry = '# T\n\nSee docs/guide.md for the start.\n\n> "the quick brown fox jumps"\n'
     with tempfile.TemporaryDirectory() as td:
         raw, commit = make_raw(Path(td), FILES_A)
         before = raw.read_text(encoding="utf-8")
-        try:
-            got, _ = trim(raw, entry, ["CHANGELOG.md", "src/big.py"])
-        except ImportError as exc:
-            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
-            return
+        got, _ = trim(raw, entry, ["CHANGELOG.md", "src/big.py"])
         after = raw.read_text(encoding="utf-8")
+    return before, after, got, commit
+
+
+def trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest():
+    name = "trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest"
+    try:
+        _before, after, got, _commit = trimmed_files_a()
+    except ImportError as exc:
+        check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+        return
     check(f"{name}: kept 4 sections, linked 3", got == (4, 3), got)
     check(f"{name}: the README, the named doc and the two marked files are whole",
           sections(after) == ["## File: README.md", "## File: CHANGELOG.md", "## File: docs/guide.md", "## Code: src/big.py"]
           and "best way to start the pack" in after and "First release." in after and "def big():" in after, sections(after))
+
+
+def trim_keeps_a_readme_line_that_only_looks_like_a_section_heading_inside_the_readme():
+    name = "trim_keeps_a_readme_line_that_only_looks_like_a_section_heading_inside_the_readme"
+    try:
+        _before, after, _got, _commit = trimmed_files_a()
+    except ImportError as exc:
+        check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+        return
     check(f"{name}: the README keeps a line that only looks like a section heading, in the README",
           "\n## File: README.md\n\n# Demo\n\nA demo.\n\n## File: not-a-file.md\n\nlooks like a section" in after, after[-900:])
+
+
+def trim_drops_the_unnamed_docs_plus_the_quoted_code_file():
+    name = "trim_drops_the_unnamed_docs_plus_the_quoted_code_file"
+    try:
+        _before, after, _got, _commit = trimmed_files_a()
+    except ImportError as exc:
+        check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+        return
     check(f"{name}: the other doc and the quoted code file are gone (a code quote keeps nothing)",
           "Other notes." not in after and "the quick brown fox" not in after and "A spaced name." not in after, after[-900:])
+
+
+def trim_links_each_dropped_file_under_not_kept_with_a_space_url_quoted():
+    name = "trim_links_each_dropped_file_under_not_kept_with_a_space_url_quoted"
+    try:
+        _before, after, _got, commit = trimmed_files_a()
+    except ImportError as exc:
+        check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+        return
     base = f"https://github.com/example/demo-code/blob/{commit}"
     check(f"{name}: each is one permanent link line under Not kept, a space URL-quoted",
           f"## Not kept (permanent links at {commit[:12]})" in after and f"- docs/other.md — {base}/docs/other.md (" in after
           and f"- docs/my guide.md — {base}/docs/my%20guide.md (" in after
           and f"- src/app.py — {base}/src/app.py (" in after, after[-700:])
+
+
+def trim_leaves_the_header_size_summary_url_plus_commit_byte_identical():
+    name = "trim_leaves_the_header_size_summary_url_plus_commit_byte_identical"
+    try:
+        before, after, _got, commit = trimmed_files_a()
+    except ImportError as exc:
+        check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+        return
     check(f"{name}: header, size summary, URL and commit are byte-identical", body_head(after) == body_head(before)
           and f"source_url: {URL}\n" in after and f"commit: {commit}\n" in after, body_head(after)[:200])
+
+
+def trim_adds_trimmed_plus_kept_files_to_the_frontmatter():
+    name = "trim_adds_trimmed_plus_kept_files_to_the_frontmatter"
+    try:
+        _before, after, _got, _commit = trimmed_files_a()
+    except ImportError as exc:
+        check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+        return
     check(f"{name}: trimmed: and kept_files: are in the frontmatter",
           "\ntrimmed: " in after.split("\n---\n")[0] and "\nkept_files: 4" in after.split("\n---\n")[0], after[:500])
 
@@ -216,16 +273,63 @@ def trim_leaves_a_raw_another_entry_cites_untouched():
     with tempfile.TemporaryDirectory() as td:
         raw, _ = make_raw(Path(td), FILES_A)
         wiki = raw.parent.parent / "wiki"
-        for slug in ("a", "b"):
-            (wiki / f"{slug}.md").write_text(f"---\ntitle: {slug}\nraw_path: raw/{raw.name}\n---\n\n# {slug}\n", encoding="utf-8")
+        (wiki / "b.md").write_text(f"---\ntitle: b\nraw_path: raw/{raw.name}\n---\n\n# b\n", encoding="utf-8")
         before = raw.read_bytes()
         try:
             got, printed = trim(raw, "# T\n", [])
         except ImportError as exc:
             check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
             return
-        check(f"{name}: two entries cite the raw, so it is untouched and the reason says another entry cites it",
+        check(f"{name}: another entry cites the raw beside the current one, so it is untouched and the reason says so",
               got is None and raw.read_bytes() == before and "cites" in printed, (got, printed))
+
+
+def trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed():
+    name = "trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        topic = raw.parent.parent
+        loose = topic / "notes" / raw.name
+        loose.parent.mkdir()
+        raw.rename(loose)
+        (topic / "wiki" / "b.md").write_text(f"---\ntitle: b\nraw_path: notes/{raw.name}\n---\n\n# b\n", encoding="utf-8")
+        before = loose.read_bytes()
+        try:
+            got, printed = trim(loose, "# T\n", [], wiki=topic / "wiki")
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: another entry cites it, the folder is not raw/, so it is untouched and the reason names raw/",
+              got is None and loose.read_bytes() == before and "raw/ folder" in printed, (got, printed))
+
+
+def trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it():
+    name = "trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        (raw.parent.parent / "wiki" / "b.md").write_text(f"---\ntitle: b\nraw_path: raw/{raw.name}\n---\n\n# b\n", encoding="utf-8")
+        before = raw.read_bytes()
+        try:
+            got, printed = trim(raw, "# T\n", [], cited="raw/another.md")
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: the current entry cites another raw, so it is untouched and the reason says it does not cite it",
+              got is None and raw.read_bytes() == before and "does not cite" in printed, (got, printed))
+
+
+def trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic():
+    name = "trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        before = raw.read_bytes()
+        try:
+            got, printed = trim(raw, "# T\n", [], wiki=raw.parent.parent.parent / "other" / "wiki", cited=str(raw))
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: an entry of topic other cites this topic's raw by its full path, so it is untouched with the reason",
+              got is None and raw.read_bytes() == before and "does not cite" in printed, (got, printed))
 
 
 def trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing():
@@ -234,15 +338,13 @@ def trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing(
         raw, _ = make_raw(Path(td), FILES_A)
         before = raw.read_bytes()
         try:
-            from _repo_raw import trim_repo_raw
-        except ImportError as exc:
-            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
-            return
-        try:
-            trim_repo_raw(raw, "# T\n", ["nope.py"])
+            trim(raw, "# T\n", ["nope.py"])
             raised = False
         except ValueError:
             raised = True
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
         check(f"{name}: ValueError, and the raw is byte-identical", raised and raw.read_bytes() == before, raised)
 
 
@@ -273,6 +375,11 @@ def repo_raw_helper_ships_with_the_scripts():
 TESTS = (
     repo_raw_helper_ships_with_the_scripts,
     trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest,
+    trim_keeps_a_readme_line_that_only_looks_like_a_section_heading_inside_the_readme,
+    trim_drops_the_unnamed_docs_plus_the_quoted_code_file,
+    trim_links_each_dropped_file_under_not_kept_with_a_space_url_quoted,
+    trim_leaves_the_header_size_summary_url_plus_commit_byte_identical,
+    trim_adds_trimmed_plus_kept_files_to_the_frontmatter,
     trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to,
     trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide,
     trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_plus_the_no_readme_line,
@@ -280,6 +387,9 @@ TESTS = (
     trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed,
     trim_twice_leaves_the_second_call_untouched,
     trim_leaves_a_raw_another_entry_cites_untouched,
+    trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed,
+    trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it,
+    trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic,
     trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing,
     trim_does_not_keep_a_code_file_the_entry_names_without_quoting,
 )

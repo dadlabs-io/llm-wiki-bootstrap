@@ -58,19 +58,36 @@ def written(tmp: Path) -> list[str]:
                   for p in base.rglob("*") if p.is_file())
 
 
-def unsure_stages_the_entry_on_a_notebook_that_files_directly_recording_the_doubt():
-    name = "unsure_stages_the_entry_on_a_notebook_that_files_directly_recording_the_doubt"
+def unsure_stages_the_entry_on_a_notebook_that_files_directly():
+    name = "unsure_stages_the_entry_on_a_notebook_that_files_directly"
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         proj = notebooks(tmp)
         p = file_entry(tmp, proj, "--unsure", REASON)
-        sidecar = tmp / "notebooks" / "auto" / "_inbox" / "proposed" / "unsure-entry.proposed_metadata.json"
-        meta = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.is_file() else {}
         staged = (tmp / "notebooks" / "auto" / "_inbox" / "proposed" / "unsure-entry.md").is_file()
         in_wiki = (tmp / "notebooks" / "auto" / "wiki" / "research" / "tooling" / "unsure-entry.md").is_file()
     out = p.stdout + p.stderr
     check(f"{name}: exit 0, staged and not filed", p.returncode == 0 and staged and not in_wiki, (p.returncode, out[-400:]))
+
+
+def unsure_prints_that_the_entry_is_staged_held_for_the_users_yes():
+    name = "unsure_prints_that_the_entry_is_staged_held_for_the_users_yes"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        proj = notebooks(tmp)
+        p = file_entry(tmp, proj, "--unsure", REASON)
+    out = p.stdout + p.stderr
     check(f"{name}: it says why", "promote_mode=staged (--unsure: held for the user's yes)" in out, out[-400:])
+
+
+def unsure_records_the_reason_plus_a_null_yes_in_the_sidecar():
+    name = "unsure_records_the_reason_plus_a_null_yes_in_the_sidecar"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        proj = notebooks(tmp)
+        file_entry(tmp, proj, "--unsure", REASON)
+        sidecar = tmp / "notebooks" / "auto" / "_inbox" / "proposed" / "unsure-entry.proposed_metadata.json"
+        meta = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.is_file() else {}
     check(f"{name}: the sidecar holds the reason and a null yes", meta.get("unsure") == {"reason": REASON, "yes_at": None}, meta)
 
 
@@ -157,28 +174,46 @@ def sidecar_of(tmp: Path, slug: str) -> dict:
     return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
 
 
-def auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row():
-    name = "auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row"
+def held_unsure_run(tmp: Path, proj: Path):
+    """An unsure entry staged, then `--auto --slug` with a run folder: (the process, the promote.json rows, still staged, filed)."""
+    file_other(tmp, proj, "Held repo", "--unsure", REASON)
+    run_folder = tmp / "run"
+    p = promote(tmp, proj, "--auto", "--slug", "held-repo", "--cycle-id", "c1", "--run-folder", str(run_folder))
+    rows = json.loads((run_folder / "promote.json").read_text(encoding="utf-8"))["skipped"] if (run_folder / "promote.json").is_file() else []
+    return p, rows, (staged_dir(tmp) / "held-repo.md").is_file(), filed(tmp, "held-repo")
+
+
+def auto_exits_4_holding_an_unsure_entry_staged_with_the_reason_printed():
+    name = "auto_exits_4_holding_an_unsure_entry_staged_with_the_reason_printed"
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        proj = notebooks(tmp)
-        file_other(tmp, proj, "Held repo", "--unsure", REASON)
-        run_folder = tmp / "run"
-        p = promote(tmp, proj, "--auto", "--slug", "held-repo", "--cycle-id", "c1", "--run-folder", str(run_folder))
-        out = p.stdout + p.stderr
-        rows = json.loads((run_folder / "promote.json").read_text(encoding="utf-8"))["skipped"] if (run_folder / "promote.json").is_file() else []
-        still = (staged_dir(tmp) / "held-repo.md").is_file()
-        in_wiki = filed(tmp, "held-repo")
+        p, _rows, still, in_wiki = held_unsure_run(tmp, notebooks(tmp))
+    out = p.stdout + p.stderr
     check(f"{name}: exit 4, HELD with the reason, the entry is still staged (the notebook files directly, so the "
           "setting does not release it)", p.returncode == 4 and "HELD" in out and "repo legitimacy unsure" in out and REASON in out
           and still and not in_wiki, (p.returncode, out[-500:]))
+
+
+def auto_hold_of_an_unsure_entry_does_not_say_to_fix_the_sidecar():
+    name = "auto_hold_of_an_unsure_entry_does_not_say_to_fix_the_sidecar"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        p, _rows, _still, _in_wiki = held_unsure_run(tmp, notebooks(tmp))
+    out = p.stdout + p.stderr
     check(f"{name}: the hint does not say to fix the sidecar", "fix the sidecar" not in out, out[-500:])
+
+
+def auto_hold_writes_a_promote_json_row_with_the_reason_plus_the_unsure_yes_command():
+    name = "auto_hold_writes_a_promote_json_row_with_the_reason_plus_the_unsure_yes_command"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _p, rows, _still, _in_wiki = held_unsure_run(tmp, notebooks(tmp))
     check(f"{name}: promote.json holds a row with the reason and the --unsure-yes command",
           any(REASON in r.get("reason", "") and "--unsure-yes held-repo" in r.get("reason", "") for r in rows), rows)
 
 
-def unsure_yes_records_the_yes_moving_nothing_then_auto_promotes():
-    name = "unsure_yes_records_the_yes_moving_nothing_then_auto_promotes"
+def unsure_yes_records_the_yes_moving_nothing():
+    name = "unsure_yes_records_the_yes_moving_nothing"
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         proj = notebooks(tmp)
@@ -186,15 +221,35 @@ def unsure_yes_records_the_yes_moving_nothing_then_auto_promotes():
         y = promote(tmp, proj, "--unsure-yes", "held-repo")
         meta = sidecar_of(tmp, "held-repo")
         moved = filed(tmp, "held-repo")
-        p = promote(tmp, proj, "--auto", "--slug", "held-repo")
-        promoted = filed(tmp, "held-repo")
     check(f"{name}: exit 0 with no prompt read, yes_at is set, nothing moved",
           y.returncode == 0 and bool((meta.get("unsure") or {}).get("yes_at")) and not moved, (y.returncode, (y.stdout + y.stderr)[-300:], meta))
+
+
+def auto_promotes_an_unsure_entry_once_its_yes_is_recorded():
+    name = "auto_promotes_an_unsure_entry_once_its_yes_is_recorded"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        proj = notebooks(tmp)
+        file_other(tmp, proj, "Held repo", "--unsure", REASON)
+        promote(tmp, proj, "--unsure-yes", "held-repo")
+        p = promote(tmp, proj, "--auto", "--slug", "held-repo")
+        promoted = filed(tmp, "held-repo")
     check(f"{name}: then --auto promotes it", p.returncode == 0 and promoted, (p.returncode, (p.stdout + p.stderr)[-300:]))
 
 
-def review_prints_the_unsure_line_plus_p_promotes_without_unsure_yes():
-    name = "review_prints_the_unsure_line_plus_p_promotes_without_unsure_yes"
+def review_prints_the_unsure_line_with_the_reason():
+    name = "review_prints_the_unsure_line_with_the_reason"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        proj = notebooks(tmp)
+        file_other(tmp, proj, "Held repo", "--unsure", REASON)
+        p = promote(tmp, proj, "--review", "--slug", "held-repo", stdin="s\n")
+        out = p.stdout + p.stderr
+    check(f"{name}: the Unsure line shows the reason", f"Unsure: {REASON}" in out, out[-500:])
+
+
+def review_p_promotes_an_unsure_entry_without_unsure_yes():
+    name = "review_p_promotes_an_unsure_entry_without_unsure_yes"
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         proj = notebooks(tmp)
@@ -202,8 +257,7 @@ def review_prints_the_unsure_line_plus_p_promotes_without_unsure_yes():
         p = promote(tmp, proj, "--review", "--slug", "held-repo", stdin="p\n")
         out = p.stdout + p.stderr
         promoted = filed(tmp, "held-repo")
-    check(f"{name}: the Unsure line shows the reason and P promotes it", f"Unsure: {REASON}" in out and p.returncode == 0
-          and promoted, (p.returncode, out[-500:]))
+    check(f"{name}: P promotes it", p.returncode == 0 and promoted, (p.returncode, out[-500:]))
 
 
 def review_s_leaves_an_unsure_entry_staged_with_yes_at_null():
@@ -232,24 +286,31 @@ def check_notes_an_unsure_entry_without_counting_it_a_problem():
           and f"NOTE unsure: held-repo: {REASON}" in out, (p.returncode, out[-400:]))
 
 
-def unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing():
-    name = "unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing"
+def unsure_yes_for_an_unstaged_slug_exits_2_with_the_script_error():
+    name = "unsure_yes_for_an_unstaged_slug_exits_2_with_the_script_error"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        proj = notebooks(tmp)
+        missing = promote(tmp, proj, "--unsure-yes", "no-such-entry")
+    check(f"{name}: a slug that is not staged exits 2 with the script's own ERR line",
+          missing.returncode == 2 and "[wiki-promote] ERR" in missing.stderr, (missing.returncode, missing.stderr[-300:]))
+
+
+def unsure_yes_for_a_staged_entry_without_unsure_exits_2_leaving_its_sidecar_unchanged():
+    name = "unsure_yes_for_a_staged_entry_without_unsure_exits_2_leaving_its_sidecar_unchanged"
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         proj = notebooks(tmp)
         file_other(tmp, proj, "Clean repo", "--staged")
         before = (staged_dir(tmp) / "clean-repo.proposed_metadata.json").read_bytes()
-        missing = promote(tmp, proj, "--unsure-yes", "no-such-entry")
         plain = promote(tmp, proj, "--unsure-yes", "clean-repo")
         same = (staged_dir(tmp) / "clean-repo.proposed_metadata.json").read_bytes() == before
-    check(f"{name}: a slug that is not staged exits 2 with the script's own ERR line",
-          missing.returncode == 2 and "[wiki-promote] ERR" in missing.stderr, (missing.returncode, missing.stderr[-300:]))
     check(f"{name}: a staged entry with no unsure exits 2 with the script's own ERR line and its sidecar is unchanged",
           plain.returncode == 2 and "[wiki-promote] ERR" in plain.stderr and same, (plain.returncode, plain.stderr[-300:]))
 
 
-def auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote():
-    name = "auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote"
+def auto_batch_with_one_unsure_entry_exits_4_filing_only_the_clean_entry():
+    name = "auto_batch_with_one_unsure_entry_exits_4_filing_only_the_clean_entry"
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         proj = notebooks(tmp)
@@ -275,19 +336,98 @@ def unsure_entry_with_a_real_problem_is_held_with_the_real_problem():
           and "repo legitimacy unsure" not in out, (p.returncode, out[-500:]))
 
 
+# ── fix round 1 (doubt cycle): the hold fails closed ──
+
+
+def set_unsure(tmp: Path, slug: str, value: object) -> None:
+    """Replace the sidecar's `unsure` by `value` (a hand edit or a broken writer)."""
+    f = staged_dir(tmp) / f"{slug}.proposed_metadata.json"
+    meta = json.loads(f.read_text(encoding="utf-8"))
+    meta["unsure"] = value
+    f.write_text(json.dumps(meta), encoding="utf-8")
+
+
+def auto_holds_an_entry_whose_sidecar_unsure_is_not_an_object():
+    name = "auto_holds_an_entry_whose_sidecar_unsure_is_not_an_object"
+    for bad in ("yes", True, ["x"], None):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            proj = notebooks(tmp)
+            file_other(tmp, proj, "Held repo", "--staged")
+            set_unsure(tmp, "held-repo", bad)
+            p = promote(tmp, proj, "--auto", "--slug", "held-repo")
+            out = p.stdout + p.stderr
+            still, in_wiki = (staged_dir(tmp) / "held-repo.md").is_file(), filed(tmp, "held-repo")
+        check(f"{name}: {bad!r}: exit 4, held as malformed with the fix said once, still staged, not filed",
+              p.returncode == 4 and "malformed unsure in sidecar" in out and out.count("fix the sidecar and re-run") == 1
+              and still and not in_wiki, (p.returncode, out[-400:]))
+
+
+def auto_keeps_holding_while_yes_at_is_not_a_non_blank_string():
+    name = "auto_keeps_holding_while_yes_at_is_not_a_non_blank_string"
+    for bad in (True, 1, " "):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            proj = notebooks(tmp)
+            file_other(tmp, proj, "Held repo", "--unsure", REASON)
+            set_unsure(tmp, "held-repo", {"reason": REASON, "yes_at": bad})
+            p = promote(tmp, proj, "--auto", "--slug", "held-repo")
+            out = p.stdout + p.stderr
+            still, in_wiki = (staged_dir(tmp) / "held-repo.md").is_file(), filed(tmp, "held-repo")
+        check(f"{name}: yes_at {bad!r}: exit 4, HELD for the doubt, still staged, not filed",
+              p.returncode == 4 and "repo legitimacy unsure" in out and still and not in_wiki, (p.returncode, out[-400:]))
+
+
+def review_leaves_an_unsure_entry_staged_for_an_empty_line_or_unrecognised_input():
+    name = "review_leaves_an_unsure_entry_staged_for_an_empty_line_or_unrecognised_input"
+    for answer in ("\n", "maybe\n"):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            proj = notebooks(tmp)
+            file_other(tmp, proj, "Held repo", "--unsure", REASON)
+            p = promote(tmp, proj, "--review", "--slug", "held-repo", stdin=answer)
+            meta = sidecar_of(tmp, "held-repo")
+            still, in_wiki = (staged_dir(tmp) / "held-repo.md").is_file(), filed(tmp, "held-repo")
+        check(f"{name}: {answer!r}: still staged, not filed, yes_at null",
+              still and not in_wiki and (meta.get("unsure") or {}).get("yes_at") is None, (p.returncode, p.stdout[-300:], meta))
+
+
+def review_empty_line_still_promotes_an_ordinary_entry():
+    name = "review_empty_line_still_promotes_an_ordinary_entry"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        proj = notebooks(tmp)
+        file_other(tmp, proj, "Clean repo", "--staged")
+        p = promote(tmp, proj, "--review", "--slug", "clean-repo", stdin="\n")
+        promoted = filed(tmp, "clean-repo")
+    check(f"{name}: an entry with no unsure keeps the default to promote", p.returncode == 0 and promoted,
+          (p.returncode, (p.stdout + p.stderr)[-300:]))
+
+
 TESTS = (
-    unsure_stages_the_entry_on_a_notebook_that_files_directly_recording_the_doubt,
+    unsure_stages_the_entry_on_a_notebook_that_files_directly,
+    unsure_prints_that_the_entry_is_staged_held_for_the_users_yes,
+    unsure_records_the_reason_plus_a_null_yes_in_the_sidecar,
     unsure_with_a_blank_reason_exits_2_writing_nothing,
     unsure_with_direct_is_a_parser_error_writing_nothing,
     unsure_with_fetch_only_is_a_parser_error_writing_nothing,
-    auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row,
-    unsure_yes_records_the_yes_moving_nothing_then_auto_promotes,
-    review_prints_the_unsure_line_plus_p_promotes_without_unsure_yes,
+    auto_exits_4_holding_an_unsure_entry_staged_with_the_reason_printed,
+    auto_hold_of_an_unsure_entry_does_not_say_to_fix_the_sidecar,
+    auto_hold_writes_a_promote_json_row_with_the_reason_plus_the_unsure_yes_command,
+    unsure_yes_records_the_yes_moving_nothing,
+    auto_promotes_an_unsure_entry_once_its_yes_is_recorded,
+    review_prints_the_unsure_line_with_the_reason,
+    review_p_promotes_an_unsure_entry_without_unsure_yes,
     review_s_leaves_an_unsure_entry_staged_with_yes_at_null,
     check_notes_an_unsure_entry_without_counting_it_a_problem,
-    unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing,
-    auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote,
+    unsure_yes_for_an_unstaged_slug_exits_2_with_the_script_error,
+    unsure_yes_for_a_staged_entry_without_unsure_exits_2_leaving_its_sidecar_unchanged,
+    auto_batch_with_one_unsure_entry_exits_4_filing_only_the_clean_entry,
     unsure_entry_with_a_real_problem_is_held_with_the_real_problem,
+    auto_holds_an_entry_whose_sidecar_unsure_is_not_an_object,
+    auto_keeps_holding_while_yes_at_is_not_a_non_blank_string,
+    review_leaves_an_unsure_entry_staged_for_an_empty_line_or_unrecognised_input,
+    review_empty_line_still_promotes_an_ordinary_entry,
 )
 
 

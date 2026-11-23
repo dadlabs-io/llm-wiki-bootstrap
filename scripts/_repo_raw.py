@@ -59,9 +59,10 @@ def _names_path(entry_text: str, path: str) -> bool:
     return bool(re.search(rf"(?<![{PATH_CHARS}]){re.escape(path)}(?![A-Za-z0-9_/-]|\.[A-Za-z0-9_/-])", entry_text))
 
 
-def trim_repo_raw(raw: Path, entry_text: str, keep: list[str]) -> tuple[int, int] | None:
+def trim_repo_raw(raw: Path, entry_text: str, keep: list[str], entry_path: Path) -> tuple[int, int] | None:
     """Trim the repo raw in place; (sections kept, files linked), or None when the raw is left alone (the reason is
-    printed): it is no `type: github-repo` raw, it is already trimmed, or more than one entry cites it. Raises ValueError,
+    printed): it is no `type: github-repo` raw, it is already trimmed, it is not directly in a raw/ folder, `entry_path` (the
+    current entry) is not among the entries that cite it, or another entry cites it too. Raises ValueError,
     writing nothing, when `keep` names a path that is no section of the raw."""
     raw = Path(raw)
     text = raw.read_text(encoding="utf-8")
@@ -72,11 +73,22 @@ def trim_repo_raw(raw: Path, entry_text: str, keep: list[str]) -> tuple[int, int
     if fm.get("trimmed"):
         print(f"raw not trimmed: {raw.name} is already trimmed")
         return None
-    if raw.parent.name == "raw":
-        cited = citing_entries(raw.parent.parent).get(raw.name.rsplit(".", 1)[0], [])
-        if len(cited) > 1:
-            print(f"raw not trimmed: more than one entry cites {raw.name} ({', '.join(c.name for c in cited)})")
-            return None
+    # Fail closed: the trim is for a raw that sits directly in a raw/ folder, that the current entry cites and that no other
+    # entry cites. Every other case leaves it whole. (The citers are matched by the raw's stem, so a look-alike name in
+    # the same topic can only make the trim refuse, never trim.)
+    raw_dir = raw.resolve().parent
+    if raw_dir.name != "raw":
+        print(f"raw not trimmed: {raw.name} is not directly in a raw/ folder")
+        return None
+    citers = citing_entries(raw_dir.parent).get(raw.name.rsplit(".", 1)[0], [])
+    me = Path(entry_path).resolve()
+    if me not in {c.resolve() for c in citers}:
+        print(f"raw not trimmed: {Path(entry_path).name} does not cite {raw.name} in its topic")
+        return None
+    others = [c for c in citers if c.resolve() != me]
+    if others:
+        print(f"raw not trimmed: another entry cites {raw.name} ({', '.join(c.name for c in others)})")
+        return None
     m = FRONTMATTER_BLOCK.match(text)
     head_end = m.end() if m else 0
     body = text[head_end:]

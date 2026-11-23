@@ -922,7 +922,7 @@ def trim_filed_raw(raw_path, entry_path, keep):
     if not is_github_repo_raw(raw_path):
         return
     try:
-        got = trim_repo_raw(Path(raw_path), Path(entry_path).read_text(encoding="utf-8"), list(keep or []))
+        got = trim_repo_raw(Path(raw_path), Path(entry_path).read_text(encoding="utf-8"), list(keep or []), Path(entry_path))
     except (OSError, ValueError) as e:
         print(f"  Warning: the raw was not trimmed ({e})", file=sys.stderr)
         return
