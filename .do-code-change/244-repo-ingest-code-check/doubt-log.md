@@ -1,0 +1,7 @@
+# Doubt log — 244-repo-ingest-code-check
+
+CLAIM: "read_code (wiki-fetch-repo.py) walks the ordered candidates through one `git cat-file --batch` process, takes only whole UTF-8 files that fit the cap, never deadlocks, never reads past the cap, and reports a git failure as RuntimeError."
+Cycle 1 (one doubt-reviewer, haiku, foreground; artifact = the function, contract = the claim's clauses): a write to a dead git raises BrokenPipeError, not RuntimeError — trade-off (git dying mid-walk surfaces as a nonzero exit with a traceback, never silent; wrapping it costs a test no seam can produce); `finally` could skip `proc.wait()` if `stdin.close()` raises — trade-off (same trigger); stderr discarded so the error names no cause — trade-off (the header line is in the message); "whole" vs CRLF folded and trailing whitespace trimmed — noise (same folding the prose path applies; the contract said whole file, not byte-identical); cap tested on the ls-tree size but accumulated on the read length — noise (both are the blob size); no timeout on a stalled git — trade-off (clone is --no-checkout, objects are local); memory unbounded at `--max-code-kb 0` — trade-off (explicit opt-out, default 300 KB); submodule entry would trip RuntimeError — noise (`entries` keeps blobs only).
+STOP: trivial findings
+
+Steps 1 to 9 other than the above: no non-trivial decision doubted yet (see implement-log.md for where the run stopped).

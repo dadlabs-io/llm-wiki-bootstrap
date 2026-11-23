@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""Checks for task #244 step 5: the trim of a repo raw after filing keeps what the entry rests on and links the rest.
+Never shipped.
+
+    uv run python tests/scripts/test_repo_raw.py    # exit 0 = every check passed
+
+`trim_repo_raw(raw, entry_text, keep)` (scripts/_repo_raw.py) cuts a raw made by wiki-fetch-repo.py down to the README,
+every doc file the entry names or `>`-quotes, the files the writer marks and the header, and turns every other file,
+code included, into one permanent link at the commit. Each raw below is made by the real fetcher from a local git repo.
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS = ROOT / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+URL = "https://github.com/example/demo-code"
+
+results: list[tuple[bool, str]] = []
+
+
+def check(name: str, ok: bool, detail: object = ""):
+    results.append((bool(ok), name + (f"  [{detail}]" if not ok and detail != "" else "")))
+
+
+def make_raw(td: Path, files: dict) -> tuple[Path, str]:
+    """Run the real fetcher on a local git repo holding `files`: (the raw's path, the commit)."""
+    repo = td / "demo-code"
+    for rel, text in files.items():
+        f = repo / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text, encoding="utf-8")
+    nohooks = td / "nohooks"
+    nohooks.mkdir()
+
+    def git(*a):
+        return subprocess.run(["git", "-C", str(repo), "-c", f"core.hooksPath={nohooks}", *a], capture_output=True,
+                              text=True, encoding="utf-8")
+
+    git("init", "-q")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "add", "-A")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "init")
+    commit = git("rev-parse", "HEAD").stdout.strip()
+    vault = td / "vault"
+    (vault / "nb" / "wiki").mkdir(parents=True)
+    subprocess.run([sys.executable, str(SCRIPTS / "wiki-fetch-repo.py"), "--vault", str(vault), "--topic", "nb", "--url", URL,
+                    "--clone-from", str(repo), "--ingested-by", "test"], capture_output=True, text=True, encoding="utf-8",
+                   timeout=180, check=True)
+    return next((vault / "nb" / "raw").glob("*.md")), commit
+
+
+def trim(raw: Path, entry: str, keep: list[str]):
+    """(the function's result, what it printed)."""
+    from _repo_raw import trim_repo_raw
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        got = trim_repo_raw(raw, entry, keep)
+    return got, out.getvalue()
+
+
+def body_head(text: str) -> str:
+    """The header and size summary: after the frontmatter, before the first section."""
+    return text.split("\n---\n", 1)[1].split("\n## File: ", 1)[0]
+
+
+def sections(text: str) -> list[str]:
+    return [l for l in text.splitlines() if l.startswith(("## File: ", "## Code: ")) and l != "## File: not-a-file.md"]
+
+
+FILES_A = {
+    "README.md": "# Demo\n\nA demo.\n\n## File: not-a-file.md\n\nlooks like a section\n",
+    "docs/guide.md": "# Guide\n\nIt's the best way to start the pack.\n",
+    "docs/other.md": "# Other\n\nOther notes.\n",
+    "docs/my guide.md": "# Spaced\n\nA spaced name.\n",
+    "CHANGELOG.md": "## 1.0\n\nFirst release.\n",
+    "src/app.py": "def main():\n    return 'the quick brown fox jumps'\n",
+    "src/big.py": "def big():\n    pass\n",
+}
+
+
+def trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest():
+    name = "trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest"
+    entry = '# T\n\nSee docs/guide.md for the start.\n\n> "the quick brown fox jumps"\n'
+    with tempfile.TemporaryDirectory() as td:
+        raw, commit = make_raw(Path(td), FILES_A)
+        before = raw.read_text(encoding="utf-8")
+        try:
+            got, _ = trim(raw, entry, ["CHANGELOG.md", "src/big.py"])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: kept 4 sections, linked 3", got == (4, 3), got)
+    check(f"{name}: the README, the named doc and the two marked files are whole",
+          sections(after) == ["## File: README.md", "## File: CHANGELOG.md", "## File: docs/guide.md", "## Code: src/big.py"]
+          and "best way to start the pack" in after and "First release." in after and "def big():" in after, sections(after))
+    check(f"{name}: the README keeps a line that only looks like a section heading, in the README",
+          "\n## File: README.md\n\n# Demo\n\nA demo.\n\n## File: not-a-file.md\n\nlooks like a section" in after, after[-900:])
+    check(f"{name}: the other doc and the quoted code file are gone (a code quote keeps nothing)",
+          "Other notes." not in after and "the quick brown fox" not in after and "A spaced name." not in after, after[-900:])
+    base = f"https://github.com/example/demo-code/blob/{commit}"
+    check(f"{name}: each is one permanent link line under Not kept, a space URL-quoted",
+          f"## Not kept (permanent links at {commit[:12]})" in after and f"- docs/other.md — {base}/docs/other.md (" in after
+          and f"- docs/my guide.md — {base}/docs/my%20guide.md (" in after
+          and f"- src/app.py — {base}/src/app.py (" in after, after[-700:])
+    check(f"{name}: header, size summary, URL and commit are byte-identical", body_head(after) == body_head(before)
+          and f"source_url: {URL}\n" in after and f"commit: {commit}\n" in after, body_head(after)[:200])
+    check(f"{name}: trimmed: and kept_files: are in the frontmatter",
+          "\ntrimmed: " in after.split("\n---\n")[0] and "\nkept_files: 4" in after.split("\n---\n")[0], after[:500])
+
+
+def trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to():
+    name = "trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to"
+    entry = "# T\n\n> “It&#x27;s the best way to start”\n"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        try:
+            got, _ = trim(raw, entry, [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: docs/guide.md stays beside the README, the rest is linked",
+          sections(after) == ["## File: README.md", "## File: docs/guide.md"] and got == (2, 5), (got, sections(after)))
+
+
+def trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide():
+    name = "trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide"
+    files = {"README.md": "# Demo\n", "guide.md": "# Root guide\n\nThe root guide text.\n",
+             "docs/guide.md": "# Docs guide\n\nThe docs guide text.\n"}
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        try:
+            trim(raw, "# T\n\nSee docs/guide.md for details.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: docs/guide.md is kept and guide.md is a link line",
+          sections(after) == ["## File: README.md", "## File: docs/guide.md"] and "- guide.md — https://github.com" in after
+          and "The root guide text." not in after, sections(after))
+
+
+def trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_plus_the_no_readme_line():
+    name = "trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_plus_the_no_readme_line"
+    files = {"docs/guide.md": "# Guide\n\nInstall the pack, then run the first skill.\n", "src/app.py": "x = 1\n",
+             "src/lib.py": "y = 2\n"}
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        try:
+            got, _ = trim(raw, "# T\n\n> Install the pack, then run the first skill.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: the quoted doc is the one section, the rest are links, the header still says no README",
+          sections(after) == ["## File: docs/guide.md"] and got == (1, 2) and "No README in this repository." in after
+          and "- src/app.py — https://github.com" in after, (got, sections(after)))
+
+
+def trim_of_a_docs_only_repo_keeps_named_docs_plus_the_no_code_line():
+    name = "trim_of_a_docs_only_repo_keeps_named_docs_plus_the_no_code_line"
+    files = {"README.md": "# Docs\n", "docs/guide.md": "# Guide\n\nRead it.\n", "docs/other.md": "# Other\n\nMore.\n"}
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        try:
+            got, _ = trim(raw, "# T\n\nThe guide is docs/guide.md.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: the README and the named doc are kept (a path before a full stop counts), the other doc is a link",
+          sections(after) == ["## File: README.md", "## File: docs/guide.md"] and got == (2, 1), (got, sections(after)))
+    check(f"{name}: the size summary's no-code line is intact",
+          "No code files were found: the repository holds only documents." in after, after[:900])
+
+
+def trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed():
+    name = "trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed"
+    with tempfile.TemporaryDirectory() as td:
+        raw = Path(td) / "page.md"
+        raw.write_text(f"---\nsource_url: {URL}\n---\n\n# Page\n\n## File: a.md\n\ntext\n", encoding="utf-8")
+        before = raw.read_bytes()
+        try:
+            got, printed = trim(raw, "# T\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: nothing is trimmed, the file is byte-identical, the reason names github-repo",
+              got is None and raw.read_bytes() == before and "github-repo" in printed, (got, printed))
+
+
+def trim_twice_leaves_the_second_call_untouched():
+    name = "trim_twice_leaves_the_second_call_untouched"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        try:
+            first, _ = trim(raw, "# T\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        once = raw.read_bytes()
+        second, printed = trim(raw, "# T\n\nSee docs/guide.md.\n", ["src/big.py"])
+        check(f"{name}: the second call changes nothing and says the raw is already trimmed",
+              first is not None and second is None and raw.read_bytes() == once and "trimmed" in printed, (first, second, printed))
+
+
+def trim_leaves_a_raw_another_entry_cites_untouched():
+    name = "trim_leaves_a_raw_another_entry_cites_untouched"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        wiki = raw.parent.parent / "wiki"
+        for slug in ("a", "b"):
+            (wiki / f"{slug}.md").write_text(f"---\ntitle: {slug}\nraw_path: raw/{raw.name}\n---\n\n# {slug}\n", encoding="utf-8")
+        before = raw.read_bytes()
+        try:
+            got, printed = trim(raw, "# T\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: two entries cite the raw, so it is untouched and the reason says another entry cites it",
+              got is None and raw.read_bytes() == before and "cites" in printed, (got, printed))
+
+
+def trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing():
+    name = "trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        before = raw.read_bytes()
+        try:
+            from _repo_raw import trim_repo_raw
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        try:
+            trim_repo_raw(raw, "# T\n", ["nope.py"])
+            raised = False
+        except ValueError:
+            raised = True
+        check(f"{name}: ValueError, and the raw is byte-identical", raised and raw.read_bytes() == before, raised)
+
+
+def trim_does_not_keep_a_code_file_the_entry_names_without_quoting():
+    name = "trim_does_not_keep_a_code_file_the_entry_names_without_quoting"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        try:
+            trim(raw, "# T\n\nThe code lives in src/app.py and src/big.py.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: no code section is kept, both are link lines",
+          not any(s.startswith("## Code: ") for s in sections(after)) and "- src/app.py — https://github.com" in after
+          and "- src/big.py — https://github.com" in after, sections(after))
+
+
+def repo_raw_helper_ships_with_the_scripts():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("install_tooling_for_repo_raw", SCRIPTS / "_install_tooling.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    check("repo_raw_helper_ships_with_the_scripts: the installer ships _repo_raw.py with the scripts",
+          "_repo_raw.py" in mod.TOOLING_HELPER_SCRIPTS and "_repo_raw.py" in mod.SHARED_HELPER_SCRIPTS)
+
+
+TESTS = (
+    repo_raw_helper_ships_with_the_scripts,
+    trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest,
+    trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to,
+    trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide,
+    trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_plus_the_no_readme_line,
+    trim_of_a_docs_only_repo_keeps_named_docs_plus_the_no_code_line,
+    trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed,
+    trim_twice_leaves_the_second_call_untouched,
+    trim_leaves_a_raw_another_entry_cites_untouched,
+    trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing,
+    trim_does_not_keep_a_code_file_the_entry_names_without_quoting,
+)
+
+
+def run(test):
+    try:
+        test()
+    except Exception as exc:  # a crashed test is a failed test, named
+        check(f"{test.__name__}: raised {exc!r}", False)
+
+
+for t in TESTS:
+    run(t)
+
+failed = [n for ok, n in results if not ok]
+for ok, n in results:
+    print(("PASS " if ok else "FAIL ") + n)
+print(f"\n{len(results) - len(failed)}/{len(results)} passed")
+sys.exit(1 if failed else 0)

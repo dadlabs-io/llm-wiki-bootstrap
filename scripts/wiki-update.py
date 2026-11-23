@@ -53,8 +53,9 @@ from _wiki_config import default_vault as _default_vault, default_topic as _defa
 from _entry_checks import (PARTIAL_COMPLETENESS, check_entry_body, check_frontmatter_loadable, format_result,  # noqa: E402
                            raw_completeness, read_raw_text, split_frontmatter)
 from _markdown import html_to_markdown  # noqa: E402 — HTML pages saved as Markdown (task #71)
-from _raw_dedup import check_raw, citing_entries, report  # noqa: E402 — content dedup (task #81 P5)
-from _source_identity import arxiv_pdf_url, source_key  # noqa: E402 — one source identity for every dedup (task #96)
+from _raw_dedup import check_raw, citing_entries, report  # noqa: E402
+from _repo_raw import section_paths, trim_repo_raw  # noqa: E402 — a repo raw is trimmed after filing (task #244) — content dedup (task #81 P5)
+from _source_identity import arxiv_pdf_url, github_repo_url, source_key  # noqa: E402 — one source identity for every dedup (task #96)
 # Force UTF-8 stdout on Windows so Unicode in wiki content doesn't crash printing
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -127,7 +128,6 @@ def raw_for_source(raw_dir, source):
 
 GIST_URL_RE = re.compile(r"^https?://gist\.github\.com/([^/]+)/([a-f0-9]+)/?$")
 GITHUB_BLOB_RE = re.compile(r"^https?://github\.com/([^/]+)/([^/]+)/blob/([^/]+)/(.+)$")
-GITHUB_REPO_RE = re.compile(r"^https?://github\.com/([^/]+)/([^/]+?)/?$")
 
 
 def maybe_rewrite_url(url):
@@ -144,14 +144,6 @@ def maybe_rewrite_url(url):
     if m:
         user, repo, branch, path = m.group(1), m.group(2), m.group(3), m.group(4)
         return f"https://raw.githubusercontent.com/{user}/{repo}/{branch}/{path}", True
-    m = GITHUB_REPO_RE.match(url)
-    if m:
-        # Bare repo URL → fetch README.md from default branch (HEAD).
-        # Excludes paths like /issues/, /pull/, /blob/, /tree/ via the regex.
-        user, repo = m.group(1), m.group(2)
-        # Skip if 2nd segment is a known github top-level path
-        if repo not in ("orgs", "settings", "marketplace", "topics", "trending", "explore", "notifications"):
-            return f"https://raw.githubusercontent.com/{user}/{repo}/HEAD/README.md", True
     return url, False
 
 
@@ -917,11 +909,39 @@ def print_slug_for(vault_root, topic, folder, title):
     return 2
 
 
+def is_github_repo_raw(path):
+    """True for a raw wiki-fetch-repo.py wrote (`type: github-repo` in its frontmatter)."""
+    p = Path(path)
+    if not p.is_file():
+        return False
+    return str(split_frontmatter(p.read_text(encoding="utf-8", errors="replace"))[0].get("type") or "").strip() == "github-repo"
+
+
+def trim_filed_raw(raw_path, entry_path, keep):
+    """After a direct filing: trim the repo raw its entry rests on (task #244). A raw that is no repo raw is left as it is."""
+    if not is_github_repo_raw(raw_path):
+        return
+    try:
+        got = trim_repo_raw(Path(raw_path), Path(entry_path).read_text(encoding="utf-8"), list(keep or []))
+    except (OSError, ValueError) as e:
+        print(f"  Warning: the raw was not trimmed ({e})", file=sys.stderr)
+        return
+    if got:
+        print(f"raw trimmed: kept {got[0]} files, {got[1]} linked")
+
+
+def repo_fetcher_hint(topic, url):
+    return (f"Refusing: {url} is a GitHub repository; a README alone is not the repository. Run:\n"
+            f"  wiki-fetch-repo.py --topic {topic} --url {url} --ingested-by <who>\n"
+            "(it saves the README, the prose and the main code in one raw; then continue at step 2 with its raw_path)")
+
+
 def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
                 ingested_by=None, source_url_override=None, raw_path_override=None,
                 force=False, fetch_only=False, no_raw=False, skip_integration=False,
                 tier=None, confidence=None, staged=False, allow_new_top_folder=False,
-                no_gate=None, revises=None, partial_source=None, refetch=False):
+                no_gate=None, revises=None, partial_source=None, refetch=False, keep_raw_files=None,
+                unsure=None):
     topic_root = Path(vault_root) / topic
     if not topic_root.exists():
         print(f"Error: topic '{topic}' not found at {topic_root}", file=sys.stderr)
@@ -983,6 +1003,11 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
         print(f"Refusing to fetch: {source} is an arXiv paper; this fetch would save no paper text. Run:\n"
               f"  wiki-fetch-pdf.py --topic {topic} --source {source} --ingested-by <who>\n"
               "(it downloads the PDF and keeps this link as source_url; then continue at step 2)", file=sys.stderr)
+        return 2
+    # A bare GitHub repo link is the whole repository, not its README: the repo fetcher puts the README, the prose and
+    # the main code in one raw (task #244). Stopped here, before any reuse of an earlier README-only raw.
+    if is_url and not skip_raw_copy and github_repo_url(source):
+        print(repo_fetcher_hint(topic, source), file=sys.stderr)
         return 2
     # A source fetched before is read from that raw, not fetched again (task #106); --refetch saves a
     # new copy on purpose (the source changed). A raw an entry already cites is a duplicate.
@@ -1049,6 +1074,28 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
             print(f"  Warning: --raw-path {final_raw_path} not found under topic root "
                   f"({topic_root}) or cwd — frontmatter will carry a phantom raw_path.",
                   file=sys.stderr)
+
+    # A hand-made raw for a repository link (a ticket's README-only raw) is not the repository (task #244, Decision G):
+    # only a `type: github-repo` raw from wiki-fetch-repo.py is filed for a bare repo link. No override.
+    if raw_path_override and final_raw_path and github_repo_url(source_url_override):
+        if not is_github_repo_raw(final_raw_path):
+            print(repo_fetcher_hint(topic, source_url_override), file=sys.stderr)
+            return 2
+
+    # --keep-raw-file marks files of a repo raw the trim keeps (task #244): each must be a section of the raw, checked
+    # before anything is written.
+    if keep_raw_files:
+        held = []
+        if final_raw_path and Path(final_raw_path).is_file():
+            try:
+                held = section_paths(Path(final_raw_path).read_text(encoding="utf-8", errors="replace"))
+            except ValueError:
+                held = []
+        bad = [k for k in keep_raw_files if k not in held]
+        if bad:
+            print(f"  Refusing to file: --keep-raw-file {', '.join(bad)} is no `## File:` or `## Code:` section of the raw "
+                  f"({final_raw_path}). Nothing was written.", file=sys.stderr)
+            return 1
 
     # Content dedup (task #81 P5): a raw that is a copy of one an entry already cites is the same
     # source under another URL; skipped like a URL duplicate unless --force.
@@ -1118,6 +1165,9 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
         print(f"  Refusing to file: the frontmatter would not parse ({e}). Nothing was written.",
               file=sys.stderr)
         return 1
+
+    if not staged and final_raw_path:
+        trim_filed_raw(final_raw_path, curated_path, keep_raw_files)
 
     # ── Integration step: bidirectional cross-link helpers ──────────────────
     # Mechanical only: detect broken outbound slug links and find inbound
@@ -1198,6 +1248,10 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
             ],
             "created": datetime.now().astimezone().isoformat(timespec="seconds"),
         }
+        if keep_raw_files:
+            meta["keep_raw_files"] = list(keep_raw_files)  # the promotion's trim keeps these files of the repo raw
+        if unsure is not None:
+            meta["unsure"] = {"reason": unsure.strip(), "yes_at": None}  # wiki-promote.py holds it until the yes
         sidecar.write_text(json.dumps(meta, indent=2, ensure_ascii=False),
                            encoding="utf-8")
         print(f"  Metadata: {sidecar}")
@@ -1374,6 +1428,15 @@ def main():
                              "completeness: preview or summary: an X Article or long post, a paywalled page), which "
                              "is refused otherwise. Only on the user's word; the entry gets source_completeness: and "
                              "the reason is printed.")
+    parser.add_argument("--keep-raw-file", action="append", default=None, metavar="PATH",
+                        help="For an entry filed from a GitHub repo raw: keep this file's section in the raw after the "
+                             "trim (repeatable). The trim keeps the README, every doc file the entry names or `>`-quotes "
+                             "and these; every other file becomes one permanent link. A staged entry records the marks "
+                             "in its sidecar for the promotion. Refused when it is no section of the raw.")
+    parser.add_argument("--unsure", default=None, metavar="WHAT_I_SAW",
+                        help="The writer could not settle that the repository is legitimate: file the entry staged "
+                             "(whatever the notebook's promote setting says) with this reason in its sidecar, so "
+                             "wiki-promote.py holds it until the user's yes. Not with --direct or --fetch-only.")
     parser.add_argument("--regate", default=None, metavar="SLUG_OR_PATH",
                         help="Re-run the gate on an entry already staged or filed (a path, or a slug looked up in "
                              "_inbox/proposed/ then wiki/), against its raw_path, after fixing a warning by hand. "
@@ -1384,6 +1447,13 @@ def main():
                              "An exact copy or a near-identical text exits 3 with duplicate_of=; a partial overlap "
                              "warns; exit 0 otherwise, 2 when the raw does not exist.")
     args = parser.parse_args()
+    if args.unsure is not None:
+        if not args.unsure.strip():
+            parser.error("--unsure needs a reason: what you saw that left you unsure the repository is legitimate")
+        if args.direct:
+            parser.error("--unsure and --direct cannot go together: an unsure entry is staged until the user says yes")
+        if args.fetch_only:
+            parser.error("--unsure and --fetch-only cannot go together: --unsure goes with the filing of an entry")
     if args.staged and args.direct:
         parser.error("--staged and --direct contradict each other: pass one, or neither to follow the notebook's "
                      "confirm_before_promote")
@@ -1406,7 +1476,11 @@ def main():
     if not args.fetch_only:
         # task #184: until 2026-10-19 only /wrap-up read confirm_before_promote, and this script filed directly
         # unless told --staged, whatever the notebook said
-        if args.staged or args.direct:
+        if args.unsure is not None:
+            # a repo the writer could not vouch for waits for the user's yes, whatever the notebook's setting says (task #244)
+            args.staged = True
+            print("promote_mode=staged (--unsure: held for the user's yes)")
+        elif args.staged or args.direct:
             print(f"promote_mode={'staged' if args.staged else 'direct'} "
                   f"(--{'staged' if args.staged else 'direct'} typed for this run)")
         else:
@@ -1433,6 +1507,8 @@ def main():
         no_gate=args.no_gate,
         revises=args.revises,
         partial_source=args.partial_source,
+        keep_raw_files=args.keep_raw_file,
+        unsure=args.unsure,
     )
 
 

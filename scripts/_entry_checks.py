@@ -495,6 +495,33 @@ def split_transcriptions(raw_text: str) -> tuple[str, str]:
     return "\n".join(own), "\n".join(transcribed)
 
 
+def raw_key(text: str) -> str:
+    """The comparison form of a raw's text, as `check_quotes` searches it: entities decoded, curly quotes straight, then
+    word tokens lower-cased and run together. A repo raw is trimmed by this key too (task #244), so the trim and the
+    lint agree on where a quote sits."""
+    return _squash(_norm_quotes(text))
+
+
+def quote_pieces(body: str) -> list[list[tuple[str, str]]]:
+    """Per quoted span of an entry's `>` lines, its pieces between ellipses as (piece text, key): the key is what
+    `check_quotes` looks for in the raw, in the raw's order within one span. A `>` line with no quoted span is one span,
+    minus a trailing ` — attribution`; a piece under QUOTE_MIN_TOKENS words is not a claim and is left out."""
+    spans_out = []
+    for block in _blockquotes(_strip_footer(body)):
+        block = _norm_quotes(block)
+        spans = _QUOTED_SPAN_RE.findall(block)
+        if not spans:
+            spans = [re.split(r"\s+[—–]\s+|\s+--\s+", block)[0]]
+        for span in spans:
+            pieces = []
+            for piece in _ELLIPSIS_RE.split(_MD_LINK_TEXT_RE.sub(r"\1", span)):
+                if len([w for w in _WORD_RE.findall(piece) if w.lower() not in _FILLERS]) < QUOTE_MIN_TOKENS:
+                    continue
+                pieces.append((piece, _squash(piece)))
+            spans_out.append(pieces)
+    return spans_out
+
+
 def check_quotes(body: str, raw_text: str | None) -> list[str]:
     """Every double-quoted span on a `>` line must be in the raw: each piece
     between ellipses a substring of it, the pieces in the raw's order. A `>`
@@ -505,32 +532,24 @@ def check_quotes(body: str, raw_text: str | None) -> list[str]:
     if not raw_text:
         return []
     own_text, transcribed_text = split_transcriptions(raw_text)
-    raw = _squash(_norm_quotes(own_text))
+    raw = raw_key(own_text)
     raw_rev = raw[::-1]
-    transcribed = _squash(_norm_quotes(transcribed_text))
+    transcribed = raw_key(transcribed_text)
     missing, reworded, reordered, from_image = [], [], [], []
-    for block in _blockquotes(_strip_footer(body)):
-        block = _norm_quotes(block)
-        spans = _QUOTED_SPAN_RE.findall(block)
-        if not spans:
-            spans = [re.split(r"\s+[—–]\s+|\s+--\s+", block)[0]]
-        for span in spans:
-            pos = 0
-            for piece in _ELLIPSIS_RE.split(_MD_LINK_TEXT_RE.sub(r"\1", span)):
-                if len([w for w in _WORD_RE.findall(piece) if w.lower() not in _FILLERS]) < QUOTE_MIN_TOKENS:
-                    continue
-                key = _squash(piece)
-                at = raw.find(key, pos)
-                if at >= 0:
-                    pos = at + len(key)
-                elif transcribed and key in transcribed:
-                    from_image.append(piece.strip())
-                elif key in raw:
-                    reordered.append(piece.strip())
-                elif max(_longest_prefix_in(key, raw), _longest_prefix_in(key[::-1], raw_rev)) * 10 >= len(key) * 3:
-                    reworded.append(piece.strip())  # a third of it matches at one end: the wording drifted
-                else:
-                    missing.append(piece.strip())
+    for span_pieces in quote_pieces(body):
+        pos = 0
+        for piece, key in span_pieces:
+            at = raw.find(key, pos)
+            if at >= 0:
+                pos = at + len(key)
+            elif transcribed and key in transcribed:
+                from_image.append(piece.strip())
+            elif key in raw:
+                reordered.append(piece.strip())
+            elif max(_longest_prefix_in(key, raw), _longest_prefix_in(key[::-1], raw_rev)) * 10 >= len(key) * 3:
+                reworded.append(piece.strip())  # a third of it matches at one end: the wording drifted
+            else:
+                missing.append(piece.strip())
     warnings = []
     for label, found in (("worded differently from the raw source", reworded),
                          ("not found in the raw source (a wrong quote, or a raw that lacks the passage)", missing),

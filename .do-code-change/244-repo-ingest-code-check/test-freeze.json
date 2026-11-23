@@ -1,0 +1,901 @@
+[
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_fence_outgrows_the_longest_backtick_run_in_the_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "671cc42148b5b939d53013df8d0116297d7004352444ffa868d039c28e021bf4",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "FAIL code_fence_outgrows_the_longest_backtick_run_in_the_file: a file with a run of four backticks gets a fence of five  [: 1\nfetched: 2026-11-23T17:43:52-05:00\ningested_by: test\n---\n# example/demo-code at 14547b465956\n**Source**: <https://github.com/example/demo-code> \ufffd **Commit**: `14547b4659563afb3c571f9e21c37d172503d0a6` \ufffd **Files**: 1 (0 KB)\nFiles, in the order below:\n- `README.md`\n## File: README.md\n# Demo\n]\n13/23 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "fetched_raw_lists_main_code_under_code_headings_in_selection_order",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f0ad8e1a978a8608457ea117535a9929b2dae94acee21e1359c2a845939ea3e8",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "FAIL code_fence_outgrows_the_longest_backtick_run_in_the_file: a file with a run of four backticks gets a fence of five  [: 1\nfetched: 2026-11-23T17:43:35-05:00\ningested_by: test\n---\n# example/demo-code at df0b813a0943\n**Source**: <https://github.com/example/demo-code> \ufffd **Commit**: `df0b813a0943b675ffd0f1b579256e459f0288e8` \ufffd **Files**: 1 (0 KB)\nFiles, in the order below:\n- `README.md`\n## File: README.md\n# Demo\n]\n13/23 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fixture marker fix: the deps.lock marker END-OF-LOCK was a substring of the x.locking.py marker END-OF-LOCKING, so a correct raw failed the green run; renamed to END-OF-DEPS-LOCK in the shared STEP1_FILES (assertions unchanged)",
+        "date": "2026-11-23",
+        "step": 1,
+        "hash": "f0ad8e1a978a8608457ea117535a9929b2dae94acee21e1359c2a845939ea3e8"
+      }
+    ],
+    "unfrozen_reason": "fixture marker fix: the deps.lock marker END-OF-LOCK was a substring of the x.locking.py marker END-OF-LOCKING, so a correct raw failed the green run; renamed to END-OF-DEPS-LOCK in the shared STEP1_FILES (assertions unchanged)"
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_cap_skips_a_file_that_does_not_fit_then_takes_a_smaller_later_one",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "79fc0fba29d4b6b9ba7a999976a4579f06d0e2887137e22136b35605313562b1",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "FAIL code_fence_outgrows_the_longest_backtick_run_in_the_file: a file with a run of four backticks gets a fence of five  [: 1\nfetched: 2026-11-23T17:43:44-05:00\ningested_by: test\n---\n# example/demo-code at f5465d45b5ab\n**Source**: <https://github.com/example/demo-code> \ufffd **Commit**: `f5465d45b5ab24140b0e3beb53d2e3d7aed8ab36` \ufffd **Files**: 1 (0 KB)\nFiles, in the order below:\n- `README.md`\n## File: README.md\n# Demo\n]\n13/23 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fixture marker fix: the deps.lock marker END-OF-LOCK was a substring of the x.locking.py marker END-OF-LOCKING, so a correct raw failed the green run; renamed to END-OF-DEPS-LOCK in the shared STEP1_FILES (assertions unchanged)",
+        "date": "2026-11-23",
+        "step": 1,
+        "hash": "79fc0fba29d4b6b9ba7a999976a4579f06d0e2887137e22136b35605313562b1"
+      }
+    ],
+    "unfrozen_reason": "fixture marker fix: the deps.lock marker END-OF-LOCK was a substring of the x.locking.py marker END-OF-LOCKING, so a correct raw failed the green run; renamed to END-OF-DEPS-LOCK in the shared STEP1_FILES (assertions unchanged)"
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_filter_leaves_out_generated_binary_test_files_but_keeps_lookalike_names",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bd243ab0d733ce9075a96b48300001eb9c0b6484efa84aa70029822bc5506fea",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "FAIL code_fence_outgrows_the_longest_backtick_run_in_the_file: a file with a run of four backticks gets a fence of five  [: 1\nfetched: 2026-11-23T17:43:48-05:00\ningested_by: test\n---\n# example/demo-code at 9a80b492e591\n**Source**: <https://github.com/example/demo-code> \ufffd **Commit**: `9a80b492e59172225430662f135dafb825a1255e` \ufffd **Files**: 1 (0 KB)\nFiles, in the order below:\n- `README.md`\n## File: README.md\n# Demo\n]\n13/23 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fixture marker fix: the deps.lock marker END-OF-LOCK was a substring of the x.locking.py marker END-OF-LOCKING, so a correct raw failed the green run; renamed to END-OF-DEPS-LOCK in the shared STEP1_FILES and in this test's marker table (assertions unchanged)",
+        "date": "2026-11-23",
+        "step": 1,
+        "hash": "bd243ab0d733ce9075a96b48300001eb9c0b6484efa84aa70029822bc5506fea"
+      }
+    ],
+    "unfrozen_reason": "fixture marker fix: the deps.lock marker END-OF-LOCK was a substring of the x.locking.py marker END-OF-LOCKING, so a correct raw failed the green run; renamed to END-OF-DEPS-LOCK in the shared STEP1_FILES and in this test's marker table (assertions unchanged)"
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "size_summary_lists_extension_rows_plus_the_left_out_files_with_reasons",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3b2079c2d6bf6789d262ae38092d10ab587b169eb098c92d9223c2368823c049",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_saves_with_the_no_readme_line: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1024-byte file fits a 1 KB cap and is taken whole\nFAIL code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1025-byte file is left out, listed, and not cut short  [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n# END-OF-A\n```\n]\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n37/47 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "left_out_list_stops_at_the_100_largest_then_counts_the_rest",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bf915c36437d6dbdb35fa651bcd0980cb78863b0dcfb9671d93e40d369c621f6",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_saves_with_the_no_readme_line: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1024-byte file fits a 1 KB cap and is taken whole\nFAIL code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1025-byte file is left out, listed, and not cut short  [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n# END-OF-A\n```\n]\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n37/47 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "docs_only_repo_saves_with_the_no_code_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5002c9956708714f87013ef94f4b47d1ab119afab24f419cf5a1bc1444e8ab1c",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_saves_with_the_no_readme_line: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1024-byte file fits a 1 KB cap and is taken whole\nFAIL code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1025-byte file is left out, listed, and not cut short  [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n# END-OF-A\n```\n]\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n37/47 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "repo_without_readme_saves_with_the_no_readme_line_plus_docs_plus_code",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "28d75531ba22a88641b40bcfdec588418613053f2d10257e7d34eb7dc0785619",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_saves_with_the_no_readme_line: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1024-byte file fits a 1 KB cap and is taken whole\nFAIL code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1025-byte file is left out, listed, and not cut short  [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n# END-OF-A\n```\n]\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n37/47 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "repo_with_code_only_saves_with_the_no_readme_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6740085148d1f268edfdb64f9a435c08bd5f3e8dc72da7ff53deddec5ca84c39",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_saves_with_the_no_readme_line: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1024-byte file fits a 1 KB cap and is taken whole\nFAIL code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1025-byte file is left out, listed, and not cut short  [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n# END-OF-A\n```\n]\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n37/47 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dbf5f26c5f73505b18c97888e0b9933aac123008e18638d721c9380ef03dbd92",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_saves_with_the_no_readme_line: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1024-byte file fits a 1 KB cap and is taken whole\nFAIL code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1025-byte file is left out, listed, and not cut short  [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n# END-OF-A\n```\n]\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n37/47 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "repo_with_neither_prose_nor_code_exits_2_with_no_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "36a1c1885cc056667cd1ebdfbddbea7092564f30310a706cd5a8b5175c31a963",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "pins existing exit-2 behaviour that must survive step 2's exit rule change; bite by hand mutation in step 15",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "clone_failure_exits_3_with_no_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a9ecab72121d266882080093d5a76c3f5ac2b1c824c4f4557390adea24b3f0c8",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "plan step 2 asks for the exit-3 check; the behaviour pre-exists (green first run); bite by hand mutation in step 15",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "github_repo_url_names_owner_plus_repo_for_each_bare_form",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b792d2e5a8b68843b2ed9938db2a057d006126be5409e4ec6b4657ff91f0d2c7",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\n- `low` \u2014 tier 4, speculative, or flagged for re-review\n--- end of tier rubric ---\n]\nFAIL earlier_readme_only_raw_does_not_reuse_or_lift_the_refusal: the fetcher is named and raw/ holds only the old raw  [(', recently verified, from tier 1-2 sources\\n- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\\n- `low` \u2014 tier 4, speculative, or flagged for re-review\\n--- end of tier rubric ---\\n', ['2026-11-01-demo.md'])]\nFAIL plain_source_bare_repo_url_is_refused_with_no_entry_written: exit 2 naming the fetcher  [(1, 'hub.com/example/demo\\n       to: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\n  Fetching: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nPASS plain_source_bare_repo_url_is_refused_with_no_entry_written: no entry and no raw is written\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: no entry is written  [['summary.md']]\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: exit 0\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: the entry is written\n9/25 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "bare_repo_url_forms_are_refused_by_fetch_only_with_the_fetcher_named",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cd7298c8d50aabc43fcd0386af9befcb5d84b98a992119ace1ed5740c09b7931",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\n- `low` \u2014 tier 4, speculative, or flagged for re-review\n--- end of tier rubric ---\n]\nFAIL earlier_readme_only_raw_does_not_reuse_or_lift_the_refusal: the fetcher is named and raw/ holds only the old raw  [(', recently verified, from tier 1-2 sources\\n- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\\n- `low` \u2014 tier 4, speculative, or flagged for re-review\\n--- end of tier rubric ---\\n', ['2026-11-01-demo.md'])]\nFAIL plain_source_bare_repo_url_is_refused_with_no_entry_written: exit 2 naming the fetcher  [(1, 'hub.com/example/demo\\n       to: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\n  Fetching: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nPASS plain_source_bare_repo_url_is_refused_with_no_entry_written: no entry and no raw is written\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: no entry is written  [['summary.md']]\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: exit 0\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: the entry is written\n9/25 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "earlier_readme_only_raw_does_not_reuse_or_lift_the_refusal",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3bbac5e2db1f5ea635772a35333fd802b4a1b19eb93d77882af74f31ccdc0afb",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\n- `low` \u2014 tier 4, speculative, or flagged for re-review\n--- end of tier rubric ---\n]\nFAIL earlier_readme_only_raw_does_not_reuse_or_lift_the_refusal: the fetcher is named and raw/ holds only the old raw  [(', recently verified, from tier 1-2 sources\\n- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\\n- `low` \u2014 tier 4, speculative, or flagged for re-review\\n--- end of tier rubric ---\\n', ['2026-11-01-demo.md'])]\nFAIL plain_source_bare_repo_url_is_refused_with_no_entry_written: exit 2 naming the fetcher  [(1, 'hub.com/example/demo\\n       to: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\n  Fetching: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nPASS plain_source_bare_repo_url_is_refused_with_no_entry_written: no entry and no raw is written\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: no entry is written  [['summary.md']]\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: exit 0\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: the entry is written\n9/25 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "plain_source_bare_repo_url_is_refused_with_no_entry_written",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dc21b12fd983e2a0ee85325a33f4b57c8dd8d41e9ac503a65d230c179afd48f8",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\n- `low` \u2014 tier 4, speculative, or flagged for re-review\n--- end of tier rubric ---\n]\nFAIL earlier_readme_only_raw_does_not_reuse_or_lift_the_refusal: the fetcher is named and raw/ holds only the old raw  [(', recently verified, from tier 1-2 sources\\n- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\\n- `low` \u2014 tier 4, speculative, or flagged for re-review\\n--- end of tier rubric ---\\n', ['2026-11-01-demo.md'])]\nFAIL plain_source_bare_repo_url_is_refused_with_no_entry_written: exit 2 naming the fetcher  [(1, 'hub.com/example/demo\\n       to: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\n  Fetching: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nPASS plain_source_bare_repo_url_is_refused_with_no_entry_written: no entry and no raw is written\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: no entry is written  [['summary.md']]\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: exit 0\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: the entry is written\n9/25 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d639e4f4ba6f8543eea54a3b5f3d7f393e9884dd253e8469861f429816a7f51e",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\n- `low` \u2014 tier 4, speculative, or flagged for re-review\n--- end of tier rubric ---\n]\nFAIL earlier_readme_only_raw_does_not_reuse_or_lift_the_refusal: the fetcher is named and raw/ holds only the old raw  [(', recently verified, from tier 1-2 sources\\n- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\\n- `low` \u2014 tier 4, speculative, or flagged for re-review\\n--- end of tier rubric ---\\n', ['2026-11-01-demo.md'])]\nFAIL plain_source_bare_repo_url_is_refused_with_no_entry_written: exit 2 naming the fetcher  [(1, 'hub.com/example/demo\\n       to: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\n  Fetching: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nPASS plain_source_bare_repo_url_is_refused_with_no_entry_written: no entry and no raw is written\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: no entry is written  [['summary.md']]\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: exit 0\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: the entry is written\n9/25 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "blob_gist_links_rewrite_to_their_raw_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fd018565f72220fd05c36e64e7ebfd18e723220f4e3052e18dae0f20c54ee965",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "plan step 3 Failures asks for a test of behaviour that already exists (no test covered it); green on first run by design; bite by hand mutation in step 15",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "repo_raw_filed_through_raw_path_is_filed_as_before",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4f82e3d4b8be2c9219bc6e0eb1bfee92b93ff87eaab2c40835aee4ee968bc15f",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "the plan's 'filed as before' half of Decision G: pre-existing behaviour that the new refusal must not break; green on first run by design; bite by hand mutation in step 15",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "tree_issues_orgs_plus_other_hosts_are_not_taken_for_a_repo",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "710a391f31cb5f95b457542a5858bd2388c46f87882a1c8de363517b2b224bb5",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\n- `low` \u2014 tier 4, speculative, or flagged for re-review\n--- end of tier rubric ---\n]\nFAIL earlier_readme_only_raw_does_not_reuse_or_lift_the_refusal: the fetcher is named and raw/ holds only the old raw  [(', recently verified, from tier 1-2 sources\\n- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\\n- `low` \u2014 tier 4, speculative, or flagged for re-review\\n--- end of tier rubric ---\\n', ['2026-11-01-demo.md'])]\nFAIL plain_source_bare_repo_url_is_refused_with_no_entry_written: exit 2 naming the fetcher  [(1, 'hub.com/example/demo\\n       to: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\n  Fetching: https://raw.githubusercontent.com/example/demo/HEAD/README.md\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nPASS plain_source_bare_repo_url_is_refused_with_no_entry_written: no entry and no raw is written\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher: no entry is written  [['summary.md']]\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: exit 0\nPASS repo_raw_filed_through_raw_path_is_filed_as_before: the entry is written\n9/25 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_pieces.py",
+    "test_name": "quote_pieces_gives_one_key_per_piece_between_ellipses",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7953f08630742772027304b84eee01896ba721ef6ba0e0c0e215d4effed55e49",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_quote_pieces.py",
+      "exit": 1,
+      "tail": "FAIL quote_pieces_gives_one_key_per_piece_between_ellipses: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL quote_pieces_takes_an_unquoted_block_whole_minus_its_attribution: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL quote_pieces_gives_nothing_for_no_quote_or_a_block_under_four_words: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL raw_key_finds_a_curly_quoted_entity_piece_in_the_plain_raw: _entry_checks.raw_key exists  [cannot import name 'raw_key' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\n0/4 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_pieces.py",
+    "test_name": "quote_pieces_takes_an_unquoted_block_whole_minus_its_attribution",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6175f8737cdb8cf7792746d7ae1dfa68da70ce2146faf6337be74f49b4277c82",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_quote_pieces.py",
+      "exit": 1,
+      "tail": "FAIL quote_pieces_gives_one_key_per_piece_between_ellipses: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL quote_pieces_takes_an_unquoted_block_whole_minus_its_attribution: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL quote_pieces_gives_nothing_for_no_quote_or_a_block_under_four_words: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL raw_key_finds_a_curly_quoted_entity_piece_in_the_plain_raw: _entry_checks.raw_key exists  [cannot import name 'raw_key' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\n0/4 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_pieces.py",
+    "test_name": "quote_pieces_gives_nothing_for_no_quote_or_a_block_under_four_words",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "acb5d7af5655b6ba6a24b73c5421d6aac6de7c9b39ded02981ddc4baa483e792",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_quote_pieces.py",
+      "exit": 1,
+      "tail": "FAIL quote_pieces_gives_one_key_per_piece_between_ellipses: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL quote_pieces_takes_an_unquoted_block_whole_minus_its_attribution: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL quote_pieces_gives_nothing_for_no_quote_or_a_block_under_four_words: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL raw_key_finds_a_curly_quoted_entity_piece_in_the_plain_raw: _entry_checks.raw_key exists  [cannot import name 'raw_key' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\n0/4 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_pieces.py",
+    "test_name": "raw_key_finds_a_curly_quoted_entity_piece_in_the_plain_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dfd3eb1ed20af9d3acfffbe34529dadb2aeb124eae747a3f84e19aff81bbb762",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_quote_pieces.py",
+      "exit": 1,
+      "tail": "FAIL quote_pieces_gives_one_key_per_piece_between_ellipses: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL quote_pieces_takes_an_unquoted_block_whole_minus_its_attribution: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL quote_pieces_gives_nothing_for_no_quote_or_a_block_under_four_words: _entry_checks.quote_pieces exists  [cannot import name 'quote_pieces' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\nFAIL raw_key_finds_a_curly_quoted_entity_piece_in_the_plain_raw: _entry_checks.raw_key exists  [cannot import name 'raw_key' from '_entry_checks' (C:\\github.com\\llm-wiki-bootstrap\\scripts\\_entry_checks.py)]\n0/4 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6c27a8794bcd966c0a15504bc348b071b2f8672a0b17ff056e6bacd6aadac8d2",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "FAIL trim_keeps_readme_named_docs_and_marked_files_and_links_the_rest: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_and_the_no_readme_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_docs_only_repo_keeps_named_docs_and_the_no_code_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_twice_leaves_the_second_call_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_another_entry_cites_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_with_a_keep_path_that_is_no_section_raises_value_error_and_writes_nothing: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_does_not_keep_a_code_file_the_entry_names_without_quoting: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\n0/10 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_twice_leaves_the_second_call_untouched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0a2faf5c85faa822bdd4aea703677acac9c273fa5c19ce44af81a8474f0e2b17",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "FAIL trim_keeps_readme_named_docs_and_marked_files_and_links_the_rest: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_and_the_no_readme_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_docs_only_repo_keeps_named_docs_and_the_no_code_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_twice_leaves_the_second_call_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_another_entry_cites_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_with_a_keep_path_that_is_no_section_raises_value_error_and_writes_nothing: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_does_not_keep_a_code_file_the_entry_names_without_quoting: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\n0/10 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_leaves_a_raw_another_entry_cites_untouched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c6ca3e9ef3dfb6684eefcf3597560bdda35e7c804c317bbfe7afaa8bfb7b937c",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "FAIL trim_keeps_readme_named_docs_and_marked_files_and_links_the_rest: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_and_the_no_readme_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_docs_only_repo_keeps_named_docs_and_the_no_code_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_twice_leaves_the_second_call_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_another_entry_cites_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_with_a_keep_path_that_is_no_section_raises_value_error_and_writes_nothing: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_does_not_keep_a_code_file_the_entry_names_without_quoting: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\n0/10 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0eeed1dd987304cdf9dc33568eee5c464aaf88017d4ac88380685364fe4eb386",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "FAIL trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_plus_the_no_readme_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_docs_only_repo_keeps_named_docs_plus_the_no_code_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_twice_leaves_the_second_call_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_another_entry_cites_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_does_not_keep_a_code_file_the_entry_names_without_quoting: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\n0/10 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fc24170c1ca297b080193be8f3a8a090fae523864baf18df1f12cca56b7d8e5c",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "FAIL trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_plus_the_no_readme_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_docs_only_repo_keeps_named_docs_plus_the_no_code_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_twice_leaves_the_second_call_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_another_entry_cites_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_does_not_keep_a_code_file_the_entry_names_without_quoting: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\n0/10 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "test defects found at the first green: the helper sections() listed a README line that looks like a heading, the raw lists prose by path (CHANGELOG before docs/), the link KB is the section size, kept_files check lost its newline; assertions' meaning unchanged",
+        "date": "2026-11-23",
+        "step": 5,
+        "hash": "fc24170c1ca297b080193be8f3a8a090fae523864baf18df1f12cca56b7d8e5c"
+      }
+    ],
+    "unfrozen_reason": "test defects found at the first green: the helper sections() listed a README line that looks like a heading, the raw lists prose by path (CHANGELOG before docs/), the link KB is the section size, kept_files check lost its newline; assertions' meaning unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b6a707927868cb7cc6de250f6262a6529c00628c05ccbf8d76ef973920282430",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "FAIL trim_keeps_readme_named_docs_and_marked_files_and_links_the_rest: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_and_the_no_readme_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_docs_only_repo_keeps_named_docs_and_the_no_code_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_twice_leaves_the_second_call_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_another_entry_cites_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_with_a_keep_path_that_is_no_section_raises_value_error_and_writes_nothing: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_does_not_keep_a_code_file_the_entry_names_without_quoting: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\n0/10 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "test defect found at the first green: shared helper sections() listed a README line that looks like a heading; assertions unchanged",
+        "date": "2026-11-23",
+        "step": 5,
+        "hash": "b6a707927868cb7cc6de250f6262a6529c00628c05ccbf8d76ef973920282430"
+      }
+    ],
+    "unfrozen_reason": "test defect found at the first green: shared helper sections() listed a README line that looks like a heading; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0d43adfadf768857a52174dff267a4b15f8746dc28369c255d64906d55435621",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "FAIL trim_keeps_readme_named_docs_and_marked_files_and_links_the_rest: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_and_the_no_readme_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_docs_only_repo_keeps_named_docs_and_the_no_code_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_twice_leaves_the_second_call_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_another_entry_cites_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_with_a_keep_path_that_is_no_section_raises_value_error_and_writes_nothing: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_does_not_keep_a_code_file_the_entry_names_without_quoting: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\n0/10 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "test defect found at the first green: shared helper sections() listed a README line that looks like a heading; assertions unchanged",
+        "date": "2026-11-23",
+        "step": 5,
+        "hash": "0d43adfadf768857a52174dff267a4b15f8746dc28369c255d64906d55435621"
+      }
+    ],
+    "unfrozen_reason": "test defect found at the first green: shared helper sections() listed a README line that looks like a heading; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_plus_the_no_readme_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4cc8df7b46c0e0f1ec3b5fa98bcb319707bd7dbddfa1ddeedd55a99528869610",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "FAIL trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_plus_the_no_readme_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_docs_only_repo_keeps_named_docs_plus_the_no_code_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_twice_leaves_the_second_call_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_another_entry_cites_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_does_not_keep_a_code_file_the_entry_names_without_quoting: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\n0/10 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "test defect found at the first green: shared helper sections() listed a README line that looks like a heading; assertions unchanged",
+        "date": "2026-11-23",
+        "step": 5,
+        "hash": "4cc8df7b46c0e0f1ec3b5fa98bcb319707bd7dbddfa1ddeedd55a99528869610"
+      }
+    ],
+    "unfrozen_reason": "test defect found at the first green: shared helper sections() listed a README line that looks like a heading; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_of_a_docs_only_repo_keeps_named_docs_plus_the_no_code_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "83c53aee274e2583396071fce33c139c2816a4c115284e8af27d6bc69d8f8c7f",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "FAIL trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_plus_the_no_readme_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_docs_only_repo_keeps_named_docs_plus_the_no_code_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_twice_leaves_the_second_call_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_another_entry_cites_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_does_not_keep_a_code_file_the_entry_names_without_quoting: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\n0/10 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "test defect found at the first green: shared helper sections() listed a README line that looks like a heading; assertions unchanged",
+        "date": "2026-11-23",
+        "step": 5,
+        "hash": "83c53aee274e2583396071fce33c139c2816a4c115284e8af27d6bc69d8f8c7f"
+      }
+    ],
+    "unfrozen_reason": "test defect found at the first green: shared helper sections() listed a README line that looks like a heading; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_does_not_keep_a_code_file_the_entry_names_without_quoting",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4c6002ea553852c64f2bdcbc1213269a46299f0ab6ca0924a791b7426dc48f0e",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "FAIL trim_keeps_readme_named_docs_and_marked_files_and_links_the_rest: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_and_the_no_readme_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_of_a_docs_only_repo_keeps_named_docs_and_the_no_code_line: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_twice_leaves_the_second_call_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_leaves_a_raw_another_entry_cites_untouched: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_with_a_keep_path_that_is_no_section_raises_value_error_and_writes_nothing: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\nFAIL trim_does_not_keep_a_code_file_the_entry_names_without_quoting: scripts/_repo_raw.trim_repo_raw exists  [No module named '_repo_raw']\n0/10 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "test defect found at the first green: shared helper sections() listed a README line that looks like a heading; assertions unchanged",
+        "date": "2026-11-23",
+        "step": 5,
+        "hash": "4c6002ea553852c64f2bdcbc1213269a46299f0ab6ca0924a791b7426dc48f0e"
+      }
+    ],
+    "unfrozen_reason": "test defect found at the first green: shared helper sections() listed a README line that looks like a heading; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "repo_raw_helper_ships_with_the_scripts",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a6e13082033197e1823a8da03b04391a6af731382afe44c9cc06f50d8698e8a9",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "PASS trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest: trimmed: and kept_files: are in the frontmatter\nPASS trim_keeps_a_doc_section_that_a_curly_quoted_entity_quote_maps_to: docs/guide.md stays beside the README, the rest is linked\nPASS trim_path_match_is_word_bounded_so_a_root_guide_is_linked_for_docs_guide: docs/guide.md is kept and guide.md is a link line\nPASS trim_of_a_repo_with_no_readme_keeps_the_quoted_doc_plus_the_no_readme_line: the quoted doc is the one section, the rest are links, the header still says no README\nPASS trim_of_a_docs_only_repo_keeps_named_docs_plus_the_no_code_line: the README and the named doc are kept (a path before a full stop counts), the other doc is a link\nPASS trim_of_a_docs_only_repo_keeps_named_docs_plus_the_no_code_line: the size summary's no-code line is intact\nPASS trim_leaves_a_raw_without_github_repo_type_untouched_with_the_reason_printed: nothing is trimmed, the file is byte-identical, the reason names github-repo\nPASS trim_twice_leaves_the_second_call_untouched: the second call changes nothing and says the raw is already trimmed\nPASS trim_leaves_a_raw_another_entry_cites_untouched: two entries cite the raw, so it is untouched and the reason says another entry cites it\nPASS trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: ValueError, and the raw is byte-identical\nPASS trim_does_not_keep_a_code_file_the_entry_names_without_quoting: no code section is kept, both are link lines\n17/18 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d6b6aa8f9f2e16b5f0be096b95ea1aa20e53603ee80d1ebc17b7443cdc371fb8",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_trim_wiring.py",
+      "exit": 1,
+      "tail": "                      [--no-gate [REASON]] [--partial-source REASON]\n                      [--regate SLUG_OR_PATH] [--check-duplicate RAW]\nwiki-update.py: error: unrecognized arguments: --keep-raw-file src/big.py --keep-raw-file docs/other.md\n]\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the raw is byte-identical until promotion\nFAIL staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the sidecar holds the marks  [{}]\nFAIL keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: exit 1 saying Refusing to file  [(2, '[--revises SLUG_OR_PATH]\\n                      [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--regate SLUG_OR_PATH] [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --keep-raw-file nope.py\\n')]\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: no entry is written and the raw is untouched\nFAIL keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: exit 1 saying Refusing to file  [(2, '[--revises SLUG_OR_PATH]\\n                      [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--regate SLUG_OR_PATH] [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --keep-raw-file ../../x\\n')]\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: no entry is written and the raw is untouched\nPASS direct_filing_of_a_non_repo_raw_prints_no_trim_line_leaving_the_raw_whole: exit 0, no trim line, the raw is byte-identical\n4/11 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "784fa400a4acd04c3a390ac4e749a0b69494afb54bda64acd14fb1751e2b341e",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_trim_wiring.py",
+      "exit": 1,
+      "tail": "                      [--no-gate [REASON]] [--partial-source REASON]\n                      [--regate SLUG_OR_PATH] [--check-duplicate RAW]\nwiki-update.py: error: unrecognized arguments: --keep-raw-file src/big.py --keep-raw-file docs/other.md\n]\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the raw is byte-identical until promotion\nFAIL staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the sidecar holds the marks  [{}]\nFAIL keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: exit 1 saying Refusing to file  [(2, '[--revises SLUG_OR_PATH]\\n                      [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--regate SLUG_OR_PATH] [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --keep-raw-file nope.py\\n')]\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: no entry is written and the raw is untouched\nFAIL keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: exit 1 saying Refusing to file  [(2, '[--revises SLUG_OR_PATH]\\n                      [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--regate SLUG_OR_PATH] [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --keep-raw-file ../../x\\n')]\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: no entry is written and the raw is untouched\nPASS direct_filing_of_a_non_repo_raw_prints_no_trim_line_leaving_the_raw_whole: exit 0, no trim line, the raw is byte-identical\n4/11 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "keep_raw_file_naming_no_section_is_refused_before_anything_is_written",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "96a69e1046880b1017380aaf4d7981b11f02509960864ddf20da2fabea086c7e",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_trim_wiring.py",
+      "exit": 1,
+      "tail": "                      [--no-gate [REASON]] [--partial-source REASON]\n                      [--regate SLUG_OR_PATH] [--check-duplicate RAW]\nwiki-update.py: error: unrecognized arguments: --keep-raw-file src/big.py --keep-raw-file docs/other.md\n]\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the raw is byte-identical until promotion\nFAIL staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the sidecar holds the marks  [{}]\nFAIL keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: exit 1 saying Refusing to file  [(2, '[--revises SLUG_OR_PATH]\\n                      [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--regate SLUG_OR_PATH] [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --keep-raw-file nope.py\\n')]\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: no entry is written and the raw is untouched\nFAIL keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: exit 1 saying Refusing to file  [(2, '[--revises SLUG_OR_PATH]\\n                      [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--regate SLUG_OR_PATH] [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --keep-raw-file ../../x\\n')]\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: no entry is written and the raw is untouched\nPASS direct_filing_of_a_non_repo_raw_prints_no_trim_line_leaving_the_raw_whole: exit 0, no trim line, the raw is byte-identical\n4/11 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "direct_filing_of_a_non_repo_raw_prints_no_trim_line_leaving_the_raw_whole",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "198e68e39e8af9898400834d5758a7b308b575cda89e5e4771a9b3b9bcb594d2",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "plan step 6 Failures: a non-repo raw is not trimmed and its output does not change; pre-existing behaviour, green on first run by design; bite by hand mutation in step 15",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "promotion_trims_the_raw_it_was_staged_from_keeping_named_quoted_marked_files",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "829d72db785921b083ee90d71805133e01f235a8ea6563a485a41647388974d6",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_trim_wiring.py",
+      "exit": 1,
+      "tail": "PASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: exit 0 and the entry is written\nPASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: it prints how many files were kept and linked\nPASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: the README, the named doc and the marked file are in the raw, the others are links\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: exit 0\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the raw is byte-identical until promotion\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the sidecar holds the marks\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: exit 1 saying Refusing to file\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: no entry is written and the raw is untouched\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: exit 1 saying Refusing to file\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: no entry is written and the raw is untouched\nPASS direct_filing_of_a_non_repo_raw_prints_no_trim_line_leaving_the_raw_whole: exit 0, no trim line, the raw is byte-identical\n16/18 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "promotion_whose_trim_fails_still_promotes_naming_the_warning",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "66b07dfe06c0668c5a95b7a4782dfc350afc3aaf1c318d1f4ca792c9279034de",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_trim_wiring.py",
+      "exit": 1,
+      "tail": "PASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: exit 0 and the entry is written\nPASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: it prints how many files were kept and linked\nPASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: the README, the named doc and the marked file are in the raw, the others are links\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: exit 0\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the raw is byte-identical until promotion\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the sidecar holds the marks\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: exit 1 saying Refusing to file\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: no entry is written and the raw is untouched\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: exit 1 saying Refusing to file\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: no entry is written and the raw is untouched\nPASS direct_filing_of_a_non_repo_raw_prints_no_trim_line_leaving_the_raw_whole: exit 0, no trim line, the raw is byte-identical\n16/18 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "dry_run_promotion_does_not_trim",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e483fb0a28ee5c80b2e1e541f3d08c851af30e3c9295556f4ac889d4cabd0cc4",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "plan step 7 Failures: --dry-run does not trim; green before the trim exists (a guard for the code about to be written); bite by hand mutation in step 15",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "rejected_entry_leaves_the_raw_whole",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b5119bb9b342b62a81d7f5104c48ba97ea932a883d3470bf94971a41214b9685",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "plan step 7 Failures: a rejected entry leaves the raw whole; pre-existing behaviour (reject_entry never touches raws); bite by hand mutation in step 15",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "unsure_with_a_blank_reason_exits_2_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2e7fc36118517cfa8bd241cbec4f6a9c9daf807fb2cdde4d2584a7b03fd6aa18",
+    "frozen_at_step": 8,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "                      [--skip-integration] [--staged] [--direct]\n                      [--no-gate [REASON]] [--partial-source REASON]\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\n                      [--check-duplicate RAW]\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\n]\nFAIL unsure_stages_the_entry_on_a_notebook_that_files_directly_recording_the_doubt: the sidecar holds the reason and a null yes  [{}]\nFAIL unsure_with_a_blank_reason_exits_2_writing_nothing: '': exit 2, the error says --unsure needs a reason, nothing is written  [(2, '                [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure \\n', [])]\nFAIL unsure_with_a_blank_reason_exits_2_writing_nothing: '   ': exit 2, the error says --unsure needs a reason, nothing is written  [(2, '             [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure    \\n', [])]\nFAIL unsure_with_direct_is_a_parser_error_writing_nothing: exit 2, the error names --unsure and --direct, nothing is written  [(2, 'ct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\\n', [])]\nFAIL unsure_with_fetch_only_is_a_parser_error_writing_nothing: exit 2, the error names --unsure and --fetch-only, nothing is written  [(2, 'ct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\\n', [])]\n0/7 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "unsure_with_direct_is_a_parser_error_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9c5411bcbb1c7005eb727df5561f051589f57be54eb5fe6d0abc71fac6d6cd8c",
+    "frozen_at_step": 8,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "                      [--skip-integration] [--staged] [--direct]\n                      [--no-gate [REASON]] [--partial-source REASON]\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\n                      [--check-duplicate RAW]\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\n]\nFAIL unsure_stages_the_entry_on_a_notebook_that_files_directly_recording_the_doubt: the sidecar holds the reason and a null yes  [{}]\nFAIL unsure_with_a_blank_reason_exits_2_writing_nothing: '': exit 2, the error says --unsure needs a reason, nothing is written  [(2, '                [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure \\n', [])]\nFAIL unsure_with_a_blank_reason_exits_2_writing_nothing: '   ': exit 2, the error says --unsure needs a reason, nothing is written  [(2, '             [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure    \\n', [])]\nFAIL unsure_with_direct_is_a_parser_error_writing_nothing: exit 2, the error names --unsure and --direct, nothing is written  [(2, 'ct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\\n', [])]\nFAIL unsure_with_fetch_only_is_a_parser_error_writing_nothing: exit 2, the error names --unsure and --fetch-only, nothing is written  [(2, 'ct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\\n', [])]\n0/7 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "unsure_with_fetch_only_is_a_parser_error_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2c08642919a420d77cdb93a0751afa9266e210ad5fd60762f9481185ee60f3a9",
+    "frozen_at_step": 8,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "                      [--skip-integration] [--staged] [--direct]\n                      [--no-gate [REASON]] [--partial-source REASON]\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\n                      [--check-duplicate RAW]\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\n]\nFAIL unsure_stages_the_entry_on_a_notebook_that_files_directly_recording_the_doubt: the sidecar holds the reason and a null yes  [{}]\nFAIL unsure_with_a_blank_reason_exits_2_writing_nothing: '': exit 2, the error says --unsure needs a reason, nothing is written  [(2, '                [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure \\n', [])]\nFAIL unsure_with_a_blank_reason_exits_2_writing_nothing: '   ': exit 2, the error says --unsure needs a reason, nothing is written  [(2, '             [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure    \\n', [])]\nFAIL unsure_with_direct_is_a_parser_error_writing_nothing: exit 2, the error names --unsure and --direct, nothing is written  [(2, 'ct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\\n', [])]\nFAIL unsure_with_fetch_only_is_a_parser_error_writing_nothing: exit 2, the error names --unsure and --fetch-only, nothing is written  [(2, 'ct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\\n', [])]\n0/7 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4de8eb936f5b60665bd3126816425cd4d7becdcc62bc3f006dad04f155f5d88f",
+    "frozen_at_step": 9,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "PASS auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: the hint does not say to fix the sidecar\nFAIL auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: promote.json holds a row with the reason and the --unsure-yes command  [[]]\nFAIL unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: exit 0 with no prompt read, yes_at is set, nothing moved  [(2, '        [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes held-repo\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpbg1ihv_f\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:12:27-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nPASS unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: then --auto promotes it\nFAIL review_prints_the_unsure_line_and_p_promotes_without_unsure_yes: the Unsure line shows the reason and P promotes it  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp1x_mtqds\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp1x_mtqds\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:12:30-05:00\"\\n}\\n')]\nFAIL review_s_leaves_an_unsure_entry_staged_with_yes_at_null: skipped: still staged, not filed, yes_at null  [(0, 'mp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp9ev8vayx\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\",\\n  \"topic\": \"auto\",\\n  \"counts\": {\\n    \"promoted\": 0,\\n    \"rejected\": 0,\\n    \"skipped\": 1,\\n    \"held\": 0\\n  },\\n  \"promoted\": [],\\n  \"rejected\": [],\\n  \"skipped\": [\\n    \"held-repo\"\\n  ],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:12:30-05:00\"\\n}\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp9ev8vayx\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:12:30-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nFAIL check_notes_an_unsure_entry_without_counting_it_a_problem: exit 0 with a NOTE naming the slug and the reason  [(0, '[wiki-promote] found 1 proposed entries in C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmperh4wayp\\\\notebooks\\\\auto\\\\_inbox\\\\proposed/\\n[wiki-promote] check: 1 staged, 0 would be held back\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a slug that is not staged exits 2 with the script's own ERR line  [(2, '    [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes no-such-entry\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a staged entry with no unsure exits 2 with the script's own ERR line and its sidecar is unchanged  [(2, '       [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes clean-repo\\n')]\nFAIL auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote: exit 4, the clean entry is filed, the unsure one stays staged  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp_auuqbv3\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp_auuqbv3\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:12:33-05:00\"\\n}\\n')]\nPASS unsure_entry_with_a_real_problem_is_held_with_the_real_problem: held for the missing target folder, not for the doubt\n10/19 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "unsure_yes_records_the_yes_moving_nothing_then_auto_promotes",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fb8b6579c359758495db13a0d98306b57bd5c9bc38d30288156b27a848ccfa02",
+    "frozen_at_step": 9,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "PASS auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: the hint does not say to fix the sidecar\nFAIL auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: promote.json holds a row with the reason and the --unsure-yes command  [[]]\nFAIL unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: exit 0 with no prompt read, yes_at is set, nothing moved  [(2, '        [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes held-repo\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpbzqinwq5\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:12:39-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nPASS unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: then --auto promotes it\nFAIL review_prints_the_unsure_line_and_p_promotes_without_unsure_yes: the Unsure line shows the reason and P promotes it  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp1mr620jl\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp1mr620jl\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:12:42-05:00\"\\n}\\n')]\nFAIL review_s_leaves_an_unsure_entry_staged_with_yes_at_null: skipped: still staged, not filed, yes_at null  [(0, 'mp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp5m0vwqqe\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\",\\n  \"topic\": \"auto\",\\n  \"counts\": {\\n    \"promoted\": 0,\\n    \"rejected\": 0,\\n    \"skipped\": 1,\\n    \"held\": 0\\n  },\\n  \"promoted\": [],\\n  \"rejected\": [],\\n  \"skipped\": [\\n    \"held-repo\"\\n  ],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:12:42-05:00\"\\n}\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp5m0vwqqe\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:12:42-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nFAIL check_notes_an_unsure_entry_without_counting_it_a_problem: exit 0 with a NOTE naming the slug and the reason  [(0, '[wiki-promote] found 1 proposed entries in C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpzd7j29em\\\\notebooks\\\\auto\\\\_inbox\\\\proposed/\\n[wiki-promote] check: 1 staged, 0 would be held back\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a slug that is not staged exits 2 with the script's own ERR line  [(2, '    [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes no-such-entry\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a staged entry with no unsure exits 2 with the script's own ERR line and its sidecar is unchanged  [(2, '       [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes clean-repo\\n')]\nFAIL auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote: exit 4, the clean entry is filed, the unsure one stays staged  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpzhs3xyga\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpzhs3xyga\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:12:46-05:00\"\\n}\\n')]\nPASS unsure_entry_with_a_real_problem_is_held_with_the_real_problem: held for the missing target folder, not for the doubt\n10/19 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "review_s_leaves_an_unsure_entry_staged_with_yes_at_null",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0886f256801d4f76982bd6a8fb234ec5fca8ea2f9827b00bc276bee8c97e2071",
+    "frozen_at_step": 9,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "PASS auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: the hint does not say to fix the sidecar\nFAIL auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: promote.json holds a row with the reason and the --unsure-yes command  [[]]\nFAIL unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: exit 0 with no prompt read, yes_at is set, nothing moved  [(2, '        [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes held-repo\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpa9wqhpi3\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:12:53-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nPASS unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: then --auto promotes it\nFAIL review_prints_the_unsure_line_and_p_promotes_without_unsure_yes: the Unsure line shows the reason and P promotes it  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpn28uqidr\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpn28uqidr\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:12:56-05:00\"\\n}\\n')]\nFAIL review_s_leaves_an_unsure_entry_staged_with_yes_at_null: skipped: still staged, not filed, yes_at null  [(0, 'mp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpkyrerhwb\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\",\\n  \"topic\": \"auto\",\\n  \"counts\": {\\n    \"promoted\": 0,\\n    \"rejected\": 0,\\n    \"skipped\": 1,\\n    \"held\": 0\\n  },\\n  \"promoted\": [],\\n  \"rejected\": [],\\n  \"skipped\": [\\n    \"held-repo\"\\n  ],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:12:57-05:00\"\\n}\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpkyrerhwb\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:12:56-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nFAIL check_notes_an_unsure_entry_without_counting_it_a_problem: exit 0 with a NOTE naming the slug and the reason  [(0, '[wiki-promote] found 1 proposed entries in C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp6k5zpya6\\\\notebooks\\\\auto\\\\_inbox\\\\proposed/\\n[wiki-promote] check: 1 staged, 0 would be held back\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a slug that is not staged exits 2 with the script's own ERR line  [(2, '    [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes no-such-entry\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a staged entry with no unsure exits 2 with the script's own ERR line and its sidecar is unchanged  [(2, '       [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes clean-repo\\n')]\nFAIL auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote: exit 4, the clean entry is filed, the unsure one stays staged  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpscrm2a0a\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpscrm2a0a\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:13:00-05:00\"\\n}\\n')]\nPASS unsure_entry_with_a_real_problem_is_held_with_the_real_problem: held for the missing target folder, not for the doubt\n10/19 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "check_notes_an_unsure_entry_without_counting_it_a_problem",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d5a754fb2654d8c36e9711535df4b15428c0a009ff54a5f8be4f9c2488d158c3",
+    "frozen_at_step": 9,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "PASS auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: the hint does not say to fix the sidecar\nFAIL auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: promote.json holds a row with the reason and the --unsure-yes command  [[]]\nFAIL unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: exit 0 with no prompt read, yes_at is set, nothing moved  [(2, '        [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes held-repo\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpezz2p040\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:13:10-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nPASS unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: then --auto promotes it\nFAIL review_prints_the_unsure_line_and_p_promotes_without_unsure_yes: the Unsure line shows the reason and P promotes it  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpf74__s_a\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpf74__s_a\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:13:16-05:00\"\\n}\\n')]\nFAIL review_s_leaves_an_unsure_entry_staged_with_yes_at_null: skipped: still staged, not filed, yes_at null  [(0, 'mp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpi224tbi0\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\",\\n  \"topic\": \"auto\",\\n  \"counts\": {\\n    \"promoted\": 0,\\n    \"rejected\": 0,\\n    \"skipped\": 1,\\n    \"held\": 0\\n  },\\n  \"promoted\": [],\\n  \"rejected\": [],\\n  \"skipped\": [\\n    \"held-repo\"\\n  ],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:13:17-05:00\"\\n}\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpi224tbi0\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:13:16-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nFAIL check_notes_an_unsure_entry_without_counting_it_a_problem: exit 0 with a NOTE naming the slug and the reason  [(0, '[wiki-promote] found 1 proposed entries in C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpcl2p23f8\\\\notebooks\\\\auto\\\\_inbox\\\\proposed/\\n[wiki-promote] check: 1 staged, 0 would be held back\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a slug that is not staged exits 2 with the script's own ERR line  [(2, '    [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes no-such-entry\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a staged entry with no unsure exits 2 with the script's own ERR line and its sidecar is unchanged  [(2, '       [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes clean-repo\\n')]\nFAIL auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote: exit 4, the clean entry is filed, the unsure one stays staged  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpmsxzmblf\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpmsxzmblf\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:13:23-05:00\"\\n}\\n')]\nPASS unsure_entry_with_a_real_problem_is_held_with_the_real_problem: held for the missing target folder, not for the doubt\n10/19 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b870a17eb48fef02aab4e64f846f0d8b5f38ac9de64dde05ede729e4edab1081",
+    "frozen_at_step": 9,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "PASS auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: the hint does not say to fix the sidecar\nFAIL auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: promote.json holds a row with the reason and the --unsure-yes command  [[]]\nFAIL unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: exit 0 with no prompt read, yes_at is set, nothing moved  [(2, '        [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes held-repo\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpe33rjsts\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:13:35-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nPASS unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: then --auto promotes it\nFAIL review_prints_the_unsure_line_and_p_promotes_without_unsure_yes: the Unsure line shows the reason and P promotes it  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp5hsf1ad9\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp5hsf1ad9\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:13:40-05:00\"\\n}\\n')]\nFAIL review_s_leaves_an_unsure_entry_staged_with_yes_at_null: skipped: still staged, not filed, yes_at null  [(0, 'mp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpycomxvvu\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\",\\n  \"topic\": \"auto\",\\n  \"counts\": {\\n    \"promoted\": 0,\\n    \"rejected\": 0,\\n    \"skipped\": 1,\\n    \"held\": 0\\n  },\\n  \"promoted\": [],\\n  \"rejected\": [],\\n  \"skipped\": [\\n    \"held-repo\"\\n  ],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:13:41-05:00\"\\n}\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpycomxvvu\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:13:41-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nFAIL check_notes_an_unsure_entry_without_counting_it_a_problem: exit 0 with a NOTE naming the slug and the reason  [(0, '[wiki-promote] found 1 proposed entries in C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpveb703fv\\\\notebooks\\\\auto\\\\_inbox\\\\proposed/\\n[wiki-promote] check: 1 staged, 0 would be held back\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a slug that is not staged exits 2 with the script's own ERR line  [(2, '    [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes no-such-entry\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a staged entry with no unsure exits 2 with the script's own ERR line and its sidecar is unchanged  [(2, '       [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes clean-repo\\n')]\nFAIL auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote: exit 4, the clean entry is filed, the unsure one stays staged  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpm5bo6hzd\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpm5bo6hzd\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:13:46-05:00\"\\n}\\n')]\nPASS unsure_entry_with_a_real_problem_is_held_with_the_real_problem: held for the missing target folder, not for the doubt\n10/19 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "17adef662bb08773d32a48f9c40901c7f72c155c433b34f18a0fd3f6d3302a92",
+    "frozen_at_step": 9,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "PASS auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: the hint does not say to fix the sidecar\nFAIL auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: promote.json holds a row with the reason and the --unsure-yes command  [[]]\nFAIL unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: exit 0 with no prompt read, yes_at is set, nothing moved  [(2, '        [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes held-repo\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpofxtwsam\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:13:54-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nPASS unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: then --auto promotes it\nFAIL review_prints_the_unsure_line_and_p_promotes_without_unsure_yes: the Unsure line shows the reason and P promotes it  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpgiked4jz\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpgiked4jz\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:13:57-05:00\"\\n}\\n')]\nFAIL review_s_leaves_an_unsure_entry_staged_with_yes_at_null: skipped: still staged, not filed, yes_at null  [(0, 'mp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp1o0uvldw\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\",\\n  \"topic\": \"auto\",\\n  \"counts\": {\\n    \"promoted\": 0,\\n    \"rejected\": 0,\\n    \"skipped\": 1,\\n    \"held\": 0\\n  },\\n  \"promoted\": [],\\n  \"rejected\": [],\\n  \"skipped\": [\\n    \"held-repo\"\\n  ],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:13:58-05:00\"\\n}\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp1o0uvldw\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:13:58-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nFAIL check_notes_an_unsure_entry_without_counting_it_a_problem: exit 0 with a NOTE naming the slug and the reason  [(0, '[wiki-promote] found 1 proposed entries in C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpslc_60kp\\\\notebooks\\\\auto\\\\_inbox\\\\proposed/\\n[wiki-promote] check: 1 staged, 0 would be held back\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a slug that is not staged exits 2 with the script's own ERR line  [(2, '    [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes no-such-entry\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a staged entry with no unsure exits 2 with the script's own ERR line and its sidecar is unchanged  [(2, '       [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes clean-repo\\n')]\nFAIL auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote: exit 4, the clean entry is filed, the unsure one stays staged  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpw18vnwnx\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpw18vnwnx\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:14:02-05:00\"\\n}\\n')]\nPASS unsure_entry_with_a_real_problem_is_held_with_the_real_problem: held for the missing target folder, not for the doubt\n10/19 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "unsure_entry_with_a_real_problem_is_held_with_the_real_problem",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ceecad8d672fd902bfcca7c02c44d6fb72d4e13f476fadc2040d844e2106671d",
+    "frozen_at_step": 9,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "plan step 9 Failures: a real problem wins over the unsure state; green before the unsure branch exists, a guard for the ordering of the code about to be written; bite by hand mutation in step 15",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "review_prints_the_unsure_line_plus_p_promotes_without_unsure_yes",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e133966fe060862235502a3ec46f29fbdc6d3eda74826cf2d923d2244ce54df8",
+    "frozen_at_step": 9,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "PASS auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: the hint does not say to fix the sidecar\nFAIL auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row: promote.json holds a row with the reason and the --unsure-yes command  [[]]\nFAIL unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: exit 0 with no prompt read, yes_at is set, nothing moved  [(2, '        [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes held-repo\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpwr9gafv5\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:14:18-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nPASS unsure_yes_records_the_yes_moving_nothing_then_auto_promotes: then --auto promotes it\nFAIL review_prints_the_unsure_line_plus_p_promotes_without_unsure_yes: the Unsure line shows the reason and P promotes it  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp13k5wlgv\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp13k5wlgv\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:14:22-05:00\"\\n}\\n')]\nFAIL review_s_leaves_an_unsure_entry_staged_with_yes_at_null: skipped: still staged, not filed, yes_at null  [(0, 'mp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpk56k3wga\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\",\\n  \"topic\": \"auto\",\\n  \"counts\": {\\n    \"promoted\": 0,\\n    \"rejected\": 0,\\n    \"skipped\": 1,\\n    \"held\": 0\\n  },\\n  \"promoted\": [],\\n  \"rejected\": [],\\n  \"skipped\": [\\n    \"held-repo\"\\n  ],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:14:22-05:00\"\\n}\\n', {'target_folder': 'research/tooling', 'target_path': 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpk56k3wga\\\\notebooks\\\\auto\\\\wiki\\\\research\\\\tooling\\\\held-repo.md', 'source_url': 'https://example.com/held-repo', 'title': 'Held repo', 'tier': '3', 'confidence': 'medium', 'inbound_candidates': [], 'suggested_backlinks': [], 'created': '2026-11-23T18:14:22-05:00', 'unsure': {'reason': 'the README names a plugin system the code does not show', 'yes_at': None}})]\nFAIL check_notes_an_unsure_entry_without_counting_it_a_problem: exit 0 with a NOTE naming the slug and the reason  [(0, '[wiki-promote] found 1 proposed entries in C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpd72dwfxh\\\\notebooks\\\\auto\\\\_inbox\\\\proposed/\\n[wiki-promote] check: 1 staged, 0 would be held back\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a slug that is not staged exits 2 with the script's own ERR line  [(2, '    [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes no-such-entry\\n')]\nFAIL unsure_yes_for_a_slug_that_is_not_unsure_exits_2_writing_nothing: a staged entry with no unsure exits 2 with the script's own ERR line and its sidecar is unchanged  [(2, '       [--max MAX] [--dry-run] [--verify]\\n                       [--verify-by {human,agent,tool}]\\n                       [--verify-evidence VERIFY_EVIDENCE]\\n                       [--cycle-id CYCLE_ID] [--run-folder RUN_FOLDER]\\nwiki-promote.py: error: unrecognized arguments: --unsure-yes clean-repo\\n')]\nFAIL auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote: exit 4, the clean entry is filed, the unsure one stays staged  [(0, 'd\",\\n      \"to\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpa8ufiqyz\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\wiki\\\\\\\\research\\\\\\\\tooling\\\\\\\\held-repo.md\",\\n      \"moved\": true,\\n      \"backlinks_added\": 0,\\n      \"backlinks_skipped\": 0,\\n      \"sidecar_initialized\": true,\\n      \"sidecar_path\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpa8ufiqyz\\\\\\\\notebooks\\\\\\\\auto\\\\\\\\_signals\\\\\\\\held-repo.json\"\\n    }\\n  ],\\n  \"rejected\": [],\\n  \"skipped\": [],\\n  \"held\": [],\\n  \"completed_at\": \"2026-11-23T18:14:26-05:00\"\\n}\\n')]\nPASS unsure_entry_with_a_real_problem_is_held_with_the_real_problem: held for the missing target folder, not for the doubt\n10/19 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "unsure_stages_the_entry_on_a_notebook_that_files_directly_recording_the_doubt",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4b6cbf11cb8631f5e3183ca5374e1ab453d56d11dadff0589b52eb804b3d1ada",
+    "frozen_at_step": 8,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_unsure_hold.py",
+      "exit": 1,
+      "tail": "                      [--skip-integration] [--staged] [--direct]\n                      [--no-gate [REASON]] [--partial-source REASON]\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\n                      [--check-duplicate RAW]\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\n]\nFAIL unsure_stages_the_entry_on_a_notebook_that_files_directly_recording_the_doubt: the sidecar holds the reason and a null yes  [{}]\nFAIL unsure_with_a_blank_reason_exits_2_writing_nothing: '': exit 2, the error says --unsure needs a reason, nothing is written  [(2, '                [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure \\n', [])]\nFAIL unsure_with_a_blank_reason_exits_2_writing_nothing: '   ': exit 2, the error says --unsure needs a reason, nothing is written  [(2, '             [--skip-integration] [--staged] [--direct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure    \\n', [])]\nFAIL unsure_with_direct_is_a_parser_error_writing_nothing: exit 2, the error names --unsure and --direct, nothing is written  [(2, 'ct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\\n', [])]\nFAIL unsure_with_fetch_only_is_a_parser_error_writing_nothing: exit 2, the error names --unsure and --fetch-only, nothing is written  [(2, 'ct]\\n                      [--no-gate [REASON]] [--partial-source REASON]\\n                      [--keep-raw-file PATH] [--regate SLUG_OR_PATH]\\n                      [--check-duplicate RAW]\\nwiki-update.py: error: unrecognized arguments: --unsure the README names a plugin system the code does not show\\n', [])]\n0/7 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "a local variable named filed collided with the module-level helper filed() added for step 9, so the freeze hash folded the helper in; local renamed in_wiki, assertions unchanged",
+        "date": "2026-11-23",
+        "step": 8,
+        "hash": "4b6cbf11cb8631f5e3183ca5374e1ab453d56d11dadff0589b52eb804b3d1ada"
+      }
+    ],
+    "unfrozen_reason": "a local variable named filed collided with the module-level helper filed() added for step 9, so the freeze hash folded the helper in; local renamed in_wiki, assertions unchanged"
+  }
+]

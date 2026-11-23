@@ -47,6 +47,28 @@ def arxiv_pdf_url(url) -> str | None:
     return f"https://arxiv.org/pdf/{m.group(1)}" if m else None
 
 
+# github.com's own top-level paths, never an owner
+NOT_REPO_OWNERS = {"orgs", "settings", "marketplace", "topics", "trending", "explore", "notifications", "sponsors"}
+GITHUB_REPO_PATH = re.compile(r"^/([^/\s]+)/([^/\s]+?)(?:\.git)?/?$")
+
+
+def github_repo_url(url) -> tuple[str, str] | None:
+    """(owner, repo) of a bare GitHub repository link (`https://github.com/<owner>/<repo>`, with `.git`, a trailing
+    slash, `www.`, a query or a fragment), else None: a blob, tree or issues link, a gist, an owner page such as
+    /orgs/x, another host. Every GitHub repo link goes through wiki-fetch-repo.py (task #244)."""
+    try:
+        parts = urllib.parse.urlsplit(str(url or "").strip())
+    except ValueError:
+        return None
+    host = re.sub(r"^www\.", "", (parts.hostname or "").lower())
+    if parts.scheme.lower() not in ("http", "https") or host != "github.com":
+        return None
+    m = GITHUB_REPO_PATH.match(parts.path)
+    if not m or m.group(1) in NOT_REPO_OWNERS:
+        return None
+    return m.group(1), m.group(2)
+
+
 def _youtube_id(host: str, path: str, query: dict) -> str | None:
     if host == "youtu.be":
         vid = path.strip("/").split("/")[0]

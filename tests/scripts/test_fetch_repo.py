@@ -53,8 +53,12 @@ with tempfile.TemporaryDirectory() as td:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text, encoding="utf-8")
 
+    # an empty hooks folder: this machine's global pre-commit hook refuses a commit that stages a script (src/app.py)
+    (td / "nohooks").mkdir()
+
     def git(*a):
-        return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, encoding="utf-8")
+        return subprocess.run(["git", "-C", str(repo), "-c", f"core.hooksPath={td / 'nohooks'}", *a],
+                              capture_output=True, text=True, encoding="utf-8")
 
     git("init", "-q")
     git("-c", "user.name=t", "-c", "user.email=t@t", "add", "-A")
@@ -79,7 +83,10 @@ with tempfile.TemporaryDirectory() as td:
     for rel in ("README.md", "docs/guide.md", "skills/summarise/SKILL.md", "CHANGELOG.md"):
         check(f"{rel} is in, under its File heading, with its text",
               f"## File: {rel}\n" in text and FILES[rel].strip().splitlines()[-1] in text, rel)
-    for rel in ("README.zh-CN.md", "docs/zh/guide.md", "src/app.py", "node_modules/dep/README.md", "assets/logo.png",
+    # task #244: main code is captured now, under its own heading, never as a prose File section
+    check("src/app.py is in, under its Code heading, with its text",
+          "## Code: src/app.py\n" in text and "print('code is not prose')" in text, text[-300:])
+    for rel in ("README.zh-CN.md", "docs/zh/guide.md", "node_modules/dep/README.md", "assets/logo.png",
                 "tests/test_files/expected_outputs/receipt.md", ".github/constraints.txt", "CODE_OF_CONDUCT.md",
                 "SECURITY.md", "requirements-dev.txt"):
         check(f"{rel} is left out", f"## File: {rel}" not in text, rel)

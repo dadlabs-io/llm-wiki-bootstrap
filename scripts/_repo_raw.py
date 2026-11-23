@@ -1,0 +1,112 @@
+"""Trim a GitHub repo raw after its entry is filed (task #244).
+
+A repo raw made by wiki-fetch-repo.py holds the README, the repo's prose and its main code, so the writer, the quote
+check and the wiki-checker can read all of it. What is kept for good is the README, every other doc file the entry
+names or `>`-quotes, any file the writer marks, the header, the size summary, the URL and the commit; every other file,
+code included, becomes one line with a permanent GitHub link at that commit (Mark, 2026-11-22).
+
+`trim_repo_raw(raw, entry_text, keep)` does it in place. Sections are found by walking the header's two file lists in
+order and locating each exact heading after the previous one, never by scanning for `## ` lines: a README may hold a
+line that looks like a heading.
+"""
+from __future__ import annotations
+
+import re
+import urllib.parse
+from pathlib import Path
+
+from _atomic_io import atomic_write_text
+from _entry_checks import FRONTMATTER_BLOCK, quote_pieces, raw_key, split_frontmatter
+from _raw_dedup import citing_entries
+from _wiki_config import now_stamp
+
+PATH_CHARS = r"A-Za-z0-9_./-"
+
+
+def _listed(body: str, heading: str) -> list[str]:
+    """The paths under a header list ("Files, in the order below:"), one `- \\`path\\`` line each."""
+    m = re.search(rf"^{re.escape(heading)}\n\n((?:- `[^\n]+`\n)+)", body, re.M)
+    return re.findall(r"^- `([^\n]+)`$", m.group(1), re.M) if m else []
+
+
+def split_sections(body: str) -> list[tuple[str, str, int, int]]:
+    """(kind, path, start, end) of every `## File:` and `## Code:` section of a raw's body (after its frontmatter), in the
+    order the header lists them. Raises ValueError when a listed heading is not found after the one before it."""
+    listed = [("File", p) for p in _listed(body, "Files, in the order below:")]
+    listed += [("Code", p) for p in _listed(body, "Code files, in the order below:")]
+    found: list[tuple[str, str, int]] = []
+    pos = 0
+    for kind, path in listed:
+        heading = f"\n## {kind}: {path}\n"
+        at = body.find(heading, pos)
+        if at < 0:
+            raise ValueError(f"the raw has no section '## {kind}: {path}' after the one before it")
+        found.append((kind, path, at + 1))
+        pos = at + len(heading)
+    return [(kind, path, start, found[i + 1][2] if i + 1 < len(found) else len(body))
+            for i, (kind, path, start) in enumerate(found)]
+
+
+def section_paths(raw_text: str) -> list[str]:
+    """The paths a repo raw holds as sections (docs and code), for a caller that checks a path before anything is written."""
+    m = FRONTMATTER_BLOCK.match(raw_text)
+    return [path for _k, path, _s, _e in split_sections(raw_text[m.end():] if m else raw_text)]
+
+
+def _names_path(entry_text: str, path: str) -> bool:
+    """The entry names the file's full relative path as a whole path: the characters around it are not path characters
+    (a full stop that ends a sentence is not one), so root `guide.md` is not named by `docs/guide.md`."""
+    return bool(re.search(rf"(?<![{PATH_CHARS}]){re.escape(path)}(?![A-Za-z0-9_/-]|\.[A-Za-z0-9_/-])", entry_text))
+
+
+def trim_repo_raw(raw: Path, entry_text: str, keep: list[str]) -> tuple[int, int] | None:
+    """Trim the repo raw in place; (sections kept, files linked), or None when the raw is left alone (the reason is
+    printed): it is no `type: github-repo` raw, it is already trimmed, or more than one entry cites it. Raises ValueError,
+    writing nothing, when `keep` names a path that is no section of the raw."""
+    raw = Path(raw)
+    text = raw.read_text(encoding="utf-8")
+    fm, _ = split_frontmatter(text)
+    if str(fm.get("type") or "").strip() != "github-repo":
+        print(f"raw not trimmed: {raw.name} is not a type: github-repo raw")
+        return None
+    if fm.get("trimmed"):
+        print(f"raw not trimmed: {raw.name} is already trimmed")
+        return None
+    if raw.parent.name == "raw":
+        cited = citing_entries(raw.parent.parent).get(raw.name.rsplit(".", 1)[0], [])
+        if len(cited) > 1:
+            print(f"raw not trimmed: more than one entry cites {raw.name} ({', '.join(c.name for c in cited)})")
+            return None
+    m = FRONTMATTER_BLOCK.match(text)
+    head_end = m.end() if m else 0
+    body = text[head_end:]
+    sections = split_sections(body)
+    unknown = sorted(set(keep) - {path for _k, path, _s, _e in sections})
+    if unknown:
+        raise ValueError(f"--keep-raw-file names no section of {raw.name}: {', '.join(unknown)}")
+
+    keys = [key for span in quote_pieces(entry_text) for _piece, key in span]
+    commit = str(fm.get("commit") or "").strip()
+    repo = str(fm.get("repo") or "").strip()
+    out = [body[:sections[0][2]]] if sections else [body]
+    not_kept: list[str] = []
+    kept = 0
+    for i, (kind, path, start, end) in enumerate(sections):
+        section = body[start:end]
+        is_readme = kind == "File" and i == 0 and "/" not in path and path.lower().startswith("readme")
+        wanted = is_readme or path in keep or (kind == "File" and (
+            _names_path(entry_text, path) or any(key in raw_key(section) for key in keys)))
+        if wanted:
+            out.append(section)
+            kept += 1
+        else:
+            url = f"https://github.com/{repo}/blob/{commit}/{urllib.parse.quote(path, safe='/')}"
+            not_kept.append(f"- {path} — {url} ({len(section.encode('utf-8')) / 1024:.1f} KB)")
+    new_body = "".join(out).rstrip("\n") + "\n"
+    if not_kept:
+        new_body += f"\n## Not kept (permanent links at {commit[:12]})\n\n" + "\n".join(not_kept) + "\n"
+    stamp = f"trimmed: {now_stamp()}\nkept_files: {kept}\n"
+    new_fm = text[:head_end].rstrip("\n")
+    new_fm = new_fm[:new_fm.rfind("---")] + stamp + "---\n" if m else stamp
+    atomic_write_text(raw, new_fm + ("\n" if m and not new_body.startswith("\n") else "") + new_body)
+    return kept, len(not_kept)

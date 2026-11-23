@@ -13,8 +13,8 @@ Step 1 of the `/wiki-update` flow, by source. Every fetcher prints `raw_path=<pa
 | `x.com`, `twitter.com` | `wiki-fetch-tweet.js` ([X](#x--twitter)); the page fetcher only as its fallback |
 | `medium.com`, `*.medium.com`, Medium publications on their own domains (`levelup.gitconnected.com`, `pub.towardsai.net`, …) | [Page fetcher](#pages-that-need-javascript). Direct HTTP gets 403, and Medium's Cloudflare often blocks the page fetcher too: then [Save as PDF](#pages-no-fetcher-can-get). |
 | `threads.com`, `bsky.app`, `linkedin.com`, public `notion.so` pages | [Page fetcher](#pages-that-need-javascript) |
-| `github.com` repos and files, `gist.github.com` | `wiki-update.py --fetch-only` (rewrites to the raw file; a bare repo URL gets its README) |
-| A whole GitHub repo: its docs, every SKILL.md, not only the README | `wiki-fetch-repo.py` ([Whole repository](#whole-repository)) |
+| A GitHub file (`github.com/<owner>/<repo>/blob/…`), `gist.github.com` | `wiki-update.py --fetch-only` (rewrites to the raw file) |
+| A GitHub repository link (`github.com/<owner>/<repo>`, with or without `.git`) | `wiki-fetch-repo.py` ([Whole repository](#whole-repository)); `wiki-update.py --fetch-only` refuses it and prints the command |
 | Anything else | `wiki-update.py --fetch-only` |
 
 `--fetch-only` saves an HTML page as Markdown (MarkItDown, in the scripts' environment): headings, links, lists and quotes are kept, and so are the site's menus and footer, so read past them. It prints `Converted: Markdown`; `Converted: plain text (<reason>)` means MarkItDown was unavailable and the page was saved as before, without links or headings.
@@ -47,13 +47,17 @@ Runs on the host: text per page through `pdftotext` in reading order, column by 
 
 ## Whole repository
 
-When the repo itself is the source (a skills pack, a tool whose docs say what it does), not just its README:
+Every GitHub repository link, never its README alone (task #244):
 
 ```bash
 uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-fetch-repo.py --topic <topic> --url https://github.com/<owner>/<repo> --ingested-by claude-code
 ```
 
-A shallow clone at the current commit: the README first, then every Markdown or reStructuredText file under `## File: <path>`, so every quote is checked against the raw; code, tests and fixtures, `.github/`, vendored and build folders, other languages' copies and boilerplate (code of conduct, security policy) are left out. The header records the commit and the file list: a later snapshot is filed with `--revises`. Over 1,500 KB it stops (exit 4) and lists the files by size: raise `--max-kb` when the whole repo really is the source, or fetch the files that matter. Use it when the user asks for the whole repo or a ticket says so; a bare repo link otherwise goes through `--fetch-only` and its README (2026-10-12: two whole-repo raws had been built by hand). A raw this size is read in full before drafting, split across helper agents with `wiki-raw-parts.py` when it will not fit (`SKILL.md`, step 2).
+A shallow clone at the current commit, read through git's objects (nothing is checked out or run): the README first, then every Markdown or reStructuredText file under `## File: <path>`, then a capped set of the main code (`--max-code-kb`, default 300; whole files, root manifests first, then entry points, then the largest) under `## Code: <path>`, and a `## Size summary` of every code file by extension with the ones left out and why. Tests and fixtures, `.github/`, vendored and build folders, minified or generated files, binaries, other languages' copies and boilerplate are left out. The header records the commit and both file lists: a later snapshot is filed with `--revises`. Over 1,500 KB of prose it stops (exit 4) and lists the files by size: raise `--max-kb` when the whole repo really is the source, or fetch the files that matter. A repo with no README says so in the raw (`No README in this repository.`); one with no code says `No code files were found: the repository holds only documents.`; one with neither is refused (exit 2). Read the raw in full, code included, and reading is all you do with it: never run, install or build anything from a downloaded repo. The entry carries a `## Code sanity check` (`SKILL.md`, step 4). A raw this size is split across helper agents with `wiki-raw-parts.py` when it will not fit (`SKILL.md`, step 2).
+
+**After filing** (staged: after promotion) the raw is trimmed to the README, every other doc file the entry names or `>`-quotes, the files you mark with `--keep-raw-file <path>` and the header and size summary; every other file, code included, is one line under `## Not kept` with a permanent link at the commit. Mark a code file you want to stay beside the entry; a code file is never kept by a quote, so describe code in prose or a fenced excerpt.
+
+**A raw for a repo link that is a README alone** (a ticket's `raw_path` from before this fetcher took every repo link, no `type: github-repo` in its frontmatter) is not filed as it stands: fetch the repo with the command above, file from the new raw (`--raw-path`), and list the old raw under "Raws to delete" if no entry cites it. `wiki-update.py` refuses to file the old one (exit 2).
 
 ## X / Twitter
 

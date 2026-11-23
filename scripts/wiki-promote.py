@@ -55,7 +55,8 @@ from pathlib import Path
 # Atomic-write helper (icarus §8).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text  # noqa: E402
-from _entry_checks import add_related_link  # noqa: E402
+from _entry_checks import add_related_link, split_frontmatter  # noqa: E402
+from _repo_raw import trim_repo_raw  # noqa: E402
 
 
 # Path-resolution helpers live in the shared _wiki_config module (single
@@ -358,22 +359,29 @@ def list_proposed(vault: Path):
     return items
 
 
-def _load_sidecar(sidecar: Path | None) -> tuple[dict, str | None]:
-    """Return (metadata, problem). A problem means the entry must not be promoted:
+def _load_sidecar(sidecar: Path | None) -> tuple[dict, str | None, str | None]:
+    """Return (metadata, problem, unsure). A problem means the entry must not be promoted:
     without a readable sidecar naming a target_folder, promote_entry writes the
     entry to the wiki root with no backlinks. Until 2026-09-14 an unreadable
     sidecar only warned and promoted anyway; a hand-edited sidecar with a trailing
-    comma in cycle 2026-09-14-01 would have gone to the root that way."""
+    comma in cycle 2026-09-14-01 would have gone to the root that way.
+
+    `unsure` is apart from the problem (task #244): the writer's reason while an entry the writer could not vouch for
+    still waits for the user's yes (`yes_at` null), else None. It is not a problem: `main()` holds it in --auto, asks
+    in --review and notes it in --check, and a real problem still wins over it."""
     if not sidecar or not sidecar.exists():
-        return {}, "no sidecar (<slug>.proposed_metadata.json)"
+        return {}, "no sidecar (<slug>.proposed_metadata.json)", None
     try:
         meta = json.loads(sidecar.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError) as e:
-        return {}, f"sidecar is not valid JSON ({e})"
+        return {}, f"sidecar is not valid JSON ({e})", None
     if not isinstance(meta, dict):
-        return {}, "sidecar is not a JSON object"
+        return {}, "sidecar is not a JSON object", None
+    state = meta.get("unsure")
+    unsure = (str(state.get("reason") or "no reason given") if isinstance(state, dict) and not state.get("yes_at")
+              else None)
     if not str(meta.get("target_folder") or "").strip():
-        return meta, "sidecar names no target_folder"
+        return meta, "sidecar names no target_folder", unsure
     # An entry the wiki-checker flagged is never promoted as flagged (checker decision, 2026-09-24). Until
     # 2026-10-22 only the orchestrator's choice of slugs held it (task #178 row 8); wiki-cycle-scope.py
     # checker-log writes the verdict here and checker-corrected records the fix.
@@ -381,8 +389,32 @@ def _load_sidecar(sidecar: Path | None) -> tuple[dict, str | None]:
     if isinstance(chk, dict) and chk.get("verdict") == "fix" and not chk.get("corrected"):
         return meta, (f"the checker found problems not yet corrected (report: {chk.get('report') or 'not named'}); "
                       f"correct the entry from it, then run `wiki-cycle-scope.py checker-corrected --entry "
-                      f"{sidecar.name.split('.')[0].removesuffix('_proposed_metadata')}`")
-    return meta, None
+                      f"{sidecar.name.split('.')[0].removesuffix('_proposed_metadata')}`"), unsure
+    return meta, None, unsure
+
+
+def _write_unsure_yes(sidecar: Path | None, meta: dict) -> None:
+    """Record the user's yes: `unsure.yes_at` in the sidecar."""
+    from _wiki_config import now_stamp
+    if sidecar and isinstance(meta.get("unsure"), dict):
+        meta["unsure"]["yes_at"] = now_stamp()
+        atomic_write_text(sidecar, json.dumps(meta, indent=2, ensure_ascii=False))
+
+
+def _record_unsure_yes(vault: Path, slug: str) -> int:
+    """--unsure-yes <slug>: write the yes for a staged entry that carries an `unsure` state; promote nothing. Like
+    `checker-corrected`, any session can run it: only the instruction text ties it to the user's yes."""
+    for md_path, sidecar in list_proposed(vault):
+        if md_path.stem != slug:
+            continue
+        meta, _problem, _unsure = _load_sidecar(sidecar)
+        if not isinstance(meta.get("unsure"), dict):
+            break
+        _write_unsure_yes(sidecar, meta)
+        _ok(f"{slug}: the yes is recorded; promote it with --slug {slug}")
+        return 0
+    _err(f"--unsure-yes {slug}: no staged entry of that name carries an unsure state")
+    return 2
 
 
 def _summarize_entry(md_path: Path, meta: dict) -> str:
@@ -446,6 +478,27 @@ def _init_truth_status_sidecar(vault: Path, slug: str, dry_run: bool) -> Path | 
     sc_path.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_text(sc_path, json.dumps(existing, indent=2))
     return sc_path
+
+
+def _trim_promoted_raw(entry: Path, meta: dict, vault: Path) -> None:
+    """After a promotion: trim the GitHub repo raw the entry was staged from (task #244), keeping the files its text names
+    or quotes and the sidecar's `keep_raw_files`. The wiki-checker has read the raw by now. A raw that is no repo raw is
+    left alone; a failure is a warning and never undoes the promotion."""
+    topic_root = vault.parent if vault.name == "wiki" else vault
+    try:
+        text = entry.read_text(encoding="utf-8")
+        m = re.search(r"^raw_path:\s*['\"]?(.+?)['\"]?\s*$", text, re.M)
+        if not m:
+            return
+        raw = Path(m.group(1))
+        raw = raw if raw.is_absolute() else topic_root / raw
+        if not raw.is_file() or str(split_frontmatter(raw.read_text(encoding="utf-8"))[0].get("type") or "").strip() != "github-repo":
+            return
+        got = trim_repo_raw(raw, text, list(meta.get("keep_raw_files") or []))
+        if got:
+            _info(f"raw trimmed: kept {got[0]} files, {got[1]} linked ({raw.name})")
+    except (OSError, ValueError) as e:
+        _warn(f"{entry.name}: the raw was not trimmed ({e})")
 
 
 def promote_entry(md_path: Path, meta: dict, vault: Path, dry_run: bool = False) -> dict:
@@ -512,6 +565,8 @@ def promote_entry(md_path: Path, meta: dict, vault: Path, dry_run: bool = False)
         if sc is not None:
             result["sidecar_initialized"] = True
             result["sidecar_path"] = str(sc)
+
+        _trim_promoted_raw(target_path, meta, vault)
     else:
         result["moved"] = True  # would have moved
         result["backlinks_added"] = len(meta.get("suggested_backlinks", []))
@@ -630,6 +685,9 @@ def main():
         "--verify-evidence", default="",
         help="Optional one-line evidence note recorded with the verification.",
     )
+    parser.add_argument("--unsure-yes", default=None, metavar="SLUG",
+                        help="Record the user's yes for a staged entry the writer was unsure about (`--unsure` at "
+                             "filing): writes yes_at to its sidecar and promotes nothing. Only after the user's yes.")
     parser.add_argument("--cycle-id", default=None,
                         help="/wiki-cycle's cycle id; with --run-folder, also write promote.json + .md there (Step 5.5)")
     parser.add_argument("--run-folder", default=None, help="the cycle's run folder (see --cycle-id)")
@@ -648,6 +706,9 @@ def main():
     if not vault.exists():
         _err(f"vault not found: {vault}")
         return 1
+
+    if args.unsure_yes:
+        return _record_unsure_yes(vault, args.unsure_yes)
 
     # Default mode = review (if nothing else specified)
     if not (args.auto or args.review or args.reject_all or args.check):
@@ -673,11 +734,13 @@ def main():
     if args.check:
         problems = 0
         for md_path, sidecar in items:
-            meta, problem = _load_sidecar(sidecar)
+            meta, problem, unsure = _load_sidecar(sidecar)
             if problem:
                 problems += 1
                 _err(f"{md_path.name}: {problem}")
                 continue
+            if unsure:
+                _info(f"NOTE unsure: {md_path.stem}: {unsure}")
             _, folder_warning = _normalize_target_folder(meta.get("target_folder") or "", vault)
             if folder_warning:
                 _warn(f"{md_path.name}: {folder_warning}")
@@ -695,7 +758,7 @@ def main():
     promote_count = 0
 
     for md_path, sidecar in items:
-        meta, problem = _load_sidecar(sidecar)
+        meta, problem, unsure = _load_sidecar(sidecar)
         summary = _summarize_entry(md_path, meta)
 
         if args.reject_all:
@@ -710,6 +773,14 @@ def main():
             _err(f"HELD      {md_path.name}: {problem} — not promoted{fix}")
             continue
 
+        # An entry the writer could not vouch for waits for the user's yes (task #244): held here, asked in --review
+        if unsure and not (args.review and not args.auto):
+            problem = (f"repo legitimacy unsure: {unsure}; ask the user, then wiki-promote.py --topic {topic} "
+                       f"--unsure-yes {md_path.stem}")
+            held.append({"slug": md_path.stem, "problem": problem})
+            _err(f"HELD      {md_path.name}: {problem} — not promoted")
+            continue
+
         decision = "p"  # default: promote
         if args.review and not args.auto:
             print()
@@ -717,6 +788,8 @@ def main():
             print(summary)
             if meta.get("source_url"):
                 print(f"  Source: {meta['source_url']}")
+            if unsure:
+                print(f"  Unsure: {unsure}")
             chk = meta.get("checker")
             if isinstance(chk, dict):
                 state = ", corrected" if chk.get("corrected") else ""
@@ -740,6 +813,8 @@ def main():
                 decision = "p"
 
         if decision == "p":
+            if unsure and not args.dry_run:
+                _write_unsure_yes(sidecar, meta)  # the user's P is the yes
             r = promote_entry(md_path, meta, vault, dry_run=args.dry_run)
             promoted.append(r)
             _info(f"PROMOTED  {summary}  (+{r['backlinks_added']} backlinks)")
