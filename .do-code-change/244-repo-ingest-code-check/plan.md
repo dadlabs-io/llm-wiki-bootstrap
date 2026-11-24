@@ -108,6 +108,7 @@ manual: step 16 — `--mode status` output saying installed and current, global 
 - INSTALL-INVENTORY.md
 - CHANGELOG.md
 - framework-docs/wiki-authoring-best-practices.md, framework-docs/wiki-frontmatter-best-practices.md, framework-docs/memory-signals-sidecar-vs-frontmatter-pattern.md, templates/CLAUDE.md.tmpl (Decision D: yes)
+- seed/llm-wiki-readme.md.tmpl (Decision D: a sixth repeat of the raw rule, line 15 "append-only", found at step 11; scope widened out loud 2026-11-23 under Mark's "consolidate" answer)
 - .do-code-change/244-repo-ingest-code-check/
 
 Outside the repository, so the scope guard cannot see it: the llm-wiki-bootstrap notebook's `wiki/project/architecture/20-ingesting-a-source.md` (lines 74-75, 85, 156-163, 321, which describe the README-only path), committed in project-notebooks by path (step 12). The global toolset's docs are refreshed by step 16 and committed there by path (`notebooks/global-toolset`).

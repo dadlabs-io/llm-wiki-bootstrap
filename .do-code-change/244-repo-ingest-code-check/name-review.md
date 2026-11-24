@@ -53,3 +53,9 @@ One doubt-reviewer, foreground, briefed with `check-freeze.py names` output alon
 - `auto_without_a_slug_holds_the_unsure_entry_while_the_others_promote`: hides exit 4. Renamed `auto_batch_with_one_unsure_entry_exits_4_filing_only_the_clean_entry`.
 - Judged sound, unchanged: `unsure_with_a_blank_reason_exits_2_writing_nothing`, `unsure_with_direct_is_a_parser_error_writing_nothing`, `unsure_with_fetch_only_is_a_parser_error_writing_nothing`, `review_s_leaves_an_unsure_entry_staged_with_yes_at_null`, `check_notes_an_unsure_entry_without_counting_it_a_problem`, `unsure_entry_with_a_real_problem_is_held_with_the_real_problem`.
 - New in fix round 1 (written with names stating their assertions): `auto_holds_an_entry_whose_sidecar_unsure_is_not_an_object`, `auto_keeps_holding_while_yes_at_is_not_a_non_blank_string`, `review_leaves_an_unsure_entry_staged_for_an_empty_line_or_unrecognised_input`, `review_empty_line_still_promotes_an_ordinary_entry`.
+
+## tests/scripts/test_repo_url_stop.py (fix round 2)
+One doubt-reviewer, foreground, briefed with the two test bodies. Findings reconciled against the bodies:
+- `hand_written_summary_for_a_bare_repo_link_with_no_raw_path_is_refused_naming_the_fetcher`: under-claims, the second check (no entry, no raw written) is not in the name. Renamed `..._exits_2_naming_the_fetcher_writing_no_entry_or_raw`. The reviewer's doubt whether `.git` / `?tab=readme` are "bare" is settled by `github_repo_url`'s own test (`github_repo_url_names_owner_plus_repo_for_each_bare_form` lists them as bare forms).
+- `local_summary_with_no_raw_path_for_other_source_links_is_still_filed`: "other" has no referent. Renamed `local_summary_with_no_raw_path_is_filed_for_a_page_blob_or_issues_source_link`. Its content-not-checked point is true and not a claim of the name.
+- Re-frozen under the new names with `--green-reason`, old names retired.

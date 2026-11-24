@@ -1009,6 +1009,10 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
     if is_url and not skip_raw_copy and github_repo_url(source):
         print(repo_fetcher_hint(topic, source), file=sys.stderr)
         return 2
+    # The same for a hand-written summary filed for a repo link with no raw of its own: its copy would become the raw.
+    if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):
+        print(repo_fetcher_hint(topic, source_url_override), file=sys.stderr)
+        return 2
     # A source fetched before is read from that raw, not fetched again (task #106); --refetch saves a
     # new copy on purpose (the source changed). A raw an entry already cites is a duplicate.
     prior = raw_for_source(raw_dir, source) if (fetch_only and is_url and not refetch) else None

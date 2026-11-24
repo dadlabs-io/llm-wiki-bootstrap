@@ -171,6 +171,37 @@ def github_repo_type_raw_through_raw_path_files_the_entry():
         check(f"{name}: the entry is written", files_under(vault / "nb" / "wiki") == ["summary.md"], files_under(vault / "nb" / "wiki"))
 
 
+def hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_the_fetcher_writing_no_entry_or_raw():
+    name = "hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_the_fetcher_writing_no_entry_or_raw"
+    for link in (REPO, REPO + ".git", "https://www.github.com/example/demo?tab=readme"):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            summary = Path(td) / "summary.md"
+            summary.write_text("# Demo\n\nA hand-written summary of the repository.\n", encoding="utf-8")
+            p = update(vault, "--source", str(summary), "--source-url", link, "--direct", "--no-gate", "test",
+                       "--no-index", "--skip-integration")
+            out = p.stdout + p.stderr
+            check(f"{name}: {link}: exit 2 with the fetcher command, the topic and the link",
+                  p.returncode == 2 and "wiki-fetch-repo.py" in out and "--topic nb" in out and link in out,
+                  (p.returncode, out[-400:]))
+            check(f"{name}: {link}: no entry and no raw is written", files_under(vault / "nb" / "wiki") == []
+                  and files_under(vault / "nb" / "raw") == [], files_under(vault / "nb"))
+
+
+def local_summary_with_no_raw_path_is_filed_for_a_page_blob_or_issues_source_link():
+    name = "local_summary_with_no_raw_path_is_filed_for_a_page_blob_or_issues_source_link"
+    for link in ("https://example.com/post", REPO + "/blob/main/README.md", REPO + "/issues/1"):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            summary = Path(td) / "summary.md"
+            summary.write_text("# Post\n\nA summary.\n", encoding="utf-8")
+            p = update(vault, "--source", str(summary), "--source-url", link, "--direct", "--no-gate", "test",
+                       "--no-index", "--skip-integration")
+            out = p.stdout + p.stderr
+            check(f"{name}: {link}: exit 0 and the entry is written",
+                  p.returncode == 0 and files_under(vault / "nb" / "wiki") == ["summary.md"], (p.returncode, out[-300:]))
+
+
 TESTS = (
     github_repo_url_names_owner_plus_repo_for_each_bare_form,
     github_repo_url_gives_none_for_non_repo_links,
@@ -181,6 +212,8 @@ TESTS = (
     plain_source_bare_repo_url_exits_2_naming_the_fetcher_writing_no_entry_or_raw,
     readme_only_raw_filed_through_raw_path_is_refused_naming_the_fetcher,
     github_repo_type_raw_through_raw_path_files_the_entry,
+    hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_the_fetcher_writing_no_entry_or_raw,
+    local_summary_with_no_raw_path_is_filed_for_a_page_blob_or_issues_source_link,
 )
 
 

@@ -2071,5 +2071,67 @@
       }
     ],
     "unfrozen_reason": "name review round 1: exit 3 is now tied to a clone failure via the fetcher's 'git clone failed' message"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "hand_written_summary_for_a_bare_repo_link_with_no_raw_path_is_refused_naming_the_fetcher",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3e3be654265b481896e299a3e1747c64d263f1ce811942e3f4acbe0c62ddae33",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-24",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "PASS github_repo_type_raw_through_raw_path_files_the_entry: exit 0\nPASS github_repo_type_raw_through_raw_path_files_the_entry: the entry is written\nFAIL hand_written_summary_for_a_bare_repo_link_with_no_raw_path_is_refused_naming_the_fetcher: https://github.com/example/demo: exit 2 with the fetcher command, the topic and the link  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL hand_written_summary_for_a_bare_repo_link_with_no_raw_path_is_refused_naming_the_fetcher: https://github.com/example/demo: no entry and no raw is written  [['2026-11-23-summary.md', 'summary.md']]\nFAIL hand_written_summary_for_a_bare_repo_link_with_no_raw_path_is_refused_naming_the_fetcher: https://github.com/example/demo.git: exit 2 with the fetcher command, the topic and the link  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL hand_written_summary_for_a_bare_repo_link_with_no_raw_path_is_refused_naming_the_fetcher: https://github.com/example/demo.git: no entry and no raw is written  [['2026-11-23-summary.md', 'summary.md']]\nFAIL hand_written_summary_for_a_bare_repo_link_with_no_raw_path_is_refused_naming_the_fetcher: https://www.github.com/example/demo?tab=readme: exit 2 with the fetcher command, the topic and the link  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL hand_written_summary_for_a_bare_repo_link_with_no_raw_path_is_refused_naming_the_fetcher: https://www.github.com/example/demo?tab=readme: no entry and no raw is written  [['2026-11-23-summary.md', 'summary.md']]\nPASS local_summary_with_no_raw_path_for_other_source_links_is_still_filed: https://example.com/post: exit 0 and the entry is written\nPASS local_summary_with_no_raw_path_for_other_source_links_is_still_filed: https://github.com/example/demo/blob/main/README.md: exit 0 and the entry is written\nPASS local_summary_with_no_raw_path_for_other_source_links_is_still_filed: https://github.com/example/demo/issues/1: exit 0 and the entry is written\n42/48 passed",
+      "date": "2026-11-24"
+    },
+    "retired": {
+      "reason": "name review: renamed to ..._exits_2_naming_the_fetcher_writing_no_entry_or_raw (name now says nothing is written)",
+      "date": "2026-11-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "local_summary_with_no_raw_path_for_other_source_links_is_still_filed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6e8a28922301bee00670828da01855b78b33739509efe74a92bfa08abcf0b59a",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-24",
+    "green_reason": {
+      "reason": "invariant guard: the refusal must not widen to other source links; passes before the code by design",
+      "date": "2026-11-24"
+    },
+    "retired": {
+      "reason": "name review: renamed to ..._is_filed_for_a_page_blob_or_issues_source_link (name now states the link set)",
+      "date": "2026-11-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_the_fetcher_writing_no_entry_or_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fe30fbf58ddddf68316b9f077d880f255cf2908ebd40b1a18a78c48aaeefab97",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-24",
+    "green_reason": {
+      "reason": "renamed after name review (name states exit 2 and nothing written); red witness is on the retired old name",
+      "date": "2026-11-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "local_summary_with_no_raw_path_is_filed_for_a_page_blob_or_issues_source_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "55ea1e3dfede1816786dad3c99db0940640b7fd448f70c586e5a531e044afa44",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-24",
+    "green_reason": {
+      "reason": "renamed after name review (name states the link set); invariant guard, passes before the code by design",
+      "date": "2026-11-24"
+    }
   }
 ]
