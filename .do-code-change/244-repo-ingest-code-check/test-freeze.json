@@ -1953,5 +1953,123 @@
       }
     ],
     "unfrozen_reason": "doubt cycle fix: trim_repo_raw takes the current entry's path and trims only when that entry cites the raw; the test helper trim() writes a citing entry; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seed_folder_named_without_double_underscore_raises_naming_the_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bd17b2e71b2bc4b41198ec3b10c02a91f1a98afb222b38242897efd7bcd8b011",
+    "frozen_at_step": 12,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "FAIL seed_folder_is_cloned_from_its_github_url_through_the_env_mapping: wiki-fetch-repo.py on the seed's GitHub URL exits 0  [(3, \"ERROR: git clone failed: remote: Repository not found.\\nfatal: repository 'https://github.com/llmwiki-fixture-1mqe8ajz7v/tiny-example.git/' not found\\n\")]\nFAIL seed_folder_is_cloned_from_its_github_url_through_the_env_mapping: one github-repo raw is written  [[]]\nFAIL seed_folder_is_cloned_from_its_github_url_through_the_env_mapping: the raw holds the seed's README text\nFAIL seed_folder_is_cloned_from_its_github_url_through_the_env_mapping: the raw holds the seed's code under a Code heading\nPASS clone_without_the_env_mapping_exits_3_with_no_raw: the same run without the GIT_CONFIG_* mapping exits 3 (clone failed)\nPASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nFAIL two_seed_folders_get_two_numbered_env_mappings: raised NotImplementedError()\nFAIL seed_folder_named_without_double_underscore_raises_naming_the_folder: raised NotImplementedError()\nFAIL existing_sandbox_repo_folder_raises_leaving_its_content_untouched: raised NotImplementedError()\nFAIL seed_folder_holding_neither_readme_nor_code_is_still_a_repo: raised NotImplementedError()\n2/10 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "existing_sandbox_repo_folder_raises_leaving_its_content_untouched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "73c65107b7166ca95fd723004f08c7f8bbdd90dea7e28c8bb64ed2deaf9e90a3",
+    "frozen_at_step": 12,
+    "frozen_at": "2026-11-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "FAIL seed_folder_is_cloned_from_its_github_url_through_the_env_mapping: wiki-fetch-repo.py on the seed's GitHub URL exits 0  [(3, \"ERROR: git clone failed: remote: Repository not found.\\nfatal: repository 'https://github.com/llmwiki-fixture-1mqe8ajz7v/tiny-example.git/' not found\\n\")]\nFAIL seed_folder_is_cloned_from_its_github_url_through_the_env_mapping: one github-repo raw is written  [[]]\nFAIL seed_folder_is_cloned_from_its_github_url_through_the_env_mapping: the raw holds the seed's README text\nFAIL seed_folder_is_cloned_from_its_github_url_through_the_env_mapping: the raw holds the seed's code under a Code heading\nPASS clone_without_the_env_mapping_exits_3_with_no_raw: the same run without the GIT_CONFIG_* mapping exits 3 (clone failed)\nPASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nFAIL two_seed_folders_get_two_numbered_env_mappings: raised NotImplementedError()\nFAIL seed_folder_named_without_double_underscore_raises_naming_the_folder: raised NotImplementedError()\nFAIL existing_sandbox_repo_folder_raises_leaving_its_content_untouched: raised NotImplementedError()\nFAIL seed_folder_holding_neither_readme_nor_code_is_still_a_repo: raised NotImplementedError()\n2/10 passed",
+      "date": "2026-11-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seed_folder_is_cloned_from_its_github_url_through_the_env_mapping",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8327baf8a96f359b8e77109a5a6f8dd6283946349cea1affac086d262bd6ec12",
+    "frozen_at_step": 12,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "assertions strengthened after the code was green; the original test was frozen red (exit 1, mapping missing) and the added env-mapping assertion is covered by the same code",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claims the env mapping; added an assertion that ctx env maps the seed's clone URL",
+        "date": "2026-11-23",
+        "step": 12,
+        "hash": "8327baf8a96f359b8e77109a5a6f8dd6283946349cea1affac086d262bd6ec12"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claims the env mapping; added an assertion that ctx env maps the seed's clone URL"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "two_seed_folders_get_two_numbered_env_mappings",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "891f8992b7b7b53c52a35c1206efc734b23cb29dd3f9c8d47bca5614e02c8069",
+    "frozen_at_step": 12,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "assertions strengthened after green; originally frozen red",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: each URL is now paired with its own seed folder, not compared as a sorted list",
+        "date": "2026-11-23",
+        "step": 12,
+        "hash": "891f8992b7b7b53c52a35c1206efc734b23cb29dd3f9c8d47bca5614e02c8069"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: each URL is now paired with its own seed folder, not compared as a sorted list"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seed_folder_holding_neither_readme_nor_code_is_still_a_repo",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f79bbc6cb0bf48aeb5dbf8ac3a697038e6dd67c713df5a4c9edc59211e3589ce",
+    "frozen_at_step": 12,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "assertion strengthened after green; originally frozen red",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: git -C can find a parent repo; the folder's own .git is now required",
+        "date": "2026-11-23",
+        "step": 12,
+        "hash": "f79bbc6cb0bf48aeb5dbf8ac3a697038e6dd67c713df5a4c9edc59211e3589ce"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: git -C can find a parent repo; the folder's own .git is now required"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "clone_without_the_env_mapping_exits_3_with_no_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a7d15f6cc39420c4398395b4497ba20a0bbe970f424b77b5c9d7e78ab2dab1bd",
+    "frozen_at_step": 12,
+    "frozen_at": "2026-11-23",
+    "green_reason": {
+      "reason": "a control; passes before the code because no mapping exists; bite: fails if a mapping-free clone reaches a fixture",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: exit 3 is now tied to a clone failure via the fetcher's 'git clone failed' message",
+        "date": "2026-11-23",
+        "step": 12,
+        "hash": "a7d15f6cc39420c4398395b4497ba20a0bbe970f424b77b5c9d7e78ab2dab1bd"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: exit 3 is now tied to a clone failure via the fetcher's 'git clone failed' message"
   }
 ]

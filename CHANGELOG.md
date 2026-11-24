@@ -9,6 +9,14 @@
 
 ---
 
+## 2026-11-23
+
+### A GitHub repository is never filed from its README alone (task #244)
+- **Why**: a bare repo link was fetched as its README (`maybe_rewrite_url`), so entries about a repository's code were written from a README with nothing behind it (the five #237 entries were checked by hand afterwards). Mark's rule (#237 Q4): read the README and sanity-check the main code; if unsure, ask.
+- **What**: `wiki-fetch-repo.py` now also writes a capped set of the main code (`--max-code-kb`, default 300; whole files, root manifests first, then entry points, then the largest; minified, generated, binary and test files left out) under `## Code: <path>`, with a `## Size summary` and a list of what it left out; a repo with no README or no code is saved with a line saying so (exit 2 only with neither). `wiki-update.py` refuses a bare repo link for `--fetch-only` and `--source` (exit 2, the fetcher's command printed, before any reuse of an earlier raw) and refuses a hand-made raw for a repo link that has no `type: github-repo`. The entry gets a `## Code sanity check` (files read, how the main functions work, whether the code backs the README, the size check); nothing in a downloaded repo is run. After filing (staged: after promotion) the raw is trimmed to the README, the doc files the entry names or quotes, the files the writer marks with `--keep-raw-file`, the URL, the commit and the size summary; every other file is one line with a permanent link at the commit (new shared helper `_repo_raw.py`; `quote_pieces` and `raw_key` in `_entry_checks.py` are shared with the quote check). A repo the writer cannot settle is filed with `--unsure "<what it saw>"`: staged whatever the setting says, held by `wiki-promote.py` until `--unsure-yes <slug>` records the user's yes (`--review` prints `Unsure:`, `--check` a note); an attended `/wiki-cycle` asks about it after the report, an unattended one lists it in Needs you. `wiki-triage`, `wiki-cycle`, `wiki-report`, `wiki-promote` and the `wiki-ingester` agent say all of this; the ingester no longer clones or fetches beyond the raw.
+- **Framework docs**: the raw rule is written once, with the repo exception, in `wiki-authoring-best-practices.md` principle 3 (framework-version 18); the repeats in `wiki-frontmatter-best-practices.md` (22), `memory-signals-sidecar-vs-frontmatter-pattern.md` (5), the `CLAUDE.md` template and the user guide no longer say "immutable", "never edited" or "append-only" and point there.
+- **Migration**: re-run the refresh. A waiting ticket whose saved raw is a README alone is fetched again with the repo fetcher before filing (the script refuses to file the old raw). Entries already filed from a README are not redone. Existing wikis' `CLAUDE.md` copies still say "immutable" until task #254 updates them. Repo raws kept before this change are not trimmed.
+
 ## 2026-11-20
 
 ### The vendor-post tier rule says what "checkable" means

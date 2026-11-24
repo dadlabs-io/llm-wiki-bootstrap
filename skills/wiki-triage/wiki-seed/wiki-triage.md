@@ -13,7 +13,7 @@ Decides who reads each research source that arrives in a notebook. Sources you q
 
 **Trigger:** *"triage"*, *"sort the intake"*, *"sort pending"*, *"route these sources"*, *"who should read these"*; `wiki-cycle` runs it before ingesting.
 
-**Input / Output:** the tickets in `_inbox/pending/` and the buckets in `_inbox/intake/README.md`. Each ticket moves into one bucket folder, with the reason in the notebook's triage log (`_inbox/intake/triage-log.md`). For a source another reader will get, the raw is captured first and named in the ticket, so nobody fetches it twice. You get a table per bucket, and each other project reader gets one tagged line in the project's Discord channel, if there is one.
+**Input / Output:** the tickets in `_inbox/pending/` and the buckets in `_inbox/intake/README.md`. Each ticket moves into one bucket folder, with the reason in the notebook's triage log (`_inbox/intake/triage-log.md`). For a source another reader will get, the raw is captured first and named in the ticket, so nobody fetches it twice (a GitHub repository link is captured with the repository fetcher, whose raw holds the README, the prose and the main code, since 2026-11-23: the ordinary fetch refuses a bare repository link). You get a table per bucket, and each other project reader gets one tagged line in the project's Discord channel, if there is one.
 
 **The buckets file** is the frontmatter of `_inbox/intake/README.md`, one entry per bucket:
 

@@ -63,7 +63,14 @@ saved copy without fetching again.
   from `_inbox/pending/` to `_inbox/done/`, which is what lets an interrupted batch resume.
 - A "Raws to delete" line: any raw its fetches wrote that holds no article (a paywall preview or a
   site's block page). The worker never deletes in `raw/`, since a raw it was handed may be an older
-  one another entry cites; `wiki-cycle` deletes each listed raw after checking nothing cites it.
+  one another entry cites, or the README-only raw of a repository ticket it fetched again as a whole
+  repository; `wiki-cycle` deletes each listed raw after checking nothing cites it.
+- For a GitHub repository, the raw its repository fetcher writes is the read: README, prose and a capped
+  set of the main code, which the worker reads to the last line and never runs (it no longer clones or
+  fetches more files for a deeper read). The entry gets a `## Code sanity check`. A repository the worker
+  cannot settle as legitimate is still written and staged with its doubt (`--unsure`), and the receipt's
+  Notes say `Unsure repo: <the doubt>`; the cycle's report lists it under Needs you, and promotion is held
+  until you say yes.
 
 It never promotes. Inside `wiki-cycle` the notebook's `confirm_before_promote` decides: promoted at the end of
 the run when it is false, left for you to promote with `wiki-promote` when it is true (the default).

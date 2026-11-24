@@ -171,6 +171,7 @@ G. **Should a script refuse a README-only raw filed with `--raw-path`?** (red-te
  - Alternative: instruction plus case (b) only (the plan as written). Risk: a worker that ignores the exception files README-only, and only case (b) shows it.
  - [x] add the refusal   [ ] instruction only
  - DECIDED 2026-11-22, Mark (after a plain re-explanation: waiting tickets with an old README-only raw; the script blocks filing from it): "yes that makes sense". Step 3 gains the refusal and its test.
+ - EXTENDED 2026-11-23, Mark: "yes" (asked: should the block also cover a repo link filed from a hand-written local summary with no `--raw-path`?). A local `--source` with a bare repo `--source-url` and no `--raw-path` is refused the same way (exit 2, the fetcher command, no entry or raw written); a fix round after steps 10-12 adds it with its test.
 
 ## Steps
 

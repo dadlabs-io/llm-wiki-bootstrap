@@ -35,7 +35,7 @@ Wiki content lives at `{{WIKI_PATH}}/`, organized into four layers that map to c
 | **`sessions/`** | Episodic + working memory | "What happened when I tried X last Thursday" — per-persona session journals, plus the mutable resume dashboards (`active-context.md`, `<persona>/handoff.md`) that `/wrap-up` keeps current | ✅ your own persona's folder |
 | **`project/`** | Semantic memory (internal) | "What I know about THIS thing we're building" — components, decisions, architecture, patterns, troubleshooting, best-practices | ✅ all of it |
 | **`research/`** | Semantic memory (external) | "What I learned from things we ingested" — papers, vendor blogs, library writeups | ❌ only if task explicitly cites it |
-| **`raw/`** (beside `wiki/`) | Immutable substrate | The sources, verbatim — referenced via `raw_path:` in frontmatter | (never loaded) |
+| **`raw/`** (beside `wiki/`) | Source substrate | The sources, verbatim — referenced via `raw_path:` in frontmatter | (never loaded) |
 
 The split makes "what to load on session start" structurally clear: sessions + project by default, research on demand.
 
@@ -62,7 +62,7 @@ Synthesis docs that cite research to inform a decision live in `project/` becaus
 ### Where staging + raw live
 
 - `{{LLM_WIKI_PATH}}/_inbox/proposed/` — staging area for every entry pending promote-review (ingested research, `/wrap-up` and inline filings alike); each carries a `<slug>.proposed_metadata.json` sidecar naming its target folder
-- `{{LLM_WIKI_PATH}}/raw/` — immutable raw source files (papers, transcripts) — referenced via `raw_path:` in frontmatter; never edited
+- `{{LLM_WIKI_PATH}}/raw/` — raw source files (papers, transcripts) — referenced via `raw_path:` in frontmatter; what may change in a raw is written once, in `{{TOOLSET_DIR}}/wiki/best-practices/framework/wiki-authoring-best-practices.md`, principle 3
 
 ## Working rhythm
 

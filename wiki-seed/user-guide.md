@@ -127,7 +127,7 @@ A notebook (in a notebooks vault, or `<project>/llm-wiki/` for a wiki kept insid
 ├── _INDEX.md                     generated: every entry, by folder
 ├── _config/feeds.md              the trusted sources discovery searches (with research/; you fill it)
 ├── _signals/<slug>.json          truth-status sidecars (/wiki-verify, /wiki-rollback)
-├── raw/                          the sources, verbatim; append-only
+├── raw/                          the sources, as fetched (see Rules the layout keeps)
 ├── _inbox/                       work in progress
 │   ├── pending/                  queued sources; _pending-list.md is the view
 │   ├── intake/<bucket>/          sources triaged to one reader; README.md lists the buckets
@@ -156,7 +156,7 @@ The usage docs (this page and the others in `how-to/`) and the framework-contrac
 
 ## Rules the layout keeps
 
-- **`raw/` is append-only.** A raw file is never edited or deleted.
+- **`raw/` is a log of what was read.** What may change in a raw file, and the one case where the pipeline does it (a GitHub repo's raw is trimmed once its entry is filed), is written once, in the authoring best practices (principle 3, in `wiki/best-practices/framework/`).
 - **Links are written by bare file name** (`[x](some-entry.md)`); the scripts turn them into the right relative paths on promotion.
 - **Generated files are never hand-edited:** `_INDEX.md`, `_MAP.md`, the per-folder `_INDEX.md` files, and the `BACKLINKS-AUTO` block at the end of an entry. A file starting with `_` is a view, not an item.
 - **An empty `_inbox/` folder is removed.** `proposed/`, `rejected/` and `discovered/` exist only while they hold something, so the listing alone shows what awaits you.

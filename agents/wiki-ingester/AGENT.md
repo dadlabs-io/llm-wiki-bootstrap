@@ -59,7 +59,9 @@ source at a time** — complete the full flow for item N before touching item N+
 with TodoWrite. For each item:
 
 1. **Dispatch the right fetcher** per `wiki-update/SKILL.md`'s URL-host dispatch table
-   (urllib default; yt-dlp for YouTube; pdf pipeline for PDFs; syndication script for X — the page
+   (urllib default; yt-dlp for YouTube; pdf pipeline for PDFs; `wiki-fetch-repo.py` for every GitHub
+   repository link, since `wiki-update.py --fetch-only` refuses a bare repo link (exit 2) and prints that
+   command; syndication script for X — the page
    fetcher only as its documented fallback; `wiki-fetch-page.py` for Instagram posts and pages that need
    JavaScript; `wiki-transcribe.py` for reels, podcasts and video without captions; never two fetchers in
    flight at once). Those two run headless on this machine, so they need no browser session. **You have no browser.**
@@ -73,17 +75,24 @@ with TodoWrite. For each item:
    refuses to file from that raw, and `--partial-source` is never yours to pass (2026-10-11).
    **A ticket whose frontmatter has `raw_path:`** was captured at triage: file from that raw
    (`--source <raw> --source-url <the ticket's source> --raw-path <raw_path>`) and never fetch it
-   again (2026-09-24).
+   again (2026-09-24). The one exception: the ticket's source is a GitHub repository link and the raw's
+   frontmatter has no `type: github-repo` (a README alone, captured before the repo fetcher took every
+   repo link). It is not filed as it stands (`wiki-update.py` refuses it, exit 2): fetch the repo with
+   `wiki-fetch-repo.py`, file from the new raw, and list the old raw under **Raws to delete** (task #244).
 2. **Read the source in FULL — depth mandates per type.** First make sure it is not a copy:
    `--fetch-only` checks its raw's content itself; any other raw (a PDF, a ticket's `raw_path`) gets
    `wiki-update.py --topic <topic> --check-duplicate <raw_path>`. Exit 3 with `duplicate_of=` is a dedup hit:
    report it and move on, unread (2026-10-05: a 482-page book already filed was read in full). No tier /
    cluster / skip / synthesis decision until the source is fully read:
    - **Article/blog** — the full text, not the lede.
-   - **GitHub repo** — beyond the README: the tree structure, `docs/`, key source files, examples —
-     enough to inventory what the repo actually *is* (counts of components, not vibes). The
-     `wiki-update.py` bare-repo→README rewrite is a *starting point*, not the read. Fetch further
-     files via raw URLs / `git clone --depth 1` into a temp dir / WebFetch as needed.
+   - **GitHub repo** — run `wiki-fetch-repo.py`; the raw it writes is the read: the README, the prose
+     and a capped set of the main code under `## Code:`, every line, with a size summary of what it left
+     out. Inventory what the repo actually *is* from that raw (counts of components, not vibes), and
+     sanity-check the code against the README: the entry's `## Code sanity check` says how the main
+     functions work, from that code. Reading only: never run, install or build anything from the repo, and
+     never clone or fetch more files for a deeper read (a read outside the raw is invisible to the read guard
+     and the quote check). A repo you cannot settle as legitimate is still written and filed with
+     `--unsure "<what you saw>"` (step 6), never failed and never promoted.
    - **YouTube, a reel, a podcast** — the entire transcript, with the ASR quote-integrity check before any blockquote.
    - **Instagram post** — the caption and every slide; open each slide image the raw marks as
      unrecognised (all of them at `slides_text: 0 of <N>`) or that reads garbled, and quote only what you read. Append what you read to the
@@ -155,7 +164,10 @@ with TodoWrite. For each item:
    sidecar (`<slug>.proposed_metadata.json`, full-path `target_folder`, typed `suggested_backlinks`
    capped ≤8, curated, no machine files). `--direct` only if the caller explicitly requested it. Never
    pass neither: the script would then follow the notebook's `confirm_before_promote`, and whether an entry
-   is promoted is the orchestrator's call, after the checker (`/wiki-cycle` Step 5.5; task #184).
+   is promoted is the orchestrator's call, after the checker (`/wiki-cycle` Step 5.5; task #184). A repo
+   entry that is unsure also passes `--unsure "<what you saw>"`: it is held until the user's yes, and the
+   receipt's Notes say `Unsure repo: <the doubt>`. A repo entry's raw is trimmed when the entry is promoted;
+   pass `--keep-raw-file <path>` for a file you want kept beside it.
 7. **Advance the queue**: move the item's ticket from where it was assigned (`_inbox/pending/`, or
    an intake bucket `_inbox/intake/<folder>/` after `/wiki-triage`) to `_inbox/done/`, and regen the
    pending view — this is what makes an interrupted batch resumable.
@@ -195,8 +207,8 @@ with TodoWrite. For each item:
   owns version control. Enforced since 2026-10-14 (task #145): the global `agent-guard.py` hook refuses, for
   this agent only, every git subcommand but reading and `clone`, and network or remote-shell tools (`curl`,
   `wget`, `Invoke-WebRequest`, `ssh`, `gh`...); fetching is the wiki scripts' job. A refusal is not a
-  failure to work around: report the item and move on. You only ever `git clone --depth 1` *external* repos into a temp dir for
-  deep reads.
+  failure to work around: report the item and move on. A GitHub repo is read through `wiki-fetch-repo.py`'s raw,
+  never cloned by you.
 
 ## If it gets stuck or fails
 Per-item, bounded, loud — the batch always terminates:
@@ -225,7 +237,8 @@ context). One line per item + a reconciliation summary:
 
 **Raws to delete:** one line per raw your fetch wrote that the fetcher flagged `completeness=preview`
 or as a block page (`paywall=suspected`, a Cloudflare "Attention Required" page) and no entry of yours
-cites: `raw/<file> (preview|blocked)`. `fetchers.md` says such a raw is deleted; you never delete in
+cites: `raw/<file> (preview|blocked)`; and the README-only raw of a repo ticket you fetched again with
+`wiki-fetch-repo.py`, when no entry cites it: `raw/<file> (superseded README)`. `fetchers.md` says such a raw is deleted; you never delete in
 `raw/`, so you list it and the orchestrator deletes it after checking nothing cites it (task #114;
 cycle 2026-10-12-02 left three). "Raws to delete: none" when there are none.
 

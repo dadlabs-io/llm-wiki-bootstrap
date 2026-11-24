@@ -36,6 +36,14 @@ no assertion is weakened or dropped.
 - `promotion_trims_the_raw_it_was_staged_from_keeping_named_quoted_marked_files`: claims quote-keeping but its entry has no `>` quote. A real coverage gap (Decision C: a quote keeps doc sections). The name stands and the test now strengthens: the entry gains a `>` quote of `docs/usage.md`, named nowhere else, and the test asserts the README and that doc are kept.
 - Judged sound, unchanged: the other six tests.
 
+## tests/scripts/test_wiki_update_fixture_repos.py (step 12)
+One doubt-reviewer, foreground, briefed with `check-freeze.py names` output alone.
+- `seed_folder_is_cloned_from_its_github_url_through_the_env_mapping`: over-claims, no assertion on the mapping. Added: `ctx["env"]` holds the seed's clone URL as a `GIT_CONFIG_VALUE`. Re-frozen with a reason.
+- `two_seed_folders_get_two_numbered_env_mappings`: fits, but values were compared sorted, not paired. Added a check that each URL maps to its own seed folder. Re-frozen.
+- `seed_folder_holding_neither_readme_nor_code_is_still_a_repo`: over-claims, `git -C` can find a parent repo. Now also requires the folder's own `.git`. Re-frozen.
+- `clone_without_the_env_mapping_exits_3_with_no_raw`: over-claims "clone failed". Now also requires the fetcher's `git clone failed` message. Re-frozen. (Network dependence named by the reviewer: offline it fails the clone too, still exit 3; online the owner does not exist, HEAD 404.)
+- Fits, unchanged: `seed_folder_named_without_double_underscore_raises_naming_the_folder`, `existing_sandbox_repo_folder_raises_leaving_its_content_untouched`.
+
 ## tests/scripts/test_unsure_hold.py (steps 8, 9)
 - `unsure_stages_the_entry_on_a_notebook_that_files_directly_recording_the_doubt`: also hides the printed reason line. Split into `unsure_stages_the_entry_on_a_notebook_that_files_directly`, `unsure_prints_that_the_entry_is_staged_held_for_the_users_yes`, `unsure_records_the_reason_plus_a_null_yes_in_the_sidecar`.
 - `auto_holds_an_unsure_entry_naming_the_reason_in_the_promote_json_row`: hides exit 4 / HELD and the hint check. Split into `auto_exits_4_holding_an_unsure_entry_staged_with_the_reason_printed`, `auto_hold_of_an_unsure_entry_does_not_say_to_fix_the_sidecar`, `auto_hold_writes_a_promote_json_row_with_the_reason_plus_the_unsure_yes_command`.

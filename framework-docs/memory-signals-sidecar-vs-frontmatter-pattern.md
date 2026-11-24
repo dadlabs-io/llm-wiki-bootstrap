@@ -7,7 +7,7 @@ ingested_by: claude-code
 tier: self
 confidence: high
 framework-contract: true
-framework-version: 4
+framework-version: 5
 last_reviewed: 2026-09-08
 review_after: 2026-12-08
 tags: [memory-signals, recall-count, last-accessed, ebbinghaus, sidecar-pattern, frontmatter, decay, qmd, principle-3, self-authored, icarus-schema, truth-status, verify, rollback]
@@ -52,7 +52,7 @@ The markdown-equivalent of a DB column is a sidecar file. The closest analogue:
 ```
 <topic>/wiki/active/foo.md            ← entry (author-owned, git-tracked)
 <topic>/_signals/foo.json             ← signals (qmd-owned, git-tracked but low-noise)
-<topic>/raw/2026-05-07-foo.md         ← raw source (immutable WAL)
+<topic>/raw/2026-05-07-foo.md         ← raw source (what may change in it: [authoring, principle 3](./wiki-authoring-best-practices.md))
 ```
 
 One sidecar JSON per entry means file-level diffs stay small and parallel-merge-safe. Whether it's git-tracked or git-ignored is a follow-up call (see "open question" below).

@@ -92,6 +92,37 @@ def prepare_fixtures(repo: Path, refresh: bool = False) -> list[dict]:
 
 # ---------- sandbox ----------
 
+FIXTURE_REPOS = HERE / "fixtures" / "repos"
+
+
+def build_fixture_repos(sandbox: Path, fixtures_dir: Path = FIXTURE_REPOS) -> dict:
+    """Each folder `<owner>__<name>` under fixtures_dir becomes a local git repo at <sandbox>/repos/<owner>__<name>
+    (one commit), and the returned env maps `https://github.com/<owner>/<name>.git` to it through git's
+    `url.<path>.insteadOf` (GIT_CONFIG_COUNT/KEY/VALUE), so a fetcher's clone of that URL reaches the fixture. The
+    folder name splits at its first `__`: a GitHub owner has no underscore, a repo name may."""
+    env: dict = {}
+    folders = sorted(p for p in fixtures_dir.iterdir() if p.is_dir()) if fixtures_dir.is_dir() else []
+    nohooks = sandbox / "_nohooks"  # an empty hooks folder: the machine's global pre-commit hook must not judge a fixture
+    for i, seed in enumerate(folders):
+        owner, sep, name = seed.name.partition("__")
+        if not sep or not owner or not name:
+            raise ValueError(f"seed folder '{seed.name}' under {fixtures_dir} is not named <owner>__<name>")
+        target = sandbox / "repos" / seed.name
+        if target.exists():
+            raise FileExistsError(f"fixture repo folder already exists, not overwritten: {target}")
+        shutil.copytree(seed, target)
+        nohooks.mkdir(parents=True, exist_ok=True)
+        for cmd in (["init", "-q"], ["add", "-A"],
+                    ["-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
+                     "-c", f"core.hooksPath={nohooks.as_posix()}", "commit", "-q", "-m", "fixture"]):
+            subprocess.run(["git", "-C", str(target), *cmd], capture_output=True, text=True, check=True)
+        env[f"GIT_CONFIG_KEY_{i}"] = f"url.{target.as_posix()}.insteadOf"
+        env[f"GIT_CONFIG_VALUE_{i}"] = f"https://github.com/{owner}/{name}.git"
+    if folders:
+        env["GIT_CONFIG_COUNT"] = str(len(folders))
+    return env
+
+
 def setup(model: str, sandbox: Path, repo: Path) -> dict:
     sys.path.insert(0, str(_scripts(repo)))
     from _wiki_config import SCAFFOLD_TAXONOMY  # the folders a default /new-wiki creates
@@ -111,6 +142,7 @@ def setup(model: str, sandbox: Path, repo: Path) -> dict:
             shutil.copy2(CACHE / f"{sid}.md", nb / "raw" / name)
             raw_names[sid] = name
     shutil.copytree(HERE / "fixtures" / "inputs", sandbox / "inputs")
+    repo_env = build_fixture_repos(sandbox)
 
     registry = sandbox / "linked-notebooks.json"
     registry.write_text(json.dumps({"notebooks": {NOTEBOOK: {"root": f"notebooks/{NOTEBOOK}"}}}, indent=2),
@@ -135,7 +167,7 @@ def setup(model: str, sandbox: Path, repo: Path) -> dict:
     return {"sandbox": sandbox, "project": project, "notebook": nb, "registry": registry,
             "skill_dir": sandbox / "skill" / "wiki-update", "index": index, "raw_names": raw_names,
             "scripts": _scripts(repo),
-            "env": {"WIKI_QMD_INDEX": index, "WIKI_QMD_CALLER": f"skilltest-{model}-{sandbox.parent.name}", "PYTHONIOENCODING": "utf-8"}}
+            "env": {"WIKI_QMD_INDEX": index, "WIKI_QMD_CALLER": f"skilltest-{model}-{sandbox.parent.name}", "PYTHONIOENCODING": "utf-8", **repo_env}}
 
 
 def teardown(ctx: dict) -> None:

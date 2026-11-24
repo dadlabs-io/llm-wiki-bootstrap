@@ -7,7 +7,7 @@ ingested_by: claude-code
 tier: self
 confidence: high
 framework-contract: true
-framework-version: 17
+framework-version: 18
 last_reviewed: 2026-11-11
 review_after: 2027-02-08
 tags: [best-practices, wiki, knowledge-base, claim-extraction, contradiction-preservation, curation, self-authored, synthesis]
@@ -62,7 +62,9 @@ For workflows-core: user feeds URLs → `/wiki-update` compiles → user reviews
 
 Karpathy, lucasastorian, and our own three-layer rule all converge here. The `raw/` directory is a **write-ahead log**. Never rewrite a raw source. Never silently update an old ingest when you re-fetch.
 
-Without this rule, **silent poisoning is undetectable** (Asel L2, Databricks). Every claim in the wiki must be traceable back to an immutable raw source; if the raw changes and nobody notices, claims get poisoned.
+**The one exception is a GitHub repository's raw** (task #244). It holds the README, the prose and a capped set of the main code, so the writer and the checker can read the code the entry speaks of; keeping 300 KB of code for every repo is not the point of a raw. Once its entry is filed (a staged entry: once promoted), the pipeline trims it, once: it keeps the README, every doc file the entry names or quotes, any file the writer marked, the URL, the commit and the size summary, and turns every other file into one line with a permanent link at that commit. The raw says so (`trimmed:` in its frontmatter), and nothing trims or edits it again by hand or by script. This is the only rule about what may change in a raw; every other place that calls a raw immutable, append-only or never edited points here.
+
+Without this rule, **silent poisoning is undetectable** (Asel L2, Databricks). Every claim in the wiki must be traceable back to a raw source that has not been silently changed; if the raw changes and nobody notices, claims get poisoned.
 
 ### 4. Both-sides-stay — preserve minority views
 
@@ -134,7 +136,7 @@ This closes the hallucination-injection gap: a reader should be able to tell at 
 ### 9. Wiki as build artifact with dependency tracking
 
 Pages track their raw sources and last-compiled date. Frontmatter contract:
-- `raw_path`: pointer to the immutable source
+- `raw_path`: pointer to the raw source (what may change in a raw: principle 3)
 - `last_reviewed`: when a human last validated
 - `review_after`: when to re-check (decay trigger)
 - `confidence`: high / medium / low based on source and age

@@ -6,7 +6,7 @@ ingested_by: claude-code
 tier: self
 confidence: high
 framework-contract: true
-framework-version: 21
+framework-version: 22
 last_reviewed: 2026-10-23
 review_after: 2027-01-20
 tags: [best-practices, frontmatter, wiki, authoring, self-authored, canonical, spec, icarus-schema]
@@ -40,7 +40,7 @@ Single source of truth for what every entry's YAML frontmatter must contain. Enf
 
 ## Conditional field — `raw_path`
 
-**Required** for entries that compile from an ingested raw source (external URL, paper, video, repo). Points to the immutable raw file under `raw/`.
+**Required** for entries that compile from an ingested raw source (external URL, paper, video, repo). Points to the raw file under `raw/` (what may change in a raw: [authoring best practices, principle 3](./wiki-authoring-best-practices.md)).
 
 **Omit** for self-authored synthesis entries (tier `self`). Those have `source_url: internal://...` and no raw artifact. The older explicit marker `raw_path: (none — self-authored)` means the same and stays valid, but new entries leave the field out (2026-09-15: the spec, `wiki-update.py --no-raw`, the lint and every writer now agree). **Exception**: a self-authored entry built over artifacts preserved unchanged under `raw/` names them in `raw_path`, so the full record stays one link away and the no-deletion rule covers it. A code-change summary names its run's folder (2026-09-14); a `/wrap-up` entry names the session snapshot it was written from, when one was saved.
 

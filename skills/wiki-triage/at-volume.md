@@ -15,7 +15,9 @@ work; capture agents do the reading instead, and the session still makes every c
    `_inbox/reports/<date>/triage-capture/BRIEF.md`), holding:
    - each bucket's folder and purpose, copied from `_inbox/intake/README.md`;
    - the fetch command, `uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-update.py --topic
-     <notebook> --source <url> --fetch-only`, and `wiki-update`'s `fetchers.md` for the fetcher per host;
+     <notebook> --source <url> --fetch-only`, and `wiki-update`'s `fetchers.md` for the fetcher per host (a bare
+     GitHub repo link is refused by `--fetch-only`: its agent runs `wiki-fetch-repo.py --topic <notebook> --url
+     <url>`, whose raw holds the README, the prose and the main code, all of which it reads);
    - the rule: read every raw in full, every part of it, before writing about it;
    - the report: one JSON file per agent, `triage-capture/<agent>.json`, a list of
      `{"ticket", "url", "raw_path", "summary", "substance", "suggested_bucket", "reason", "fetch_failed"}`, where
