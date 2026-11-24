@@ -70,7 +70,10 @@ saved copy without fetching again.
   fetches more files for a deeper read). The entry gets a `## Code sanity check`. A repository the worker
   cannot settle as legitimate is still written and staged with its doubt (`--unsure`), and the receipt's
   Notes say `Unsure repo: <the doubt>`; the cycle's report lists it under Needs you, and promotion is held
-  until you say yes.
+  until you say yes. One it is sure is fake, with concrete evidence from the code, is filed the same way with
+  `--unsure "looks fake: <the evidence>"`, and the receipt's Notes say `Looks fake: <the evidence>`; the
+  report lists it first in Needs you, marked `looks fake`. A repository already filed or staged is compared by
+  commit: the same commit files nothing new, a different one is re-checked and filed with `--revises`.
 
 It never promotes. Inside `wiki-cycle` the notebook's `confirm_before_promote` decides: promoted at the end of
 the run when it is false, left for you to promote with `wiki-promote` when it is true (the default).

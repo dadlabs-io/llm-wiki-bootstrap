@@ -56,6 +56,8 @@ The entry gets a `## Code sanity check` section: which files were read, how the 
 
 **When the agent cannot settle a repository** (the code does not back the README and it cannot tell whether that matters), it still writes the entry, states the doubt in the Code sanity check, and files it with `--unsure "<what it saw>"`: the entry is staged whatever the notebook's setting says, and `wiki-promote` holds it until you say yes. In a conversation the agent asks you at the end ("<the doubt>. Promote anyway?"); in an unattended `/wiki-cycle` run it is listed in the report's **Needs you**.
 
+**When the agent is sure a repository is fake** (concrete evidence from the code: the headline function returns its input, a figure is hard-coded, the code is hidden or obfuscated, the tests it claims are absent; a vague doubt is only "unsure"), it still writes the entry and files it the same way, with `--unsure "looks fake: <the evidence>"`. The Code sanity check says it looked fake on that date at that commit and lists the evidence. You hear first and loudly: a conversation raises it before anything else ("This repo looks fake: ... Let's discuss."), and an unattended run lists it at the top of **Needs you**, marked `looks fake`. You decide after discussing: keep it as a "looked fake" record, or reject it. When the same repository comes again, the agent finds the old entry: at a different commit it re-checks and files with `--revises`, saying what changed; at the same commit it files nothing and points you to the old verdict.
+
 ### Direct or staged
 
 | | Direct | Staged |

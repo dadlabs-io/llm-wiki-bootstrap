@@ -92,7 +92,15 @@ with TodoWrite. For each item:
      functions work, from that code. Reading only: never run, install or build anything from the repo, and
      never clone or fetch more files for a deeper read (a read outside the raw is invisible to the read guard
      and the quote check). A repo you cannot settle as legitimate is still written and filed with
-     `--unsure "<what you saw>"` (step 6), never failed and never promoted.
+     `--unsure "<what you saw>"` (step 6), never failed and never promoted. One you are sure is fake
+     (concrete evidence from the code in the raw: the headline function returns its input, a hard-coded
+     figure, hidden code, claimed tests absent; a vague doubt is plain unsure) is also written, its
+     `## Code sanity check` saying `Looked fake on <date> at <commit>` with that evidence, and filed with
+     `--unsure "looks fake: <the evidence>"`. A repo link already filed or staged in the notebook
+     (`grep -rli "source_url:.*<owner>/<repo>"` over `wiki/` and `_inbox/proposed/`) is compared by the new
+     raw's `commit:` against the old entry's raw: the same commit files nothing and the receipt points to
+     the old entry's verdict; a different one is re-checked and filed with `--revises <slug>`, saying what
+     changed (`wiki-update` SKILL.md, Dedup).
    - **YouTube, a reel, a podcast** — the entire transcript, with the ASR quote-integrity check before any blockquote.
    - **Instagram post** — the caption and every slide; open each slide image the raw marks as
      unrecognised (all of them at `slides_text: 0 of <N>`) or that reads garbled, and quote only what you read. Append what you read to the
@@ -166,7 +174,7 @@ with TodoWrite. For each item:
    pass neither: the script would then follow the notebook's `confirm_before_promote`, and whether an entry
    is promoted is the orchestrator's call, after the checker (`/wiki-cycle` Step 5.5; task #184). A repo
    entry that is unsure also passes `--unsure "<what you saw>"`: it is held until the user's yes, and the
-   receipt's Notes say `Unsure repo: <the doubt>`. A repo entry's raw is trimmed when the entry is promoted;
+   receipt's Notes say `Unsure repo: <the doubt>`; for a repo you are sure is fake, `--unsure "looks fake: <the evidence>"` and the Notes say `Looks fake: <the evidence>` (never `Unsure repo:`). A repo entry's raw is trimmed when the entry is promoted;
    pass `--keep-raw-file <path>` for a file you want kept beside it.
 7. **Advance the queue**: move the item's ticket from where it was assigned (`_inbox/pending/`, or
    an intake bucket `_inbox/intake/<folder>/` after `/wiki-triage`) to `_inbox/done/`, and regen the

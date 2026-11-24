@@ -290,9 +290,10 @@ One of three states, from `<run-folder>/left-undone.txt` (written by `wiki-cycle
 ## ⚠️ Needs you
 
 Everything waiting on the user, one line each, with what to do and where:
+- **First, at the top: <N> GitHub repos that look fake** — marked `looks fake`, each slug and the evidence its writer stated (from `promote.json`'s held row whose text reads `looks fake: …`, or the receipt's `Looks fake:` note); the same release as an unsure repo below, after the user has discussed it. An attended cycle raises these before any unsure one
 - <N> entries to promote — `/wiki-promote --review`
 - <N> held by the checker — each with its report path
-- <N> GitHub repo entries held as unsure — each slug and the doubt the writer stated (from `promote.json`'s held row, or the receipt's `Unsure repo:` note), and what releases it: the user's yes, then `wiki-promote.py --topic <notebook> --unsure-yes <slug>`. An attended cycle asks the user about each after the report; an unattended one (`--no-confirm-discovery`) only lists it here
+- <N> GitHub repo entries held as unsure (not the `looks fake` ones above) — each slug and the doubt the writer stated (from `promote.json`'s held row, or the receipt's `Unsure repo:` note), and what releases it: the user's yes, then `wiki-promote.py --topic <notebook> --unsure-yes <slug>`. An attended cycle asks the user about each after the report; an unattended one (`--no-confirm-discovery`) only lists it here
 - **Save as PDF**: each page no fetcher could get, its link, and the folder to save it into, written out as a full path the user can paste into Chrome's Save dialog: the intake folder its ticket waits in (e.g. `C:\github.com\project-notebooks\notebooks\agentic-design\_inbox\intake\llm-wiki\`). Open it in Chrome, Print → Save as PDF into that folder (any intake folder, or the Drive folder, works); the next cycle attaches each PDF to its ticket
 - <N> PDFs `attach-pdfs` could not match — each file and the tickets it might belong to
 - <N> items left for retry — each link and why, and the task card each reader got
