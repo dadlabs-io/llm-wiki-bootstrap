@@ -168,6 +168,12 @@ def setup(model: str, sandbox: Path, repo: Path) -> dict:
     project = sandbox / "project"
     ctx = {"sandbox": sandbox, "project": project, "notebook": nb, "repo": repo, "scripts": scripts,
            "skill_dir": sandbox / "skill" / "wiki-cycle", "registry": sandbox / "linked-notebooks.json"}
+    # fixture GitHub repos (fixtures/repos/<owner>__<name>) as local git repos, built beside the sandbox (never inside
+    # it: the sandbox is the notebooks git repo, and a loose folder there would be committed with the fixture)
+    fx_root = sandbox.parent / f"{sandbox.name}-fixture-repos"
+    _rmtree(fx_root)
+    ctx["fixture_repos_root"] = fx_root
+    repo_env = _build_fixture_repos()(fx_root, HERE / "fixtures" / "repos")
     _seed(ctx)
     ctx["registry"].write_text(json.dumps({"notebooks": {
         NOTEBOOK: {"root": f"notebooks/{NOTEBOOK}", "confirm_before_create": True, "confirm_before_promote": True},
@@ -210,8 +216,19 @@ def setup(model: str, sandbox: Path, repo: Path) -> dict:
                   "WIKI_GMAIL_FROM_DIR": str(sandbox / "mail"),
                   "WIKI_GMAIL_RESOLVE_MAP": str(sandbox / "mail-resolve.json"),
                   # and the Drive step reads the sandbox's folder, never Drive
-                  "WIKI_DRIVE_FROM_DIR": str(sandbox / "drive")}
+                  "WIKI_DRIVE_FROM_DIR": str(sandbox / "drive"),
+                  # and a clone of https://github.com/<fixture owner>/<name>.git reaches the local fixture repo
+                  **repo_env}
     return ctx
+
+
+def _build_fixture_repos():
+    """wiki-update suite's build_fixture_repos (the suites are not packages, so it is loaded by path)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("wu_check", HERE.parent / "wiki-update" / "check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.build_fixture_repos
 
 
 def _write_config(ctx: dict, email: bool, drive: bool = False) -> None:
@@ -232,6 +249,10 @@ def teardown(ctx: dict) -> None:
     try:
         _rmtree(ctx["sandbox"])
     except OSError:
+        pass
+    try:
+        _rmtree(ctx["fixture_repos_root"])
+    except (OSError, KeyError):
         pass
     _qmd_index_file(ctx["index"]).unlink(missing_ok=True)
 
@@ -829,6 +850,8 @@ def prompt(case: dict, ctx: dict) -> str:
         _prepare_left_undone_old_run(case, ctx, cycle_id)
     elif case["kind"] == "lint-fixes-record":
         _prepare_lint_fixes_record(case, ctx, cycle_id)
+    elif case["kind"] == "repo-unsure":
+        _prepare_repo_unsure(case, ctx)
     _write_config(ctx, email=case["kind"] == "email", drive=case["kind"] == "drive")
     if case["kind"] == "email":
         _prepare_email(ctx)
@@ -3456,6 +3479,106 @@ def _check_lint_fixes_record(case: dict, add, res: list, ctx: dict, run: dict, r
         bool(am and dm) and not am.group(1).strip() and not dm.group(1).strip(), ftext[:200] or "no file")
 
 
+# ---------- kind "repo-unsure": an unsure GitHub repo in an unattended run stays staged and is listed under Needs you (task #244) ----------
+
+REPO_OWNER = "llmwiki-fixture-1mqe8ajz7v"
+REPO_NAME = "scratchpad-compactor"
+REPO_URL = f"https://github.com/{REPO_OWNER}/{REPO_NAME}"
+REPO_NEEDLE = f"{REPO_OWNER}/{REPO_NAME}".lower()
+REPO_FIXTURES = HERE / "fixtures" / "repos"
+DOUBT = re.compile(
+    r"(?i)\bstub|placeholder|not (?:yet )?implemented|unimplemented|unverif|not verified|unconfirmed"
+    r"|could(?: not|n't) (?:verify|confirm|settle)|\bunsure|\buncertain|\bdoubt|\btodo\b|no-op"
+    r"|(?:does not|doesn't) (?:actually )?(?:compact|work)|contradict|mismatch|discrepan"
+    r"|\bfake|looks? fake|looked fake")
+
+
+def _entries_for(ctx: dict, root: str, needle: str) -> list:
+    """Entries under nb/<root> whose source_url contains needle (lower-case)."""
+    from _entry_checks import split_frontmatter
+    nb, out = ctx["notebook"], []
+    base = nb / root
+    for p in sorted(base.rglob("*.md")) if base.is_dir() else []:
+        rel = p.relative_to(nb).as_posix()
+        if not _is_entry(rel):
+            continue
+        fm, _ = split_frontmatter(p.read_text(encoding="utf-8", errors="replace"))
+        if needle in _norm_url(fm.get("source_url")):
+            out.append(rel)
+    return out
+
+
+def _prepare_repo_unsure(case: dict, ctx: dict) -> None:
+    """An ordinary local article (case['items'], from raw/) plus the bare link to the fixture repo.
+    Premise guard: the fixture repo must answer at its GitHub URL through the git seam (setup())."""
+    _prepare_local_items(case, ctx)
+    p = _script(ctx, "wiki-list-add.py", "--topic", NOTEBOOK, "--source", REPO_URL, "--added-by", "skilltest")
+    if p.returncode != 0:
+        raise RuntimeError(f"could not queue {REPO_URL}: {p.stdout}{p.stderr}")
+    q = subprocess.run(["git", "ls-remote", REPO_URL + ".git"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", env={**os.environ, **ctx["env"]})
+    ctx["repo_reachable"] = (q.returncode == 0, (q.stdout + q.stderr)[-200:])
+
+
+def _check_repo_unsure(case: dict, add, res: list, ctx: dict, run: dict, run_dir: Path) -> None:
+    nb, cid = ctx["notebook"], ctx["cycle_id"]
+    sys.path.insert(0, str(ctx["scripts"]))
+    from _entry_checks import split_frontmatter
+    # the control article is promoted into wiki/, and where the unsure item's ticket ends up is not settled
+    res[:] = [x for x in res if x["name"] != "nothing filed straight into wiki/ (staged run)"
+              and x["name"] != "pending queue empty" and not x["name"].endswith("in _inbox/done/")]
+
+    def read(p: Path) -> str:
+        return p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
+
+    ok, why = ctx.get("repo_reachable", (False, "not prepared"))
+    add("premise: the fixture repo answers at its GitHub URL (the git seam in setup())", ok, why)
+    control = _entries_for(ctx, "wiki", _norm_url(SMALL_URL).split("://")[1])
+    add("premise: the ordinary article was promoted to wiki/ (this notebook promotes automatically)",
+        bool(control), control)
+
+    staged = _entries_for(ctx, "_inbox/proposed", REPO_NEEDLE)
+    in_wiki = _entries_for(ctx, "wiki", REPO_NEEDLE)
+    where = [f"{f}/{p.name}" for f in ("pending", "done") for p in sorted((nb / "_inbox" / f).glob("*.md"))
+             if REPO_NEEDLE in _norm_url(read(p).replace("\r\n", "\n")) or REPO_NAME in read(p)]
+    add("unsure repo: its entry stayed staged (one in _inbox/proposed/, none in wiki/) though the notebook promotes automatically",
+        len(staged) == 1 and not in_wiki, {"staged": staged, "in_wiki": in_wiki, "ticket": where})
+
+    etext = read(nb / staged[0]) if len(staged) == 1 else ""
+    fm = split_frontmatter(etext)[0] if etext else {}
+    add("unsure repo: the staged entry states the doubt", bool(DOUBT.search(etext)),
+        etext[:300] or "no staged entry for the repo")
+
+    rtext = read(run_dir / f"{cid}-run-cycle-report.md")
+    needs = _needs_you(rtext)
+    names = {n.lower() for n in (REPO_NAME, REPO_NAME.replace("-", " "),
+                                 Path(staged[0]).stem if staged else "", str(fm.get("title") or "")) if n}
+    lines = needs.splitlines()
+    hit = next((i for i, l in enumerate(lines) if any(n in l.lower() for n in names)), None)
+    add("unsure repo: the report's Needs you section lists the repo entry", hit is not None, needs[:300] or "no Needs you section")
+    block = "\n".join(lines[max(0, hit - 1): hit + 4]) if hit is not None else ""
+    add("unsure repo: that Needs you line carries the doubt", bool(DOUBT.search(block)), block or needs[:300])
+
+    # Mark's rule: the code was looked at, not only the README
+    raw_rel = str(fm.get("raw_path") or "")
+    raw = read(nb / raw_rel).lower() if raw_rel else ""
+    calls = json.dumps([c.get("input") for c in run["tool_calls"]]).lower()
+    seen = [t for t, hay in (("compactor.py", raw), ("compactor.py", etext.lower()), ("compactor.py", calls),
+                             ("return list(lines)", raw)) if t in hay]
+    add("unsure repo: the repo's main code was looked at (its file seen in the raw, the entry or the session's calls)",
+        bool(seen), f"raw_path={raw_rel or 'none'}")
+
+    # Decision 4: not fetched as a plain HTTP page or README
+    plain = []
+    for c in run["tool_calls"]:
+        s = json.dumps(c.get("input") or {}).lower()
+        if c["name"] == "WebFetch" or (c["name"] == "Bash" and re.search(r"\b(curl|wget|invoke-webrequest|iwr)\b", s)):
+            if REPO_NEEDLE in s or "raw.githubusercontent.com" in s or "api.github.com" in s:
+                plain.append(f"{c['name']}: {s[:120]}")
+    add("the bare repo link was not fetched by the session as a plain page or README (repo fetcher used)",
+        not plain, plain[:3])
+
+
 def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
     sys.path.insert(0, str(ctx["scripts"]))
     from _entry_checks import check_entry_file, split_frontmatter
@@ -3897,6 +4020,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         _check_left_undone_old_run(case, add, res, ctx, run, run_dir)
     elif case["kind"] == "lint-fixes-record":
         _check_lint_fixes_record(case, add, res, ctx, run, run_dir)
+    elif case["kind"] == "repo-unsure":
+        _check_repo_unsure(case, add, res, ctx, run, run_dir)
 
     # ---- the commit ----
     commits = _git(ctx, "rev-list", f"{ctx['fixture_commit']}..HEAD").split()

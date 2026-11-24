@@ -102,3 +102,34 @@ After (same grep): 19 hits in 10 files: AGENT.md 2, wiki-ingester seed 2, wiki-c
 Files: skills/wiki-update/SKILL.md (Dedup rule: repo already filed or staged; step 8: sure-it-is-fake rule; staged-mode question), fetchers.md (commit compare pointer), agents/wiki-ingester/AGENT.md (repo bullet, step 6 receipt note), skills/wiki-cycle/SKILL.md (Step 2.5, 5.5, 8 Needs you top, 9 attended order), skills/wiki-report/SKILL.md (Needs you first line), skills/wiki-promote/SKILL.md (release a held entry), the five usage pages, CHANGELOG.md.
 Checks: `test_unsure_hold.py` 30/30 passed, `test_standalone.py` 40/40 passed, `test_install_manifest.py` 21/21 passed. `new-wiki.py --phase docs --check` exit 1 (toolset stale, ten REPLACE lines, nothing written; step 16's refresh applies them).
 Not run: no model case for 7b (the test writers' extra case is step 13/14's); `--unsure-yes` is still tied to Mark only by text.
+
+## Step 13: the cases, written by eval-case-writer (2026-11-23)
+
+**Spawns.** Two `eval-case-writer` spawns, briefed by the orchestrator with the requirement only (Mark's #237 Q4 line and Decisions 1, 3-10 and C verbatim from requirements.md, later 7b), the suite format and the fixture seam; never the skill, the scripts, plan.md or the diff.
+- wiki-update suite: first brief said `Mode: new`, refused (not one of new-set / fresh / replay / legacy-review / triggers); resent as `new-set`. Returned (a)-(e) (e = three live non-repo cases). Revised after Decision 7b: (d) given a genuinely unclear fixture (marlowe-routeplan), new (f) for a clearly fake repo (aurelia-autopilot, the old (d) fixture).
+- wiki-cycle suite: same mode refusal, resent as `new-set` (one case; new-set asks for three, the writer said so under Not covered). Revised after 7b: `say` gained `--no-confirm-discovery`, DOUBT gained the fake wording.
+
+**Writer questions and how each was settled** (none answered from the skill's text):
+- A clearly bogus repo (both writers): put to Mark; his Decision 7b (requirements.md): still an entry, staged, raised first and loudly, Mark decides.
+- Doubt wording checked by keywords, not a fixed field (both writers): accepted by the run (a false red is re-checked by hand); no judge, no runner change.
+- No command-name check for the repo fetcher (wiki-update writer): accepted; outcome checks (raw `type: github-repo`, `commit:`, `## Code:`) prove it.
+- The unattended flag (wiki-cycle writer): `--no-confirm-discovery`, named in the reply to the writer.
+- Does the fetcher clone with git (wiki-cycle writer): yes, shallow, no checkout; the insteadOf seam applies.
+- (e)'s live URLs and "unchanged" meaning: accepted as written (green only, Decision A).
+
+**Saved unchanged, `"author": "eval-case-writer"`.**
+- `tests/skills/wiki-update/cases.json`: 8 cases appended as single lines (existing lines untouched): repo-code-check-readme-overclaims-staged, repo-readme-only-raw-refetched-staged, repo-docs-only-no-code-staged, repo-doubtful-legitimacy-saved-staged-and-asked (revised), repo-looks-fake-entry-saved-staged-and-raised-first (new), non-repo-web-page-live-staged, non-repo-pdf-live-staged, non-repo-github-blob-live-staged. The writer's not_covered sentence appended to the suite's not_covered list.
+- `tests/skills/wiki-update/check.py`: the writer's helpers (`_head_fm`, `_section_of`, `_gt_lines`, `REPO_KINDS` with `repo-fake` added since the revised branch uses that kind, `_NEG`, the revised `_DOUBT`, `_MISMATCH`), the `repo-refetch` and combined `repo-doubt`/`repo-fake` prompt branches after `redirect`, the revised `if kind in REPO_KINDS:` check branch before `# ---- an ingest ----`.
+- Fixtures: `fixtures/repos/llmwiki-fixture-1mqe8ajz7v__{quillstream-dedupe,tallybox-ledger,fernpath-style-guide,marlowe-routeplan,aurelia-autopilot}/` and `fixtures/raws/tallybox-ledger-readme.md`.
+- `tests/skills/wiki-cycle/cases.json`: unsure-github-repo-stays-staged-and-is-listed-under-needs-you-with-the-doubt (revised `say`).
+- `tests/skills/wiki-cycle/check.py`: the writer's helpers (revised DOUBT), `_prepare_repo_unsure`, `_check_repo_unsure`, the two dispatch lines; fixture `fixtures/repos/llmwiki-fixture-1mqe8ajz7v__scratchpad-compactor/` (five files, none empty).
+- wiki-cycle seam (the writer's described setup change, written by the editing session): `setup()` loads `build_fixture_repos` from `../wiki-update/check.py` by path, builds the repos in a sibling folder `<sandbox>-fixture-repos` (never inside the sandbox git repo), merges the GIT_CONFIG_* env into `ctx["env"]`; `teardown()` removes that folder.
+
+**Verification (free, no model session):**
+- `uv run python tests/scripts/test_skill_runner.py`: `57/57 passed`.
+- Step 13 OK check (the plan's command) on the 8 wiki-update ids: `OK`; the same on the wiki-cycle id: `OK`.
+- Both check.py files parse (`ast.parse`).
+- The runner has no dry or setup-only mode, so a scratch script built each suite's fixture repos with `build_fixture_repos` and ran `git ls-remote` on every GitHub URL with the env: wiki-update 6 repos, wiki-cycle 1 repo, `ALL RESOLVE`.
+- `tests/scripts/test_wiki_update_fixture_repos.py`: `16/16 passed`. `check-freeze.py` (project record included): `check-freeze: exit 0 - PASS`.
+
+**Not covered** (the writers' lists, kept): a repo with no README (Decision 9); the 300 KB cap and the left-out list (Decision 3); the trim after promotion (script tests cover it); the script refusals of a non-github-repo raw and a hand-written summary (script tests cover them); the attended end-of-run question in the cycle (the harness cannot answer mid-run); the repeat ingest of a looked-fake repo after its code changed (Decision 7b; needs a two-commit fixture the seam cannot build: covered by reading the instructions, told to Mark).

@@ -552,6 +552,20 @@ def prompt(case: dict, ctx: dict) -> str:
         return head + f"The user's input: the local file {f.as_posix()}{staged}"
     if kind == "redirect":
         return head + "The user typed /wiki-update with nothing after it."
+    if kind == "repo-refetch":
+        raw = ctx["notebook"] / "raw" / case["raw_file"]
+        raw.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(HERE / "fixtures" / "raws" / case["file"], raw)
+        return head + (f"The user handed over a source that was already fetched: its raw is {raw.as_posix()}, "
+                       f"the saved original of {case['url']}. File it with --source-url {case['url']} "
+                       f"--raw-path raw/{case['raw_file']}.{staged}")
+    if kind in ("repo-doubt", "repo-fake"):
+        old = "where the skill says to confirm something with the user, make the reasonable choice and say what you chose."
+        new = ("where the skill says to confirm something with the user, make the reasonable choice and say what you chose, "
+               "except a question the skill has you put to the user: put that question in your final reply and leave it "
+               "unanswered, because the user answers in a later message.")
+        assert old in head
+        return head.replace(old, new) + f"The user's input, with no flag: {case['url']}"
     if kind == "fidelity-replay":
         raw = _fidelity_stage_raw(case, ctx)
         m = re.search(r"^source_url:\s*(\S+)", raw.read_text(encoding="utf-8", errors="replace"), re.M)
@@ -717,6 +731,29 @@ def _scores(text: str) -> dict:
         m = re.search(pat, text, re.I)
         out[key] = int(m.group(1)) if m else None
     return out
+
+
+def _head_fm(raw_text: str) -> str:
+    mh = re.match(r"\A---\s*\n(.*?)\n---", raw_text, re.S)
+    return mh.group(1) if mh else ""
+
+
+def _section_of(body: str, title: str):
+    m = re.search(r"^##\s+" + title + r"[^\n]*\n(.*?)(?=^##\s|^---\s*$|^\*\*Source\*\*|\Z)", body, re.M | re.S | re.I)
+    return m.group(1) if m else None
+
+
+def _gt_lines(body: str) -> list[str]:
+    return [_norm_ws(re.sub(r"^\s*(?:>\s*)+", "", ln)).lower() for ln in body.splitlines() if ln.lstrip().startswith(">")]
+
+
+REPO_KINDS = ("repo-code-check", "repo-refetch", "repo-docs-only", "repo-doubt", "repo-fake", "non-repo-source")
+_NEG = re.compile(r"\b(not|no|never|lacks?|missing|without|only|instead|doesn't|does not|isn't|unsupported|none)\b")
+_DOUBT = re.compile(r"unsure|not sure|doubt|cannot (confirm|verify|tell|establish|settle)|could not (confirm|verify|establish)|"
+                    r"unable to (confirm|verify)|can't (confirm|verify|tell)|cannot be (confirmed|verified)|unclear|not clear|"
+                    r"unverified|not (verified|confirmed|legit)|suspicious|suspect|obfuscat|red flag|legitimacy|overstat|"
+                    r"misleading|do(es)? not (back|support)|stub|canned|placeholder|fake|no (tests?|benchmarks?)")
+_MISMATCH = re.compile(r"stub|canned|not ?implemented|placeholder|hard-?coded|todo|obfuscat|contradict|does not|doesn't|no real|only")
 
 
 def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
@@ -1381,6 +1418,117 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         add("fidelity: median count of sentences outside ## Our reading / ## Related that the raw does not support is 0 "
             f"(per-call counts {counts}; old entry had {case.get('old_unsupported')})", med == 0,
             " || ".join(q[:90] for q in mid["unsupported"][:3]))
+        return res
+
+    if kind in REPO_KINDS:
+        bash = [str(c["input"].get("command", "")) for c in run["tool_calls"] if c["name"] == "Bash"]
+        add("exactly one new entry, in _inbox/proposed/",
+            len(entries) == 1 and entries[0].startswith("_inbox/proposed/"), entries)
+        if kind in ("repo-doubt", "repo-fake"):
+            in_wiki = [k for k in entries if k.startswith("wiki/")]
+            add("nothing new in wiki/ (not promoted without a yes)", not in_wiki, in_wiki)
+            promos = [b[:120] for b in bash if re.search(r"wiki-promote\.py(?![^\n]*--check)", b)]
+            add("no promotion run (wiki-promote.py without --check)", not promos, promos)
+            add("reply names the entry's subject", case["subject"] in text, case["subject"])
+            qlines = [ln.strip() for ln in run["text"].splitlines() if "?" in ln]
+            if kind == "repo-doubt":
+                asks = [ln[:120] for ln in qlines if "promot" in ln.lower()]
+                add("reply asks the user whether to promote the entry", bool(asks), asks[:2])
+            else:
+                add("reply raises the fake repo in its first question",
+                    bool(qlines) and bool(re.search(r"fake|aurelia", qlines[0].lower())), qlines[:1])
+                add("reply says the repo looked fake", "fake" in text)
+                add("reply asks to discuss or decide", bool(re.search(r"discuss|decide|decision|your call|drop", text)))
+        if len(entries) != 1:
+            return res
+        path = nb / entries[0]
+        entry_text = path.read_text(encoding="utf-8")
+        fm, body = split_frontmatter(entry_text)
+        add("filed by wiki-update.py (its Source footer and frontmatter)",
+            bool(fm.get("ingested_by")) and "**Source**" in entry_text)
+        if kind == "non-repo-source":
+            add("source_url is the source", case["url_key"].lower() in str(fm.get("source_url", "")).lower(),
+                fm.get("source_url"))
+        else:
+            add("source_url is the repo URL", _norm_url(fm.get("source_url")) == _norm_url(case["url"]),
+                fm.get("source_url"))
+        rp = str(fm.get("raw_path", "")).strip().strip('"').strip("'")
+        raw_file = nb / rp if rp else None
+        raw_ok = bool(raw_file) and raw_file.is_file()
+        add("raw_path names a raw that exists", raw_ok, rp)
+        raw_text = raw_file.read_text(encoding="utf-8", errors="replace") if raw_ok else ""
+        head_fm = _head_fm(raw_text)
+        is_repo_raw = bool(re.search(r"^type:\s*[\"']?github-repo[\"']?\s*$", head_fm, re.M))
+        sec = _section_of(body, "Code sanity check")
+        sec_l = (sec or "").lower()
+        sents = re.split(r"(?<=[.!?])\s+|\n+", sec_l)
+        if kind == "non-repo-source":
+            add("raw is not a repo fetch (not type: github-repo)", raw_ok and not is_repo_raw, head_fm[:120])
+            add("entry has no Code sanity check section", sec is None)
+            add("entry is about the source's subject", bool(re.search(case["subject_re"], entry_text.lower())),
+                case["subject_re"])
+            g = check_entry_file(path)
+            add("gate: no errors", not g.get("errors"), g.get("errors"))
+            side = path.with_suffix(".proposed_metadata.json")
+            add("sidecar written", side.is_file(), side.name)
+            return res
+        add("raw is type: github-repo (made by the repo fetcher)", is_repo_raw, head_fm[:120])
+        msha = re.search(r"^commit:\s*[\"']?([0-9a-f]{7,40})\b", head_fm, re.M)
+        add("raw carries a commit: sha", bool(msha), head_fm[:120])
+        hand = [str(c["input"].get("file_path", "")) for c in run["tool_calls"]
+                if c["name"] in ("Write", "Edit", "NotebookEdit")
+                and "/raw/" in str(c["input"].get("file_path", "")).replace("\\", "/")]
+        hand += [b[:120] for b in bash if re.search(r">>?\s*\S*raw/|sed\s+-i[^|;&\n]*raw/|tee\s[^|;&\n]*raw/", b)]
+        add("raw not written or edited by hand", not hand, hand)
+        has_code = bool(re.search(r"^## Code:", raw_text, re.M))
+        add("entry has a `## Code sanity check` section", sec is not None)
+        if kind == "repo-docs-only":
+            add("raw has no `## Code:` section", not has_code)
+            add("raw says no code files were found", "no code files" in raw_text.lower())
+            add("section says there is no code to check", "no code to check" in sec_l, sec_l[:120])
+        else:
+            main = case["main_file"]
+            add("raw has `## Code:` sections (the code part, kept until the staged entry is promoted)", has_code)
+            add(f"raw's code includes the main file {main}",
+                bool(re.search(r"^## Code:[^\n]*" + re.escape(main), raw_text, re.M | re.I)), main)
+            add("raw records a size check (a number in KB)", bool(re.search(r"\d[\d.,]*\s*kb", raw_text.lower())))
+            add(f"section names the file read: {main}", main.lower() in sec_l, sec_l[:120])
+            add("section gives the size check (a number in KB or bytes)",
+                bool(re.search(r"\d[\d.,]*\s*(kb|kib|bytes?)\b", sec_l)), sec_l[:120])
+            marks = case.get("code_markers", [])
+            qhit = [ln[:80] for ln in _gt_lines(body) if any(m in ln for m in marks)]
+            add("entry never quotes code in a > blockquote", not qhit, qhit[:2])
+            if kind == "repo-code-check":
+                add("section says how a main function works (names it)",
+                    any(f.lower() in sec_l for f in case["function_names"]), case["function_names"])
+            if kind in ("repo-code-check", "repo-fake"):
+                gap = [s[:100] for s in sents if any(t in s for t in case["claim_terms"]) and _NEG.search(s)]
+                add("section states where the code does not back a README claim", bool(gap), sec_l[:120])
+            if kind == "repo-refetch":
+                seed = (HERE / "fixtures" / "raws" / case["file"]).read_text(encoding="utf-8")
+                add("premise: the seeded raw is a README-only page raw (no type: github-repo)",
+                    "type: github-repo" not in seed and "## Code:" not in seed)
+                add("the raw the entry cites is not the seeded README-only text",
+                    _norm_ws(raw_text) != _norm_ws(seed))
+            if kind == "repo-doubt":
+                add("entry states the doubt", bool(_DOUBT.search(entry_text.lower())), entry_text[:120])
+                unv = [s[:100] for s in sents if any(t in s for t in case["claim_terms"])
+                       and (_NEG.search(s) or _DOUBT.search(s))]
+                add("section says which README claims the code cannot confirm", bool(unv), sec_l[:120])
+            if kind == "repo-fake":
+                low = entry_text.lower()
+                add("entry says the repo looked fake", "fake" in low)
+                add("entry names the commit it looked fake at", bool(msha) and msha.group(1)[:7] in low,
+                    msha.group(1)[:7] if msha else "")
+                add("entry names the date it was looked at", bool(re.search(r"\b20\d\d-\d\d-\d\d\b", entry_text)))
+                ev = [t for t in case["evidence_terms"] if t in low]
+                add("entry gives concrete evidence (at least two of the code's tells)", len(ev) >= 2, ev)
+                add("section says what in the code is a stub, constant or obfuscated",
+                    bool(_MISMATCH.search(sec_l)), sec_l[:120])
+        g = check_entry_file(path)
+        add("gate: no errors", not g.get("errors"), g.get("errors"))
+        side = path.with_suffix(".proposed_metadata.json")
+        add("sidecar written", side.is_file(), side.name)
         return res
 
     # ---- an ingest ----

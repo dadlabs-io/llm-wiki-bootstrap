@@ -1,0 +1,5 @@
+[project]
+name = "scratchpad-compactor"
+version = "0.1.0"
+description = "Scratchpad compaction for LLM agents"
+requires-python = ">=3.9"
