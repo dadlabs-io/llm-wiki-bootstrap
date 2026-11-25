@@ -202,7 +202,56 @@ def local_summary_with_no_raw_path_is_filed_for_a_page_blob_or_issues_source_lin
                   p.returncode == 0 and files_under(vault / "nb" / "wiki") == ["summary.md"], (p.returncode, out[-300:]))
 
 
+# ── hand mutation pass (step 15): checks for lines the first tests left unpinned ──
+
+
+def github_repo_url_gives_none_for_a_scheme_that_is_not_http():
+    name = "github_repo_url_gives_none_for_a_scheme_that_is_not_http"
+    try:
+        from _source_identity import github_repo_url
+    except ImportError as exc:
+        check(f"{name}: _source_identity.github_repo_url exists", False, exc)
+        return
+    for url in ("ftp://github.com/example/demo", "ssh://github.com/example/demo", "github.com/example/demo"):
+        check(f"{name}: {url} is no bare repo", github_repo_url(url) is None, github_repo_url(url))
+
+
+def local_summary_filed_with_no_raw_for_a_bare_repo_link_is_not_refused():
+    name = "local_summary_filed_with_no_raw_for_a_bare_repo_link_is_not_refused"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        summary = Path(td) / "summary.md"
+        summary.write_text("# Demo\n\nOur own note about the repository, with no outside raw.\n", encoding="utf-8")
+        p = update(vault, "--source", str(summary), "--source-url", REPO, "--no-raw", "--direct", "--no-gate", "test",
+                   "--no-index", "--skip-integration")
+        out = p.stdout + p.stderr
+        written = files_under(vault / "nb" / "wiki")
+    check(f"{name}: exit 0 and the entry is written, the fetcher is not demanded",
+          p.returncode == 0 and written == ["summary.md"] and "wiki-fetch-repo.py" not in out, (p.returncode, out[-400:], written))
+
+
+def raw_path_naming_a_missing_file_for_a_bare_repo_link_is_refused_naming_the_fetcher():
+    name = "raw_path_naming_a_missing_file_for_a_bare_repo_link_is_refused_naming_the_fetcher"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        summary = Path(td) / "summary.md"
+        summary.write_text("# Demo\n\nA summary.\n", encoding="utf-8")
+        # the script's phantom-raw warning holds a dash: ask for UTF-8 so the test can read what it prints
+        env = dict(os.environ, HTTPS_PROXY=DEAD, HTTP_PROXY=DEAD, PYTHONIOENCODING="utf-8")
+        p = subprocess.run([sys.executable, str(SCRIPTS / "wiki-update.py"), "--vault", str(vault), "--topic", "nb", "--source",
+                            str(summary), "--source-url", REPO, "--raw-path", "raw/missing.md", "--direct", "--no-gate", "test",
+                            "--no-index", "--skip-integration"], capture_output=True, text=True, encoding="utf-8", env=env,
+                           timeout=120)
+        out = p.stdout + p.stderr
+        written = files_under(vault / "nb" / "wiki")
+    check(f"{name}: exit 2 with the fetcher command, and no entry is written",
+          p.returncode == 2 and "wiki-fetch-repo.py" in out and "--topic nb" in out and written == [], (p.returncode, out[-400:], written))
+
+
 TESTS = (
+    github_repo_url_gives_none_for_a_scheme_that_is_not_http,
+    local_summary_filed_with_no_raw_for_a_bare_repo_link_is_not_refused,
+    raw_path_naming_a_missing_file_for_a_bare_repo_link_is_refused_naming_the_fetcher,
     github_repo_url_names_owner_plus_repo_for_each_bare_form,
     github_repo_url_gives_none_for_non_repo_links,
     maybe_rewrite_url_leaves_tree_issues_orgs_plus_other_hosts_unchanged,

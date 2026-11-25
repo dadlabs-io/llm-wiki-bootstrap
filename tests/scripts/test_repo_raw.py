@@ -363,6 +363,127 @@ def trim_does_not_keep_a_code_file_the_entry_names_without_quoting():
           and "- src/big.py — https://github.com" in after, sections(after))
 
 
+# ── hand mutation pass (step 15): checks for lines the first tests left unpinned ──
+
+
+def trim_does_not_treat_a_code_section_named_readme_as_the_readme():
+    name = "trim_does_not_treat_a_code_section_named_readme_as_the_readme"
+    # readme.py is the larger of two code files in the same tier, so it is the first section of the raw
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), {"readme.py": "print('readme')\n" + "# padding\n" * 20, "src/lib.py": "x = 1\n"})
+        try:
+            got, _ = trim(raw, "# T\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: a repo with code only keeps no section, both files are links", sections(after) == [] and got == (0, 2),
+          (got, sections(after)))
+
+
+def trim_keeps_only_the_first_root_readme_file():
+    name = "trim_keeps_only_the_first_root_readme_file"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), {"README.md": "# Main\n\nThe main readme.\n", "README.rst": "Second\n======\n\nThe second readme.\n"})
+        try:
+            got, _ = trim(raw, "# T\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: README.md is kept, README.rst is one link line", sections(after) == ["## File: README.md"] and got == (1, 1)
+          and "- README.rst — https://github.com" in after, (got, sections(after)))
+
+
+def trim_links_a_first_doc_whose_folder_name_starts_with_readme():
+    name = "trim_links_a_first_doc_whose_folder_name_starts_with_readme"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), {"readme-docs/guide.md": "# Docs\n\nNot the README.\n", "src/app.py": "x = 1\n"})
+        try:
+            got, _ = trim(raw, "# T\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: only a file in the root can be the README, so this one is a link", sections(after) == [] and got == (0, 2),
+          (got, sections(after)))
+
+
+def trim_of_a_repo_with_no_readme_links_its_first_doc_when_the_entry_names_nothing():
+    name = "trim_of_a_repo_with_no_readme_links_its_first_doc_when_the_entry_names_nothing"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), {"guide.md": "# Guide\n\nInstall it.\n", "src/app.py": "x = 1\n"})
+        try:
+            got, _ = trim(raw, "# T\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: the first doc is no README, so it is a link", sections(after) == [] and got == (0, 2), (got, sections(after)))
+
+
+def trim_keeps_a_doc_whose_path_holds_a_plus_sign_when_the_entry_names_it():
+    name = "trim_keeps_a_doc_whose_path_holds_a_plus_sign_when_the_entry_names_it"
+    files = {"README.md": "# Demo\n", "docs/a+b.md": "# Plus\n\nA plus path.\n", "docs/other.md": "# Other\n\nOther notes.\n"}
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        try:
+            got, _ = trim(raw, "# T\n\nSee docs/a+b.md for it.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: the path is matched as written, not as a pattern", sections(after) == ["## File: README.md", "## File: docs/a+b.md"]
+          and got == (2, 1), (got, sections(after)))
+
+
+def trim_does_not_name_a_doc_by_a_longer_path_that_starts_with_it():
+    name = "trim_does_not_name_a_doc_by_a_longer_path_that_starts_with_it"
+    files = {"README.md": "# Demo\n", "docs/guide.md": "# Guide\n\nThe guide text.\n", "docs/other.md": "# Other\n\nOther notes.\n"}
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        try:
+            got, _ = trim(raw, "# T\n\nSee docs/guide.md.bak and docs/guide.mdx for old copies.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: docs/guide.md is not named by docs/guide.md.bak or docs/guide.mdx, so it is a link",
+          sections(after) == ["## File: README.md"] and got == (1, 2), (got, sections(after)))
+
+
+def trim_writes_no_not_kept_section_when_every_file_is_kept():
+    name = "trim_writes_no_not_kept_section_when_every_file_is_kept"
+    files = {"README.md": "# Demo\n", "docs/guide.md": "# Guide\n\nThe guide text.\n"}
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        try:
+            got, _ = trim(raw, "# T\n\nSee docs/guide.md.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: both files kept, nothing linked, no Not kept heading", got == (2, 0) and "## Not kept" not in after, (got, after[-300:]))
+
+
+def trim_keeps_the_docs_of_every_quote_of_the_entry_not_only_the_first():
+    name = "trim_keeps_the_docs_of_every_quote_of_the_entry_not_only_the_first"
+    files = {"README.md": "# Demo\n", "docs/a.md": "# A\n\nAlpha beta gamma delta epsilon.\n",
+             "docs/b.md": "# B\n\nOmega psi chi phi upsilon.\n", "docs/c.md": "# C\n\nUnrelated text here.\n"}
+    entry = "# T\n\n> Alpha beta gamma delta epsilon\n\nSome prose between the quotes.\n\n> Omega psi chi phi upsilon\n"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        try:
+            got, _ = trim(raw, entry, [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: the docs of both quotes are kept, the third doc is a link",
+          sections(after) == ["## File: README.md", "## File: docs/a.md", "## File: docs/b.md"] and got == (3, 1),
+          (got, sections(after)))
+
+
 def repo_raw_helper_ships_with_the_scripts():
     import importlib.util
     spec = importlib.util.spec_from_file_location("install_tooling_for_repo_raw", SCRIPTS / "_install_tooling.py")
@@ -373,6 +494,14 @@ def repo_raw_helper_ships_with_the_scripts():
 
 
 TESTS = (
+    trim_does_not_treat_a_code_section_named_readme_as_the_readme,
+    trim_keeps_only_the_first_root_readme_file,
+    trim_links_a_first_doc_whose_folder_name_starts_with_readme,
+    trim_of_a_repo_with_no_readme_links_its_first_doc_when_the_entry_names_nothing,
+    trim_keeps_a_doc_whose_path_holds_a_plus_sign_when_the_entry_names_it,
+    trim_does_not_name_a_doc_by_a_longer_path_that_starts_with_it,
+    trim_writes_no_not_kept_section_when_every_file_is_kept,
+    trim_keeps_the_docs_of_every_quote_of_the_entry_not_only_the_first,
     repo_raw_helper_ships_with_the_scripts,
     trim_keeps_readme_named_docs_plus_marked_files_linking_the_rest,
     trim_keeps_a_readme_line_that_only_looks_like_a_section_heading_inside_the_readme,

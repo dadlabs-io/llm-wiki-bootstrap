@@ -1,0 +1,2872 @@
+[
+ {
+  "id": "E1",
+  "file": "scripts/_entry_checks.py",
+  "line": 502,
+  "change": "return _squash(_norm_quotes(text))  ->  return _squash(text)",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "5/6 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "E2",
+  "file": "scripts/_entry_checks.py",
+  "line": 502,
+  "change": "return _squash(_norm_quotes(text))  ->  return _norm_quotes(text)",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "4/6 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "E3",
+  "file": "scripts/_entry_checks.py",
+  "line": 518,
+  "change": "if len([w for w in _WORD_RE.findall(piece) if w.lower() not in _FILLERS]) < QUOTE_MIN_TOKENS:\n                    continue\n                pieces.append  ->  if len([w for w in _WORD_RE.findall(piece) if w.lower() not in _FILLERS]) <= QUOTE_MIN_TOKENS:\n                    continue\n                pieces.append",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "5/6 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "E4",
+  "file": "scripts/_entry_checks.py",
+  "line": 518,
+  "change": "if len([w for w in _WORD_RE.findall(piece) if w.lower() not in _FILLERS]) < QUOTE_MIN_TOKENS:\n                    continue\n                pieces.append  ->  if len([w for w in _WORD_RE.findall(piece)]) < QUOTE_MIN_TOKENS:\n                    continue\n                pieces.append",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "10/11 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "E5",
+  "file": "scripts/_entry_checks.py",
+  "line": 513,
+  "change": "if not spans:\n            spans = [re.split(  ->  if False:\n            spans = [re.split(",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "5/6 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "E6",
+  "file": "scripts/_entry_checks.py",
+  "line": 511,
+  "change": "block = _norm_quotes(block)\n        spans = _QUOTED_SPAN_RE.findall(block)\n        if not spans:\n            spans = [re.split(  ->  spans = _QUOTED_SPAN_RE.findall(block)\n        if not spans:\n            spans = [re.split(",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "5/6 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "E7",
+  "file": "scripts/_entry_checks.py",
+  "line": 520,
+  "change": "pieces.append((piece, _squash(piece)))  ->  pieces.append((piece, piece))",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "3/6 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "E8",
+  "file": "scripts/_entry_checks.py",
+  "line": 517,
+  "change": "for piece in _ELLIPSIS_RE.split(_MD_LINK_TEXT_RE.sub(r\"\\1\", span)):\n                if len([w  ->  for piece in _ELLIPSIS_RE.split(span):\n                if len([w",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "10/11 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "E9",
+  "file": "scripts/_entry_checks.py",
+  "line": 537,
+  "change": "transcribed = raw_key(transcribed_text)  ->  transcribed = _squash(transcribed_text)",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "10/11 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "E10",
+  "file": "scripts/_entry_checks.py",
+  "line": 535,
+  "change": "raw = raw_key(own_text)  ->  raw = _squash(own_text)",
+  "test_files_run": [
+   "quote_pieces",
+   "quote_check"
+  ],
+  "killed_by": "quote_check",
+  "last_line": "39/40 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "E11",
+  "file": "scripts/_entry_checks.py",
+  "line": 539,
+  "change": "for span_pieces in quote_pieces(body):\n        pos = 0  ->  pos = 0\n    for span_pieces in quote_pieces(body):",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "10/11 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "E12",
+  "file": "scripts/_entry_checks.py",
+  "line": 514,
+  "change": "spans = [re.split(r\"\\s+[—–]\\s+|\\s+--\\s+\", block)[0]]\n        for span in spans:\n            pieces = []  ->  spans = [block]\n        for span in spans:\n            pieces = []",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "5/6 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "E13",
+  "file": "scripts/_entry_checks.py",
+  "line": 521,
+  "change": "spans_out.append(pieces)  ->  spans_out.append(pieces[:1])",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "5/6 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "E14",
+  "file": "scripts/_entry_checks.py",
+  "line": 510,
+  "change": "for block in _blockquotes(_strip_footer(body)):\n        block = _norm_quotes(block)\n        spans = _QUOTED_SPAN_RE.findall(block)\n        if not spans:\n            spans = [re.split(  ->  for block in _blockquotes(body):\n        block = _norm_quotes(block)\n        spans = _QUOTED_SPAN_RE.findall(block)\n        if not spans:\n            spans = [re.split(",
+  "test_files_run": [
+   "quote_pieces"
+  ],
+  "killed_by": "quote_pieces",
+  "last_line": "10/11 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F1",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 125,
+  "change": "key=lambda t: t[:3])]  ->  key=lambda t: t[1:3])]",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "47/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F2",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 124,
+  "change": "(code_tier(path), -size, path.lower(),  ->  (code_tier(path), size, path.lower(),",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "46/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F3",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 124,
+  "change": "(code_tier(path), -size, path.lower(), (path, size, oid))  ->  (code_tier(path), -size, \"\", (path, size, oid))",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F4",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 124,
+  "change": "(code_tier(path), -size, path.lower(), (path, size, oid))  ->  (code_tier(path), -size, tuple(-ord(ch) for ch in path.lower()), (path, size, oid))",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "77/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F5",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 124,
+  "change": "(code_tier(path), -size, path.lower(), (path, size, oid))  ->  (code_tier(path), -size, path, (path, size, oid))",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F6",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 115,
+  "change": "if root_manifest:\n        return 0  ->  if root_manifest:\n        return 2",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "47/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F7",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 118,
+  "change": "return 1 if PurePosixPath(name).stem in ENTRY_STEMS else 2  ->  return 2 if PurePosixPath(name).stem in ENTRY_STEMS else 1",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F8",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 117,
+  "change": "if len(p.parts) <= 2:\n        return 1 if  ->  if len(p.parts) <= 1:\n        return 1 if",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F9",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 117,
+  "change": "if len(p.parts) <= 2:\n        return 1 if  ->  if len(p.parts) <= 3:\n        return 1 if",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F10",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 119,
+  "change": "return 3\n\n\ndef select_code  ->  return 2\n\n\ndef select_code",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F11",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 142,
+  "change": "if cap_bytes and used + size > cap_bytes:  ->  if cap_bytes and used + size >= cap_bytes:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F12",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 142,
+  "change": "if cap_bytes and used + size > cap_bytes:  ->  if cap_bytes and used > cap_bytes:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "45/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F13",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 160,
+  "change": "used += len(data)  ->  pass",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "48/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F14",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 143,
+  "change": "left_out.append((path, size, \"over cap\"))\n                continue  ->  left_out.append((path, size, \"over cap\"))\n                break",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "47/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F15",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 153,
+  "change": "if b\"\\0\" in data:  ->  if False:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "49/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F16",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 155,
+  "change": "text = data.decode(\"utf-8\")  ->  text = data.decode(\"utf-8\", \"replace\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F17",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 246,
+  "change": "max_code_kb * 1024 if max_code_kb else 0  ->  max_code_kb * 1024 if max_code_kb else 1",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "77/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F18",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 142,
+  "change": "if cap_bytes and used + size > cap_bytes:  ->  if used + size > cap_bytes:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "77/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F19",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 159,
+  "change": "taken.append((path, text.replace(\"\\r\\n\", \"\\n\").rstrip(), len(data)))  ->  taken.append((path, text, len(data)))",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "51/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F20",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 159,
+  "change": "taken.append((path, text.replace(\"\\r\\n\", \"\\n\").rstrip(), len(data)))  ->  taken.append((path, text.replace(\"\\r\\n\", \"\\n\").rstrip(), len(text)))",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "79/80 passed",
+  "killed": true,
+  "run": 3
+ },
+ {
+  "id": "F21",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 65,
+  "change": "GENERATED_NAME_ENDS = (\".d.ts\", \".map\", \".lock\")  ->  GENERATED_NAME_ENDS = (\".map\", \".lock\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "49/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F22",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 65,
+  "change": "GENERATED_NAME_ENDS = (\".d.ts\", \".map\", \".lock\")  ->  GENERATED_NAME_ENDS = (\".d.ts\", \".lock\")",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "equivalent: a file whose name ends .map is never a candidate (no code suffix, not a root manifest), so the marker never decides"
+ },
+ {
+  "id": "F23",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 65,
+  "change": "GENERATED_NAME_ENDS = (\".d.ts\", \".map\", \".lock\")  ->  GENERATED_NAME_ENDS = (\".d.ts\", \".map\")",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "equivalent: a file whose name ends .lock is never a candidate (no code suffix, not a root manifest), so the marker never decides"
+ },
+ {
+  "id": "F24",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 66,
+  "change": "GENERATED_STEM_ENDS = (\".min\", \"_pb2\", \"_pb2_grpc\")  ->  GENERATED_STEM_ENDS = (\"_pb2\", \"_pb2_grpc\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "50/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F25",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 66,
+  "change": "GENERATED_STEM_ENDS = (\".min\", \"_pb2\", \"_pb2_grpc\")  ->  GENERATED_STEM_ENDS = (\".min\", \"_pb2_grpc\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "50/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F26",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 66,
+  "change": "GENERATED_STEM_ENDS = (\".min\", \"_pb2\", \"_pb2_grpc\")  ->  GENERATED_STEM_ENDS = (\".min\", \"_pb2\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F27",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 110,
+  "change": "if name.endswith(GENERATED_NAME_ENDS) or PurePosixPath(name).stem.endswith(GENERATED_STEM_ENDS):  ->  if any(e in name for e in GENERATED_NAME_ENDS) or any(e in PurePosixPath(name).stem for e in GENERATED_STEM_ENDS):",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "45/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F28",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 110,
+  "change": "if name.endswith(GENERATED_NAME_ENDS) or PurePosixPath(name).stem.endswith(GENERATED_STEM_ENDS):  ->  if name.endswith(GENERATED_NAME_ENDS):",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "48/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F29",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 110,
+  "change": "if name.endswith(GENERATED_NAME_ENDS) or PurePosixPath(name).stem.endswith(GENERATED_STEM_ENDS):  ->  if PurePosixPath(name).stem.endswith(GENERATED_STEM_ENDS):",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "49/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F30",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 108,
+  "change": "if any(d in SKIP_DIRS or LOCALE_DIR_RE.match(d) for d in p.parts[:-1]):\n        return None\n    if name.endswith  ->  if any(d in SKIP_DIRS for d in p.parts[:-1]):\n        return None\n    if name.endswith",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F31",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 108,
+  "change": "if any(d in SKIP_DIRS or LOCALE_DIR_RE.match(d) for d in p.parts[:-1]):\n        return None\n    if name.endswith  ->  if any(LOCALE_DIR_RE.match(d) for d in p.parts[:-1]):\n        return None\n    if name.endswith",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "49/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F32",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 112,
+  "change": "root_manifest = len(p.parts) == 1 and name in MANIFESTS  ->  root_manifest = name in MANIFESTS",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F33",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 112,
+  "change": "root_manifest = len(p.parts) == 1 and name in MANIFESTS  ->  root_manifest = len(p.parts) <= 2 and name in MANIFESTS",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F34",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 107,
+  "change": "name = p.name.lower()\n    if any(d in SKIP_DIRS  ->  name = p.name\n    if any(d in SKIP_DIRS",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F35",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 113,
+  "change": "if p.suffix.lower() not in CODE_SUFFIXES and not root_manifest:  ->  if p.suffix not in CODE_SUFFIXES and not root_manifest:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F36",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 113,
+  "change": "if p.suffix.lower() not in CODE_SUFFIXES and not root_manifest:  ->  if p.suffix.lower() not in CODE_SUFFIXES:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "45/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F37",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 189,
+  "change": "max((len(run) for run in re.findall(r\"`+\", text)), default=0) + 1)  ->  max((len(run) for run in re.findall(r\"`+\", text)), default=0) + 0)",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F38",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 189,
+  "change": "\"`\" * max(3, max(  ->  \"`\" * max(2, max(",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F39",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 181,
+  "change": "for path, size, reason in ranked[:100]]  ->  for path, size, reason in ranked[:99]]",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F40",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 182,
+  "change": "if len(ranked) > 100:  ->  if len(ranked) >= 100:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F41",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 183,
+  "change": "sum(x[1] for x in ranked[100:]) / 1024  ->  sum(x[1] for x in ranked[99:]) / 1024",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F42",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 171,
+  "change": "if not candidates:\n        return lines +  ->  if False:\n        return lines +",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F43",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 179,
+  "change": "ranked = sorted(left_out, key=lambda x: (-x[1], x[0].lower()))  ->  ranked = sorted(left_out, key=lambda x: (x[1], x[0].lower()))",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "50/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F44",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 233,
+  "change": "if not files and not candidates:  ->  if not files or not candidates:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "45/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F45",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 233,
+  "change": "if not files and not candidates:  ->  if not files:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "48/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F46",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 233,
+  "change": "if not files and not candidates:  ->  if not candidates:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "50/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F47",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 271,
+  "change": "if not (files and len(files[0].parts) == 1 and files[0].name.lower().startswith(\"readme\")):  ->  if False:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "51/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F48",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 271,
+  "change": "if not (files and len(files[0].parts) == 1 and files[0].name.lower().startswith(\"readme\")):  ->  if not (files and files[0].name.lower().startswith(\"readme\")):",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/79 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "F49",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 265,
+  "change": "f\"code_files: {len(code)}\"  ->  f\"code_files: {len(texts)}\"",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "50/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F50",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 266,
+  "change": "f\"code_kb: {code_kb:.1f}\"  ->  f\"code_kb: 0\"",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F51",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 265,
+  "change": "f\"files: {len(texts)}\", f\"code_files  ->  f\"files: {len(texts) + len(code)}\", f\"code_files",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "51/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F52",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 275,
+  "change": "if code:\n        body += [\"\", \"Code files, in the order below:\"  ->  if False:\n        body += [\"\", \"Code files, in the order below:\"",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "11/20 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F53",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 282,
+  "change": "fence = fence_for(text)  ->  fence = \"```\"",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F54",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 283,
+  "change": "body += [\"\", f\"## Code: {path}\"  ->  body += [\"\", f\"## File: {path}\"",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "44/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F55",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 294,
+  "change": "print_tier_rubric()\n    return 0  ->  return 0",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "8/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F56",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 294,
+  "change": "print_tier_rubric()\n    return 0  ->  return 0 || files that matter.\",\n              file=sys.stderr)\n        return 4  ->  files that matter.\",\n              file=sys.stderr)\n        print_tier_rubric()\n        return 4",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "7/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F57",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 294,
+  "change": "print_tier_rubric()\n    return 0  ->  return 0 || print(f\"ERROR: git clone failed: {c.stderr.strip()[-400:]}\", file=sys.stderr)\n            return 3  ->  print(f\"ERROR: git clone failed: {c.stderr.strip()[-400:]}\", file=sys.stderr)\n            print_tier_rubric()\n            return 3",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "7/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F58",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 294,
+  "change": "print_tier_rubric()\n    return 0  ->  return 0 || print(f\"Saved raw: {raw_path}  ->  print_tier_rubric()\n    print(f\"Saved raw: {raw_path}",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "11/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F60",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 294,
+  "change": "print_tier_rubric()\n    return 0  ->  return 0 || and no code files\",\n                  file=sys.stderr)\n            return 2  ->  and no code files\",\n                  file=sys.stderr)\n            print_tier_rubric()\n            return 2",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "8/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F61",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 294,
+  "change": "print_tier_rubric()\n    return 0  ->  print_tier_rubric()\n    return 1",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "38/53 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "F62",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 160,
+  "change": "used += len(data)  ->  used += len(text)",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "78/80 passed",
+  "killed": true,
+  "run": 3
+ },
+ {
+  "id": "M0",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 47,
+  "change": "\"node_modules\", \"vendor\",  ->  \"vendor\",",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo"
+  ],
+  "killed_by": "fetch_repo",
+  "last_line": "26/27 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "P1",
+  "file": "scripts/wiki-promote.py",
+  "line": 381,
+  "change": "if \"unsure\" in meta and not isinstance(state, dict):  ->  if False:",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "26/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P2",
+  "file": "scripts/wiki-promote.py",
+  "line": 386,
+  "change": "and not (isinstance(yes, str) and yes.strip()) else None)  ->  and not yes else None)",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "27/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P3",
+  "file": "scripts/wiki-promote.py",
+  "line": 386,
+  "change": "and not (isinstance(yes, str) and yes.strip()) else None)  ->  and yes is None else None)",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "27/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P4",
+  "file": "scripts/wiki-promote.py",
+  "line": 386,
+  "change": "and not (isinstance(yes, str) and yes.strip()) else None)  ->  and not (isinstance(yes, str)) else None)",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P5",
+  "file": "scripts/wiki-promote.py",
+  "line": 385,
+  "change": "str(state.get(\"reason\") or \"no reason given\")  ->  str(state.get(\"reason\") or \"\")",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "32/34 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "P6",
+  "file": "scripts/wiki-promote.py",
+  "line": 746,
+  "change": "if unsure:\n                _info(f\"NOTE unsure:  ->  if False:\n                _info(f\"NOTE unsure:",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P7",
+  "file": "scripts/wiki-promote.py",
+  "line": 746,
+  "change": "if unsure:\n                _info(f\"NOTE unsure:  ->  if unsure:\n                problems += 1\n                _info(f\"NOTE unsure:",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P8",
+  "file": "scripts/wiki-promote.py",
+  "line": 781,
+  "change": "if unsure and not (args.review and not args.auto):  ->  if False:",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "24/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P9",
+  "file": "scripts/wiki-promote.py",
+  "line": 781,
+  "change": "if unsure and not (args.review and not args.auto):  ->  if unsure:",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "27/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P10",
+  "file": "scripts/wiki-promote.py",
+  "line": 781,
+  "change": "if unsure and not (args.review and not args.auto):  ->  if unsure and args.auto:",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "equivalent: with no --auto and no --review the script sets --review, and --check and --reject-all return or continue earlier, so `not (review and not auto)` equals `auto` for every reachable run"
+ },
+ {
+  "id": "P11",
+  "file": "scripts/wiki-promote.py",
+  "line": 783,
+  "change": "--unsure-yes {md_path.stem}\")\n            held.append  ->  --unsure-yes\")\n            held.append",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P12",
+  "file": "scripts/wiki-promote.py",
+  "line": 784,
+  "change": "held.append({\"slug\": md_path.stem, \"problem\": problem})\n            _err(f\"HELD      {md_path.name}: {problem} — not promoted\")\n            continue\n\n        decision = \"p\"  ->  _err(f\"HELD      {md_path.name}: {problem} — not promoted\")\n            continue\n\n        decision = \"p\"",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "24/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P13",
+  "file": "scripts/wiki-promote.py",
+  "line": 795,
+  "change": "if unsure:\n                print(f\"  Unsure: {unsure}\")  ->  if False:\n                print(f\"  Unsure: {unsure}\")",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "28/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P14",
+  "file": "scripts/wiki-promote.py",
+  "line": 816,
+  "change": "elif unsure and not choice.startswith(\"p\"):\n                decision = \"s\"  ->  elif False:\n                decision = \"s\"",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "28/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P15",
+  "file": "scripts/wiki-promote.py",
+  "line": 822,
+  "change": "if unsure and not args.dry_run:\n                _write_unsure_yes  ->  if False:\n                _write_unsure_yes",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "dead write, unobservable: promote_entry deletes the sidecar right after _write_unsure_yes writes yes_at into it (the implement log's fix round 1 says the same); a design question, not a test gap"
+ },
+ {
+  "id": "P16",
+  "file": "scripts/wiki-promote.py",
+  "line": 822,
+  "change": "if unsure and not args.dry_run:\n                _write_unsure_yes  ->  if unsure:\n                _write_unsure_yes",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "33/34 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "P17",
+  "file": "scripts/wiki-promote.py",
+  "line": 404,
+  "change": "meta[\"unsure\"][\"yes_at\"] = now_stamp()  ->  meta[\"unsure\"][\"yes_at\"] = None",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "28/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P18",
+  "file": "scripts/wiki-promote.py",
+  "line": 404,
+  "change": "meta[\"unsure\"][\"yes_at\"] = now_stamp()\n        atomic_write_text(sidecar, json.dumps(meta, indent=2, ensure_ascii=False))  ->  meta[\"unsure\"][\"yes_at\"] = now_stamp()",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "28/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P19",
+  "file": "scripts/wiki-promote.py",
+  "line": 412,
+  "change": "if md_path.stem != slug:\n            continue  ->  if md_path.stem == slug:\n            continue",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "28/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P20",
+  "file": "scripts/wiki-promote.py",
+  "line": 415,
+  "change": "if not isinstance(meta.get(\"unsure\"), dict):\n            break  ->  if False:\n            break",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P21",
+  "file": "scripts/wiki-promote.py",
+  "line": 420,
+  "change": "_err(f\"--unsure-yes {slug}: no staged entry of that name carries an unsure state\")\n    return 2  ->  _err(f\"--unsure-yes {slug}: no staged entry of that name carries an unsure state\")\n    return 0",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "28/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P22",
+  "file": "scripts/wiki-promote.py",
+  "line": 714,
+  "change": "if args.unsure_yes:\n        return _record_unsure_yes(vault, args.unsure_yes)  ->  if False:\n        return _record_unsure_yes(vault, args.unsure_yes)",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "26/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P23",
+  "file": "scripts/wiki-promote.py",
+  "line": 418,
+  "change": "_ok(f\"{slug}: the yes is recorded; promote it with --slug {slug}\")\n        return 0  ->  _ok(f\"{slug}: the yes is recorded; promote it with --slug {slug}\")\n        return 1",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P24",
+  "file": "scripts/wiki-promote.py",
+  "line": 572,
+  "change": "_trim_promoted_raw(target_path, meta, vault)\n    else:  ->  pass\n    else:",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "16/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P25",
+  "file": "scripts/wiki-promote.py",
+  "line": 572,
+  "change": "_trim_promoted_raw(target_path, meta, vault)\n    else:\n        result[\"moved\"] = True  # would have moved  ->  else:\n        _trim_promoted_raw(md_path, meta, vault)\n        result[\"moved\"] = True  # would have moved",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "15/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P26",
+  "file": "scripts/wiki-promote.py",
+  "line": 501,
+  "change": "list(meta.get(\"keep_raw_files\") or [])  ->  []",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "17/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P27",
+  "file": "scripts/wiki-promote.py",
+  "line": 491,
+  "change": "topic_root = vault.parent if vault.name == \"wiki\" else vault\n    try:\n        text = entry.read_text  ->  topic_root = vault\n    try:\n        text = entry.read_text",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "16/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P28",
+  "file": "scripts/wiki-promote.py",
+  "line": 499,
+  "change": ".get(\"type\") or \"\").strip() != \"github-repo\":\n            return\n        got = trim_repo_raw  ->  .get(\"type\") or \"\").strip() == \"github-repo\":\n            return\n        got = trim_repo_raw",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "16/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P29",
+  "file": "scripts/wiki-promote.py",
+  "line": 504,
+  "change": "except (OSError, ValueError) as e:\n        _warn(f\"{entry.name}: the raw was not trimmed  ->  except OSError as e:\n        _warn(f\"{entry.name}: the raw was not trimmed",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "16/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P30",
+  "file": "scripts/wiki-promote.py",
+  "line": 499,
+  "change": "if not raw.is_file() or str(split_frontmatter(raw.read_text(encoding=\"utf-8\"))[0].get(\"type\") or \"\").strip() != \"github-repo\":\n            return  ->  if not raw.is_file():\n            return",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "22/23 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "P31",
+  "file": "scripts/wiki-promote.py",
+  "line": 501,
+  "change": "got = trim_repo_raw(raw, text, list(meta.get(\"keep_raw_files\") or []), entry)  ->  got = trim_repo_raw(raw, text, list(meta.get(\"keep_raw_files\") or []), raw)",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "17/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "P32",
+  "file": "scripts/wiki-promote.py",
+  "line": 382,
+  "change": "return meta, \"malformed unsure in sidecar\", None  ->  return meta, \"malformed unsure in sidecar\", \"x\"",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "equivalent: a malformed unsure comes back with a problem string, and main() reads the problem before the unsure value"
+ },
+ {
+  "id": "R1",
+  "file": "scripts/_repo_raw.py",
+  "line": 70,
+  "change": "if str(fm.get(\"type\") or \"\").strip() != \"github-repo\":  ->  if str(fm.get(\"type\") or \"\").strip() == \"github-repo\":",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "4/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R2",
+  "file": "scripts/_repo_raw.py",
+  "line": 70,
+  "change": "if str(fm.get(\"type\") or \"\").strip() != \"github-repo\":  ->  if False:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R3",
+  "file": "scripts/_repo_raw.py",
+  "line": 73,
+  "change": "if fm.get(\"trimmed\"):  ->  if False:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R4",
+  "file": "scripts/_repo_raw.py",
+  "line": 80,
+  "change": "if raw_dir.name != \"raw\":  ->  if False:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R5",
+  "file": "scripts/_repo_raw.py",
+  "line": 85,
+  "change": "if me not in {c.resolve() for c in citers}:  ->  if False:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "19/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R6",
+  "file": "scripts/_repo_raw.py",
+  "line": 89,
+  "change": "if others:  ->  if False:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R7",
+  "file": "scripts/_repo_raw.py",
+  "line": 88,
+  "change": "others = [c for c in citers if c.resolve() != me]  ->  others = [c for c in citers if c.resolve() == me]",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "9/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R8",
+  "file": "scripts/_repo_raw.py",
+  "line": 97,
+  "change": "if unknown:  ->  if False:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R9",
+  "file": "scripts/_repo_raw.py",
+  "line": 108,
+  "change": "is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")  ->  is_readme = i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 3
+ },
+ {
+  "id": "R10",
+  "file": "scripts/_repo_raw.py",
+  "line": 108,
+  "change": "is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")  ->  is_readme = kind == \"File\" and \"/\" not in path and path.lower().startswith(\"readme\")",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "R11",
+  "file": "scripts/_repo_raw.py",
+  "line": 108,
+  "change": "is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")  ->  is_readme = kind == \"File\" and i == 0 and path.lower().startswith(\"readme\")",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 3
+ },
+ {
+  "id": "R12",
+  "file": "scripts/_repo_raw.py",
+  "line": 108,
+  "change": "is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")  ->  is_readme = kind == \"File\" and i == 0 and \"/\" not in path",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 3
+ },
+ {
+  "id": "R13",
+  "file": "scripts/_repo_raw.py",
+  "line": 108,
+  "change": "is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")  ->  is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.startswith(\"readme\")",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "14/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R14",
+  "file": "scripts/_repo_raw.py",
+  "line": 109,
+  "change": "wanted = is_readme or path in keep or (kind == \"File\" and (  ->  wanted = is_readme or False or (kind == \"File\" and (",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "18/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R15",
+  "file": "scripts/_repo_raw.py",
+  "line": 109,
+  "change": "wanted = is_readme or path in keep or (kind == \"File\" and (  ->  wanted = is_readme or path in keep or (True and (",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "15/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R16",
+  "file": "scripts/_repo_raw.py",
+  "line": 110,
+  "change": "_names_path(entry_text, path) or any(key in raw_key(section) for key in keys)))  ->  False or any(key in raw_key(section) for key in keys)))",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "16/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R17",
+  "file": "scripts/_repo_raw.py",
+  "line": 110,
+  "change": "_names_path(entry_text, path) or any(key in raw_key(section) for key in keys)))  ->  _names_path(entry_text, path) or False))",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "19/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R18",
+  "file": "scripts/_repo_raw.py",
+  "line": 110,
+  "change": "any(key in raw_key(section) for key in keys)))  ->  any(key in section for key in keys)))",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "19/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R19",
+  "file": "scripts/_repo_raw.py",
+  "line": 110,
+  "change": "_names_path(entry_text, path) or any(key in raw_key(section) for key in keys)))  ->  _names_path(entry_text, path) and any(key in raw_key(section) for key in keys)))",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "14/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R20",
+  "file": "scripts/_repo_raw.py",
+  "line": 109,
+  "change": "wanted = is_readme or path in keep or  ->  wanted = is_readme and path in keep or",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "14/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R21",
+  "file": "scripts/_repo_raw.py",
+  "line": 59,
+  "change": "(?<![{PATH_CHARS}])  ->  ",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R22",
+  "file": "scripts/_repo_raw.py",
+  "line": 59,
+  "change": "(?![A-Za-z0-9_/-]|\\.[A-Za-z0-9_/-])  ->  ",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "R23",
+  "file": "scripts/_repo_raw.py",
+  "line": 59,
+  "change": "(?![A-Za-z0-9_/-]|\\.[A-Za-z0-9_/-])  ->  (?![A-Za-z0-9_/-])",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "R24",
+  "file": "scripts/_repo_raw.py",
+  "line": 23,
+  "change": "PATH_CHARS = r\"A-Za-z0-9_./-\"  ->  PATH_CHARS = r\"A-Za-z0-9_.-\"",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R25",
+  "file": "scripts/_repo_raw.py",
+  "line": 59,
+  "change": "{re.escape(path)}  ->  {path}",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "R26",
+  "file": "scripts/_repo_raw.py",
+  "line": 59,
+  "change": "(?![A-Za-z0-9_/-]|\\.[A-Za-z0-9_/-])  ->  (?![A-Za-z0-9_-]|\\.[A-Za-z0-9_/-])",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "equivalent in practice: the lookahead after a path never meets a slash, since a section's path is a file"
+ },
+ {
+  "id": "R27",
+  "file": "scripts/_repo_raw.py",
+  "line": 115,
+  "change": "urllib.parse.quote(path, safe='/')  ->  path",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R28",
+  "file": "scripts/_repo_raw.py",
+  "line": 115,
+  "change": "urllib.parse.quote(path, safe='/')  ->  urllib.parse.quote(path, safe='')",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R29",
+  "file": "scripts/_repo_raw.py",
+  "line": 120,
+  "change": "kept_files: {kept}\\n\"  ->  kept_files: {len(not_kept)}\\n\"",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R30",
+  "file": "scripts/_repo_raw.py",
+  "line": 120,
+  "change": "stamp = f\"trimmed: {now_stamp()}  ->  stamp = f\"trim: {now_stamp()}",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "19/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R31",
+  "file": "scripts/_repo_raw.py",
+  "line": 118,
+  "change": "if not_kept:\n        new_body +=  ->  if True:\n        new_body +=",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "R32",
+  "file": "scripts/_repo_raw.py",
+  "line": 119,
+  "change": "## Not kept (permanent links at {commit[:12]})  ->  ## Not kept (permanent links at {commit})",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R33",
+  "file": "scripts/_repo_raw.py",
+  "line": 44,
+  "change": "found.append((kind, path, at + 1))  ->  found.append((kind, path, at))",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "equivalent: the offset moves the one newline between two neighbouring sections from the tail of one to the head of the next, so the kept text is the same for every choice of kept sections"
+ },
+ {
+  "id": "R34",
+  "file": "scripts/_repo_raw.py",
+  "line": 41,
+  "change": "at = body.find(heading, pos)  ->  at = body.find(heading)",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "REAL LIMITATION of the shipped code, not a test gap: with a README that holds the exact heading line of a later listed file, the real code mis-splits the same way (a test for it is red on the real code, so none is added; reported, not fixed)"
+ },
+ {
+  "id": "R35",
+  "file": "scripts/_repo_raw.py",
+  "line": 124,
+  "change": "return kept, len(not_kept)  ->  return kept, kept",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "17/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R36",
+  "file": "scripts/_repo_raw.py",
+  "line": 83,
+  "change": "citing_entries(raw_dir.parent).get(raw.name.rsplit(\".\", 1)[0], [])  ->  citing_entries(raw_dir.parent).get(raw.name, [])",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "8/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R37",
+  "file": "scripts/_repo_raw.py",
+  "line": 45,
+  "change": "pos = at + len(heading)  ->  pos = at",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "equivalent: the next listed heading can never be found inside the previous heading's own text"
+ },
+ {
+  "id": "R38",
+  "file": "scripts/_repo_raw.py",
+  "line": 96,
+  "change": "unknown = sorted(set(keep) - {path for _k, path, _s, _e in sections})  ->  unknown = []",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R39",
+  "file": "scripts/_repo_raw.py",
+  "line": 103,
+  "change": "[body[:sections[0][2]]] if sections else [body]  ->  [body]",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "14/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R40",
+  "file": "scripts/_repo_raw.py",
+  "line": 115,
+  "change": "{urllib.parse.quote(path, safe='/')}  ->  {urllib.parse.quote(path, safe='/')}/",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "20/21 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "R41",
+  "file": "scripts/_repo_raw.py",
+  "line": 110,
+  "change": "for key in keys)))  ->  for key in keys[:1])))",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "S1",
+  "file": "scripts/_source_identity.py",
+  "line": 51,
+  "change": "NOT_REPO_OWNERS = {\"orgs\", \"settings\",  ->  NOT_REPO_OWNERS = {\"settings\",",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "47/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "S2",
+  "file": "scripts/_source_identity.py",
+  "line": 52,
+  "change": "r\"^/([^/\\s]+)/([^/\\s]+?)(?:\\.git)?/?$\"  ->  r\"^/([^/\\s]+)/([^/\\s]+?)/?$\"",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "47/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "S3",
+  "file": "scripts/_source_identity.py",
+  "line": 52,
+  "change": "r\"^/([^/\\s]+)/([^/\\s]+?)(?:\\.git)?/?$\"  ->  r\"^/([^/\\s]+)/([^/\\s]+?)(?:\\.git)?$\"",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "45/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "S4",
+  "file": "scripts/_source_identity.py",
+  "line": 67,
+  "change": "or m.group(1) in NOT_REPO_OWNERS:  ->  or m.group(2) in NOT_REPO_OWNERS:",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "46/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "S5",
+  "file": "scripts/_source_identity.py",
+  "line": 64,
+  "change": "if parts.scheme.lower() not in (\"http\", \"https\") or host != \"github.com\":  ->  if parts.scheme.lower() not in (\"http\", \"https\") or parts.hostname != \"github.com\":",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "43/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "S6",
+  "file": "scripts/_source_identity.py",
+  "line": 69,
+  "change": "return m.group(1), m.group(2)  ->  return m.group(2), m.group(1)",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "43/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "S7",
+  "file": "scripts/_source_identity.py",
+  "line": 64,
+  "change": "if parts.scheme.lower() not in (\"http\", \"https\") or host != \"github.com\":  ->  if host != \"github.com\":",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "51/53 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "S8",
+  "file": "scripts/_source_identity.py",
+  "line": 67,
+  "change": "if not m or m.group(1) in NOT_REPO_OWNERS:  ->  if not m:",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "46/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "S9",
+  "file": "scripts/_source_identity.py",
+  "line": 52,
+  "change": "GITHUB_REPO_PATH = re.compile(r\"^/([^/\\s]+)/  ->  GITHUB_REPO_PATH = re.compile(r\"^/([^/\\s]+)(?:/tree/x)?/",
+  "test_files_run": [
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "vacuous mutant (an optional literal group that matches no real link): equivalent; the real owner-pattern mutant is S10, killed"
+ },
+ {
+  "id": "S10",
+  "file": "scripts/_source_identity.py",
+  "line": 52,
+  "change": "GITHUB_REPO_PATH = re.compile(r\"^/([^/\\s]+)/  ->  GITHUB_REPO_PATH = re.compile(r\"^/([^\\s]+)/",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "48/53 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "T1",
+  "file": "scripts/_tier_rubric.py",
+  "line": 23,
+  "change": "(?=^### review cadence)  ->  (?=^### zzz cadence)",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "9/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "T2",
+  "file": "scripts/_tier_rubric.py",
+  "line": 35,
+  "change": "print(f\"tier rubric: not found ({where});  ->  print(f\"tier rubric: missing ({where});",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "11/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "T3",
+  "file": "scripts/_tier_rubric.py",
+  "line": 39,
+  "change": "print(\"--- end of tier rubric ---\")  ->  print(\"\")",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "11/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "T4",
+  "file": "scripts/_tier_rubric.py",
+  "line": 25,
+  "change": "return m.group(0).rstrip(), spec.as_posix()  ->  return m.group(0).rstrip(), ''",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "11/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "T5",
+  "file": "scripts/_tier_rubric.py",
+  "line": 38,
+  "change": "print(text)  ->  ",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "11/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "T6",
+  "file": "scripts/_tier_rubric.py",
+  "line": 18,
+  "change": "places = [toolset_location()[0] / TOOLSET_FRAMEWORK_DOCS / SPEC_NAME,\n              Path(__file__).resolve().parent.parent / \"framework-docs\" / SPEC_NAME]  ->  places = [Path(__file__).resolve().parent.parent / \"framework-docs\" / SPEC_NAME,\n              toolset_location()[0] / TOOLSET_FRAMEWORK_DOCS / SPEC_NAME]",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric"
+  ],
+  "killed_by": "fetch_repo_rubric",
+  "last_line": "11/12 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U1",
+  "file": "scripts/wiki-update.py",
+  "line": 1010,
+  "change": "if is_url and not skip_raw_copy and github_repo_url(source):  ->  if False:",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "36/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U2",
+  "file": "scripts/wiki-update.py",
+  "line": 1010,
+  "change": "if is_url and not skip_raw_copy and github_repo_url(source):  ->  if not skip_raw_copy and github_repo_url(source):",
+  "test_files_run": [
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "equivalent: github_repo_url() already answers None for a source that is not an http(s) link, so is_url adds nothing"
+ },
+ {
+  "id": "U3",
+  "file": "scripts/wiki-update.py",
+  "line": 1010,
+  "change": "if is_url and not skip_raw_copy and github_repo_url(source):  ->  if is_url and github_repo_url(source):",
+  "test_files_run": [
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "unspecified edge, untested: --no-raw with a bare repo URL as --source (the guard mirrors the arXiv refusal's `not skip_raw_copy`); nothing in the plan says what that route should do"
+ },
+ {
+  "id": "U4",
+  "file": "scripts/wiki-update.py",
+  "line": 1010,
+  "change": "if is_url and not skip_raw_copy and github_repo_url(source):\n        print(repo_fetcher_hint(topic, source), file=sys.stderr)\n        return 2  ->   || try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source  ->  if is_url and not skip_raw_copy and github_repo_url(source):\n        print(repo_fetcher_hint(topic, source), file=sys.stderr)\n        return 2\n    try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "47/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U5",
+  "file": "scripts/wiki-update.py",
+  "line": 1014,
+  "change": "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):  ->  if False:",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "42/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U6",
+  "file": "scripts/wiki-update.py",
+  "line": 1014,
+  "change": "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):  ->  if not raw_path_override and not no_raw and github_repo_url(source_url_override):",
+  "test_files_run": [
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "unspecified edge, untested: a URL --source (a page) with a bare repo --source-url and no raw-path (the plan's refusal is for a local summary)"
+ },
+ {
+  "id": "U7",
+  "file": "scripts/wiki-update.py",
+  "line": 1014,
+  "change": "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):  ->  if not is_url and not no_raw and github_repo_url(source_url_override):",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "46/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U8",
+  "file": "scripts/wiki-update.py",
+  "line": 1014,
+  "change": "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):  ->  if not is_url and not raw_path_override and github_repo_url(source_url_override):",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "U9",
+  "file": "scripts/wiki-update.py",
+  "line": 1085,
+  "change": "if raw_path_override and final_raw_path and github_repo_url(source_url_override):  ->  if False:",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "46/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U10",
+  "file": "scripts/wiki-update.py",
+  "line": 1085,
+  "change": "if raw_path_override and final_raw_path and github_repo_url(source_url_override):  ->  if final_raw_path and github_repo_url(source_url_override):",
+  "test_files_run": [
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "unspecified edge, untested: same route as U6, a URL --source with a repo --source-url and a raw it fetched itself"
+ },
+ {
+  "id": "U11",
+  "file": "scripts/wiki-update.py",
+  "line": 1085,
+  "change": "if raw_path_override and final_raw_path and github_repo_url(source_url_override):  ->  if raw_path_override and github_repo_url(source_url_override):",
+  "test_files_run": [
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 2,
+  "explanation": "contradictory flags, untested: --no-raw together with --raw-path (no_raw wins and final_raw_path is None); the mutant would crash there"
+ },
+ {
+  "id": "U12",
+  "file": "scripts/wiki-update.py",
+  "line": 1086,
+  "change": "if not is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint  ->  if is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "44/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U13",
+  "file": "scripts/wiki-update.py",
+  "line": 1086,
+  "change": "if not is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint  ->  if False:\n            print(repo_fetcher_hint",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "46/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U14",
+  "file": "scripts/wiki-update.py",
+  "line": 918,
+  "change": ".get(\"type\") or \"\").strip() == \"github-repo\"\n\n\ndef trim_filed_raw  ->  .get(\"type\") or \"\").strip() != \"github-repo\"\n\n\ndef trim_filed_raw",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "44/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U15",
+  "file": "scripts/wiki-update.py",
+  "line": 916,
+  "change": "if not p.is_file():\n        return False\n    return str(split_frontmatter  ->  if not p.is_file():\n        return True\n    return str(split_frontmatter",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "52/53 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "U16",
+  "file": "scripts/wiki-update.py",
+  "line": 1099,
+  "change": "bad = [k for k in keep_raw_files if k not in held]  ->  bad = [k for k in keep_raw_files if k in held]",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "4/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U17",
+  "file": "scripts/wiki-update.py",
+  "line": 1102,
+  "change": "Nothing was written.\", file=sys.stderr)\n            return 1  ->  Nothing was written.\", file=sys.stderr)\n            return 0",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "16/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U18",
+  "file": "scripts/wiki-update.py",
+  "line": 1174,
+  "change": "if not staged and final_raw_path:\n        trim_filed_raw  ->  if final_raw_path:\n        trim_filed_raw",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "16/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U19",
+  "file": "scripts/wiki-update.py",
+  "line": 1174,
+  "change": "if not staged and final_raw_path:\n        trim_filed_raw  ->  if staged and final_raw_path:\n        trim_filed_raw",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "14/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U20",
+  "file": "scripts/wiki-update.py",
+  "line": 923,
+  "change": "if not is_github_repo_raw(raw_path):\n        return\n    try:\n        got = trim_repo_raw  ->  try:\n        got = trim_repo_raw",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "22/23 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "U21",
+  "file": "scripts/wiki-update.py",
+  "line": 927,
+  "change": "except (OSError, ValueError) as e:\n        print(f\"  Warning: the raw was not trimmed  ->  except OSError as e:\n        print(f\"  Warning: the raw was not trimmed",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "21/23 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "U22",
+  "file": "scripts/wiki-update.py",
+  "line": 1256,
+  "change": "if keep_raw_files:\n            meta[\"keep_raw_files\"] = list(keep_raw_files)  ->  if False:\n            meta[\"keep_raw_files\"] = list(keep_raw_files)",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "16/18 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U23",
+  "file": "scripts/wiki-update.py",
+  "line": 1258,
+  "change": "if unsure is not None:\n            meta[\"unsure\"]  ->  if False:\n            meta[\"unsure\"]",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "20/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U24",
+  "file": "scripts/wiki-update.py",
+  "line": 1259,
+  "change": "\"yes_at\": None}  ->  \"yes_at\": \"x\"}",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "21/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U25",
+  "file": "scripts/wiki-update.py",
+  "line": 1259,
+  "change": "\"reason\": unsure.strip()  ->  \"reason\": unsure",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "33/34 passed",
+  "killed": true,
+  "run": 2
+ },
+ {
+  "id": "U26",
+  "file": "scripts/wiki-update.py",
+  "line": 1424,
+  "change": "if not args.unsure.strip():  ->  if not args.unsure:",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U27",
+  "file": "scripts/wiki-update.py",
+  "line": 1426,
+  "change": "if args.direct:\n            parser.error(\"--unsure and --direct  ->  if False:\n            parser.error(\"--unsure and --direct",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U28",
+  "file": "scripts/wiki-update.py",
+  "line": 1428,
+  "change": "if args.fetch_only:\n            parser.error(\"--unsure and --fetch-only  ->  if False:\n            parser.error(\"--unsure and --fetch-only",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "29/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U29",
+  "file": "scripts/wiki-update.py",
+  "line": 1454,
+  "change": "args.staged = True\n            print(\"promote_mode=staged (--unsure  ->  print(\"promote_mode=staged (--unsure",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "15/28 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U30",
+  "file": "scripts/wiki-update.py",
+  "line": 1452,
+  "change": "if args.unsure is not None:\n            # a repo the writer  ->  if False:\n            # a repo the writer",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "14/28 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U31",
+  "file": "scripts/wiki-update.py",
+  "line": 936,
+  "change": "wiki-fetch-repo.py --topic {topic} --url {url} --ingested-by <who>  ->  wiki-fetch-repo.py --url {url} --ingested-by <who>",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "40/48 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U32",
+  "file": "scripts/wiki-update.py",
+  "line": 1423,
+  "change": "if args.unsure is not None:\n        if not args.unsure.strip():  ->  if False:\n        if not args.unsure.strip():",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "26/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U33",
+  "file": "scripts/wiki-update.py",
+  "line": 1484,
+  "change": "unsure=args.unsure,  ->  unsure=None,",
+  "test_files_run": [
+   "unsure_hold"
+  ],
+  "killed_by": "unsure_hold",
+  "last_line": "20/30 passed",
+  "killed": true,
+  "run": 1
+ },
+ {
+  "id": "U34",
+  "file": "scripts/wiki-update.py",
+  "line": 1483,
+  "change": "keep_raw_files=args.keep_raw_file,  ->  keep_raw_files=None,",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "10/18 passed",
+  "killed": true,
+  "run": 1
+ }
+]

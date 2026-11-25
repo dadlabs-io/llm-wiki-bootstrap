@@ -2176,5 +2176,447 @@
       "reason": "guards the failure exits (3 clone, 4 prose cap) against a rubric printed on them; the behaviour is absent before the code so it cannot fail first; bite shown by moving the print above the exit-4 return, which fails it",
       "date": "2026-11-25"
     }
+  },
+  {
+    "file": "tests/scripts/test_quote_pieces.py",
+    "test_name": "quote_pieces_skips_a_piece_whose_words_are_mostly_fillers",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b958584ec4bdf82193956b967e135a41990c7de12c10cb490f88cc8dae89f823",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant E4 (fillers counted as words), killed by this file (10/11 passed), hand-mutation-result.json",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_ties_in_tier_plus_size_come_in_case_insensitive_path_order",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5959f6e8b1778a34637116b892a36f6c497c0a13266c929df47d7e3641d23fd2",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F3, F4, F5 (tie-break dropped, reversed, case-sensitive), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_deeper_than_two_levels_comes_after_shallow_code_whatever_its_size",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "581eeb2d42d6ff2e78796f0d5f6f94af8f67e12f8176c38659ee713c30805bfa",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F9, F10 (depth line, tier of deeper files), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "max_code_kb_zero_takes_every_candidate_whole_with_no_cap",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fd4428d8f891e33a8b82326fd885d916dc348fecd75a00cb87a86c36c647993d",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F17, F18 (cap 0 read as a 1-byte cap or as 'everything over'), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_file_that_is_not_utf8_without_a_nul_byte_is_left_out_as_binary",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "98285d6dd0241fbddc2a3e3b9d8a7e32141e3cf774bbe1a1bd8ca6b777b198f5",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F16 (lenient decode), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_cap_counts_the_bytes_of_a_file_not_its_characters",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b5cefce848255e80cfe986027ac0d964d7b65b93af46ac2a2e9a9e411b32581f",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F20, F62 (characters counted for code_kb and for the cap), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_filter_leaves_out_generated_grpc_stubs",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "44124b14b90d7bb6500bae2fda708fccdb49cae4f90f85f160ab4c94035eddec",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F26 (_pb2_grpc marker dropped), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_filter_leaves_out_code_under_a_language_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a713a7371b79aba7e16ebb648070aba74751a4b8f6a021b42cf8b46d03d6eeec",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F30 (language folder check dropped from the code rule), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "manifest_below_the_root_is_not_code",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6d5499dc20dbf1e0e3090ce0786909cb7c5727278b583405c460295178f150a8",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F32, F33 (manifest depth rule), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "manifest_names_match_in_any_letter_case",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b84e5dee59d51ed533a7a6a99bd7d5af2456e92e5a08b4f78f0f371466533b0d",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F34 (manifest name not lower-cased), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_suffixes_match_in_any_letter_case",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "46e5b2f5b134054b7ac7a0bf6a81cf61ce99d6ef329392ae2f41a8bb1e294097",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F35 (suffix not lower-cased), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "left_out_list_of_exactly_100_files_has_no_further_count_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bd24df4956ac168752d1d7700227febdc6e094e98375fdbafa9cf2a9e9de7a11",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F40 (> 100 turned into >= 100), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "repo_with_only_a_nested_readme_says_there_is_no_readme",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f8647e7b141bf969db0853449cfcc2242ce3faa55ad64946f6956bcba6e2fb36",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F48 (README line without the root-folder check), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_does_not_treat_a_code_section_named_readme_as_the_readme",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a66683eea3b376472330187225b1c85c1e9527e057c925b5dec409d20866fe8f",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) R9 (README clause without the File kind), each killed by test_repo_raw.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_keeps_only_the_first_root_readme_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "693eed16683d7264b49147d56419d53c912e99e98400ba7aaf178c044b4de9bb",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) R10 (README clause without i == 0), each killed by test_repo_raw.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_links_a_first_doc_whose_folder_name_starts_with_readme",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0a294c5dd6903f5ea3fbc983d93b764381ebcdaeca8ac896079c11a58fcbbd4e",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) R11 (README clause without the root-folder check), each killed by test_repo_raw.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_of_a_repo_with_no_readme_links_its_first_doc_when_the_entry_names_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8ae13f09ef9a0b6d99260dc2165246180a321773e8aec6119c7d7a56831b2bea",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) R12 (README clause without the name check), each killed by test_repo_raw.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_keeps_a_doc_whose_path_holds_a_plus_sign_when_the_entry_names_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e93b6f0a05e81d5674a2c65ec669e5bb26d2f70758b97a8e610bf6fa2f6a1f72",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) R25 (path not escaped in the pattern), each killed by test_repo_raw.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_does_not_name_a_doc_by_a_longer_path_that_starts_with_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "22fc2d09aab2cbc4999aa4a97270d0c061f95fbb93ed755ec6e677ee9fc065dd",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) R22, R23 (lookahead after the path dropped or without the full-stop clause), each killed by test_repo_raw.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_writes_no_not_kept_section_when_every_file_is_kept",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5789ebfcdac924a6c2fdb623a08d9fa1f037e94cc546623c00d3db7a95fec4d2",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) R31 (Not kept heading always written), each killed by test_repo_raw.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_keeps_the_docs_of_every_quote_of_the_entry_not_only_the_first",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "62a67c948240dd15c2b683c40058e2f19bed7f7f9843ae2586111eaf275b46c8",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) R41 (only the first quote piece used), each killed by test_repo_raw.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "direct_filing_of_a_non_repo_raw_prints_nothing_about_a_trim",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "86e19a931b41a9f0e5ff9555de46bc33b93245f22c71b0eda151aacde7ef0cda",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) U20 (repo-raw guard dropped before the trim call), each killed by test_repo_trim_wiring.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "direct_filing_of_a_repo_raw_with_a_missing_section_files_the_entry_warning_it_was_not_trimmed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ae1aebbb1c02c93fd44c6c8d6fb22f9a8c72cbbaafd00bc0c3825b904cd44df7",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) U21 (ValueError of the trim not caught), each killed by test_repo_trim_wiring.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "promotion_of_a_non_repo_raw_prints_nothing_about_a_trim",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9ab178df4ea3a584431d78171c293f6f62e61d2393809413beffba1de9f6e10e",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) P30 (type check dropped before the promotion's trim), each killed by test_repo_trim_wiring.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "auto_holds_an_unsure_entry_whose_reason_is_empty_or_missing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "28208bdb545be47f2e83565c2f807e323a69b850f1c64feea83b8982d0321927",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) P5 (an empty reason read as no doubt), each killed by test_unsure_hold.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "review_p_in_a_dry_run_leaves_the_unsure_entry_staged_with_yes_at_null",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "40a554dfb6c50e3250d87782228eb845312521f7087c81fde0ac3ee928a58c28",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) P16 (yes written in a dry run), each killed by test_unsure_hold.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "unsure_reason_is_stored_without_its_surrounding_whitespace",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c6fad0fe24ea67df25276fa474115da4a5c11726e73bb80af7c3260e7c4a7954",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) U25 (reason stored unstripped), each killed by test_unsure_hold.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "github_repo_url_gives_none_for_a_scheme_that_is_not_http",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9789980e3118743c53f534058c5f4b72b926a2694335a439100700ecf118d010",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) S7 (scheme check dropped), each killed by test_repo_url_stop.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "local_summary_filed_with_no_raw_for_a_bare_repo_link_is_not_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fab1f2bed90d173b97274816856a7b710966f91f9bcaee41ca2a5538ac75743d",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) U8 (--no-raw summary refused), each killed by test_repo_url_stop.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "raw_path_naming_a_missing_file_for_a_bare_repo_link_is_refused_naming_the_fetcher",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e49fdb62964f67638818a1ceb5ac07764e25b3f98d92d04e05dd41510f789480",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) U15 (a missing raw counted as a repo raw), each killed by test_repo_url_stop.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_pieces.py",
+    "test_name": "quote_pieces_key_leaves_out_a_markdown_link_target",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "78664c8881bc6f701f9e77e8037479f1895a8c93be116edebb184952f843eed3",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) E8 (link text not reduced to its words), each killed by test_quote_pieces.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_pieces.py",
+    "test_name": "quote_pieces_gives_nothing_for_a_quote_inside_the_backlinks_block",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a10baa810bc74b311845bed4556ff8234c66896418e8eb085bc781f577bd3deb",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) E14 (footer and backlinks block not stripped), each killed by test_quote_pieces.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_pieces.py",
+    "test_name": "check_quotes_finds_a_piece_in_a_transcription_written_with_an_entity",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fb87044ac58e2936ec5e03d100df54cb42a40e4bf437d663d9218ae75daba0c6",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) E9 (transcription not put through raw_key), each killed by test_quote_pieces.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_pieces.py",
+    "test_name": "check_quotes_searches_each_quote_block_from_the_start_of_the_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "25bfd1460e40056032b135a0d01526a9d4d5361b8767666615ef27bd69ba32ac",
+    "frozen_at_step": 15,
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) E11 (search position shared by every quote block), each killed by test_quote_pieces.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    }
   }
 ]

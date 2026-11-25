@@ -366,7 +366,178 @@ def clone_failure_exits_3_with_no_raw():
     check(f"{name}: no raw is written", not written, [w.name for w in written])
 
 
+# ── hand mutation pass (step 15): checks for lines the first tests left unpinned ──
+
+
+def code_ties_in_tier_plus_size_come_in_case_insensitive_path_order():
+    name = "code_ties_in_tier_plus_size_come_in_case_insensitive_path_order"
+    # git lists src/B.py before src/a.py (byte order); the rule orders equal tier and size by the lower-cased path
+    files = {"README.md": "# T\n", "src/B.py": sized("b = 1", "# END-OF-B", 60), "src/a.py": sized("a = 1", "# END-OF-A", 60),
+             "src/c.py": sized("c = 1", "# END-OF-C", 60)}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    at = [text.find(f"## Code: src/{n}.py\n") for n in ("a", "B", "c")]
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: a.py, then B.py, then c.py", all(x >= 0 for x in at) and at == sorted(at), at)
+
+
+def code_deeper_than_two_levels_comes_after_shallow_code_whatever_its_size():
+    name = "code_deeper_than_two_levels_comes_after_shallow_code_whatever_its_size"
+    files = {"README.md": "# T\n", "src/small.py": sized("s = 1", "# END-OF-SMALL", 50),
+             "src/pkg/mid.py": sized("m = 1", "# END-OF-MID", 500), "src/pkg/sub/deep.py": sized("d = 1", "# END-OF-DEEP", 2000)}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    # src/small.py is two levels deep (tier 2); the other two are deeper (tier 3), the larger first
+    at = [text.find(f"## Code: {rel}\n") for rel in ("src/small.py", "src/pkg/sub/deep.py", "src/pkg/mid.py")]
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: the shallow file first, then the deeper ones by size", all(x >= 0 for x in at) and at == sorted(at), at)
+
+
+def max_code_kb_zero_takes_every_candidate_whole_with_no_cap():
+    name = "max_code_kb_zero_takes_every_candidate_whole_with_no_cap"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), STEP1_FILES)
+        p = fetch(repo, vault, "--max-code-kb", "0")
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: the 3000-byte file is taken whole to its last line", "## Code: src/big.py\n" in text and "# END-OF-BIG" in text,
+          text[-300:])
+    check(f"{name}: all five code files are in the raw", "\ncode_files: 5\n" in text.split("\n---\n")[0], text.split("\n---\n")[0])
+
+
+def code_file_that_is_not_utf8_without_a_nul_byte_is_left_out_as_binary():
+    name = "code_file_that_is_not_utf8_without_a_nul_byte_is_left_out_as_binary"
+    files = {"README.md": "# T\n", "src/latin.py": b"caf\xe9 = 1\n# END-OF-LATIN\n", "src/ok.py": "ok = 1\n# END-OF-OK\n"}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: the Latin-1 file is not in the raw as code and is listed as binary",
+          "## Code: src/latin.py" not in text and "END-OF-LATIN" not in text and "- `src/latin.py` · 0.0 KB · binary" in text,
+          text[-400:])
+    check(f"{name}: the UTF-8 file beside it is taken", "## Code: src/ok.py\n" in text, text[-400:])
+
+
+def code_cap_counts_the_bytes_of_a_file_not_its_characters():
+    name = "code_cap_counts_the_bytes_of_a_file_not_its_characters"
+    # each file is 99 bytes (50 characters): 2 + 48 two-byte letters + a newline. A 0.15 KB cap is 153.6 bytes: the first
+    # fits (99), the second would make 198, over; counted in characters (50 + 99 = 149) it would fit
+    body = ("# " + "é" * 48 + "\n").encode("utf-8")
+    files = {"README.md": "# T\n", "src/a.py": body, "src/b.py": body}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault, "--max-code-kb", "0.15")
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: the first file is taken and the second is left out over the cap",
+          "## Code: src/a.py\n" in text and "## Code: src/b.py" not in text and "- `src/b.py` · 0.1 KB · over cap" in text, text[-400:])
+    check(f"{name}: code_kb: is the 99 bytes of the file taken, 0.1 KB, not its 50 characters",
+          "\ncode_kb: 0.1\n" in text.split("\n---\n")[0], text.split("\n---\n")[0])
+
+
+def code_filter_leaves_out_generated_grpc_stubs():
+    name = "code_filter_leaves_out_generated_grpc_stubs"
+    files = {"README.md": "# T\n", "src/x_pb2_grpc.py": "# END-OF-GRPC\n", "src/real.py": "real = 1\n# END-OF-REAL\n"}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: the gRPC stub is not code in the raw, the real file is",
+          "## Code: src/x_pb2_grpc.py" not in text and "END-OF-GRPC" not in text and "## Code: src/real.py\n" in text, text[-300:])
+
+
+def code_filter_leaves_out_code_under_a_language_folder():
+    name = "code_filter_leaves_out_code_under_a_language_folder"
+    files = {"README.md": "# T\n", "zh/tool.py": "# END-OF-ZH\n", "src/tool.py": "tool = 1\n# END-OF-TOOL\n"}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: zh/tool.py (a language folder) is out, src/tool.py is in",
+          "## Code: zh/tool.py" not in text and "END-OF-ZH" not in text and "## Code: src/tool.py\n" in text, text[-300:])
+
+
+def manifest_below_the_root_is_not_code():
+    name = "manifest_below_the_root_is_not_code"
+    files = {"README.md": "# T\n", "web/package.json": '{"name": "web"}\n// END-OF-WEB-PKG\n', "package.json": '{"name": "root"}\n// END-OF-ROOT-PKG\n'}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: web/package.json is not in the raw, the root package.json is",
+          "## Code: web/package.json" not in text and "END-OF-WEB-PKG" not in text and "## Code: package.json\n" in text, text[-300:])
+
+
+def manifest_names_match_in_any_letter_case():
+    name = "manifest_names_match_in_any_letter_case"
+    files = {"README.md": "# T\n", "Makefile": "all:\n\techo hi\n# END-OF-MAKEFILE\n"}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: a root Makefile is code", "## Code: Makefile\n" in text and "# END-OF-MAKEFILE" in text, text[-300:])
+
+
+def code_suffixes_match_in_any_letter_case():
+    name = "code_suffixes_match_in_any_letter_case"
+    files = {"README.md": "# T\n", "src/RUN.PY": "run = 1\n# END-OF-RUN-PY\n"}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: src/RUN.PY is code", "## Code: src/RUN.PY\n" in text and "# END-OF-RUN-PY" in text, text[-300:])
+
+
+def left_out_list_of_exactly_100_files_has_no_further_count_line():
+    name = "left_out_list_of_exactly_100_files_has_no_further_count_line"
+    # 101 files f000..f100 of 100 + i bytes and a 204.8-byte cap: f100 (200 B) is taken, the other 100 are over the cap
+    files = {"README.md": "# Many\n"}
+    for i in range(101):
+        files[f"src/f{i:03d}.py"] = sized("x = 1", f"# END-F{i:03d}", 100 + i)
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault, "--max-code-kb", "0.2")
+        text = raw_of(vault)
+    summary = summary_of(text)
+    listed = [l for l in summary.splitlines() if l.startswith("- `src/f") and "over cap" in l]
+    check(f"{name}: exit 0 and 100 files are listed", p.returncode == 0 and len(listed) == 100, (p.returncode, len(listed)))
+    check(f"{name}: no line counts further files", "…and" not in summary, summary[-200:])
+
+
+def repo_with_only_a_nested_readme_says_there_is_no_readme():
+    name = "repo_with_only_a_nested_readme_says_there_is_no_readme"
+    files = {"docs/README.md": "# Docs readme\n\nNested.\n", "src/app.py": "def main():\n    pass\n"}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
+    check(f"{name}: a README below the root is no README of the repository", "No README in this repository." in text, text[:600])
+
+
 TESTS = (
+    code_ties_in_tier_plus_size_come_in_case_insensitive_path_order,
+    code_deeper_than_two_levels_comes_after_shallow_code_whatever_its_size,
+    max_code_kb_zero_takes_every_candidate_whole_with_no_cap,
+    code_file_that_is_not_utf8_without_a_nul_byte_is_left_out_as_binary,
+    code_cap_counts_the_bytes_of_a_file_not_its_characters,
+    code_filter_leaves_out_generated_grpc_stubs,
+    code_filter_leaves_out_code_under_a_language_folder,
+    manifest_below_the_root_is_not_code,
+    manifest_names_match_in_any_letter_case,
+    code_suffixes_match_in_any_letter_case,
+    left_out_list_of_exactly_100_files_has_no_further_count_line,
+    repo_with_only_a_nested_readme_says_there_is_no_readme,
     fetched_raw_lists_main_code_under_code_headings_in_selection_order,
     fetched_code_is_fenced_with_its_extension_whole_to_its_last_line,
     fetched_raw_header_counts_prose_files_code_files_plus_code_kb,

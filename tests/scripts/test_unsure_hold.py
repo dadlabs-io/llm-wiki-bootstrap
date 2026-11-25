@@ -404,7 +404,53 @@ def review_empty_line_still_promotes_an_ordinary_entry():
           (p.returncode, (p.stdout + p.stderr)[-300:]))
 
 
+# ── hand mutation pass (step 15): checks for lines the first tests left unpinned ──
+
+
+def auto_holds_an_unsure_entry_whose_reason_is_empty_or_missing():
+    name = "auto_holds_an_unsure_entry_whose_reason_is_empty_or_missing"
+    for value in ({"reason": "", "yes_at": None}, {"yes_at": None}):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            proj = notebooks(tmp)
+            file_other(tmp, proj, "Held repo", "--staged")
+            set_unsure(tmp, "held-repo", value)
+            p = promote(tmp, proj, "--auto", "--slug", "held-repo")
+            out = p.stdout + p.stderr
+            still, in_wiki = (staged_dir(tmp) / "held-repo.md").is_file(), filed(tmp, "held-repo")
+        check(f"{name}: {value!r}: exit 4, HELD for the doubt with no reason given, still staged, not filed",
+              p.returncode == 4 and "repo legitimacy unsure: no reason given" in out and still and not in_wiki, (p.returncode, out[-400:]))
+
+
+def review_p_in_a_dry_run_leaves_the_unsure_entry_staged_with_yes_at_null():
+    name = "review_p_in_a_dry_run_leaves_the_unsure_entry_staged_with_yes_at_null"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        proj = notebooks(tmp)
+        file_other(tmp, proj, "Held repo", "--unsure", REASON)
+        p = promote(tmp, proj, "--review", "--dry-run", "--slug", "held-repo", stdin="p\n")
+        meta = sidecar_of(tmp, "held-repo")
+        still, in_wiki = (staged_dir(tmp) / "held-repo.md").is_file(), filed(tmp, "held-repo")
+    check(f"{name}: exit 0, still staged, not filed, and the dry run recorded no yes",
+          p.returncode == 0 and still and not in_wiki and (meta.get("unsure") or {}).get("yes_at") is None,
+          (p.returncode, (p.stdout + p.stderr)[-300:], meta))
+
+
+def unsure_reason_is_stored_without_its_surrounding_whitespace():
+    name = "unsure_reason_is_stored_without_its_surrounding_whitespace"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        proj = notebooks(tmp)
+        file_entry(tmp, proj, "--unsure", f"  {REASON}  ")
+        sidecar = tmp / "notebooks" / "auto" / "_inbox" / "proposed" / "unsure-entry.proposed_metadata.json"
+        meta = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.is_file() else {}
+    check(f"{name}: the sidecar holds the reason trimmed", (meta.get("unsure") or {}).get("reason") == REASON, meta)
+
+
 TESTS = (
+    auto_holds_an_unsure_entry_whose_reason_is_empty_or_missing,
+    review_p_in_a_dry_run_leaves_the_unsure_entry_staged_with_yes_at_null,
+    unsure_reason_is_stored_without_its_surrounding_whitespace,
     unsure_stages_the_entry_on_a_notebook_that_files_directly,
     unsure_prints_that_the_entry_is_staged_held_for_the_users_yes,
     unsure_records_the_reason_plus_a_null_yes_in_the_sidecar,

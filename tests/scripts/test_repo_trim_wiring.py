@@ -215,7 +215,71 @@ def rejected_entry_leaves_the_raw_whole():
     check(f"{name}: exit 0 and the raw is byte-identical", p.returncode == 0 and same, (p.returncode, (p.stdout + p.stderr)[-300:]))
 
 
+# ── hand mutation pass (step 15): checks for lines the first tests left unpinned ──
+
+
+PAGE_RAW = "---\nsource_url: https://example.com/a\n---\n\n# Page\n\nSome page text here.\n"
+
+
+def direct_filing_of_a_non_repo_raw_prints_nothing_about_a_trim():
+    name = "direct_filing_of_a_non_repo_raw_prints_nothing_about_a_trim"
+    with tempfile.TemporaryDirectory() as td:
+        vault = Path(td) / "vault"
+        (vault / "nb" / "wiki").mkdir(parents=True)
+        raw = vault / "nb" / "raw" / "page.md"
+        raw.parent.mkdir()
+        raw.write_text(PAGE_RAW, encoding="utf-8")
+        summary = Path(td) / "summary.md"
+        summary.write_text("# Page\n\nA summary.\n", encoding="utf-8")
+        p = subprocess.run([sys.executable, str(SCRIPTS / "wiki-update.py"), "--vault", str(vault), "--topic", "nb", "--source",
+                            str(summary), "--source-url", "https://example.com/a", "--raw-path", "raw/page.md", "--direct",
+                            "--no-gate", "test", "--no-index", "--skip-integration"], capture_output=True, text=True,
+                           encoding="utf-8", timeout=120)
+    out = p.stdout + p.stderr
+    check(f"{name}: exit 0 and no line says anything about a trim, not even a refusal", p.returncode == 0 and "trim" not in out,
+          (p.returncode, out[-300:]))
+
+
+def direct_filing_of_a_repo_raw_with_a_missing_section_files_the_entry_warning_it_was_not_trimmed():
+    name = "direct_filing_of_a_repo_raw_with_a_missing_section_files_the_entry_warning_it_was_not_trimmed"
+    with tempfile.TemporaryDirectory() as td:
+        vault, raw = make_notebook(Path(td), FILES_W)
+        # the header lists docs/other.md but its section is gone: the trim cannot split the raw
+        raw.write_text(raw.read_text(encoding="utf-8").replace("\n## File: docs/other.md\n", "\n## Gone: docs/other.md\n"),
+                       encoding="utf-8")
+        p = file_entry(vault, raw, "--direct")
+        written = sorted((vault / "nb" / "wiki").rglob("*.md"))
+    out = p.stdout + p.stderr
+    check(f"{name}: exit 0 and the entry is written", p.returncode == 0 and len(written) == 1, (p.returncode, out[-400:]))
+    check(f"{name}: a warning says the raw was not trimmed", "the raw was not trimmed" in out, out[-400:])
+
+
+def promotion_of_a_non_repo_raw_prints_nothing_about_a_trim():
+    name = "promotion_of_a_non_repo_raw_prints_nothing_about_a_trim"
+    with tempfile.TemporaryDirectory() as td:
+        vault = Path(td) / "vault"
+        (vault / "nb" / "wiki").mkdir(parents=True)
+        raw = vault / "nb" / "raw" / "page.md"
+        raw.parent.mkdir()
+        raw.write_text(PAGE_RAW, encoding="utf-8")
+        summary = Path(td) / "summary.md"
+        summary.write_text("# Page\n\nA summary.\n", encoding="utf-8")
+        staged = subprocess.run([sys.executable, str(SCRIPTS / "wiki-update.py"), "--vault", str(vault), "--topic", "nb", "--source",
+                                 str(summary), "--source-url", "https://example.com/a", "--raw-path", "raw/page.md", "--staged",
+                                 "--folder", "research/tooling", "--no-gate", "test", "--no-index", "--skip-integration"],
+                                capture_output=True, text=True, encoding="utf-8", timeout=120)
+        p = promote(Path(td), vault, "--auto", "--slug", "summary")
+        promoted = (vault / "nb" / "wiki" / "research" / "tooling" / "summary.md").is_file()
+    out = p.stdout + p.stderr
+    check(f"{name}: the staging worked, the entry is promoted", staged.returncode == 0 and p.returncode == 0 and promoted,
+          (staged.returncode, p.returncode, out[-400:]))
+    check(f"{name}: no line says anything about a trim, not even a refusal", "trim" not in out, out[-400:])
+
+
 TESTS = (
+    direct_filing_of_a_non_repo_raw_prints_nothing_about_a_trim,
+    direct_filing_of_a_repo_raw_with_a_missing_section_files_the_entry_warning_it_was_not_trimmed,
+    promotion_of_a_non_repo_raw_prints_nothing_about_a_trim,
     promotion_trims_the_raw_it_was_staged_from_keeping_named_quoted_marked_files,
     promotion_whose_trim_fails_still_promotes_naming_the_warning,
     dry_run_promotion_does_not_trim,

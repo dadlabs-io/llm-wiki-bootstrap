@@ -1,0 +1,435 @@
+"""Hand-rolled mutation pass for change 244 (prove_tests_bite.py mutates only src/**/*.py and runs pytest, so it is
+COULD-NOT-RUN on this repo: code in scripts/, tests are standalone scripts). Pattern of the 243 pass.
+
+Usage: python hand-mutation.py <scratch-root> <result.json> [mutant ids, comma separated]
+The script copies what the tests need (scripts/, tests/scripts/, framework-docs/, seed/, templates/, skills/, agents/,
+wiki-seed/, tools/ and the root files) from the repo into <scratch-root>/w0..wN (one copy per worker thread; MUT_WORKERS, default 12), never touching the working tree. Every test
+finds the repo from its own __file__ (ROOT = parents[2]), so a test run from the copy exercises the copy's scripts/.
+One change is planted at a time in the copy only. A mutant is killed when any test file exits non-zero or its last line
+is not 'N/N passed'; the files of the mutant's own group run first, then the rest, and the run stops at the first one
+that fails. A survivor has run every file."""
+import json, os, queue, re, shutil, subprocess, sys, threading, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+REPO = Path(r"C:\github.com\llm-wiki-bootstrap")
+SCRATCH_ROOT = Path(sys.argv[1])
+OUT = Path(sys.argv[2])
+PY = str(REPO / ".venv" / "Scripts" / "python.exe")
+
+GROUPS = {
+    "fetch": ["fetch_repo_code", "fetch_repo", "fetch_repo_rubric"],
+    "raw": ["repo_raw", "repo_trim_wiring"],
+    "stop": ["repo_url_stop", "source_identity", "arxiv_abs", "fetch_only_reuse", "completeness"],
+    "unsure": ["unsure_hold", "checker_hold", "promote_setting"],
+    "quote": ["quote_pieces", "quote_check"],
+    "misc": ["install_manifest"],
+}
+ALL = [f for g in GROUPS.values() for f in g]
+
+F, S, R, E, U, P, T = ("wiki-fetch-repo.py", "_source_identity.py", "_repo_raw.py", "_entry_checks.py",
+                       "wiki-update.py", "wiki-promote.py", "_tier_rubric.py")
+M = []  # (id, group, file, [(old, new), ...])
+
+
+def m(i, group, f, old, new=None, *more):
+    """m(id, group, file, old, new) or m(id, group, file, [(old, new), ...])"""
+    pairs = old if isinstance(old, list) else [(old, new)] + list(more)
+    M.append((i, group, f, pairs))
+
+
+# canary: not a changed line; must be killed
+m("M0", "fetch", F, '"node_modules", "vendor",', '"vendor",')  # the first pass planted ".git" here: a path never listed, so equivalent, a bad canary
+
+# ---------------- wiki-fetch-repo.py: selection order, tie-break, tiers
+m("F1", "fetch", F, "key=lambda t: t[:3])]", "key=lambda t: t[1:3])]")  # tier dropped from the order
+m("F2", "fetch", F, "(code_tier(path), -size, path.lower(),", "(code_tier(path), size, path.lower(),")  # smallest first
+m("F3", "fetch", F, "(code_tier(path), -size, path.lower(), (path, size, oid))",
+  '(code_tier(path), -size, "", (path, size, oid))')  # no path tie-break
+m("F4", "fetch", F, "(code_tier(path), -size, path.lower(), (path, size, oid))",
+  "(code_tier(path), -size, tuple(-ord(ch) for ch in path.lower()), (path, size, oid))")  # tie-break reversed
+m("F5", "fetch", F, "(code_tier(path), -size, path.lower(), (path, size, oid))",
+  "(code_tier(path), -size, path, (path, size, oid))")  # tie-break case-sensitive
+m("F6", "fetch", F, "    if root_manifest:\n        return 0\n", "    if root_manifest:\n        return 2\n")
+m("F7", "fetch", F, "return 1 if PurePosixPath(name).stem in ENTRY_STEMS else 2",
+  "return 2 if PurePosixPath(name).stem in ENTRY_STEMS else 1")
+m("F8", "fetch", F, "    if len(p.parts) <= 2:\n        return 1 if", "    if len(p.parts) <= 1:\n        return 1 if")
+m("F9", "fetch", F, "    if len(p.parts) <= 2:\n        return 1 if", "    if len(p.parts) <= 3:\n        return 1 if")
+m("F10", "fetch", F, "    return 3\n\n\ndef select_code", "    return 2\n\n\ndef select_code")
+m("F11", "fetch", F, "if cap_bytes and used + size > cap_bytes:", "if cap_bytes and used + size >= cap_bytes:")
+m("F12", "fetch", F, "if cap_bytes and used + size > cap_bytes:", "if cap_bytes and used > cap_bytes:")
+m("F13", "fetch", F, "            used += len(data)\n", "            pass\n")
+m("F14", "fetch", F, '                left_out.append((path, size, "over cap"))\n                continue',
+  '                left_out.append((path, size, "over cap"))\n                break')
+m("F15", "fetch", F, '                if b"\\0" in data:', "                if False:")
+m("F16", "fetch", F, 'text = data.decode("utf-8")', 'text = data.decode("utf-8", "replace")')
+m("F17", "fetch", F, "max_code_kb * 1024 if max_code_kb else 0", "max_code_kb * 1024 if max_code_kb else 1")
+m("F18", "fetch", F, "if cap_bytes and used + size > cap_bytes:", "if used + size > cap_bytes:")
+m("F19", "fetch", F, 'taken.append((path, text.replace("\\r\\n", "\\n").rstrip(), len(data)))',
+  "taken.append((path, text, len(data)))")
+m("F20", "fetch", F, 'taken.append((path, text.replace("\\r\\n", "\\n").rstrip(), len(data)))',
+  'taken.append((path, text.replace("\\r\\n", "\\n").rstrip(), len(text)))')
+# generated markers, each alone
+m("F21", "fetch", F, 'GENERATED_NAME_ENDS = (".d.ts", ".map", ".lock")', 'GENERATED_NAME_ENDS = (".map", ".lock")')
+m("F22", "fetch", F, 'GENERATED_NAME_ENDS = (".d.ts", ".map", ".lock")', 'GENERATED_NAME_ENDS = (".d.ts", ".lock")')
+m("F23", "fetch", F, 'GENERATED_NAME_ENDS = (".d.ts", ".map", ".lock")', 'GENERATED_NAME_ENDS = (".d.ts", ".map")')
+m("F24", "fetch", F, 'GENERATED_STEM_ENDS = (".min", "_pb2", "_pb2_grpc")', 'GENERATED_STEM_ENDS = ("_pb2", "_pb2_grpc")')
+m("F25", "fetch", F, 'GENERATED_STEM_ENDS = (".min", "_pb2", "_pb2_grpc")', 'GENERATED_STEM_ENDS = (".min", "_pb2_grpc")')
+m("F26", "fetch", F, 'GENERATED_STEM_ENDS = (".min", "_pb2", "_pb2_grpc")', 'GENERATED_STEM_ENDS = (".min", "_pb2")')
+m("F27", "fetch", F, "if name.endswith(GENERATED_NAME_ENDS) or PurePosixPath(name).stem.endswith(GENERATED_STEM_ENDS):",
+  "if any(e in name for e in GENERATED_NAME_ENDS) or any(e in PurePosixPath(name).stem for e in GENERATED_STEM_ENDS):")
+m("F28", "fetch", F, "if name.endswith(GENERATED_NAME_ENDS) or PurePosixPath(name).stem.endswith(GENERATED_STEM_ENDS):",
+  "if name.endswith(GENERATED_NAME_ENDS):")
+m("F29", "fetch", F, "if name.endswith(GENERATED_NAME_ENDS) or PurePosixPath(name).stem.endswith(GENERATED_STEM_ENDS):",
+  "if PurePosixPath(name).stem.endswith(GENERATED_STEM_ENDS):")
+m("F30", "fetch", F, "    if any(d in SKIP_DIRS or LOCALE_DIR_RE.match(d) for d in p.parts[:-1]):\n        return None\n    if name.endswith",
+  "    if any(d in SKIP_DIRS for d in p.parts[:-1]):\n        return None\n    if name.endswith")
+m("F31", "fetch", F, "    if any(d in SKIP_DIRS or LOCALE_DIR_RE.match(d) for d in p.parts[:-1]):\n        return None\n    if name.endswith",
+  "    if any(LOCALE_DIR_RE.match(d) for d in p.parts[:-1]):\n        return None\n    if name.endswith")
+m("F32", "fetch", F, "root_manifest = len(p.parts) == 1 and name in MANIFESTS", "root_manifest = name in MANIFESTS")
+m("F33", "fetch", F, "root_manifest = len(p.parts) == 1 and name in MANIFESTS", "root_manifest = len(p.parts) <= 2 and name in MANIFESTS")
+m("F34", "fetch", F, "    name = p.name.lower()\n    if any(d in SKIP_DIRS", "    name = p.name\n    if any(d in SKIP_DIRS")
+m("F35", "fetch", F, "if p.suffix.lower() not in CODE_SUFFIXES and not root_manifest:", "if p.suffix not in CODE_SUFFIXES and not root_manifest:")
+m("F36", "fetch", F, "if p.suffix.lower() not in CODE_SUFFIXES and not root_manifest:", "if p.suffix.lower() not in CODE_SUFFIXES:")
+m("F37", "fetch", F, "max((len(run) for run in re.findall(r\"`+\", text)), default=0) + 1)",
+  "max((len(run) for run in re.findall(r\"`+\", text)), default=0) + 0)")
+m("F38", "fetch", F, '"`" * max(3, max(', '"`" * max(2, max(')
+m("F39", "fetch", F, "for path, size, reason in ranked[:100]]", "for path, size, reason in ranked[:99]]")
+m("F40", "fetch", F, "if len(ranked) > 100:", "if len(ranked) >= 100:")
+m("F41", "fetch", F, "sum(x[1] for x in ranked[100:]) / 1024", "sum(x[1] for x in ranked[99:]) / 1024")
+m("F42", "fetch", F, "    if not candidates:\n        return lines +", "    if False:\n        return lines +")
+m("F43", "fetch", F, "ranked = sorted(left_out, key=lambda x: (-x[1], x[0].lower()))",
+  "ranked = sorted(left_out, key=lambda x: (x[1], x[0].lower()))")
+m("F44", "fetch", F, "if not files and not candidates:", "if not files or not candidates:")
+m("F45", "fetch", F, "if not files and not candidates:", "if not files:")
+m("F46", "fetch", F, "if not files and not candidates:", "if not candidates:")
+m("F47", "fetch", F, 'if not (files and len(files[0].parts) == 1 and files[0].name.lower().startswith("readme")):',
+  "if False:")
+m("F48", "fetch", F, 'if not (files and len(files[0].parts) == 1 and files[0].name.lower().startswith("readme")):',
+  'if not (files and files[0].name.lower().startswith("readme")):')
+m("F49", "fetch", F, 'f"code_files: {len(code)}"', 'f"code_files: {len(texts)}"')
+m("F50", "fetch", F, 'f"code_kb: {code_kb:.1f}"', 'f"code_kb: 0"')
+m("F51", "fetch", F, 'f"files: {len(texts)}", f"code_files', 'f"files: {len(texts) + len(code)}", f"code_files')
+m("F52", "fetch", F, "    if code:\n        body += [\"\", \"Code files, in the order below:\"", "    if False:\n        body += [\"\", \"Code files, in the order below:\"")
+m("F53", "fetch", F, "        fence = fence_for(text)\n", '        fence = "```"\n')
+m("F54", "fetch", F, 'body += ["", f"## Code: {path}"', 'body += ["", f"## File: {path}"')
+m("F55", "fetch", F, "    print_tier_rubric()\n    return 0\n", "    return 0\n")  # the rubric print removed
+m("F56", "fetch", F, [("    print_tier_rubric()\n    return 0\n", "    return 0\n"),
+                      ('files that matter.",\n              file=sys.stderr)\n        return 4',
+                       'files that matter.",\n              file=sys.stderr)\n        print_tier_rubric()\n        return 4')])  # above exit 4
+m("F57", "fetch", F, [("    print_tier_rubric()\n    return 0\n", "    return 0\n"),
+                      ('print(f"ERROR: git clone failed: {c.stderr.strip()[-400:]}", file=sys.stderr)\n            return 3',
+                       'print(f"ERROR: git clone failed: {c.stderr.strip()[-400:]}", file=sys.stderr)\n            print_tier_rubric()\n            return 3')])  # above exit 3
+m("F58", "fetch", F, [("    print_tier_rubric()\n    return 0\n", "    return 0\n"),
+                      ('    print(f"Saved raw: {raw_path}', '    print_tier_rubric()\n    print(f"Saved raw: {raw_path}')])  # before the saved line
+m("F60", "fetch", F, [("    print_tier_rubric()\n    return 0\n", "    return 0\n"),
+                      ('and no code files",\n                  file=sys.stderr)\n            return 2',
+                       'and no code files",\n                  file=sys.stderr)\n            print_tier_rubric()\n            return 2')])  # above exit 2 (no prose, no code)
+m("F62", "fetch", F, "            used += len(data)\n", "            used += len(text)\n")  # the cap counts characters, not bytes
+m("F61", "fetch", F,"print_tier_rubric()\n    return 0\n", "print_tier_rubric()\n    return 1\n")
+
+# ---------------- _source_identity.py
+m("S1", "stop", S, 'NOT_REPO_OWNERS = {"orgs", "settings",', 'NOT_REPO_OWNERS = {"settings",')
+m("S2", "stop", S, 'r"^/([^/\\s]+)/([^/\\s]+?)(?:\\.git)?/?$"', 'r"^/([^/\\s]+)/([^/\\s]+?)/?$"')
+m("S3", "stop", S, 'r"^/([^/\\s]+)/([^/\\s]+?)(?:\\.git)?/?$"', 'r"^/([^/\\s]+)/([^/\\s]+?)(?:\\.git)?$"')
+m("S4", "stop", S, "or m.group(1) in NOT_REPO_OWNERS:", "or m.group(2) in NOT_REPO_OWNERS:")
+m("S5", "stop", S, '    if parts.scheme.lower() not in ("http", "https") or host != "github.com":',
+  '    if parts.scheme.lower() not in ("http", "https") or parts.hostname != "github.com":')
+m("S6", "stop", S, "    return m.group(1), m.group(2)\n", "    return m.group(2), m.group(1)\n")
+m("S7", "stop", S, '    if parts.scheme.lower() not in ("http", "https") or host != "github.com":', '    if host != "github.com":')
+m("S8", "stop", S, "if not m or m.group(1) in NOT_REPO_OWNERS:", "if not m:")
+m("S9", "stop", S, 'GITHUB_REPO_PATH = re.compile(r"^/([^/\\s]+)/', 'GITHUB_REPO_PATH = re.compile(r"^/([^/\\s]+)(?:/tree/x)?/')  # near-vacuous in pass 1 (equivalent); see S10
+m("S10", "stop", S, 'GITHUB_REPO_PATH = re.compile(r"^/([^/\\s]+)/', 'GITHUB_REPO_PATH = re.compile(r"^/([^\\s]+)/')
+
+# ---------------- _repo_raw.py
+m("R1", "raw", R, 'if str(fm.get("type") or "").strip() != "github-repo":', 'if str(fm.get("type") or "").strip() == "github-repo":')
+m("R2", "raw", R, 'if str(fm.get("type") or "").strip() != "github-repo":', "if False:")
+m("R3", "raw", R, 'if fm.get("trimmed"):', "if False:")
+m("R4", "raw", R, 'if raw_dir.name != "raw":', "if False:")
+m("R5", "raw", R, "if me not in {c.resolve() for c in citers}:", "if False:")
+m("R6", "raw", R, "    if others:\n", "    if False:\n")
+m("R7", "raw", R, "others = [c for c in citers if c.resolve() != me]", "others = [c for c in citers if c.resolve() == me]")
+m("R8", "raw", R, "    if unknown:\n", "    if False:\n")
+RD = 'is_readme = kind == "File" and i == 0 and "/" not in path and path.lower().startswith("readme")'
+m("R9", "raw", R, RD, 'is_readme = i == 0 and "/" not in path and path.lower().startswith("readme")')
+m("R10", "raw", R, RD, 'is_readme = kind == "File" and "/" not in path and path.lower().startswith("readme")')
+m("R11", "raw", R, RD, 'is_readme = kind == "File" and i == 0 and path.lower().startswith("readme")')
+m("R12", "raw", R, RD, 'is_readme = kind == "File" and i == 0 and "/" not in path')
+m("R13", "raw", R, RD, 'is_readme = kind == "File" and i == 0 and "/" not in path and path.startswith("readme")')
+m("R14", "raw", R, "wanted = is_readme or path in keep or (kind == \"File\" and (",
+  "wanted = is_readme or False or (kind == \"File\" and (")
+m("R15", "raw", R, "wanted = is_readme or path in keep or (kind == \"File\" and (",
+  "wanted = is_readme or path in keep or (True and (")
+m("R16", "raw", R, "_names_path(entry_text, path) or any(key in raw_key(section) for key in keys)))",
+  "False or any(key in raw_key(section) for key in keys)))")
+m("R17", "raw", R, "_names_path(entry_text, path) or any(key in raw_key(section) for key in keys)))",
+  "_names_path(entry_text, path) or False))")
+m("R18", "raw", R, "any(key in raw_key(section) for key in keys)))", "any(key in section for key in keys)))")
+m("R19", "raw", R, "_names_path(entry_text, path) or any(key in raw_key(section) for key in keys)))",
+  "_names_path(entry_text, path) and any(key in raw_key(section) for key in keys)))")
+m("R20", "raw", R, "wanted = is_readme or path in keep or", "wanted = is_readme and path in keep or")
+m("R21", "raw", R, "(?<![{PATH_CHARS}])", "")
+m("R22", "raw", R, "(?![A-Za-z0-9_/-]|\\.[A-Za-z0-9_/-])", "")
+m("R23", "raw", R, "(?![A-Za-z0-9_/-]|\\.[A-Za-z0-9_/-])", "(?![A-Za-z0-9_/-])")
+m("R24", "raw", R, 'PATH_CHARS = r"A-Za-z0-9_./-"', 'PATH_CHARS = r"A-Za-z0-9_.-"')
+m("R25", "raw", R, "{re.escape(path)}", "{path}")
+m("R26", "raw", R, "(?![A-Za-z0-9_/-]|\\.[A-Za-z0-9_/-])", "(?![A-Za-z0-9_-]|\\.[A-Za-z0-9_/-])")
+m("R27", "raw", R, "urllib.parse.quote(path, safe='/')", "path")
+m("R28", "raw", R, "urllib.parse.quote(path, safe='/')", "urllib.parse.quote(path, safe='')")
+m("R29", "raw", R, 'kept_files: {kept}\\n"', 'kept_files: {len(not_kept)}\\n"')
+m("R30", "raw", R, 'stamp = f"trimmed: {now_stamp()}', 'stamp = f"trim: {now_stamp()}')
+m("R31", "raw", R, "    if not_kept:\n        new_body +=", "    if True:\n        new_body +=")
+m("R32", "raw", R, "## Not kept (permanent links at {commit[:12]})", "## Not kept (permanent links at {commit})")
+m("R33", "raw", R, "found.append((kind, path, at + 1))", "found.append((kind, path, at))")
+m("R34", "raw", R, "at = body.find(heading, pos)", "at = body.find(heading)")
+m("R35", "raw", R, "    return kept, len(not_kept)", "    return kept, kept")
+m("R36", "raw", R, "citing_entries(raw_dir.parent).get(raw.name.rsplit(\".\", 1)[0], [])", "citing_entries(raw_dir.parent).get(raw.name, [])")
+m("R37", "raw", R, "pos = at + len(heading)", "pos = at")
+m("R38", "raw", R, "unknown = sorted(set(keep) - {path for _k, path, _s, _e in sections})", "unknown = []")
+m("R39", "raw", R, "[body[:sections[0][2]]] if sections else [body]", "[body]")
+m("R40", "raw", R, "{urllib.parse.quote(path, safe='/')}", "{urllib.parse.quote(path, safe='/')}/")
+m("R41", "raw", R, "for key in keys)))", "for key in keys[:1])))")
+
+# ---------------- _entry_checks.py
+m("E1", "quote", E, "    return _squash(_norm_quotes(text))\n", "    return _squash(text)\n")
+m("E2", "quote", E, "    return _squash(_norm_quotes(text))\n", "    return _norm_quotes(text)\n")
+m("E3", "quote", E, "if len([w for w in _WORD_RE.findall(piece) if w.lower() not in _FILLERS]) < QUOTE_MIN_TOKENS:\n                    continue\n                pieces.append",
+  "if len([w for w in _WORD_RE.findall(piece) if w.lower() not in _FILLERS]) <= QUOTE_MIN_TOKENS:\n                    continue\n                pieces.append")
+m("E4", "quote", E, "if len([w for w in _WORD_RE.findall(piece) if w.lower() not in _FILLERS]) < QUOTE_MIN_TOKENS:\n                    continue\n                pieces.append",
+  "if len([w for w in _WORD_RE.findall(piece)]) < QUOTE_MIN_TOKENS:\n                    continue\n                pieces.append")
+m("E5", "quote", E, "        if not spans:\n            spans = [re.split(", "        if False:\n            spans = [re.split(")
+m("E6", "quote", E, "        block = _norm_quotes(block)\n        spans = _QUOTED_SPAN_RE.findall(block)\n        if not spans:\n            spans = [re.split(",
+  "        spans = _QUOTED_SPAN_RE.findall(block)\n        if not spans:\n            spans = [re.split(")
+m("E7", "quote", E, "pieces.append((piece, _squash(piece)))", "pieces.append((piece, piece))")
+m("E8", "quote", E, 'for piece in _ELLIPSIS_RE.split(_MD_LINK_TEXT_RE.sub(r"\\1", span)):\n                if len([w',
+  "for piece in _ELLIPSIS_RE.split(span):\n                if len([w")
+m("E9", "quote", E, "transcribed = raw_key(transcribed_text)", "transcribed = _squash(transcribed_text)")
+m("E10", "quote", E, "    raw = raw_key(own_text)\n", "    raw = _squash(own_text)\n")
+m("E11", "quote", E, "    for span_pieces in quote_pieces(body):\n        pos = 0\n", "    pos = 0\n    for span_pieces in quote_pieces(body):\n")
+m("E12", "quote", E, "spans = [re.split(r\"\\s+[—–]\\s+|\\s+--\\s+\", block)[0]]\n        for span in spans:\n            pieces = []",
+  "spans = [block]\n        for span in spans:\n            pieces = []")
+m("E13", "quote", E, "            spans_out.append(pieces)\n", "            spans_out.append(pieces[:1])\n")
+m("E14", "quote", E, "for block in _blockquotes(_strip_footer(body)):\n        block = _norm_quotes(block)\n        spans = _QUOTED_SPAN_RE.findall(block)\n        if not spans:\n            spans = [re.split(",
+  "for block in _blockquotes(body):\n        block = _norm_quotes(block)\n        spans = _QUOTED_SPAN_RE.findall(block)\n        if not spans:\n            spans = [re.split(")
+
+# ---------------- wiki-update.py
+m("U1", "stop", U, "if is_url and not skip_raw_copy and github_repo_url(source):", "if False:")
+m("U2", "stop", U, "if is_url and not skip_raw_copy and github_repo_url(source):", "if not skip_raw_copy and github_repo_url(source):")
+m("U3", "stop", U, "if is_url and not skip_raw_copy and github_repo_url(source):", "if is_url and github_repo_url(source):")
+STOP_BLOCK = ("    if is_url and not skip_raw_copy and github_repo_url(source):\n"
+              "        print(repo_fetcher_hint(topic, source), file=sys.stderr)\n        return 2\n")
+m("U4", "stop", U, [(STOP_BLOCK, ""),
+                    ("    try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source\n",
+                     STOP_BLOCK + "    try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source\n")])  # stop after the reuse
+m("U5", "stop", U, "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):", "if False:")
+m("U6", "stop", U, "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):",
+  "if not raw_path_override and not no_raw and github_repo_url(source_url_override):")
+m("U7", "stop", U, "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):",
+  "if not is_url and not no_raw and github_repo_url(source_url_override):")
+m("U8", "stop", U, "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):",
+  "if not is_url and not raw_path_override and github_repo_url(source_url_override):")
+m("U9", "stop", U, "if raw_path_override and final_raw_path and github_repo_url(source_url_override):", "if False:")
+m("U10", "stop", U, "if raw_path_override and final_raw_path and github_repo_url(source_url_override):",
+  "if final_raw_path and github_repo_url(source_url_override):")
+m("U11", "stop", U, "if raw_path_override and final_raw_path and github_repo_url(source_url_override):",
+  "if raw_path_override and github_repo_url(source_url_override):")
+m("U12", "stop", U, "        if not is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint",
+  "        if is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint")
+m("U13", "stop", U, "        if not is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint",
+  "        if False:\n            print(repo_fetcher_hint")
+m("U14", "stop", U, '.get("type") or "").strip() == "github-repo"\n\n\ndef trim_filed_raw', '.get("type") or "").strip() != "github-repo"\n\n\ndef trim_filed_raw')
+m("U15", "stop", U, "    if not p.is_file():\n        return False\n    return str(split_frontmatter", "    if not p.is_file():\n        return True\n    return str(split_frontmatter")
+m("U16", "raw", U, "bad = [k for k in keep_raw_files if k not in held]", "bad = [k for k in keep_raw_files if k in held]")
+m("U17", "raw", U, "Nothing was written.\", file=sys.stderr)\n            return 1", "Nothing was written.\", file=sys.stderr)\n            return 0")
+m("U18", "raw", U, "    if not staged and final_raw_path:\n        trim_filed_raw", "    if final_raw_path:\n        trim_filed_raw")
+m("U19", "raw", U, "    if not staged and final_raw_path:\n        trim_filed_raw", "    if staged and final_raw_path:\n        trim_filed_raw")
+m("U20", "raw", U, "    if not is_github_repo_raw(raw_path):\n        return\n    try:\n        got = trim_repo_raw",
+  "    try:\n        got = trim_repo_raw")
+m("U21", "raw", U, "    except (OSError, ValueError) as e:\n        print(f\"  Warning: the raw was not trimmed", "    except OSError as e:\n        print(f\"  Warning: the raw was not trimmed")
+m("U22", "raw", U, '        if keep_raw_files:\n            meta["keep_raw_files"] = list(keep_raw_files)', '        if False:\n            meta["keep_raw_files"] = list(keep_raw_files)')
+m("U23", "unsure", U, '        if unsure is not None:\n            meta["unsure"]', '        if False:\n            meta["unsure"]')
+m("U24", "unsure", U, '"yes_at": None}', '"yes_at": "x"}')
+m("U25", "unsure", U, '"reason": unsure.strip()', '"reason": unsure')
+m("U26", "unsure", U, "        if not args.unsure.strip():", "        if not args.unsure:")
+m("U27", "unsure", U, "        if args.direct:\n            parser.error(\"--unsure and --direct", "        if False:\n            parser.error(\"--unsure and --direct")
+m("U28", "unsure", U, "        if args.fetch_only:\n            parser.error(\"--unsure and --fetch-only", "        if False:\n            parser.error(\"--unsure and --fetch-only")
+m("U29", "unsure", U, "            args.staged = True\n            print(\"promote_mode=staged (--unsure", "            print(\"promote_mode=staged (--unsure")
+m("U30", "unsure", U, "        if args.unsure is not None:\n            # a repo the writer", "        if False:\n            # a repo the writer")
+m("U31", "stop", U, "wiki-fetch-repo.py --topic {topic} --url {url} --ingested-by <who>", "wiki-fetch-repo.py --url {url} --ingested-by <who>")
+m("U32", "unsure", U, "    if args.unsure is not None:\n        if not args.unsure.strip():", "    if False:\n        if not args.unsure.strip():")
+m("U33", "unsure", U, "        unsure=args.unsure,\n", "        unsure=None,\n")
+m("U34", "raw", U, "keep_raw_files=args.keep_raw_file,\n", "keep_raw_files=None,\n")
+
+# ---------------- wiki-promote.py
+m("P1", "unsure", P, 'if "unsure" in meta and not isinstance(state, dict):', "if False:")
+m("P2", "unsure", P, "and not (isinstance(yes, str) and yes.strip()) else None)", "and not yes else None)")
+m("P3", "unsure", P, "and not (isinstance(yes, str) and yes.strip()) else None)", "and yes is None else None)")
+m("P4", "unsure", P, "and not (isinstance(yes, str) and yes.strip()) else None)", "and not (isinstance(yes, str)) else None)")
+m("P5", "unsure", P, 'str(state.get("reason") or "no reason given")', 'str(state.get("reason") or "")')
+m("P6", "unsure", P, '            if unsure:\n                _info(f"NOTE unsure:', '            if False:\n                _info(f"NOTE unsure:')
+m("P7", "unsure", P, '            if unsure:\n                _info(f"NOTE unsure:', '            if unsure:\n                problems += 1\n                _info(f"NOTE unsure:')
+m("P8", "unsure", P, "        if unsure and not (args.review and not args.auto):", "        if False:")
+m("P9", "unsure", P, "        if unsure and not (args.review and not args.auto):", "        if unsure:")
+m("P10", "unsure", P, "        if unsure and not (args.review and not args.auto):", "        if unsure and args.auto:")
+m("P11", "unsure", P, "--unsure-yes {md_path.stem}\")\n            held.append", "--unsure-yes\")\n            held.append")
+m("P12", "unsure", P, '            held.append({"slug": md_path.stem, "problem": problem})\n            _err(f"HELD      {md_path.name}: {problem} — not promoted")\n            continue\n\n        decision = "p"',
+  '            _err(f"HELD      {md_path.name}: {problem} — not promoted")\n            continue\n\n        decision = "p"')
+m("P13", "unsure", P, '            if unsure:\n                print(f"  Unsure: {unsure}")', '            if False:\n                print(f"  Unsure: {unsure}")')
+m("P14", "unsure", P, '            elif unsure and not choice.startswith("p"):\n                decision = "s"', '            elif False:\n                decision = "s"')
+m("P15", "unsure", P, "            if unsure and not args.dry_run:\n                _write_unsure_yes", "            if False:\n                _write_unsure_yes")
+m("P16", "unsure", P, "            if unsure and not args.dry_run:\n                _write_unsure_yes", "            if unsure:\n                _write_unsure_yes")
+m("P17", "unsure", P, 'meta["unsure"]["yes_at"] = now_stamp()', 'meta["unsure"]["yes_at"] = None')
+m("P18", "unsure", P, '        meta["unsure"]["yes_at"] = now_stamp()\n        atomic_write_text(sidecar, json.dumps(meta, indent=2, ensure_ascii=False))',
+  '        meta["unsure"]["yes_at"] = now_stamp()')
+m("P19", "unsure", P, "        if md_path.stem != slug:\n            continue", "        if md_path.stem == slug:\n            continue")
+m("P20", "unsure", P, '        if not isinstance(meta.get("unsure"), dict):\n            break', "        if False:\n            break")
+m("P21", "unsure", P, "    _err(f\"--unsure-yes {slug}: no staged entry of that name carries an unsure state\")\n    return 2",
+  "    _err(f\"--unsure-yes {slug}: no staged entry of that name carries an unsure state\")\n    return 0")
+m("P22", "unsure", P, "    if args.unsure_yes:\n        return _record_unsure_yes(vault, args.unsure_yes)", "    if False:\n        return _record_unsure_yes(vault, args.unsure_yes)")
+m("P23", "unsure", P, '        _ok(f"{slug}: the yes is recorded; promote it with --slug {slug}")\n        return 0', '        _ok(f"{slug}: the yes is recorded; promote it with --slug {slug}")\n        return 1')
+m("P24", "raw", P, "\n        _trim_promoted_raw(target_path, meta, vault)\n    else:", "\n        pass\n    else:")
+m("P25", "raw", P, "\n        _trim_promoted_raw(target_path, meta, vault)\n    else:\n        result[\"moved\"] = True  # would have moved",
+  "\n    else:\n        _trim_promoted_raw(md_path, meta, vault)\n        result[\"moved\"] = True  # would have moved")
+m("P26", "raw", P, 'list(meta.get("keep_raw_files") or [])', "[]")
+m("P27", "raw", P, '    topic_root = vault.parent if vault.name == "wiki" else vault\n    try:\n        text = entry.read_text', '    topic_root = vault\n    try:\n        text = entry.read_text')
+m("P28", "raw", P, '.get("type") or "").strip() != "github-repo":\n            return\n        got = trim_repo_raw',
+  '.get("type") or "").strip() == "github-repo":\n            return\n        got = trim_repo_raw')
+m("P29", "raw", P, '    except (OSError, ValueError) as e:\n        _warn(f"{entry.name}: the raw was not trimmed', '    except OSError as e:\n        _warn(f"{entry.name}: the raw was not trimmed')
+m("P30", "raw", P, '        if not raw.is_file() or str(split_frontmatter(raw.read_text(encoding="utf-8"))[0].get("type") or "").strip() != "github-repo":\n            return',
+  '        if not raw.is_file():\n            return')
+m("P31", "raw", P, '        got = trim_repo_raw(raw, text, list(meta.get("keep_raw_files") or []), entry)', '        got = trim_repo_raw(raw, text, list(meta.get("keep_raw_files") or []), raw)')
+m("P32", "unsure", P, "        return meta, \"malformed unsure in sidecar\", None", "        return meta, \"malformed unsure in sidecar\", \"x\"")
+
+# ---------------- _tier_rubric.py
+m("T1", "fetch", T, "(?=^### review cadence)", "(?=^### zzz cadence)")
+m("T2", "fetch", T, 'print(f"tier rubric: not found ({where});', 'print(f"tier rubric: missing ({where});')
+m("T3", "fetch", T, 'print("--- end of tier rubric ---")', 'print("")')
+m("T4", "fetch", T, "return m.group(0).rstrip(), spec.as_posix()", "return m.group(0).rstrip(), ''")
+m("T5", "fetch", T, "    print(text)\n", "")
+m("T6", "fetch", T, 'places = [toolset_location()[0] / TOOLSET_FRAMEWORK_DOCS / SPEC_NAME,\n              Path(__file__).resolve().parent.parent / "framework-docs" / SPEC_NAME]',
+  'places = [Path(__file__).resolve().parent.parent / "framework-docs" / SPEC_NAME,\n              toolset_location()[0] / TOOLSET_FRAMEWORK_DOCS / SPEC_NAME]')
+
+
+
+
+WORKERS = int(os.environ.get("MUT_WORKERS", "12"))
+lock = threading.Lock()
+
+
+def copy_tree(dest):
+    if dest.exists():
+        shutil.rmtree(dest, ignore_errors=True)
+    dest.mkdir(parents=True)
+    ign = shutil.ignore_patterns("__pycache__", ".pytest_cache", ".ruff_cache", "*.pyc")
+    for d in ("scripts", "framework-docs", "seed", "templates", "skills", "agents", "wiki-seed", "tools"):
+        if (REPO / d).is_dir():
+            shutil.copytree(REPO / d, dest / d, ignore=ign)
+    (dest / "tests").mkdir()
+    shutil.copytree(REPO / "tests" / "scripts", dest / "tests" / "scripts", ignore=ign)
+    for f in ("pyproject.toml", "VERSION", "V2_ROADMAP.md", "README.md", "CHANGELOG.md", "INSTALL-INVENTORY.md", "CLAUDE.md", "uv.lock", ".python-version"):
+        if (REPO / f).is_file():
+            shutil.copyfile(REPO / f, dest / f)
+
+
+def run_file(cwd, name):
+    try:
+        p = subprocess.run([PY, f"tests/scripts/test_{name}.py"], cwd=cwd, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=900,
+                           env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    except subprocess.TimeoutExpired:
+        return False, "timeout", ""
+    lines = p.stdout.strip().splitlines() or [""]
+    tail = lines[-1] if lines[-1] else (p.stderr.strip().splitlines() or [""])[-1]
+    ok = p.returncode == 0 and re.match(r"^(\d+)/\1 passed", lines[-1]) is not None
+    return ok, tail, "\n".join(l for l in p.stdout.splitlines() if not l.startswith("PASS"))[-1500:]
+
+
+def line_of(text, old):
+    return text[: text.index(old)].count("\n") + 1
+
+
+only = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None
+if os.environ.get("MUT_CHECK"):  # only check that every old text occurs once and changes the file
+    bad = 0
+    for mid, group, fname, pairs in M:
+        orig = (REPO / "scripts" / fname).read_text(encoding="utf-8")
+        for old, new in pairs:
+            if orig.count(old) != 1 or old == new:
+                bad += 1
+                print(f"{mid}: old text occurs {orig.count(old)} times in {fname}: {old[:70]!r}")
+    print(f"{len(M)} mutants, {bad} bad")
+    sys.exit(0)
+
+todo = [x for x in M if not only or x[0] in only]
+n = max(1, min(WORKERS, len(todo)))
+dirs = [SCRATCH_ROOT / f"w{i}" for i in range(n)]
+with ThreadPoolExecutor(n) as ex:
+    list(ex.map(copy_tree, dirs))
+
+# baseline: every file passes unmutated, files run in parallel, each in a worker copy
+base = {}
+
+
+def base_one(args):
+    i, f = args
+    t0 = time.time()
+    ok, tail, rest = run_file(dirs[i % n], f)
+    with lock:
+        print(f"baseline {f}: {tail} [{time.time() - t0:.0f}s]", flush=True)
+    return f, ok, tail, rest
+
+
+with ThreadPoolExecutor(n) as ex:
+    for f, ok, tail, rest in ex.map(base_one, list(enumerate(ALL))):
+        base[f] = tail
+        if not ok:
+            print(rest)
+            sys.exit(f"unmutated {f} is not green: {tail}")
+
+free = queue.Queue()
+for d in dirs:
+    free.put(d)
+results = {}
+
+
+def one(item):
+    mid, group, fname, pairs = item
+    d = free.get()
+    try:
+        target = d / "scripts" / fname
+        orig = (REPO / "scripts" / fname).read_text(encoding="utf-8")
+        mutated = orig
+        for old, new in pairs:
+            assert orig.count(old) == 1, f"{mid}: old text occurs {orig.count(old)} times in {fname}: {old!r}"
+            mutated = mutated.replace(old, new)
+        assert mutated != orig, f"{mid}: no change"
+        target.write_text(mutated, encoding="utf-8", newline="\n")
+        order = GROUPS[group] + [f for f in ALL if f not in GROUPS[group]]
+        ran, killed_by, tail = [], None, ""
+        t0 = time.time()
+        try:
+            for f in order:
+                ran.append(f)
+                ok, tail, _ = run_file(d, f)
+                if not ok:
+                    killed_by = f
+                    break
+        finally:
+            shutil.copyfile(REPO / "scripts" / fname, target)
+        r = {"id": mid, "file": f"scripts/{fname}", "line": line_of(orig, pairs[0][0]),
+             "change": " || ".join(f"{o.strip()}  ->  {n_.strip()}" for o, n_ in pairs), "test_files_run": ran,
+             "killed_by": killed_by, "last_line": tail, "killed": killed_by is not None}
+        with lock:
+            results[mid] = r
+            print(f"{mid} {fname}:{r['line']} {'killed by ' + killed_by + ' (' + tail[:60] + ')' if killed_by else 'SURVIVED'}"
+                  f"  [{time.time() - t0:.0f}s]", flush=True)
+            OUT.write_text(json.dumps([results[x[0]] for x in M if x[0] in results], indent=1), encoding="utf-8")
+    finally:
+        free.put(d)
+
+
+with ThreadPoolExecutor(n) as ex:
+    list(ex.map(one, todo))
+
+s = sum(not r["killed"] for r in results.values())
+print(f"total {len(results)}, killed {len(results) - s}, survived {s}")
