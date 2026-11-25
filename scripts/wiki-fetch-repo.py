@@ -35,6 +35,7 @@ from pathlib import Path, PurePosixPath
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text  # noqa: E402
 from _source_identity import github_repo_url  # noqa: E402
+from _tier_rubric import print_tier_rubric  # noqa: E402
 from _wiki_config import default_vault as _default_vault, resolve_vault_topic as _resolve_vault_topic  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -288,6 +289,9 @@ def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max
     print(f"raw_path={raw_path}")
     print(f"source_url={url.strip()}")
     print(f"suggested_title={title}")
+    # a fresh clone is never a duplicate of a raw (this fetcher has no dedup and writes a new file), so the rubric always
+    # follows; the session then has it in front of it whether or not it runs --check-duplicate (task #244, fix round 4)
+    print_tier_rubric()
     return 0
 
 

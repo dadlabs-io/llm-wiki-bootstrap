@@ -17,3 +17,6 @@ Cycle 1 (one doubt-reviewer, foreground; artifact = the function and its setup()
 STOP: trivial findings
 
 Steps 1 to 9 other than the above: no non-trivial decision doubted yet (see implement-log.md for where the run stopped).
+
+## Fix round 4 — no doubt cycle
+The change adds no branching: a verbatim move of the rubric functions and one unconditional call on the fetcher's single success path. The claim "prints on success, never on a failure exit, names the missing spec" is behavioural and pinned by three tests, so a test is the doubt step. A doubt left open: whether the toolset's rubric text changing after install is read at fetch time (it is, as in `wiki-update.py`; same function).

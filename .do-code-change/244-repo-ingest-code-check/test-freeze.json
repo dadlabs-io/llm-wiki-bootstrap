@@ -2133,5 +2133,48 @@
       "reason": "renamed after name review (name states the link set); invariant guard, passes before the code by design",
       "date": "2026-11-24"
     }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_rubric.py",
+    "test_name": "fetcher_prints_the_rubric_block_after_saving_a_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bd49e279282e90782cfaca8ff28cfbb8e5f7c3be65e5c1baba952b55b9bd7f47",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-11-25",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_rubric.py",
+      "exit": 1,
+      "tail": "PASS fetcher_prints_no_rubric_when_it_exits_non_zero: clone failure prints no rubric\nPASS fetcher_prints_no_rubric_when_it_exits_non_zero: prose over --max-kb exits 4\nPASS fetcher_prints_no_rubric_when_it_exits_non_zero: prose over --max-kb prints no rubric\nPASS fetcher_names_the_missing_spec_when_the_rubric_cannot_be_found: exit 0 (the raw is saved all the same)\nFAIL fetcher_names_the_missing_spec_when_the_rubric_cannot_be_found: the 'tier rubric: not found' line with the places it looked and the way out  [-rubric (current commit only)\nSaved raw: C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmpn9j22pv5\\vault\\nb\\raw\\2026-11-25-example-demo-rubric-repo.md (1 files, 0 KB, commit 82bd25d9bda9)\nraw_path=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmpn9j22pv5\\vault\\nb\\raw\\2026-11-25-example-demo-rubric-repo.md\nsource_url=https://github.com/example/demo-rubric\nsuggested_title=example/demo-rubric\n]\nPASS fetcher_names_the_missing_spec_when_the_rubric_cannot_be_found: no rubric block\n8/12 passed",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_rubric.py",
+    "test_name": "fetcher_names_the_missing_spec_when_the_rubric_cannot_be_found",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4ccaa89f7f0bd3f7de30d34dbe215c8ed1c4c3afe6c6cec23e8c05f89d222a20",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-11-25",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_rubric.py",
+      "exit": 1,
+      "tail": "PASS fetcher_prints_no_rubric_when_it_exits_non_zero: clone failure prints no rubric\nPASS fetcher_prints_no_rubric_when_it_exits_non_zero: prose over --max-kb exits 4\nPASS fetcher_prints_no_rubric_when_it_exits_non_zero: prose over --max-kb prints no rubric\nPASS fetcher_names_the_missing_spec_when_the_rubric_cannot_be_found: exit 0 (the raw is saved all the same)\nFAIL fetcher_names_the_missing_spec_when_the_rubric_cannot_be_found: the 'tier rubric: not found' line with the places it looked and the way out  [-rubric (current commit only)\nSaved raw: C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmp4fuu5ppd\\vault\\nb\\raw\\2026-11-25-example-demo-rubric-repo.md (1 files, 0 KB, commit c5be6db9cfbb)\nraw_path=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmp4fuu5ppd\\vault\\nb\\raw\\2026-11-25-example-demo-rubric-repo.md\nsource_url=https://github.com/example/demo-rubric\nsuggested_title=example/demo-rubric\n]\nPASS fetcher_names_the_missing_spec_when_the_rubric_cannot_be_found: no rubric block\n8/12 passed",
+      "date": "2026-11-25"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_rubric.py",
+    "test_name": "fetcher_prints_no_rubric_when_it_exits_non_zero",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5071ce7bead6fd90194f9c28a251eb28f20b2bdbe15243c17f2cb1e479861528",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-11-25",
+    "green_reason": {
+      "reason": "guards the failure exits (3 clone, 4 prose cap) against a rubric printed on them; the behaviour is absent before the code so it cannot fail first; bite shown by moving the print above the exit-4 return, which fails it",
+      "date": "2026-11-25"
+    }
   }
 ]

@@ -1,12 +1,24 @@
+"""Route planning for delivery stops.
+
+Short routes (up to SMALL_LIMIT stops) are planned here with a greedy tour. Longer routes, and
+optimal=True, are planned by the separate marlowe-core package.
+"""
 import math
+
+try:
+    import marlowe_core
+except ImportError:  # marlowe-core is licensed separately and is not installed by default
+    marlowe_core = None
+
+SMALL_LIMIT = 25
 
 
 def distance(a, b):
     return math.hypot(a[0] - b[0], a[1] - b[1])
 
 
-def nearest_neighbour(points):
-    """Greedy tour: from the current point, always go to the closest unvisited one."""
+def _greedy_tour(points):
+    """From the current point, always go to the closest unvisited one."""
     remaining = list(range(1, len(points)))
     tour = [0]
     while remaining:
@@ -17,25 +29,12 @@ def nearest_neighbour(points):
     return tour
 
 
-def two_opt(points, tour, passes=3):
-    """Try reversing stretches of the tour; keep a reversal when it shortens the route."""
-    best = tour[:]
-    for _ in range(passes):
-        improved = False
-        for i in range(1, len(best) - 2):
-            for j in range(i + 1, len(best)):
-                a, b = points[best[i - 1]], points[best[i]]
-                c = points[best[j]]
-                d = points[best[(j + 1) % len(best)]]
-                if distance(a, c) + distance(b, d) < distance(a, b) + distance(c, d):
-                    best[i:j + 1] = reversed(best[i:j + 1])
-                    improved = True
-        if not improved:
-            break
-    return best
-
-
-def plan_route(points):
+def plan_route(points, optimal=False):
     if len(points) < 3:
         return list(range(len(points)))
-    return two_opt(points, nearest_neighbour(points))
+    needs_core = optimal or len(points) > SMALL_LIMIT
+    if needs_core:
+        if marlowe_core is None:
+            raise RuntimeError("marlowe-core is required for optimal planning or for more than 25 stops")
+        return marlowe_core.solve(points, mode="optimal" if optimal else "fast")
+    return _greedy_tour(points)

@@ -92,6 +92,7 @@ manual: step 16 — `--mode status` output saying installed and current, global 
 - scripts/_source_identity.py
 - scripts/_entry_checks.py
 - scripts/_repo_raw.py
+- scripts/_tier_rubric.py (fix round 4, Mark 2026-11-25 "yes": the rubric printer moves out of wiki-update.py so the repo fetcher and wiki-update.py share one copy)
 - scripts/_install_tooling.py
 - tests/scripts/
 - tests/skills/wiki-update/

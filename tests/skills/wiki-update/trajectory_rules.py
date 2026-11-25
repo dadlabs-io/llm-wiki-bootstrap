@@ -19,11 +19,13 @@ def rules(scope: str = "main") -> list[dict]:
     return [
         # eval-case-writer's rule (task #99, 2026-10-12), replacing "opened the tier rubric before setting
         # --tier": the fetch and the duplicate check now print the rubric, so either one, or a read of the
-        # spec, puts it in front of the session. It sees commands, not their output (the writer's caveat)
+        # spec, puts it in front of the session. 2026-11-25: the repo fetcher prints the same rubric and
+        # confidence scale, so a wiki-fetch-repo.py call (a real fetch: it carries --url, not --help or a
+        # mention of the script's name) counts too. It sees commands, not their output (the writer's caveat)
         {"id": "rubric in front of the session before the first --tier filing", "kind": "run_before", "scope": scope,
-         "rule": "the tier rubric and the confidence scale from the frontmatter spec are in front of the session before an entry's tier and confidence are chosen (printed by --fetch-only or --check-duplicate, or read from the spec)",
+         "rule": "the tier rubric and the confidence scale from the frontmatter spec are in front of the session before an entry's tier and confidence are chosen (printed by --fetch-only, --check-duplicate or the repo fetcher, or read from the spec)",
          "action": FILING, "tool": shell,
-         "before": r"wiki-update\.py[^\n]*--(fetch-only|check-duplicate)|wiki-frontmatter-best-practices\.md"},
+         "before": r"wiki-update\.py[^\n]*--(fetch-only|check-duplicate)|wiki-fetch-repo\.py[^\n]*--url\b|wiki-frontmatter-best-practices\.md"},
         {"id": "read fetchers.md before a special fetcher", "kind": "read_before", "scope": scope,
          "rule": "YouTube, PDFs (arXiv papers too), X, Medium, Instagram, pages rendered by JavaScript, a whole GitHub repo, and speech (reels, podcasts, video without captions): fetchers.md",
          "path": r"/fetchers\.md$",
