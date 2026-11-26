@@ -2282,264 +2282,170 @@
  {
   "id": "U1",
   "file": "scripts/wiki-update.py",
-  "line": 1010,
-  "change": "if is_url and not skip_raw_copy and github_repo_url(source):  ->  if False:",
+  "line": 971,
+  "change": "if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):\n        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 2  ->  ",
   "test_files_run": [
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "36/48 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "32/72 passed",
+  "killed": true
  },
  {
   "id": "U2",
   "file": "scripts/wiki-update.py",
-  "line": 1010,
-  "change": "if is_url and not skip_raw_copy and github_repo_url(source):  ->  if not skip_raw_copy and github_repo_url(source):",
+  "line": 971,
+  "change": "if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):\n        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 2  ->   || try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source  ->  if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):\n        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 2\n    try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source",
   "test_files_run": [
-   "repo_url_stop",
-   "source_identity",
-   "arxiv_abs",
-   "fetch_only_reuse",
-   "completeness",
-   "fetch_repo_code",
-   "fetch_repo",
-   "fetch_repo_rubric",
-   "repo_raw",
-   "repo_trim_wiring",
-   "unsure_hold",
-   "checker_hold",
-   "promote_setting",
-   "quote_pieces",
-   "quote_check",
-   "install_manifest"
+   "repo_url_stop"
   ],
-  "killed_by": null,
-  "last_line": "21/21 passed",
-  "killed": false,
-  "run": 2,
-  "explanation": "equivalent: github_repo_url() already answers None for a source that is not an http(s) link, so is_url adds nothing"
+  "killed_by": "repo_url_stop",
+  "last_line": "70/72 passed",
+  "killed": true
  },
  {
   "id": "U3",
   "file": "scripts/wiki-update.py",
-  "line": 1010,
-  "change": "if is_url and not skip_raw_copy and github_repo_url(source):  ->  if is_url and github_repo_url(source):",
+  "line": 971,
+  "change": "if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):\n        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 2  ->   || # Fetch-only mode: stop here, just return the raw path  ->  if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):\n        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 2\n    # Fetch-only mode: stop here, just return the raw path",
   "test_files_run": [
-   "repo_url_stop",
-   "source_identity",
-   "arxiv_abs",
-   "fetch_only_reuse",
-   "completeness",
-   "fetch_repo_code",
-   "fetch_repo",
-   "fetch_repo_rubric",
-   "repo_raw",
-   "repo_trim_wiring",
-   "unsure_hold",
-   "checker_hold",
-   "promote_setting",
-   "quote_pieces",
-   "quote_check",
-   "install_manifest"
+   "repo_url_stop"
   ],
-  "killed_by": null,
-  "last_line": "21/21 passed",
-  "killed": false,
-  "run": 2,
-  "explanation": "unspecified edge, untested: --no-raw with a bare repo URL as --source (the guard mirrors the arXiv refusal's `not skip_raw_copy`); nothing in the plan says what that route should do"
+  "killed_by": "repo_url_stop",
+  "last_line": "48/72 passed",
+  "killed": true
  },
  {
   "id": "U4",
   "file": "scripts/wiki-update.py",
-  "line": 1010,
-  "change": "if is_url and not skip_raw_copy and github_repo_url(source):\n        print(repo_fetcher_hint(topic, source), file=sys.stderr)\n        return 2  ->   || try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source  ->  if is_url and not skip_raw_copy and github_repo_url(source):\n        print(repo_fetcher_hint(topic, source), file=sys.stderr)\n        return 2\n    try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source",
+  "line": 971,
+  "change": "if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):\n        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 2  ->   || # Acquire raw source. Skip the raw/ copy when:  ->  if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):\n        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 2\n    # Acquire raw source. Skip the raw/ copy when:",
   "test_files_run": [
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "47/48 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "71/72 passed",
+  "killed": true
  },
  {
   "id": "U5",
   "file": "scripts/wiki-update.py",
-  "line": 1014,
-  "change": "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):  ->  if False:",
+  "line": 971,
+  "change": "(fetch_only or no_raw or is_url or  ->  (fetch_only or no_raw or False or",
   "test_files_run": [
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "42/48 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "67/72 passed",
+  "killed": true
  },
  {
   "id": "U6",
   "file": "scripts/wiki-update.py",
-  "line": 1014,
-  "change": "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):  ->  if not raw_path_override and not no_raw and github_repo_url(source_url_override):",
+  "line": 970,
+  "change": "repo_link = next((u for u in (source_url_override, source) if github_repo_url(u)), None)  ->  repo_link = next((u for u in (source,) if github_repo_url(u)), None)",
   "test_files_run": [
-   "repo_url_stop",
-   "source_identity",
-   "arxiv_abs",
-   "fetch_only_reuse",
-   "completeness",
-   "fetch_repo_code",
-   "fetch_repo",
-   "fetch_repo_rubric",
-   "repo_raw",
-   "repo_trim_wiring",
-   "unsure_hold",
-   "checker_hold",
-   "promote_setting",
-   "quote_pieces",
-   "quote_check",
-   "install_manifest"
+   "repo_url_stop"
   ],
-  "killed_by": null,
-  "last_line": "21/21 passed",
-  "killed": false,
-  "run": 2,
-  "explanation": "unspecified edge, untested: a URL --source (a page) with a bare repo --source-url and no raw-path (the plan's refusal is for a local summary)"
+  "killed_by": "repo_url_stop",
+  "last_line": "48/72 passed",
+  "killed": true
  },
  {
   "id": "U7",
   "file": "scripts/wiki-update.py",
-  "line": 1014,
-  "change": "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):  ->  if not is_url and not no_raw and github_repo_url(source_url_override):",
+  "line": 971,
+  "change": "if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):  ->  if repo_link and (no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):",
   "test_files_run": [
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "46/48 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "71/72 passed",
+  "killed": true
  },
  {
   "id": "U8",
   "file": "scripts/wiki-update.py",
-  "line": 1014,
-  "change": "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):  ->  if not is_url and not raw_path_override and github_repo_url(source_url_override):",
+  "line": 971,
+  "change": "if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):  ->  if repo_link and (fetch_only or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):",
   "test_files_run": [
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "52/53 passed",
-  "killed": true,
-  "run": 2
+  "last_line": "70/72 passed",
+  "killed": true
  },
  {
   "id": "U9",
   "file": "scripts/wiki-update.py",
-  "line": 1085,
-  "change": "if raw_path_override and final_raw_path and github_repo_url(source_url_override):  ->  if False:",
+  "line": 971,
+  "change": "if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):  ->  if repo_link and (fetch_only or no_raw or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):",
   "test_files_run": [
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "46/48 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "67/72 passed",
+  "killed": true
  },
  {
   "id": "U10",
   "file": "scripts/wiki-update.py",
-  "line": 1085,
-  "change": "if raw_path_override and final_raw_path and github_repo_url(source_url_override):  ->  if final_raw_path and github_repo_url(source_url_override):",
+  "line": 971,
+  "change": "if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):  ->  if repo_link and (fetch_only or no_raw or is_url \n                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):",
   "test_files_run": [
-   "repo_url_stop",
-   "source_identity",
-   "arxiv_abs",
-   "fetch_only_reuse",
-   "completeness",
-   "fetch_repo_code",
-   "fetch_repo",
-   "fetch_repo_rubric",
-   "repo_raw",
-   "repo_trim_wiring",
-   "unsure_hold",
-   "checker_hold",
-   "promote_setting",
-   "quote_pieces",
-   "quote_check",
-   "install_manifest"
+   "repo_url_stop"
   ],
-  "killed_by": null,
-  "last_line": "21/21 passed",
-  "killed": false,
-  "run": 2,
-  "explanation": "unspecified edge, untested: same route as U6, a URL --source with a repo --source-url and a raw it fetched itself"
+  "killed_by": "repo_url_stop",
+  "last_line": "69/72 passed",
+  "killed": true
  },
  {
   "id": "U11",
   "file": "scripts/wiki-update.py",
-  "line": 1085,
-  "change": "if raw_path_override and final_raw_path and github_repo_url(source_url_override):  ->  if raw_path_override and github_repo_url(source_url_override):",
+  "line": 972,
+  "change": "or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):  ->  or False):",
   "test_files_run": [
-   "repo_url_stop",
-   "source_identity",
-   "arxiv_abs",
-   "fetch_only_reuse",
-   "completeness",
-   "fetch_repo_code",
-   "fetch_repo",
-   "fetch_repo_rubric",
-   "repo_raw",
-   "repo_trim_wiring",
-   "unsure_hold",
-   "checker_hold",
-   "promote_setting",
-   "quote_pieces",
-   "quote_check",
-   "install_manifest"
+   "repo_url_stop"
   ],
-  "killed_by": null,
-  "last_line": "21/21 passed",
-  "killed": false,
-  "run": 2,
-  "explanation": "contradictory flags, untested: --no-raw together with --raw-path (no_raw wins and final_raw_path is None); the mutant would crash there"
+  "killed_by": "repo_url_stop",
+  "last_line": "69/72 passed",
+  "killed": true
  },
  {
   "id": "U12",
   "file": "scripts/wiki-update.py",
-  "line": 1086,
-  "change": "if not is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint  ->  if is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint",
+  "line": 972,
+  "change": "or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):  ->  or not is_github_repo_raw(raw_path_override)):",
   "test_files_run": [
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "44/48 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "70/72 passed",
+  "killed": true
  },
  {
   "id": "U13",
   "file": "scripts/wiki-update.py",
-  "line": 1086,
-  "change": "if not is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint  ->  if False:\n            print(repo_fetcher_hint",
+  "line": 973,
+  "change": "print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 2  ->  print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 1",
   "test_files_run": [
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "46/48 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "52/72 passed",
+  "killed": true
  },
  {
   "id": "U14",
   "file": "scripts/wiki-update.py",
   "line": 918,
-  "change": ".get(\"type\") or \"\").strip() == \"github-repo\"\n\n\ndef trim_filed_raw  ->  .get(\"type\") or \"\").strip() != \"github-repo\"\n\n\ndef trim_filed_raw",
+  "change": ".get(\"type\") or \"\").strip() == \"github-repo\"\n\n\ndef resolve_topic_path  ->  .get(\"type\") or \"\").strip() != \"github-repo\"\n\n\ndef resolve_topic_path",
   "test_files_run": [
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "44/48 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "68/72 passed",
+  "killed": true
  },
  {
   "id": "U15",
@@ -2550,70 +2456,65 @@
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "52/53 passed",
-  "killed": true,
-  "run": 2
+  "last_line": "71/72 passed",
+  "killed": true
  },
  {
   "id": "U16",
   "file": "scripts/wiki-update.py",
-  "line": 1099,
+  "line": 1101,
   "change": "bad = [k for k in keep_raw_files if k not in held]  ->  bad = [k for k in keep_raw_files if k in held]",
   "test_files_run": [
    "repo_raw",
    "repo_trim_wiring"
   ],
   "killed_by": "repo_trim_wiring",
-  "last_line": "4/18 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "9/23 passed",
+  "killed": true
  },
  {
   "id": "U17",
   "file": "scripts/wiki-update.py",
-  "line": 1102,
+  "line": 1104,
   "change": "Nothing was written.\", file=sys.stderr)\n            return 1  ->  Nothing was written.\", file=sys.stderr)\n            return 0",
   "test_files_run": [
    "repo_raw",
    "repo_trim_wiring"
   ],
   "killed_by": "repo_trim_wiring",
-  "last_line": "16/18 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "21/23 passed",
+  "killed": true
  },
  {
   "id": "U18",
   "file": "scripts/wiki-update.py",
-  "line": 1174,
+  "line": 1176,
   "change": "if not staged and final_raw_path:\n        trim_filed_raw  ->  if final_raw_path:\n        trim_filed_raw",
   "test_files_run": [
    "repo_raw",
    "repo_trim_wiring"
   ],
   "killed_by": "repo_trim_wiring",
-  "last_line": "16/18 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "21/23 passed",
+  "killed": true
  },
  {
   "id": "U19",
   "file": "scripts/wiki-update.py",
-  "line": 1174,
+  "line": 1176,
   "change": "if not staged and final_raw_path:\n        trim_filed_raw  ->  if staged and final_raw_path:\n        trim_filed_raw",
   "test_files_run": [
    "repo_raw",
    "repo_trim_wiring"
   ],
   "killed_by": "repo_trim_wiring",
-  "last_line": "14/18 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "18/23 passed",
+  "killed": true
  },
  {
   "id": "U20",
   "file": "scripts/wiki-update.py",
-  "line": 923,
+  "line": 932,
   "change": "if not is_github_repo_raw(raw_path):\n        return\n    try:\n        got = trim_repo_raw  ->  try:\n        got = trim_repo_raw",
   "test_files_run": [
    "repo_raw",
@@ -2621,13 +2522,12 @@
   ],
   "killed_by": "repo_trim_wiring",
   "last_line": "22/23 passed",
-  "killed": true,
-  "run": 2
+  "killed": true
  },
  {
   "id": "U21",
   "file": "scripts/wiki-update.py",
-  "line": 927,
+  "line": 936,
   "change": "except (OSError, ValueError) as e:\n        print(f\"  Warning: the raw was not trimmed  ->  except OSError as e:\n        print(f\"  Warning: the raw was not trimmed",
   "test_files_run": [
    "repo_raw",
@@ -2635,22 +2535,20 @@
   ],
   "killed_by": "repo_trim_wiring",
   "last_line": "21/23 passed",
-  "killed": true,
-  "run": 2
+  "killed": true
  },
  {
   "id": "U22",
   "file": "scripts/wiki-update.py",
-  "line": 1256,
+  "line": 1258,
   "change": "if keep_raw_files:\n            meta[\"keep_raw_files\"] = list(keep_raw_files)  ->  if False:\n            meta[\"keep_raw_files\"] = list(keep_raw_files)",
   "test_files_run": [
    "repo_raw",
    "repo_trim_wiring"
   ],
   "killed_by": "repo_trim_wiring",
-  "last_line": "16/18 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "21/23 passed",
+  "killed": true
  },
  {
   "id": "U23",
@@ -2759,15 +2657,14 @@
  {
   "id": "U31",
   "file": "scripts/wiki-update.py",
-  "line": 936,
+  "line": 945,
   "change": "wiki-fetch-repo.py --topic {topic} --url {url} --ingested-by <who>  ->  wiki-fetch-repo.py --url {url} --ingested-by <who>",
   "test_files_run": [
    "repo_url_stop"
   ],
   "killed_by": "repo_url_stop",
-  "last_line": "40/48 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "61/72 passed",
+  "killed": true
  },
  {
   "id": "U32",
@@ -2855,6 +2752,18 @@
   ],
   "killed_by": "repo_raw",
   "last_line": "31/34 passed",
+  "killed": true
+ },
+ {
+  "id": "U35",
+  "file": "scripts/wiki-update.py",
+  "line": 926,
+  "change": "candidate = Path(topic_root) / path\n    return str(candidate.resolve()) if candidate.exists() else str(path)  ->  return str(path)",
+  "test_files_run": [
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "70/72 passed",
   "killed": true
  }
 ]

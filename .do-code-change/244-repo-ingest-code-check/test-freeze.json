@@ -2552,6 +2552,10 @@
     "green_reason": {
       "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) U8 (--no-raw summary refused), each killed by test_repo_url_stop.py (hand-mutation-result.json)",
       "date": "2026-11-25"
+    },
+    "retired": {
+      "reason": "fix round 6, Mark 2026-11-26: one rule for every route, so a bare repo link filed with --no-raw is now refused (exit 2); the test asserted exit 0; replaced by no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing",
+      "date": "2026-11-26"
     }
   },
   {
@@ -2689,6 +2693,153 @@
       "command": "uv run python tests/scripts/test_repo_raw.py",
       "exit": 1,
       "tail": "PASS trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed: another entry cites it, the folder is not raw/, so it is untouched and the reason names raw/\nPASS trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it: the current entry cites another raw, so it is untouched and the reason says it does not cite it\nPASS trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic: an entry of topic other cites this topic's raw by its full path, so it is untouched with the reason\nPASS trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: ValueError, and the raw is byte-identical\nPASS trim_does_not_keep_a_code_file_the_entry_names_without_quoting: no code section is kept, both are link lines\nPASS trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line: the heading line occurs twice, so the split is ambiguous: nothing is trimmed, the file is byte-identical and the reason names the ambiguity and the path\nPASS trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line: taking the last occurrence would cut the guide in two, so the raw is left untouched with the reason\nFAIL trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code: the header has no code list, so a list quoted in the README is not read as one: the README is whole, nothing is linked  [((1, 1), 'de files were found: the repository holds only documents.\\n\\n## File: README.md\\n\\n# Demo\\n\\nThe raw lists code like:\\n\\nCode files, in the order below:\\n\\n- `x`\\n\\n## Not kept (permanent links at cfea89c731ed)\\n\\n- x \ufffd https://github.com/example/demo-code/blob/cfea89c731edc501c36bd94e6814163c00001bfa/x (0.0 KB)\\n')]\nFAIL trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one: the README line sits before the guide's heading, so the guide's and the other file's own headings are the only ones after it: all three sections are whole  [(None, '1a785bd441683cf` \ufffd **Files**: 3 (0 KB) \ufffd **Code**: 0 (0.0 KB)\\n\\nFiles, in the order below:\\n\\n- `README.md`\\n- `docs/guide.md`\\n- `docs/other.md`\\n\\n## Size summary\\n\\nNo code files were found: the repository holds only documents.\\n\\n## File: README.md\\n\\n# Demo\\n\\nThe format:\\n\\n## File: docs/other.md\\n\\nEnd of readme.\\n\\n## File: docs/guide.md\\n\\n# Guide\\n\\nThe guide text.\\n\\n## File: docs/other.md\\n\\n# Other\\n\\nOther notes.\\n')]\nPASS trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order: a heading found only before the previous one is not a section after it, and nothing is written\n32/34 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "page_url_source_for_a_bare_repo_link_is_refused_even_with_a_github_repo_raw_path",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c10217436bca2220678f5870a682d18428ae2078018e98c3f2ee198ccea25e1e",
+    "frozen_at_step": "fix-6",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fa85c1f5028ef4dd6a14d4771f203e28537f627cc36f3bc0a6ad717772077391",
+    "frozen_at_step": "fix-6",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "57a11f6a3e8317c28f55b9b2a22c9c1400e860cce7553f0e62a5f9ea86f5aeba",
+    "frozen_at_step": "fix-6",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8c8b41cb24de254aca66082cc955515a553e4608bab5391aeb78be9abcd8f620",
+    "frozen_at_step": "fix-6",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "16b64c02ffd6bc120f3614060f75e744e058cfc5477b652a0d0a49c5d48fa079",
+    "frozen_at_step": "fix-6",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "guard: the old step-3 stop already refused this route (a bare repo URL as --source), so it passes first; it pins that the single rule keeps that route, bite proven by the fix-6 mutant that ignores --source",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "page_url_source_for_a_bare_repo_link_is_refused_before_any_fetch_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d7f907e238204c13ccc7caa634f46fc0834dfdb1e8cdb4587470a6b978cddeae",
+    "frozen_at_step": "fix-6",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: writing nothing was checked under nb only; now checks the whole vault",
+        "date": "2026-11-26",
+        "step": "fix-6",
+        "hash": "d7f907e238204c13ccc7caa634f46fc0834dfdb1e8cdb4587470a6b978cddeae"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: writing nothing was checked under nb only; now checks the whole vault"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "317a6e8e930ccd260f3bf6e49235337cc76b929628982419f8ea7fd65738c240",
+    "frozen_at_step": "fix-6",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: writing nothing was checked under nb only; now checks the whole vault",
+        "date": "2026-11-26",
+        "step": "fix-6",
+        "hash": "317a6e8e930ccd260f3bf6e49235337cc76b929628982419f8ea7fd65738c240"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: writing nothing was checked under nb only; now checks the whole vault"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "fetch_only_of_a_local_summary_with_a_github_repo_raw_path_is_refused_for_a_bare_repo_source_url",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "103cc3ab8044989486225db76a55b2037e7e90f46c06ba237dc4022b2ab7d0ac",
+    "frozen_at_step": "fix-6",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "written after the first fix-6 mutation run: mutant U7 (--fetch-only dropped from the rule) survived; passes on the real code first, bite proven by that mutant in the rerun",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "refused_route_for_a_bare_repo_link_already_filed_exits_2_not_the_dedup_skip",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0b0862f9aaf63ccf4fed3bd8c019042cc6c8831ef73c16c0c0654f53fef9ec9b",
+    "frozen_at_step": "fix-6",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "written after the first fix-6 mutation run: mutant U4 (rule after the dedup skip) survived; pins the rule's place before dedup; bite proven by U4 in the rerun",
       "date": "2026-11-26"
     }
   }

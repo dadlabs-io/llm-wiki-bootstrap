@@ -11,11 +11,13 @@ network: every wiki-update run has a dead proxy.
 """
 from __future__ import annotations
 
+import http.server
 import importlib.util
 import os
 import subprocess
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -216,20 +218,6 @@ def github_repo_url_gives_none_for_a_scheme_that_is_not_http():
         check(f"{name}: {url} is no bare repo", github_repo_url(url) is None, github_repo_url(url))
 
 
-def local_summary_filed_with_no_raw_for_a_bare_repo_link_is_not_refused():
-    name = "local_summary_filed_with_no_raw_for_a_bare_repo_link_is_not_refused"
-    with tempfile.TemporaryDirectory() as td:
-        vault = notebook(Path(td))
-        summary = Path(td) / "summary.md"
-        summary.write_text("# Demo\n\nOur own note about the repository, with no outside raw.\n", encoding="utf-8")
-        p = update(vault, "--source", str(summary), "--source-url", REPO, "--no-raw", "--direct", "--no-gate", "test",
-                   "--no-index", "--skip-integration")
-        out = p.stdout + p.stderr
-        written = files_under(vault / "nb" / "wiki")
-    check(f"{name}: exit 0 and the entry is written, the fetcher is not demanded",
-          p.returncode == 0 and written == ["summary.md"] and "wiki-fetch-repo.py" not in out, (p.returncode, out[-400:], written))
-
-
 def raw_path_naming_a_missing_file_for_a_bare_repo_link_is_refused_naming_the_fetcher():
     name = "raw_path_naming_a_missing_file_for_a_bare_repo_link_is_refused_naming_the_fetcher"
     with tempfile.TemporaryDirectory() as td:
@@ -248,9 +236,184 @@ def raw_path_naming_a_missing_file_for_a_bare_repo_link_is_refused_naming_the_fe
           p.returncode == 2 and "wiki-fetch-repo.py" in out and "--topic nb" in out and written == [], (p.returncode, out[-400:], written))
 
 
+# ── fix round 6 (Mark 2026-11-26): ONE rule, whatever the route a repository link comes in by ──
+
+
+class PageHandler(http.server.BaseHTTPRequestHandler):
+    """Serves a README as a page from 127.0.0.1 and counts every request."""
+    hits: list[str] = []
+
+    def do_GET(self):  # noqa: N802
+        PageHandler.hits.append(self.path)
+        body = b"# Demo\n\nA README served as a page, standing for the raw.githubusercontent.com address.\n"
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):  # silence
+        pass
+
+
+PAGE_SERVER = http.server.ThreadingHTTPServer(("127.0.0.1", 0), PageHandler)
+threading.Thread(target=PAGE_SERVER.serve_forever, daemon=True).start()
+PAGE_URL = f"http://127.0.0.1:{PAGE_SERVER.server_port}/example/demo/HEAD/README.md"
+
+
+def update_local(vault: Path, *args: str):
+    """update(), but 127.0.0.1 is reachable (the page server above): no proxy, nothing else is."""
+    env = dict(os.environ, NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
+    for key in ("HTTPS_PROXY", "HTTP_PROXY", "https_proxy", "http_proxy", "ALL_PROXY", "all_proxy"):
+        env.pop(key, None)
+    return subprocess.run([sys.executable, str(SCRIPTS / "wiki-update.py"), "--vault", str(vault), "--topic", "nb", *args],
+                          capture_output=True, text=True, encoding="utf-8", env=env, timeout=120)
+
+
+def write_repo_raw(vault: Path) -> None:
+    raw = vault / "nb" / "raw"
+    raw.mkdir(exist_ok=True)
+    (raw / "repo.md").write_text(f"---\nsource_url: {REPO}\ntype: github-repo\ncommit: abc\n---\n\n# Demo\n\n"
+                                 "## File: README.md\n\nA demo.\n", encoding="utf-8")
+
+
+def page_url_source_for_a_bare_repo_link_is_refused_before_any_fetch_writing_nothing():
+    name = "page_url_source_for_a_bare_repo_link_is_refused_before_any_fetch_writing_nothing"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        before = len(PageHandler.hits)
+        p = update_local(vault, "--source", PAGE_URL, "--source-url", REPO, "--direct", "--no-gate", "test",
+                         "--no-index", "--skip-integration")
+        out = p.stdout + p.stderr
+        fetched = len(PageHandler.hits) - before
+        written = files_under(vault)
+    check(f"{name}: exit 2 with the fetcher command, the topic and the repo link",
+          p.returncode == 2 and "wiki-fetch-repo.py" in out and "--topic nb" in out and REPO in out, (p.returncode, out[-400:]))
+    check(f"{name}: the page is never requested", fetched == 0, fetched)
+    check(f"{name}: no entry and no raw is written", written == [], written)
+
+
+def page_url_source_for_a_bare_repo_link_is_refused_even_with_a_github_repo_raw_path():
+    name = "page_url_source_for_a_bare_repo_link_is_refused_even_with_a_github_repo_raw_path"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        write_repo_raw(vault)
+        before = len(PageHandler.hits)
+        p = update_local(vault, "--source", PAGE_URL, "--source-url", REPO, "--raw-path", "raw/repo.md", "--direct",
+                         "--no-gate", "test", "--no-index", "--skip-integration")
+        out = p.stdout + p.stderr
+        fetched = len(PageHandler.hits) - before
+        written = files_under(vault / "nb")
+    check(f"{name}: exit 2 with the fetcher command", p.returncode == 2 and "wiki-fetch-repo.py" in out, (p.returncode, out[-400:]))
+    check(f"{name}: the page is never requested", fetched == 0, fetched)
+    check(f"{name}: no entry and no second raw is written", written == ["repo.md"], written)
+
+
+def fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch():
+    name = "fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        before = len(PageHandler.hits)
+        p = update_local(vault, "--source", PAGE_URL, "--source-url", REPO, "--fetch-only")
+        out = p.stdout + p.stderr
+        fetched = len(PageHandler.hits) - before
+        written = files_under(vault / "nb")
+    check(f"{name}: exit 2 with the fetcher command", p.returncode == 2 and "wiki-fetch-repo.py" in out and REPO in out,
+          (p.returncode, out[-400:]))
+    check(f"{name}: the page is never requested", fetched == 0, fetched)
+    check(f"{name}: nothing is written", written == [], written)
+
+
+def no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing():
+    name = "no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        summary = Path(td) / "summary.md"
+        summary.write_text("# Demo\n\nOur own note about the repository, with no outside raw.\n", encoding="utf-8")
+        p = update(vault, "--source", str(summary), "--source-url", REPO, "--no-raw", "--direct", "--no-gate", "test",
+                   "--no-index", "--skip-integration")
+        out = p.stdout + p.stderr
+        written = files_under(vault)
+    check(f"{name}: exit 2 with the fetcher command, the topic and the repo link",
+          p.returncode == 2 and "wiki-fetch-repo.py" in out and "--topic nb" in out and REPO in out, (p.returncode, out[-400:]))
+    check(f"{name}: no entry and no raw is written", written == [], written)
+
+
+def no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused():
+    name = "no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        write_repo_raw(vault)
+        summary = Path(td) / "summary.md"
+        summary.write_text("# Demo\n\nA summary.\n", encoding="utf-8")
+        p = update(vault, "--source", str(summary), "--source-url", REPO, "--raw-path", "raw/repo.md", "--no-raw", "--direct",
+                   "--no-gate", "test", "--no-index", "--skip-integration")
+        out = p.stdout + p.stderr
+        written = files_under(vault / "nb" / "wiki")
+    check(f"{name}: exit 2 with the fetcher command", p.returncode == 2 and "wiki-fetch-repo.py" in out, (p.returncode, out[-400:]))
+    check(f"{name}: no entry is written", written == [], written)
+
+
+def no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch():
+    name = "no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        p = update(vault, "--source", REPO, "--no-raw", "--direct", "--no-gate", "test", "--no-index", "--skip-integration")
+        out = p.stdout + p.stderr
+        written = files_under(vault / "nb")
+    check(f"{name}: exit 2 with the fetcher command", p.returncode == 2 and "wiki-fetch-repo.py" in out and REPO in out,
+          (p.returncode, out[-400:]))
+    check(f"{name}: no fetch is attempted", "Fetching:" not in out, out[-300:])
+    check(f"{name}: no entry and no raw is written", written == [], written)
+
+
+def bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path():
+    name = "bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        write_repo_raw(vault)
+        p = update(vault, "--source", REPO, "--raw-path", "raw/repo.md", "--direct", "--no-gate", "test", "--no-index",
+                   "--skip-integration")
+        out = p.stdout + p.stderr
+        written = files_under(vault / "nb")
+    check(f"{name}: exit 2 with the fetcher command", p.returncode == 2 and "wiki-fetch-repo.py" in out, (p.returncode, out[-400:]))
+    check(f"{name}: no fetch is attempted, no entry and no second raw is written",
+          "Fetching:" not in out and written == ["repo.md"], (out[-300:], written))
+
+
+def fetch_only_of_a_local_summary_with_a_github_repo_raw_path_is_refused_for_a_bare_repo_source_url():
+    name = "fetch_only_of_a_local_summary_with_a_github_repo_raw_path_is_refused_for_a_bare_repo_source_url"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        write_repo_raw(vault)
+        summary = Path(td) / "summary.md"
+        summary.write_text("# Demo\n\nA summary.\n", encoding="utf-8")
+        p = update(vault, "--source", str(summary), "--source-url", REPO, "--raw-path", "raw/repo.md", "--fetch-only")
+        out = p.stdout + p.stderr
+    check(f"{name}: exit 2 with the fetcher command and no raw_path line",
+          p.returncode == 2 and "wiki-fetch-repo.py" in out and "raw_path=" not in out, (p.returncode, out[-400:]))
+
+
+def refused_route_for_a_bare_repo_link_already_filed_exits_2_not_the_dedup_skip():
+    name = "refused_route_for_a_bare_repo_link_already_filed_exits_2_not_the_dedup_skip"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        folder = vault / "nb" / "wiki" / "research"
+        folder.mkdir()
+        (folder / "demo.md").write_text(f"---\ntitle: Demo\nsource_url: {REPO}\n---\n\n# Demo\n", encoding="utf-8")
+        summary = Path(td) / "summary.md"
+        summary.write_text("# Demo\n\nOur own note.\n", encoding="utf-8")
+        p = update(vault, "--source", str(summary), "--source-url", REPO, "--no-raw", "--direct", "--no-gate", "test",
+                   "--no-index", "--skip-integration")
+        out = p.stdout + p.stderr
+    check(f"{name}: exit 2 with the fetcher command, no dedup skip",
+          p.returncode == 2 and "wiki-fetch-repo.py" in out and "Skip (dedup)" not in out, (p.returncode, out[-400:]))
+
+
 TESTS = (
+    fetch_only_of_a_local_summary_with_a_github_repo_raw_path_is_refused_for_a_bare_repo_source_url,
+    refused_route_for_a_bare_repo_link_already_filed_exits_2_not_the_dedup_skip,
     github_repo_url_gives_none_for_a_scheme_that_is_not_http,
-    local_summary_filed_with_no_raw_for_a_bare_repo_link_is_not_refused,
     raw_path_naming_a_missing_file_for_a_bare_repo_link_is_refused_naming_the_fetcher,
     github_repo_url_names_owner_plus_repo_for_each_bare_form,
     github_repo_url_gives_none_for_non_repo_links,
@@ -263,6 +426,13 @@ TESTS = (
     github_repo_type_raw_through_raw_path_files_the_entry,
     hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_the_fetcher_writing_no_entry_or_raw,
     local_summary_with_no_raw_path_is_filed_for_a_page_blob_or_issues_source_link,
+    page_url_source_for_a_bare_repo_link_is_refused_before_any_fetch_writing_nothing,
+    page_url_source_for_a_bare_repo_link_is_refused_even_with_a_github_repo_raw_path,
+    fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch,
+    no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing,
+    no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused,
+    no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch,
+    bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path,
 )
 
 

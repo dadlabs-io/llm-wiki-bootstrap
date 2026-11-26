@@ -217,31 +217,33 @@ m("E14", "quote", E, "for block in _blockquotes(_strip_footer(body)):\n        b
   "for block in _blockquotes(body):\n        block = _norm_quotes(block)\n        spans = _QUOTED_SPAN_RE.findall(block)\n        if not spans:\n            spans = [re.split(")
 
 # ---------------- wiki-update.py
-m("U1", "stop", U, "if is_url and not skip_raw_copy and github_repo_url(source):", "if False:")
-m("U2", "stop", U, "if is_url and not skip_raw_copy and github_repo_url(source):", "if not skip_raw_copy and github_repo_url(source):")
-m("U3", "stop", U, "if is_url and not skip_raw_copy and github_repo_url(source):", "if is_url and github_repo_url(source):")
-STOP_BLOCK = ("    if is_url and not skip_raw_copy and github_repo_url(source):\n"
-              "        print(repo_fetcher_hint(topic, source), file=sys.stderr)\n        return 2\n")
-m("U4", "stop", U, [(STOP_BLOCK, ""),
-                    ("    try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source\n",
-                     STOP_BLOCK + "    try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source\n")])  # stop after the reuse
-m("U5", "stop", U, "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):", "if False:")
-m("U6", "stop", U, "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):",
-  "if not raw_path_override and not no_raw and github_repo_url(source_url_override):")
-m("U7", "stop", U, "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):",
-  "if not is_url and not no_raw and github_repo_url(source_url_override):")
-m("U8", "stop", U, "if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):",
-  "if not is_url and not raw_path_override and github_repo_url(source_url_override):")
-m("U9", "stop", U, "if raw_path_override and final_raw_path and github_repo_url(source_url_override):", "if False:")
-m("U10", "stop", U, "if raw_path_override and final_raw_path and github_repo_url(source_url_override):",
-  "if final_raw_path and github_repo_url(source_url_override):")
-m("U11", "stop", U, "if raw_path_override and final_raw_path and github_repo_url(source_url_override):",
-  "if raw_path_override and github_repo_url(source_url_override):")
-m("U12", "stop", U, "        if not is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint",
-  "        if is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint")
-m("U13", "stop", U, "        if not is_github_repo_raw(final_raw_path):\n            print(repo_fetcher_hint",
-  "        if False:\n            print(repo_fetcher_hint")
-m("U14", "stop", U, '.get("type") or "").strip() == "github-repo"\n\n\ndef trim_filed_raw', '.get("type") or "").strip() != "github-repo"\n\n\ndef trim_filed_raw')
+# fix round 6 (2026-11-26): the three per-route checks (old U1-U13) are ONE rule; old ids U1-U13 are retired, U1-U13 below are the new mutants
+RULE_IF = ("    if repo_link and (fetch_only or no_raw or is_url or not raw_path_override\n"
+           "                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):\n")
+RULE_BLOCK = RULE_IF + "        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 2\n"
+m("U1", "stop", U, RULE_BLOCK, "")  # rule removed
+AFTER_REUSE = "    try:\n        if prior:\n            raw_path, body, suggested_title, source_url = prior, None, None, source\n"
+m("U2", "stop", U, [(RULE_BLOCK, ""), (AFTER_REUSE, RULE_BLOCK + AFTER_REUSE)])  # rule after the reuse
+AFTER_FETCH = "    # Fetch-only mode: stop here, just return the raw path"
+m("U3", "stop", U, [(RULE_BLOCK, ""), (AFTER_FETCH, RULE_BLOCK + AFTER_FETCH)])  # rule after the fetch
+AFTER_DEDUP = "    # Acquire raw source. Skip the raw/ copy when:"
+m("U4", "stop", U, [(RULE_BLOCK, ""), (AFTER_DEDUP, RULE_BLOCK + AFTER_DEDUP)])  # rule after the dedup skip
+# U5 (first run: `github_repo_url(source) or` dropped from the condition) survived: equivalent, a bare repo URL as --source is always is_url, so the is_url clause refuses it; the disjunct was deleted from the rule.
+m("U5", "stop", U, "(fetch_only or no_raw or is_url or", "(fetch_only or no_raw or False or")  # a URL as --source (repo or page) not refused by is_url
+m("U6", "stop", U, "repo_link = next((u for u in (source_url_override, source) if github_repo_url(u)), None)",
+  "repo_link = next((u for u in (source,) if github_repo_url(u)), None)")  # --source-url ignored
+m("U7", "stop", U, RULE_IF, RULE_IF.replace("(fetch_only or ", "(", 1))  # --fetch-only not refused
+m("U8", "stop", U, RULE_IF, RULE_IF.replace("or no_raw ", "", 1))  # --no-raw not refused
+m("U9", "stop", U, RULE_IF, RULE_IF.replace("or is_url or ", "or ", 1))  # a page URL as --source not refused
+m("U10", "stop", U, RULE_IF, RULE_IF.replace("or not raw_path_override\n", "\n", 1))  # no --raw-path not refused
+m("U11", "stop", U, "or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):", "or False):")  # any raw passes
+m("U12", "stop", U, "or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):",
+  "or not is_github_repo_raw(raw_path_override)):")  # raw path not resolved against the topic root
+m("U13", "stop", U, "        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 2\n",
+  "        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)\n        return 1\n")  # exit code
+m("U14", "stop", U, '.get("type") or "").strip() == "github-repo"\n\n\ndef resolve_topic_path', '.get("type") or "").strip() != "github-repo"\n\n\ndef resolve_topic_path')
+m("U35", "stop", U, "    candidate = Path(topic_root) / path\n    return str(candidate.resolve()) if candidate.exists() else str(path)",
+  "    return str(path)")  # fix round 6: the topic-root lookup of a relative --raw-path dropped
 m("U15", "stop", U, "    if not p.is_file():\n        return False\n    return str(split_frontmatter", "    if not p.is_file():\n        return True\n    return str(split_frontmatter")
 m("U16", "raw", U, "bad = [k for k in keep_raw_files if k not in held]", "bad = [k for k in keep_raw_files if k in held]")
 m("U17", "raw", U, "Nothing was written.\", file=sys.stderr)\n            return 1", "Nothing was written.\", file=sys.stderr)\n            return 0")

@@ -918,6 +918,15 @@ def is_github_repo_raw(path):
     return str(split_frontmatter(p.read_text(encoding="utf-8", errors="replace"))[0].get("type") or "").strip() == "github-repo"
 
 
+def resolve_topic_path(topic_root, path):
+    """A relative --raw-path is relative to the topic root (the frontmatter spec's `raw/<file>.md`), not to the shell cwd:
+    the file there when it exists, else the path as given."""
+    if Path(path).is_absolute():
+        return str(path)
+    candidate = Path(topic_root) / path
+    return str(candidate.resolve()) if candidate.exists() else str(path)
+
+
 def trim_filed_raw(raw_path, entry_path, keep):
     """After a direct filing: trim the repo raw its entry rests on (task #244). A raw that is no repo raw is left as it is."""
     if not is_github_repo_raw(raw_path):
@@ -951,6 +960,18 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
 
     raw_dir = topic_root / "raw"
     wiki_dir = topic_root / "wiki"
+
+    # THE one rule for a GitHub repository link (task #244, Mark 2026-11-26: one way in, however the link arrives): an entry
+    # whose --source or --source-url is a bare repo link is filed only from a raw wiki-fetch-repo.py made (`type:
+    # github-repo`), given as --raw-path beside a local --source. Every other route (a repo or page URL as --source, a
+    # fetch, --no-raw, no --raw-path, a README-only raw) stops here, the first thing after the notebook is found: before
+    # any dedup, reuse, fetch or write.
+    is_url = source.startswith(("http://", "https://"))
+    repo_link = next((u for u in (source_url_override, source) if github_repo_url(u)), None)
+    if repo_link and (fetch_only or no_raw or is_url or not raw_path_override
+                      or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):
+        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)
+        return 2
 
     # Fail fast on a folder that would create a phantom new top-level wiki
     # folder (direct mode has no staging safety net to catch it later).
@@ -996,7 +1017,6 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
     # - --raw-path override is given AND source is local (verbatim raw already exists)
     # - --no-raw flag is set (self-authored content with no external source)
     slug_hint = slugify(title) if title else None
-    is_url = source.startswith(("http://", "https://"))
     skip_raw_copy = no_raw or (bool(raw_path_override) and not is_url)
     # An arXiv paper link is a PDF: this fetch would save the abstract page (an abs link) or the PDF's
     # bytes as text (a pdf link). The script routes it, not a table row a session may skip (task #104).
@@ -1004,15 +1024,6 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
         print(f"Refusing to fetch: {source} is an arXiv paper; this fetch would save no paper text. Run:\n"
               f"  wiki-fetch-pdf.py --topic {topic} --source {source} --ingested-by <who>\n"
               "(it downloads the PDF and keeps this link as source_url; then continue at step 2)", file=sys.stderr)
-        return 2
-    # A bare GitHub repo link is the whole repository, not its README: the repo fetcher puts the README, the prose and
-    # the main code in one raw (task #244). Stopped here, before any reuse of an earlier README-only raw.
-    if is_url and not skip_raw_copy and github_repo_url(source):
-        print(repo_fetcher_hint(topic, source), file=sys.stderr)
-        return 2
-    # The same for a hand-written summary filed for a repo link with no raw of its own: its copy would become the raw.
-    if not is_url and not raw_path_override and not no_raw and github_repo_url(source_url_override):
-        print(repo_fetcher_hint(topic, source_url_override), file=sys.stderr)
         return 2
     # A source fetched before is read from that raw, not fetched again (task #106); --refetch saves a
     # new copy on purpose (the source changed). A raw an entry already cites is a duplicate.
@@ -1071,21 +1082,12 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
     # spec's convention: `raw/<file>.md`), NOT to the shell cwd. Bug fixed
     # 2026-09-02: resolving against cwd wrote a footer link that climbed out
     # of the notebook into whatever repo the agent happened to be sitting in.
-    if final_raw_path and not Path(final_raw_path).is_absolute():
-        topic_candidate = topic_root / final_raw_path
-        if topic_candidate.exists():
-            final_raw_path = str(topic_candidate.resolve())
-        elif not Path(final_raw_path).exists():
+    if final_raw_path:
+        final_raw_path = resolve_topic_path(topic_root, final_raw_path)
+        if not Path(final_raw_path).is_absolute() and not Path(final_raw_path).exists():
             print(f"  Warning: --raw-path {final_raw_path} not found under topic root "
                   f"({topic_root}) or cwd — frontmatter will carry a phantom raw_path.",
                   file=sys.stderr)
-
-    # A hand-made raw for a repository link (a ticket's README-only raw) is not the repository (task #244, Decision G):
-    # only a `type: github-repo` raw from wiki-fetch-repo.py is filed for a bare repo link. No override.
-    if raw_path_override and final_raw_path and github_repo_url(source_url_override):
-        if not is_github_repo_raw(final_raw_path):
-            print(repo_fetcher_hint(topic, source_url_override), file=sys.stderr)
-            return 2
 
     # --keep-raw-file marks files of a repo raw the trim keeps (task #244): each must be a section of the raw, checked
     # before anything is written.
