@@ -2842,5 +2842,20 @@
       "reason": "written after the first fix-6 mutation run: mutant U4 (rule after the dedup skip) survived; pins the rule's place before dedup; bite proven by U4 in the rerun",
       "date": "2026-11-26"
     }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "raw_path_that_does_not_resolve_is_refused_saying_it_was_not_found_with_where_it_looked",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5230ff266ed20fff81e4916e63f7cd689561434d5546e3f30bfc7636aaddacf9",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "PASS fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch: nothing is written\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: exit 2 with the fetcher command, the topic and the repo link\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: no entry and no raw is written\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n72/74 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
   }
 ]

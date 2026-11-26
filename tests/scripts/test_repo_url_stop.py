@@ -410,7 +410,30 @@ def refused_route_for_a_bare_repo_link_already_filed_exits_2_not_the_dedup_skip(
           p.returncode == 2 and "wiki-fetch-repo.py" in out and "Skip (dedup)" not in out, (p.returncode, out[-400:]))
 
 
+def raw_path_that_does_not_resolve_is_refused_saying_it_was_not_found_with_where_it_looked():
+    name = "raw_path_that_does_not_resolve_is_refused_saying_it_was_not_found_with_where_it_looked"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        elsewhere = Path(td) / "elsewhere"
+        elsewhere.mkdir()
+        summary = Path(td) / "summary.md"
+        summary.write_text("# Demo\n\nA summary.\n", encoding="utf-8")
+        env = dict(os.environ, HTTPS_PROXY=DEAD, HTTP_PROXY=DEAD, PYTHONIOENCODING="utf-8")
+        p = subprocess.run([sys.executable, str(SCRIPTS / "wiki-update.py"), "--vault", str(vault), "--topic", "nb", "--source",
+                            str(summary), "--source-url", REPO, "--raw-path", "notebooks/nb/raw/x-repo.md", "--direct", "--no-gate",
+                            "test", "--no-index", "--skip-integration"], capture_output=True, text=True, encoding="utf-8",
+                           env=env, cwd=str(elsewhere), timeout=120)
+        out = p.stdout + p.stderr
+        written = files_under(vault)
+    check(f"{name}: exit 2, the path as given, the topic root and the cwd named, the topic-root rule stated, no entry written",
+          p.returncode == 2 and "--raw-path" in out and "not found" in out and "notebooks/nb/raw/x-repo.md" in out
+          and str(vault / "nb") in out and str(elsewhere) in out and "relative to the topic root" in out and "raw/<file>.md" in out
+          and written == [], (p.returncode, out[-600:], written))
+    check(f"{name}: it does not say a README alone is the problem", "README alone" not in out, out[-600:])
+
+
 TESTS = (
+    raw_path_that_does_not_resolve_is_refused_saying_it_was_not_found_with_where_it_looked,
     fetch_only_of_a_local_summary_with_a_github_repo_raw_path_is_refused_for_a_bare_repo_source_url,
     refused_route_for_a_bare_repo_link_already_filed_exits_2_not_the_dedup_skip,
     github_repo_url_gives_none_for_a_scheme_that_is_not_http,

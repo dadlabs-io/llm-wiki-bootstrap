@@ -940,7 +940,13 @@ def trim_filed_raw(raw_path, entry_path, keep):
         print(f"raw trimmed: kept {got[0]} files, {got[1]} linked")
 
 
-def repo_fetcher_hint(topic, url):
+def repo_fetcher_hint(topic, url, raw_path=None, topic_root=None):
+    if raw_path and topic_root is not None and not Path(resolve_topic_path(topic_root, raw_path)).is_file():
+        return (f"Refusing: --raw-path {raw_path} was not found. Looked in the topic root ({Path(topic_root) / raw_path}) "
+                f"and the current folder ({Path.cwd() / raw_path}). A relative --raw-path is read relative to the topic root "
+                f"(e.g. raw/<file>.md); give the path the fetcher printed as raw_path=. {url} is a GitHub repository; if it is "
+                f"not fetched yet, run:\n"
+                f"  wiki-fetch-repo.py --topic {topic} --url {url} --ingested-by <who>")
     return (f"Refusing: {url} is a GitHub repository; a README alone is not the repository. Run:\n"
             f"  wiki-fetch-repo.py --topic {topic} --url {url} --ingested-by <who>\n"
             "(it saves the README, the prose and the main code in one raw; then continue at step 2 with its raw_path)")
@@ -970,7 +976,7 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
     repo_link = next((u for u in (source_url_override, source) if github_repo_url(u)), None)
     if repo_link and (fetch_only or no_raw or is_url or not raw_path_override
                       or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):
-        print(repo_fetcher_hint(topic, repo_link), file=sys.stderr)
+        print(repo_fetcher_hint(topic, repo_link, raw_path_override, topic_root), file=sys.stderr)
         return 2
 
     # Fail fast on a folder that would create a phantom new top-level wiki
