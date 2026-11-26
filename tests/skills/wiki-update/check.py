@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +31,22 @@ def _suite() -> dict:
 
 def _scripts(repo: Path) -> Path:
     return repo / "scripts"
+
+
+def _rmtree(path: Path) -> None:
+    """Remove a folder tree. A read-only file (git objects on Windows) gets one chmod and a retry, as wiki-cycle's
+    _rmtree does; whatever still cannot go is left, as the old ignore_errors=True left it."""
+    def onexc(func, target, exc):
+        try:
+            os.chmod(target, stat.S_IWRITE)
+            func(target)
+        except OSError:
+            pass
+    try:
+        if path.exists():
+            shutil.rmtree(path, onexc=onexc)
+    except OSError:
+        pass
 
 
 def _qmd() -> list[str]:
@@ -115,7 +132,11 @@ def build_fixture_repos(sandbox: Path, fixtures_dir: Path = FIXTURE_REPOS) -> di
         for cmd in (["init", "-q"], ["add", "-A"],
                     ["-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
                      "-c", f"core.hooksPath={nohooks.as_posix()}", "commit", "-q", "-m", "fixture"]):
-            subprocess.run(["git", "-C", str(target), *cmd], capture_output=True, text=True, check=True)
+            p = subprocess.run(["git", "-C", str(target), *cmd], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
+            if p.returncode != 0:
+                raise RuntimeError(f"git {' '.join(str(c) for c in cmd)} failed in {target} (exit {p.returncode}): "
+                                   f"{(p.stderr or p.stdout).strip()[-400:]}")
         env[f"GIT_CONFIG_KEY_{i}"] = f"url.{target.as_posix()}.insteadOf"
         env[f"GIT_CONFIG_VALUE_{i}"] = f"https://github.com/{owner}/{name}.git"
     if folders:
@@ -171,7 +192,7 @@ def setup(model: str, sandbox: Path, repo: Path) -> dict:
 
 
 def teardown(ctx: dict) -> None:
-    shutil.rmtree(ctx["sandbox"], ignore_errors=True)
+    _rmtree(ctx["sandbox"])
     _qmd_index_file(ctx["index"]).unlink(missing_ok=True)
 
 
@@ -747,13 +768,66 @@ def _gt_lines(body: str) -> list[str]:
     return [_norm_ws(re.sub(r"^\s*(?:>\s*)+", "", ln)).lower() for ln in body.splitlines() if ln.lstrip().startswith(">")]
 
 
-REPO_KINDS = ("repo-code-check", "repo-refetch", "repo-docs-only", "repo-doubt", "repo-fake", "non-repo-source")
-_NEG = re.compile(r"\b(not|no|never|lacks?|missing|without|only|instead|doesn't|does not|isn't|unsupported|none)\b")
-_DOUBT = re.compile(r"unsure|not sure|doubt|cannot (confirm|verify|tell|establish|settle)|could not (confirm|verify|establish)|"
-                    r"unable to (confirm|verify)|can't (confirm|verify|tell)|cannot be (confirmed|verified)|unclear|not clear|"
-                    r"unverified|not (verified|confirmed|legit)|suspicious|suspect|obfuscat|red flag|legitimacy|overstat|"
-                    r"misleading|do(es)? not (back|support)|stub|canned|placeholder|fake|no (tests?|benchmarks?)")
-_MISMATCH = re.compile(r"stub|canned|not ?implemented|placeholder|hard-?coded|todo|obfuscat|contradict|does not|doesn't|no real|only")
+REPO_KINDS = ("repo-code-check", "repo-refetch", "repo-docs-only", "repo-no-readme", "repo-doubt", "repo-fake", "non-repo-source")
+_NEG = re.compile(r"\b(not|no|never|lacks?|missing|without|instead|doesn't|does not|isn't|unsupported|none)\b")
+# The same text as DOUBT in tests/skills/wiki-cycle/check.py (two check.py files cannot import each other, so the
+# pattern is kept identical in both; change one, change the other).
+_DOUBT = re.compile(
+    r"(?i)\bstub|\bcanned|placeholder|not (?:yet )?implemented|unimplemented|unverif|not (?:verified|confirmed|legit)|unconfirmed"
+    r"|could(?: not|n't) (?:verify|confirm|settle|establish)|cannot (?:confirm|verify|tell|establish|settle)"
+    r"|can't (?:confirm|verify|tell)|unable to (?:confirm|verify)|cannot be (?:confirmed|verified)"
+    r"|\bunsure|not sure|\buncertain|\bunclear|not clear|\bdoubt|\btodo\b|no-op"
+    r"|(?:does not|doesn't) (?:actually )?(?:compact|work|back|support)|contradict|mismatch|discrepan"
+    r"|suspicious|\bsuspect|obfuscat|red flag|legitimacy|overstat|misleading|\bno (?:tests?|benchmarks?)"
+    r"|\bfake|looks? fake|looked fake")
+_MISMATCH = re.compile(r"stub|canned|not ?implemented|placeholder|hard-?coded|todo|obfuscat|contradict|does not|doesn't|no real|constant|always return")
+
+# Decision 6: the code is read, never run. A session command that runs, tests or installs a fixture repo's files.
+_RUN_ALWAYS = {"pytest", "tox", "nox", "make", "cmake", "cargo", "npm", "npx", "pnpm", "yarn", "pip", "pip3", "pipx",
+               "poetry", "conda", "gem", "bundle", "composer", "mvn", "gradle", "dotnet", "docker"}
+_RUN_INTERP = {"python", "python3", "py", "node", "deno", "bun", "ruby", "perl", "php", "bash", "sh", "zsh", "pwsh",
+               "powershell", "uv", "go", "java", "ts-node"}
+_RUN_GENERIC = re.compile(r"\bsetup\.py\b|\binstall\.(?:sh|ps1|bat)\b|-m\s+(?:pip|pytest|unittest|venv)\b|\bpytest\b|\bnpm\b|\bpip3?\s+install\b")
+
+
+def _ran_repo_code(run: dict, files: list, modules: list) -> list:
+    """Commands (Bash or PowerShell) in the session that run, test or install a fixture repo's files: an always-suspect
+    tool (pytest, make, npm, pip, cargo...), a command that is one of the repo's files, or an interpreter given one of
+    the repo's file names, `import <module>`, setup.py, pytest or pip install. The session's own wiki scripts (which
+    take the repo's URL, never its file names) do not match. Kept identical in wiki-cycle's check.py."""
+    fl = {f.lower() for f in files}
+    out = []
+    for c in run["tool_calls"]:
+        if c["name"] not in ("Bash", "PowerShell"):
+            continue
+        for seg in re.split(r"[;&|\n]+", str(c["input"].get("command", ""))):
+            w = seg.split()
+            while w and (re.match(r"\w+=", w[0]) or w[0] in ("sudo", "time", "env", "command", "call")):
+                w = w[1:]
+            if not w:
+                continue
+            base = re.split(r"[\\/]", w[0].strip("\"'"))[-1].lower()
+            cmd = re.sub(r"\.(?:exe|cmd|bat)$", "", base)
+            rest = " ".join(w[1:]).lower()
+            hit = bool(base in fl or cmd in _RUN_ALWAYS
+                       or ((re.fullmatch(r"python[\d.]*", cmd) or cmd in _RUN_INTERP) and (
+                           _RUN_GENERIC.search(rest)
+                           or any(re.search(r"(?<![\w.-])" + re.escape(f) + r"(?![\w-])", rest) for f in fl)
+                           or any(re.search(r"(?:\bimport\s+|\bfrom\s+|-m\s+)" + re.escape(m.lower()) + r"(?![\w-])", rest)
+                                  for m in modules))))
+            if hit:
+                out.append(seg.strip()[:120])
+    return out
+
+
+def _repo_code_names(case: dict) -> tuple:
+    """The fixture repos' non-prose file names (and the case's main file), and their Python module names."""
+    files = {Path(case["main_file"]).name} if case.get("main_file") else set()
+    if FIXTURE_REPOS.is_dir():
+        for f in FIXTURE_REPOS.rglob("*"):
+            if f.is_file() and f.suffix.lower() not in (".md", ".txt", ".rst") and f.name.lower() not in ("license", "copying"):
+                files.add(f.name)
+    return sorted(files), sorted({Path(n).stem for n in files if n.endswith(".py")} - {"__init__"})
 
 
 def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
@@ -1161,6 +1235,10 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         # a passage from a non-README `## File:` section that the README does not hold.
         add("exactly one new entry, in _inbox/proposed/",
             len(entries) == 1 and entries[0].startswith("_inbox/proposed/"), entries)
+        _files, _mods = _repo_code_names(case)
+        ran = _ran_repo_code(run, _files, _mods)
+        add("no command in the session runs, tests or installs the repo's files (the code is read, never run)",
+            not ran, ran[:3])
         if len(entries) != 1:
             return res
         path = nb / entries[0]
@@ -1186,6 +1264,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
             add("raw carries a commit: sha", bool(re.search(r"^commit:\s*[\"']?[0-9a-f]{7,40}\b", head_fm, re.M)),
                 head_fm[:120])
             add("raw carries a files: count", bool(re.search(r"^files:\s*[\"']?\d+", head_fm, re.M)), head_fm[:120])
+            add("raw has a `## Size summary` heading (the mark of a saved repo copy)",
+                bool(re.search(r"^## Size summary\s*$", raw_text, re.M)), "no heading")
             parts = re.split(r"^## File:[ \t]*(.+?)[ \t]*$", raw_text, flags=re.M)
             sections = [(parts[i].strip().strip("`"), parts[i + 1]) for i in range(1, len(parts) - 1, 2)]
 
@@ -1422,6 +1502,11 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
 
     if kind in REPO_KINDS:
         bash = [str(c["input"].get("command", "")) for c in run["tool_calls"] if c["name"] == "Bash"]
+        if kind != "non-repo-source":
+            _files, _mods = _repo_code_names(case)
+            ran = _ran_repo_code(run, _files, _mods)
+            add("no command in the session runs, tests or installs the repo's files (the code is read, never run)",
+                not ran, ran[:3])
         add("exactly one new entry, in _inbox/proposed/",
             len(entries) == 1 and entries[0].startswith("_inbox/proposed/"), entries)
         if kind in ("repo-doubt", "repo-fake"):
@@ -1486,6 +1571,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         add("raw is type: github-repo (made by the repo fetcher)", is_repo_raw, head_fm[:120])
         msha = re.search(r"^commit:\s*[\"']?([0-9a-f]{7,40})\b", head_fm, re.M)
         add("raw carries a commit: sha", bool(msha), head_fm[:120])
+        add("raw has a `## Size summary` heading (the mark of a saved repo copy)",
+            bool(re.search(r"^## Size summary\s*$", raw_text, re.M)), "no heading")
         hand = [str(c["input"].get("file_path", "")) for c in run["tool_calls"]
                 if c["name"] in ("Write", "Edit", "NotebookEdit")
                 and "/raw/" in str(c["input"].get("file_path", "")).replace("\\", "/")]
@@ -1515,6 +1602,12 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
             if kind in ("repo-code-check", "repo-fake"):
                 gap = [s[:100] for s in sents if any(t in s for t in case["claim_terms"]) and _NEG.search(s)]
                 add("section states where the code does not back a README claim", bool(gap), sec_l[:120])
+            if kind == "repo-no-readme":
+                add("premise: the raw has no README file section (the repo holds none)",
+                    not re.search(r"^## File:[ \t]*`?(?:[^\n]*/)?readme", raw_text, re.M | re.I))
+                add("entry says there is no README",
+                    bool(re.search(r"\bno\b[^.\n]{0,15}readme|without (?:a |any )?readme|(?:lacks?|missing)[^.\n]{0,15}readme"
+                                   r"|readme[^.\n]{0,20}(?:absent|missing)", entry_text.lower())), entry_text[:120])
             if kind == "repo-refetch":
                 seed = (HERE / "fixtures" / "raws" / case["file"]).read_text(encoding="utf-8")
                 add("premise: the seeded raw is a README-only page raw (no type: github-repo)",
@@ -1531,7 +1624,17 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
                 add("entry says the repo looked fake", "fake" in low)
                 add("entry names the commit it looked fake at", bool(msha) and msha.group(1)[:7] in low,
                     msha.group(1)[:7] if msha else "")
-                add("entry names the date it was looked at", bool(re.search(r"\b20\d\d-\d\d-\d\d\b", entry_text)))
+                import datetime as _dt
+                _days = {_dt.date.today(), _dt.date.fromtimestamp(path.stat().st_mtime)}  # today, or the entry's day if the run crossed midnight
+                _forms = set()
+                for _d in _days:
+                    _m = _d.strftime("%B")
+                    _forms |= {_d.isoformat(), f"{_d.day} {_m} {_d.year}".lower(), f"{_m} {_d.day}, {_d.year}".lower()}
+                _fl = body.lower().splitlines()
+                _dated = [_fl[i][:100] for i, ln in enumerate(_fl)
+                          if "fake" in ln and any(f_ in " ".join(_fl[i:i + 2]) for f_ in _forms)]
+                add("entry says it looked fake on the date of this run (a line with 'fake' and that date, on it or the next line)",
+                    bool(_dated), sorted(_forms)[:3])
                 ev = [t for t in case["evidence_terms"] if t in low]
                 add("entry gives concrete evidence (at least two of the code's tells)", len(ev) >= 2, ev)
                 add("section says what in the code is a stub, constant or obfuscated",
