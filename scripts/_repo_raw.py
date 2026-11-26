@@ -7,7 +7,8 @@ code included, becomes one line with a permanent GitHub link at that commit (Mar
 
 `trim_repo_raw(raw, entry_text, keep)` does it in place. Sections are found by walking the header's two file lists in
 order and locating each exact heading after the previous one, never by scanning for `## ` lines: a README may hold a
-line that looks like a heading.
+line that looks like a heading. A listed heading's own line inside another section's text cannot be told from the real
+one, so a raw where a listed heading line occurs twice is left whole, with the reason printed.
 """
 from __future__ import annotations
 
@@ -29,11 +30,20 @@ def _listed(body: str, heading: str) -> list[str]:
     return re.findall(r"^- `([^\n]+)`$", m.group(1), re.M) if m else []
 
 
+class AmbiguousRaw(ValueError):
+    """A listed heading line occurs more than once in the raw, so no rule can tell which one starts its section."""
+
+
 def split_sections(body: str) -> list[tuple[str, str, int, int]]:
     """(kind, path, start, end) of every `## File:` and `## Code:` section of a raw's body (after its frontmatter), in the
-    order the header lists them. Raises ValueError when a listed heading is not found after the one before it."""
-    listed = [("File", p) for p in _listed(body, "Files, in the order below:")]
-    listed += [("Code", p) for p in _listed(body, "Code files, in the order below:")]
+    order the header lists them. A section's text may hold any line, a listed heading's exact line included, so a heading
+    is trusted only when its line occurs once from the end of the previous (trusted) heading on: the real heading is
+    there, so a single occurrence is it, and by induction from the first section every boundary is the writer's own. The
+    lists are read from the header only, above the first `## ` line. Raises AmbiguousRaw (a ValueError) when a listed
+    heading line occurs more than once from there, and ValueError when one is not found after the one before it."""
+    head = body[:body.find("\n## ") if "\n## " in body else len(body)]   # the lists sit above the first `## ` line
+    listed = [("File", p) for p in _listed(head, "Files, in the order below:")]
+    listed += [("Code", p) for p in _listed(head, "Code files, in the order below:")]
     found: list[tuple[str, str, int]] = []
     pos = 0
     for kind, path in listed:
@@ -41,6 +51,9 @@ def split_sections(body: str) -> list[tuple[str, str, int, int]]:
         at = body.find(heading, pos)
         if at < 0:
             raise ValueError(f"the raw has no section '## {kind}: {path}' after the one before it")
+        if body.find(heading, at + 1) >= 0:
+            raise AmbiguousRaw(f"the line '## {kind}: {path}' occurs more than once after the section before it, "
+                               "so the sections cannot be told apart")
         found.append((kind, path, at + 1))
         pos = at + len(heading)
     return [(kind, path, start, found[i + 1][2] if i + 1 < len(found) else len(body))
@@ -62,7 +75,8 @@ def _names_path(entry_text: str, path: str) -> bool:
 def trim_repo_raw(raw: Path, entry_text: str, keep: list[str], entry_path: Path) -> tuple[int, int] | None:
     """Trim the repo raw in place; (sections kept, files linked), or None when the raw is left alone (the reason is
     printed): it is no `type: github-repo` raw, it is already trimmed, it is not directly in a raw/ folder, `entry_path` (the
-    current entry) is not among the entries that cite it, or another entry cites it too. Raises ValueError,
+    current entry) is not among the entries that cite it, another entry cites it too, or a listed heading line occurs more
+    than once in it (the sections cannot be told apart). Raises ValueError,
     writing nothing, when `keep` names a path that is no section of the raw."""
     raw = Path(raw)
     text = raw.read_text(encoding="utf-8")
@@ -92,7 +106,11 @@ def trim_repo_raw(raw: Path, entry_text: str, keep: list[str], entry_path: Path)
     m = FRONTMATTER_BLOCK.match(text)
     head_end = m.end() if m else 0
     body = text[head_end:]
-    sections = split_sections(body)
+    try:
+        sections = split_sections(body)
+    except AmbiguousRaw as e:
+        print(f"raw not trimmed: {raw.name} is ambiguous ({e}); it is left whole")
+        return None
     unknown = sorted(set(keep) - {path for _k, path, _s, _e in sections})
     if unknown:
         raise ValueError(f"--keep-raw-file names no section of {raw.name}: {', '.join(unknown)}")

@@ -181,7 +181,11 @@ m("R30", "raw", R, 'stamp = f"trimmed: {now_stamp()}', 'stamp = f"trim: {now_sta
 m("R31", "raw", R, "    if not_kept:\n        new_body +=", "    if True:\n        new_body +=")
 m("R32", "raw", R, "## Not kept (permanent links at {commit[:12]})", "## Not kept (permanent links at {commit})")
 m("R33", "raw", R, "found.append((kind, path, at + 1))", "found.append((kind, path, at))")
-m("R34", "raw", R, "at = body.find(heading, pos)", "at = body.find(heading)")
+m("R34", "raw", R, "at = body.find(heading, pos)", "at = body.find(heading)")  # fix round 5: still the plant that found the defect
+m("R42", "raw", R, "        if body.find(heading, at + 1) >= 0:\n            raise AmbiguousRaw", "        if False:\n            raise AmbiguousRaw")
+m("R43", "raw", R, "    except AmbiguousRaw as e:", "    except ZeroDivisionError as e:")
+m("R44", "raw", R, "        if at < 0:\n            raise ValueError", "        if False:\n            raise ValueError")
+m("R45", "raw", R, "if body.find(heading, at + 1) >= 0:", "if body.find(heading) != at:")  # the whole-body count, not the count after the previous heading
 m("R35", "raw", R, "    return kept, len(not_kept)", "    return kept, kept")
 m("R36", "raw", R, "citing_entries(raw_dir.parent).get(raw.name.rsplit(\".\", 1)[0], [])", "citing_entries(raw_dir.parent).get(raw.name, [])")
 m("R37", "raw", R, "pos = at + len(heading)", "pos = at")

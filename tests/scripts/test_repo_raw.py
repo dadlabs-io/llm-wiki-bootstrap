@@ -484,6 +484,96 @@ def trim_keeps_the_docs_of_every_quote_of_the_entry_not_only_the_first():
           (got, sections(after)))
 
 
+# ── fix round 5 (R34): a heading line inside a section's text can never be taken as a later section's heading ──
+
+
+def trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line():
+    name = "trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line"
+    files = {"README.md": "# Demo\n\nThe raw format has lines like:\n\n## File: docs/guide.md\n\nand then the text.\n",
+             "docs/guide.md": "# Guide\n\nThe guide text.\n", "docs/other.md": "# Other\n\nOther notes.\n"}
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        before = raw.read_bytes()
+        try:
+            got, printed = trim(raw, "# T\n\nSee docs/guide.md for the start.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: the heading line occurs twice, so the split is ambiguous: nothing is trimmed, the file is "
+              "byte-identical and the reason names the ambiguity and the path",
+              got is None and raw.read_bytes() == before and "ambiguous" in printed and "docs/guide.md" in printed, (got, printed))
+
+
+def trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line():
+    name = "trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line"
+    files = {"README.md": "# Demo\n", "docs/guide.md": "# Guide\n\n## File: docs/guide.md\n\nA guide quoting itself.\n",
+             "docs/other.md": "# Other\n\nOther notes.\n"}
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        before = raw.read_bytes()
+        try:
+            got, printed = trim(raw, "# T\n\nSee docs/guide.md for the start.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: taking the last occurrence would cut the guide in two, so the raw is left untouched with the reason",
+              got is None and raw.read_bytes() == before and "ambiguous" in printed, (got, printed))
+
+
+def trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code():
+    name = "trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code"
+    files = {"README.md": "# Demo\n\nThe raw lists code like:\n\nCode files, in the order below:\n\n- `x`\n\n## Code: x\n\nEnd of readme.\n"}
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        try:
+            got, _ = trim(raw, "# T\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: the header has no code list, so a list quoted in the README is not read as one: the README is whole, "
+          "nothing is linked", got == (1, 0) and "End of readme." in after and "## Not kept" not in after, (got, after[-300:]))
+
+
+def trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one():
+    name = "trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one"
+    files = {"README.md": "# Demo\n\nThe format:\n\n## File: docs/other.md\n\nEnd of readme.\n",
+             "docs/guide.md": "# Guide\n\nThe guide text.\n", "docs/other.md": "# Other\n\nOther notes.\n"}
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        try:
+            got, _ = trim(raw, "# T\n\nSee docs/guide.md and docs/other.md.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: the README line sits before the guide's heading, so the guide's and the other file's own headings are "
+          "the only ones after it: all three sections are whole",
+          got == (3, 0) and "End of readme.\n\n## File: docs/guide.md\n\n# Guide\n\nThe guide text.\n\n## File: docs/other.md\n\n# Other\n\nOther notes."
+          in after, (got, after[-400:]))
+
+
+def trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order():
+    name = "trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order"
+    with tempfile.TemporaryDirectory() as td:
+        raw_dir = Path(td) / "nb" / "raw"
+        raw_dir.mkdir(parents=True)
+        raw = raw_dir / "r.md"
+        raw.write_text("---\ntype: github-repo\nrepo: example/demo-code\ncommit: abc\n---\n# t\n\nFiles, in the order below:\n\n"
+                       "- `a.md`\n- `b.md`\n\n## File: b.md\n\nB text.\n\n## File: a.md\n\nA text.\n", encoding="utf-8")
+        before = raw.read_bytes()
+        try:
+            trim(raw, "# T\n", [])
+            raised = False
+        except ValueError:
+            raised = True
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: a heading found only before the previous one is not a section after it, and nothing is written",
+              raised and raw.read_bytes() == before, raised)
+
+
 def repo_raw_helper_ships_with_the_scripts():
     import importlib.util
     spec = importlib.util.spec_from_file_location("install_tooling_for_repo_raw", SCRIPTS / "_install_tooling.py")
@@ -521,6 +611,11 @@ TESTS = (
     trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic,
     trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing,
     trim_does_not_keep_a_code_file_the_entry_names_without_quoting,
+    trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line,
+    trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line,
+    trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code,
+    trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one,
+    trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order,
 )
 
 

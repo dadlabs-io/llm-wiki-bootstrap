@@ -147,7 +147,7 @@
   "id": "E12",
   "file": "scripts/_entry_checks.py",
   "line": 514,
-  "change": "spans = [re.split(r\"\\s+[—–]\\s+|\\s+--\\s+\", block)[0]]\n        for span in spans:\n            pieces = []  ->  spans = [block]\n        for span in spans:\n            pieces = []",
+  "change": "spans = [re.split(r\"\\s+[\u2014\u2013]\\s+|\\s+--\\s+\", block)[0]]\n        for span in spans:\n            pieces = []  ->  spans = [block]\n        for span in spans:\n            pieces = []",
   "test_files_run": [
    "quote_pieces"
   ],
@@ -1197,7 +1197,7 @@
   "id": "P12",
   "file": "scripts/wiki-promote.py",
   "line": 784,
-  "change": "held.append({\"slug\": md_path.stem, \"problem\": problem})\n            _err(f\"HELD      {md_path.name}: {problem} — not promoted\")\n            continue\n\n        decision = \"p\"  ->  _err(f\"HELD      {md_path.name}: {problem} — not promoted\")\n            continue\n\n        decision = \"p\"",
+  "change": "held.append({\"slug\": md_path.stem, \"problem\": problem})\n            _err(f\"HELD      {md_path.name}: {problem} \u2014 not promoted\")\n            continue\n\n        decision = \"p\"  ->  _err(f\"HELD      {md_path.name}: {problem} \u2014 not promoted\")\n            continue\n\n        decision = \"p\"",
   "test_files_run": [
    "unsure_hold"
   ],
@@ -1509,332 +1509,307 @@
  {
   "id": "R1",
   "file": "scripts/_repo_raw.py",
-  "line": 70,
+  "line": 84,
   "change": "if str(fm.get(\"type\") or \"\").strip() != \"github-repo\":  ->  if str(fm.get(\"type\") or \"\").strip() == \"github-repo\":",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "4/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "4/34 passed",
+  "killed": true
  },
  {
   "id": "R2",
   "file": "scripts/_repo_raw.py",
-  "line": 70,
+  "line": 84,
   "change": "if str(fm.get(\"type\") or \"\").strip() != \"github-repo\":  ->  if False:",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R3",
   "file": "scripts/_repo_raw.py",
-  "line": 73,
+  "line": 87,
   "change": "if fm.get(\"trimmed\"):  ->  if False:",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R4",
   "file": "scripts/_repo_raw.py",
-  "line": 80,
+  "line": 94,
   "change": "if raw_dir.name != \"raw\":  ->  if False:",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R5",
   "file": "scripts/_repo_raw.py",
-  "line": 85,
+  "line": 99,
   "change": "if me not in {c.resolve() for c in citers}:  ->  if False:",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "19/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "32/34 passed",
+  "killed": true
  },
  {
   "id": "R6",
   "file": "scripts/_repo_raw.py",
-  "line": 89,
+  "line": 103,
   "change": "if others:  ->  if False:",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R7",
   "file": "scripts/_repo_raw.py",
-  "line": 88,
+  "line": 102,
   "change": "others = [c for c in citers if c.resolve() != me]  ->  others = [c for c in citers if c.resolve() == me]",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "9/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "9/34 passed",
+  "killed": true
  },
  {
   "id": "R8",
   "file": "scripts/_repo_raw.py",
-  "line": 97,
+  "line": 115,
   "change": "if unknown:  ->  if False:",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R9",
   "file": "scripts/_repo_raw.py",
-  "line": 108,
+  "line": 126,
   "change": "is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")  ->  is_readme = i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "29/30 passed",
-  "killed": true,
-  "run": 3
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R10",
   "file": "scripts/_repo_raw.py",
-  "line": 108,
+  "line": 126,
   "change": "is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")  ->  is_readme = kind == \"File\" and \"/\" not in path and path.lower().startswith(\"readme\")",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "29/30 passed",
-  "killed": true,
-  "run": 2
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R11",
   "file": "scripts/_repo_raw.py",
-  "line": 108,
+  "line": 126,
   "change": "is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")  ->  is_readme = kind == \"File\" and i == 0 and path.lower().startswith(\"readme\")",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "29/30 passed",
-  "killed": true,
-  "run": 3
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R12",
   "file": "scripts/_repo_raw.py",
-  "line": 108,
+  "line": 126,
   "change": "is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")  ->  is_readme = kind == \"File\" and i == 0 and \"/\" not in path",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "29/30 passed",
-  "killed": true,
-  "run": 3
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R13",
   "file": "scripts/_repo_raw.py",
-  "line": 108,
+  "line": 126,
   "change": "is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.lower().startswith(\"readme\")  ->  is_readme = kind == \"File\" and i == 0 and \"/\" not in path and path.startswith(\"readme\")",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "14/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "20/34 passed",
+  "killed": true
  },
  {
   "id": "R14",
   "file": "scripts/_repo_raw.py",
-  "line": 109,
+  "line": 127,
   "change": "wanted = is_readme or path in keep or (kind == \"File\" and (  ->  wanted = is_readme or False or (kind == \"File\" and (",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "18/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "31/34 passed",
+  "killed": true
  },
  {
   "id": "R15",
   "file": "scripts/_repo_raw.py",
-  "line": 109,
+  "line": 127,
   "change": "wanted = is_readme or path in keep or (kind == \"File\" and (  ->  wanted = is_readme or path in keep or (True and (",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "15/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "28/34 passed",
+  "killed": true
  },
  {
   "id": "R16",
   "file": "scripts/_repo_raw.py",
-  "line": 110,
+  "line": 128,
   "change": "_names_path(entry_text, path) or any(key in raw_key(section) for key in keys)))  ->  False or any(key in raw_key(section) for key in keys)))",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "16/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "26/34 passed",
+  "killed": true
  },
  {
   "id": "R17",
   "file": "scripts/_repo_raw.py",
-  "line": 110,
+  "line": 128,
   "change": "_names_path(entry_text, path) or any(key in raw_key(section) for key in keys)))  ->  _names_path(entry_text, path) or False))",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "19/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "31/34 passed",
+  "killed": true
  },
  {
   "id": "R18",
   "file": "scripts/_repo_raw.py",
-  "line": 110,
+  "line": 128,
   "change": "any(key in raw_key(section) for key in keys)))  ->  any(key in section for key in keys)))",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "19/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "31/34 passed",
+  "killed": true
  },
  {
   "id": "R19",
   "file": "scripts/_repo_raw.py",
-  "line": 110,
+  "line": 128,
   "change": "_names_path(entry_text, path) or any(key in raw_key(section) for key in keys)))  ->  _names_path(entry_text, path) and any(key in raw_key(section) for key in keys)))",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "14/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "23/34 passed",
+  "killed": true
  },
  {
   "id": "R20",
   "file": "scripts/_repo_raw.py",
-  "line": 109,
+  "line": 127,
   "change": "wanted = is_readme or path in keep or  ->  wanted = is_readme and path in keep or",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "14/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "20/34 passed",
+  "killed": true
  },
  {
   "id": "R21",
   "file": "scripts/_repo_raw.py",
-  "line": 59,
+  "line": 72,
   "change": "(?<![{PATH_CHARS}])  ->  ",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R22",
   "file": "scripts/_repo_raw.py",
-  "line": 59,
+  "line": 72,
   "change": "(?![A-Za-z0-9_/-]|\\.[A-Za-z0-9_/-])  ->  ",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "29/30 passed",
-  "killed": true,
-  "run": 2
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R23",
   "file": "scripts/_repo_raw.py",
-  "line": 59,
+  "line": 72,
   "change": "(?![A-Za-z0-9_/-]|\\.[A-Za-z0-9_/-])  ->  (?![A-Za-z0-9_/-])",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "29/30 passed",
-  "killed": true,
-  "run": 2
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R24",
   "file": "scripts/_repo_raw.py",
-  "line": 23,
+  "line": 24,
   "change": "PATH_CHARS = r\"A-Za-z0-9_./-\"  ->  PATH_CHARS = r\"A-Za-z0-9_.-\"",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R25",
   "file": "scripts/_repo_raw.py",
-  "line": 59,
+  "line": 72,
   "change": "{re.escape(path)}  ->  {path}",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "29/30 passed",
-  "killed": true,
-  "run": 2
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R26",
   "file": "scripts/_repo_raw.py",
-  "line": 59,
+  "line": 72,
   "change": "(?![A-Za-z0-9_/-]|\\.[A-Za-z0-9_/-])  ->  (?![A-Za-z0-9_-]|\\.[A-Za-z0-9_/-])",
   "test_files_run": [
    "repo_raw",
@@ -1856,92 +1831,84 @@
   ],
   "killed_by": null,
   "last_line": "21/21 passed",
-  "killed": false,
-  "run": 2,
-  "explanation": "equivalent in practice: the lookahead after a path never meets a slash, since a section's path is a file"
+  "killed": false
  },
  {
   "id": "R27",
   "file": "scripts/_repo_raw.py",
-  "line": 115,
+  "line": 133,
   "change": "urllib.parse.quote(path, safe='/')  ->  path",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R28",
   "file": "scripts/_repo_raw.py",
-  "line": 115,
+  "line": 133,
   "change": "urllib.parse.quote(path, safe='/')  ->  urllib.parse.quote(path, safe='')",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R29",
   "file": "scripts/_repo_raw.py",
-  "line": 120,
+  "line": 138,
   "change": "kept_files: {kept}\\n\"  ->  kept_files: {len(not_kept)}\\n\"",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R30",
   "file": "scripts/_repo_raw.py",
-  "line": 120,
+  "line": 138,
   "change": "stamp = f\"trimmed: {now_stamp()}  ->  stamp = f\"trim: {now_stamp()}",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "19/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "32/34 passed",
+  "killed": true
  },
  {
   "id": "R31",
   "file": "scripts/_repo_raw.py",
-  "line": 118,
+  "line": 136,
   "change": "if not_kept:\n        new_body +=  ->  if True:\n        new_body +=",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "29/30 passed",
-  "killed": true,
-  "run": 2
+  "last_line": "32/34 passed",
+  "killed": true
  },
  {
   "id": "R32",
   "file": "scripts/_repo_raw.py",
-  "line": 119,
+  "line": 137,
   "change": "## Not kept (permanent links at {commit[:12]})  ->  ## Not kept (permanent links at {commit})",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R33",
   "file": "scripts/_repo_raw.py",
-  "line": 44,
+  "line": 57,
   "change": "found.append((kind, path, at + 1))  ->  found.append((kind, path, at))",
   "test_files_run": [
    "repo_raw",
@@ -1963,69 +1930,48 @@
   ],
   "killed_by": null,
   "last_line": "21/21 passed",
-  "killed": false,
-  "run": 2,
-  "explanation": "equivalent: the offset moves the one newline between two neighbouring sections from the tail of one to the head of the next, so the kept text is the same for every choice of kept sections"
+  "killed": false
  },
  {
   "id": "R34",
   "file": "scripts/_repo_raw.py",
-  "line": 41,
+  "line": 51,
   "change": "at = body.find(heading, pos)  ->  at = body.find(heading)",
   "test_files_run": [
-   "repo_raw",
-   "repo_trim_wiring",
-   "fetch_repo_code",
-   "fetch_repo",
-   "fetch_repo_rubric",
-   "repo_url_stop",
-   "source_identity",
-   "arxiv_abs",
-   "fetch_only_reuse",
-   "completeness",
-   "unsure_hold",
-   "checker_hold",
-   "promote_setting",
-   "quote_pieces",
-   "quote_check",
-   "install_manifest"
+   "repo_raw"
   ],
-  "killed_by": null,
-  "last_line": "21/21 passed",
-  "killed": false,
-  "run": 2,
-  "explanation": "REAL LIMITATION of the shipped code, not a test gap: with a README that holds the exact heading line of a later listed file, the real code mis-splits the same way (a test for it is red on the real code, so none is added; reported, not fixed)"
+  "killed_by": "repo_raw",
+  "last_line": "32/34 passed",
+  "killed": true
  },
  {
   "id": "R35",
   "file": "scripts/_repo_raw.py",
-  "line": 124,
+  "line": 142,
   "change": "return kept, len(not_kept)  ->  return kept, kept",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "17/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "21/34 passed",
+  "killed": true
  },
  {
   "id": "R36",
   "file": "scripts/_repo_raw.py",
-  "line": 83,
+  "line": 97,
   "change": "citing_entries(raw_dir.parent).get(raw.name.rsplit(\".\", 1)[0], [])  ->  citing_entries(raw_dir.parent).get(raw.name, [])",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "8/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "8/34 passed",
+  "killed": true
  },
  {
   "id": "R37",
   "file": "scripts/_repo_raw.py",
-  "line": 45,
+  "line": 58,
   "change": "pos = at + len(heading)  ->  pos = at",
   "test_files_run": [
    "repo_raw",
@@ -2047,61 +1993,55 @@
   ],
   "killed_by": null,
   "last_line": "21/21 passed",
-  "killed": false,
-  "run": 2,
-  "explanation": "equivalent: the next listed heading can never be found inside the previous heading's own text"
+  "killed": false
  },
  {
   "id": "R38",
   "file": "scripts/_repo_raw.py",
-  "line": 96,
+  "line": 114,
   "change": "unknown = sorted(set(keep) - {path for _k, path, _s, _e in sections})  ->  unknown = []",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R39",
   "file": "scripts/_repo_raw.py",
-  "line": 103,
+  "line": 121,
   "change": "[body[:sections[0][2]]] if sections else [body]  ->  [body]",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "14/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "20/34 passed",
+  "killed": true
  },
  {
   "id": "R40",
   "file": "scripts/_repo_raw.py",
-  "line": 115,
+  "line": 133,
   "change": "{urllib.parse.quote(path, safe='/')}  ->  {urllib.parse.quote(path, safe='/')}/",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "20/21 passed",
-  "killed": true,
-  "run": 1
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "R41",
   "file": "scripts/_repo_raw.py",
-  "line": 110,
+  "line": 128,
   "change": "for key in keys)))  ->  for key in keys[:1])))",
   "test_files_run": [
    "repo_raw"
   ],
   "killed_by": "repo_raw",
-  "last_line": "29/30 passed",
-  "killed": true,
-  "run": 2
+  "last_line": "33/34 passed",
+  "killed": true
  },
  {
   "id": "S1",
@@ -2868,5 +2808,53 @@
   "last_line": "10/18 passed",
   "killed": true,
   "run": 1
+ },
+ {
+  "id": "R42",
+  "file": "scripts/_repo_raw.py",
+  "line": 54,
+  "change": "if body.find(heading, at + 1) >= 0:\n            raise AmbiguousRaw  ->  if False:\n            raise AmbiguousRaw",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "32/34 passed",
+  "killed": true
+ },
+ {
+  "id": "R43",
+  "file": "scripts/_repo_raw.py",
+  "line": 111,
+  "change": "except AmbiguousRaw as e:  ->  except ZeroDivisionError as e:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "32/34 passed",
+  "killed": true
+ },
+ {
+  "id": "R44",
+  "file": "scripts/_repo_raw.py",
+  "line": 52,
+  "change": "if at < 0:\n            raise ValueError  ->  if False:\n            raise ValueError",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "33/34 passed",
+  "killed": true
+ },
+ {
+  "id": "R45",
+  "file": "scripts/_repo_raw.py",
+  "line": 54,
+  "change": "if body.find(heading, at + 1) >= 0:  ->  if body.find(heading) != at:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "31/34 passed",
+  "killed": true
  }
 ]

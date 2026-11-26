@@ -2618,5 +2618,78 @@
       "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) E11 (search position shared by every quote block), each killed by test_quote_pieces.py (hand-mutation-result.json)",
       "date": "2026-11-25"
     }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "162e64bbf2d2584d8a0f11c25e13b1ee17974501aebe68a3dd37d291afccd754",
+    "frozen_at_step": "fix-5",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "PASS trim_twice_leaves_the_second_call_untouched: the second call changes nothing and says the raw is already trimmed\nPASS trim_leaves_a_raw_another_entry_cites_untouched: another entry cites the raw beside the current one, so it is untouched and the reason says so\nPASS trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed: another entry cites it, the folder is not raw/, so it is untouched and the reason names raw/\nPASS trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it: the current entry cites another raw, so it is untouched and the reason says it does not cite it\nPASS trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic: an entry of topic other cites this topic's raw by its full path, so it is untouched with the reason\nPASS trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: ValueError, and the raw is byte-identical\nPASS trim_does_not_keep_a_code_file_the_entry_names_without_quoting: no code section is kept, both are link lines\nFAIL trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line: the heading line occurs twice, so the split is ambiguous: nothing is trimmed, the file is byte-identical and the reason names the ambiguity and the path  [((2, 1), '')]\nFAIL trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line: taking the last occurrence would cut the guide in two, so the raw is left untouched with the reason  [((2, 1), '')]\nPASS trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order: a heading found only before the previous one is not a section after it, and nothing is written\n30/32 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8b4b0a7538b1b42a5802848ee1bd6f0f02504a9324c679cc64d3df5348703869",
+    "frozen_at_step": "fix-5",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "PASS trim_twice_leaves_the_second_call_untouched: the second call changes nothing and says the raw is already trimmed\nPASS trim_leaves_a_raw_another_entry_cites_untouched: another entry cites the raw beside the current one, so it is untouched and the reason says so\nPASS trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed: another entry cites it, the folder is not raw/, so it is untouched and the reason names raw/\nPASS trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it: the current entry cites another raw, so it is untouched and the reason says it does not cite it\nPASS trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic: an entry of topic other cites this topic's raw by its full path, so it is untouched with the reason\nPASS trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: ValueError, and the raw is byte-identical\nPASS trim_does_not_keep_a_code_file_the_entry_names_without_quoting: no code section is kept, both are link lines\nFAIL trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line: the heading line occurs twice, so the split is ambiguous: nothing is trimmed, the file is byte-identical and the reason names the ambiguity and the path  [((2, 1), '')]\nFAIL trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line: taking the last occurrence would cut the guide in two, so the raw is left untouched with the reason  [((2, 1), '')]\nPASS trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order: a heading found only before the previous one is not a section after it, and nothing is written\n30/32 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "be582fb36d62d6fd767b9ec23ebf14698a68dc42fd0be2816906878cb365a54e",
+    "frozen_at_step": "fix-5",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "pins the existing 'found after the previous heading' order check, which the fix rewrites (mutant R34 now plants a find from the start); passes before the fix by design, bite shown by the R34 rerun",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fddc5fa53708906b9802f7156169b7b77842c1b4d2cd99da1873786fec8398cb",
+    "frozen_at_step": "fix-5",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "PASS trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed: another entry cites it, the folder is not raw/, so it is untouched and the reason names raw/\nPASS trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it: the current entry cites another raw, so it is untouched and the reason says it does not cite it\nPASS trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic: an entry of topic other cites this topic's raw by its full path, so it is untouched with the reason\nPASS trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: ValueError, and the raw is byte-identical\nPASS trim_does_not_keep_a_code_file_the_entry_names_without_quoting: no code section is kept, both are link lines\nPASS trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line: the heading line occurs twice, so the split is ambiguous: nothing is trimmed, the file is byte-identical and the reason names the ambiguity and the path\nPASS trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line: taking the last occurrence would cut the guide in two, so the raw is left untouched with the reason\nFAIL trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code: the header has no code list, so a list quoted in the README is not read as one: the README is whole, nothing is linked  [((1, 1), 'de files were found: the repository holds only documents.\\n\\n## File: README.md\\n\\n# Demo\\n\\nThe raw lists code like:\\n\\nCode files, in the order below:\\n\\n- `x`\\n\\n## Not kept (permanent links at 798584b86db8)\\n\\n- x \ufffd https://github.com/example/demo-code/blob/798584b86db8612c3eb9538021f5224ecd3e90bf/x (0.0 KB)\\n')]\nFAIL trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one: the README line sits before the guide's heading, so the guide's and the other file's own headings are the only ones after it: all three sections are whole  [(None, '2d664d4c4be21b3` \ufffd **Files**: 3 (0 KB) \ufffd **Code**: 0 (0.0 KB)\\n\\nFiles, in the order below:\\n\\n- `README.md`\\n- `docs/guide.md`\\n- `docs/other.md`\\n\\n## Size summary\\n\\nNo code files were found: the repository holds only documents.\\n\\n## File: README.md\\n\\n# Demo\\n\\nThe format:\\n\\n## File: docs/other.md\\n\\nEnd of readme.\\n\\n## File: docs/guide.md\\n\\n# Guide\\n\\nThe guide text.\\n\\n## File: docs/other.md\\n\\n# Other\\n\\nOther notes.\\n')]\nPASS trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order: a heading found only before the previous one is not a section after it, and nothing is written\n32/34 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "912d2f3f234497eaedc320b2e468845235c65e677802025812ab4c5c6f473eeb",
+    "frozen_at_step": "fix-5",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "PASS trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed: another entry cites it, the folder is not raw/, so it is untouched and the reason names raw/\nPASS trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it: the current entry cites another raw, so it is untouched and the reason says it does not cite it\nPASS trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic: an entry of topic other cites this topic's raw by its full path, so it is untouched with the reason\nPASS trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: ValueError, and the raw is byte-identical\nPASS trim_does_not_keep_a_code_file_the_entry_names_without_quoting: no code section is kept, both are link lines\nPASS trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line: the heading line occurs twice, so the split is ambiguous: nothing is trimmed, the file is byte-identical and the reason names the ambiguity and the path\nPASS trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line: taking the last occurrence would cut the guide in two, so the raw is left untouched with the reason\nFAIL trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code: the header has no code list, so a list quoted in the README is not read as one: the README is whole, nothing is linked  [((1, 1), 'de files were found: the repository holds only documents.\\n\\n## File: README.md\\n\\n# Demo\\n\\nThe raw lists code like:\\n\\nCode files, in the order below:\\n\\n- `x`\\n\\n## Not kept (permanent links at cfea89c731ed)\\n\\n- x \ufffd https://github.com/example/demo-code/blob/cfea89c731edc501c36bd94e6814163c00001bfa/x (0.0 KB)\\n')]\nFAIL trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one: the README line sits before the guide's heading, so the guide's and the other file's own headings are the only ones after it: all three sections are whole  [(None, '1a785bd441683cf` \ufffd **Files**: 3 (0 KB) \ufffd **Code**: 0 (0.0 KB)\\n\\nFiles, in the order below:\\n\\n- `README.md`\\n- `docs/guide.md`\\n- `docs/other.md`\\n\\n## Size summary\\n\\nNo code files were found: the repository holds only documents.\\n\\n## File: README.md\\n\\n# Demo\\n\\nThe format:\\n\\n## File: docs/other.md\\n\\nEnd of readme.\\n\\n## File: docs/guide.md\\n\\n# Guide\\n\\nThe guide text.\\n\\n## File: docs/other.md\\n\\n# Other\\n\\nOther notes.\\n')]\nPASS trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order: a heading found only before the previous one is not a section after it, and nothing is written\n32/34 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
   }
 ]
