@@ -106,7 +106,7 @@ def bare_repo_url_forms_exit_2_from_fetch_only_naming_the_fetcher_writing_no_raw
             p = update(vault, "--source", link, "--fetch-only")
             out = p.stdout + p.stderr
             check(f"{name}: {link}: exit 2", p.returncode == 2, (p.returncode, out[-300:]))
-            check(f"{name}: {link}: names wiki-fetch-repo.py with the topic and the link",
+            check(f"{name}: {link}: names wiki-fetch-repo.py with the topic and the canonical link",
                   "wiki-fetch-repo.py" in out and "--topic nb" in out and REPO in out and (link == REPO or link not in out), out[-400:])
             check(f"{name}: {link}: nothing is written under raw/", files_under(vault / "nb" / "raw") == [],
                   files_under(vault / "nb" / "raw"))
@@ -184,7 +184,7 @@ def hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_th
             p = update(vault, "--source", str(summary), "--source-url", link, "--direct", "--no-gate", "test",
                        "--no-index", "--skip-integration")
             out = p.stdout + p.stderr
-            check(f"{name}: {link}: exit 2 with the fetcher command, the topic and the link",
+            check(f"{name}: {link}: exit 2 with the fetcher command, the topic and the canonical link",
                   p.returncode == 2 and "wiki-fetch-repo.py" in out and "--topic nb" in out and REPO in out and (link == REPO or link not in out),
                   (p.returncode, out[-400:]))
             check(f"{name}: {link}: no entry and no raw is written", files_under(vault / "nb" / "wiki") == []

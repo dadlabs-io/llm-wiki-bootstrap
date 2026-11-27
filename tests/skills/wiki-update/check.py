@@ -116,7 +116,10 @@ def build_fixture_repos(sandbox: Path, fixtures_dir: Path = FIXTURE_REPOS) -> di
     """Each folder `<owner>__<name>` under fixtures_dir becomes a local git repo at <sandbox>/repos/<owner>__<name>
     (one commit), and the returned env maps `https://github.com/<owner>/<name>.git` to it through git's
     `url.<path>.insteadOf` (GIT_CONFIG_COUNT/KEY/VALUE), so a fetcher's clone of that URL reaches the fixture. The
-    folder name splits at its first `__`: a GitHub owner has no underscore, a repo name may."""
+    folder name splits at its first `__`: a GitHub owner has no underscore, a repo name may. When there is at least one
+    seed folder the env also holds `PYTHONPATH` (the `_fixture_http` seam folder first, then the old value) and
+    `LLMWIKI_FIXTURE_REPOS` (<sandbox>/repos), which make a session's urlopen of a seed's raw README URL answer from the
+    seed folder; with no seed folder neither is set."""
     env: dict = {}
     folders = sorted(p for p in fixtures_dir.iterdir() if p.is_dir()) if fixtures_dir.is_dir() else []
     nohooks = sandbox / "_nohooks"  # an empty hooks folder: the machine's global pre-commit hook must not judge a fixture

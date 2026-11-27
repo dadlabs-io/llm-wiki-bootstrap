@@ -121,8 +121,8 @@ for link in ("https://arxiv.org/abs/2610.01234", "https://arxiv.org/pdf/2610.012
         written = sorted(raw_dir.iterdir()) if raw_dir.is_dir() else []
         check(f"--fetch-only {link}: exits 2", p.returncode == 2, p.returncode)
         check(f"--fetch-only {link}: writes no raw", not written, [w.name for w in written])
-        check(f"--fetch-only {link}: names wiki-fetch-pdf.py with the link",
-              "wiki-fetch-pdf.py" in out and link in out, out[-400:])
+        check(f"--fetch-only {link}: names wiki-fetch-pdf.py with the paper's pdf link, rebuilt from its id",
+              "wiki-fetch-pdf.py" in out and "--source https://arxiv.org/pdf/2610.01234 " in out, out[-400:])
 
 failed = [n for ok, n in results if not ok]
 for ok, n in results:

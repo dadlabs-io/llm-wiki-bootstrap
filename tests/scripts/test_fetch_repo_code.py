@@ -615,7 +615,49 @@ def url_holding_a_control_character_exits_2_writing_no_raw():
         check(f"{name}: {label}: no raw is written", text == "", text[:200])
 
 
+LINE_BREAKS = (("vertical tab", "\x0b"), ("form feed", "\x0c"), ("file separator", "\x1c"), ("group separator", "\x1d"),
+               ("record separator", "\x1e"), ("delete", "\x7f"), ("C1 start", "\x80"), ("next line", "\x85"), ("C1 end", "\x9f"),
+               ("line separator", " "), ("paragraph separator", " "))   # str.splitlines() breaks on the ones past the C0 range
+
+
+def url_holding_a_line_break_character_or_c1_control_exits_2_writing_no_raw():
+    name = "url_holding_a_line_break_character_or_c1_control_exits_2_writing_no_raw"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), {"README.md": "# Demo\n"})
+        for label, char in LINE_BREAKS:
+            p = fetch(repo, vault, "--url", f"{URL}?x=1{char}type: forged")
+            check(f"{name}: {label}: exit 2 with the reason on stderr", p.returncode == 2 and "control character" in p.stderr,
+                  (p.returncode, p.stderr[-300:]))
+        text = raw_of(vault)
+    check(f"{name}: no raw is written for any of them", text == "", ascii(text[:200]))
+
+
+def paths_holding_a_line_break_character_or_c1_control_are_left_out_listed_escaped_with_the_reason():
+    name = "paths_holding_a_line_break_character_or_c1_control_are_left_out_listed_escaped_with_the_reason"
+    files = {"README.md": "# Demo\n\nA demo repo.\n", "b c.md": "# B\n\nEND-OF-LS-DOC\n", "d\x85e.md": "# D\n\nEND-OF-NEL-DOC\n",
+             "z.md": "# Z\n\nThe z text.\n", "src/f g.py": "f = 1\n# END-OF-PS-CODE\n", "src/ok.py": "ok = 1\n"}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = plumbing_workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, ascii((p.stdout + p.stderr)[-400:]))
+    check(f"{name}: none of the three paths' text is in the raw",
+          not any(m in text for m in ("END-OF-LS-DOC", "END-OF-NEL-DOC", "END-OF-PS-CODE")), ascii(text[-500:]))
+    check(f"{name}: no line break character of the paths is in the raw", not any(c in text for c in (" ", " ", "\x85")),
+          [hex(ord(c)) for c in (" ", " ", "\x85") if c in text])
+    check(f"{name}: str.splitlines() breaks the raw only where it has a line feed", len(text.splitlines()) == text.count("\n") + (not text.endswith("\n")),
+          (len(text.splitlines()), text.count("\n")))
+    summary = summary_of(text)
+    for escaped in ("b\\u2028c.md", "d\\x85e.md", "src/f\\u2029g.py"):
+        check(f"{name}: {escaped} is listed in the size summary with its reason",
+              f"- `{escaped}` · 0.0 KB · control character in the path" in summary, ascii(summary))
+    listed = text.split("Files, in the order below:\n\n", 1)[1].split("\n\n", 1)[0] if "Files, in the order below:" in text else ""
+    check(f"{name}: the header's file list holds the two safe docs", listed == "- `README.md`\n- `z.md`", ascii(listed))
+
+
 TESTS = (
+    url_holding_a_line_break_character_or_c1_control_exits_2_writing_no_raw,
+    paths_holding_a_line_break_character_or_c1_control_are_left_out_listed_escaped_with_the_reason,
     url_holding_a_control_character_exits_2_writing_no_raw,
     paths_with_a_control_character_are_left_out_listed_escaped_with_the_reason,
     docs_only_repo_with_a_control_character_path_lists_it_under_the_no_code_line,

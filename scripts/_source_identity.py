@@ -69,9 +69,12 @@ def github_repo_url(url) -> tuple[str, str] | None:
     return m.group(1), m.group(2)
 
 
-# the other ways a person writes a repo link: any scheme (http, https, ssh, git, each with a `git+` form) or none, a
-# leading `//`, the `git@` user, a port, and the ssh address's colon before the path
+# the other ways a person writes a repo link: the schemes http, https, ssh and git (each also as `git+<scheme>`) or none,
+# a leading `//`, the `git@` user, a port, and a colon before the path
 GITHUB_ADDRESS_PREFIX = re.compile(r"^(?:(?:git\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\.)?github\.com\.?(?::\d+)?[:/]", re.I)
+# the ssh address `git@github.com:<owner>/<repo>`: its colon is the path separator (it has no port), so `:1234/tool` is an
+# owner named 1234
+GITHUB_SCP_PREFIX = re.compile(r"^git@(?:www\.)?github\.com\.?:", re.I)
 
 
 def github_repo_link(url) -> tuple[str, str] | None:
@@ -80,10 +83,33 @@ def github_repo_link(url) -> tuple[str, str] | None:
     and the ssh address (`git@github.com:<owner>/<repo>.git`). Only for a value that names a source address: a `--source`
     may be a local path, which `github_repo_url` leaves alone."""
     text = str(url or "").strip()
-    m = GITHUB_ADDRESS_PREFIX.match(text)
+    direct = github_repo_url(text)
+    if direct:
+        return direct
+    m = GITHUB_SCP_PREFIX.match(text) or GITHUB_ADDRESS_PREFIX.match(text)
     if m:
         text = "https://github.com/" + text[m.end():]
     return github_repo_url(text)
+
+
+# a link whose host is github.com, in any form: a scheme (any) or `//`, a user, `www.`, a trailing dot, or none of them
+GITHUB_HOST_LINK = re.compile(r"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\s]*@)?(?:www\.)?github\.com\.?(?=$|[/:?#])", re.I)
+
+
+def unreadable_github_link(url) -> bool:
+    """True when the host of `url` is github.com and it names an `<owner>/<name>` pair that `github_repo_link` cannot read
+    (a double slash, a space, a stray colon): a repository link written in a form this module does not know, which is
+    refused rather than passed on as a page. False for a link of another host, one `github_repo_link` reads, and a known
+    page: an owner's page, a reserved path (`orgs`, `sponsors`...) or a path under a repository (`/blob/`, `/pull/`)."""
+    text = str(url or "").strip()
+    m = GITHUB_HOST_LINK.match(text)
+    if not m or github_repo_link(text):
+        return False
+    rest = re.split(r"[?#]", text[m.end():], maxsplit=1)[0]
+    segments = [s for s in re.split(r"[/:]", rest) if s]
+    if m.group("scheme") and rest.startswith(":") and segments and segments[0].isdigit():
+        segments = segments[1:]   # a port
+    return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS
 
 
 def _youtube_id(host: str, path: str, query: dict) -> str | None:

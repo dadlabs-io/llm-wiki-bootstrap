@@ -139,3 +139,13 @@
 - Review round 3 (code-reviewer, review-report-round-3.md): Standards 11, Spec 7, Change risk 6; needs-a-human 0; readonly-guard PASS. `record` round 3: 24 findings, 7 open blocking (5 important new, spec-19 and one carried). Per-file: scripts/wiki-update.py 3 of 6 blocking over all rounds (below the design-question line of a third). Triage: review-triage-round-3.md, fix round 12; the repo-link rule turns fail-closed for unparseable GitHub links instead of adding patterns (the parser drew a missed form in every round). Retry 3 of 3.
 - Stray status note review-report-round-11.md (round-3 reviewer, one line, no findings) removed (0c4a943); skill suggestion written (reviewing-code).
 - Budget: 1950 of 2200 turns, 784 of 900 minutes, cost USD 134.81 (a notice). Mark, 2026-11-27: "Raise turns +600, min +180 (Recommended)" -> caps 2800 turns, 1080 minutes.
+
+## Fix round 12 (2026-11-27) — hand-back verified
+- Developer handed back items 1-8 of review-triage-round-3.md, uncommitted.
+- Re-run by the orchestrator, each exit 0: test_repo_link_forms 81/81, test_fetch_repo_code 118/118,
+  test_wiki_update_fixture_repos 33/33, test_arxiv_abs 20/20, test_repo_url_stop 86/86, test_repo_raw 41/41,
+  test_source_identity 30/30; check-freeze PASS (219 entries); prescan clean.
+- Noted for review round 4: the arXiv refusal's printed command now names the pdf link (rebuilt from the id), so a raw
+  made by following it keeps the pdf link as source_url, not the abs link typed; wiki-fetch-repo.py clones into
+  Path(td)/name, and a name `..` was not tried there (the hint refuses it before any command is printed).
+- Not re-run here: test_local_folder.py (3 known failures, outside the change).

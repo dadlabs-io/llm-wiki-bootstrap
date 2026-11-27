@@ -67,7 +67,9 @@ GENERATED_NAME_ENDS = (".d.ts", ".map", ".lock")        # the file name ends wit
 GENERATED_STEM_ENDS = (".min", "_pb2", "_pb2_grpc")     # the name without its last suffix ends with one of these
 DEFAULT_MAX_CODE_KB = 300   # the code taken by default, in KB of 1024 bytes
 LEFT_OUT_LISTED = 100       # the size summary lists this many left-out files, then counts the rest
-CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]")   # a path holding one cannot sit on one line of the raw's header
+# a path or URL holding one cannot sit on one line of the raw's header or frontmatter: the C0 and C1 controls, DEL and
+# the two Unicode line and paragraph separators, which with them are every character str.splitlines() breaks a line on
+CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f-\x9f  ]")
 UNSAFE_PATH = "control character in the path"
 
 
@@ -170,8 +172,8 @@ def read_code(dest: Path, ordered: list[tuple[str, int, str]], cap_bytes: float
 
 
 def escape_controls(path: str) -> str:
-    """The path with each control character written as `\\xNN`, so it can be shown on one line."""
-    return CONTROL_CHARS.sub(lambda m: "\\x%02x" % ord(m.group()), path)
+    """The path with each control character written as `\\xNN` (`\\uNNNN` past U+00FF), so it can be shown on one line."""
+    return CONTROL_CHARS.sub(lambda m: ("\\x%02x" if ord(m.group()) < 0x100 else "\\u%04x") % ord(m.group()), path)
 
 
 def size_summary(candidates: list[tuple[str, int, str]], left_out: list[tuple[str, int, str]]) -> list[str]:
@@ -207,7 +209,7 @@ def git(*args: str, cwd: Path | None = None) -> subprocess.CompletedProcess:
 
 def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max_code_kb=DEFAULT_MAX_CODE_KB) -> int:
     if CONTROL_CHARS.search(url.strip()):
-        print("ERROR: the URL holds a control character (a line break or tab would add a line to the raw's frontmatter)",
+        print("ERROR: the URL holds a control character (a line break, tab or line separator would add a line to the raw's frontmatter)",
               file=sys.stderr)
         return 2
     repo_id = github_repo_url(url)

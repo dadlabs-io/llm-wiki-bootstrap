@@ -47,16 +47,19 @@ def is_github_repo_raw(path) -> bool:
 
 
 def raw_repo(path) -> str | None:
-    """`owner/name` (lower case) of the repository a repo raw is of: its `repo:` line, else the repo link its `source_url`
-    holds. None when the file is no repo raw or names no repository."""
+    """`owner/name` (lower case) of the repository a repo raw is of: its `repo:` line and the repo link its `source_url`
+    holds, which must agree when both are there. None when the file is no repo raw or names no repository. When the two
+    name different repositories the answer names both (`a/b (repo:) and c/d (source_url)`), which is no repository's name,
+    so a comparison with a link never passes."""
     fm = _fetcher_frontmatter(path)
     if fm is None:
         return None
-    repo = str(fm.get("repo") or "").strip()
-    if not repo:
-        link = github_repo_link(fm.get("source_url"))
-        repo = "/".join(link) if link else ""
-    return repo.lower() or None
+    repo = str(fm.get("repo") or "").strip().lower()
+    link = github_repo_link(fm.get("source_url"))
+    linked = "/".join(link).lower() if link else ""
+    if repo and linked and repo != linked:
+        return f"{repo} (repo:) and {linked} (source_url)"
+    return repo or linked or None
 
 
 def _listed(body: str, heading: str) -> list[str]:
@@ -81,8 +84,9 @@ def split_sections(body: str) -> list[tuple[str, str, int, int]]:
     head = body[:body.find("\n## ") if "\n## " in body else len(body)]   # the lists sit above the first `## ` line
     listed = [("File", p) for p in _listed(head, "Files, in the order below:")]
     listed += [("Code", p) for p in _listed(head, "Code files, in the order below:")]
-    # the header says how many files it lists: a list that came out shorter was cut (a path with a line break ends it), and
-    # a file whose heading is then not in the list would be taken for part of the section before it
+    # the header says how many files it lists: a count that differs from the list it reads means the list was cut (a path
+    # with a line break ends it), and a file whose heading is then not in the list would be taken for part of the section
+    # before it
     for label, kind in (("Files", "File"), ("Code", "Code")):
         counted = re.search(rf"\*\*{label}\*\*: (\d+)", head)
         have = sum(1 for k, _p in listed if k == kind)

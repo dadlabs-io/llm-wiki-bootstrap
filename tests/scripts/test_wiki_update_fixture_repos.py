@@ -263,7 +263,61 @@ def fixture_env_with_no_seed_folder_adds_no_seam_variables():
         check(f"{name}: the env is empty", env == {}, env)
 
 
+SEAM = ROOT / "tests" / "skills" / "_fixture_http"
+
+
+def own_seam_env(seed_root: Path) -> dict:
+    """The two variables the seam reads, set by hand for a seed folder this test builds (no suite setup)."""
+    return {**os.environ, "PYTHONPATH": str(SEAM), "LLMWIKI_FIXTURE_REPOS": str(seed_root)}
+
+
+def seam_does_not_serve_an_owner_holding_a_backslash_or_only_dots():
+    name = "seam_does_not_serve_an_owner_holding_a_backslash_or_only_dots"
+    with tempfile.TemporaryDirectory() as t:
+        td = Path(t)
+        root = td / "seeds"
+        for rel, text in (("ownerg__x/README.md", "GOOD"), ("..__x/README.md", "DOTS"), ("../secret__x/README.md", "SECRET")):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(text, encoding="utf-8")
+        env = own_seam_env(root)
+        base = "https://raw.githubusercontent.com"
+        good = probe(f"{base}/ownerg/x/HEAD/README.md", env)
+        check(f"{name}: a plain seed owner is served (the seam is on for this test)", good == "OK 200\nGOOD", good[:200])
+        for label, url in (("a backslash in the owner climbs to a folder beside the seed root", f"{base}/..\\secret/x/HEAD/README.md"),
+                           ("an owner of only dots", f"{base}/../x/HEAD/README.md")):
+            got = probe(url, env)
+            check(f"{name}: {label} goes to the network layer, not to a file", got.startswith("ERR "), got[:200])
+
+
+def seam_answers_a_seed_owners_path_other_than_head_readme_with_a_404_reading_no_file():
+    name = "seam_answers_a_seed_owners_path_other_than_head_readme_with_a_404_reading_no_file"
+    with tempfile.TemporaryDirectory() as t:
+        root = Path(t) / "seeds"
+        (root / "ownerg__x" / "docs").mkdir(parents=True)
+        (root / "ownerg__x" / "README.md").write_text("GOOD", encoding="utf-8")
+        (root / "ownerg__x" / "docs" / "x.md").write_text("DOC", encoding="utf-8")
+        env = own_seam_env(root)
+        base = "https://raw.githubusercontent.com/ownerg/x"
+        got = probe(f"{base}/HEAD/README.md", env)
+        check(f"{name}: HEAD/README.md is served", got == "OK 200\nGOOD", got[:200])
+        for label, path in (("a blob-style path with a branch", "main/docs/x.md"), ("a doc under HEAD", "HEAD/docs/x.md")):
+            got = probe(f"{base}/{path}", env)
+            check(f"{name}: {label} is a 404 and the file is not served", got == "HTTP 404", got[:200])
+
+
+def seam_module_loads_nothing_when_the_seed_root_variable_is_unset():
+    name = "seam_module_loads_nothing_when_the_seed_root_variable_is_unset"
+    env = {k: v for k, v in os.environ.items() if k != "LLMWIKI_FIXTURE_REPOS"}
+    code = (f"import sys; sys.path.insert(0, {str(SEAM)!r}); import sitecustomize; "
+            "print(hasattr(sitecustomize, '_FixtureRawHandler'), 'urllib.request' in sys.modules)")
+    got = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=60, env=env)
+    check(f"{name}: no handler class and urllib.request not imported", got.stdout.strip() == "False False", (got.stdout, got.stderr[-200:]))
+
+
 TESTS = (
+    seam_does_not_serve_an_owner_holding_a_backslash_or_only_dots,
+    seam_answers_a_seed_owners_path_other_than_head_readme_with_a_404_reading_no_file,
+    seam_module_loads_nothing_when_the_seed_root_variable_is_unset,
     seed_raw_readme_url_is_served_from_the_seed_folder_through_the_env_seam,
     seed_raw_readme_url_is_not_served_locally_without_the_seam_env,
     raw_url_of_a_repo_that_is_no_seed_is_passed_through_not_read_from_disk,

@@ -3619,56 +3619,6 @@
     "unfrozen_reason": "review round 2 risk-7/risk-8: the printed fetcher command is now always rebuilt from the parsed owner and name, so the trailing-dot link is printed as the canonical link; only that expected link changed"
   },
   {
-    "file": "tests/scripts/test_repo_url_stop.py",
-    "test_name": "hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_the_fetcher_writing_no_entry_or_raw",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "e0a055e2ed1a6afccdd94664785a843de63d08cd0fd784c7b5f17cb42ad70c9c",
-    "frozen_at_step": "fix-11",
-    "frozen_at": "2026-11-27",
-    "green_reason": {
-      "reason": "renamed after name review (name states exit 2 and nothing written); red witness is on the retired old name",
-      "date": "2026-11-24"
-    },
-    "unfreezes": [
-      {
-        "reason": "review round 2 risk-7: the printed command holds only the canonical link, so the .git and www forms are no longer echoed; the check now wants the canonical link in the output and, for a form that differs, the given text absent",
-        "date": "2026-11-27",
-        "step": "fix-11",
-        "hash": "e0a055e2ed1a6afccdd94664785a843de63d08cd0fd784c7b5f17cb42ad70c9c"
-      }
-    ],
-    "unfrozen_reason": "review round 2 risk-7: the printed command holds only the canonical link, so the .git and www forms are no longer echoed; the check now wants the canonical link in the output and, for a form that differs, the given text absent"
-  },
-  {
-    "file": "tests/scripts/test_repo_url_stop.py",
-    "test_name": "bare_repo_url_forms_exit_2_from_fetch_only_naming_the_fetcher_writing_no_raw",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "ba826fa49842d591e15079c579a405c047b2959c1ac2f349c2af17aa720ddf48",
-    "frozen_at_step": "fix-11",
-    "frozen_at": "2026-11-27",
-    "green_reason": {
-      "reason": "split or renamed from bare_repo_url_forms_are_refused_by_fetch_only_with_the_fetcher_named by the name review: its assertions moved unchanged and pass; the old name's red witness (step 3) stays on its retired entry",
-      "date": "2026-11-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review: split so the name states its assertions",
-        "date": "2026-11-23",
-        "step": "fix-1",
-        "hash": "96f38f84fde69f177567a4c24015885f43296f84466e54a79e90ed65cfafea6f"
-      },
-      {
-        "reason": "review round 2 risk-7: the printed command holds only the canonical link, so the .git, www and trailing-slash forms are no longer echoed; the check now wants the canonical link in the output and, for a form that differs, the given text absent",
-        "date": "2026-11-27",
-        "step": "fix-11",
-        "hash": "ba826fa49842d591e15079c579a405c047b2959c1ac2f349c2af17aa720ddf48"
-      }
-    ],
-    "unfrozen_reason": "review round 2 risk-7: the printed command holds only the canonical link, so the .git, www and trailing-slash forms are no longer echoed; the check now wants the canonical link in the output and, for a form that differs, the given text absent"
-  },
-  {
     "file": "tests/scripts/test_repo_link_forms.py",
     "test_name": "raw_whose_repo_differs_only_in_letter_case_is_accepted",
     "hash_of": "test",
@@ -3691,6 +3641,272 @@
     "frozen_at": "2026-11-27",
     "green_reason": {
       "reason": "guard written beside the repo comparison: before it nothing compared the raw's repo, so it passed; bite: raw_repo with the source_url fallback switched off made it exit 2 (the raw is of no repository), the test failed",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "arxiv_refusal_prints_the_paper_link_rebuilt_not_the_source_as_typed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ef0832b1946b8a0107a3d409bae08f9f9025746731400ce58d1cac9560f259c3",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "PASS git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written\nPASS raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository\nPASS raw_naming_no_repo_is_refused_writing_no_entry: no entry is written\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n58/81 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "scp_link_with_an_all_digit_owner_is_refused_naming_its_canonical_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4cda6c5e762f3440f2093ba70ac90abf44aafdf5337f47f823f9262000d79479",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "PASS git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written\nPASS raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository\nPASS raw_naming_no_repo_is_refused_writing_no_entry: no entry is written\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n58/81 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "repo_link_with_an_empty_port_is_refused_naming_the_canonical_command_by_either_route",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d1f5798be1c01817825ccc16d47d13d41a68ff06496696a11d0ce016f268861e",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "PASS git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written\nPASS raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository\nPASS raw_naming_no_repo_is_refused_writing_no_entry: no entry is written\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n58/81 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "owner_or_name_made_only_of_dots_gets_a_refusal_with_no_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3f59a182cb0c0968285078df0de5fa2d691cb90380725a166c714476211a81e7",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "PASS git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written\nPASS raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository\nPASS raw_naming_no_repo_is_refused_writing_no_entry: no entry is written\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n58/81 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "url_holding_a_line_break_character_or_c1_control_exits_2_writing_no_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2d378f9a4ca0e94d46b09206e1a96efc8cd3a36515adffb101b84c99b962ea51",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_has_no_left_out_list: exit 0\nPASS repo_with_code_only_has_no_left_out_list: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_whole: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_whole: the 1024-byte file fits a 1 KB cap and is taken whole\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: exit 0\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: the 1025-byte file is left out, listed, and not cut short\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n105/118 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "paths_holding_a_line_break_character_or_c1_control_are_left_out_listed_escaped_with_the_reason",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "68683f4c996040b37ec297d0ec017b703e4f53f8e28f395da04a0e5b1a8797d9",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_has_no_left_out_list: exit 0\nPASS repo_with_code_only_has_no_left_out_list: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_whole: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_whole: the 1024-byte file fits a 1 KB cap and is taken whole\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: exit 0\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: the 1025-byte file is left out, listed, and not cut short\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n105/118 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seam_does_not_serve_an_owner_holding_a_backslash_or_only_dots",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dba501fb0191bc6883f59b87790661aa639fc9ece305630a919818b57f6de206",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n28/33 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seam_answers_a_seed_owners_path_other_than_head_readme_with_a_404_reading_no_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e3d24efdb5e888d1a6a706a7f60e60f3b920a0208b8ae66c7b15da3346b8ca28",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n28/33 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "github_link_that_cannot_be_read_as_a_repo_link_is_refused_printing_no_command_or_link_text",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fb9b822e07c730bb0644cf6c58562fc0889919e313dfa58e8c7ec121cac4a454",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "PASS git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written\nPASS raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository\nPASS raw_naming_no_repo_is_refused_writing_no_entry: no entry is written\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n58/81 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "raw_whose_repo_line_differs_from_its_source_url_repo_is_refused_naming_both",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6dbd9478589d65c0f11385b87e66e5a3317261728b84877f568685bd38eed52b",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "PASS git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written\nPASS git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo\nPASS raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written\nPASS raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository\nPASS raw_naming_no_repo_is_refused_writing_no_entry: no entry is written\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n58/81 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seam_module_loads_nothing_when_the_seed_root_variable_is_unset",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "eec47db852550a6eb290dbcd5b583ababaefbcaf376bde81f3a420fb8f4f437e",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n28/33 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "bare_repo_url_forms_exit_2_from_fetch_only_naming_the_fetcher_writing_no_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "64d677c8bfcdbd28b53dbbc2a6187c81d1848bb1e18b2a72435d97e14d646463",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "split or renamed from bare_repo_url_forms_are_refused_by_fetch_only_with_the_fetcher_named by the name review: its assertions moved unchanged and pass; the old name's red witness (step 3) stays on its retired entry",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: split so the name states its assertions",
+        "date": "2026-11-23",
+        "step": "fix-1",
+        "hash": "96f38f84fde69f177567a4c24015885f43296f84466e54a79e90ed65cfafea6f"
+      },
+      {
+        "reason": "review round 2 risk-7: the printed command holds only the canonical link, so the .git, www and trailing-slash forms are no longer echoed; the check now wants the canonical link in the output and, for a form that differs, the given text absent",
+        "date": "2026-11-27",
+        "step": "fix-11",
+        "hash": "ba826fa49842d591e15079c579a405c047b2959c1ac2f349c2af17aa720ddf48"
+      },
+      {
+        "reason": "review round 3 item 8: the check label said 'the link'; it asserts the canonical link. Label only, assertions unchanged",
+        "date": "2026-11-27",
+        "step": "fix-12",
+        "hash": "64d677c8bfcdbd28b53dbbc2a6187c81d1848bb1e18b2a72435d97e14d646463"
+      }
+    ],
+    "unfrozen_reason": "review round 3 item 8: the check label said 'the link'; it asserts the canonical link. Label only, assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_the_fetcher_writing_no_entry_or_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "61af2efa89d0ff8be2269cd05783c559668ec9a5e22de2f282115d4c5027f06a",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "renamed after name review (name states exit 2 and nothing written); red witness is on the retired old name",
+      "date": "2026-11-24"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 2 risk-7: the printed command holds only the canonical link, so the .git and www forms are no longer echoed; the check now wants the canonical link in the output and, for a form that differs, the given text absent",
+        "date": "2026-11-27",
+        "step": "fix-11",
+        "hash": "e0a055e2ed1a6afccdd94664785a843de63d08cd0fd784c7b5f17cb42ad70c9c"
+      },
+      {
+        "reason": "review round 3 item 8: the check label said 'the link'; it asserts the canonical link. Label only, assertions unchanged",
+        "date": "2026-11-27",
+        "step": "fix-12",
+        "hash": "61af2efa89d0ff8be2269cd05783c559668ec9a5e22de2f282115d4c5027f06a"
+      }
+    ],
+    "unfrozen_reason": "review round 3 item 8: the check label said 'the link'; it asserts the canonical link. Label only, assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "github_page_links_that_are_no_repo_link_are_still_filed_as_pages",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e9c5a67665d11321ee3c91ecc3db39c6e7cb22ccf954c4ace9100970ff857d48",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "a guard that the new github.com refusal does not widen to pages: it passes first because pages were filed before the refusal existed; bite proven by a mutant making unreadable_github_link answer True for every github.com link, which failed 6 of its 7 links",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "local_summary_inside_a_folder_named_github_com_is_still_filed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3cab30293db29b227ce8f1b2ca10f6fcbf50d45327c81ea107502a3bcf992f56",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "a guard that a local --source path with a github.com folder is no github link: passes first because the refusal did not exist; bite proven by a mutant that applied the check to a non-URL --source and searched the host anywhere in the text (with the link-reader answering True), which failed it",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "raw_whose_repo_line_matches_its_source_url_repo_in_another_spelling_is_accepted",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "53e87f12eda24208722a197f53f94d682863f9c84f13cb82fa89cad86198cbfa",
+    "frozen_at_step": "fix-12",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "a guard that agreeing repo: and source_url spelled differently (case, www, .git) still file: passes first because repo: alone was read; bite proven by a mutant refusing whenever both are present, which failed it",
       "date": "2026-11-27"
     }
   }

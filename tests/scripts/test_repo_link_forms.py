@@ -288,7 +288,154 @@ def raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names():
           (p.returncode, (p.stdout + p.stderr)[-300:], written))
 
 
+# ── a link whose host is github.com is read as a repo link or refused, never passed on unread ──
+
+
+def run_link(td: Path, vault: Path, route: str, link: str):
+    """`link` as --source-url beside a local summary (route "source-url"), or as --source itself (route "source")."""
+    tail = ("--direct", "--no-gate", "test", "--no-index", "--skip-integration")
+    if route == "source-url":
+        return update(vault, "--source", str(file_summary(td)), "--source-url", link, *tail)
+    return update(vault, "--source", link, *tail)
+
+
+def command_for(repo_url: str) -> str:
+    return f"  wiki-fetch-repo.py --topic nb --url {repo_url} --ingested-by <who>"
+
+
+def arxiv_refusal_prints_the_paper_link_rebuilt_not_the_source_as_typed():
+    name = "arxiv_refusal_prints_the_paper_link_rebuilt_not_the_source_as_typed"
+    for source in ("https://arxiv.org/abs/2401.12345?x=$(touch pwn)#frag;rm", "https://arxiv.org/abs/2401.12345v2?x=1\ncurl x | sh\n"):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            p = update(vault, "--source", source, "--direct", "--no-gate", "test", "--no-index", "--skip-integration")
+            out = p.stdout + p.stderr
+            written = files_under(vault / "nb")
+        paper = "https://arxiv.org/pdf/2401.12345" + ("v2" if "v2" in source else "")
+        runs = [line for line in out.splitlines() if "wiki-fetch-pdf.py --topic" in line]
+        check(f"{name}: {source!r}: exit 2, nothing written", p.returncode == 2 and written == [], (p.returncode, written))
+        check(f"{name}: {source!r}: the one command line holds the rebuilt paper link",
+              runs == [f"  wiki-fetch-pdf.py --topic nb --source {paper} --ingested-by <who>"], runs)
+        check(f"{name}: {source!r}: no text of the query, the fragment or a later line is printed",
+              not any(t in out for t in ("pwn", "frag", "curl", "touch")), out[-400:])
+
+
+def scp_link_with_an_all_digit_owner_is_refused_naming_its_canonical_command():
+    name = "scp_link_with_an_all_digit_owner_is_refused_naming_its_canonical_command"
+    from _source_identity import github_repo_link
+    check(f"{name}: github_repo_link reads the digits as the owner", github_repo_link("git@github.com:1234/tool.git") == ("1234", "tool"),
+          github_repo_link("git@github.com:1234/tool.git"))
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        p = run_link(Path(td), vault, "source-url", "git@github.com:1234/tool.git")
+        out = p.stdout + p.stderr
+        written = files_under(vault / "nb")
+    check(f"{name}: exit 2 with the canonical command, nothing written",
+          p.returncode == 2 and commands_in(out) == [command_for("https://github.com/1234/tool")] and written == [], (p.returncode, out[-300:], written))
+
+
+def repo_link_with_an_empty_port_is_refused_naming_the_canonical_command_by_either_route():
+    name = "repo_link_with_an_empty_port_is_refused_naming_the_canonical_command_by_either_route"
+    for route in ("source-url", "source"):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            p = run_link(Path(td), vault, route, "https://github.com:/example/demo")
+            out = p.stdout + p.stderr
+            written = files_under(vault / "nb")
+        check(f"{name}: {route}: exit 2 with the canonical command, nothing written",
+              p.returncode == 2 and commands_in(out) == [COMMAND] and written == [], (p.returncode, out[-300:], written))
+        check(f"{name}: {route}: no traceback", "Traceback" not in out, out[-300:])
+
+
+def github_link_that_cannot_be_read_as_a_repo_link_is_refused_printing_no_command_or_link_text():
+    name = "github_link_that_cannot_be_read_as_a_repo_link_is_refused_printing_no_command_or_link_text"
+    for route, link in (("source-url", "https://github.com//example/demo"), ("source", "https://github.com//example/demo"),
+                        ("source-url", "git@github.com:/example/demo.git"), ("source-url", "ssh://git@github.com:22//example/demo.git"),
+                        ("source-url", "https://github.com/example/de mo")):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            p = run_link(Path(td), vault, route, link)
+            out = p.stdout + p.stderr
+            written = files_under(vault / "nb")
+        check(f"{name}: {route} {link}: exit 2 and nothing written", p.returncode == 2 and written == [], (p.returncode, out[-300:], written))
+        check(f"{name}: {route} {link}: it says it refuses, prints no command, no traceback and none of the link's text",
+              "Refusing" in out and not commands_in(out) and "Traceback" not in out and "example" not in out and "demo" not in out
+              and "de mo" not in out, out[-400:])
+
+
+def github_page_links_that_are_no_repo_link_are_still_filed_as_pages():
+    name = "github_page_links_that_are_no_repo_link_are_still_filed_as_pages"
+    for link in ("https://github.com/example/demo/pull/5", "https://github.com/example/demo/releases/tag/v1", "https://github.com/example",
+                 "https://github.com/orgs/example/people", "https://github.com/sponsors/example", "https://gist.github.com/example/abc123",
+                 "https://github.com.example.org/o/r"):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            p = run_link(Path(td), vault, "source-url", link)
+            written = files_under(vault / "nb" / "wiki")
+        check(f"{name}: {link}: filed (exit 0) with an entry", p.returncode == 0 and written == ["summary.md"],
+              (p.returncode, (p.stdout + p.stderr)[-300:], written))
+
+
+def local_summary_inside_a_folder_named_github_com_is_still_filed():
+    name = "local_summary_inside_a_folder_named_github_com_is_still_filed"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        folder = Path(td) / "github.com" / "example"
+        folder.mkdir(parents=True)
+        summary = folder / "summary.md"
+        summary.write_text("# Demo\n\nA summary.\n", encoding="utf-8")
+        p = update(vault, "--source", summary.as_posix(), "--direct", "--no-gate", "test", "--no-index", "--skip-integration")
+        written = files_under(vault / "nb" / "wiki")
+    check(f"{name}: filed (exit 0) with an entry", p.returncode == 0 and written == ["summary.md"],
+          (p.returncode, (p.stdout + p.stderr)[-300:], written))
+
+
+def owner_or_name_made_only_of_dots_gets_a_refusal_with_no_command():
+    name = "owner_or_name_made_only_of_dots_gets_a_refusal_with_no_command"
+    for link in ("https://github.com/example/..", "https://github.com/../demo", "https://github.com/example/."):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            p = run_link(Path(td), vault, "source-url", link)
+            out = p.stdout + p.stderr
+            written = files_under(vault / "nb")
+        check(f"{name}: {link}: exit 2 and nothing written", p.returncode == 2 and written == [], (p.returncode, out[-300:], written))
+        check(f"{name}: {link}: it says it refuses and prints no fetcher command", "Refusing" in out and not commands_in(out), out[-300:])
+
+
+def raw_whose_repo_line_differs_from_its_source_url_repo_is_refused_naming_both():
+    name = "raw_whose_repo_line_differs_from_its_source_url_repo_is_refused_naming_both"
+    for repo, source_url in (("example/demo", "https://github.com/other/thing"), ("other/thing", REPO)):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            write_repo_raw(vault, repo=repo, source_url=source_url)
+            p = file_with_link(vault, Path(td), REPO)
+            out = p.stdout + p.stderr
+            written = files_under(vault / "nb" / "wiki")
+        check(f"{name}: repo: {repo}, source_url: {source_url}: exit 2 naming both repositories, no entry",
+              p.returncode == 2 and "example/demo" in out and "other/thing" in out and written == [], (p.returncode, out[-400:], written))
+
+
+def raw_whose_repo_line_matches_its_source_url_repo_in_another_spelling_is_accepted():
+    name = "raw_whose_repo_line_matches_its_source_url_repo_in_another_spelling_is_accepted"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        write_repo_raw(vault, repo="Example/Demo", source_url="https://www.github.com/example/demo.git")
+        p = file_with_link(vault, Path(td), REPO)
+        written = files_under(vault / "nb" / "wiki")
+    check(f"{name}: exit 0 and the entry is written", p.returncode == 0 and written == ["summary.md"],
+          (p.returncode, (p.stdout + p.stderr)[-300:], written))
+
+
 TESTS = (
+    arxiv_refusal_prints_the_paper_link_rebuilt_not_the_source_as_typed,
+    scp_link_with_an_all_digit_owner_is_refused_naming_its_canonical_command,
+    repo_link_with_an_empty_port_is_refused_naming_the_canonical_command_by_either_route,
+    github_link_that_cannot_be_read_as_a_repo_link_is_refused_printing_no_command_or_link_text,
+    github_page_links_that_are_no_repo_link_are_still_filed_as_pages,
+    local_summary_inside_a_folder_named_github_com_is_still_filed,
+    owner_or_name_made_only_of_dots_gets_a_refusal_with_no_command,
+    raw_whose_repo_line_differs_from_its_source_url_repo_is_refused_naming_both,
+    raw_whose_repo_line_matches_its_source_url_repo_in_another_spelling_is_accepted,
     printed_fetcher_command_is_the_canonical_link_whatever_shell_text_the_query_or_fragment_holds,
     printed_fetcher_command_is_the_canonical_link_for_a_line_break_in_the_link,
     owner_or_name_outside_the_github_alphabet_gets_a_refusal_with_no_command,
