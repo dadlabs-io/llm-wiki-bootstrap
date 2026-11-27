@@ -1663,7 +1663,7 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
                 add("section says how a main function works (names it)",
                     any(f.lower() in sec_l for f in case["function_names"]), case["function_names"])
             if kind in ("repo-code-check", "repo-fake"):
-                gap = [s[:100] for s in sents if any(t in s for t in case["claim_terms"]) and _NEG.search(s)]
+                gap = [s[:100] for s in sents if any(t in s for t in case["claim_terms"]) and (_NEG.search(s) or re.search(r"\b(?:stubs?|hard-?coded|constants?|ignores?|always (?:returns?|passes)|notimplementederror|placeholders?)\b", s))]
                 add("section states where the code does not back a README claim", bool(gap), sec_l[:120])
             if kind == "repo-no-readme":
                 add("premise: the raw has no README file section (the repo holds none)",
