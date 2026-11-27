@@ -20,7 +20,8 @@ Usage:
     wiki-fetch-repo.py --topic <topic> --url https://github.com/<owner>/<repo> --ingested-by claude-code
     [--max-kb 1500]       # refuse a bigger raw (exit 4) and list the files by size; 0 = no cap
     [--max-code-kb 300]   # the code files taken, whole files only; 0 = no cap
-Exit: 0 saved; 2 bad input (not a repo URL, no notebook); 3 git clone failed; 4 over --max-kb.
+Exit: 0 saved; 2 bad input (not a repo URL, no notebook, no prose and no code); 3 git failed (clone, ls-tree, cat-file or
+a file read); 4 over --max-kb.
 """
 from __future__ import annotations
 
@@ -64,6 +65,10 @@ MANIFESTS = {"package.json", "pyproject.toml", "setup.py", "setup.cfg", "cargo.t
 ENTRY_STEMS = {"main", "__main__", "index", "app", "cli", "server", "cmd"}
 GENERATED_NAME_ENDS = (".d.ts", ".map", ".lock")        # the file name ends with one of these
 GENERATED_STEM_ENDS = (".min", "_pb2", "_pb2_grpc")     # the name without its last suffix ends with one of these
+DEFAULT_MAX_CODE_KB = 300   # the code taken by default, in KB of 1024 bytes
+LEFT_OUT_LISTED = 100       # the size summary lists this many left-out files, then counts the rest
+CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]")   # a path holding one cannot sit on one line of the raw's header
+UNSAFE_PATH = "control character in the path"
 
 
 def slugify(text: str, max_len: int = 60) -> str:
@@ -150,10 +155,10 @@ def read_code(dest: Path, ordered: list[tuple[str, int, str]], cap_bytes: float
             data = proc.stdout.read(int(header[2]))
             proc.stdout.read(1)  # the newline that ends each object
             try:
-                if b"\0" in data:
-                    raise UnicodeDecodeError("utf-8", b"", 0, 1, "NUL byte")
-                text = data.decode("utf-8")
+                text = None if b"\0" in data else data.decode("utf-8")
             except UnicodeDecodeError:
+                text = None
+            if text is None:
                 left_out.append((path, size, "binary"))
                 continue
             taken.append((path, text.replace("\r\n", "\n").rstrip(), len(data)))
@@ -164,23 +169,30 @@ def read_code(dest: Path, ordered: list[tuple[str, int, str]], cap_bytes: float
     return taken, left_out
 
 
+def escape_controls(path: str) -> str:
+    """The path with each control character written as `\\xNN`, so it can be shown on one line."""
+    return CONTROL_CHARS.sub(lambda m: "\\x%02x" % ord(m.group()), path)
+
+
 def size_summary(candidates: list[tuple[str, int, str]], left_out: list[tuple[str, int, str]]) -> list[str]:
     """The raw's `## Size summary`: files and KB per extension over every candidate, taken or not, then the left-out
-    files (the 100 largest, then a count of the rest). A repo with no candidate says it holds only documents."""
+    files (the 100 largest, then a count of the rest; a control character in a path is shown escaped, so no path can end a
+    line or make a heading). A repo with no candidate says it holds only documents."""
     lines = ["## Size summary", ""]
     if not candidates:
-        return lines + ["No code files were found: the repository holds only documents."]
-    per_ext: dict[str, list[int]] = {}
-    for path, size, _ in candidates:
-        per_ext.setdefault(PurePosixPath(path).suffix.lower() or "(none)", []).append(size)
-    lines += ["| extension | files in repo | KB |", "|---|---|---|"]
-    lines += [f"| {ext} | {len(sizes)} | {sum(sizes) / 1024:.1f} |" for ext, sizes in sorted(per_ext.items())]
+        lines.append("No code files were found: the repository holds only documents.")
+    else:
+        per_ext: dict[str, list[int]] = {}
+        for path, size, _ in candidates:
+            per_ext.setdefault(PurePosixPath(path).suffix.lower() or "(none)", []).append(size)
+        lines += ["| extension | files in repo | KB |", "|---|---|---|"]
+        lines += [f"| {ext} | {len(sizes)} | {sum(sizes) / 1024:.1f} |" for ext, sizes in sorted(per_ext.items())]
     if left_out:
         ranked = sorted(left_out, key=lambda x: (-x[1], x[0].lower()))
         lines += ["", "Left out of the raw (path · KB · reason):", ""]
-        lines += [f"- `{path}` · {size / 1024:.1f} KB · {reason}" for path, size, reason in ranked[:100]]
-        if len(ranked) > 100:
-            lines.append(f"…and {len(ranked) - 100} more ({sum(x[1] for x in ranked[100:]) / 1024:.1f} KB)")
+        lines += [f"- `{escape_controls(path)}` · {size / 1024:.1f} KB · {reason}" for path, size, reason in ranked[:LEFT_OUT_LISTED]]
+        if len(ranked) > LEFT_OUT_LISTED:
+            lines.append(f"…and {len(ranked) - LEFT_OUT_LISTED} more ({sum(x[1] for x in ranked[LEFT_OUT_LISTED:]) / 1024:.1f} KB)")
     return lines
 
 
@@ -193,7 +205,7 @@ def git(*args: str, cwd: Path | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
-def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max_code_kb=300) -> int:
+def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max_code_kb=DEFAULT_MAX_CODE_KB) -> int:
     repo_id = github_repo_url(url)
     if not repo_id:
         print(f"ERROR: not a GitHub repository URL: {url} (expected https://github.com/<owner>/<repo>)",
@@ -218,18 +230,25 @@ def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max
             return 3
         commit = git("rev-parse", "HEAD", cwd=dest).stdout.strip()
         branch = git("rev-parse", "--abbrev-ref", "HEAD", cwd=dest).stdout.strip()
-        listed = git("ls-tree", "-r", "-l", "-z", "HEAD", cwd=dest)
+        # read as bytes: text mode would turn a carriage return inside a path into a line feed
+        listed = subprocess.run(["git", "ls-tree", "-r", "-l", "-z", "HEAD"], cwd=dest, capture_output=True)
         if listed.returncode != 0:
-            print(f"ERROR: git ls-tree failed: {listed.stderr.strip()[-400:]}", file=sys.stderr)
+            print(f"ERROR: git ls-tree failed: {listed.stderr.decode('utf-8', 'replace').strip()[-400:]}", file=sys.stderr)
             return 3
         entries: list[tuple[str, int, str]] = []   # (path, size in bytes, object id) of every file
-        for record in listed.stdout.split("\0"):
+        for record in listed.stdout.decode("utf-8", errors="replace").split("\0"):
             meta, _, path = record.partition("\t")
             fields = meta.split()
             if len(fields) == 4 and fields[1] == "blob":
                 entries.append((path, int(fields[3]), fields[2]))
+        # a path with a line break, tab or carriage return cannot sit on one line of the header's lists (a break would end
+        # the list and fold the next file into the section before it): it is left out and listed, with the reason, when the
+        # rules would have taken it
+        unsafe = [e for e in entries if CONTROL_CHARS.search(e[0])]
+        entries = [e for e in entries if not CONTROL_CHARS.search(e[0])]
         files = prose_files([path for path, _, _ in entries])
         candidates = select_code(entries)
+        skipped = [(path, size, UNSAFE_PATH) for path, size, oid in unsafe if prose_files([path]) or select_code([(path, size, oid)])]
         if not files and not candidates:
             print("ERROR: the repository has no prose files (no README, docs or SKILL.md) and no code files",
                   file=sys.stderr)
@@ -275,7 +294,7 @@ def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max
     if code:
         body += ["", "Code files, in the order below:", ""]
         body += [f"- `{path}`" for path, _, _ in code]
-    body += [""] + size_summary(candidates, left_out)
+    body += [""] + size_summary(candidates, left_out + skipped)
     for f, t in texts:
         body += ["", f"## File: {f.as_posix()}", "", t]
     for path, text, _ in code:
@@ -302,7 +321,7 @@ def main() -> int:
     ap.add_argument("--vault", default=None, help=f"Vault root (default: {_default_vault()})")
     ap.add_argument("--ingested-by", default="cli", help="Who initiated this fetch")
     ap.add_argument("--max-kb", type=float, default=1500, help="Refuse a raw bigger than this (0 = no cap)")
-    ap.add_argument("--max-code-kb", type=float, default=300,
+    ap.add_argument("--max-code-kb", type=float, default=DEFAULT_MAX_CODE_KB,
                     help="Take whole code files up to this many KB (0 = no cap); a file over it is left out")
     ap.add_argument("--clone-from", default=None, help=argparse.SUPPRESS)  # tests: a local repo plays GitHub
     args = ap.parse_args()

@@ -163,6 +163,7 @@ def github_repo_type_raw_through_raw_path_files_the_entry():
         raw = vault / "nb" / "raw"
         raw.mkdir()
         (raw / "repo.md").write_text(f"---\nsource_url: {REPO}\ntype: github-repo\ncommit: abc\n---\n\n# Demo\n\n"
+                                     "## Size summary\n\nNo code files were found: the repository holds only documents.\n\n"
                                      "## File: README.md\n\nA demo.\n", encoding="utf-8")
         summary = Path(td) / "summary.md"
         summary.write_text("# Demo\n\nA summary.\n", encoding="utf-8")
@@ -274,6 +275,7 @@ def write_repo_raw(vault: Path) -> None:
     raw = vault / "nb" / "raw"
     raw.mkdir(exist_ok=True)
     (raw / "repo.md").write_text(f"---\nsource_url: {REPO}\ntype: github-repo\ncommit: abc\n---\n\n# Demo\n\n"
+                                 "## Size summary\n\nNo code files were found: the repository holds only documents.\n\n"
                                  "## File: README.md\n\nA demo.\n", encoding="utf-8")
 
 
@@ -432,7 +434,86 @@ def raw_path_that_does_not_resolve_is_refused_saying_it_was_not_found_with_where
     check(f"{name}: it does not say a README alone is the problem", "README alone" not in out, out[-600:])
 
 
+# ── fix round 9 (review round 1): the rule's link forms, what counts as a repo raw, what the refusal says ──
+
+
+def source_url_written_with_a_trailing_dot_no_scheme_or_ssh_is_refused_naming_a_fetcher_command_that_runs():
+    name = "source_url_written_with_a_trailing_dot_no_scheme_or_ssh_is_refused_naming_a_fetcher_command_that_runs"
+    canonical = "https://github.com/example/demo"
+    # the fetcher takes only an http(s) link: a form it cannot parse is printed as the canonical link
+    for link, shown in (("https://github.com./example/demo", "https://github.com./example/demo"),
+                        ("github.com/example/demo", canonical), ("git@github.com:example/demo.git", canonical),
+                        ("git@github.com:example/demo", canonical)):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            raw = vault / "nb" / "raw"
+            raw.mkdir()
+            (raw / "old.md").write_text(f"---\nsource_url: {canonical}\n---\n\n# Demo\n\nREADME only.\n", encoding="utf-8")
+            summary = Path(td) / "summary.md"
+            summary.write_text("# Demo\n\nA summary.\n", encoding="utf-8")
+            p = update(vault, "--source", str(summary), "--source-url", link, "--raw-path", "raw/old.md", "--direct",
+                       "--no-gate", "test", "--no-index", "--skip-integration")
+            out = p.stdout + p.stderr
+            written = files_under(vault / "nb" / "wiki")
+        check(f"{name}: {link}: exit 2, no entry, the command names wiki-fetch-repo.py with --url {shown}",
+              p.returncode == 2 and written == [] and "wiki-fetch-repo.py" in out and f"--url {shown}" in out,
+              (p.returncode, out[-400:], written))
+
+
+def source_with_a_trailing_dot_host_is_refused_like_the_plain_repo_link_writing_nothing():
+    name = "source_with_a_trailing_dot_host_is_refused_like_the_plain_repo_link_writing_nothing"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        p = update(vault, "--source", "https://github.com./example/demo", "--fetch-only")
+        out = p.stdout + p.stderr
+        written = files_under(vault / "nb")
+    check(f"{name}: exit 2 with the fetcher command, nothing written", p.returncode == 2 and "wiki-fetch-repo.py" in out
+          and written == [], (p.returncode, out[-400:], written))
+
+
+def raw_with_a_github_repo_type_line_but_not_the_fetchers_other_marks_is_refused_through_raw_path():
+    name = "raw_with_a_github_repo_type_line_but_not_the_fetchers_other_marks_is_refused_through_raw_path"
+    # the fetcher writes `type: github-repo`, a `commit:` and a `## Size summary`: a hand-made raw with the type line alone
+    # (or with only some of the marks) is no repo raw
+    for label, text in (("the type line alone", f"---\nsource_url: {REPO}\ntype: github-repo\n---\n\n# Demo\n\nREADME only.\n"),
+                        ("no size summary", f"---\nsource_url: {REPO}\ntype: github-repo\ncommit: abc\n---\n\n# Demo\n\nREADME only.\n"),
+                        ("no commit", f"---\nsource_url: {REPO}\ntype: github-repo\n---\n\n# Demo\n\n## Size summary\n\nNone.\n")):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            raw = vault / "nb" / "raw"
+            raw.mkdir()
+            (raw / "forged.md").write_text(text, encoding="utf-8")
+            summary = Path(td) / "summary.md"
+            summary.write_text("# Demo\n\nA summary.\n", encoding="utf-8")
+            p = update(vault, "--source", str(summary), "--source-url", REPO, "--raw-path", "raw/forged.md", "--direct",
+                       "--no-gate", "test", "--no-index", "--skip-integration")
+            out = p.stdout + p.stderr
+            written = files_under(vault / "nb" / "wiki")
+        check(f"{name}: {label}: exit 2 naming the fetcher, no entry written",
+              p.returncode == 2 and "wiki-fetch-repo.py" in out and written == [], (p.returncode, out[-300:], written))
+
+
+def refused_route_for_a_good_repo_raw_says_this_route_is_refused_naming_the_working_route():
+    name = "refused_route_for_a_good_repo_raw_says_this_route_is_refused_naming_the_working_route"
+    for label, flags in (("--fetch-only", ("--fetch-only",)), ("--no-raw", ("--no-raw", "--direct", "--no-gate", "test"))):
+        with tempfile.TemporaryDirectory() as td:
+            vault = notebook(Path(td))
+            write_repo_raw(vault)
+            summary = Path(td) / "summary.md"
+            summary.write_text("# Demo\n\nA summary.\n", encoding="utf-8")
+            p = update(vault, "--source", str(summary), "--source-url", REPO, "--raw-path", "raw/repo.md", *flags)
+            out = p.stdout + p.stderr
+        check(f"{name}: {label}: exit 2, the text says the route is refused and not that a README alone is the problem",
+              p.returncode == 2 and "this route is refused" in out and "README alone" not in out, (p.returncode, out[-500:]))
+        check(f"{name}: {label}: it names the working route: a local --source, the link and this raw as --raw-path",
+              "a local --source" in out and f"--source-url {REPO}" in out and "--raw-path raw/repo.md" in out, out[-500:])
+
+
 TESTS = (
+    source_url_written_with_a_trailing_dot_no_scheme_or_ssh_is_refused_naming_a_fetcher_command_that_runs,
+    source_with_a_trailing_dot_host_is_refused_like_the_plain_repo_link_writing_nothing,
+    raw_with_a_github_repo_type_line_but_not_the_fetchers_other_marks_is_refused_through_raw_path,
+    refused_route_for_a_good_repo_raw_says_this_route_is_refused_naming_the_working_route,
     raw_path_that_does_not_resolve_is_refused_saying_it_was_not_found_with_where_it_looked,
     fetch_only_of_a_local_summary_with_a_github_repo_raw_path_is_refused_for_a_bare_repo_source_url,
     refused_route_for_a_bare_repo_link_already_filed_exits_2_not_the_dedup_skip,

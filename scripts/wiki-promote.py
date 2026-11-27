@@ -56,7 +56,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text  # noqa: E402
 from _entry_checks import add_related_link, split_frontmatter  # noqa: E402
-from _repo_raw import trim_repo_raw  # noqa: E402
+from _repo_raw import is_github_repo_raw, trim_repo_raw  # noqa: E402
+from _source_identity import github_repo_link  # noqa: E402
 
 
 # Path-resolution helpers live in the shared _wiki_config module (single
@@ -487,7 +488,8 @@ def _init_truth_status_sidecar(vault: Path, slug: str, dry_run: bool) -> Path | 
 def _trim_promoted_raw(entry: Path, meta: dict, vault: Path) -> None:
     """After a promotion: trim the GitHub repo raw the entry was staged from (task #244), keeping the files its text names
     or quotes and the sidecar's `keep_raw_files`. The wiki-checker has read the raw by now. A raw that is no repo raw is
-    left alone; a failure is a warning and never undoes the promotion."""
+    left alone; a raw that is gone is a warning when the entry is about a repo link (its type cannot be read, so the
+    entry's `source_url` says); a failure is a warning and never undoes the promotion."""
     topic_root = vault.parent if vault.name == "wiki" else vault
     try:
         text = entry.read_text(encoding="utf-8")
@@ -496,7 +498,11 @@ def _trim_promoted_raw(entry: Path, meta: dict, vault: Path) -> None:
             return
         raw = Path(m.group(1))
         raw = raw if raw.is_absolute() else topic_root / raw
-        if not raw.is_file() or str(split_frontmatter(raw.read_text(encoding="utf-8"))[0].get("type") or "").strip() != "github-repo":
+        if not raw.is_file():
+            if github_repo_link(split_frontmatter(text)[0].get("source_url")):
+                _warn(f"{entry.name}: the raw was not trimmed ({raw} not found)")
+            return
+        if not is_github_repo_raw(raw):
             return
         got = trim_repo_raw(raw, text, list(meta.get("keep_raw_files") or []), entry)
         if got:

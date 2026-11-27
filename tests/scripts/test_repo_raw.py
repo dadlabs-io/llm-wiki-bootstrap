@@ -560,7 +560,8 @@ def trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order
         raw_dir.mkdir(parents=True)
         raw = raw_dir / "r.md"
         raw.write_text("---\ntype: github-repo\nrepo: example/demo-code\ncommit: abc\n---\n# t\n\nFiles, in the order below:\n\n"
-                       "- `a.md`\n- `b.md`\n\n## File: b.md\n\nB text.\n\n## File: a.md\n\nA text.\n", encoding="utf-8")
+                       "- `a.md`\n- `b.md`\n\n## Size summary\n\nNo code files were found: the repository holds only documents.\n\n"
+                       "## File: b.md\n\nB text.\n\n## File: a.md\n\nA text.\n", encoding="utf-8")
         before = raw.read_bytes()
         try:
             trim(raw, "# T\n", [])
@@ -574,6 +575,98 @@ def trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order
               raised and raw.read_bytes() == before, raised)
 
 
+# ── fix round 9 (review round 1): test gaps, what counts as a repo raw, a header list cut short ──
+
+
+def trim_leaves_a_raw_a_staged_entry_cites_untouched():
+    name = "trim_leaves_a_raw_a_staged_entry_cites_untouched"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        staged = raw.parent.parent / "_inbox" / "proposed"
+        staged.mkdir(parents=True)
+        (staged / "waiting.md").write_text(f"---\ntitle: waiting\nraw_path: raw/{raw.name}\n---\n\n# waiting\n", encoding="utf-8")
+        before = raw.read_bytes()
+        try:
+            got, printed = trim(raw, "# T\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: a staged entry cites the raw beside the current one, so it is untouched and the reason names it",
+              got is None and raw.read_bytes() == before and "another entry cites" in printed and "waiting.md" in printed,
+              (got, printed))
+
+
+def trim_keeps_the_readme_section_whole_up_to_the_next_kept_heading_its_decoy_heading_line_included():
+    name = "trim_keeps_the_readme_section_whole_up_to_the_next_kept_heading_its_decoy_heading_line_included"
+    try:
+        _before, after, _got, _commit = trimmed_files_a()
+    except ImportError as exc:
+        check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+        return
+    headings = [l for l in after.splitlines() if l.startswith(("## File: ", "## Code: "))]
+    check(f"{name}: the heading lines of the raw, the README's own decoy line among them, in order",
+          headings == ["## File: README.md", "## File: not-a-file.md", "## File: CHANGELOG.md", "## File: docs/guide.md",
+                       "## Code: src/big.py"], headings)
+    check(f"{name}: the README section runs whole from its heading to the next real one",
+          "\n## File: README.md\n\n# Demo\n\nA demo.\n\n## File: not-a-file.md\n\nlooks like a section\n\n## File: CHANGELOG.md\n"
+          in after, after[-900:])
+
+
+def trim_keeps_a_doc_whose_raw_text_holds_an_entity_for_an_apostrophe_when_the_entry_quotes_it_plainly():
+    name = "trim_keeps_a_doc_whose_raw_text_holds_an_entity_for_an_apostrophe_when_the_entry_quotes_it_plainly"
+    files = {"README.md": "# Demo\n", "docs/guide.md": "# Guide\n\nIt&#x27;s the best way to start the pack.\n",
+             "docs/other.md": "# Other\n\nOther notes.\n"}
+    entry = "# T\n\n> \"It's the best way to start the pack\"\n"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), files)
+        try:
+            got, _ = trim(raw, entry, [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        after = raw.read_text(encoding="utf-8")
+    check(f"{name}: the raw's entity and the entry's plain apostrophe are one key, so docs/guide.md stays and the other doc is linked",
+          sections(after) == ["## File: README.md", "## File: docs/guide.md"] and got == (2, 1), (got, sections(after)))
+
+
+def trim_leaves_a_raw_with_only_a_github_repo_type_line_untouched_with_the_reason_printed():
+    name = "trim_leaves_a_raw_with_only_a_github_repo_type_line_untouched_with_the_reason_printed"
+    with tempfile.TemporaryDirectory() as td:
+        raw_dir = Path(td) / "nb" / "raw"
+        raw_dir.mkdir(parents=True)
+        raw = raw_dir / "r.md"
+        # the fetcher also writes a `commit:` line and a `## Size summary`; a hand-made raw with the type line alone is no repo raw
+        raw.write_text("---\ntype: github-repo\nrepo: example/demo-code\n---\n# t\n\nFiles, in the order below:\n\n"
+                       "- `a.md`\n- `b.md`\n\n## File: a.md\n\nA text.\n\n## File: b.md\n\nB text.\n", encoding="utf-8")
+        before = raw.read_bytes()
+        try:
+            got, printed = trim(raw, "# T\n\nSee a.md.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: nothing is trimmed, the file is byte-identical, the reason names github-repo",
+              got is None and raw.read_bytes() == before and "github-repo" in printed, (got, printed))
+
+
+def trim_leaves_a_raw_untouched_when_its_header_lists_fewer_files_than_it_counts():
+    name = "trim_leaves_a_raw_untouched_when_its_header_lists_fewer_files_than_it_counts"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        text = raw.read_text(encoding="utf-8")
+        # a path holding a line break ends the header's list there: the list is cut short while its section heading stays
+        cut = text.replace("- `docs/my guide.md`\n", "- `docs/my\nguide.md`\n")
+        raw.write_text(cut, encoding="utf-8")
+        before = raw.read_bytes()
+        try:
+            got, printed = trim(raw, "# T\n\nSee docs/guide.md.\n", [])
+        except ImportError as exc:
+            check(f"{name}: scripts/_repo_raw.trim_repo_raw exists", False, exc)
+            return
+        check(f"{name}: the break was made (the list is cut)", cut != text and "- `docs/my\nguide.md`\n" in cut)
+        check(f"{name}: the header counts more files than it lists, so the raw is left whole with the reason named",
+              got is None and raw.read_bytes() == before and "ambiguous" in printed, (got, printed))
+
+
 def repo_raw_helper_ships_with_the_scripts():
     import importlib.util
     spec = importlib.util.spec_from_file_location("install_tooling_for_repo_raw", SCRIPTS / "_install_tooling.py")
@@ -584,6 +677,11 @@ def repo_raw_helper_ships_with_the_scripts():
 
 
 TESTS = (
+    trim_leaves_a_raw_a_staged_entry_cites_untouched,
+    trim_keeps_the_readme_section_whole_up_to_the_next_kept_heading_its_decoy_heading_line_included,
+    trim_keeps_a_doc_whose_raw_text_holds_an_entity_for_an_apostrophe_when_the_entry_quotes_it_plainly,
+    trim_leaves_a_raw_with_only_a_github_repo_type_line_untouched_with_the_reason_printed,
+    trim_leaves_a_raw_untouched_when_its_header_lists_fewer_files_than_it_counts,
     trim_does_not_treat_a_code_section_named_readme_as_the_readme,
     trim_keeps_only_the_first_root_readme_file,
     trim_links_a_first_doc_whose_folder_name_starts_with_readme,

@@ -447,7 +447,48 @@ def unsure_reason_is_stored_without_its_surrounding_whitespace():
     check(f"{name}: the sidecar holds the reason trimmed", (meta.get("unsure") or {}).get("reason") == REASON, meta)
 
 
+# ── fix round 9 (review round 1): the R answer, and a checker fix beside the doubt ──
+
+
+def review_r_rejects_an_unsure_entry_recording_no_yes():
+    name = "review_r_rejects_an_unsure_entry_recording_no_yes"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        proj = notebooks(tmp)
+        file_other(tmp, proj, "Held repo", "--unsure", REASON)
+        p = promote(tmp, proj, "--review", "--slug", "held-repo", stdin="r\n")
+        rejected = tmp / "notebooks" / "auto" / "_inbox" / "rejected"
+        sidecar = rejected / "held-repo.proposed_metadata.json"
+        meta = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.is_file() else {}
+        in_rejected = (rejected / "held-repo.md").is_file()
+        staged = (staged_dir(tmp) / "held-repo.md").is_file()
+        in_wiki = filed(tmp, "held-repo")
+    check(f"{name}: exit 0, the entry is in rejected/, not staged, not filed, and its sidecar still has yes_at null",
+          p.returncode == 0 and in_rejected and not staged and not in_wiki and (meta.get("unsure") or {}).get("yes_at") is None,
+          (p.returncode, (p.stdout + p.stderr)[-300:], meta))
+
+
+def auto_holds_an_unsure_entry_with_a_checker_fix_for_the_checker_not_for_the_doubt():
+    name = "auto_holds_an_unsure_entry_with_a_checker_fix_for_the_checker_not_for_the_doubt"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        proj = notebooks(tmp)
+        file_other(tmp, proj, "Held repo", "--unsure", REASON)
+        sidecar = staged_dir(tmp) / "held-repo.proposed_metadata.json"
+        meta = json.loads(sidecar.read_text(encoding="utf-8"))
+        meta["checker"] = {"verdict": "fix", "report": "checker/held-repo.json"}
+        sidecar.write_text(json.dumps(meta), encoding="utf-8")
+        p = promote(tmp, proj, "--auto", "--slug", "held-repo")
+        out = p.stdout + p.stderr
+        still, in_wiki = (staged_dir(tmp) / "held-repo.md").is_file(), filed(tmp, "held-repo")
+    check(f"{name}: exit 4, HELD with the checker's text and not the doubt's, still staged, not filed",
+          p.returncode == 4 and "the checker found problems not yet corrected" in out and "repo legitimacy unsure" not in out
+          and still and not in_wiki, (p.returncode, out[-500:]))
+
+
 TESTS = (
+    review_r_rejects_an_unsure_entry_recording_no_yes,
+    auto_holds_an_unsure_entry_with_a_checker_fix_for_the_checker_not_for_the_doubt,
     auto_holds_an_unsure_entry_whose_reason_is_empty_or_missing,
     review_p_in_a_dry_run_leaves_the_unsure_entry_staged_with_yes_at_null,
     unsure_reason_is_stored_without_its_surrounding_whitespace,

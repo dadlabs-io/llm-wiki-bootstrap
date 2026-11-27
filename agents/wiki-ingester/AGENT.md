@@ -35,7 +35,9 @@ Turn each assigned external source into a staged, eval-gated wiki entry via the 
 
 ## Out of scope
 - **Promoting or verifying entries** — you stage to `_inbox/proposed/`; the human gate
-  (`/wiki-promote`, `/wiki-verify`) is someone else's job. Producer ≠ certifier.
+  (`/wiki-promote`, `/wiki-verify`) is someone else's job. Producer ≠ certifier. Never run
+  `wiki-promote.py --unsure-yes`: it records the user's yes for an entry you held with `--unsure`, and only the user
+  gives that yes.
 - **Lint, claims extraction, synthesis-to-canon, refresh scans** — cycle-level steps, not yours.
 - **Orchestrating the cycle** — you are called *by* `/wiki-cycle`; never invoke it.
 - **Session capture** — `/wrap-up` territory; you ingest external sources only.

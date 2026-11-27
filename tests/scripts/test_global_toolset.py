@@ -264,10 +264,12 @@ def test_global_install_summary_names_failed_paths():
           "FAILED r/wiki/x.md: PermissionError: held" in text and "incomplete" in text.lower(), text[-400:])
 
 
-def _load_wiki_update():
-    spec = importlib.util.spec_from_file_location("wiki_update_for_spec_lookup", ROOT / "scripts" / "wiki-update.py")
+def _load_tier_rubric():
+    """The module that holds `tier_rubric_text()` (scripts/_tier_rubric.py), loaded from this repo's scripts folder."""
+    spec = importlib.util.spec_from_file_location("tier_rubric_for_spec_lookup", ROOT / "scripts" / "_tier_rubric.py")
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(ROOT / "scripts"))
     spec.loader.exec_module(mod)
     return mod
 
@@ -281,7 +283,7 @@ def test_spec_lookup_reads_the_toolset_at_new_path():
         spec = root / NEW_DIR / SPEC_NAME
         spec.parent.mkdir(parents=True)
         spec.write_text(RUBRIC, encoding="utf-8")
-        text, where = _load_wiki_update().tier_rubric_text()
+        text, where = _load_tier_rubric().tier_rubric_text()
         check("spec lookup: the toolset's new-path spec is the one read",
               text is not None and "TOOLSET-NEW-PATH-RUBRIC" in text and Path(where).resolve() == spec.resolve(),
               (where, text))
@@ -293,7 +295,7 @@ def test_spec_lookup_falls_back_to_package_docs_without_new_path():
         stale = root / OLD_DIR / SPEC_NAME  # only the old path holds a spec: it is not read any more
         stale.parent.mkdir(parents=True)
         stale.write_text("### tier rubric\nOLD-PATH-RUBRIC\n\n### review cadence\n", encoding="utf-8")
-        text, where = _load_wiki_update().tier_rubric_text()
+        text, where = _load_tier_rubric().tier_rubric_text()
         check("spec lookup: no spec at the new path -> framework-docs/ beside scripts/ (the old path is not read)",
               text is not None and "OLD-PATH-RUBRIC" not in text
               and Path(where).resolve() == (ROOT / "framework-docs" / SPEC_NAME).resolve(), (where, text))

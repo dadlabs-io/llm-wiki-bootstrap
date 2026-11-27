@@ -7,7 +7,9 @@ to. Never shipped.
 A git repo cannot be a static seed file, so `tests/skills/wiki-update/check.py` turns each folder under
 `fixtures/repos/<owner>__<name>/` into a local repo in the sandbox and adds git's `url.<path>.insteadOf` mapping
 (`GIT_CONFIG_COUNT/KEY/VALUE`) to `ctx["env"]`, the environment `run_skill_test.py` merges into the model's session. No
-check here touches the network or runs a model: `setup()` runs with a stand-in for qmd.
+check here runs a model, and `setup()` runs with a stand-in for qmd. One check reaches the network:
+`clone_without_the_env_mapping_exits_3_with_no_raw` runs the fetcher with no mapping, so git goes to github.com for the
+fixture's name and fails there (exit 3); it passes for any clone failure, an offline one included.
 """
 from __future__ import annotations
 

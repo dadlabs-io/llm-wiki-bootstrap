@@ -186,11 +186,13 @@ def promotion_whose_trim_fails_still_promotes_naming_the_warning():
     with tempfile.TemporaryDirectory() as td:
         vault, raw, staged = staged_notebook(Path(td))
         # a raw whose header lists a file whose section is gone: the trim cannot split it
-        raw.write_text(raw.read_text(encoding="utf-8").replace("\n## File: docs/other.md\n", "\n## Gone: docs/other.md\n"),
-                       encoding="utf-8")
+        whole = raw.read_text(encoding="utf-8")
+        had_heading = "\n## File: docs/other.md\n" in whole
+        raw.write_text(whole.replace("\n## File: docs/other.md\n", "\n## Gone: docs/other.md\n"), encoding="utf-8")
         p = promote(Path(td), vault, "--auto", "--slug", "summary")
         promoted = (vault / "nb" / "wiki" / "research" / "tooling" / "summary.md").is_file()
     out = p.stdout + p.stderr
+    check(f"{name}: the section heading to break was in the raw", had_heading)
     check(f"{name}: exit 0 and the entry is promoted", p.returncode == 0 and promoted, (p.returncode, out[-500:]))
     check(f"{name}: a warning says the raw was not trimmed", "not trimmed" in out, out[-500:])
 
@@ -245,11 +247,13 @@ def direct_filing_of_a_repo_raw_with_a_missing_section_files_the_entry_warning_i
     with tempfile.TemporaryDirectory() as td:
         vault, raw = make_notebook(Path(td), FILES_W)
         # the header lists docs/other.md but its section is gone: the trim cannot split the raw
-        raw.write_text(raw.read_text(encoding="utf-8").replace("\n## File: docs/other.md\n", "\n## Gone: docs/other.md\n"),
-                       encoding="utf-8")
+        whole = raw.read_text(encoding="utf-8")
+        had_heading = "\n## File: docs/other.md\n" in whole
+        raw.write_text(whole.replace("\n## File: docs/other.md\n", "\n## Gone: docs/other.md\n"), encoding="utf-8")
         p = file_entry(vault, raw, "--direct")
         written = sorted((vault / "nb" / "wiki").rglob("*.md"))
     out = p.stdout + p.stderr
+    check(f"{name}: the section heading to break was in the raw", had_heading)
     check(f"{name}: exit 0 and the entry is written", p.returncode == 0 and len(written) == 1, (p.returncode, out[-400:]))
     check(f"{name}: a warning says the raw was not trimmed", "the raw was not trimmed" in out, out[-400:])
 
@@ -276,7 +280,49 @@ def promotion_of_a_non_repo_raw_prints_nothing_about_a_trim():
     check(f"{name}: no line says anything about a trim, not even a refusal", "trim" not in out, out[-400:])
 
 
+# ── fix round 9 (review round 1): a raw that is gone at promotion ──
+
+
+def promotion_of_a_repo_entry_whose_raw_is_gone_still_promotes_warning_the_raw_was_not_trimmed():
+    name = "promotion_of_a_repo_entry_whose_raw_is_gone_still_promotes_warning_the_raw_was_not_trimmed"
+    with tempfile.TemporaryDirectory() as td:
+        vault, raw, staged = staged_notebook(Path(td))
+        raw.unlink()
+        p = promote(Path(td), vault, "--auto", "--slug", "summary")
+        promoted = (vault / "nb" / "wiki" / "research" / "tooling" / "summary.md").is_file()
+    out = p.stdout + p.stderr
+    check(f"{name}: exit 0 and the entry is promoted", staged.returncode == 0 and p.returncode == 0 and promoted,
+          (staged.returncode, p.returncode, out[-500:]))
+    check(f"{name}: a warning says the raw was not trimmed because its file was not found",
+          f"the raw was not trimmed ({raw} not found)" in out, out[-500:])
+
+
+def promotion_of_a_page_entry_whose_raw_is_gone_prints_nothing_about_a_trim():
+    name = "promotion_of_a_page_entry_whose_raw_is_gone_prints_nothing_about_a_trim"
+    with tempfile.TemporaryDirectory() as td:
+        vault = Path(td) / "vault"
+        (vault / "nb" / "wiki").mkdir(parents=True)
+        raw = vault / "nb" / "raw" / "page.md"
+        raw.parent.mkdir()
+        raw.write_text(PAGE_RAW, encoding="utf-8")
+        summary = Path(td) / "summary.md"
+        summary.write_text("# Page\n\nA summary.\n", encoding="utf-8")
+        staged = subprocess.run([sys.executable, str(SCRIPTS / "wiki-update.py"), "--vault", str(vault), "--topic", "nb", "--source",
+                                 str(summary), "--source-url", "https://example.com/a", "--raw-path", "raw/page.md", "--staged",
+                                 "--folder", "research/tooling", "--no-gate", "test", "--no-index", "--skip-integration"],
+                                capture_output=True, text=True, encoding="utf-8", timeout=120)
+        raw.unlink()
+        p = promote(Path(td), vault, "--auto", "--slug", "summary")
+        promoted = (vault / "nb" / "wiki" / "research" / "tooling" / "summary.md").is_file()
+    out = p.stdout + p.stderr
+    check(f"{name}: the staging worked, the entry is promoted", staged.returncode == 0 and p.returncode == 0 and promoted,
+          (staged.returncode, p.returncode, out[-400:]))
+    check(f"{name}: no line says anything about a trim: the entry is no repo entry", "trim" not in out, out[-400:])
+
+
 TESTS = (
+    promotion_of_a_repo_entry_whose_raw_is_gone_still_promotes_warning_the_raw_was_not_trimmed,
+    promotion_of_a_page_entry_whose_raw_is_gone_prints_nothing_about_a_trim,
     direct_filing_of_a_non_repo_raw_prints_nothing_about_a_trim,
     direct_filing_of_a_repo_raw_with_a_missing_section_files_the_entry_warning_it_was_not_trimmed,
     promotion_of_a_non_repo_raw_prints_nothing_about_a_trim,

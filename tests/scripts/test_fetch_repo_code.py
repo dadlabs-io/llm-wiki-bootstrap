@@ -11,7 +11,6 @@ test_fetch_repo.py.
 """
 from __future__ import annotations
 
-import re
 import subprocess
 import sys
 import tempfile
@@ -111,6 +110,9 @@ def fetched_code_is_fenced_with_its_extension_whole_to_its_last_line():
     app = STEP1_FILES["src/app.py"].rstrip()
     check(f"{name}: src/app.py sits in a fence tagged py, with its last line",
           f"## Code: src/app.py\n\n```py\n{app}\n```\n" in text, text[-600:])
+    package = STEP1_FILES["package.json"].rstrip()
+    check(f"{name}: package.json sits in a fence tagged json, with its last line",
+          f"## Code: package.json\n\n```json\n{package}\n```\n" in text, text[-600:])
 
 
 def fetched_raw_header_counts_prose_files_code_files_plus_code_kb():
@@ -122,9 +124,7 @@ def fetched_raw_header_counts_prose_files_code_files_plus_code_kb():
     fm = text.split("\n---\n")[0]
     check(f"{name}: files: still counts the prose only", "\nfiles: 2\n" in fm, fm)
     check(f"{name}: code_files: counts the code sections", "\ncode_files: 5\n" in fm, fm)
-    kb = re.search(r"^code_kb: ([0-9.]+)$", fm, re.M)
-    check(f"{name}: code_kb: is the KB of code in the raw (3210 bytes = 3.1 KB)",
-          bool(kb) and abs(float(kb.group(1)) - 3.1) < 0.05, kb.group(0) if kb else fm)
+    check(f"{name}: code_kb: is the KB of code in the raw (3210 bytes = 3.1 KB)", "\ncode_kb: 3.1\n" in fm, fm)
 
 
 def code_cap_skips_a_file_that_does_not_fit_then_takes_a_smaller_later_one():
@@ -235,7 +235,7 @@ def left_out_list_stops_at_the_100_largest_then_counts_the_rest():
         repo, vault = workspace(Path(td), files)
         p = fetch(repo, vault, "--max-code-kb", "0.2")
         text = raw_of(vault)
-    summary = text.split("## Size summary", 1)[1].split("\n## ", 1)[0] if "## Size summary" in text else ""
+    summary = summary_of(text)
     listed = [l for l in summary.splitlines() if l.startswith("- `src/f") and "over cap" in l]
     check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-300:])
     check(f"{name}: 100 files are listed, the largest of the left-out ones first",
@@ -425,8 +425,8 @@ def code_file_that_is_not_utf8_without_a_nul_byte_is_left_out_as_binary():
 
 def code_cap_counts_the_bytes_of_a_file_not_its_characters():
     name = "code_cap_counts_the_bytes_of_a_file_not_its_characters"
-    # each file is 99 bytes (50 characters): 2 + 48 two-byte letters + a newline. A 0.15 KB cap is 153.6 bytes: the first
-    # fits (99), the second would make 198, over; counted in characters (50 + 99 = 149) it would fit
+    # each file is 99 bytes (51 characters): 2 + 48 two-byte letters + a newline. A 0.15 KB cap is 153.6 bytes: the first
+    # fits (99), the second would make 198, over; counted in characters (51 + 51 = 102) both would fit
     body = ("# " + "é" * 48 + "\n").encode("utf-8")
     files = {"README.md": "# T\n", "src/a.py": body, "src/b.py": body}
     with tempfile.TemporaryDirectory() as td:
@@ -525,7 +525,86 @@ def repo_with_only_a_nested_readme_says_there_is_no_readme():
     check(f"{name}: a README below the root is no README of the repository", "No README in this repository." in text, text[:600])
 
 
+# ── fix round 9 (review round 1): a path holding a control character cannot be listed in the raw's header ──
+
+
+def plumbing_workspace(td: Path, files: dict) -> tuple[Path, Path]:
+    """Like workspace(), but the tree is written with git's own commands, so a path may hold a line break, a tab or a
+    carriage return (no file system here could create one): (repo, vault)."""
+    repo = td / "demo-code"
+    repo.mkdir()
+    nohooks = td / "nohooks"
+    nohooks.mkdir()
+
+    def git(*a, text: str | None = None) -> str:
+        r = subprocess.run(["git", "-C", str(repo), "-c", f"core.hooksPath={nohooks}", "-c", "core.protectNTFS=false",
+                            "-c", "user.name=t", "-c", "user.email=t@t", *a], input=text, capture_output=True, text=True,
+                           encoding="utf-8")
+        assert r.returncode == 0, (a, r.stderr)
+        return r.stdout.strip()
+
+    git("init", "-q")
+    for rel, content in files.items():
+        git("update-index", "--add", "--cacheinfo", f"100644,{git('hash-object', '-w', '--stdin', text=content)},{rel}")
+    git("update-ref", "HEAD", git("commit-tree", git("write-tree"), "-m", "init"))
+    vault = td / "vault"
+    (vault / "nb" / "wiki").mkdir(parents=True)
+    return repo, vault
+
+
+CONTROL_PATH_FILES = {
+    "README.md": "# Demo\n\nA demo repo.\n",
+    "a.md": "# A\n\nThe a text.\n",
+    "b\nc.md": "# B\n\nEND-OF-LF-DOC\n",
+    "r\rs.md": "# R\n\nEND-OF-CR-DOC\n",
+    "z.md": "# Z\n\nThe z text.\n",
+    "src/ok.py": "ok = 1\n# END-OF-OK\n",
+    "src/x\ty.py": "x = 1\n# END-OF-TAB-CODE\n",
+}
+
+
+def paths_with_a_control_character_are_left_out_listed_escaped_with_the_reason():
+    name = "paths_with_a_control_character_are_left_out_listed_escaped_with_the_reason"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = plumbing_workspace(Path(td), CONTROL_PATH_FILES)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    fm = text.split("\n---\n")[0]
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-400:])
+    listed = text.split("Files, in the order below:\n\n", 1)[1].split("\n\n", 1)[0] if "Files, in the order below:" in text else ""
+    check(f"{name}: the header's file list holds the three safe docs, whole, in order",
+          listed == "- `README.md`\n- `a.md`\n- `z.md`", listed)
+    check(f"{name}: each safe doc after the bad paths has its own section",
+          "\n## File: a.md\n\n# A\n\nThe a text." in text and "\n## File: z.md\n\n# Z\n\nThe z text." in text, text[-500:])
+    check(f"{name}: none of the three bad paths' text is in the raw",
+          not any(m in text for m in ("END-OF-LF-DOC", "END-OF-CR-DOC", "END-OF-TAB-CODE")), text[-500:])
+    check(f"{name}: no raw heading line or list line holds the bad paths unescaped",
+          "b\nc.md" not in text and "r\rs.md" not in text and "x\ty.py" not in text, text[-500:])
+    check(f"{name}: the code list and the counts hold the safe file only",
+          "Code files, in the order below:\n\n- `src/ok.py`\n" in text and "\nfiles: 3\n" in fm and "\ncode_files: 1\n" in fm, fm)
+    summary = summary_of(text)
+    for escaped in ("b\\x0ac.md", "r\\x0ds.md", "src/x\\x09y.py"):
+        check(f"{name}: {escaped} is listed in the size summary with its reason",
+              f"- `{escaped}` · 0.0 KB · control character in the path" in summary, summary)
+
+
+def docs_only_repo_with_a_control_character_path_lists_it_under_the_no_code_line():
+    name = "docs_only_repo_with_a_control_character_path_lists_it_under_the_no_code_line"
+    files = {"README.md": "# Demo\n", "b\nc.md": "# B\n\nEND-OF-LF-DOC\n"}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = plumbing_workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    summary = summary_of(text)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-400:])
+    check(f"{name}: the no-code line stays and the left-out bad path is listed after it",
+          "No code files were found: the repository holds only documents." in summary
+          and "- `b\\x0ac.md` · 0.0 KB · control character in the path" in summary and "END-OF-LF-DOC" not in text, summary)
+
+
 TESTS = (
+    paths_with_a_control_character_are_left_out_listed_escaped_with_the_reason,
+    docs_only_repo_with_a_control_character_path_lists_it_under_the_no_code_line,
     code_ties_in_tier_plus_size_come_in_case_insensitive_path_order,
     code_deeper_than_two_levels_comes_after_shallow_code_whatever_its_size,
     max_code_kb_zero_takes_every_candidate_whole_with_no_cap,

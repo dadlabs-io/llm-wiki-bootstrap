@@ -268,7 +268,7 @@ OLD_REPOSITORY_CELL_TEXT = "code read beyond the README"
 
 
 def rubric_span() -> str:
-    """What `wiki-update.py`'s `tier_rubric_text()` returns, from the package's framework-docs/ (the machine config
+    """What `_tier_rubric.py`'s `tier_rubric_text()` returns, from the package's framework-docs/ (the machine config
     points at an empty temp toolset, so the machine's own toolset is never read)."""
     import importlib.util
     with tempfile.TemporaryDirectory() as t:
@@ -281,7 +281,7 @@ def rubric_span() -> str:
         before = os.environ.get("WIKI_GLOBAL_CONFIG")
         os.environ["WIKI_GLOBAL_CONFIG"] = str(cfg)
         try:
-            spec = importlib.util.spec_from_file_location("wiki_update_for_rubric", SCRIPTS / "wiki-update.py")
+            spec = importlib.util.spec_from_file_location("tier_rubric_for_rubric", SCRIPTS / "_tier_rubric.py")
             assert spec is not None and spec.loader is not None
             mod = importlib.util.module_from_spec(spec)
             sys.path.insert(0, str(SCRIPTS))

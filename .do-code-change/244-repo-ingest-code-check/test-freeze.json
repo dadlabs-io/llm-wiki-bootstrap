@@ -83,21 +83,6 @@
   },
   {
     "file": "tests/scripts/test_fetch_repo_code.py",
-    "test_name": "left_out_list_stops_at_the_100_largest_then_counts_the_rest",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "bf915c36437d6dbdb35fa651bcd0980cb78863b0dcfb9671d93e40d369c621f6",
-    "frozen_at_step": 2,
-    "frozen_at": "2026-11-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
-      "exit": 1,
-      "tail": "PASS repo_with_code_only_saves_with_the_no_readme_line: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1024-byte file fits a 1 KB cap and is taken whole\nFAIL code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1025-byte file is left out, listed, and not cut short  [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n# END-OF-A\n```\n]\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n37/47 passed",
-      "date": "2026-11-23"
-    }
-  },
-  {
-    "file": "tests/scripts/test_fetch_repo_code.py",
     "test_name": "docs_only_repo_saves_with_the_no_code_line",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -426,21 +411,6 @@
     "frozen_at": "2026-11-23",
     "green_reason": {
       "reason": "plan step 6 Failures: a non-repo raw is not trimmed and its output does not change; pre-existing behaviour, green on first run by design; bite by hand mutation in step 15",
-      "date": "2026-11-23"
-    }
-  },
-  {
-    "file": "tests/scripts/test_repo_trim_wiring.py",
-    "test_name": "promotion_whose_trim_fails_still_promotes_naming_the_warning",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "66b07dfe06c0668c5a95b7a4782dfc350afc3aaf1c318d1f4ca792c9279034de",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-11-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_repo_trim_wiring.py",
-      "exit": 1,
-      "tail": "PASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: exit 0 and the entry is written\nPASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: it prints how many files were kept and linked\nPASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: the README, the named doc and the marked file are in the raw, the others are links\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: exit 0\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the raw is byte-identical until promotion\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the sidecar holds the marks\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: exit 1 saying Refusing to file\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: no entry is written and the raw is untouched\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: exit 1 saying Refusing to file\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: no entry is written and the raw is untouched\nPASS direct_filing_of_a_non_repo_raw_prints_no_trim_line_leaving_the_raw_whole: exit 0, no trim line, the raw is byte-identical\n16/18 passed",
       "date": "2026-11-23"
     }
   },
@@ -918,50 +888,6 @@
   },
   {
     "file": "tests/scripts/test_fetch_repo_code.py",
-    "test_name": "fetched_code_is_fenced_with_its_extension_whole_to_its_last_line",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "b0d676a9a7d58b3f3ad95baeadee77a70f56ece59c5f993cba55e71bd113dca1",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-11-23",
-    "green_reason": {
-      "reason": "split or renamed from fetched_raw_lists_main_code_under_code_headings_in_selection_order by the name review: its assertions moved unchanged and pass; the old name's red witness (step 1) stays on its retired entry",
-      "date": "2026-11-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review: split so the name states its assertions",
-        "date": "2026-11-23",
-        "step": "fix-1",
-        "hash": "b0d676a9a7d58b3f3ad95baeadee77a70f56ece59c5f993cba55e71bd113dca1"
-      }
-    ],
-    "unfrozen_reason": "name review: split so the name states its assertions"
-  },
-  {
-    "file": "tests/scripts/test_fetch_repo_code.py",
-    "test_name": "fetched_raw_header_counts_prose_files_code_files_plus_code_kb",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "0c894ef9987754e30fd9f29bea2d406c25e17bf63c2cabe1381f993235da94af",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-11-23",
-    "green_reason": {
-      "reason": "split or renamed from fetched_raw_lists_main_code_under_code_headings_in_selection_order by the name review: its assertions moved unchanged and pass; the old name's red witness (step 1) stays on its retired entry",
-      "date": "2026-11-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review: split so the name states its assertions",
-        "date": "2026-11-23",
-        "step": "fix-1",
-        "hash": "0c894ef9987754e30fd9f29bea2d406c25e17bf63c2cabe1381f993235da94af"
-      }
-    ],
-    "unfrozen_reason": "name review: split so the name states its assertions"
-  },
-  {
-    "file": "tests/scripts/test_fetch_repo_code.py",
     "test_name": "size_summary_lists_a_row_per_extension_counting_taken_plus_left_out_files",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -1220,28 +1146,6 @@
         "date": "2026-11-23",
         "step": "fix-1",
         "hash": "c30f9a035f7484968e462c454354ac82a4250c7f7a43d7a76c32b51636c264ca"
-      }
-    ],
-    "unfrozen_reason": "name review: split so the name states its assertions"
-  },
-  {
-    "file": "tests/scripts/test_repo_url_stop.py",
-    "test_name": "github_repo_type_raw_through_raw_path_files_the_entry",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "e2604050b4efce2c7f48d17aa1afef4fbf42e80b9b5d710240037d71c132e125",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-11-23",
-    "green_reason": {
-      "reason": "split or renamed from repo_raw_filed_through_raw_path_is_filed_as_before by the name review: its assertions moved unchanged and pass; the old name's red witness (step 3) stays on its retired entry",
-      "date": "2026-11-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review: split so the name states its assertions",
-        "date": "2026-11-23",
-        "step": "fix-1",
-        "hash": "e2604050b4efce2c7f48d17aa1afef4fbf42e80b9b5d710240037d71c132e125"
       }
     ],
     "unfrozen_reason": "name review: split so the name states its assertions"
@@ -2244,19 +2148,6 @@
   },
   {
     "file": "tests/scripts/test_fetch_repo_code.py",
-    "test_name": "code_cap_counts_the_bytes_of_a_file_not_its_characters",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "b5cefce848255e80cfe986027ac0d964d7b65b93af46ac2a2e9a9e411b32581f",
-    "frozen_at_step": 15,
-    "frozen_at": "2026-11-25",
-    "green_reason": {
-      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F20, F62 (characters counted for code_kb and for the cap), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
-      "date": "2026-11-25"
-    }
-  },
-  {
-    "file": "tests/scripts/test_fetch_repo_code.py",
     "test_name": "code_filter_leaves_out_generated_grpc_stubs",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -2465,19 +2356,6 @@
   },
   {
     "file": "tests/scripts/test_repo_trim_wiring.py",
-    "test_name": "direct_filing_of_a_repo_raw_with_a_missing_section_files_the_entry_warning_it_was_not_trimmed",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "ae1aebbb1c02c93fd44c6c8d6fb22f9a8c72cbbaafd00bc0c3825b904cd44df7",
-    "frozen_at_step": 15,
-    "frozen_at": "2026-11-25",
-    "green_reason": {
-      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) U21 (ValueError of the trim not caught), each killed by test_repo_trim_wiring.py (hand-mutation-result.json)",
-      "date": "2026-11-25"
-    }
-  },
-  {
-    "file": "tests/scripts/test_repo_trim_wiring.py",
     "test_name": "promotion_of_a_non_repo_raw_prints_nothing_about_a_trim",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -2655,19 +2533,6 @@
   },
   {
     "file": "tests/scripts/test_repo_raw.py",
-    "test_name": "trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "be582fb36d62d6fd767b9ec23ebf14698a68dc42fd0be2816906878cb365a54e",
-    "frozen_at_step": "fix-5",
-    "frozen_at": "2026-11-26",
-    "green_reason": {
-      "reason": "pins the existing 'found after the previous heading' order check, which the fix rewrites (mutant R34 now plants a find from the start); passes before the fix by design, bite shown by the R34 rerun",
-      "date": "2026-11-26"
-    }
-  },
-  {
-    "file": "tests/scripts/test_repo_raw.py",
     "test_name": "trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -2698,40 +2563,10 @@
   },
   {
     "file": "tests/scripts/test_repo_url_stop.py",
-    "test_name": "page_url_source_for_a_bare_repo_link_is_refused_even_with_a_github_repo_raw_path",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "c10217436bca2220678f5870a682d18428ae2078018e98c3f2ee198ccea25e1e",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-11-26",
-    "red": {
-      "command": "uv run python tests/scripts/test_repo_url_stop.py",
-      "exit": 1,
-      "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
-      "date": "2026-11-26"
-    }
-  },
-  {
-    "file": "tests/scripts/test_repo_url_stop.py",
     "test_name": "fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch",
     "hash_of": "test",
     "hash_scope": "test+module",
     "hash": "fa85c1f5028ef4dd6a14d4771f203e28537f627cc36f3bc0a6ad717772077391",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-11-26",
-    "red": {
-      "command": "uv run python tests/scripts/test_repo_url_stop.py",
-      "exit": 1,
-      "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
-      "date": "2026-11-26"
-    }
-  },
-  {
-    "file": "tests/scripts/test_repo_url_stop.py",
-    "test_name": "no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "57a11f6a3e8317c28f55b9b2a22c9c1400e860cce7553f0e62a5f9ea86f5aeba",
     "frozen_at_step": "fix-6",
     "frozen_at": "2026-11-26",
     "red": {
@@ -2753,19 +2588,6 @@
       "command": "uv run python tests/scripts/test_repo_url_stop.py",
       "exit": 1,
       "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
-      "date": "2026-11-26"
-    }
-  },
-  {
-    "file": "tests/scripts/test_repo_url_stop.py",
-    "test_name": "bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "16b64c02ffd6bc120f3614060f75e744e058cfc5477b652a0d0a49c5d48fa079",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-11-26",
-    "green_reason": {
-      "reason": "guard: the old step-3 stop already refused this route (a bare repo URL as --source), so it passes first; it pins that the single rule keeps that route, bite proven by the fix-6 mutant that ignores --source",
       "date": "2026-11-26"
     }
   },
@@ -2819,19 +2641,6 @@
   },
   {
     "file": "tests/scripts/test_repo_url_stop.py",
-    "test_name": "fetch_only_of_a_local_summary_with_a_github_repo_raw_path_is_refused_for_a_bare_repo_source_url",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "103cc3ab8044989486225db76a55b2037e7e90f46c06ba237dc4022b2ab7d0ac",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-11-26",
-    "green_reason": {
-      "reason": "written after the first fix-6 mutation run: mutant U7 (--fetch-only dropped from the rule) survived; passes on the real code first, bite proven by that mutant in the rerun",
-      "date": "2026-11-26"
-    }
-  },
-  {
-    "file": "tests/scripts/test_repo_url_stop.py",
     "test_name": "refused_route_for_a_bare_repo_link_already_filed_exits_2_not_the_dedup_skip",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -2857,5 +2666,636 @@
       "tail": "PASS fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch: nothing is written\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: exit 2 with the fetcher command, the topic and the repo link\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: no entry and no raw is written\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n72/74 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
       "date": "2026-11-26"
     }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "source_url_written_with_a_trailing_dot_no_scheme_or_ssh_is_refused_naming_a_fetcher_command_that_runs",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d6f28c12040f2d4611a1e5a76dd4e7b6f06daa6e0a6d8bff6b7d174c6b1c60fb",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "PASS fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch: nothing is written\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: exit 2 with the fetcher command, the topic and the repo link\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: no entry and no raw is written\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n74/86 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "source_with_a_trailing_dot_host_is_refused_like_the_plain_repo_link_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "001323b6198951ef2122babf24236081bdf7a807bf99c04fc5cc26d4b6fe9d64",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "PASS fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch: nothing is written\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: exit 2 with the fetcher command, the topic and the repo link\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: no entry and no raw is written\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n74/86 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "raw_with_a_github_repo_type_line_but_not_the_fetchers_other_marks_is_refused_through_raw_path",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bc8c02c84ad91032cb598d67f997d0195c5ae3ced53adc5fba21d7a6783cbaa7",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "PASS fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch: nothing is written\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: exit 2 with the fetcher command, the topic and the repo link\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: no entry and no raw is written\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n74/86 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_leaves_a_raw_with_only_a_github_repo_type_line_untouched_with_the_reason_printed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b1fa33d40c2b201de305dbd09c03dc7d9eabe20b302878adb803e99bb5fb0f51",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "PASS trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed: another entry cites it, the folder is not raw/, so it is untouched and the reason names raw/\nPASS trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it: the current entry cites another raw, so it is untouched and the reason says it does not cite it\nPASS trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic: an entry of topic other cites this topic's raw by its full path, so it is untouched with the reason\nPASS trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: ValueError, and the raw is byte-identical\nPASS trim_does_not_keep_a_code_file_the_entry_names_without_quoting: no code section is kept, both are link lines\nPASS trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line: the heading line occurs twice, so the split is ambiguous: nothing is trimmed, the file is byte-identical and the reason names the ambiguity and the path\nPASS trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line: taking the last occurrence would cut the guide in two, so the raw is left untouched with the reason\nPASS trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code: the header has no code list, so a list quoted in the README is not read as one: the README is whole, nothing is linked\nPASS trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one: the README line sits before the guide's heading, so the guide's and the other file's own headings are the only ones after it: all three sections are whole\nPASS trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order: a heading found only before the previous one is not a section after it, and nothing is written\n39/41 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_leaves_a_raw_untouched_when_its_header_lists_fewer_files_than_it_counts",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8bcebfa74ad7f7819f922dd5975963b853b39051722a7338d3530256be6c26a7",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_raw.py",
+      "exit": 1,
+      "tail": "PASS trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed: another entry cites it, the folder is not raw/, so it is untouched and the reason names raw/\nPASS trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it: the current entry cites another raw, so it is untouched and the reason says it does not cite it\nPASS trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic: an entry of topic other cites this topic's raw by its full path, so it is untouched with the reason\nPASS trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: ValueError, and the raw is byte-identical\nPASS trim_does_not_keep_a_code_file_the_entry_names_without_quoting: no code section is kept, both are link lines\nPASS trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line: the heading line occurs twice, so the split is ambiguous: nothing is trimmed, the file is byte-identical and the reason names the ambiguity and the path\nPASS trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line: taking the last occurrence would cut the guide in two, so the raw is left untouched with the reason\nPASS trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code: the header has no code list, so a list quoted in the README is not read as one: the README is whole, nothing is linked\nPASS trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one: the README line sits before the guide's heading, so the guide's and the other file's own headings are the only ones after it: all three sections are whole\nPASS trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order: a heading found only before the previous one is not a section after it, and nothing is written\n39/41 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "docs_only_repo_with_a_control_character_path_lists_it_under_the_no_code_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dd00870cfe99e443c68321965a4bf99f42e83305ac212b98d8e689b38094e9e3",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_has_no_left_out_list: exit 0\nPASS repo_with_code_only_has_no_left_out_list: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_whole: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_whole: the 1024-byte file fits a 1 KB cap and is taken whole\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: exit 0\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: the 1025-byte file is left out, listed, and not cut short\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n84/92 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "promotion_of_a_repo_entry_whose_raw_is_gone_still_promotes_warning_the_raw_was_not_trimmed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "81146733642d47139a7e38c15779cd2c6f3bb932f0b5f46db7aee8c8ed48e225",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_trim_wiring.py",
+      "exit": 1,
+      "tail": "PASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: it prints how many files were kept and linked\nPASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: the README, the named doc and the marked file are in the raw, the others are links\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: exit 0\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the raw is byte-identical until promotion\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the sidecar holds the marks\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: exit 1 saying Refusing to file\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: no entry is written and the raw is untouched\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: exit 1 saying Refusing to file\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: no entry is written and the raw is untouched\nPASS direct_filing_of_a_non_repo_raw_prints_no_trim_line_leaving_the_raw_whole: exit 0, no trim line, the raw is byte-identical\n28/29 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "refused_route_for_a_good_repo_raw_says_this_route_is_refused_naming_the_working_route",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7f90d43fbe30d1c6bcf46ab6ef1375f480a0237eca59af7b7c344c783f69fc10",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "PASS fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch: nothing is written\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: exit 2 with the fetcher command, the topic and the repo link\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: no entry and no raw is written\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n74/86 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "paths_with_a_control_character_are_left_out_listed_escaped_with_the_reason",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cd7a03488581458007060de536d98d6d6c6e091c691436412140c95156bef4d8",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_has_no_left_out_list: exit 0\nPASS repo_with_code_only_has_no_left_out_list: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_whole: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_whole: the 1024-byte file fits a 1 KB cap and is taken whole\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: exit 0\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: the 1025-byte file is left out, listed, and not cut short\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n84/92 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_leaves_a_raw_a_staged_entry_cites_untouched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cb0f1f2636a49457dd2fa6e4b17cf720405af62a06893c8209314bb15dd5e1f8",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "review round 1 test gap: the staged-citer half of plan step 5's 'another entry (filed or staged) cites'; the behaviour pre-exists, bite proven by mutant: _inbox/proposed dropped from _raw_dedup.citing_entries' scan, killed (FAIL on this test), file restored",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_keeps_the_readme_section_whole_up_to_the_next_kept_heading_its_decoy_heading_line_included",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "acf60d4d7149f8c232d9148cdeab018d9f250557ae7917257ac90058713749c0",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "review round 1 test gap: the old sections() helper hid the decoy heading; behaviour pre-exists, bite proven by mutant: README cut at its first heading-like line, killed, file restored",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_keeps_a_doc_whose_raw_text_holds_an_entity_for_an_apostrophe_when_the_entry_quotes_it_plainly",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8ad617aa9fd1c9852ae84d808147cc263029f47918b72ccd3c4fcf964a64ac46",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "review round 1 test gap: the raw side of the raw_key match; behaviour pre-exists, bite proven by mutant: raw section compared without entity decoding, killed, file restored",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "promotion_of_a_page_entry_whose_raw_is_gone_prints_nothing_about_a_trim",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cf92873aac510c091baece291aaac8ae71475dd774ebffd4428e2fd37582cf1b",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "guard beside the missing-raw warning (passes before the code by design: a page entry stays silent); bite proven by mutant: warn for every entry, killed, file restored",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "review_r_rejects_an_unsure_entry_recording_no_yes",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e1d8bd8ed3b4c319ddb4ff7389d0f34b2413891ef5ee480ff12a5c9bafdf8f28",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "review round 1 test gap: plan step 9 Failures, answer R; behaviour pre-exists, bite proven by mutant: R promotes, killed, file restored",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_unsure_hold.py",
+    "test_name": "auto_holds_an_unsure_entry_with_a_checker_fix_for_the_checker_not_for_the_doubt",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4e50d0479c5d060eb3970b077e0efc827b96e3c43187b38a394141660a87688f",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "review round 1 test gap: a real problem wins over the doubt; behaviour pre-exists, bite proven by mutant: doubt checked before the problem, killed, file restored",
+      "date": "2026-11-26"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "left_out_list_stops_at_the_100_largest_then_counts_the_rest",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ffa9c728025d23454985cfe9dd68ce72de430b2c87c76f47a455d87c3800b82a",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_saves_with_the_no_readme_line: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1024-byte file fits a 1 KB cap and is taken whole\nFAIL code_file_at_exactly_the_cap_is_taken_one_byte_over_is_listed_as_left_out: the 1025-byte file is left out, listed, and not cut short  [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n# END-OF-A\n```\n]\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n37/47 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 12: calls summary_of() instead of repeating its body; assertions unchanged",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "ffa9c728025d23454985cfe9dd68ce72de430b2c87c76f47a455d87c3800b82a"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 12: calls summary_of() instead of repeating its body; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "promotion_whose_trim_fails_still_promotes_naming_the_warning",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "234f54fdb1d34348670a0217e1a0eec9322eab3d83ef0fb41fde5e14feafa736",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_trim_wiring.py",
+      "exit": 1,
+      "tail": "PASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: exit 0 and the entry is written\nPASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: it prints how many files were kept and linked\nPASS direct_filing_of_a_repo_raw_leaves_it_trimmed_printing_the_count: the README, the named doc and the marked file are in the raw, the others are links\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: exit 0\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the raw is byte-identical until promotion\nPASS staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar: the sidecar holds the marks\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: exit 1 saying Refusing to file\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: nope.py: no entry is written and the raw is untouched\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: exit 1 saying Refusing to file\nPASS keep_raw_file_naming_no_section_is_refused_before_anything_is_written: ../../x: no entry is written and the raw is untouched\nPASS direct_filing_of_a_non_repo_raw_prints_no_trim_line_leaving_the_raw_whole: exit 0, no trim line, the raw is byte-identical\n16/18 passed",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 12: asserts the heading to break was in the raw before replacing it; assertions only added",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "234f54fdb1d34348670a0217e1a0eec9322eab3d83ef0fb41fde5e14feafa736"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 12: asserts the heading to break was in the raw before replacing it; assertions only added"
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "direct_filing_of_a_repo_raw_with_a_missing_section_files_the_entry_warning_it_was_not_trimmed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "527b1eb86652db4d1f013ff75df86c61dfde8cb8f5e877b0398e948a1b361d38",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) U21 (ValueError of the trim not caught), each killed by test_repo_trim_wiring.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 12: asserts the heading to break was in the raw before replacing it; assertions only added",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "527b1eb86652db4d1f013ff75df86c61dfde8cb8f5e877b0398e948a1b361d38"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 12: asserts the heading to break was in the raw before replacing it; assertions only added"
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "fetched_code_is_fenced_with_its_extension_whole_to_its_last_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5fbf7e0d3c8ba708cd604d45454b54f3b944f4b6fc9ba98f71e4eb4bc2323ba0",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "split or renamed from fetched_raw_lists_main_code_under_code_headings_in_selection_order by the name review: its assertions moved unchanged and pass; the old name's red witness (step 1) stays on its retired entry",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: split so the name states its assertions",
+        "date": "2026-11-23",
+        "step": "fix-1",
+        "hash": "b0d676a9a7d58b3f3ad95baeadee77a70f56ece59c5f993cba55e71bd113dca1"
+      },
+      {
+        "reason": "review round 1 item 12: also asserts package.json's json fence; assertion added",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "5fbf7e0d3c8ba708cd604d45454b54f3b944f4b6fc9ba98f71e4eb4bc2323ba0"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 12: also asserts package.json's json fence; assertion added"
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "fetched_raw_header_counts_prose_files_code_files_plus_code_kb",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "692f348eadece9b96212fd64dcd61f6660ddad6d6422ef2d3e0a73fc3c7cd6ad",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "split or renamed from fetched_raw_lists_main_code_under_code_headings_in_selection_order by the name review: its assertions moved unchanged and pass; the old name's red witness (step 1) stays on its retired entry",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: split so the name states its assertions",
+        "date": "2026-11-23",
+        "step": "fix-1",
+        "hash": "0c894ef9987754e30fd9f29bea2d406c25e17bf63c2cabe1381f993235da94af"
+      },
+      {
+        "reason": "review round 1 item 12: code_kb compared exactly ('code_kb: 3.1') instead of within 0.05; stricter",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "692f348eadece9b96212fd64dcd61f6660ddad6d6422ef2d3e0a73fc3c7cd6ad"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 12: code_kb compared exactly ('code_kb: 3.1') instead of within 0.05; stricter"
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "code_cap_counts_the_bytes_of_a_file_not_its_characters",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "947335f5725e5684f605a2fbe75c1b7f52122a6a34f77531fe8f8cfab524efdd",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "added by the step-15 hand mutation pass over lines already written: it cannot fail first on the real code; bite proven by mutant(s) F20, F62 (characters counted for code_kb and for the cap), each killed by test_fetch_repo_code.py (hand-mutation-result.json)",
+      "date": "2026-11-25"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 8: comment arithmetic corrected (51 characters, 51 + 51 = 102); no assertion changed",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "947335f5725e5684f605a2fbe75c1b7f52122a6a34f77531fe8f8cfab524efdd"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 8: comment arithmetic corrected (51 characters, 51 + 51 = 102); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4deb1b6d5d2f0484abe29736527a349c7de43f5b0e643b17021d9c7a3e422ff7",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "pins the existing 'found after the previous heading' order check, which the fix rewrites (mutant R34 now plants a find from the start); passes before the fix by design, bite shown by the R34 rerun",
+      "date": "2026-11-26"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 4: the hand-made raw now carries the fetcher's marks (a ## Size summary heading; commit was there), since a raw with the type line alone is no repo raw; assertions unchanged",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "4deb1b6d5d2f0484abe29736527a349c7de43f5b0e643b17021d9c7a3e422ff7"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 4: the hand-made raw now carries the fetcher's marks (a ## Size summary heading; commit was there), since a raw with the type line alone is no repo raw; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "github_repo_type_raw_through_raw_path_files_the_entry",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1bbfbf459a261d816820da07a303ffc72bd6db7b1ce75ea8e9fa09d0e451bdc7",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "split or renamed from repo_raw_filed_through_raw_path_is_filed_as_before by the name review: its assertions moved unchanged and pass; the old name's red witness (step 3) stays on its retired entry",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: split so the name states its assertions",
+        "date": "2026-11-23",
+        "step": "fix-1",
+        "hash": "e2604050b4efce2c7f48d17aa1afef4fbf42e80b9b5d710240037d71c132e125"
+      },
+      {
+        "reason": "review round 1 item 4: the hand-made raw carries the fetcher's marks (commit, ## Size summary); assertions unchanged",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "1bbfbf459a261d816820da07a303ffc72bd6db7b1ce75ea8e9fa09d0e451bdc7"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 4: the hand-made raw carries the fetcher's marks (commit, ## Size summary); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "page_url_source_for_a_bare_repo_link_is_refused_even_with_a_github_repo_raw_path",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "15dee3baafe4160eb304571b32461fd77db96f367e9c6878a846c0bd38a06bab",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 4: write_repo_raw helper now writes the fetcher's marks, so the raw is a good repo raw and the refusal tests the route; assertions unchanged",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "15dee3baafe4160eb304571b32461fd77db96f367e9c6878a846c0bd38a06bab"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 4: write_repo_raw helper now writes the fetcher's marks, so the raw is a good repo raw and the refusal tests the route; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "297d8173e4f21261102f29ff9ca8c6a38a650a2ff003734096ad344ff6ec85ae",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "FAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command  [(0, 'ound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written  [['summary.md']]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command  [(1, 'promote_mode=direct (--direct typed for this run)\\n  Fetching: https://github.com/example/demo\\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\\n')]\nFAIL no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted  [promote_mode=direct (--direct typed for this run)\n  Fetching: https://github.com/example/demo\nError acquiring source: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\n]\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n56/71 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 4: write_repo_raw helper now writes the fetcher's marks; assertions unchanged",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "297d8173e4f21261102f29ff9ca8c6a38a650a2ff003734096ad344ff6ec85ae"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 4: write_repo_raw helper now writes the fetcher's marks; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3fe43f367158f31892dfb58855cbbc9c28c5f8e01f06c47c37a09f04fb9030c2",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "guard: the old step-3 stop already refused this route (a bare repo URL as --source), so it passes first; it pins that the single rule keeps that route, bite proven by the fix-6 mutant that ignores --source",
+      "date": "2026-11-26"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 4: write_repo_raw helper now writes the fetcher's marks; assertions unchanged",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "3fe43f367158f31892dfb58855cbbc9c28c5f8e01f06c47c37a09f04fb9030c2"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 4: write_repo_raw helper now writes the fetcher's marks; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "fetch_only_of_a_local_summary_with_a_github_repo_raw_path_is_refused_for_a_bare_repo_source_url",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "48059623fdc99026d1c3683e06dab2e52f266e9053fe938e22d2d06e547762ac",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "written after the first fix-6 mutation run: mutant U7 (--fetch-only dropped from the rule) survived; passes on the real code first, bite proven by that mutant in the rerun",
+      "date": "2026-11-26"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 4: write_repo_raw helper now writes the fetcher's marks; assertions unchanged",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "48059623fdc99026d1c3683e06dab2e52f266e9053fe938e22d2d06e547762ac"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 4: write_repo_raw helper now writes the fetcher's marks; assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_global_toolset.py",
+    "test_name": "test_spec_lookup_reads_the_toolset_at_new_path",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a126e620b0e730bea486c57c1bb2c900d3b519bc73522a1de194ac990fa3823a",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_global_toolset.py",
+      "exit": 1,
+      "tail": "FAIL test_global_install_summary_names_failed_paths: install summary: a `FAILED <path>: <reason>` line and a word saying the refresh is incomplete  [onfig.json\n  global toolset:   wrote 0 new, 0 changed, removed 0; registry: already  \u2192 r\n  retired:          removed 0 files of skills, scripts or agents that no longer ship\n  placeholder {{WIKI_SCRIPTS_DIR}} \u2192 s\n  placeholder {{TOOLSET_DIR}}      \u2192\n  Restart Claude Code if these dirs are new so it picks up the\n  new skills + scripts.\n============================================================\n]\nFAIL test_spec_lookup_reads_the_toolset_at_new_path: spec lookup: the toolset's new-path spec is the one read  [('C:/github.com/llm-wiki-bootstrap/framework-docs/wiki-frontmatter-best-practices.md', '### tier rubric\\n\\nFrom [wiki-authoring-best-practices.md principle 7](./wiki-authoring-best-practices.md):\\n\\n| Tier | Value | Source type |\\n|---|---|---|\\n| 1 | `1` | Peer-reviewed / primary \u2014 papers, arXiv preprints included (see below), official spec docs, source code |\\n| 2 | `2` | Established documentation \u2014 vendor/framework docs, official blog posts |\\n| 3 | `3` | Reputable expert / first-hand \u2014 founder posts, expert blogs, conf talks, journalism (KDnuggets, VentureBeat, Karpathy gists, Simon Willison, Hamel Husain, Lance Martin); a named practitioner\\'s first-hand post on any platform; a single-maintainer repository that works and is documented (see below) |\\n| 4 | `4` | Community / unverified \u2014 Reddit and forum threads, anonymous gists, unsourced or SEO posts, vendor marketing, retellings of someone else\\'s work, early or unverifiable repositories \u2014 **never auto-ingest**, human review only |\\n| self | `self` | Self-authored synthesis, plans, specs, session notes |\\n\\nWhen unsure between two adjacent tiers, prefer the LOWER tier (more conservative). Tiers 1\u20133 are auto-ingestible; tier 4 always queues for human approval.\\n\\n**A research paper on arXiv is tier 1, reviewed or not** (Mark, 2026-10-11: \"we\\'re talking about scientific documents\"). A position or workshop paper is still a paper. That a preprint is unreviewed, or rests on a small or synthetic study, lowers the entry\\'s `confidence`, never its tier, and the entry says why. (Cycle 2026-10-11-01 filed 23 arXiv papers at tier 1 and one, an opinion paper, at tier 2: the rubric did not say.)\\n\\n#### Posts and individual repositories: tier the author and the evidence, not the platform (2026-09-23)\\n\\nWhere a source is hosted says little about it: Medium carries both an engineer\\'s measured account of their own system and an SEO listicle, and GitHub carries both a code-verified survey and a weekend experiment. Until 2026-09-23 this table put \"Medium\" and \"an individual\\'s repository\" in tier 4 wholesale, and one cycle\\'s triage and the session that filed the same items tiered similar repositories 2, 3 and 4. The rule:\\n\\n| Source | Tier 2 | Tier 3 | Tier 4 |\\n|---|---|---|---|\\n| **A post** \u2014 Medium, Substack, X long-form, a personal or company dev blog | \u2014 (an official vendor or framework post is tier 2 by the row above) | A named practitioner writing first-hand: their own system, their own measured results, or an author with a track record in this wiki | Anonymous or unsourced; SEO or listicle; vendor marketing for its own product; a retelling of someone else\\'s work (tier it by the original \u2014 ingest the original where you can) |\\n| **An individual\\'s GitHub repository** | Adopted: several maintainers or an organisation, tagged releases, evidence of outside use | One maintainer, a working and documented project, its code read beyond the README | Early, unreleased, or unverifiable (a README with nothing behind it) |\\n\\nHow deeply **we** read a source raises our `confidence`, never its tier: tier describes the source, confidence our entry. A retelling keeps its author\\'s figures `sourced` via the author (authoring best practices, principle 5).\\n\\n**Restatement rule (2026-08-01; template synced to v3 on 2026-09-02).** This table is the only place the tier rubric is defined, and the confidence scale below is the only place confidence is defined. Folder READMEs, `_INDEX` files, eval rubrics, skill definitions and entry bodies **link here; they do not restate it.** A paraphrase cannot be lint-checked, ages independently of the thing it paraphrases, and \u2014 where it also claims to be \"the same as elsewhere\" \u2014 actively deters verification. The same rule applies to any rule in this document. If a folder needs a rubric this table does not support, that is a gap to close here, not a local variant to publish there. (Why it matters: on 2026-09-02 the `wiki-update` skill\\'s own paraphrase of the confidence scale had drifted from this table and an ingest had to guess which won. Precedence is now stated in the project CLAUDE.md: framework-contract docs first.)\\n\\n### confidence scale\\n\\n- `high` \u2014 claims are well-sourced, recently verified, from tier 1-2 sources\\n- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\\n- `low` \u2014 tier 4, speculative, or flagged for re-review')]\nFAIL test_spec_lookup_falls_back_to_package_docs_without_new_path: spec lookup: no spec at the new path -> framework-docs/ beside scripts/ (the old path is not read)  [('C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpknxb9g2y/vault/notebooks/global-toolset/wiki/project/best-practices/framework/wiki-frontmatter-best-practices.md', '### tier rubric\\nOLD-PATH-RUBRIC')]\n27/47 passed",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 9: loads scripts/_tier_rubric.py (where tier_rubric_text lives) instead of wiki-update.py's unused re-export; same folder, same assertions",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "a126e620b0e730bea486c57c1bb2c900d3b519bc73522a1de194ac990fa3823a"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 9: loads scripts/_tier_rubric.py (where tier_rubric_text lives) instead of wiki-update.py's unused re-export; same folder, same assertions"
+  },
+  {
+    "file": "tests/scripts/test_global_toolset.py",
+    "test_name": "test_spec_lookup_falls_back_to_package_docs_without_new_path",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "23b70ba2e87875c3192799c602f59029f380c5943f04544cf6b1b6a036819c0d",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_global_toolset.py",
+      "exit": 1,
+      "tail": "FAIL test_global_install_summary_names_failed_paths: install summary: a `FAILED <path>: <reason>` line and a word saying the refresh is incomplete  [onfig.json\n  global toolset:   wrote 0 new, 0 changed, removed 0; registry: already  \u2192 r\n  retired:          removed 0 files of skills, scripts or agents that no longer ship\n  placeholder {{WIKI_SCRIPTS_DIR}} \u2192 s\n  placeholder {{TOOLSET_DIR}}      \u2192\n  Restart Claude Code if these dirs are new so it picks up the\n  new skills + scripts.\n============================================================\n]\nFAIL test_spec_lookup_reads_the_toolset_at_new_path: spec lookup: the toolset's new-path spec is the one read  [('C:/github.com/llm-wiki-bootstrap/framework-docs/wiki-frontmatter-best-practices.md', '### tier rubric\\n\\nFrom [wiki-authoring-best-practices.md principle 7](./wiki-authoring-best-practices.md):\\n\\n| Tier | Value | Source type |\\n|---|---|---|\\n| 1 | `1` | Peer-reviewed / primary \u2014 papers, arXiv preprints included (see below), official spec docs, source code |\\n| 2 | `2` | Established documentation \u2014 vendor/framework docs, official blog posts |\\n| 3 | `3` | Reputable expert / first-hand \u2014 founder posts, expert blogs, conf talks, journalism (KDnuggets, VentureBeat, Karpathy gists, Simon Willison, Hamel Husain, Lance Martin); a named practitioner\\'s first-hand post on any platform; a single-maintainer repository that works and is documented (see below) |\\n| 4 | `4` | Community / unverified \u2014 Reddit and forum threads, anonymous gists, unsourced or SEO posts, vendor marketing, retellings of someone else\\'s work, early or unverifiable repositories \u2014 **never auto-ingest**, human review only |\\n| self | `self` | Self-authored synthesis, plans, specs, session notes |\\n\\nWhen unsure between two adjacent tiers, prefer the LOWER tier (more conservative). Tiers 1\u20133 are auto-ingestible; tier 4 always queues for human approval.\\n\\n**A research paper on arXiv is tier 1, reviewed or not** (Mark, 2026-10-11: \"we\\'re talking about scientific documents\"). A position or workshop paper is still a paper. That a preprint is unreviewed, or rests on a small or synthetic study, lowers the entry\\'s `confidence`, never its tier, and the entry says why. (Cycle 2026-10-11-01 filed 23 arXiv papers at tier 1 and one, an opinion paper, at tier 2: the rubric did not say.)\\n\\n#### Posts and individual repositories: tier the author and the evidence, not the platform (2026-09-23)\\n\\nWhere a source is hosted says little about it: Medium carries both an engineer\\'s measured account of their own system and an SEO listicle, and GitHub carries both a code-verified survey and a weekend experiment. Until 2026-09-23 this table put \"Medium\" and \"an individual\\'s repository\" in tier 4 wholesale, and one cycle\\'s triage and the session that filed the same items tiered similar repositories 2, 3 and 4. The rule:\\n\\n| Source | Tier 2 | Tier 3 | Tier 4 |\\n|---|---|---|---|\\n| **A post** \u2014 Medium, Substack, X long-form, a personal or company dev blog | \u2014 (an official vendor or framework post is tier 2 by the row above) | A named practitioner writing first-hand: their own system, their own measured results, or an author with a track record in this wiki | Anonymous or unsourced; SEO or listicle; vendor marketing for its own product; a retelling of someone else\\'s work (tier it by the original \u2014 ingest the original where you can) |\\n| **An individual\\'s GitHub repository** | Adopted: several maintainers or an organisation, tagged releases, evidence of outside use | One maintainer, a working and documented project, its code read beyond the README | Early, unreleased, or unverifiable (a README with nothing behind it) |\\n\\nHow deeply **we** read a source raises our `confidence`, never its tier: tier describes the source, confidence our entry. A retelling keeps its author\\'s figures `sourced` via the author (authoring best practices, principle 5).\\n\\n**Restatement rule (2026-08-01; template synced to v3 on 2026-09-02).** This table is the only place the tier rubric is defined, and the confidence scale below is the only place confidence is defined. Folder READMEs, `_INDEX` files, eval rubrics, skill definitions and entry bodies **link here; they do not restate it.** A paraphrase cannot be lint-checked, ages independently of the thing it paraphrases, and \u2014 where it also claims to be \"the same as elsewhere\" \u2014 actively deters verification. The same rule applies to any rule in this document. If a folder needs a rubric this table does not support, that is a gap to close here, not a local variant to publish there. (Why it matters: on 2026-09-02 the `wiki-update` skill\\'s own paraphrase of the confidence scale had drifted from this table and an ingest had to guess which won. Precedence is now stated in the project CLAUDE.md: framework-contract docs first.)\\n\\n### confidence scale\\n\\n- `high` \u2014 claims are well-sourced, recently verified, from tier 1-2 sources\\n- `medium` \u2014 tier 3 source, older entry, or synthesis with some inference\\n- `low` \u2014 tier 4, speculative, or flagged for re-review')]\nFAIL test_spec_lookup_falls_back_to_package_docs_without_new_path: spec lookup: no spec at the new path -> framework-docs/ beside scripts/ (the old path is not read)  [('C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpjcqk8dqm/vault/notebooks/global-toolset/wiki/project/best-practices/framework/wiki-frontmatter-best-practices.md', '### tier rubric\\nOLD-PATH-RUBRIC')]\n27/47 passed",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 9: loads scripts/_tier_rubric.py instead of wiki-update.py's unused re-export; same assertions",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "23b70ba2e87875c3192799c602f59029f380c5943f04544cf6b1b6a036819c0d"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 9: loads scripts/_tier_rubric.py instead of wiki-update.py's unused re-export; same assertions"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_the_rubric_span_holds_the_vendor_post_rule",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cdd638e6a64926ffce3a2353617f7199c618f3be2db700afadb32ee5fdfb1bdb",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_standalone.py",
+      "exit": 1,
+      "tail": "FAIL test_the_rubric_span_holds_the_repository_sentence: the span `tier_rubric_text()` returns carries the new repository reading sentence  [### tier rubric From [wiki-authoring-best-practices.md principle 7](./wiki-authoring-best-practices.md): | Tier | Value | Source type | |---|---|---| | 1 | `1` | Peer-reviewed / primary \u2014 papers, arXi]\nFAIL test_the_rubric_span_lacks_the_old_repository_cell_text: the span is non-empty and no longer says 'code read beyond the README'  [### tier rubric\nFrom [wiki-authoring-best-practices.md principle 7](./wiki-authoring-best-practices.md):\n| Tier | Value | Source type |\n|---|---|---|\n| 1 | `1` | Peer-reviewed / primary \u2014 papers, ar]\nFAIL test_status_row_says_wiki_promote_strips_proposed: a `status` row names `proposed` and says `wiki-promote` strips it\nFAIL test_origin_row_says_the_agent_stamps_it_per_the_claude_md_template: the `origin` row says the agent stamps it, following the CLAUDE.md template  [| `origin` | enum | One of: `inline`, `wrap-up`, `wiki-update`, `wiki-cycle`. Which skill/path filed this entry. Useful at `/wiki-promote --review` time to spot whether the agent filed it during the session (inline) or batched at session end (wrap-up). Default if omitted: `wiki-update`. |]\nFAIL test_origin_row_says_no_script_writes_it: the `origin` row says no script writes it  [| `origin` | enum | One of: `inline`, `wrap-up`, `wiki-update`, `wiki-cycle`. Which skill/path filed this entry. Useful at `/wiki-promote --review` time to spot whether the agent filed it during the session (inline) or batched at session end (wrap-up). Default if omitted: `wiki-update`. |]\nPASS test_origin_row_keeps_its_four_values: the `origin` row still lists inline, wrap-up, wiki-update, wiki-cycle\nFAIL test_cycle_id_row_says_nothing_in_the_install_writes_it: a `cycle_id` row says no script, skill, template or agent writes it into an entry\n28/35 passed",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 1 item 9: rubric_span() loads scripts/_tier_rubric.py instead of wiki-update.py's unused re-export; same assertions",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "cdd638e6a64926ffce3a2353617f7199c618f3be2db700afadb32ee5fdfb1bdb"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 9: rubric_span() loads scripts/_tier_rubric.py instead of wiki-update.py's unused re-export; same assertions"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_the_rubric_span_lacks_the_old_repository_cell_text",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7d42c647e0eb3b216db47cf4ff810bbe5d5bd06cefb864ba17e73d65ac75ec1d",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "the old text is already gone; normalising only widens what counts as present",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: whitespace-normalised like its siblings",
+        "date": "2026-11-19",
+        "step": 10,
+        "hash": "a8c0409a464ea53076274a2cc407a82d949c990be720a952b915510453eccd70"
+      },
+      {
+        "reason": "review round 1 item 9: rubric_span() loads scripts/_tier_rubric.py instead of wiki-update.py's unused re-export; same assertions",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "7d42c647e0eb3b216db47cf4ff810bbe5d5bd06cefb864ba17e73d65ac75ec1d"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 9: rubric_span() loads scripts/_tier_rubric.py instead of wiki-update.py's unused re-export; same assertions"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_the_rubric_span_holds_the_repository_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dd6ee90fb5829fef05b2d99bb3574c0a38ec93cfde59697eeb5036277653f206",
+    "frozen_at_step": "fix-9",
+    "frozen_at": "2026-11-26",
+    "green_reason": {
+      "reason": "message text only; assertion unchanged",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: only the check message lost the word new",
+        "date": "2026-11-19",
+        "step": 10,
+        "hash": "d2b5db4f8b0db788bfb987e78c170eafd1f21074ffe4156518bbc0d9568fa42d"
+      },
+      {
+        "reason": "review round 1 item 9: rubric_span() loads scripts/_tier_rubric.py instead of wiki-update.py's unused re-export; same assertions",
+        "date": "2026-11-26",
+        "step": "fix-9",
+        "hash": "dd6ee90fb5829fef05b2d99bb3574c0a38ec93cfde59697eeb5036277653f206"
+      }
+    ],
+    "unfrozen_reason": "review round 1 item 9: rubric_span() loads scripts/_tier_rubric.py instead of wiki-update.py's unused re-export; same assertions"
   }
 ]

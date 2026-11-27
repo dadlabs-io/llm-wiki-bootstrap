@@ -5,10 +5,12 @@ check and the wiki-checker can read all of it. What is kept for good is the READ
 names or `>`-quotes, any file the writer marks, the header, the size summary, the URL and the commit; every other file,
 code included, becomes one line with a permanent GitHub link at that commit (Mark, 2026-11-22).
 
-`trim_repo_raw(raw, entry_text, keep)` does it in place. Sections are found by walking the header's two file lists in
-order and locating each exact heading after the previous one, never by scanning for `## ` lines: a README may hold a
-line that looks like a heading. A listed heading's own line inside another section's text cannot be told from the real
-one, so a raw where a listed heading line occurs twice is left whole, with the reason printed.
+`trim_repo_raw(raw, entry_text, keep, entry_path)` does it in place. Sections are found by walking the header's two file
+lists in order and locating each exact heading after the previous one, never by scanning for `## ` lines: a README may
+hold a line that looks like a heading. A listed heading's own line inside another section's text cannot be told from the
+real one, so a raw where a listed heading line occurs twice, or whose header lists fewer files than it counts, is left
+whole, with the reason printed. `is_github_repo_raw(path)` is the one test of "a raw the repo fetcher made", used by
+wiki-update.py, wiki-promote.py and the trim.
 """
 from __future__ import annotations
 
@@ -22,6 +24,19 @@ from _raw_dedup import citing_entries
 from _wiki_config import now_stamp
 
 PATH_CHARS = r"A-Za-z0-9_./-"
+
+
+def is_github_repo_raw(path) -> bool:
+    """True for a raw wiki-fetch-repo.py wrote: `type: github-repo` and a `commit:` in its frontmatter and its `## Size
+    summary` heading, all three marks the fetcher puts there. A hand-made raw with the type line alone is no repo raw."""
+    p = Path(path)
+    if not p.is_file():
+        return False
+    text = p.read_text(encoding="utf-8", errors="replace")
+    fm, _ = split_frontmatter(text)
+    m = FRONTMATTER_BLOCK.match(text)
+    return (str(fm.get("type") or "").strip() == "github-repo" and bool(str(fm.get("commit") or "").strip())
+            and re.search(r"^## Size summary$", text[m.end():] if m else text, re.M) is not None)
 
 
 def _listed(body: str, heading: str) -> list[str]:
@@ -40,10 +55,19 @@ def split_sections(body: str) -> list[tuple[str, str, int, int]]:
     is trusted only when its line occurs once from the end of the previous (trusted) heading on: the real heading is
     there, so a single occurrence is it, and by induction from the first section every boundary is the writer's own. The
     lists are read from the header only, above the first `## ` line. Raises AmbiguousRaw (a ValueError) when a listed
-    heading line occurs more than once from there, and ValueError when one is not found after the one before it."""
+    heading line occurs more than once from there or when the header's `**Files**: n` / `**Code**: m` count differs from
+    the list it reads, and ValueError when a listed heading is not found after the one before it."""
     head = body[:body.find("\n## ") if "\n## " in body else len(body)]   # the lists sit above the first `## ` line
     listed = [("File", p) for p in _listed(head, "Files, in the order below:")]
     listed += [("Code", p) for p in _listed(head, "Code files, in the order below:")]
+    # the header says how many files it lists: a list that came out shorter was cut (a path with a line break ends it), and
+    # a file whose heading is then not in the list would be taken for part of the section before it
+    for label, kind in (("Files", "File"), ("Code", "Code")):
+        counted = re.search(rf"\*\*{label}\*\*: (\d+)", head)
+        have = sum(1 for k, _p in listed if k == kind)
+        if counted and int(counted.group(1)) != have:
+            raise AmbiguousRaw(f"the header counts {counted.group(1)} {label.lower()} but lists {have}, "
+                               "so the sections cannot be told apart")
     found: list[tuple[str, str, int]] = []
     pos = 0
     for kind, path in listed:
@@ -81,8 +105,8 @@ def trim_repo_raw(raw: Path, entry_text: str, keep: list[str], entry_path: Path)
     raw = Path(raw)
     text = raw.read_text(encoding="utf-8")
     fm, _ = split_frontmatter(text)
-    if str(fm.get("type") or "").strip() != "github-repo":
-        print(f"raw not trimmed: {raw.name} is not a type: github-repo raw")
+    if not is_github_repo_raw(raw):
+        print(f"raw not trimmed: {raw.name} is not a type: github-repo raw the repo fetcher made (type, commit and size summary)")
         return None
     if fm.get("trimmed"):
         print(f"raw not trimmed: {raw.name} is already trimmed")

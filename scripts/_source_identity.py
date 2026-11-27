@@ -60,13 +60,30 @@ def github_repo_url(url) -> tuple[str, str] | None:
         parts = urllib.parse.urlsplit(str(url or "").strip())
     except ValueError:
         return None
-    host = re.sub(r"^www\.", "", (parts.hostname or "").lower())
+    host = re.sub(r"^www\.", "", (parts.hostname or "").lower()).rstrip(".")   # a trailing dot is the same host
     if parts.scheme.lower() not in ("http", "https") or host != "github.com":
         return None
     m = GITHUB_REPO_PATH.match(parts.path)
     if not m or m.group(1) in NOT_REPO_OWNERS:
         return None
     return m.group(1), m.group(2)
+
+
+# the other ways a person writes a repo link: no scheme, or the ssh clone address
+GITHUB_BARE_HOST_LINK = re.compile(r"^(?:www\.)?github\.com\.?/", re.I)
+GITHUB_SSH_LINK = re.compile(r"^(?:ssh://)?git@github\.com[:/]", re.I)
+
+
+def github_repo_link(url) -> tuple[str, str] | None:
+    """(owner, repo) of a bare GitHub repository link in any form a `--source-url` is written in: what `github_repo_url`
+    takes, plus no scheme (`github.com/<owner>/<repo>`) and the ssh address (`git@github.com:<owner>/<repo>.git`). Only
+    for a value that names a source address: a `--source` may be a local path, which `github_repo_url` leaves alone."""
+    text = str(url or "").strip()
+    if GITHUB_SSH_LINK.match(text):
+        text = "https://github.com/" + GITHUB_SSH_LINK.sub("", text, count=1)
+    elif GITHUB_BARE_HOST_LINK.match(text):
+        text = "https://" + text
+    return github_repo_url(text)
 
 
 def _youtube_id(host: str, path: str, query: dict) -> str | None:

@@ -53,10 +53,10 @@ from _wiki_config import default_vault as _default_vault, default_topic as _defa
 from _entry_checks import (PARTIAL_COMPLETENESS, check_entry_body, check_frontmatter_loadable, format_result,  # noqa: E402
                            raw_completeness, read_raw_text, split_frontmatter)
 from _markdown import html_to_markdown  # noqa: E402 — HTML pages saved as Markdown (task #71)
-from _raw_dedup import check_raw, citing_entries, report  # noqa: E402
-from _repo_raw import section_paths, trim_repo_raw  # noqa: E402 — a repo raw is trimmed after filing (task #244) — content dedup (task #81 P5)
-from _tier_rubric import SPEC_NAME, print_tier_rubric, tier_rubric_text  # noqa: E402, F401 — the rubric printed after a fetch; one copy shared with wiki-fetch-repo.py (task #244)
-from _source_identity import arxiv_pdf_url, github_repo_url, source_key  # noqa: E402 — one source identity for every dedup (task #96)
+from _raw_dedup import check_raw, citing_entries, report  # noqa: E402 — content dedup (task #81 P5)
+from _repo_raw import is_github_repo_raw, section_paths, trim_repo_raw  # noqa: E402 — a repo raw is trimmed after filing (task #244)
+from _tier_rubric import print_tier_rubric  # noqa: E402 — the rubric printed after a fetch; one copy shared with wiki-fetch-repo.py (task #244)
+from _source_identity import arxiv_pdf_url, github_repo_link, github_repo_url, source_key  # noqa: E402 — one source identity for every dedup (task #96)
 # Force UTF-8 stdout on Windows so Unicode in wiki content doesn't crash printing
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -910,14 +910,6 @@ def print_slug_for(vault_root, topic, folder, title):
     return 2
 
 
-def is_github_repo_raw(path):
-    """True for a raw wiki-fetch-repo.py wrote (`type: github-repo` in its frontmatter)."""
-    p = Path(path)
-    if not p.is_file():
-        return False
-    return str(split_frontmatter(p.read_text(encoding="utf-8", errors="replace"))[0].get("type") or "").strip() == "github-repo"
-
-
 def resolve_topic_path(topic_root, path):
     """A relative --raw-path is relative to the topic root (the frontmatter spec's `raw/<file>.md`), not to the shell cwd:
     the file there when it exists, else the path as given."""
@@ -941,14 +933,22 @@ def trim_filed_raw(raw_path, entry_path, keep):
 
 
 def repo_fetcher_hint(topic, url, raw_path=None, topic_root=None):
-    if raw_path and topic_root is not None and not Path(resolve_topic_path(topic_root, raw_path)).is_file():
+    """The refusal text for a repo link, by its real cause. A link written in a form the fetcher cannot parse (no scheme,
+    the ssh address) is shown as the https link it stands for, so the printed command runs."""
+    owner_repo = github_repo_url(url) or github_repo_link(url)
+    shown = url if github_repo_url(url) else f"https://github.com/{owner_repo[0]}/{owner_repo[1]}"
+    given = Path(resolve_topic_path(topic_root, raw_path)) if raw_path and topic_root is not None else None
+    command = f"  wiki-fetch-repo.py --topic {topic} --url {shown} --ingested-by <who>"
+    if given is not None and not given.is_file():
         return (f"Refusing: --raw-path {raw_path} was not found. Looked in the topic root ({Path(topic_root) / raw_path}) "
                 f"and the current folder ({Path.cwd() / raw_path}). A relative --raw-path is read relative to the topic root "
-                f"(e.g. raw/<file>.md); give the path the fetcher printed as raw_path=. {url} is a GitHub repository; if it is "
-                f"not fetched yet, run:\n"
-                f"  wiki-fetch-repo.py --topic {topic} --url {url} --ingested-by <who>")
-    return (f"Refusing: {url} is a GitHub repository; a README alone is not the repository. Run:\n"
-            f"  wiki-fetch-repo.py --topic {topic} --url {url} --ingested-by <who>\n"
+                f"(e.g. raw/<file>.md); give the path the fetcher printed as raw_path=. {shown} is a GitHub repository; if it is "
+                f"not fetched yet, run:\n{command}")
+    if given is not None and is_github_repo_raw(given):
+        return (f"Refusing: {shown} is a GitHub repository, and this route is refused even though {raw_path} is a raw "
+                f"wiki-fetch-repo.py made. The route that works: a local --source file (your summary), --source-url {shown} "
+                f"and --raw-path {raw_path}, with no --fetch-only, no --no-raw and no URL as --source.")
+    return (f"Refusing: {shown} is a GitHub repository; a README alone is not the repository. Run:\n{command}\n"
             "(it saves the README, the prose and the main code in one raw; then continue at step 2 with its raw_path)")
 
 
@@ -973,7 +973,8 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
     # fetch, --no-raw, no --raw-path, a README-only raw) stops here, the first thing after the notebook is found: before
     # any dedup, reuse, fetch or write.
     is_url = source.startswith(("http://", "https://"))
-    repo_link = next((u for u in (source_url_override, source) if github_repo_url(u)), None)
+    # --source-url is read in every form a link is written in (no scheme, ssh); --source only as a full URL, since it may be a path
+    repo_link = next((u for u, is_repo in ((source_url_override, github_repo_link), (source, github_repo_url)) if is_repo(u)), None)
     if repo_link and (fetch_only or no_raw or is_url or not raw_path_override
                       or not is_github_repo_raw(resolve_topic_path(topic_root, raw_path_override))):
         print(repo_fetcher_hint(topic, repo_link, raw_path_override, topic_root), file=sys.stderr)
