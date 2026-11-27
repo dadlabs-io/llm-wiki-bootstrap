@@ -525,7 +525,7 @@ def repo_with_only_a_nested_readme_says_there_is_no_readme():
     check(f"{name}: a README below the root is no README of the repository", "No README in this repository." in text, text[:600])
 
 
-# ── fix round 9 (review round 1): a path holding a control character cannot be listed in the raw's header ──
+# ── a path holding a control character cannot be listed in the raw's header ──
 
 
 def plumbing_workspace(td: Path, files: dict) -> tuple[Path, Path]:

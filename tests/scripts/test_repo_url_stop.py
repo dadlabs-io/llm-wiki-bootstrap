@@ -237,7 +237,7 @@ def raw_path_naming_a_missing_file_for_a_bare_repo_link_is_refused_naming_the_fe
           p.returncode == 2 and "wiki-fetch-repo.py" in out and "--topic nb" in out and written == [], (p.returncode, out[-400:], written))
 
 
-# ── fix round 6 (Mark 2026-11-26): ONE rule, whatever the route a repository link comes in by ──
+# ── ONE rule, whatever the route a repository link comes in by ──
 
 
 class PageHandler(http.server.BaseHTTPRequestHandler):
@@ -434,7 +434,7 @@ def raw_path_that_does_not_resolve_is_refused_saying_it_was_not_found_with_where
     check(f"{name}: it does not say a README alone is the problem", "README alone" not in out, out[-600:])
 
 
-# ── fix round 9 (review round 1): the rule's link forms, what counts as a repo raw, what the refusal says ──
+# ── the rule's link forms, what counts as a repo raw, what the refusal says ──
 
 
 def source_url_written_with_a_trailing_dot_no_scheme_or_ssh_is_refused_naming_a_fetcher_command_that_runs():

@@ -967,7 +967,7 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
     raw_dir = topic_root / "raw"
     wiki_dir = topic_root / "wiki"
 
-    # THE one rule for a GitHub repository link (task #244, Mark 2026-11-26: one way in, however the link arrives): an entry
+    # THE one rule for a GitHub repository link (task #244, Mark: one way in, however the link arrives): an entry
     # whose --source or --source-url is a bare repo link is filed only from a raw wiki-fetch-repo.py made (`type:
     # github-repo`), given as --raw-path beside a local --source. Every other route (a repo or page URL as --source, a
     # fetch, --no-raw, no --raw-path, a README-only raw) stops here, the first thing after the notebook is found: before

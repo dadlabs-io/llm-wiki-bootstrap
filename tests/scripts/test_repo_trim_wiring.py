@@ -280,7 +280,7 @@ def promotion_of_a_non_repo_raw_prints_nothing_about_a_trim():
     check(f"{name}: no line says anything about a trim, not even a refusal", "trim" not in out, out[-400:])
 
 
-# ── fix round 9 (review round 1): a raw that is gone at promotion ──
+# ── a raw that is gone at promotion ──
 
 
 def promotion_of_a_repo_entry_whose_raw_is_gone_still_promotes_warning_the_raw_was_not_trimmed():

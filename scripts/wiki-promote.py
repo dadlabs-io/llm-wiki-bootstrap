@@ -365,7 +365,7 @@ def _load_sidecar(sidecar: Path | None) -> tuple[dict, str | None, str | None]:
     without a readable sidecar naming a target_folder, promote_entry writes the
     entry to the wiki root with no backlinks. Until 2026-09-14 an unreadable
     sidecar only warned and promoted anyway; a hand-edited sidecar with a trailing
-    comma in cycle 2026-09-14-01 would have gone to the root that way.
+    comma once would have gone to the root that way.
 
     `unsure` is apart from the problem (task #244): the writer's reason while an entry the writer could not vouch for
     still waits for the user's yes (`yes_at` null), else None. It is not a problem: `main()` holds it in --auto, asks

@@ -5,7 +5,7 @@
  "transcript": "C:/Users/mark/.claude/projects/C--github-com-llm-wiki-bootstrap/bc04caf9-69bf-4424-982b-00874dfab28b.jsonl",
  "caps": {
   "turns": 2200,
-  "minutes": 720.0,
+  "minutes": 900.0,
   "cost": 120.0
  },
  "budget_setting": {
@@ -15,5 +15,15 @@
  },
  "notice": [
   "cost"
+ ],
+ "raised": [
+  {
+   "at": "2026-11-27T15:59:28Z",
+   "from": {
+    "turns": 2200,
+    "minutes": 720.0,
+    "cost": 120.0
+   }
+  }
  ]
 }

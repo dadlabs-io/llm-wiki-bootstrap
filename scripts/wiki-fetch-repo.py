@@ -309,7 +309,7 @@ def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max
     print(f"source_url={url.strip()}")
     print(f"suggested_title={title}")
     # a fresh clone is never a duplicate of a raw (this fetcher has no dedup and writes a new file), so the rubric always
-    # follows; the session then has it in front of it whether or not it runs --check-duplicate (task #244, fix round 4)
+    # follows; the session then has it in front of it whether or not it runs --check-duplicate (task #244)
     print_tier_rubric()
     return 0
 

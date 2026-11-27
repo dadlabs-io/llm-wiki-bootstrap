@@ -336,7 +336,7 @@ def unsure_entry_with_a_real_problem_is_held_with_the_real_problem():
           and "repo legitimacy unsure" not in out, (p.returncode, out[-500:]))
 
 
-# ── fix round 1 (doubt cycle): the hold fails closed ──
+# ── the hold fails closed ──
 
 
 def set_unsure(tmp: Path, slug: str, value: object) -> None:
@@ -447,7 +447,7 @@ def unsure_reason_is_stored_without_its_surrounding_whitespace():
     check(f"{name}: the sidecar holds the reason trimmed", (meta.get("unsure") or {}).get("reason") == REASON, meta)
 
 
-# ── fix round 9 (review round 1): the R answer, and a checker fix beside the doubt ──
+# ── the R answer, and a checker fix beside the doubt ──
 
 
 def review_r_rejects_an_unsure_entry_recording_no_yes():

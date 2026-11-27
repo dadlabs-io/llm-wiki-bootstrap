@@ -484,7 +484,7 @@ def trim_keeps_the_docs_of_every_quote_of_the_entry_not_only_the_first():
           (got, sections(after)))
 
 
-# ── fix round 5 (R34): a heading line inside a section's text can never be taken as a later section's heading ──
+# ── a heading line inside a section's text can never be taken as a later section's heading ──
 
 
 def trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line():
@@ -575,7 +575,7 @@ def trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order
               raised and raw.read_bytes() == before, raised)
 
 
-# ── fix round 9 (review round 1): test gaps, what counts as a repo raw, a header list cut short ──
+# ── test gaps, what counts as a repo raw, a header list cut short ──
 
 
 def trim_leaves_a_raw_a_staged_entry_cites_untouched():

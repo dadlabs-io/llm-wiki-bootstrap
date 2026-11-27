@@ -19,7 +19,7 @@ def rules(scope: str = "main") -> list[dict]:
     return [
         # eval-case-writer's rule (task #99, 2026-10-12), replacing "opened the tier rubric before setting
         # --tier": the fetch and the duplicate check now print the rubric, so either one, or a read of the
-        # spec, puts it in front of the session. 2026-11-25: the repo fetcher prints the same rubric and
+        # spec, puts it in front of the session. The repo fetcher also prints the same rubric and
         # confidence scale, so a wiki-fetch-repo.py call (a real fetch: it carries --url, not --help or a
         # mention of the script's name) counts too. It sees commands, not their output (the writer's caveat)
         {"id": "rubric in front of the session before the first --tier filing", "kind": "run_before", "scope": scope,

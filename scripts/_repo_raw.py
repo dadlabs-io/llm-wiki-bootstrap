@@ -3,7 +3,7 @@
 A repo raw made by wiki-fetch-repo.py holds the README, the repo's prose and its main code, so the writer, the quote
 check and the wiki-checker can read all of it. What is kept for good is the README, every other doc file the entry
 names or `>`-quotes, any file the writer marks, the header, the size summary, the URL and the commit; every other file,
-code included, becomes one line with a permanent GitHub link at that commit (Mark, 2026-11-22).
+code included, becomes one line with a permanent GitHub link at that commit (Mark's rule).
 
 `trim_repo_raw(raw, entry_text, keep, entry_path)` does it in place. Sections are found by walking the header's two file
 lists in order and locating each exact heading after the previous one, never by scanning for `## ` lines: a README may

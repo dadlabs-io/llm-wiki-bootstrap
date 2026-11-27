@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for task #244 (fix round 4): wiki-fetch-repo.py prints the tier rubric and confidence scale after it saves a
+"""Checks for task #244: wiki-fetch-repo.py prints the tier rubric and confidence scale after it saves a
 raw, as `wiki-update.py --fetch-only` and `--check-duplicate` do. Never shipped.
 
     uv run python tests/scripts/test_fetch_repo_rubric.py    # exit 0 = every check passed

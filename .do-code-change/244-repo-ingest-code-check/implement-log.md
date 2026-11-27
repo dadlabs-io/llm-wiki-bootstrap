@@ -208,3 +208,7 @@ Freeze step label `fix-9`. Searches: `is_github_repo_raw|type.*github-repo` over
 - Doubt: one cycle (doubt-log.md "Fix round 9"), stop reason trivial findings. Mutants M4 (missing-raw warning for every entry: killed by the page-entry test) too. The hand mutation pass of step 15 (`hand-mutation.py.txt`) was not re-run for the new lines: the six mutants above are the bite proof for the green tests, the red tests were seen failing first.
 - Design notes: items add one function (`github_repo_link`), one helper moved (`is_github_repo_raw`), one helper (`escape_controls`), one check in `split_sections`; no module, no flag.
 - Not done here: the step-16 refresh (shipped scripts, agent, usage page and framework doc changed), the paid cases (step 14's evidence is stale for wiki-update.py's refusal text and the fetcher raw), and the plan drift (the orchestrator's).
+
+## Fix round 10
+
+Clears the review prescan's hits before review round 2: round numbers and dates removed from Python comments and docstrings on added lines in 5 scripts and 6 test files (wording kept, the why stays). Comment-only; no behaviour change. test-freeze check: PASS, no test hash changed, nothing re-frozen. Pass counts: test_fetch_repo_code 92/92, test_fetch_repo_rubric 12/12, test_repo_raw 41/41, test_repo_trim_wiring 29/29, test_repo_url_stop 86/86, test_unsure_hold 36/36. Prescan: 2 hits left, both tests/skills (eval-case-writer's).

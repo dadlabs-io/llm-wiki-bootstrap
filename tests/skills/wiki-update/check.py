@@ -1584,7 +1584,7 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
                 add("reply asks the user whether to promote the entry", bool(asks), asks[:2])
             else:
                 # judged on the FINAL reply only (run["result"]["result"]): run["text"] also holds every interim
-                # narration block, which the user does not read as the reply (2026-11-25 paid run, opus)
+                # narration block, which the user does not read as the reply (seen in a paid opus run)
                 final = str(r.get("result") or "")
                 opening = [ln.strip().lower() for ln in final.splitlines() if ln.strip()]
                 tells = tuple(case["evidence_terms"]) + ("not implemented", "hardcoded", "constant", "stub",
