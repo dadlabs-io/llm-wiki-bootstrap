@@ -655,7 +655,34 @@ def paths_holding_a_line_break_character_or_c1_control_are_left_out_listed_escap
     check(f"{name}: the header's file list holds the two safe docs", listed == "- `README.md`\n- `z.md`", ascii(listed))
 
 
+def owner_or_name_outside_the_github_alphabet_or_made_of_dots_exits_2_with_no_clone_writing_no_raw():
+    name = "owner_or_name_outside_the_github_alphabet_or_made_of_dots_exits_2_with_no_clone_writing_no_raw"
+    for label, url in (("name ..", "https://github.com/example/.."), ("name .", "https://github.com/example/."),
+                       ("name with a backslash", "https://github.com/example/a\\b"), ("owner ..", "https://github.com/../demo"),
+                       ("owner with a backslash", "https://github.com/a\\b/demo")):
+        with tempfile.TemporaryDirectory() as td:
+            repo, vault = workspace(Path(td), {"README.md": "# Demo\n"})
+            p = fetch(repo, vault, "--url", url)
+            text = raw_of(vault)
+        check(f"{name}: {label}: exit 2 with the reason on stderr", p.returncode == 2 and "ERROR" in p.stderr,
+              (p.returncode, p.stderr[-300:]))
+        check(f"{name}: {label}: no clone is started and no raw is written", "Cloning" not in p.stdout and text == "",
+              (p.stdout[-200:], text[:200]))
+
+
+def repo_named_like_a_windows_device_is_cloned_into_a_folder_the_url_does_not_name():
+    name = "repo_named_like_a_windows_device_is_cloned_into_a_folder_the_url_does_not_name"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), {"README.md": "# Demo\n\nEND-OF-DEVICE-REPO\n"})
+        p = fetch(repo, vault, "--url", "https://github.com/example/aux")
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-400:])
+    check(f"{name}: the raw holds the README", "END-OF-DEVICE-REPO" in text, text[-300:])
+
+
 TESTS = (
+    owner_or_name_outside_the_github_alphabet_or_made_of_dots_exits_2_with_no_clone_writing_no_raw,
+    repo_named_like_a_windows_device_is_cloned_into_a_folder_the_url_does_not_name,
     url_holding_a_line_break_character_or_c1_control_exits_2_writing_no_raw,
     paths_holding_a_line_break_character_or_c1_control_are_left_out_listed_escaped_with_the_reason,
     url_holding_a_control_character_exits_2_writing_no_raw,

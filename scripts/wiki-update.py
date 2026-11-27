@@ -56,7 +56,7 @@ from _markdown import html_to_markdown  # noqa: E402 — HTML pages saved as Mar
 from _raw_dedup import check_raw, citing_entries, report  # noqa: E402 — content dedup (task #81 P5)
 from _repo_raw import is_github_repo_raw, raw_repo, section_paths, trim_repo_raw  # noqa: E402 — a repo raw is trimmed after filing (task #244)
 from _tier_rubric import print_tier_rubric  # noqa: E402 — the rubric printed after a fetch; one copy shared with wiki-fetch-repo.py (task #244)
-from _source_identity import arxiv_pdf_url, github_repo_link, github_repo_url, source_key, unreadable_github_link  # noqa: E402 — one source identity for every dedup (task #96)
+from _source_identity import arxiv_pdf_url, GITHUB_NAME, github_repo_link, github_repo_url, source_key, unreadable_github_link  # noqa: E402 — one source identity for every dedup (task #96)
 # Force UTF-8 stdout on Windows so Unicode in wiki content doesn't crash printing
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -932,12 +932,10 @@ def trim_filed_raw(raw_path, entry_path, keep):
         print(f"raw trimmed: kept {got[0]} files, {got[1]} linked")
 
 
-GITHUB_NAME = re.compile(r"(?!\.+$)[A-Za-z0-9._-]+")   # GitHub's alphabet for an owner or a repository name, never only dots
-
-
-def repo_fetcher_hint(topic, url, raw_path=None, topic_root=None):
+def repo_fetcher_hint(topic, url, raw_path=None, topic_root=None, raw=None):
     """The refusal text for a repo link, by its real cause. A link written in a form the fetcher cannot parse (no scheme,
-    the ssh address) is shown as the https link it stands for, so the printed command runs."""
+    the ssh address) is shown as the https link it stands for, so the printed command runs. `raw` is `raw_repo()` of the
+    given raw path, read once by the caller (None when the file is no repo raw)."""
     owner_repo = github_repo_link(url)
     if not all(GITHUB_NAME.fullmatch(part) for part in owner_repo):
         return ("Refusing: the link names a GitHub repository whose owner or name GitHub does not allow (a character outside "
@@ -952,12 +950,16 @@ def repo_fetcher_hint(topic, url, raw_path=None, topic_root=None):
                 f"and the current folder ({Path.cwd() / raw_path}). A relative --raw-path is read relative to the topic root "
                 f"(e.g. raw/<file>.md); give the path the fetcher printed as raw_path=. {shown} is a GitHub repository; if it is "
                 f"not fetched yet, run:\n{command}")
-    if given is not None and is_github_repo_raw(given):
+    if given is not None and raw is not None:
         # the raw path is printed as this script resolved it (relative to the topic root when it sits under it), not as typed
         resolved, root = given.resolve(), Path(topic_root).resolve()
         shown_raw = resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)
-        if raw_repo(given) != "/".join(owner_repo).lower():
-            return (f"Refusing: the raw {shown_raw} is of {raw_repo(given) or 'no repository'}, but the link {shown} names "
+        if raw.agreed != "/".join(owner_repo).lower():
+            if raw.repo and raw.linked and raw.repo != raw.linked:
+                of = f"{raw.repo} (repo:) and {raw.linked} (source_url)"
+            else:
+                of = raw.agreed or "no repository"
+            return (f"Refusing: the raw {shown_raw} is of {of}, but the link {shown} names "
                     f"{owner_repo[0]}/{owner_repo[1]}. A raw is filed only for its own repository. If the link's repository is "
                     f"not fetched yet, run:\n{command}")
         return (f"Refusing: {shown} is a GitHub repository, and this route is refused even though {shown_raw} is a raw "
@@ -992,9 +994,10 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
     repo_link = next((u for u, is_repo in ((source_url_override, github_repo_link), (source, github_repo_url)) if is_repo(u)), None)
     if repo_link:
         link_repo = "/".join(github_repo_link(repo_link))
+        raw_of_repo = raw_repo(resolve_topic_path(topic_root, raw_path_override)) if raw_path_override else None
         if (fetch_only or no_raw or is_url or not raw_path_override
-                or raw_repo(resolve_topic_path(topic_root, raw_path_override)) != link_repo.lower()):
-            print(repo_fetcher_hint(topic, repo_link, raw_path_override, topic_root), file=sys.stderr)
+                or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):
+            print(repo_fetcher_hint(topic, repo_link, raw_path_override, topic_root, raw_of_repo), file=sys.stderr)
             return 2
         # stored and compared as the canonical link, however it was written
         source_url_override = f"https://github.com/{link_repo}"

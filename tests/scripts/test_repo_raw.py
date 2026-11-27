@@ -669,6 +669,26 @@ def trim_leaves_a_raw_untouched_when_its_header_lists_fewer_files_than_it_counts
               got is None and raw.read_bytes() == before and "ambiguous" in printed, (got, printed))
 
 
+def raw_repo_gives_the_repo_line_plus_the_source_url_repo_as_a_pair_never_a_sentence():
+    name = "raw_repo_gives_the_repo_line_plus_the_source_url_repo_as_a_pair_never_a_sentence"
+    from _repo_raw import raw_repo
+    with tempfile.TemporaryDirectory() as td:
+        raw, _commit = make_raw(Path(td), {"README.md": "# Demo\n"})
+        same = raw_repo(raw)
+        text = raw.read_text(encoding="utf-8")
+        raw.write_text(text.replace("source_url: https://github.com/example/demo-code",
+                                    "source_url: https://github.com/Other/Thing", 1), encoding="utf-8")
+        differ = raw_repo(raw)
+        plain = Path(td) / "plain.md"
+        plain.write_text("# not a repo raw\n", encoding="utf-8")
+        none = raw_repo(plain)
+    check(f"{name}: a raw whose two lines agree gives the pair and the repo they agree on",
+          tuple(same or ()) == ("example/demo-code", "example/demo-code") and getattr(same, "agreed", None) == "example/demo-code", same)
+    check(f"{name}: a raw whose two lines differ gives each repo, lower case, and agrees on none",
+          tuple(differ or ()) == ("example/demo-code", "other/thing") and getattr(differ, "agreed", "x") is None, differ)
+    check(f"{name}: a file that is no repo raw gives None", none is None, none)
+
+
 def repo_raw_helper_ships_with_the_scripts():
     import importlib.util
     spec = importlib.util.spec_from_file_location("install_tooling_for_repo_raw", SCRIPTS / "_install_tooling.py")
@@ -679,6 +699,7 @@ def repo_raw_helper_ships_with_the_scripts():
 
 
 TESTS = (
+    raw_repo_gives_the_repo_line_plus_the_source_url_repo_as_a_pair_never_a_sentence,
     trim_leaves_a_raw_a_staged_entry_cites_untouched,
     trim_keeps_the_readme_section_whole_up_to_the_next_kept_heading_its_decoy_heading_line_included,
     trim_keeps_a_doc_whose_raw_text_holds_an_entity_for_an_apostrophe_when_the_entry_quotes_it_plainly,

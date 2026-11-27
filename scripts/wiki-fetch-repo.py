@@ -35,7 +35,7 @@ from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text  # noqa: E402
-from _source_identity import github_repo_url  # noqa: E402
+from _source_identity import GITHUB_NAME, github_repo_url  # noqa: E402
 from _tier_rubric import print_tier_rubric  # noqa: E402
 from _wiki_config import default_vault as _default_vault, resolve_vault_topic as _resolve_vault_topic  # noqa: E402
 
@@ -218,6 +218,10 @@ def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max
               file=sys.stderr)
         return 2
     owner, name = repo_id
+    if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):
+        print("ERROR: the owner or name is outside what GitHub allows (letters, digits, . _ - and not only dots)",
+              file=sys.stderr)
+        return 2
     topic_root = Path(vault_root) / topic
     if not topic_root.is_dir():
         print(f"ERROR: topic '{topic}' not found at {topic_root}", file=sys.stderr)
@@ -225,7 +229,7 @@ def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max
     raw_dir = topic_root / "raw"
 
     with tempfile.TemporaryDirectory(prefix="wiki-fetch-repo-") as td:
-        dest = Path(td) / name
+        dest = Path(td) / "repo"   # a fixed folder name: nothing of the URL names a path
         src = clone_from or f"https://github.com/{owner}/{name}.git"
         print(f"  Cloning: {src} (current commit only)")
         # no checkout: every file is read from git's objects, so a path Windows reserves (CON, AUX, NUL) cannot fail

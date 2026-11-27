@@ -17,6 +17,7 @@ from __future__ import annotations
 import re
 import urllib.parse
 from pathlib import Path
+from typing import NamedTuple
 
 from _atomic_io import atomic_write_text
 from _entry_checks import FRONTMATTER_BLOCK, quote_pieces, raw_key, split_frontmatter
@@ -46,20 +47,28 @@ def is_github_repo_raw(path) -> bool:
     return _fetcher_frontmatter(path) is not None
 
 
-def raw_repo(path) -> str | None:
-    """`owner/name` (lower case) of the repository a repo raw is of: its `repo:` line and the repo link its `source_url`
-    holds, which must agree when both are there. None when the file is no repo raw or names no repository. When the two
-    name different repositories the answer names both (`a/b (repo:) and c/d (source_url)`), which is no repository's name,
-    so a comparison with a link never passes."""
+class RawRepo(NamedTuple):
+    """The repositories a repo raw names, lower case, each "" when the raw does not name one."""
+    repo: str     # the `repo:` line
+    linked: str   # the repository of the link its `source_url` holds
+
+    @property
+    def agreed(self) -> str | None:
+        """`owner/name` the raw is of: the one line or both when they agree; None when they name different repositories
+        or none."""
+        if self.repo and self.linked and self.repo != self.linked:
+            return None
+        return self.repo or self.linked or None
+
+
+def raw_repo(path) -> RawRepo | None:
+    """The repositories a repo raw names (its `repo:` line and the repo link its `source_url` holds), or None when the file is
+    no repo raw. A caller compares `.agreed` with a link and, when the two lines differ, names both."""
     fm = _fetcher_frontmatter(path)
     if fm is None:
         return None
-    repo = str(fm.get("repo") or "").strip().lower()
     link = github_repo_link(fm.get("source_url"))
-    linked = "/".join(link).lower() if link else ""
-    if repo and linked and repo != linked:
-        return f"{repo} (repo:) and {linked} (source_url)"
-    return repo or linked or None
+    return RawRepo(str(fm.get("repo") or "").strip().lower(), "/".join(link).lower() if link else "")
 
 
 def _listed(body: str, heading: str) -> list[str]:

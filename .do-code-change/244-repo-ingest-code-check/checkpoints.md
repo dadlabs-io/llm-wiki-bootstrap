@@ -149,3 +149,13 @@
   made by following it keeps the pdf link as source_url, not the abs link typed; wiki-fetch-repo.py clones into
   Path(td)/name, and a name `..` was not tried there (the hint refuses it before any command is printed).
 - Not re-run here: test_local_folder.py (3 known failures, outside the change).
+
+## Retry-ceiling exhaustion — 2026-11-27
+- review-ledger query after round 4: "not yet met - halt: round 4 is past the cap of 3" (exit 3). Open blocking:
+  risk-20, spec-38, spec-39, spec-40, standards-54, standards-55, spec-19 (the last waits on the paid re-runs).
+- Put to Mark as one choice. Answer, verbatim: "Fix 4, carry 2 (Recommended)" — continue manually.
+- Meaning: one last fix round, checked by the orchestrator without another full review, for risk-20, spec-39,
+  standards-54 (the fetcher's clone folder and its owner/name check) and standards-55 (raw_repo's return value).
+  Carried to a new task, left open in the ledger and named as approved FAILs at verify: spec-38 (more GitHub link
+  spellings past the fail-closed rule) and spec-40 (the line-break check on --source-url and the older fetchers).
+- Then: the paid red-green re-runs (approved earlier), reinstall, verify.

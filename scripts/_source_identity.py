@@ -47,6 +47,9 @@ def arxiv_pdf_url(url) -> str | None:
     return f"https://arxiv.org/pdf/{m.group(1)}" if m else None
 
 
+# GitHub's alphabet for an owner or a repository name, never only dots
+GITHUB_NAME = re.compile(r"(?!\.+$)[A-Za-z0-9._-]+")
+
 # github.com's own top-level paths, never an owner
 NOT_REPO_OWNERS = {"orgs", "settings", "marketplace", "topics", "trending", "explore", "notifications", "sponsors"}
 GITHUB_REPO_PATH = re.compile(r"^/([^/\s]+)/([^/\s]+?)(?:\.git)?/?$")
