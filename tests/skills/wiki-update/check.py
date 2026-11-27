@@ -141,6 +141,9 @@ def build_fixture_repos(sandbox: Path, fixtures_dir: Path = FIXTURE_REPOS) -> di
         env[f"GIT_CONFIG_VALUE_{i}"] = f"https://github.com/{owner}/{name}.git"
     if folders:
         env["GIT_CONFIG_COUNT"] = str(len(folders))
+        # a session's Python also reads a raw GitHub URL over HTTP: the seam folder answers it from the seed folders
+        env["PYTHONPATH"] = os.pathsep.join(p for p in (str(HERE.parent / "_fixture_http"), os.environ.get("PYTHONPATH", "")) if p)
+        env["LLMWIKI_FIXTURE_REPOS"] = str(sandbox / "repos")
     return env
 
 

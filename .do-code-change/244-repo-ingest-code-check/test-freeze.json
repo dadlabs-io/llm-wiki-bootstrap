@@ -1108,28 +1108,6 @@
   },
   {
     "file": "tests/scripts/test_repo_url_stop.py",
-    "test_name": "bare_repo_url_forms_exit_2_from_fetch_only_naming_the_fetcher_writing_no_raw",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "96f38f84fde69f177567a4c24015885f43296f84466e54a79e90ed65cfafea6f",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-11-23",
-    "green_reason": {
-      "reason": "split or renamed from bare_repo_url_forms_are_refused_by_fetch_only_with_the_fetcher_named by the name review: its assertions moved unchanged and pass; the old name's red witness (step 3) stays on its retired entry",
-      "date": "2026-11-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review: split so the name states its assertions",
-        "date": "2026-11-23",
-        "step": "fix-1",
-        "hash": "96f38f84fde69f177567a4c24015885f43296f84466e54a79e90ed65cfafea6f"
-      }
-    ],
-    "unfrozen_reason": "name review: split so the name states its assertions"
-  },
-  {
-    "file": "tests/scripts/test_repo_url_stop.py",
     "test_name": "plain_source_bare_repo_url_exits_2_naming_the_fetcher_writing_no_entry_or_raw",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -2014,19 +1992,6 @@
   },
   {
     "file": "tests/scripts/test_repo_url_stop.py",
-    "test_name": "hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_the_fetcher_writing_no_entry_or_raw",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "fe30fbf58ddddf68316b9f077d880f255cf2908ebd40b1a18a78c48aaeefab97",
-    "frozen_at_step": "fix-2",
-    "frozen_at": "2026-11-24",
-    "green_reason": {
-      "reason": "renamed after name review (name states exit 2 and nothing written); red witness is on the retired old name",
-      "date": "2026-11-24"
-    }
-  },
-  {
-    "file": "tests/scripts/test_repo_url_stop.py",
     "test_name": "local_summary_with_no_raw_path_is_filed_for_a_page_blob_or_issues_source_link",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -2669,21 +2634,6 @@
   },
   {
     "file": "tests/scripts/test_repo_url_stop.py",
-    "test_name": "source_url_written_with_a_trailing_dot_no_scheme_or_ssh_is_refused_naming_a_fetcher_command_that_runs",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "d6f28c12040f2d4611a1e5a76dd4e7b6f06daa6e0a6d8bff6b7d174c6b1c60fb",
-    "frozen_at_step": "fix-9",
-    "frozen_at": "2026-11-26",
-    "red": {
-      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_url_stop.py",
-      "exit": 1,
-      "tail": "PASS fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch: nothing is written\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: exit 2 with the fetcher command, the topic and the repo link\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: no entry and no raw is written\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n74/86 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
-      "date": "2026-11-26"
-    }
-  },
-  {
-    "file": "tests/scripts/test_repo_url_stop.py",
     "test_name": "source_with_a_trailing_dot_host_is_refused_like_the_plain_repo_link_writing_nothing",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -2739,21 +2689,6 @@
       "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_raw.py",
       "exit": 1,
       "tail": "PASS trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed: another entry cites it, the folder is not raw/, so it is untouched and the reason names raw/\nPASS trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it: the current entry cites another raw, so it is untouched and the reason says it does not cite it\nPASS trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic: an entry of topic other cites this topic's raw by its full path, so it is untouched with the reason\nPASS trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: ValueError, and the raw is byte-identical\nPASS trim_does_not_keep_a_code_file_the_entry_names_without_quoting: no code section is kept, both are link lines\nPASS trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line: the heading line occurs twice, so the split is ambiguous: nothing is trimmed, the file is byte-identical and the reason names the ambiguity and the path\nPASS trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line: taking the last occurrence would cut the guide in two, so the raw is left untouched with the reason\nPASS trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code: the header has no code list, so a list quoted in the README is not read as one: the README is whole, nothing is linked\nPASS trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one: the README line sits before the guide's heading, so the guide's and the other file's own headings are the only ones after it: all three sections are whole\nPASS trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order: a heading found only before the previous one is not a section after it, and nothing is written\n39/41 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
-      "date": "2026-11-26"
-    }
-  },
-  {
-    "file": "tests/scripts/test_fetch_repo_code.py",
-    "test_name": "docs_only_repo_with_a_control_character_path_lists_it_under_the_no_code_line",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "dd00870cfe99e443c68321965a4bf99f42e83305ac212b98d8e689b38094e9e3",
-    "frozen_at_step": "fix-9",
-    "frozen_at": "2026-11-26",
-    "red": {
-      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_fetch_repo_code.py",
-      "exit": 1,
-      "tail": "PASS repo_with_code_only_has_no_left_out_list: exit 0\nPASS repo_with_code_only_has_no_left_out_list: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_whole: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_whole: the 1024-byte file fits a 1 KB cap and is taken whole\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: exit 0\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: the 1025-byte file is left out, listed, and not cut short\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n84/92 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
       "date": "2026-11-26"
     }
   },
@@ -3297,5 +3232,466 @@
       }
     ],
     "unfrozen_reason": "review round 1 item 9: rubric_span() loads scripts/_tier_rubric.py instead of wiki-update.py's unused re-export; same assertions"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seed_raw_readme_url_is_served_from_the_seed_folder_through_the_env_seam",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7acf6ac2177a073e61f3600c312c0c6f950786ec2f2079024550db4c02c45497",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n21/26 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "fixture_env_puts_the_seam_folder_first_keeping_an_existing_pythonpath_without_an_empty_entry",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f68218b6ea18be6fcd6463c6f2c5f31a6740f0b3ed8221723087187f384fceca",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n21/26 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "raw_url_of_a_repo_that_is_no_seed_is_passed_through_not_read_from_disk",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dfb5bb123d8c8db594cd3037e3faf7a86b878f292e913666107663cbc6117520",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "guard written beside the seam, passes before it (no seam, nothing served); bite: a seam that answers without the seed-folder check (if True) makes both raw-GitHub URLs HTTP 404, the test failed 2 checks",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "fixture_env_with_no_seed_folder_adds_no_seam_variables",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "de6aba5fed04fdb1866cbb36ffd25b0754f94000ae9ca9b460bc562cb72e4f58",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "guard written beside the env lines, passes before them (an empty folder already gave {}); bite: build_fixture_repos with the seed-folder condition made always true returned GIT_CONFIG_COUNT 0, PYTHONPATH and LLMWIKI_FIXTURE_REPOS, the test failed",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seed_raw_readme_url_is_not_served_locally_without_the_seam_env",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "86e00992c96398e39435d1227fcecb812a3ee4b13a71344a5d7e39cf3b63d878",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "control, cannot fail first (no seam existed, nothing was served); it is the same probe as the positive test with PYTHONPATH and LLMWIKI_FIXTURE_REPOS dropped, so its bite is the positive test, which failed with ERR URLError before the env lines existed",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "printed_fetcher_command_is_the_canonical_link_whatever_shell_text_the_query_or_fragment_holds",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8494d70320576ceed9f43c32cead8fa4019cabc98c36d16c64b61a14239c6521",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpbgea8_k9\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp2q2mjlib\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "printed_fetcher_command_is_the_canonical_link_for_a_line_break_in_the_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1087fd235dcd565c2c17b378f2e5ff30bd7f66a12ee0c209df2c6ebd308cb96d",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpdws7c2y8\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpgdkj4dha\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "owner_or_name_outside_the_github_alphabet_gets_a_refusal_with_no_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9d2005e7cb9a4bee8a70876ef2adb95f2379af6337821d3a846eed50f796a255",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp3mesbfg4\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpq6draunw\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "refused_route_prints_the_raw_path_as_the_script_resolved_it_not_as_typed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "91a59181341fdfd9f4ac7a1097b7a74e89880eb7657897b82a85ad01e3af1409",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpwgfowgn4\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp6wt1p1j6\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "trailing_dot_repo_link_is_found_as_a_duplicate_of_the_plain_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "001ba7ac7d2523860384c0aed1f3c2f7e3e17ea9364e599b0c21dd8858f57a12",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpj51ihfbc\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp03bx4g9o\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "entry_filed_under_a_trailing_dot_link_is_found_by_the_plain_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d9deec77ea43eb1f2082fc6800045b215bdc78010555afce30e9f570de06a6b1",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp6b91upyy\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpjmijdpoi\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "repo_link_written_another_way_is_stored_in_the_entry_as_the_canonical_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dddf1c9bc534b7bef8a3e53057d1ee8b6b828ad7a4298ba33991c00c152b1488",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp11b1s0l6\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpeotcjnfc\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "host_with_two_trailing_dots_is_no_repo_host",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "477fa4fd9fe9e4d979e61b3c09a2a510873572a60bf9b6e3f792c13d0a92ea27",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpfzutcupq\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpm9scagin\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "source_key_of_a_link_with_a_trailing_dot_host_equals_the_plain_link_key",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "da14e25aac116e5412e17b782942198a3474c3213da1f33d6ac718e458d096b0",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp6ssm5anh\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpn87y1hy1\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "ssh_scheme_repo_link_with_or_without_the_git_user_is_refused_naming_the_canonical_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5747551991c4ebe704ac71e73b58ec0d6d5034ced4254d452e23d78b3f169374",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp7x_hdspm\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmph1bmfhs5\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "git_plus_ssh_repo_link_is_refused_naming_the_canonical_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "412e9481c1221130f817b56df33e66748dcf328bc32b7cce7cb016edea43fb25",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpz5neqrgj\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpxjgx2kaf\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "git_plus_https_repo_link_is_refused_naming_the_canonical_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ae6a9088ab14e3da76324d91ef8bd32f16775ceb248aa6c237fe4ee7c2af588f",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp3u0o0pe1\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpn3yydkyh\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "scheme_relative_repo_link_is_refused_naming_the_canonical_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "484b76c6d6ffee3b1817965c07786190d313361c2960713242a3c85a9fe1c59a",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp2umnxlf7\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp_c_3lec0\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4934c5ec3ff92250279de40f43d70063fb1e42276467ed8d01862cec4710ec77",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpppjcjzwz\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpmnunccgr\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "git_scheme_repo_link_is_refused_naming_the_canonical_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9550e4cca86107336ad266e6e802f77aef6532ffde8bc43eff5b7b9a2d80ebac",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpufx521a4\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpsknxsmkq\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8435271fa8f82a32a5b82a2efa9687dfef553fa383593a6df380d0d666c3d7f5",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmp2aqdjcns\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpszkhrcz9\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "raw_naming_no_repo_is_refused_writing_no_entry",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6892b57b9b1367ab1e179f049d9175935decec7ddf8ba74459ec7275842646c3",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_repo_link_forms.py",
+      "exit": 1,
+      "tail": "FAIL git_plus_https_repo_link_is_refused_naming_the_canonical_command: git+https://github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL scheme_relative_repo_link_is_refused_naming_the_canonical_command: //github.com/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL schemeless_repo_link_with_a_port_is_refused_naming_the_canonical_command: github.com:443/example/demo: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL git_scheme_repo_link_is_refused_naming_the_canonical_command: git://github.com/example/demo.git: exit 2 with the canonical fetcher command, nothing written  [(0, 'fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n', ['2026-11-27-summary.md', 'summary.md'])]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: exit 2 naming the raw's repo and the link's repo  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmperynonbd\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_of_another_repo_is_refused_naming_both_repos_writing_no_entry: no entry is written  [['summary.md']]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: exit 2 saying the raw names no repository  [(0, 'al\\\\Temp\\\\2025-05-10_Temp\\\\tmpa39uddv5\\\\vault\\\\nb\\\\wiki\\\\summary.md\\nwiki_slug=summary\\noutbound_fixed=0\\noutbound_warnings=0\\ninbound_candidates=0\\n  Warning: --tier not provided. New entries should always specify a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\\n')]\nFAIL raw_naming_no_repo_is_refused_writing_no_entry: no entry is written  [['summary.md']]\nPASS raw_whose_repo_differs_only_in_letter_case_is_accepted: exit 0 and the entry is written\nPASS raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names: exit 0 and the entry is written\n13/42 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "url_holding_a_control_character_exits_2_writing_no_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "09020fb074afc972ec0a5b8149fd1117b2c341c88ee58d843edc26ef9ecf13f6",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetch_repo_code.py",
+      "exit": 1,
+      "tail": "PASS repo_with_code_only_has_no_left_out_list: exit 0\nPASS repo_with_code_only_has_no_left_out_list: nothing was left out, so no left-out list\nPASS code_file_at_exactly_the_cap_is_taken_whole: exit 0\nPASS code_file_at_exactly_the_cap_is_taken_whole: the 1024-byte file fits a 1 KB cap and is taken whole\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: exit 0\nPASS code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short: the 1025-byte file is left out, listed, and not cut short\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: exit 2 with an ERROR on stderr\nPASS repo_with_neither_prose_nor_code_exits_2_with_no_raw: no raw is written\nPASS clone_failure_exits_3_with_no_raw: exit 3 with an ERROR on stderr\nPASS clone_failure_exits_3_with_no_raw: no raw is written\n92/98 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "docs_only_repo_with_a_control_character_path_lists_it_under_the_no_code_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "29c36f7e8126fc79d0367c3cabefc4ef7f4356d53c29ae98441606d733a2c6d9",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "strengthened assertion over code that already puts the left-out list after the no-code line; bite: swapping the order of the two blocks in size_summary would make the index comparison fail (checked by reading the construction at size_summary lines 181-195, and by the order-swap mutant run at the end of the round)",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 2 standards-36: the check said the bad path is listed after the no-code line but only tested both were in the summary; it now also compares their positions (index order). The assertions it had stay.",
+        "date": "2026-11-27",
+        "step": "fix-11",
+        "hash": "29c36f7e8126fc79d0367c3cabefc4ef7f4356d53c29ae98441606d733a2c6d9"
+      }
+    ],
+    "unfrozen_reason": "review round 2 standards-36: the check said the bad path is listed after the no-code line but only tested both were in the summary; it now also compares their positions (index order). The assertions it had stay."
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "source_url_written_with_a_trailing_dot_no_scheme_or_ssh_is_refused_naming_a_fetcher_command_that_runs",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ee1d394ed747ecabf11b4a7ae7bb863a0979c7d1062a9ffdf4acad35da935ae9",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_repo_url_stop.py",
+      "exit": 1,
+      "tail": "PASS fetch_only_of_a_page_url_for_a_bare_repo_source_url_is_refused_before_any_fetch: nothing is written\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: exit 2 with the fetcher command, the topic and the repo link\nPASS no_raw_summary_for_a_bare_repo_source_url_is_refused_naming_the_fetcher_writing_nothing: no entry and no raw is written\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: exit 2 with the fetcher command\nPASS no_raw_with_a_github_repo_raw_path_for_a_bare_repo_source_url_is_refused: no entry is written\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: exit 2 with the fetcher command\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no fetch is attempted\nPASS no_raw_with_a_bare_repo_url_source_is_refused_before_any_fetch: no entry and no raw is written\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: exit 2 with the fetcher command\nPASS bare_repo_url_source_is_refused_even_with_a_github_repo_raw_path: no fetch is attempted, no entry and no second raw is written\n74/86 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-26"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 2 risk-7/risk-8: the printed fetcher command is now always rebuilt from the parsed owner and name, so the trailing-dot link is printed as the canonical link; only that expected link changed",
+        "date": "2026-11-27",
+        "step": "fix-11",
+        "hash": "ee1d394ed747ecabf11b4a7ae7bb863a0979c7d1062a9ffdf4acad35da935ae9"
+      }
+    ],
+    "unfrozen_reason": "review round 2 risk-7/risk-8: the printed fetcher command is now always rebuilt from the parsed owner and name, so the trailing-dot link is printed as the canonical link; only that expected link changed"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_the_fetcher_writing_no_entry_or_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e0a055e2ed1a6afccdd94664785a843de63d08cd0fd784c7b5f17cb42ad70c9c",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "renamed after name review (name states exit 2 and nothing written); red witness is on the retired old name",
+      "date": "2026-11-24"
+    },
+    "unfreezes": [
+      {
+        "reason": "review round 2 risk-7: the printed command holds only the canonical link, so the .git and www forms are no longer echoed; the check now wants the canonical link in the output and, for a form that differs, the given text absent",
+        "date": "2026-11-27",
+        "step": "fix-11",
+        "hash": "e0a055e2ed1a6afccdd94664785a843de63d08cd0fd784c7b5f17cb42ad70c9c"
+      }
+    ],
+    "unfrozen_reason": "review round 2 risk-7: the printed command holds only the canonical link, so the .git and www forms are no longer echoed; the check now wants the canonical link in the output and, for a form that differs, the given text absent"
+  },
+  {
+    "file": "tests/scripts/test_repo_url_stop.py",
+    "test_name": "bare_repo_url_forms_exit_2_from_fetch_only_naming_the_fetcher_writing_no_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ba826fa49842d591e15079c579a405c047b2959c1ac2f349c2af17aa720ddf48",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "split or renamed from bare_repo_url_forms_are_refused_by_fetch_only_with_the_fetcher_named by the name review: its assertions moved unchanged and pass; the old name's red witness (step 3) stays on its retired entry",
+      "date": "2026-11-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: split so the name states its assertions",
+        "date": "2026-11-23",
+        "step": "fix-1",
+        "hash": "96f38f84fde69f177567a4c24015885f43296f84466e54a79e90ed65cfafea6f"
+      },
+      {
+        "reason": "review round 2 risk-7: the printed command holds only the canonical link, so the .git, www and trailing-slash forms are no longer echoed; the check now wants the canonical link in the output and, for a form that differs, the given text absent",
+        "date": "2026-11-27",
+        "step": "fix-11",
+        "hash": "ba826fa49842d591e15079c579a405c047b2959c1ac2f349c2af17aa720ddf48"
+      }
+    ],
+    "unfrozen_reason": "review round 2 risk-7: the printed command holds only the canonical link, so the .git, www and trailing-slash forms are no longer echoed; the check now wants the canonical link in the output and, for a form that differs, the given text absent"
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "raw_whose_repo_differs_only_in_letter_case_is_accepted",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "66ddc06fdd5575ab4cda085091937a28c34f63d50128cb42c7b143741e8de188",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "guard written beside the repo comparison: before it nothing compared the raw's repo, so it passed; bite: raw_repo returning the repo without .lower() made it exit 2 (Example/Demo against example/demo), the test failed",
+      "date": "2026-11-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d118d523b49793f900f98575ade9be952f35cc6c82790ae92ff0bdbd88b82dd7",
+    "frozen_at_step": "fix-11",
+    "frozen_at": "2026-11-27",
+    "green_reason": {
+      "reason": "guard written beside the repo comparison: before it nothing compared the raw's repo, so it passed; bite: raw_repo with the source_url fallback switched off made it exit 2 (the raw is of no repository), the test failed",
+      "date": "2026-11-27"
+    }
   }
 ]

@@ -107,7 +107,7 @@ def bare_repo_url_forms_exit_2_from_fetch_only_naming_the_fetcher_writing_no_raw
             out = p.stdout + p.stderr
             check(f"{name}: {link}: exit 2", p.returncode == 2, (p.returncode, out[-300:]))
             check(f"{name}: {link}: names wiki-fetch-repo.py with the topic and the link",
-                  "wiki-fetch-repo.py" in out and "--topic nb" in out and link in out, out[-400:])
+                  "wiki-fetch-repo.py" in out and "--topic nb" in out and REPO in out and (link == REPO or link not in out), out[-400:])
             check(f"{name}: {link}: nothing is written under raw/", files_under(vault / "nb" / "raw") == [],
                   files_under(vault / "nb" / "raw"))
 
@@ -185,7 +185,7 @@ def hand_written_summary_for_a_bare_repo_link_with_no_raw_path_exits_2_naming_th
                        "--no-index", "--skip-integration")
             out = p.stdout + p.stderr
             check(f"{name}: {link}: exit 2 with the fetcher command, the topic and the link",
-                  p.returncode == 2 and "wiki-fetch-repo.py" in out and "--topic nb" in out and link in out,
+                  p.returncode == 2 and "wiki-fetch-repo.py" in out and "--topic nb" in out and REPO in out and (link == REPO or link not in out),
                   (p.returncode, out[-400:]))
             check(f"{name}: {link}: no entry and no raw is written", files_under(vault / "nb" / "wiki") == []
                   and files_under(vault / "nb" / "raw") == [], files_under(vault / "nb"))
@@ -440,8 +440,8 @@ def raw_path_that_does_not_resolve_is_refused_saying_it_was_not_found_with_where
 def source_url_written_with_a_trailing_dot_no_scheme_or_ssh_is_refused_naming_a_fetcher_command_that_runs():
     name = "source_url_written_with_a_trailing_dot_no_scheme_or_ssh_is_refused_naming_a_fetcher_command_that_runs"
     canonical = "https://github.com/example/demo"
-    # the fetcher takes only an http(s) link: a form it cannot parse is printed as the canonical link
-    for link, shown in (("https://github.com./example/demo", "https://github.com./example/demo"),
+    # whatever form the link is written in, the command is printed with the canonical link
+    for link, shown in (("https://github.com./example/demo", canonical),
                         ("github.com/example/demo", canonical), ("git@github.com:example/demo.git", canonical),
                         ("git@github.com:example/demo", canonical)):
         with tempfile.TemporaryDirectory() as td:

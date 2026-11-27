@@ -206,6 +206,10 @@ def git(*args: str, cwd: Path | None = None) -> subprocess.CompletedProcess:
 
 
 def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max_code_kb=DEFAULT_MAX_CODE_KB) -> int:
+    if CONTROL_CHARS.search(url.strip()):
+        print("ERROR: the URL holds a control character (a line break or tab would add a line to the raw's frontmatter)",
+              file=sys.stderr)
+        return 2
     repo_id = github_repo_url(url)
     if not repo_id:
         print(f"ERROR: not a GitHub repository URL: {url} (expected https://github.com/<owner>/<repo>)",

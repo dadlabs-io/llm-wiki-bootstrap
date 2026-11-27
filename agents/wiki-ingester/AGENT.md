@@ -77,9 +77,9 @@ with TodoWrite. For each item:
    refuses to file from that raw, and `--partial-source` is never yours to pass (2026-10-11).
    **A ticket whose frontmatter has `raw_path:`** was captured at triage: file from that raw
    (`--source <raw> --source-url <the ticket's source> --raw-path <raw_path>`) and never fetch it
-   again (2026-09-24). The one exception: the ticket's source is a GitHub repository link and the raw's
-   frontmatter has no `type: github-repo` (a README alone, captured before the repo fetcher took every
-   repo link). It is not filed as it stands (`wiki-update.py` refuses it, exit 2): fetch the repo with
+   again (2026-09-24). The one exception: the ticket's source is a GitHub repository link and the raw was not
+   made by the repo fetcher (it lacks `type: github-repo`, a `commit:` or the `## Size summary` heading: a README alone,
+   captured before the repo fetcher took every repo link; the type line alone does not make a repo raw). It is not filed as it stands (`wiki-update.py` refuses it, exit 2): fetch the repo with
    `wiki-fetch-repo.py`, file from the new raw, and list the old raw under **Raws to delete** (task #244).
 2. **Read the source in FULL — depth mandates per type.** First make sure it is not a copy:
    `--fetch-only` checks its raw's content itself; any other raw (a PDF, a ticket's `raw_path`) gets

@@ -599,10 +599,24 @@ def docs_only_repo_with_a_control_character_path_lists_it_under_the_no_code_line
     check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-400:])
     check(f"{name}: the no-code line stays and the left-out bad path is listed after it",
           "No code files were found: the repository holds only documents." in summary
-          and "- `b\\x0ac.md` · 0.0 KB · control character in the path" in summary and "END-OF-LF-DOC" not in text, summary)
+          and "- `b\\x0ac.md` · 0.0 KB · control character in the path" in summary and "END-OF-LF-DOC" not in text
+          and summary.index("No code files") < summary.index("- `b\\x0ac.md`"), summary)
+
+
+def url_holding_a_control_character_exits_2_writing_no_raw():
+    name = "url_holding_a_control_character_exits_2_writing_no_raw"
+    for label, char in (("line feed", "\n"), ("tab", "\t"), ("carriage return", "\r")):
+        with tempfile.TemporaryDirectory() as td:
+            repo, vault = workspace(Path(td), {"README.md": "# Demo\n"})
+            p = fetch(repo, vault, "--url", f"{URL}?x=1{char}type: forged")
+            text = raw_of(vault)
+        check(f"{name}: {label}: exit 2 with the reason on stderr", p.returncode == 2 and "control character" in p.stderr,
+              (p.returncode, p.stderr[-300:]))
+        check(f"{name}: {label}: no raw is written", text == "", text[:200])
 
 
 TESTS = (
+    url_holding_a_control_character_exits_2_writing_no_raw,
     paths_with_a_control_character_are_left_out_listed_escaped_with_the_reason,
     docs_only_repo_with_a_control_character_path_lists_it_under_the_no_code_line,
     code_ties_in_tier_plus_size_come_in_case_insensitive_path_order,

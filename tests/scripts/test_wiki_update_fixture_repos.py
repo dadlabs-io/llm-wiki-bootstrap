@@ -164,7 +164,111 @@ def seed_folder_holding_neither_readme_nor_code_is_still_a_repo():
               head.stderr[-200:])
 
 
+# A session's Python reads a raw GitHub URL over HTTP (the old wiki-update.py fetched a bare repo link's README so). The
+# suite's env puts tests/skills/_fixture_http/sitecustomize.py on PYTHONPATH so such a URL reaches the seed folder. The
+# probe runs under a dead proxy: whatever is not served from disk fails at once and offline, never on the network.
+DEAD_PROXY = "http://127.0.0.1:9"
+RAW_README = f"https://raw.githubusercontent.com/{OWNER}/tiny-example/HEAD/README.md"
+PROBE = (
+    "import sys, urllib.error, urllib.request\n"
+    "try:\n"
+    "    r = urllib.request.urlopen(sys.argv[1], timeout=20)\n"
+    "    sys.stdout.write('OK ' + str(r.status) + '\\n' + r.read().decode('utf-8'))\n"
+    "except urllib.error.HTTPError as e:\n"
+    "    sys.stdout.write('HTTP ' + str(e.code))\n"
+    "except Exception as e:\n"
+    "    sys.stdout.write('ERR ' + type(e).__name__)\n"
+)
+
+
+def probe(url: str, env: dict):
+    """What a session's Python gets from urlopen(url): the probe's one line (`OK 200` and the body, `HTTP <code>`, `ERR <type>`)."""
+    env = {k: v for k, v in env.items() if k.upper() not in ("NO_PROXY", "ALL_PROXY")}
+    env.update(HTTPS_PROXY=DEAD_PROXY, HTTP_PROXY=DEAD_PROXY, https_proxy=DEAD_PROXY, http_proxy=DEAD_PROXY, PYTHONIOENCODING="utf-8")
+    return subprocess.run([sys.executable, "-c", PROBE, url], capture_output=True, text=True, encoding="utf-8",
+                          timeout=60, env=env).stdout
+
+
+def seam_env(ctx: dict, drop: tuple = ()) -> dict:
+    return {k: v for k, v in {**os.environ, **ctx["env"]}.items() if k not in drop}
+
+
+def seed_raw_readme_url_is_served_from_the_seed_folder_through_the_env_seam():
+    name = "seed_raw_readme_url_is_served_from_the_seed_folder_through_the_env_seam"
+    with tempfile.TemporaryDirectory() as t:
+        suite = load_suite()
+        ctx = suite.setup("sonnet", Path(t) / "run" / "sandbox", ROOT)
+        got = probe(RAW_README, seam_env(ctx))
+        want = (suite.FIXTURE_REPOS / SEED / "README.md").read_text(encoding="utf-8")
+        check(f"{name}: urlopen of the seed's raw README URL answers 200 with the seed's README text",
+              got == "OK 200\n" + want, got[:200])
+        missing = probe(RAW_README.replace("README.md", "no-such-file.md"), seam_env(ctx))
+        check(f"{name}: a file the seed folder lacks is a 404, as on GitHub", missing == "HTTP 404", missing[:200])
+
+
+def seed_raw_readme_url_is_not_served_locally_without_the_seam_env():
+    name = "seed_raw_readme_url_is_not_served_locally_without_the_seam_env"
+    with tempfile.TemporaryDirectory() as t:
+        suite = load_suite()
+        ctx = suite.setup("sonnet", Path(t) / "run" / "sandbox", ROOT)
+        got = probe(RAW_README, seam_env(ctx, drop=("PYTHONPATH", "LLMWIKI_FIXTURE_REPOS")))
+        check(f"{name}: without PYTHONPATH and LLMWIKI_FIXTURE_REPOS the URL goes to the network layer (here the dead proxy)",
+              got.startswith("ERR "), got[:200])
+
+
+def raw_url_of_a_repo_that_is_no_seed_is_passed_through_not_read_from_disk():
+    name = "raw_url_of_a_repo_that_is_no_seed_is_passed_through_not_read_from_disk"
+    with tempfile.TemporaryDirectory() as t:
+        suite = load_suite()
+        ctx = suite.setup("sonnet", Path(t) / "run" / "sandbox", ROOT)
+        for url in (f"https://raw.githubusercontent.com/{OWNER}/not-a-seed/HEAD/README.md",
+                    "https://raw.githubusercontent.com/python/cpython/HEAD/README.rst", "https://example.com/README.md"):
+            got = probe(url, seam_env(ctx))
+            check(f"{name}: {url} goes to the network layer, not to a file", got.startswith("ERR "), got[:200])
+
+
+def fixture_env_puts_the_seam_folder_first_keeping_an_existing_pythonpath_without_an_empty_entry():
+    name = "fixture_env_puts_the_seam_folder_first_keeping_an_existing_pythonpath_without_an_empty_entry"
+    seam = ROOT / "tests" / "skills" / "_fixture_http"
+    saved = os.environ.get("PYTHONPATH")
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            td = Path(t)
+            suite = load_suite()
+            os.environ.pop("PYTHONPATH", None)
+            bare = suite.build_fixture_repos(td / "one", seeds(td, "ownera__first-repo"))
+            check(f"{name}: with no PYTHONPATH set it is the seam folder alone (no trailing separator)",
+                  Path(bare.get("PYTHONPATH", "")) == seam and os.pathsep not in bare.get("PYTHONPATH", ""), bare.get("PYTHONPATH"))
+            os.environ["PYTHONPATH"] = "elsewhere"
+            kept = suite.build_fixture_repos(td / "two", seeds(td, "ownerb__second-repo"))
+            parts = kept.get("PYTHONPATH", "").split(os.pathsep)
+            check(f"{name}: with PYTHONPATH set it is the seam folder first, then the old value",
+                  len(parts) == 2 and Path(parts[0]) == seam and parts[1] == "elsewhere", kept.get("PYTHONPATH"))
+            check(f"{name}: LLMWIKI_FIXTURE_REPOS is the repos folder the function builds under its sandbox",
+                  Path(kept.get("LLMWIKI_FIXTURE_REPOS", "")) == td / "two" / "repos", kept.get("LLMWIKI_FIXTURE_REPOS"))
+    finally:
+        if saved is None:
+            os.environ.pop("PYTHONPATH", None)
+        else:
+            os.environ["PYTHONPATH"] = saved
+
+
+def fixture_env_with_no_seed_folder_adds_no_seam_variables():
+    name = "fixture_env_with_no_seed_folder_adds_no_seam_variables"
+    with tempfile.TemporaryDirectory() as t:
+        td = Path(t)
+        suite = load_suite()
+        (td / "fixtures").mkdir()
+        env = suite.build_fixture_repos(td / "sandbox", td / "fixtures")
+        check(f"{name}: the env is empty", env == {}, env)
+
+
 TESTS = (
+    seed_raw_readme_url_is_served_from_the_seed_folder_through_the_env_seam,
+    seed_raw_readme_url_is_not_served_locally_without_the_seam_env,
+    raw_url_of_a_repo_that_is_no_seed_is_passed_through_not_read_from_disk,
+    fixture_env_puts_the_seam_folder_first_keeping_an_existing_pythonpath_without_an_empty_entry,
+    fixture_env_with_no_seed_folder_adds_no_seam_variables,
     seed_folder_is_cloned_from_its_github_url_through_the_env_mapping,
     clone_without_the_env_mapping_exits_3_with_no_raw,
     two_seed_folders_get_two_numbered_env_mappings,

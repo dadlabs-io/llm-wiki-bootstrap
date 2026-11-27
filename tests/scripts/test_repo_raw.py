@@ -74,6 +74,8 @@ def body_head(text: str) -> str:
     return text.split("\n---\n", 1)[1].split("\n## File: ", 1)[0]
 
 
+# Filtered on purpose: it skips the decoy line `## File: not-a-file.md` the fixture README holds, so a test compares real
+# sections only. The test that keeps the decoy line in the README reads the heading lines unfiltered.
 def sections(text: str) -> list[str]:
     return [l for l in text.splitlines() if l.startswith(("## File: ", "## Code: ")) and l != "## File: not-a-file.md"]
 

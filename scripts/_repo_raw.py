@@ -8,8 +8,8 @@ code included, becomes one line with a permanent GitHub link at that commit (Mar
 `trim_repo_raw(raw, entry_text, keep, entry_path)` does it in place. Sections are found by walking the header's two file
 lists in order and locating each exact heading after the previous one, never by scanning for `## ` lines: a README may
 hold a line that looks like a heading. A listed heading's own line inside another section's text cannot be told from the
-real one, so a raw where a listed heading line occurs twice, or whose header lists fewer files than it counts, is left
-whole, with the reason printed. `is_github_repo_raw(path)` is the one test of "a raw the repo fetcher made", used by
+real one, so a raw where a listed heading line occurs twice, or whose header's file count differs from the list it reads,
+is left whole, with the reason printed. `is_github_repo_raw(path)` is the one test of "a raw the repo fetcher made", used by
 wiki-update.py, wiki-promote.py and the trim.
 """
 from __future__ import annotations
@@ -21,22 +21,42 @@ from pathlib import Path
 from _atomic_io import atomic_write_text
 from _entry_checks import FRONTMATTER_BLOCK, quote_pieces, raw_key, split_frontmatter
 from _raw_dedup import citing_entries
+from _source_identity import github_repo_link
 from _wiki_config import now_stamp
 
 PATH_CHARS = r"A-Za-z0-9_./-"
 
 
-def is_github_repo_raw(path) -> bool:
-    """True for a raw wiki-fetch-repo.py wrote: `type: github-repo` and a `commit:` in its frontmatter and its `## Size
-    summary` heading, all three marks the fetcher puts there. A hand-made raw with the type line alone is no repo raw."""
+def _fetcher_frontmatter(path) -> dict | None:
+    """The frontmatter of a raw wiki-fetch-repo.py wrote, else None: `type: github-repo` and a `commit:` in its frontmatter
+    and its `## Size summary` heading, all three marks the fetcher puts there. A hand-made raw with the type line alone is
+    no repo raw."""
     p = Path(path)
     if not p.is_file():
-        return False
-    text = p.read_text(encoding="utf-8", errors="replace")
-    fm, _ = split_frontmatter(text)
-    m = FRONTMATTER_BLOCK.match(text)
-    return (str(fm.get("type") or "").strip() == "github-repo" and bool(str(fm.get("commit") or "").strip())
-            and re.search(r"^## Size summary$", text[m.end():] if m else text, re.M) is not None)
+        return None
+    fm, body = split_frontmatter(p.read_text(encoding="utf-8", errors="replace"))
+    if (str(fm.get("type") or "").strip() == "github-repo" and str(fm.get("commit") or "").strip()
+            and re.search(r"^## Size summary$", body, re.M)):
+        return fm
+    return None
+
+
+def is_github_repo_raw(path) -> bool:
+    """True for a raw wiki-fetch-repo.py wrote (it carries the fetcher's three marks, see `_fetcher_frontmatter`)."""
+    return _fetcher_frontmatter(path) is not None
+
+
+def raw_repo(path) -> str | None:
+    """`owner/name` (lower case) of the repository a repo raw is of: its `repo:` line, else the repo link its `source_url`
+    holds. None when the file is no repo raw or names no repository."""
+    fm = _fetcher_frontmatter(path)
+    if fm is None:
+        return None
+    repo = str(fm.get("repo") or "").strip()
+    if not repo:
+        link = github_repo_link(fm.get("source_url"))
+        repo = "/".join(link) if link else ""
+    return repo.lower() or None
 
 
 def _listed(body: str, heading: str) -> list[str]:
@@ -46,7 +66,8 @@ def _listed(body: str, heading: str) -> list[str]:
 
 
 class AmbiguousRaw(ValueError):
-    """A listed heading line occurs more than once in the raw, so no rule can tell which one starts its section."""
+    """The sections of a raw cannot be told apart: a listed heading line occurs more than once after the section before it, or
+    the header's file count differs from the list it reads."""
 
 
 def split_sections(body: str) -> list[tuple[str, str, int, int]]:
@@ -98,9 +119,10 @@ def _names_path(entry_text: str, path: str) -> bool:
 
 def trim_repo_raw(raw: Path, entry_text: str, keep: list[str], entry_path: Path) -> tuple[int, int] | None:
     """Trim the repo raw in place; (sections kept, files linked), or None when the raw is left alone (the reason is
-    printed): it is no `type: github-repo` raw, it is already trimmed, it is not directly in a raw/ folder, `entry_path` (the
-    current entry) is not among the entries that cite it, another entry cites it too, or a listed heading line occurs more
-    than once in it (the sections cannot be told apart). Raises ValueError,
+    printed): it is no raw the repo fetcher made (`is_github_repo_raw`), it is already trimmed, it is not directly in a raw/
+    folder, `entry_path` (the current entry) is not among the entries that cite it, another entry cites it too, or its
+    sections cannot be told apart (a listed heading line occurs more than once, or the header's file count differs from the
+    list it reads: AmbiguousRaw). Raises ValueError,
     writing nothing, when `keep` names a path that is no section of the raw."""
     raw = Path(raw)
     text = raw.read_text(encoding="utf-8")
