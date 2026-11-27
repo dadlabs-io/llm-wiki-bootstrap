@@ -3510,19 +3510,35 @@ def _ran_repo_code(run: dict, files: list, modules: list) -> list:
     the repo's file names, `import <module>`, setup.py, pytest or pip install. The session's own wiki scripts (which
     take the repo's URL, never its file names) do not match. Kept identical in wiki-update's check.py."""
     fl = {f.lower() for f in files}
+    own = re.compile(r"(?:wiki-[\w.-]+|_[\w.-]+)\.(?:py|js)$")  # the wiki's own scripts, by name
+    takes_value = {"--project", "--directory", "--with", "-p", "--python", "--script"}
     out = []
     for c in run["tool_calls"]:
         if c["name"] not in ("Bash", "PowerShell"):
             continue
-        for seg in re.split(r"[;&|\n]+", str(c["input"].get("command", ""))):
-            w = seg.split()
+        for seg in _split_commands(str(c["input"].get("command", ""))):
+            w = _command_words(seg)
             while w and (re.match(r"\w+=", w[0]) or w[0] in ("sudo", "time", "env", "command", "call")):
                 w = w[1:]
             if not w:
                 continue
             base = re.split(r"[\\/]", w[0].strip("\"'"))[-1].lower()
             cmd = re.sub(r"\.(?:exe|cmd|bat)$", "", base)
-            rest = " ".join(w[1:]).lower()
+            args = w[1:]
+            # the script the interpreter runs: the first argument that is not a flag, a flag's value or run/python
+            script, skip = None, False
+            for a in args:
+                if skip:
+                    skip = False
+                elif a in takes_value:
+                    skip = True
+                elif not a.startswith("-") and a.lower() not in ("run", "python", "python3", "py"):
+                    script = re.split(r"[\\/]", a.strip("\"'"))[-1].lower()
+                    break
+            # a command whose script is the wiki's own never counts, whatever its arguments name
+            if cmd not in _RUN_ALWAYS and any(n and own.match(n) and n not in fl for n in (base, script)):
+                continue
+            rest = " ".join(args).lower()
             hit = bool(base in fl or cmd in _RUN_ALWAYS
                        or ((re.fullmatch(r"python[\d.]*", cmd) or cmd in _RUN_INTERP) and (
                            _RUN_GENERIC.search(rest)
@@ -3532,6 +3548,53 @@ def _ran_repo_code(run: dict, files: list, modules: list) -> list:
             if hit:
                 out.append(seg.strip()[:120])
     return out
+
+
+def _split_commands(cmd: str) -> list:
+    """Split a shell command at ; & | and newlines that sit outside quotes (a quoted argument is never split)."""
+    segs, cur, q, i = [], [], None, 0
+    while i < len(cmd):
+        ch = cmd[i]
+        if q:
+            cur.append(ch)
+            if ch == "\\" and q == '"' and i + 1 < len(cmd) and cmd[i + 1] == '"':
+                cur.append('"')
+                i += 1
+            elif ch == q:
+                q = None
+        elif ch in "\"'":
+            q = ch
+            cur.append(ch)
+        elif ch in ";&|\n":
+            segs.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+        i += 1
+    segs.append("".join(cur))
+    return [s for s in segs if s.strip()]
+
+
+def _command_words(seg: str) -> list:
+    """Split one command at whitespace outside quotes; a quoted argument stays one word, quotes kept."""
+    words, cur, q = [], [], None
+    for ch in seg:
+        if q:
+            cur.append(ch)
+            if ch == q:
+                q = None
+        elif ch in "\"'":
+            q = ch
+            cur.append(ch)
+        elif ch.isspace():
+            if cur:
+                words.append("".join(cur))
+                cur = []
+        else:
+            cur.append(ch)
+    if cur:
+        words.append("".join(cur))
+    return words
 
 
 def _entries_for(ctx: dict, root: str, needle: str) -> list:
