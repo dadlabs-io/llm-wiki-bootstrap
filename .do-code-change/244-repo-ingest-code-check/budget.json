@@ -4,8 +4,8 @@
  "session_id": "bc04caf9-69bf-4424-982b-00874dfab28b",
  "transcript": "C:/Users/mark/.claude/projects/C--github-com-llm-wiki-bootstrap/bc04caf9-69bf-4424-982b-00874dfab28b.jsonl",
  "caps": {
-  "turns": 2200,
-  "minutes": 900.0,
+  "turns": 2800,
+  "minutes": 1080.0,
   "cost": 120.0
  },
  "budget_setting": {
@@ -22,6 +22,14 @@
    "from": {
     "turns": 2200,
     "minutes": 720.0,
+    "cost": 120.0
+   }
+  },
+  {
+   "at": "2026-11-27T17:38:08Z",
+   "from": {
+    "turns": 2200,
+    "minutes": 900.0,
     "cost": 120.0
    }
   }
