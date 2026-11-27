@@ -1,202 +1,185 @@
-# Review report, round 3 (focused), run 244-repo-ingest-code-check
+# Review round 4 — 244-repo-ingest-code-check (focused round, the last the retry cap allows)
 
-Fixed point 3eefe7e (merge-base confirmed: `git merge-base 3eefe7e HEAD` = 3eefe7e); HEAD cb00418. Focused round on fix round 11 (commit 7e59857, `git diff 45f2d25 7e59857`), 16 files, about 600 changed lines: one part per axis. No untracked files; `git diff 7e59857 HEAD` (code) is empty, so cb00418 moved no code and the working tree equals 7e59857. Lenses ran in the foreground as `code-reviewer-lens`; the Change-risk lens was raised to the `sonnet` tier for the Windows path question (the other two ran at the default tier). Removed-line history was gathered with `--base 45f2d25` (not the fixed point) because the round is focused; its FIX marks come from the run's own "fix round N" commit subjects and were resolved by the lens against the round-1/2 findings.
+Fixed point 3eefe7e (resolves); HEAD 290dea5; the fix round is commit 033798a (`git diff 6d5702f 033798a`). Round 3's report and the fix round's instructions (`review-triage-round-3.md`, items 1-8) were the scope. The fix diff is about 520 changed lines in 16 files, one part per axis. Files the fix did not touch are out of the round and nothing new is raised in them. Declined earlier and not raised again: standards-44, 45, 46, 47, 52, 53. The prescan's classes (review ids, round and Q numbers and dates in Python comments, line width) were not raised.
 
-Out of round: files the earlier rounds reviewed and fix round 11 did not touch are not reviewed here and nothing new is raised in them. Known-and-decided items were not re-raised.
-
-## Triage / file table
-
-| File | Risk | Part | Standards | Spec | Change risk |
-|---|---|---|---|---|---|
-| scripts/wiki-update.py | HIGH (repo-link gate for a fetch rewritten: validation condition replaced; hint prints a command) | 1 | in part (930-1010, 1043-1050; every changed hunk read) | in part (130-230, 930-1080; changed hunks read) | in full (hunks + 128-165, 910-1000) |
-| tests/skills/_fixture_http/sitecustomize.py | HIGH (process-wide HTTPS opener, serves files from disk) | 1 | in full | in full | in full |
-| scripts/_repo_raw.py | MEDIUM | 1 | in full | in part (1-20, 60-170, diff) | in full |
-| scripts/_source_identity.py | MEDIUM | 1 | in part (30-140, diff) | in part (40-144, diff) | hunks + 40-139 |
-| scripts/wiki-fetch-repo.py | MEDIUM (external clone; validation added) | 1 | in part (205-305, diff) | in part (200-300, diff) | hunk + 200-300 |
-| agents/wiki-ingester/AGENT.md | LOW | 1 | in full (changed lines) | in part (changed hunk) | in full |
-| framework-docs/wiki-authoring-best-practices.md | LOW | 1 | in full (changed lines) | in part (changed hunk) | in full |
-| skills/wiki-cycle/SKILL.md, skills/wiki-update/SKILL.md, skills/wiki-update/fetchers.md | LOW | 1 | in full (changed lines) | in part (changed lines via diff) | in full |
-| tests/scripts/test_fetch_repo_code.py, test_repo_raw.py, test_repo_url_stop.py | LOW | 1 | in part (changed hunks; context for url_stop 40-60) | in part (changed hunks) | in full |
-| tests/scripts/test_wiki_update_fixture_repos.py (150-290) | LOW | 1 | in full | in part (150-289) | in full |
-| tests/scripts/test_repo_link_forms.py (new) | LOW | 1 | in full | in full | in full |
-| tests/skills/wiki-update/check.py (`build_fixture_repos` only) | LOW | 1 | in part (110-155, hunk) | in part (100-149) | hunk + 112-147 |
-
-Read depth: the "in part" rows are the changed hunks read in full plus the context lines listed; no changed line is recorded as not read. The strict retry for a file not `in full` was not spawned for these (every changed line of each was read; the part is the unchanged context). Say so if a full-file read is wanted.
+The lenses ran in the foreground by flag and came back as launch notices; their reports were taken from their completion messages. The brief asked for no skipped lens. No lens needed a retry.
 
 ## Standards
 
-- [important] `scripts/wiki-update.py:1047` — G2 (judgement call), sibling of round-2 risk-7 — the arXiv refusal prints the caller's URL verbatim into a command the user is told to run, the pattern fix round 11 removed from `repo_fetcher_hint`; `arxiv_pdf_url` checks only the path, so a query or fragment passes into the printed text.
-  quote: `f"  wiki-fetch-pdf.py --topic {topic} --source {source} --ingested-by <who>\n"`
-  fix: print the paper's link rebuilt from the `ARXIV_PAPER` match, as `repo_fetcher_hint` rebuilds `shown`.
-- [suggestion] `scripts/_repo_raw.py:59` — R8 absence sentinel (judgement call) — `raw_repo` returns None for "not a repo raw" and for "names no repository"; the message at `wiki-update.py:956` reads correctly only because `is_github_repo_raw` ran first.
-  quote: `return repo.lower() or None` and `is {raw_repo(given) or 'no repository'}`
-  fix: return "" (or a tuple) for "names no repository" and keep the raw-kind test as the predicate.
-- [suggestion] `scripts/wiki-update.py:943` — S5 / S2 / G25 (judgement call) — the `owner/name` identity is re-joined and re-lowered in five expressions across two modules, the canonical link is built in two places, and the GitHub-alphabet regex at line 939 is inline.
-  quotes: `shown = f"https://github.com/{owner_repo[0]}/{owner_repo[1]}"`; `if raw_repo(given) != "/".join(owner_repo).lower():`; `link_repo = "/".join(github_repo_link(repo_link))`; `source_url_override = f"https://github.com/{link_repo}"`; `_repo_raw.py:58` `repo = "/".join(link) if link else ""`
-  fix: one helper in `_source_identity.py` returning the canonical link and the lowered slug; name the alphabet as a constant beside `GITHUB_REPO_PATH`.
-- [suggestion] `tests/skills/_fixture_http/sitecustomize.py:429` — S17 / N7 (judgement call) — the seam installs a process-wide opener at import and `check.py:145` puts its folder first on PYTHONPATH, so it shadows any other `sitecustomize` on the path.
-  fix: install per call, or name the shadowing in the docstring.
-- [suggestion] `scripts/_source_identity.py:43` — S2 (judgement call) — `arxiv_pdf_url` drops `www.` but not the trailing dot that `github_repo_url` (line 63) and `source_key` (line 115) now drop; `_feeds.py:111` strips every dot, `_pdf_match.py:72` uses `removeprefix("www.")`.
-  fix: one shared host normaliser (one trailing dot, `www.` removed) for all four.
-- [suggestion] `skills/wiki-update/fetchers.md:303`, `agents/wiki-ingester/AGENT.md:81`, `skills/wiki-cycle/SKILL.md:277`, `skills/wiki-update/SKILL.md:290`, `scripts/_repo_raw.py:31` — S2 / S7 (judgement call) — the three fetcher marks are restated in five places that must agree; they agree today.
-  fix: state the marks once in fetchers.md "Whole repository" and point the others at it.
-- [nit] `scripts/_source_identity.py:72` — C2/C3 — the comment says "any scheme" but the list and regex cover http, https, ssh, git and `git+` only.
-  fix: name the four schemes.
-- [nit] `tests/skills/wiki-update/check.py:116` — C2 — the `build_fixture_repos` docstring describes only the git mapping, not the two seam variables it now returns.
-  fix: add a sentence naming `PYTHONPATH` and `LLMWIKI_FIXTURE_REPOS` and when they are set.
-- [nit] `tests/scripts/test_repo_url_stop.py:357` — C2 — the label "names wiki-fetch-repo.py with the topic and the link" is stale; the assertion now checks the canonical `REPO` (same at line 367).
-  fix: rename to "...with the canonical link".
-- [nit] `scripts/wiki-update.py:991` — G28 — the compound condition's intent ("the raw is not this repo's own raw") is unnamed.
-  fix: `own_raw = raw_repo(...) == link_repo.lower()` above the `if`.
-- [nit] `tests/scripts/test_repo_link_forms.py:32` — S2 — `notebook`, `update` and `files_under` repeat `test_repo_url_stop.py:43-56`; the repo already duplicates per test file, so this is convention more than defect.
-  fix: leave, or import one shared helper.
+- [important] `scripts/wiki-fetch-repo.py:215-229` — T6 / G3: the dot-only owner or name refusal was added only to `repo_fetcher_hint` in `wiki-update.py`; the fetcher accepts it.
+  Quote: `owner, name = repo_id` then `dest = Path(td) / name`; `GITHUB_REPO_PATH` (`_source_identity.py:52`) accepts `..` and `.`. Fix: apply the same `GITHUB_NAME` test to owner and name in `fetch_repo` (exit 2, no clone) and add a fetcher test beside `owner_or_name_made_only_of_dots_gets_a_refusal_with_no_command`, which covers only the wiki-update route. Read, not run.
+- [important] `scripts/_repo_raw.py:60-62` — G2 / S5 / PY3: on a mismatch `raw_repo` returns a diagnostic sentence in a slot typed `str | None` as an owner/name.
+  Quote: `return f"{repo} (repo:) and {linked} (source_url)"`. Its callers treat the string as a repo name (`wiki-update.py:959-960` prints it, `:996` compares it). Fix: return the two values as a pair (or None) and build the message at the caller; call `raw_repo` once per raw.
+- [suggestion] `scripts/wiki-fetch-repo.py:72` — G16: two members of the class are literal, invisible U+2028 and U+2029 characters (`CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f-\x9f  ]")`); the same literals are in `tests/scripts/test_fetch_repo_code.py` (about lines 620, 637-638, 646). An editor that strips them silently drops the check. Fix: write them as ` ` and ` `.
+- [suggestion] `scripts/wiki-update.py:935` and `tests/skills/_fixture_http/sitecustomize.py:24` — S2: the same GitHub-name rule `(?!\.+$)[A-Za-z0-9._-]+` is written twice (`GITHUB_NAME`, `_NAME`); the seam folder path is also written twice (`check.py:148`, `test_wiki_update_fixture_repos.py:266`). Fix: define the name rule beside `NOT_REPO_OWNERS` in `_source_identity.py` and import it, or pin the two seam copies equal by a test (the seam may need to stay standalone: judgement call).
+- [suggestion] `scripts/_source_identity.py:96` and `:112` — S2 / G33: `GITHUB_HOST_LINK` repeats the host rule of `GITHUB_ADDRESS_PREFIX` and `github_repo_url:63`; the reserved-owner test is case-blind in `unreadable_github_link` (`segments[0].lower() not in NOT_REPO_OWNERS`) and case-sensitive in `github_repo_url:67`. Fix: one host predicate and one casing rule for the owner test.
+- [suggestion] `scripts/wiki-update.py:1001` — G28 / G19: `elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):` carries a named idea inline. Fix: `links = (source_url_override, source) if is_url else (source_url_override,)` first.
+- [suggestion] `tests/scripts/test_wiki_update_fixture_repos.py:311-314` — PY9: the "loads nothing" test imports `sitecustomize` by name; if the interpreter already loaded a system `sitecustomize`, `hasattr(...)` is False whatever the seam does. Fix: load the file by path with `importlib.util.spec_from_file_location` and assert its `__file__` is under `SEAM`. Not run.
+- [suggestion] `agents/wiki-ingester/AGENT.md:81` — R3: a bare `fetchers.md` does not resolve from an installed agent; `skills/wiki-cycle/SKILL.md:108` names `skills/wiki-update/fetchers.md`. Fix: use the same path.
+- [nit] `tests/scripts/test_repo_link_forms.py:314` — PY9: the expected link is computed by a branch (`"https://arxiv.org/pdf/2401.12345" + ("v2" if "v2" in source else "")`). Fix: a literal per source.
+- [nit] `skills/wiki-update/SKILL.md:25` — C3: the "Whole repository" fetchers.md link is cited twice in one cell. Fix: cite once.
+- [nit] `tests/scripts/test_fetch_repo_code.py:625-632` — R14: the final "no raw" check does not say which character wrote a raw. Fix: check each label's raw inside the loop.
 
 Unverified:
-- `scripts/wiki-fetch-repo.py:215` echoes the URL as text in an error, and `wiki-fetch-repo.py:313` and `wiki-update.py:1077` print `source_url=` verbatim as machine-readable lines; not confirmed that any caller builds a shell command from them.
-- `wiki-update.py:945` puts `--topic {topic}` unquoted into the printed command (not a link; left out).
-- `wiki-update.py:939` accepts owner or name `..`; see the Change-risk nit.
-- `sitecustomize.py:423` uses `urllib.response.addinfourl` (PY8): not checked whether the installed Python deprecates it.
-- `framework-docs/wiki-authoring-best-practices.md:10` still reads `framework-version: 18` although its content changed; whether the repo SOP needs a bump was not in the brief.
+- Whether the fetcher with a dot-only name clones outside its temp folder (read from `Path(td) / name` and git semantics, not run).
+- Whether `AGENT.md` has other bare `fetchers.md` references (not searched).
+- The Standards brief's diff text and the working tree disagreed on a trailing comment of `CONTROL_CHARS` and on `<U+2028>` placeholders in the tests (my brief's rendering of the literals); the tree was used.
+
+Checks made:
+- The prescan classes were not raised in `.py` files; `(task #244)` in changed `.md` lines was judged a link to the issue, not metadata (C1 clear).
+
+Read depth: all changed ranges read; "in part" rows are the changed hunks and their neighbours (see the file table).
 
 | Rule | Verdict | Search |
 |---|---|---|
-| S1 Mysterious Name | clear | every new identifier read; the None sentinel is in the R8 finding |
-| S2 Duplicated Code | found | `"/".join`, `github.com/{`, `re.sub(r"\.$"` in scripts |
-| S3 Feature Envy | clear | `raw_repo`, `repo_fetcher_hint` read |
-| S4 Data Clumps | clear | `owner_repo[0]`/`[1]` only in the hint and the canonical link |
-| S5 Primitive Obsession | found | the `owner/name` string |
-| S6 Repeated Switches | clear | no new mode branch |
-| S7 Shotgun Surgery | found | three-mark rule in five texts |
-| S8 Divergent Change | clear | touched hunks read |
-| S9 Speculative Generality | clear | one handler class, one use |
-| S10 Message Chains | clear | none |
-| S11 Middle Man | clear | none |
-| S12 Refused Bequest | clear | `super()` used for other URLs |
-| G25 Magic numbers | found | inline alphabet regex |
-| F3 Flag Argument | clear | no new boolean parameter |
-| R1 Answers and mutates | clear | `raw_repo`, `_fetcher_frontmatter` read only |
-| N7 Hidden Side Effect | found | seam install at import |
-| C5 Commented-out Code | clear | every added comment read |
-| R26 New code nothing uses | clear | `raw_repo`, `AmbiguousRaw`, `GITHUB_ADDRESS_PREFIX`, `_fetcher_frontmatter`, the seam all have callers |
-| Comments | found | stale or inexact comments, three nits |
-| Names | clear | R3 link_repo/link_url is round-2 standards-41, declined |
-| Functions | found | G28 nit; S15 clear: `GITHUB_BARE_HOST_LINK`/`GITHUB_SSH_LINK` searched, none remain |
-| Classes and modules | found | S17 (seam) |
-| Error handling | found | R8 |
-| Boundary | clear | `len(segs) >= 4` and containment read |
-| Tests | clear | each new behaviour has a test; labels in nit |
-| Python | clear | PY8 not looked at beyond one call (Unverified) |
-| Sibling (a) printed echo of a user URL | found | grep `\{url\}`, `\{source\}`, `--source \{`, `source_url=\{`, `\{raw_path\}` over scripts/ |
-| Sibling (b) host normalisers | found | grep `rstrip\(`, `hostname` over scripts/ |
-| Sibling (c) docs treating the type line alone as a repo raw | clear | grep `type: github-repo`, `README alone` over agents, skills, wiki-seed, INSTALL-INVENTORY |
+| S1 Mysterious Name | clear | every added name read in context |
+| S2 Duplicated Code | found | Grep of `GITHUB_NAME`, `_NAME`, the alphabet and `x00-\x1f` across scripts and tests |
+| S3 Feature Envy | clear | `raw_repo`, `unreadable_github_link` read |
+| S4 Data Clumps | clear | Grep `"/".join(` |
+| S5 Primitive Obsession | found | `raw_repo` return value |
+| S6 Repeated Switches | clear | Grep of the prefix regexes |
+| S7 Shotgun Surgery | clear | each change local |
+| S8 Divergent Change | clear | no new responsibility |
+| S9 Speculative Generality | clear | no hook or interface added |
+| S10 Message Chains | clear | only `fm.get`, `parts.hostname` |
+| S11 Middle Man | clear | none added |
+| S12 Refused Bequest | n/a | no subclass |
+| G25 Magic numbers | clear | `0x100` named in the docstring |
+| F3 Flag Argument | clear | none added |
+| R1 Answers and mutates | clear | new functions pure |
+| N7 Hidden Side Effect | clear | no writes in new functions |
+| C5 Commented-out code | clear | added comments read |
+| R26 New code nothing uses | clear | Grep: every new name has a caller |
+| C1-C3, R2 | found (C3) | `SKILL.md:25` double link |
+| Names N2, N3, N5, N6 | clear | read; R3 found (`AGENT.md:81`) |
+| Functions section (S13, G34, S14, G19, G28, G29, R4, G31, G16, S15) | found | G19/G28 `wiki-update.py:1001`; G16 literal U+2028/9 |
+| Classes section (S16, G8, G7, G17, G18, G13, S17, S18, R5, R6, G35, G1) | clear | no class added; constants only |
+| Error handling (R7-R11, G4) | clear | explicit `elif`, exit 2 kept, nothing silenced |
+| Boundary (G3, G33, G26, G2) | found | G3 fetcher dot names; G33 host rule thrice; G2 `raw_repo` |
+| Tests (T1, T3, T5, T6, R12-R15, T4) | found (T6, R14) | fetcher neighbour; loop check |
+| Python (PY1-PY11) | found (PY3, PY9) | `raw_repo`; seam test; PY4-6 n/a (no async) |
 
-Well built: the seam's containment check and 404 path; `repo_fetcher_hint` rebuilds the link from the parsed owner and name, and `test_repo_link_forms.py` pins the exact command.
+Well built: the link refusal is fail-closed, the arXiv refusal rebuilds its link from the paper id, and the refusal tests assert exact command lines and the absence of the link's text.
 
 ## Spec
 
-- [important] `scripts/wiki-fetch-repo.py:70` — the control-character refusal matches only `[\x00-\x1f\x7f]`, so a `--url` holding U+0085, U+2028 or U+2029 still reaches the raw's frontmatter, where the reader breaks lines.
-  Intent: "the fetcher refuses (exit 2, nothing written) a `--url` holding a control character, so it never reaches the raw's frontmatter" (review-triage-round-2.md, item 4). Implemented: `CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]")` (:70), `if CONTROL_CHARS.search(url.strip()):` (:209), `f"source_url: {url.strip()}"` (:287), and `for line in m.group(1).splitlines():` (`scripts/_entry_checks.py:124`), which splits on those characters. Affected: any repo raw whose `--url` came from a ticket or feed can carry a line the parser reads as a top-level key. Fix: refuse `[\x00-\x1f\x7f-\x9f\u2028\u2029]` and add a test for U+0085 and U+2028 beside the LF/tab/CR one.
-- [important] `scripts/wiki-update.py:1046` — sibling of item 1: the arXiv refusal prints the source as typed inside a "Run:" command.
-  Intent: "`repo_fetcher_hint` never prints URL text as given; the printed command is rebuilt from the parsed owner and name" (triage item 1; the same defect class at a sibling site). Implemented: `print(f"Refusing to fetch: {source} is an arXiv paper; ... Run:\n" f"  wiki-fetch-pdf.py --topic {topic} --source {source} --ingested-by <who>\n"` (:1046-1047). Affected: an agent that runs the printed line with a source URL from a ticket or feed. Fix: print the link rebuilt from `arxiv_pdf_url(source)`.
-- [suggestion] `scripts/_repo_raw.py:90` — the link check compares the `repo:` line only; `source_url` is read only when `repo:` is empty.
-  Intent: "checks that the `--raw-path` raw's `repo:`/`source_url` names the same owner/name as the link" (triage item 5). Implemented: `repo = str(fm.get("repo") or "").strip()` then `if not repo:` (:90-93). Affected: a hand-edited raw whose `repo:` matches but whose `source_url` names another repo is filed. Fix: compare both when both are present, or record that `repo:` wins.
-- [suggestion] `agents/wiki-ingester/AGENT.md:81`, `skills/wiki-update/SKILL.md:25`, `skills/wiki-cycle/SKILL.md:108` — the same-repository requirement is missing; only `skills/wiki-update/fetchers.md:60` states it.
-  Intent: fetchers.md:60 "of that same repository (`repo: owner/name`)". Implemented: `raw_repo(...) != link_repo.lower()` (wiki-update.py:991-992). Affected: a worker told "file from that raw" gets exit 2 and recovers. Fix: add the phrase to the three lines.
-- [suggestion] `framework-docs/wiki-authoring-best-practices.md:27` — the section's list of leave-whole reasons omits "already trimmed", which the code prints.
-  Intent: "the wiki-authoring §3 trim exception list matches the code's" (triage item 7). Implemented: `print(f"raw not trimmed: {raw.name} is already trimmed")` (`_repo_raw.py:133-135`). Fix: add "when it is already trimmed" to the list.
-- [suggestion] `tests/skills/_fixture_http/sitecustomize.py` (with `build_fixture_repos`, check.py:144) — the seam also changes the NEW copy's blob route, which the plan says it does not.
-  Intent: plan step 12: "The new copy never fetches that URL for a bare link (it refuses, then clones), so the seam changes only the old route". Implemented: `maybe_rewrite_url` still rewrites blob links to `raw.githubusercontent.com/<user>/<repo>/<branch>/<path>` (wiki-update.py:144-147) and the seam serves any such URL for a fixture owner, ignoring the ref. Affected: any blob-link case on a fixture repo (the Change-risk lens found none in cases.json today). Fix: state the scope in the plan, or restrict the seam to `HEAD/README.md`.
-- [nit] `scripts/_repo_raw.py:84-85` — the comment says "a list that came out shorter was cut", but the check at :89 is `!=`.
-  Fix: say "differs from".
-
-Checks made:
-- `git diff 7e59857 HEAD -- . ':!.do-code-change'` is empty: cb00418 moved no code.
-- The old copy (2044b6b) fetches with `urllib.request.urlopen(req, timeout=30)` on a `Request`, no `context=`/`cafile=`, no api.github.com call, `HEAD/README.md` for a bare link (read in the saved file at line 158-161), so `install_opener` reaches it.
-- No untracked files exist outside `.do-code-change/`.
+- [important] `scripts/_source_identity.py:96` and `:108-112` — item 3: the fail-closed rule has bypass forms; a github.com repo link is filed as a page.
+  Intent: "Fail closed instead of one more pattern ... a `--source` or `--source-url` whose host (any scheme, ssh `git@host:` form or scheme-less form, any port, trailing dot) is github.com ... is refused". The doubt log for round 12 itself names `https://github.com\o\r` and `https:github.com/o/r` as read by neither function.
+  Implemented: `GITHUB_HOST_LINK = re.compile(r"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\s]*@)?(?:www\.)?github\.com\.?(?=$|[/:?#])", re.I)` and `segments = [s for s in re.split(r"[/:]", rest) if s]`. Hand-traced, not run: `https://github.com\o\r`, `https://github.com o/r`, `https:github.com/o/r`, `https:/github.com/o/r` fail the host match; `https://github.com/./o/r` (3 segments) and `https://github.com/o\r` (1 segment) also return False. Each passes `wiki-update.py:1001-1006`; with a local `--source` the value is written verbatim at `wiki-update.py:788`. The tests at `test_repo_link_forms.py:350-376` pin none of these forms.
+  Affected: anyone filing a summary with a repo `--source-url`: no repo raw, the README-only route the change exists to stop.
+  Fix: normalise before deciding (read `\` as `/`, whitespace as a break, drop `.` segments, refuse `..` or empty ones under a github.com host) and add one test per form.
+- [important] `scripts/wiki-fetch-repo.py:215` and `:228` — item 6 / item 4 sibling: the fetcher accepts dot-only and backslash names.
+  Intent: item 6, "An owner or name made only of dots is refused (no command printed)"; `implement-log.md` names "Sibling named, not fixed: `wiki-fetch-repo.py` clones into `Path(td) / name` with name `..`".
+  Implemented: `repo_id = github_repo_url(url)` (no alphabet check), `dest = Path(td) / name`; `GITHUB_REPO_PATH` accepts `.`, `..`, `\`. By path arithmetic: `..` gives the non-empty parent of the temp folder (git refuses, exit 3); `.` is the temp folder itself; on Windows `..\..\x` is two levels above it.
+  Affected: direct callers; `skills/wiki-triage/SKILL.md:36` sends a repo link to the fetcher straight from a ticket URL, so the hint-only check does not cover it.
+  Fix: move `GITHUB_NAME` into `_source_identity.py` and apply it in `fetch_repo` after `github_repo_url` (exit 2, no clone).
+- [important] `scripts/wiki-update.py:788` and `:851`, `scripts/wiki-fetch-pdf.py:243` and `:293` — item 2: no control-character check on `--source-url` or on the arXiv PDF path ("Search the change for the same check elsewhere ... and apply it there too").
+  Implemented: `final_source_url = source_url_override or source_url` (`wiki-update.py:1104`) is written verbatim at `:788` and in the footer at `:851`. The reader splits on U+2028 (`_entry_checks.py:124` `for line in m.group(1).splitlines():`) while the block match at `:93` uses `\n`, so a `--source-url` holding U+2028 then `title: x` adds a line the writer did not write and can override `title` or `date`. `wiki-fetch-pdf.py:293` writes `source_url: {source_url}` from `--source` as given. The implement log calls this "outside the change, not touched" although `wiki-update.py` is in the diff.
+  Affected: entries filed from a non-GitHub `--source-url` (feeds and triage supply these).
+  Fix: one shared check on `--source-url` in `add_to_wiki` (exit 2) and the same in `wiki-fetch-pdf.py`. Grep only, not traced: `wiki-fetch-page.py:297`, `wiki-fetch-youtube.py:209`, `wiki-fetch-drive-folder.py:852` also write `source_url:` unchecked.
+- [suggestion] `scripts/wiki-update.py:1057-1059` — plan intent for the arXiv `source_url`: the printed command now keeps the PDF link as the raw's `source_url`, which three documents contradict.
+  Intent: `skills/wiki-update/fetchers.md:46` "An arXiv `abs` or `html` link is fetched as its PDF and kept as the raw's `source_url`"; `scripts/wiki-fetch-pdf.py:22` "# the PDF; source_url stays abs"; `tests/scripts/test_arxiv_abs.py:9` "keeps the abs link as `source_url`".
+  Implemented: `--source {paper}` with `paper` the pdf link. Dedup is safe (see Checks made). The printed sentence "keeps this link as source_url" is accurate for the command it prints.
+  Affected: the three documents, and a reader who expects the abs link.
+  Fix: rebuild `https://arxiv.org/abs/<id>` from the same `ARXIV_PAPER` match (`wiki-fetch-pdf.py:244` still downloads the PDF), or correct the three documents.
 
 Unverified:
-- The old copy reaching the fixture: `.git` and case are kept by the old copy, so a `.git` link maps to `<owner>__<name>.git`, not a seed; the plan's "old copy reaches the fixture" check exists only in the scratchpad; `cases.json` was not read by this lens (the Change-risk lens read the fixture owner and the case links: no `.git`, no query).
-- ProxyHandler-versus-seam order and any other `sitecustomize.py` on the path: not run (the Change-risk lens traced ProxyHandler by reading).
-- A newline in `--source` reaching wiki-update.py:1046 through argv: not run.
-- `_pdf_match.py:72` and `_feeds.py:111` compare hosts differently; not repo-link sites, not assessed.
-- Not read by this lens: requirements.md, checkpoints.md, doubt-log.md, review-ledger.json, review-report-round-2.md beyond a grep.
+- Whether git on Windows leaves a directory for a backslash name (not run).
+- Whether urllib or http.client rejects U+2028 or U+0085 in a page URL before `wiki-update.py:253` writes `source: {source}` into the raw header (not run).
+- A README-link route outside the rule: `--source https://raw.githubusercontent.com/o/r/HEAD/README.md` is not a github.com host and is filed as a page; outside the rule as written, for the intent's owner.
+- Pre-existing, not changed this round: `NOT_REPO_OWNERS` is short, so `github.com/collections/x`, `/features/x`, `/apps/x` read as repos and are refused with the fetcher command.
+- `tests/scripts/test_repo_url_stop.py` was not read by the Spec lens (see file table).
 
-| Claim | Verdict | Search / evidence |
+Checks made:
+- Point 1 (arXiv printed command). Dedup does not break: `_source_identity.py:31` `ARXIV_ID` matches `abs`, `pdf` and `html`, and `source_key` (lines 154-157) returns `arxiv:<id>` for all three, so `find_existing_by_url` and `raw_for_source` compare equal for an abs link already filed and a raw whose `source_url` is the pdf link. The plan (`plan.md` line 123) asks only that the arXiv refusal and its ordering before reuse stay green; it does not name `source_url`. The defect is the contradiction with three documents (finding 4), a suggestion, not a break of dedup.
+- Point 2 (fetcher name). The fetcher itself accepts `..` and `.`: `wiki-fetch-repo.py:215-228` has no alphabet check and `GITHUB_REPO_PATH` accepts them; see the Spec finding 2 and the Change risk finding 1.
+- Fail-closed rule, false refusals: the Spec lens traced `/orgs/x`, `/sponsors/x`, `/o/r/blob/...`, `/o/r/pull/5`, `gist.github.com` and `github.com.example.org`: all pass as pages. The new refusals are two-segment github.com paths with an unreadable character, plus `https://github.com/example/demo//` (a trailing double slash), which the Change risk lens found refused although a person means the repo; one suggestion in Change risk. Links that still get past: finding 1 above, and a non-URL or upper-case-scheme `--source` (Change risk finding 2).
+- Entry points: `add_to_wiki` is the only caller of `write_curated` and is called only from `main`; `wiki-promote.py:502` only gates the trim; `wiki-fetch-repo.py`, `wiki-list-add.py`, `wiki-dequeue.py` and `wiki-fetch-page.py` take links without either rule (Change risk lens).
+- test_repo_url_stop.py: the fix diff changes two check labels there (`the topic and the link` to `the topic and the canonical link`, at the two places shown in the diff); I read both hunks in the diff myself.
+
+| Item | Verdict | Search |
 |---|---|---|
-| C1 hint prints no URL text | found (arXiv sibling); hint clear | grep print/stderr with url/source/raw_path over scripts/; hint at wiki-update.py:938-963 |
-| C2 trailing-dot / canonical key | clear | grep hostname, source_key, github_repo_url/link; stored at :996 and :1093, dedup :1029 |
-| C3 address prefix forms | clear | `_source_identity.py:74`; tests at test_repo_link_forms.py:211-238 (the Change-risk section has a numeric-owner and an empty-port gap) |
-| C4 control characters | found | wiki-fetch-repo.py:70,209,287; _entry_checks.py:124 |
-| C5 raw names same repo | found (suggestion) | _repo_raw.py:87-94; wiki-update.py:955-961 |
-| C6 instruction texts | found | grep `github-repo` repo-wide; no wiki-seed hit |
-| C7 count text, section list, stale comments | found | grep `fewer`; section vs `_repo_raw.py:133-160` |
-| C8 control-character test name | clear | test_fetch_repo_code.py:599-617 |
-| C9 parse once, one link call | clear | _repo_raw.py:31-81; wiki-update.py:938 |
-| C10 test seam | found | plan step 12 vs sitecustomize.py, check.py:144-146, test_wiki_update_fixture_repos.py:196-227 |
-| C11 scope against triage | clear | items 1-9 mapped to the diff; no unasked behaviour |
+| 1 arXiv printed link | found | `wiki-update.py:1055-1059` rebuilds from `paper`; `test_repo_link_forms.py:306-320` uses shell text and a newline |
+| 2 control chars | found, gap at siblings | `wiki-fetch-repo.py:72,211,253`; per-character tests `test_fetch_repo_code.py:618-653`; gap: finding 3 |
+| 3 fail closed | found, gap | tests cover `git@github.com:1234`, `https://github.com:/o/r`, unparseable forms; gap: finding 1 |
+| 4 seam | found | `sitecustomize.py:24-45`; `test_wiki_update_fixture_repos.py:274-305` |
+| 5 raw_repo mismatch | found | `_repo_raw.py:49-62`; `wiki-update.py:959-962`; `test_repo_link_forms.py:405-427` |
+| 6 dot-only | found in hint, gap in fetcher | `wiki-update.py:935,942`; fetcher: finding 2 |
+| 7 fetchers.md rule | found | `fetchers.md:60`; `AGENT.md:82`; `wiki-cycle/SKILL.md:108`; `wiki-update/SKILL.md:25` |
+| 8 text | found | `wiki-authoring-best-practices.md:65`; `_repo_raw.py` comment; `_source_identity.py:72-73`; `check.py:116-122`; test labels in the diff |
+| P1 arXiv | found, suggestion | finding 4; dedup clear |
+| P2 fetcher name | found, gap | finding 2 |
+| fail-closed (a) false refusals | clear for pages; `demo//` noted | traced forms above |
+| fail-closed (b) bypass | found | finding 1 |
 
-Well built: the printed command is rebuilt from the parsed owner and name; the raw match is case-insensitive and fail-closed; the seam keeps the existing PYTHONPATH with no empty entry and has a traversal guard; its tests match the plan's done line.
+Well built: the seam's containment and 404 path are tested per form, and the printed arXiv and repo commands are rebuilt from the parsed match, not the typed text.
 
 ## Change risk
 
-- [important] `scripts/_source_identity.py:74` — GITHUB_ADDRESS_PREFIX reads the digits of an all-digit owner in an scp-form link as a port, so `git@github.com:1234/tool.git` is no repo link and skips the one rule.
-  Evidence: `(?:git@)?(?:www\.)?github\.com\.?(?::\d+)?[:/]` on `git@github.com:1234/tool.git`: the greedy `(?::\d+)?` takes `:1234`, `[:/]` takes `/`, the text becomes `https://github.com/tool.git`, `github_repo_url` finds one path segment and returns None. The removed `GITHUB_SSH_LINK = ^(?:ssh://)?git@github\.com[:/]` returned `("1234","tool")`: a regression of the round-1 item-3 widening (`git@github.com:`). A README-only raw is then filed as an ordinary source. All-digit usernames are rare; no numeric-owner test exists. Fix: allow a port only after a `scheme://`, and read the colon after `git@github.com` or a bare `github.com` as the path separator.
-- [important] `scripts/wiki-update.py:990` and `:938` — `"/".join(github_repo_link(...))` raises TypeError when `github_repo_url` accepts a `--source` that `github_repo_link` rejects, e.g. `https://github.com:/o/r`.
-  Evidence: line 988 takes `repo_link` from `(source, github_repo_url)`; `urlsplit("https://github.com:/o/r")` gives host `github.com`, path `/o/r`, so `github_repo_url` accepts it; the prefix regex matches `https://github.com:` with an empty port and the rebuilt `https://github.com//o/r` gives None. The old hint used `github_repo_url(url) or github_repo_link(url)` and did not crash. A traceback replaces the exit-2 refusal; nothing is written first, so not a bypass; no test. Fix: use `github_repo_url(x) or github_repo_link(x)` in both places, or have `github_repo_link` try `github_repo_url` first.
-- [important] `scripts/wiki-fetch-repo.py:209` — CONTROL_CHARS is `[\x00-\x1f\x7f]`, so U+0085, U+2028 and U+2029 pass, yet the frontmatter reader splits on them (same root as the Spec finding at :70).
-  Evidence: `_entry_checks.py:124` `for line in m.group(1).splitlines():`; the fetcher writes `f"source_url: {url.strip()}"` (:287) before `type:`, `repo:` and `commit:`; a link `https://github.com/o/r?x<U+2028>trimmed: 1` passes `github_repo_url` (the regex checks only the path) and adds a frontmatter key; `split_frontmatter` keeps the last duplicate, so it can forge `trimmed:` or replace `source_url`. Feed URLs are outside data. The test covers only `\n`, `\t`, `\r`. Fix: refuse `len(url.splitlines()) > 1` or add `\x85\u2028\u2029`; better, write the canonical `https://github.com/{owner}/{name}` as `source_url`.
-- [suggestion] `tests/skills/_fixture_http/sitecustomize.py:26` — on Windows, `segs[0]` and `segs[1]` are not checked, so a backslash or drive letter moves `folder` outside `_ROOT`.
-  Evidence: `folder = Path(_ROOT) / f"{segs[0]}__{segs[1]}"`, containment tested relative to that `folder`; a URL with `C:\Users\mark\proj\src\` in the first segment makes `folder` `C:\Users\mark\proj\src\__pycache__`, so any existing directory whose name contains `__` (`__pycache__`, `__tests__`, `__snapshots__`) can be read. POSIX is not affected (`/` cannot appear in a segment). The attacker would be a prompt-injected sandbox session, which already runs with broad permissions. Fix: require `re.fullmatch(r"[A-Za-z0-9._-]+", seg)` for `segs[0]` and `segs[1]`, and assert `folder.resolve().parent == Path(_ROOT).resolve()`.
-- [nit] `tests/skills/_fixture_http/sitecustomize.py:9-16` — the stdlib imports and the class run in every Python start that inherits PYTHONPATH, not only when `_ROOT` is set.
-  Fix: move the imports and the class under `if _ROOT:`.
-- [nit] `scripts/wiki-update.py:939` — the alphabet `[A-Za-z0-9._-]+` accepts an owner or name of `.` or `..`, and a command is printed.
-  Evidence: `wiki-fetch-repo.py:226` has `dest = Path(td) / name`, so name `..` puts the clone target at the temp dir's parent; likely harmless, since git refuses a non-empty destination (not run). Fix: reject all-dot names.
-
-Regressions: the numeric-owner scp form (finding 1) re-opens what the removed `GITHUB_SSH_LINK` handled. (a) `.rstrip(".")` to a one-dot strip: fixes the round-2 nit (`github.com..` was accepted), the one-trailing-dot case of round 1 is still covered, not a re-introduction. (c) the rebuilt command removes the path that printed the link's query text, not a re-introduction. (d)/(e) none found, searched `raw_repo|is_github_repo_raw|FRONTMATTER_BLOCK`: `raw_repo` is not None only when `_fetcher_frontmatter` passes, so no raw that was refused now passes; newly refused: a fetcher raw of another repo, and one naming none (the developer's decided choice).
-
-Untested changes:
-
-| function | risk | what no test covers |
-|---|---|---|
-| github_repo_link / GITHUB_ADDRESS_PREFIX | HIGH | numeric owner, empty port, `github.com:o/r` (scp without `git@`, newly accepted), `https://github.com:80@x/r` |
-| add_to_wiki rule (wiki-update.py:990) | HIGH | a `--source` that `github_repo_link` rejects, an uppercase `HTTPS://` scheme |
-| fetch_repo control check | MEDIUM | U+0085, U+2028, U+2029, NUL, DEL |
-| sitecustomize containment | MEDIUM | `%2e%2e`, backslash or drive in `segs[0:2]` (tests cover 200, 404, pass-through only) |
-| raw_repo | MEDIUM | `.git` or `www` forms in `source_url` (only the plain `source_url` is tested) |
+- [important] `scripts/wiki-fetch-repo.py:228` — `dest = Path(td) / name` with `name` taken unchecked from `owner, name = repo_id` (line 220).
+  Quote: `dest = Path(td) / name`. `GITHUB_NAME` guards only the hint in `wiki-update.py`. Effect, traced by hand (not run): `.` clones into the fresh temp dir (harmless); `..` makes `dest` the temp dir's non-empty parent, git refuses, exit 3 with an unhelpful message; on Windows `https://github.com/o/..\..\x` escapes the temp dir to `Local\x`. The escape is mostly transient because `src` is built from the same name and no such repo exists, so the clone fails and git removes what it made; it persists through the hidden `--clone-from` flag (`argparse.SUPPRESS`), which accepts any source. Attacker: whoever puts a URL into a queue item, ticket or pasted link a worker feeds to the fetcher (hard remotely), or a local user with `--clone-from` (easy). Fix: `dest = Path(td) / "repo"`, so the URL never reaches a path. Not auth.
+- [suggestion] `scripts/wiki-update.py:1001` — the fail-closed gate runs only `if is_url`, and `is_url` is case-sensitive (line 990): a non-URL `--source github.com//o/r` or `HTTPS://github.com//o/r` clears the repo rule (`github_repo_url` needs the full scheme) and this gate. Fix: test `source` unconditionally.
+- [suggestion] `scripts/_source_identity.py:112` — `return len(segments) == 2 and ...` refuses a repo link with a trailing double slash (`https://github.com/example/demo//` is refused; `GITHUB_REPO_PATH` at line 52 also rejects it): a false refusal. Fix: allow `/*` before `$` in the path regex.
+- [suggestion] `scripts/wiki-update.py:1057-1058` — the printed command uses the rebuilt pdf link and `wiki-fetch-pdf.py:243` sets `source_url = source`, while the usage line at `wiki-fetch-pdf.py:22` says "source_url stays abs". Dedup still works. Fix: correct the usage text, or print the abs link.
+- [suggestion] `tests/skills/_fixture_http/sitecustomize.py:33` — `if folder.is_dir() and folder.resolve().parent == root:` has no else, so a missing seed folder falls through to `return super().https_open(req)` (line 45) and goes to the real network, while the docstring says other paths are a 404. Fix: return the 404 when the owner is seed-shaped.
 
 Unverified:
-- Whether an uppercase-scheme `--source HTTPS://github.com/o/r` with a matching `--raw-path` passes the rule (`is_url` is case-sensitive), overwrites `source_url_override` with the canonical link, and then fails reading the source as a file; not traced past line 1042.
-- A pre-existing `sitecustomize` in the sandbox interpreter's site-packages would be shadowed (PYTHONPATH first); the interpreter was not visible.
-- A `python -I` or `-S` child skips the seam; no use of `-I` found in tests or scripts (only the literal was searched); the effect is a real network call.
-- A very long Windows path may raise OSError from `is_file` (3.13 behaviour not checked).
+- Git behaviour for `..`, `.` and the backslash path is reasoned, not run.
+- What `add_to_wiki` does with a non-URL `--source` before it fails is unchecked.
+- `https://user:pw@github.com/o/r` is accepted and `wiki-fetch-repo.py:289` writes the full URL, credentials included, into `source_url:`; that line is unchanged this round.
+- The upper-case-scheme arXiv link is not refused (`wiki-update.py:1055`, `is_url` is case-sensitive): pre-existing.
 
-| Row | Risk | Read depth | History read | Tests checked | Note |
+Checks made:
+- Q1 (fetcher name): finding 1; nothing removes the `..` path; the fetcher's only guards are the control-character check and `github_repo_url`.
+- Q2 (fail-closed): refused: `https://github.com/example/demo//`, `https://github.com//o/r`, `https://github.com/o//r`, `https://github.com/o/r with space`. Passed as a repo link: `features/copilot` (owner not in `NOT_REPO_OWNERS`, pre-existing), `example/demo/`, `?tab=readme`, `.git/`, `HTTPS://`, `GitHub.com`, `:443`, `%2F`. Passed as a page: `//o/r/blob/main/x`. Callers of `github_repo_link`: `_repo_raw.py:58`, `wiki-update.py:941, 992, 994`, `wiki-promote.py:502`; `unreadable_github_link` has one caller; `wiki-fetch-repo.py`, `wiki-list-add.py`, `wiki-dequeue.py`, `wiki-fetch-page.py` skip both rules.
+- Q3 (arXiv): nothing breaks; `source_key` maps abs, pdf and html to `arxiv:<id>`; `find_existing_by_url` (`wiki-update.py:629`) and `raw_for_source` (`wiki-update.py:111`) compare by that key.
+- Q4 (seam): traversal is closed; `_NAME` excludes separators, colons and dot-only names; only `HEAD/README*` is served, as a regular file inside the seed folder after a `resolve()` check; `README.md::$DATA` and `README..` give a 404 or a missing file; inert unless both variables are set.
+- Q5 (`raw_repo`): callers are `wiki-update.py:959, 960, 996`; the composite string holds spaces and a link name never does, so the `!=` checks always refuse; for a fetcher raw whose `source_url` is a non-repo link, `github_repo_link` returns None and the result is unchanged. (The Standards finding on the same function is about its typing, not a bypass.)
+
+Regressions: none found — searched: the history of the 78 removed lines of the four MEDIUM/HIGH files (70 searched, 2 too short), the removed lines of this round (`repo = str(fm.get("repo")...`, `if is_url and not skip_raw_copy and arxiv_pdf_url(source):`, the old `CONTROL_CHARS`) and the FIX-marked lines of 033798a in `wiki-update.py` (982-984).
+
+| Function | Risk | Not covered by a test |
+|---|---|---|
+| `fetch_repo` name handling | MEDIUM | `..`, `.`, backslash and colon names |
+| `unreadable_github_link` | MEDIUM | `demo//`, `https://github.com/o/r:8080`, non-URL `--source` |
+| `raw_repo` composite | LOW | a caller using the composite string |
+| sitecustomize fall-through | LOW | a missing seed owner |
+
+Well built: the `GITHUB_NAME` guard in the hint, the composite `raw_repo` that can never match a link, and the seam's `_NAME` and `resolve()` checks.
+
+Limits: no shell; no execution. Test bodies, `wiki-promote.py` beyond line 502 and `wiki-fetch-pdf.py` beyond grep were not read.
+
+## File table (triage and read depth)
+
+| File | Risk | Part | Standards | Spec | Change risk |
 |---|---|---|---|---|---|
-| scripts/wiki-update.py | HIGH | hunks + 128-165, 910-1000 | yes | yes | findings 2; sibling arXiv line is in Standards/Spec |
-| tests/skills/_fixture_http/sitecustomize.py | HIGH | in full | yes | yes | findings 4, 5 |
-| scripts/_repo_raw.py | MEDIUM | in full | yes | yes | old and new frontmatter test equivalent |
-| scripts/_source_identity.py | MEDIUM | hunks + 40-139 | yes | yes | finding 1; `source_key` about 21 calls in 9 files (HIGH radius); the others 4-6 (LOW) |
-| scripts/wiki-fetch-repo.py | MEDIUM | hunk + 200-300 | yes (no removed lines) | yes | finding 3 |
-| tests/skills/wiki-update/check.py | LOW | hunk + 112-147 | n/a | yes | the wiki-cycle suite reuses `build_fixture_repos`, so it gets the seam too |
-| the .md files, three scripts-tests | LOW | in full | n/a | n/a | match the new rule |
-| test_wiki_update_fixture_repos.py, test_repo_link_forms.py | LOW | in full | n/a | n/a | gaps in the untested table |
-| Q1 seam path escape | finding | `segs[3:]` clear (`%2e%2e` rejected by containment, `target == folder` is not a file so 404, CON/NUL `is_file` False, symlink resolves outside so 404, ADS stays inside); `segs[0:2]` finding 4 | | | |
-| Q2 seam cannot change the new copy | clear | `urlopen` callers: wiki-update.py:154 (no context), wiki-fetch-pdf.py:219, both seamed; `_feeds.py:166` builds its own opener (bypass); `requests` in the drive and gmail fetchers (bypass); a blob-route URL for a fixture owner would be served from disk, no case uses one | | | |
-| Q3 other HTTPS calls | clear apart from finding 5 | `build_opener` skips the default HTTPSHandler for a subclass and builds it with no arguments as the default did; `context=`/`cafile=` and `_feeds.py:166` bypass `install_opener`; `ProxyHandler.proxy_open` returns None for https over an http proxy, `full_url` and hostname unchanged | | | |
-| Q4 reaches the old copy | clear | old `urlopen(req, timeout=30)` reads `https://raw.githubusercontent.com/<fixture owner>/<name>/HEAD/README.md`: 4 segments, folder `<owner>__<name>` | | | |
-| Q5 rule trace | finding 2; (i) unverified | canonical link replaces `--source-url` only when `repo_link` came from `--source` (needs an uppercase scheme or a leading space); the fetcher always writes `repo: owner/name` without `.git` | | | |
-| Q6 prefix | finding 1 | `github.com.evil.com`, `github.com@evil.com`, `https://github.com:80@evil.com/o/r` not accepted; newly accepted: `git://`, `git+...`, `//`, ports, `ssh://github.com/`, `github.com:o/r`; no link text reaches the printed command in the three hint branches | | | |
-| Q7 control-character refusal | finding 3 | class includes NUL and DEL, excludes U+0085/2028/2029; runs first in `fetch_repo` | | | |
+| scripts/wiki-fetch-repo.py | HIGH (external call, a URL into frontmatter) | 1 | in part (changed hunks) | in part (changed hunks) | in full |
+| scripts/wiki-update.py | HIGH (routes external fetches, refusal gate) | 1 | in part (changed hunks) | in part (changed hunks) | in part (105-127, 610-640, 930-1014, 1036-1065) |
+| scripts/_source_identity.py | MEDIUM (link parsing) | 1 | in full | in full | in full |
+| scripts/_repo_raw.py | MEDIUM | 1 | in full | in part (1-91, changed hunks) | in part (1-75) |
+| tests/skills/_fixture_http/sitecustomize.py | LOW (network seam, read for traversal) | 1 | in full | in full | in full |
+| agents/wiki-ingester/AGENT.md | LOW | 1 | in part (76-85) | in part (72-86) | — |
+| framework-docs/wiki-authoring-best-practices.md | LOW | 1 | in part (58-66) | in part (58-66) | — |
+| skills/wiki-cycle/SKILL.md | LOW | 1 | in part (108) | in part (100-110) | — |
+| skills/wiki-update/SKILL.md | LOW | 1 | in part (25) | in part (22-27, 44-69) | — |
+| skills/wiki-update/fetchers.md | LOW | 1 | in part (48-60) | in full | — |
+| tests/scripts/test_arxiv_abs.py | LOW | 1 | in part (110-125) | in part (106-127) | — |
+| tests/scripts/test_fetch_repo_code.py | LOW | 1 | in part (600-675) | in part (606-697) | — |
+| tests/scripts/test_repo_link_forms.py | LOW | 1 | in part (280-458) | in part (280-468) | — |
+| tests/scripts/test_repo_url_stop.py | LOW | 1 | in part (the two changed labels) | not read (I read its two changed hunks in the diff) | — |
+| tests/scripts/test_wiki_update_fixture_repos.py | LOW | 1 | in part (255-332) | in part (263-335) | — |
+| tests/skills/wiki-update/check.py | LOW | 1 | in part (115-150) | in part (113-152) | — |
 
-Well built: the hint is rebuilt from the parsed owner and name behind an alphabet check, with a test using shell metacharacters in the query and fragment.
-Limits: the Change-risk lens had no shell, so nothing was run (regex behaviour and ProxyHandler order traced by reading); eval-case-writer's files (cases.json, fixtures, check() branches) were not reviewed.
+"In part" for the Standards and Spec lenses are the ranges around the changed hunks, which cover every changed line the lenses reported reading; the one row not read by a lens is `test_repo_url_stop.py` for Spec (a two-label reword).
 
 ## needs-a-human
 
-None: no finding in auth, authz, token or session handling, or a production-data migration. (The spec exists; no no-spec line.)
+None. No finding sits in auth, authz, tokens or sessions, or a production-data migration. (The fetcher's `..` path escape and the unchecked `--source-url` are input-validation findings, listed on their axes.)
 
 ## Summary
 
-Standards: 11 findings (worst: important, the arXiv refusal printing the typed URL into a command). Spec: 7 findings (worst: important, the control-character refusal missing U+0085/U+2028/U+2029, and the arXiv sibling). Change risk: 6 findings (worst: three important: numeric-owner scp link not recognised, a TypeError on `https://github.com:/o/r`, the same line-separator gap). The axes agree on two points: the arXiv refusal at `wiki-update.py:1046-1047` and the U+0085/U+2028 gap at `wiki-fetch-repo.py:70` (reported by Spec and Change risk). On the seam's purpose, the lenses found it reaches the old copy's real call, does not alter what the new copy does apart from the blob route, and passes other URLs through, with a Windows-only containment gap at `segs[0:2]` and shadowing of another `sitecustomize` unverified. Acting on the important findings of each axis is advised before the paid re-run. Files read in part: see the file table (changed hunks read in full; context lines partial).
+Standards: 11 findings (2 important, 6 suggestion, 3 nit). Worst: the fetcher accepts a dot-only owner or name that the hint refuses, and `raw_repo` returns a sentence where an owner/name is typed. Spec: 4 findings (3 important, 1 suggestion). Worst: the fail-closed rule still passes backslash, colon-less-scheme and dot-segment forms, and the control-character check was not applied to `--source-url` or the PDF fetcher, which the fix item named. Change risk: 5 findings (1 important, 4 suggestion). Worst: `Path(td) / name` in the fetcher.
+
+The axes agree on one root cause: the owner/name alphabet check lives only in the `wiki-update.py` hint and not in the fetcher (Standards 1, Spec 2, Change risk 1). The orchestrator's two points: the arXiv pdf link does not break dedup (all arXiv forms key to `arxiv:<id>`), but it changes the stored `source_url` against three documents and a docstring; the fetcher does not refuse `..` or `.`. These findings are worth fixing, but this is the last review the retry cap allows, so a person decides what is fixed and what is carried.
 
 VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk FINDINGS · needs-a-human 0
