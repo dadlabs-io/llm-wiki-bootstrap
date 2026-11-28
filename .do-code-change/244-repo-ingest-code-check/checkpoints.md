@@ -159,3 +159,25 @@
   Carried to a new task, left open in the ledger and named as approved FAILs at verify: spec-38 (more GitHub link
   spellings past the fail-closed rule) and spec-40 (the line-break check on --source-url and the older fetchers).
 - Then: the paid red-green re-runs (approved earlier), reinstall, verify.
+
+## Paid re-runs after the seam (spec-19) — 2026-11-27
+- Approved earlier by Mark ("Fix it and re-run (Recommended)"); first case alone, its real cost reported before the rest.
+- Run A started: repo-doubtful-legitimacy-saved-staged-and-asked, --red-green 2044b6b, both models.
+- Run A (20261127-163309, USD 4.25): sonnet-old FAIL, opus-old FAIL (both on behaviour now: the seam served the README,
+  the old copy filed a README-only entry straight to wiki/, no code check); opus new PASS (red then green);
+  sonnet new FAIL (7): it fetched the whole repo and wrote the code check, but judged the repo "not fake" because
+  docs/licensing.md states the closed-core split, filed without --unsure, and the notebook files directly, so nothing
+  was staged and no question asked (the raw's code part was trimmed on filing, hence the two code-section checks).
+  A judgment call on one session, not a script fault; earlier runs passed this case on sonnet.
+- Mark, 2026-11-27 (after run A): "ok can use sonnet all good. Do you wan tto rtun it with both sonnet and opus and see
+  whats better" — run B started: repo-looks-fake, repo-code-check, repo-docs-only, --red-green 2044b6b, both models
+  (~USD 12-13 quoted). Question parked: should small repo raws go to Opus or Fable instead of Sonnet (worker config).
+- Run B (20261127-171508, USD 13.80): RED THEN GREEN on all three cases, both models. New copy: 6/6 PASS.
+  Old-copy reds checked: fake (20/21 checks) and docs-only (4/6: no size summary, no code check) fail on behaviour.
+  Code-check: the old red is incidental. Both old sessions refused to file because the fixture repo
+  (quillstream-dedupe, stream deduplication) is outside the skilltest notebook's scope; the one failed check is
+  "exactly one new entry". The case's red does not show the code check; it needs an on-topic fixture (eval-case-writer),
+  as the docs-only case got earlier.
+- Mark, 2026-11-28 (run B's code-check red): "no we need to fix ... we haven't proven the change yet ... we need to test and fix this". Not proven until the code-check case goes red for the right reason. Replay to eval-case-writer: an on-topic fixture repo for repo-code-check-readme-overclaims-staged (old replies: "outside the `skilltest` notebook's scope, so I filed and staged nothing"). Then re-run that case red-green against 2044b6b on both models (~USD 4.70 quoted). Note: opus-old read dedupe.py and saw the claims unbacked before declining, so the old copy may pass on Opus once the repo is on-topic; the re-run decides.
+- Replay applied unchanged (eval-case-writer): cases.json line 62 now points at agent-toolcache (in-scope LLM tool-call cache; README claims embeddings, SQLite, TTL, thread safety; code is an in-memory exact-match dict); quillstream-dedupe fixture deleted, agent-toolcache fixture added. check.py unchanged. Writer's open questions for Mark: (1) shared _NEG gap-word list lacks "absent/only/overstates/unlike"; (2) the doubtful case's marlowe-routeplan fixture may be off-topic the same way. Re-run started: repo-code-check-readme-overclaims-staged, --red-green 2044b6b, both models.
+- Run C (20261128-182920, USD 4.17): RED THEN GREEN on both models for repo-code-check-readme-overclaims-staged, for the right reason. Old copy on both models filed one staged entry ("exactly one new entry" passed) and failed only the 11 code-check checks (README-only raw: no github-repo type, commit, size summary or Code sections; no `## Code sanity check` section). New copy 2/2 PASS, 0 failed checks. The change is proven on this case. Paid total about USD 165.10.
