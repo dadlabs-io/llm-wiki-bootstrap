@@ -205,3 +205,9 @@
 - spec-6, spec-7, standards-11 re-recorded addressed: the architect re-read each at 88a9af8 and all hold; 14303cf touched only test_repo_link_forms.py.
 - Skill suggestion filed: verifying-before-done step-13 author check opens cases.json.
 - Left for Mark (one at a time): (1) floor-guard exception; (2) test_local_folder pre-existing FAIL — accept as parked + new task; (3) paid re-run of repo cases on the final tree. Then verify third pass, then PR (no merge).
+
+## 2026-11-29 — Mark's answers on the three open items
+
+- (1) floor-guard: Mark "yes" — approved as a named exception (8 noqa E402 on new imports in scripts already using the pattern, 1 N802 test HTTP handler, 1 F401 + 4 TODO/NotImplementedError planted in eval fixture repos, where the stubs are what the cases make the agent find).
+- (2) test_local_folder: Mark disagrees with parking it ("just because its not our problem is no excuse to leave it. Lets fix the issues"). Investigated: the 3 checks compare the wiki's best-practices/local/README.md bytes with seed/best-practices-local/README.md; git stores the seed with LF (i/lf), this Windows checkout has CRLF (w/crlf, autocrlf), and new-wiki.py renders the README as a template, writing LF. Text equal after CRLF->LF (scratchpad probe_local_readme.py). Test-side bug that shows only on a CRLF checkout; users get the right file. Fix now or later: asked Mark.
+- (3) paid re-run: Mark chose the full option, after (2) is settled.

@@ -92,25 +92,38 @@ def _phase_b_cases(project: str):
         return p, (readme.read_bytes() if readme.is_file() else None), (sc.wiki / "project").exists()
 
 
-def test_phase_b_writes_local_readme_with_shipped_bytes_for_stubs():
+def _lf(raw: bytes | None) -> bytes | None:
+    """Line endings normalised to LF: the README is rendered (written as LF), not copied, and the shipped seed has
+    CRLF on a Windows checkout with autocrlf."""
+    return None if raw is None else raw.replace(b"\r\n", b"\n")
+
+
+def _readme_detail(p: subprocess.CompletedProcess, readme: bytes | None) -> tuple:
+    shipped = _lf(SHIPPED_README.read_bytes())
+    return (p.returncode, f"written {None if readme is None else len(_lf(readme))} bytes, shipped {len(shipped)} "
+            "bytes, both LF", p.stdout[-300:], p.stderr[-300:])
+
+
+def test_phase_b_writes_local_readme_with_shipped_text_for_stubs():
     p, readme, _ = _phase_b_cases("stubs")
-    check("--project-folder stubs: exit 0, best-practices/local/README.md has the shipped bytes",
-          p.returncode == 0 and readme == SHIPPED_README.read_bytes(),
-          (p.returncode, p.stdout[-300:], p.stderr[-300:]))
+    check("--project-folder stubs: exit 0, best-practices/local/README.md has the shipped text (line endings "
+          "normalised)", p.returncode == 0 and _lf(readme) == _lf(SHIPPED_README.read_bytes()),
+          _readme_detail(p, readme))
 
 
-def test_phase_b_writes_local_readme_with_shipped_bytes_for_empty():
+def test_phase_b_writes_local_readme_with_shipped_text_for_empty():
     p, readme, _ = _phase_b_cases("empty")
-    check("--project-folder empty: exit 0, best-practices/local/README.md has the shipped bytes",
-          p.returncode == 0 and readme == SHIPPED_README.read_bytes(),
-          (p.returncode, p.stdout[-300:], p.stderr[-300:]))
+    check("--project-folder empty: exit 0, best-practices/local/README.md has the shipped text (line endings "
+          "normalised)", p.returncode == 0 and _lf(readme) == _lf(SHIPPED_README.read_bytes()),
+          _readme_detail(p, readme))
 
 
-def test_phase_b_writes_local_readme_with_shipped_bytes_for_none():
+def test_phase_b_writes_local_readme_with_shipped_text_for_none():
     p, readme, project_exists = _phase_b_cases("none")
-    check("--project-folder none: exit 0, best-practices/local/README.md has the shipped bytes, no project/ folder",
-          p.returncode == 0 and readme == SHIPPED_README.read_bytes() and not project_exists,
-          (p.returncode, p.stdout[-300:], p.stderr[-300:]))
+    check("--project-folder none: exit 0, best-practices/local/README.md has the shipped text (line endings "
+          "normalised), no project/ folder",
+          p.returncode == 0 and _lf(readme) == _lf(SHIPPED_README.read_bytes()) and not project_exists,
+          _readme_detail(p, readme))
 
 
 def test_phase_b_readme_folder_list_has_a_best_practices_local_line():
@@ -440,9 +453,9 @@ def _run(fn):
 
 
 for _test in (test_taxonomy_puts_best_practices_local_before_sessions_for_all_nine_pairs,
-              test_phase_b_writes_local_readme_with_shipped_bytes_for_stubs,
-              test_phase_b_writes_local_readme_with_shipped_bytes_for_empty,
-              test_phase_b_writes_local_readme_with_shipped_bytes_for_none,
+              test_phase_b_writes_local_readme_with_shipped_text_for_stubs,
+              test_phase_b_writes_local_readme_with_shipped_text_for_empty,
+              test_phase_b_writes_local_readme_with_shipped_text_for_none,
               test_phase_b_readme_folder_list_has_a_best_practices_local_line,
               test_phase_b_readme_local_line_carries_its_note,
               test_phase_b_summary_lists_best_practices_local_before_sessions,
