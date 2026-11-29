@@ -3954,5 +3954,304 @@
       "tail": "PASS trim_leaves_a_raw_outside_a_raw_folder_untouched_with_the_reason_printed: another entry cites it, the folder is not raw/, so it is untouched and the reason names raw/\nPASS trim_leaves_a_raw_untouched_when_the_current_entry_does_not_cite_it: the current entry cites another raw, so it is untouched and the reason says it does not cite it\nPASS trim_leaves_a_raw_untouched_when_the_entry_is_of_another_topic: an entry of topic other cites this topic's raw by its full path, so it is untouched with the reason\nPASS trim_with_a_keep_path_that_is_no_section_raises_value_error_writing_nothing: ValueError, and the raw is byte-identical\nPASS trim_does_not_keep_a_code_file_the_entry_names_without_quoting: no code section is kept, both are link lines\nPASS trim_leaves_a_raw_untouched_when_a_readme_holds_a_later_files_heading_line: the heading line occurs twice, so the split is ambiguous: nothing is trimmed, the file is byte-identical and the reason names the ambiguity and the path\nPASS trim_leaves_a_raw_untouched_when_a_file_holds_its_own_heading_line: taking the last occurrence would cut the guide in two, so the raw is left untouched with the reason\nPASS trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code: the header has no code list, so a list quoted in the README is not read as one: the README is whole, nothing is linked\nPASS trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one: the README line sits before the guide's heading, so the guide's and the other file's own headings are the only ones after it: all three sections are whole\nPASS trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order: a heading found only before the previous one is not a section after it, and nothing is written\n42/44 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
       "date": "2026-11-27"
     }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "default_code_cap_takes_a_300_kb_file_whole_leaving_out_a_second_file_that_does_not_fit",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "68a55232e28014b3891f45e373c8c50857173406a2c80736d459a0dba9983bd6",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NF1 NF2 NF47 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "unit_separator_in_a_doc_path_is_left_out_listed_while_a_control_path_no_rule_takes_is_not_listed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fa02fb416abb506972cc6d9805451a416bdfd41bd086cce1c5942b15c99e4f23",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NF6 NF40 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "empty_code_file_is_taken_as_an_empty_section_not_left_out_as_binary",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2159fac4475d8e12a2d8fcb25a4dd101215292c3b15aa0b57d3998c47025c709",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NF49 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "path_that_is_not_utf8_is_ignored_when_no_rule_would_take_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ffb8eaed8f5dab3e68e7f42eaf62523188c2eaa01a1addb97c3d6824b0fad65d",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NF37 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "url_with_a_trailing_line_break_is_read_as_the_plain_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6f10dd1655ac0889c9c958c91ec5d8ec47fa2c80b403ad4b3b51b65abaaab9d0",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NF27 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetch_repo_code.py",
+    "test_name": "owner_with_an_underscore_plus_name_with_a_dot_are_fetched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "32b1ca1274c2dd9604ada76daf8ab7883ec41ef50ba51f4daa3dc25819e1a835",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NS2 NS3 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "repo_link_written_with_www_a_dot_host_case_a_colon_path_or_white_space_is_read_as_a_repo_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "627d067f02d5002fdaff47f36d74814b4be67b68d3fe4b3c5a89620115e3d573",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NL7 NL8 NL10 NL12 NL13 NL14 NL15 NL16 NL23 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "github_host_links_in_odd_forms_are_unreadable_while_other_hosts_plus_known_pages_are_not",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ad747622f01e684d607ebe2991a4c38df0f929a51502b17c4445ef00234495a1",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NH3 NH4 NH7 NH8 NH11 NH13 NH17 NH18 NH19 NH23 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "source_key_keeps_a_host_with_two_trailing_dots_apart_from_the_plain_host",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4c2bc38aead47c8c5a6e596ef548a39604e9d4d1343c670124002be9bec3978d",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NS11 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "entry_filed_for_a_mixed_case_link_keeps_the_link_as_written_filing_from_the_same_repo_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7cd906255b2ada4ac5ff42e4a67b9b461f8f584212975c52218706dd13d4ac6e",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NU37 NU45 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "mixed_case_link_with_a_raw_of_the_same_repo_on_a_refused_route_says_the_route_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dc714457f9fd7040c89ba7bb68e2c62dc5990a46ee378398542ab067609da921",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NU19 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "raw_of_another_repository_is_refused_naming_what_it_is_of_the_link_plus_the_fetcher_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cc8004424741981852384a9615a3d28958279f93f1337b3dc700a73f33492f44",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NU21 NU22 NU25 NU26 NU29 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "good_raw_outside_the_topic_root_is_named_by_its_full_path_in_the_refusal",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0debb42a431527ac65f028843960c692fcc5cbff8cc3203ed57c230d21dcbb62",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NU16 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "topic_root_written_with_a_dot_dot_still_names_the_raw_relative_to_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "acc1d1575da74625d6c79495fe4d1c4ca912c544a63087f1308283be65e0baa6",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NU17 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "local_source_path_that_reads_like_a_scheme_less_repo_link_is_filed_not_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "336975e923bb01cd29fbfd930585104eeabf2ea5ae549849fe371e7251ce8cc6",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NU31 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "source_url_decides_the_refused_link_when_source_plus_source_url_are_both_repo_links",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6417ee43dc0c7c5af5008afe50499d0ead61ed41a3144d1f8c5d6fe28222c29e",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NU32 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "raw_with_the_size_summary_heading_inside_a_line_or_followed_by_words_is_no_repo_raw",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ac5d780a6de6dcd7ec61b9b1db56a9536b1666d8618faf4365176e985be8f7e6",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NR5 NR7 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "raw_marks_are_read_after_trimming_white_space_plus_an_empty_commit_is_no_mark",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f8e132619a4b4cc68bb1ee1bead8d5b9d77ace47ea0689ca1b71a5c21fc5ea79",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NR8 NR9 NR10 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "raw_naming_its_repo_in_one_line_agrees_on_it_while_a_raw_naming_none_agrees_on_none",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "02b2c423f71f108d67f53bc7a1813292e8777bb4ee0de9f3611e727ba5898ffc",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NR13 NR16 NR17 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_leaves_a_raw_untouched_when_its_header_counts_code_files_other_than_it_lists",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "be48f0f14b9d04d20ccf5e11c83956788369b74388d1d53df333fffbbfc60870",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NR25 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_leaves_a_raw_untouched_when_its_header_counts_fewer_files_than_it_lists",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2cc130f188fe4cca7ec3a160222d7cc3362de7363fd80e26aae365af1493ba48",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NR27 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_raw.py",
+    "test_name": "trim_reads_the_file_count_from_the_header_only_never_from_a_readme_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "479e4372107c5f036972eb3fa7eea2f38fe208cb9e30de69f81eb86eca62731f",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NR31 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_repo_trim_wiring.py",
+    "test_name": "promotion_warning_for_a_gone_repo_raw_goes_to_stderr_with_nothing_on_stdout",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1af17a7ba4be8975c5d1891b822cbe23b1110040ef285363207c3c2de086bd72",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NP8 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
+      "date": "2026-11-29"
+    }
   }
 ]

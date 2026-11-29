@@ -426,6 +426,155 @@ def raw_whose_repo_line_matches_its_source_url_repo_in_another_spelling_is_accep
           (p.returncode, (p.stdout + p.stderr)[-300:], written))
 
 
+def repo_link_written_with_www_a_dot_host_case_a_colon_path_or_white_space_is_read_as_a_repo_link():
+    name = "repo_link_written_with_www_a_dot_host_case_a_colon_path_or_white_space_is_read_as_a_repo_link"
+    from _source_identity import github_repo_link
+    cases = {
+        "git@www.github.com:1234/tool.git": ("1234", "tool"),   # the ssh address with www: its colon is the path separator
+        "git@github.com.:1234/tool.git": ("1234", "tool"),      # with the host's trailing dot
+        "GIT@GITHUB.COM:1234/tool.git": ("1234", "tool"),       # in capitals
+        "www.github.com/o/r": ("o", "r"),
+        "github.com./o/r": ("o", "r"),
+        "github.com:o/r": ("o", "r"),                           # a colon in place of the first slash
+        "GitHub.com/o/r": ("o", "r"),
+        "  github.com/o/r\n": ("o", "r"),
+        "github.com:/o/r": None,                                # a colon with no port, then a double slash: no owner
+    }
+    for link, want in cases.items():
+        got = github_repo_link(link)
+        check(f"{name}: {link!r} gives {want}", got == want, got)
+
+
+def github_host_links_in_odd_forms_are_unreadable_while_other_hosts_plus_known_pages_are_not():
+    name = "github_host_links_in_odd_forms_are_unreadable_while_other_hosts_plus_known_pages_are_not"
+    from _source_identity import unreadable_github_link
+    cases = {
+        "https://www.github.com//o/r": True,
+        "https://github.com.//o/r": True,
+        "https://GitHub.com//o/r": True,
+        "https://github.com//1234/tool": True,          # a number that is no port: the first segment of the pair
+        "https://github.com:abc//x": True,              # a colon part that is no port
+        "git@github.com:1234//tool": True,              # no scheme: the number is an owner, not a port
+        "https://github.community/t5": False,           # another host that starts with the same letters
+        "https://github.com/someone?tab=a/b": False,    # a query holding a slash does not make a second segment
+        "https://github.com//ORGS/x": False,            # a reserved owner, written in capitals
+    }
+    for link, want in cases.items():
+        got = unreadable_github_link(link)
+        check(f"{name}: {link!r} gives {want}", got is want, got)
+
+
+def source_key_keeps_a_host_with_two_trailing_dots_apart_from_the_plain_host():
+    name = "source_key_keeps_a_host_with_two_trailing_dots_apart_from_the_plain_host"
+    from _source_identity import source_key
+    plain = source_key("https://github.com/o/r")
+    check(f"{name}: one trailing dot is the plain host", source_key("https://github.com./o/r") == plain, source_key("https://github.com./o/r"))
+    check(f"{name}: two trailing dots are another host", source_key("https://github.com../o/r") != plain, source_key("https://github.com../o/r"))
+
+
+def entry_filed_for_a_mixed_case_link_keeps_the_link_as_written_filing_from_the_same_repo_raw():
+    name = "entry_filed_for_a_mixed_case_link_keeps_the_link_as_written_filing_from_the_same_repo_raw"
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        vault = notebook(td)
+        write_repo_raw(vault)
+        p = file_with_link(vault, td, "https://github.com/Example/Demo")
+        entries = [f.read_text(encoding="utf-8") for f in (vault / "nb" / "wiki").rglob("*.md")]
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-400:])
+    check(f"{name}: the entry's source_url keeps the capitals of the link", any("source_url: https://github.com/Example/Demo" in e for e in entries),
+          [e[:200] for e in entries])
+
+
+def mixed_case_link_with_a_raw_of_the_same_repo_on_a_refused_route_says_the_route_is_refused():
+    name = "mixed_case_link_with_a_raw_of_the_same_repo_on_a_refused_route_says_the_route_is_refused"
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        vault = notebook(td)
+        write_repo_raw(vault)
+        p = update(vault, "--source", str(file_summary(td)), "--source-url", "https://github.com/Example/Demo", "--raw-path",
+                   "raw/repo.md", "--fetch-only")
+    check(f"{name}: exit 2", p.returncode == 2, p.returncode)
+    check(f"{name}: the message says the route is refused, not that the raw is of another repository",
+          "this route is refused even though raw/repo.md is a raw" in p.stderr and " is of " not in p.stderr, p.stderr[-400:])
+
+
+def raw_of_another_repository_is_refused_naming_what_it_is_of_the_link_plus_the_fetcher_command():
+    name = "raw_of_another_repository_is_refused_naming_what_it_is_of_the_link_plus_the_fetcher_command"
+    variants = {
+        "both lines agree": ("other/thing", "https://github.com/other/thing",
+                             "the raw raw/repo.md is of other/thing, but the link https://github.com/example/demo names example/demo."),
+        "the repo line only": ("other/thing", "https://example.org/page",
+                               "the raw raw/repo.md is of other/thing, but the link"),
+        "the lines differ": ("a/b", "https://github.com/c/d", "is of a/b (repo:) and c/d (source_url), but the link"),
+    }
+    for label, (repo, source_url, expected) in variants.items():
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            vault = notebook(td)
+            write_repo_raw(vault, repo, source_url)
+            typed = str(vault / "nb" / "raw" / "repo.md")   # typed as a full path: printed as the script resolved it
+            p = update(vault, "--source", str(file_summary(td)), "--source-url", REPO, "--raw-path", typed, "--direct",
+                       "--no-gate", "test", "--no-index", "--skip-integration")
+        check(f"{name}: {label}: exit 2 with the raw named by what it is of, as the script resolved the path",
+              p.returncode == 2 and expected in p.stderr, (p.returncode, p.stderr[-400:]))
+        check(f"{name}: {label}: the fetcher command for the link's repository follows", COMMAND in p.stderr, p.stderr[-400:])
+
+
+def good_raw_outside_the_topic_root_is_named_by_its_full_path_in_the_refusal():
+    name = "good_raw_outside_the_topic_root_is_named_by_its_full_path_in_the_refusal"
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        vault = notebook(td)
+        write_repo_raw(vault)
+        outside = td / "elsewhere" / "other-raw.md"
+        outside.parent.mkdir()
+        outside.write_text((vault / "nb" / "raw" / "repo.md").read_text(encoding="utf-8"), encoding="utf-8")
+        p = update(vault, "--source", str(file_summary(td)), "--source-url", REPO, "--raw-path", str(outside), "--fetch-only")
+        full = str(outside.resolve())
+    check(f"{name}: exit 2 naming the whole path", p.returncode == 2 and f"even though {full} is a raw" in p.stderr, (p.returncode, p.stderr[-400:]))
+
+
+def topic_root_written_with_a_dot_dot_still_names_the_raw_relative_to_it():
+    name = "topic_root_written_with_a_dot_dot_still_names_the_raw_relative_to_it"
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        vault = notebook(td)
+        write_repo_raw(vault)
+        (td / "x").mkdir()
+        p = update(td / "x" / ".." / "vault", "--source", str(file_summary(td)), "--source-url", REPO, "--raw-path", "raw/repo.md",
+                   "--fetch-only")
+    check(f"{name}: exit 2 and the raw is named by its path under the topic root",
+          p.returncode == 2 and "even though raw/repo.md is a raw" in p.stderr, (p.returncode, p.stderr[-400:]))
+
+
+def local_source_path_that_reads_like_a_scheme_less_repo_link_is_filed_not_refused():
+    name = "local_source_path_that_reads_like_a_scheme_less_repo_link_is_filed_not_refused"
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        vault = notebook(td)
+        cwd = td / "cwd"
+        local = cwd / "github.com" / "example" / "demo"
+        local.parent.mkdir(parents=True)
+        local.write_text("# Notes\n\nNotes kept in a folder that is named like a host.\n", encoding="utf-8")
+        env = dict(os.environ, HTTPS_PROXY=DEAD, HTTP_PROXY=DEAD, https_proxy=DEAD, http_proxy=DEAD, NO_PROXY="", no_proxy="",
+                   PYTHONIOENCODING="utf-8")
+        p = subprocess.run([sys.executable, str(SCRIPTS / "wiki-update.py"), "--vault", str(vault), "--topic", "nb", "--source",
+                            "github.com/example/demo", "--source-url", "https://example.org/notes", "--direct", "--no-gate", "test",
+                            "--no-index", "--skip-integration"], capture_output=True, text=True, encoding="utf-8", env=env, cwd=cwd,
+                           timeout=120)
+    check(f"{name}: exit 0, nothing refused (a --source may be a local path)", p.returncode == 0 and "Refusing" not in p.stderr,
+          (p.returncode, (p.stdout + p.stderr)[-400:]))
+
+
+def source_url_decides_the_refused_link_when_source_plus_source_url_are_both_repo_links():
+    name = "source_url_decides_the_refused_link_when_source_plus_source_url_are_both_repo_links"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        p = update(vault, "--source", "https://github.com/aa/bb", "--source-url", "https://github.com/cc/dd", "--fetch-only")
+    check(f"{name}: exit 2 and the message names the --source-url link", p.returncode == 2
+          and "https://github.com/cc/dd is a GitHub repository" in p.stderr, (p.returncode, p.stderr[-300:]))
+
+
 TESTS = (
     arxiv_refusal_prints_the_paper_link_rebuilt_not_the_source_as_typed,
     scp_link_with_an_all_digit_owner_is_refused_naming_its_canonical_command,
@@ -455,6 +604,16 @@ TESTS = (
     raw_naming_no_repo_is_refused_writing_no_entry,
     raw_whose_repo_differs_only_in_letter_case_is_accepted,
     raw_with_no_repo_line_is_taken_for_the_repo_its_source_url_names,
+    repo_link_written_with_www_a_dot_host_case_a_colon_path_or_white_space_is_read_as_a_repo_link,
+    github_host_links_in_odd_forms_are_unreadable_while_other_hosts_plus_known_pages_are_not,
+    source_key_keeps_a_host_with_two_trailing_dots_apart_from_the_plain_host,
+    entry_filed_for_a_mixed_case_link_keeps_the_link_as_written_filing_from_the_same_repo_raw,
+    mixed_case_link_with_a_raw_of_the_same_repo_on_a_refused_route_says_the_route_is_refused,
+    raw_of_another_repository_is_refused_naming_what_it_is_of_the_link_plus_the_fetcher_command,
+    good_raw_outside_the_topic_root_is_named_by_its_full_path_in_the_refusal,
+    topic_root_written_with_a_dot_dot_still_names_the_raw_relative_to_it,
+    local_source_path_that_reads_like_a_scheme_less_repo_link_is_filed_not_refused,
+    source_url_decides_the_refused_link_when_source_plus_source_url_are_both_repo_links,
 )
 
 

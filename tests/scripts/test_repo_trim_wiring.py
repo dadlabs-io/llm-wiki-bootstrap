@@ -320,6 +320,17 @@ def promotion_of_a_page_entry_whose_raw_is_gone_prints_nothing_about_a_trim():
     check(f"{name}: no line says anything about a trim: the entry is no repo entry", "trim" not in out, out[-400:])
 
 
+def promotion_warning_for_a_gone_repo_raw_goes_to_stderr_with_nothing_on_stdout():
+    name = "promotion_warning_for_a_gone_repo_raw_goes_to_stderr_with_nothing_on_stdout"
+    with tempfile.TemporaryDirectory() as td:
+        vault, raw, staged = staged_notebook(Path(td))
+        raw.unlink()
+        p = promote(Path(td), vault, "--auto", "--slug", "summary")
+    check(f"{name}: exit 0", staged.returncode == 0 and p.returncode == 0, (staged.returncode, p.returncode, (p.stdout + p.stderr)[-400:]))
+    check(f"{name}: the warning is on stderr, marked as a warning", "! summary.md: the raw was not trimmed" in p.stderr, p.stderr[-400:])
+    check(f"{name}: stdout carries no such line", "the raw was not trimmed" not in p.stdout, p.stdout[-400:])
+
+
 TESTS = (
     promotion_of_a_repo_entry_whose_raw_is_gone_still_promotes_warning_the_raw_was_not_trimmed,
     promotion_of_a_page_entry_whose_raw_is_gone_prints_nothing_about_a_trim,
@@ -334,6 +345,7 @@ TESTS = (
     staged_filing_leaves_the_raw_byte_identical_recording_keep_raw_files_in_the_sidecar,
     keep_raw_file_naming_no_section_is_refused_before_anything_is_written,
     direct_filing_of_a_non_repo_raw_prints_no_trim_line_leaving_the_raw_whole,
+    promotion_warning_for_a_gone_repo_raw_goes_to_stderr_with_nothing_on_stdout,
 )
 
 

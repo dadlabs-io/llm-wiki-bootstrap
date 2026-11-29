@@ -109,7 +109,10 @@ manual: step 16 — `--mode status` output saying installed and current, global 
 - wiki-seed/
 - INSTALL-INVENTORY.md
 - CHANGELOG.md
-- framework-docs/wiki-authoring-best-practices.md, framework-docs/wiki-frontmatter-best-practices.md, framework-docs/memory-signals-sidecar-vs-frontmatter-pattern.md, templates/CLAUDE.md.tmpl (Decision D: yes)
+- framework-docs/wiki-authoring-best-practices.md (Decision D: yes)
+- framework-docs/wiki-frontmatter-best-practices.md (Decision D: yes)
+- framework-docs/memory-signals-sidecar-vs-frontmatter-pattern.md (Decision D: yes)
+- templates/CLAUDE.md.tmpl (Decision D: yes)
 - seed/llm-wiki-readme.md.tmpl (Decision D: a sixth repeat of the raw rule, line 15 "append-only", found at step 11; scope widened out loud 2026-11-23 under Mark's "consolidate" answer)
 - .do-code-change/244-repo-ingest-code-check/
 

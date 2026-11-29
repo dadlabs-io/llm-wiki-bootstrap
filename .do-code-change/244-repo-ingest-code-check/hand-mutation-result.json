@@ -2765,5 +2765,3130 @@
   "killed_by": "repo_url_stop",
   "last_line": "70/72 passed",
   "killed": true
+ },
+ {
+  "id": "N0",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 149,
+  "change": "if cap_bytes and used + size > cap_bytes:  ->  if cap_bytes and used + size >= cap_bytes:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "129/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF1",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 68,
+  "change": "DEFAULT_MAX_CODE_KB = 300  ->  DEFAULT_MAX_CODE_KB = 299",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "140/142 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF2",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 68,
+  "change": "DEFAULT_MAX_CODE_KB = 300  ->  DEFAULT_MAX_CODE_KB = 301",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "141/142 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF3",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 69,
+  "change": "LEFT_OUT_LISTED = 100  ->  LEFT_OUT_LISTED = 99",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "126/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF4",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 69,
+  "change": "LEFT_OUT_LISTED = 100  ->  LEFT_OUT_LISTED = 101",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "128/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF5",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x01-\\x1f\\x7f-\\x9f\\u2028\\u2029]\")",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest",
+   "repo_link_forms",
+   "self_source_url",
+   "dedup_content"
+  ],
+  "killed_by": null,
+  "last_line": "15/15 passed",
+  "killed": false,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF6",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x00-\\x1e\\x7f-\\x9f\\u2028\\u2029]\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "141/142 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF7",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x80-\\x9f\\u2028\\u2029]\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "128/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF8",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9e\\u2028\\u2029]\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "128/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF9",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x84\\x86-\\x9f\\u2028\\u2029]\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "123/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF10",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\\u2029]\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "123/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF11",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\\u2028]\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "124/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF12",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x00-\\x09\\x0b-\\x1f\\x7f-\\x9f\\u2028\\u2029]\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "122/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF13",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x00-\\x08\\x0a-\\x1f\\x7f-\\x9f\\u2028\\u2029]\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "124/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF14",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x00-\\x0c\\x0e-\\x1f\\x7f-\\x9f\\u2028\\u2029]\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "124/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF15",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 72,
+  "change": "CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f-\\x9f\u2028\u2029]\")  ->  CONTROL_CHARS = re.compile(r\"[\\x00-\\x1f\\x7f\\u2028\\u2029]\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "121/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF16",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 73,
+  "change": "UNSAFE_PATH = \"control character in the path\"  ->  UNSAFE_PATH = \"unsafe path\"",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "123/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF17",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 160,
+  "change": "text = None if b\"\\0\" in data else data.decode(\"utf-8\")  ->  text = data.decode(\"utf-8\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "125/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF18",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 176,
+  "change": "(\"\\\\x%02x\" if ord(m.group()) < 0x100 else \"\\\\u%04x\")  ->  (\"\\\\x%02x\" if ord(m.group()) < 0x80 else \"\\\\u%04x\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "129/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF19",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 176,
+  "change": "(\"\\\\x%02x\" if ord(m.group()) < 0x100 else \"\\\\u%04x\")  ->  (\"\\\\x%02x\" if ord(m.group()) < 0x2100 else \"\\\\u%04x\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "128/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF20",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 176,
+  "change": "(\"\\\\x%02x\" if ord(m.group()) < 0x100 else \"\\\\u%04x\")  ->  (\"\\\\x%04x\" if ord(m.group()) < 0x100 else \"\\\\u%04x\")",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "125/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF21",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 176,
+  "change": "(\"\\\\x%02x\" if ord(m.group()) < 0x100 else \"\\\\u%04x\")  ->  (\"\\\\x%02x\" if ord(m.group()) < 0x100 else \"\\\\u%02x\")",
+  "test_files_run": [
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest",
+   "repo_link_forms",
+   "self_source_url",
+   "dedup_content"
+  ],
+  "killed_by": null,
+  "last_line": "15/15 passed",
+  "killed": false,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF23",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 184,
+  "change": "if not candidates:\n        lines.append(  ->  if candidates:\n        lines.append(",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "127/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF25",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 195,
+  "change": "- `{escape_controls(path)}` \u00b7 {size / 1024:.1f} KB  ->  - `{path}` \u00b7 {size / 1024:.1f} KB",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "120/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF26",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 211,
+  "change": "if CONTROL_CHARS.search(url.strip()):  ->  if False:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "112/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF27",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 211,
+  "change": "if CONTROL_CHARS.search(url.strip()):  ->  if CONTROL_CHARS.search(url):",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "141/142 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF28",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 212,
+  "change": "(a line break, tab or line separator would add a line to the raw's frontmatter)\",\n              file=sys.stderr)\n        return 2  ->  (a line break, tab or line separator would add a line to the raw's frontmatter)\",\n              file=sys.stderr)\n        return 1",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "116/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF29",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 221,
+  "change": "if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):  ->  if False:",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "120/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF30",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 221,
+  "change": "if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):  ->  if not GITHUB_NAME.fullmatch(name):",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "126/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF31",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 221,
+  "change": "if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):  ->  if not GITHUB_NAME.fullmatch(owner):",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "124/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF32",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 221,
+  "change": "if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):  ->  if not (GITHUB_NAME.fullmatch(owner) or GITHUB_NAME.fullmatch(name)):",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "120/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF33",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 221,
+  "change": "if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):  ->  if not (GITHUB_NAME.match(owner) and GITHUB_NAME.match(name)):",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "126/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF34",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 222,
+  "change": "(letters, digits, . _ - and not only dots)\",\n              file=sys.stderr)\n        return 2  ->  (letters, digits, . _ - and not only dots)\",\n              file=sys.stderr)\n        return 3",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "125/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF35",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 232,
+  "change": "dest = Path(td) / \"repo\"  ->  dest = Path(td) / name",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "128/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF36",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 244,
+  "change": "listed = subprocess.run([\"git\", \"ls-tree\", \"-r\", \"-l\", \"-z\", \"HEAD\"], cwd=dest, capture_output=True)  ->  listed = git(\"ls-tree\", \"-r\", \"-l\", \"-z\", \"HEAD\", cwd=dest) || {listed.stderr.decode('utf-8', 'replace').strip()[-400:]}  ->  {listed.stderr.strip()[-400:]} || listed.stdout.decode(\"utf-8\", errors=\"replace\").split  ->  listed.stdout.split",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "129/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF37",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 249,
+  "change": "listed.stdout.decode(\"utf-8\", errors=\"replace\").split  ->  listed.stdout.decode(\"utf-8\").split",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "141/142 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF38",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 257,
+  "change": "unsafe = [e for e in entries if CONTROL_CHARS.search(e[0])]\n        entries = [e for e in entries if not CONTROL_CHARS.search(e[0])]  ->  unsafe = [e for e in entries if CONTROL_CHARS.search(e[0])]",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "121/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF39",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 257,
+  "change": "unsafe = [e for e in entries if CONTROL_CHARS.search(e[0])]\n        entries = [e for e in entries if not CONTROL_CHARS.search(e[0])]  ->  unsafe = []\n        entries = [e for e in entries if not CONTROL_CHARS.search(e[0])]",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "123/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF40",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 261,
+  "change": "if prose_files([path]) or select_code([(path, size, oid)])]  ->  if True]",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "141/142 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF41",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 261,
+  "change": "if prose_files([path]) or select_code([(path, size, oid)])]  ->  if prose_files([path])]",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "128/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF42",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 261,
+  "change": "if prose_files([path]) or select_code([(path, size, oid)])]  ->  if select_code([(path, size, oid)])]",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "125/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF43",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 261,
+  "change": "if prose_files([path]) or select_code([(path, size, oid)])]  ->  if prose_files([path]) and select_code([(path, size, oid)])]",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "123/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF44",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 307,
+  "change": "size_summary(candidates, left_out + skipped)  ->  size_summary(candidates, left_out)",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "123/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF45",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 307,
+  "change": "size_summary(candidates, left_out + skipped)  ->  size_summary(candidates, skipped)",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "122/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF46",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 275,
+  "change": "max_code_kb * 1024 if max_code_kb else 0  ->  max_code_kb * 1000 if max_code_kb else 0",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "128/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF47",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 334,
+  "change": "default=DEFAULT_MAX_CODE_KB,  ->  default=DEFAULT_MAX_CODE_KB * 2,",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "141/142 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF48",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 160,
+  "change": "text = None if b\"\\0\" in data else data.decode(\"utf-8\")\n            except UnicodeDecodeError:\n                text = None  ->  text = None if b\"\\0\" in data else data.decode(\"utf-8\")\n            except UnicodeDecodeError:\n                text = \"\"",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "129/130 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NF49",
+  "file": "scripts/wiki-fetch-repo.py",
+  "line": 163,
+  "change": "if text is None:\n                left_out.append((path, size, \"binary\"))  ->  if not text:\n                left_out.append((path, size, \"binary\"))",
+  "test_files_run": [
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "140/142 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NS1",
+  "file": "scripts/_source_identity.py",
+  "line": 51,
+  "change": "GITHUB_NAME = re.compile(r\"(?!\\.+$)[A-Za-z0-9._-]+\")  ->  GITHUB_NAME = re.compile(r\"[A-Za-z0-9._-]+\")",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "78/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NS2",
+  "file": "scripts/_source_identity.py",
+  "line": 51,
+  "change": "GITHUB_NAME = re.compile(r\"(?!\\.+$)[A-Za-z0-9._-]+\")  ->  GITHUB_NAME = re.compile(r\"(?!\\.+$)[A-Za-z0-9.-]+\")",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content",
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "141/142 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NS3",
+  "file": "scripts/_source_identity.py",
+  "line": 51,
+  "change": "GITHUB_NAME = re.compile(r\"(?!\\.+$)[A-Za-z0-9._-]+\")  ->  GITHUB_NAME = re.compile(r\"(?!\\.+$)[A-Za-z0-9_-]+\")",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content",
+   "fetch_repo_code"
+  ],
+  "killed_by": "fetch_repo_code",
+  "last_line": "141/142 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NS4",
+  "file": "scripts/_source_identity.py",
+  "line": 51,
+  "change": "GITHUB_NAME = re.compile(r\"(?!\\.+$)[A-Za-z0-9._-]+\")  ->  GITHUB_NAME = re.compile(r\"(?!\\.+$)[A-Za-z0-9._]+\")",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content"
+  ],
+  "killed_by": "dedup_content",
+  "last_line": "14/15 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NS5",
+  "file": "scripts/_source_identity.py",
+  "line": 51,
+  "change": "GITHUB_NAME = re.compile(r\"(?!\\.+$)[A-Za-z0-9._-]+\")  ->  GITHUB_NAME = re.compile(r\"(?!\\.+$)[A-Za-z._-]+\")",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NS6",
+  "file": "scripts/_source_identity.py",
+  "line": 51,
+  "change": "GITHUB_NAME = re.compile(r\"(?!\\.+$)[A-Za-z0-9._-]+\")  ->  GITHUB_NAME = re.compile(r\"(?!\\.$)[A-Za-z0-9._-]+\")",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NS7",
+  "file": "scripts/_source_identity.py",
+  "line": 66,
+  "change": "host = re.sub(r\"\\.$\", \"\", re.sub(r\"^www\\.\", \"\", (parts.hostname or \"\").lower()))  ->  host = re.sub(r\"^www\\.\", \"\", (parts.hostname or \"\").lower())",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "85/86 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NS8",
+  "file": "scripts/_source_identity.py",
+  "line": 66,
+  "change": "host = re.sub(r\"\\.$\", \"\", re.sub(r\"^www\\.\", \"\", (parts.hostname or \"\").lower()))  ->  host = re.sub(r\"\\.+$\", \"\", re.sub(r\"^www\\.\", \"\", (parts.hostname or \"\").lower()))",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NS10",
+  "file": "scripts/_source_identity.py",
+  "line": 144,
+  "change": "host = re.sub(r\"\\.$\", \"\", (parts.hostname or \"\").lower())   # one trailing dot is the same host\n    host = re.sub(r\"^(?:www|m|mobile)  ->  host = (parts.hostname or \"\").lower()\n    host = re.sub(r\"^(?:www|m|mobile)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "77/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NS11",
+  "file": "scripts/_source_identity.py",
+  "line": 144,
+  "change": "host = re.sub(r\"\\.$\", \"\", (parts.hostname or \"\").lower())   # one trailing dot is the same host\n    host = re.sub(r\"^(?:www|m|mobile)  ->  host = re.sub(r\"\\.+$\", \"\", (parts.hostname or \"\").lower())\n    host = re.sub(r\"^(?:www|m|mobile)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL1",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL2",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL3",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:http|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL4",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "78/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL5",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL6",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL7",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL8",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com(?::\\d+)?[:/]\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL9",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?[:/]\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL10",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?/\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL11",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?:\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "72/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL12",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\")",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL13",
+  "file": "scripts/_source_identity.py",
+  "line": 77,
+  "change": "GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]\", re.I)  ->  GITHUB_ADDRESS_PREFIX = re.compile(r\"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d*)?[:/]\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL14",
+  "file": "scripts/_source_identity.py",
+  "line": 80,
+  "change": "GITHUB_SCP_PREFIX = re.compile(r\"^git@(?:www\\.)?github\\.com\\.?:\", re.I)  ->  GITHUB_SCP_PREFIX = re.compile(r\"^git@github\\.com\\.?:\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL15",
+  "file": "scripts/_source_identity.py",
+  "line": 80,
+  "change": "GITHUB_SCP_PREFIX = re.compile(r\"^git@(?:www\\.)?github\\.com\\.?:\", re.I)  ->  GITHUB_SCP_PREFIX = re.compile(r\"^git@(?:www\\.)?github\\.com:\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL16",
+  "file": "scripts/_source_identity.py",
+  "line": 80,
+  "change": "GITHUB_SCP_PREFIX = re.compile(r\"^git@(?:www\\.)?github\\.com\\.?:\", re.I)  ->  GITHUB_SCP_PREFIX = re.compile(r\"^git@(?:www\\.)?github\\.com\\.?:\")",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL17",
+  "file": "scripts/_source_identity.py",
+  "line": 92,
+  "change": "m = GITHUB_SCP_PREFIX.match(text) or GITHUB_ADDRESS_PREFIX.match(text)  ->  m = GITHUB_ADDRESS_PREFIX.match(text) or GITHUB_SCP_PREFIX.match(text)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL18",
+  "file": "scripts/_source_identity.py",
+  "line": 92,
+  "change": "m = GITHUB_SCP_PREFIX.match(text) or GITHUB_ADDRESS_PREFIX.match(text)  ->  m = GITHUB_ADDRESS_PREFIX.match(text)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL19",
+  "file": "scripts/_source_identity.py",
+  "line": 92,
+  "change": "m = GITHUB_SCP_PREFIX.match(text) or GITHUB_ADDRESS_PREFIX.match(text)  ->  m = GITHUB_SCP_PREFIX.match(text)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "72/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL20",
+  "file": "scripts/_source_identity.py",
+  "line": 89,
+  "change": "direct = github_repo_url(text)\n    if direct:\n        return direct  ->  ",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "78/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL21",
+  "file": "scripts/_source_identity.py",
+  "line": 94,
+  "change": "text = \"https://github.com/\" + text[m.end():]\n    return github_repo_url(text)  ->  text = \"https://github.com/\" + text[m.end():]\n    return None",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "68/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL22",
+  "file": "scripts/_source_identity.py",
+  "line": 94,
+  "change": "text = \"https://github.com/\" + text[m.end():]  ->  text = \"http://github.com/\" + text[m.end():]",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NL23",
+  "file": "scripts/_source_identity.py",
+  "line": 88,
+  "change": "text = str(url or \"\").strip()\n    direct = github_repo_url(text)  ->  text = str(url or \"\")\n    direct = github_repo_url(text)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH1",
+  "file": "scripts/_source_identity.py",
+  "line": 99,
+  "change": "GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)  ->  GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:https?:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH2",
+  "file": "scripts/_source_identity.py",
+  "line": 99,
+  "change": "GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)  ->  GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "77/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH3",
+  "file": "scripts/_source_identity.py",
+  "line": 99,
+  "change": "GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)  ->  GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?github\\.com\\.?(?=$|[/:?#])\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH4",
+  "file": "scripts/_source_identity.py",
+  "line": 99,
+  "change": "GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)  ->  GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com(?=$|[/:?#])\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH5",
+  "file": "scripts/_source_identity.py",
+  "line": 99,
+  "change": "GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)  ->  GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:])\", re.I)",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH6",
+  "file": "scripts/_source_identity.py",
+  "line": 99,
+  "change": "GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)  ->  GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/?#])\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "77/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH7",
+  "file": "scripts/_source_identity.py",
+  "line": 99,
+  "change": "GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)  ->  GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?\", re.I)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH8",
+  "file": "scripts/_source_identity.py",
+  "line": 99,
+  "change": "GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)  ->  GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\")",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH9",
+  "file": "scripts/_source_identity.py",
+  "line": 109,
+  "change": "if not m or github_repo_link(text):\n        return False  ->  if not m:\n        return False",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content"
+  ],
+  "killed_by": "dedup_content",
+  "last_line": "14/15 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH10",
+  "file": "scripts/_source_identity.py",
+  "line": 109,
+  "change": "if not m or github_repo_link(text):\n        return False  ->  if github_repo_link(text):\n        return False",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "72/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH11",
+  "file": "scripts/_source_identity.py",
+  "line": 111,
+  "change": "re.split(r\"[?#]\", text[m.end():], maxsplit=1)[0]  ->  text[m.end():]",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH12",
+  "file": "scripts/_source_identity.py",
+  "line": 111,
+  "change": "re.split(r\"[?#]\", text[m.end():], maxsplit=1)[0]  ->  re.split(r\"[?]\", text[m.end():], maxsplit=1)[0]",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content"
+  ],
+  "killed_by": "dedup_content",
+  "last_line": "14/15 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH13",
+  "file": "scripts/_source_identity.py",
+  "line": 111,
+  "change": "re.split(r\"[?#]\", text[m.end():], maxsplit=1)[0]  ->  re.split(r\"[#]\", text[m.end():], maxsplit=1)[0]",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH14",
+  "file": "scripts/_source_identity.py",
+  "line": 112,
+  "change": "segments = [s for s in re.split(r\"[/:]\", rest) if s]  ->  segments = [s for s in re.split(r\"[/]\", rest) if s]",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "77/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH15",
+  "file": "scripts/_source_identity.py",
+  "line": 112,
+  "change": "segments = [s for s in re.split(r\"[/:]\", rest) if s]  ->  segments = re.split(r\"[/:]\", rest)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "70/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH16",
+  "file": "scripts/_source_identity.py",
+  "line": 113,
+  "change": "if m.group(\"scheme\") and rest.startswith(\":\") and segments and segments[0].isdigit():\n        segments = segments[1:]  ->  if False:\n        segments = segments[1:]",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH17",
+  "file": "scripts/_source_identity.py",
+  "line": 113,
+  "change": "if m.group(\"scheme\") and rest.startswith(\":\") and segments and segments[0].isdigit():  ->  if rest.startswith(\":\") and segments and segments[0].isdigit():",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH18",
+  "file": "scripts/_source_identity.py",
+  "line": 113,
+  "change": "if m.group(\"scheme\") and rest.startswith(\":\") and segments and segments[0].isdigit():  ->  if m.group(\"scheme\") and segments and segments[0].isdigit():",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH19",
+  "file": "scripts/_source_identity.py",
+  "line": 113,
+  "change": "if m.group(\"scheme\") and rest.startswith(\":\") and segments and segments[0].isdigit():  ->  if m.group(\"scheme\") and rest.startswith(\":\") and segments:",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH20",
+  "file": "scripts/_source_identity.py",
+  "line": 115,
+  "change": "return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS  ->  return len(segments) >= 2 and segments[0].lower() not in NOT_REPO_OWNERS",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH21",
+  "file": "scripts/_source_identity.py",
+  "line": 115,
+  "change": "return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS  ->  return len(segments) <= 2 and segments[0].lower() not in NOT_REPO_OWNERS",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH22",
+  "file": "scripts/_source_identity.py",
+  "line": 115,
+  "change": "return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS  ->  return len(segments) == 2",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH23",
+  "file": "scripts/_source_identity.py",
+  "line": 115,
+  "change": "return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS  ->  return len(segments) == 2 and segments[0] not in NOT_REPO_OWNERS",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NH24",
+  "file": "scripts/_source_identity.py",
+  "line": 115,
+  "change": "return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS  ->  return len(segments) == 2 and segments[0].lower() in NOT_REPO_OWNERS",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "70/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR1",
+  "file": "scripts/_repo_raw.py",
+  "line": 36,
+  "change": "if not p.is_file():\n        return None\n    fm, body  ->  fm, body",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "84/86 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR2",
+  "file": "scripts/_repo_raw.py",
+  "line": 39,
+  "change": "if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):  ->  if (str(fm.get(\"type\") or \"\").strip() != \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "9/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR3",
+  "file": "scripts/_repo_raw.py",
+  "line": 39,
+  "change": "if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):  ->  if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\"\n            and re.search(r\"^## Size summary$\", body, re.M)):",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "85/86 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR4",
+  "file": "scripts/_repo_raw.py",
+  "line": 39,
+  "change": "if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):  ->  if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n           ):",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "85/86 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR5",
+  "file": "scripts/_repo_raw.py",
+  "line": 39,
+  "change": "if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):  ->  if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"## Size summary\", body)):",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "59/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR7",
+  "file": "scripts/_repo_raw.py",
+  "line": 39,
+  "change": "if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):  ->  if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary\", body, re.M)):",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "60/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR8",
+  "file": "scripts/_repo_raw.py",
+  "line": 39,
+  "change": "if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):  ->  if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\")\n            and re.search(r\"^## Size summary$\", body, re.M)):",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "60/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR9",
+  "file": "scripts/_repo_raw.py",
+  "line": 39,
+  "change": "if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):  ->  if (str(fm.get(\"type\") or \"\") == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "60/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR10",
+  "file": "scripts/_repo_raw.py",
+  "line": 39,
+  "change": "if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):  ->  if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and fm.get(\"commit\") is not None\n            and re.search(r\"^## Size summary$\", body, re.M)):",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "59/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR11",
+  "file": "scripts/_repo_raw.py",
+  "line": 59,
+  "change": "if self.repo and self.linked and self.repo != self.linked:\n            return None  ->  if self.repo and self.linked and self.repo == self.linked:\n            return None",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "42/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR12",
+  "file": "scripts/_repo_raw.py",
+  "line": 59,
+  "change": "if self.repo and self.linked and self.repo != self.linked:  ->  if self.repo or self.linked and self.repo != self.linked:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "43/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR13",
+  "file": "scripts/_repo_raw.py",
+  "line": 59,
+  "change": "if self.repo and self.linked and self.repo != self.linked:  ->  if self.repo and self.repo != self.linked:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "60/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR14",
+  "file": "scripts/_repo_raw.py",
+  "line": 59,
+  "change": "if self.repo and self.linked and self.repo != self.linked:  ->  if self.linked and self.repo != self.linked:",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "80/86 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR15",
+  "file": "scripts/_repo_raw.py",
+  "line": 61,
+  "change": "return self.repo or self.linked or None  ->  return self.repo or None",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "80/86 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR16",
+  "file": "scripts/_repo_raw.py",
+  "line": 61,
+  "change": "return self.repo or self.linked or None  ->  return self.linked or None",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "60/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR17",
+  "file": "scripts/_repo_raw.py",
+  "line": 61,
+  "change": "return self.repo or self.linked or None  ->  return self.repo or self.linked",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "59/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR18",
+  "file": "scripts/_repo_raw.py",
+  "line": 67,
+  "change": "fm = _fetcher_frontmatter(path)\n    if fm is None:\n        return None\n    link  ->  fm = _fetcher_frontmatter(path) or {}\n    link",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "43/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR19",
+  "file": "scripts/_repo_raw.py",
+  "line": 70,
+  "change": "github_repo_link(fm.get(\"source_url\"))\n    return RawRepo(  ->  github_repo_url(fm.get(\"source_url\"))\n    return RawRepo(",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "41/42 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR20",
+  "file": "scripts/_repo_raw.py",
+  "line": 71,
+  "change": "RawRepo(str(fm.get(\"repo\") or \"\").strip().lower(),  ->  RawRepo(str(fm.get(\"repo\") or \"\").strip(),",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest",
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR21",
+  "file": "scripts/_repo_raw.py",
+  "line": 71,
+  "change": "\"/\".join(link).lower() if link else \"\")  ->  \"/\".join(link) if link else \"\")",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "43/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR22",
+  "file": "scripts/_repo_raw.py",
+  "line": 71,
+  "change": "RawRepo(str(fm.get(\"repo\") or \"\").strip().lower(),  ->  RawRepo(str(fm.get(\"repo\") or \"\").lower(),",
+  "test_files_run": [
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest",
+   "repo_link_forms",
+   "self_source_url",
+   "dedup_content"
+  ],
+  "killed_by": "dedup_content",
+  "last_line": "14/15 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR23",
+  "file": "scripts/_repo_raw.py",
+  "line": 71,
+  "change": "RawRepo(str(fm.get(\"repo\") or \"\").strip().lower(), \"/\".join(link).lower() if link else \"\")  ->  RawRepo(\"/\".join(link).lower() if link else \"\", str(fm.get(\"repo\") or \"\").strip().lower())",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "43/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR24",
+  "file": "scripts/_repo_raw.py",
+  "line": 99,
+  "change": "for label, kind in ((\"Files\", \"File\"), (\"Code\", \"Code\")):  ->  for label, kind in ((\"Code\", \"Code\"),):",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "43/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR25",
+  "file": "scripts/_repo_raw.py",
+  "line": 99,
+  "change": "for label, kind in ((\"Files\", \"File\"), (\"Code\", \"Code\")):  ->  for label, kind in ((\"Files\", \"File\"),):",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "60/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR26",
+  "file": "scripts/_repo_raw.py",
+  "line": 102,
+  "change": "if counted and int(counted.group(1)) != have:  ->  if False:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "43/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR27",
+  "file": "scripts/_repo_raw.py",
+  "line": 102,
+  "change": "if counted and int(counted.group(1)) != have:  ->  if counted and int(counted.group(1)) > have:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "60/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR28",
+  "file": "scripts/_repo_raw.py",
+  "line": 102,
+  "change": "if counted and int(counted.group(1)) != have:  ->  if counted and int(counted.group(1)) < have:",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "43/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR29",
+  "file": "scripts/_repo_raw.py",
+  "line": 101,
+  "change": "have = sum(1 for k, _p in listed if k == kind)  ->  have = len(listed)",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "19/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR30",
+  "file": "scripts/_repo_raw.py",
+  "line": 101,
+  "change": "have = sum(1 for k, _p in listed if k == kind)  ->  have = sum(1 for k, _p in listed if k != kind)",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "21/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR31",
+  "file": "scripts/_repo_raw.py",
+  "line": 100,
+  "change": "counted = re.search(rf\"\\*\\*{label}\\*\\*: (\\d+)\", head)  ->  counted = re.search(rf\"\\*\\*{label}\\*\\*: (\\d+)\", body)",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "60/61 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR32",
+  "file": "scripts/_repo_raw.py",
+  "line": 100,
+  "change": "counted = re.search(rf\"\\*\\*{label}\\*\\*: (\\d+)\", head)  ->  counted = re.search(rf\"{label}: (\\d+)\", head)",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "43/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR33",
+  "file": "scripts/_repo_raw.py",
+  "line": 143,
+  "change": "if not is_github_repo_raw(raw):\n        print(  ->  if False:\n        print(",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "42/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NR34",
+  "file": "scripts/_repo_raw.py",
+  "line": 144,
+  "change": "raw not trimmed: {raw.name} is not a type: github-repo raw the repo fetcher made (type, commit and size summary)  ->  raw not trimmed: {raw.name} is no repo raw",
+  "test_files_run": [
+   "repo_raw"
+  ],
+  "killed_by": "repo_raw",
+  "last_line": "42/44 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU1",
+  "file": "scripts/wiki-update.py",
+  "line": 940,
+  "change": "if not all(GITHUB_NAME.fullmatch(part) for part in owner_repo):  ->  if False:",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "75/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU2",
+  "file": "scripts/wiki-update.py",
+  "line": 940,
+  "change": "if not all(GITHUB_NAME.fullmatch(part) for part in owner_repo):  ->  if not any(GITHUB_NAME.fullmatch(part) for part in owner_repo):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "75/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU3",
+  "file": "scripts/wiki-update.py",
+  "line": 940,
+  "change": "if not all(GITHUB_NAME.fullmatch(part) for part in owner_repo):  ->  if not GITHUB_NAME.fullmatch(owner_repo[0]):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "77/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU4",
+  "file": "scripts/wiki-update.py",
+  "line": 940,
+  "change": "if not all(GITHUB_NAME.fullmatch(part) for part in owner_repo):  ->  if not GITHUB_NAME.fullmatch(owner_repo[1]):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU5",
+  "file": "scripts/wiki-update.py",
+  "line": 945,
+  "change": "shown = f\"https://github.com/{owner_repo[0]}/{owner_repo[1]}\"  ->  shown = url",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "67/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU6",
+  "file": "scripts/wiki-update.py",
+  "line": 945,
+  "change": "shown = f\"https://github.com/{owner_repo[0]}/{owner_repo[1]}\"  ->  shown = f\"https://github.com/{owner_repo[1]}/{owner_repo[0]}\"",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "69/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU7",
+  "file": "scripts/wiki-update.py",
+  "line": 946,
+  "change": "given = Path(resolve_topic_path(topic_root, raw_path)) if raw_path and topic_root is not None else None  ->  given = Path(resolve_topic_path(topic_root, raw_path)) if raw_path else None",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content"
+  ],
+  "killed_by": "dedup_content",
+  "last_line": "14/15 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU8",
+  "file": "scripts/wiki-update.py",
+  "line": 946,
+  "change": "given = Path(resolve_topic_path(topic_root, raw_path)) if raw_path and topic_root is not None else None  ->  given = Path(raw_path) if raw_path and topic_root is not None else None",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "76/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU9",
+  "file": "scripts/wiki-update.py",
+  "line": 947,
+  "change": "command = f\"  wiki-fetch-repo.py --topic {topic} --url {shown} --ingested-by <who>\"  ->  command = f\"  wiki-fetch-repo.py --topic {topic} --url {url} --ingested-by <who>\"",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "67/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU10",
+  "file": "scripts/wiki-update.py",
+  "line": 948,
+  "change": "if given is not None and not given.is_file():  ->  if given is not None and given.is_file():",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "76/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU11",
+  "file": "scripts/wiki-update.py",
+  "line": 953,
+  "change": "if given is not None and raw is not None:  ->  if given is not None:",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop"
+  ],
+  "killed_by": "repo_url_stop",
+  "last_line": "78/86 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU12",
+  "file": "scripts/wiki-update.py",
+  "line": 953,
+  "change": "if given is not None and raw is not None:  ->  if raw is not None:",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU13",
+  "file": "scripts/wiki-update.py",
+  "line": 956,
+  "change": "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)  ->  str(resolved)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU14",
+  "file": "scripts/wiki-update.py",
+  "line": 956,
+  "change": "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)  ->  resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(given)",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU15",
+  "file": "scripts/wiki-update.py",
+  "line": 956,
+  "change": "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)  ->  str(given)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU16",
+  "file": "scripts/wiki-update.py",
+  "line": 956,
+  "change": "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)  ->  resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else resolved.name",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU17",
+  "file": "scripts/wiki-update.py",
+  "line": 955,
+  "change": "resolved, root = given.resolve(), Path(topic_root).resolve()  ->  resolved, root = given, Path(topic_root)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU18",
+  "file": "scripts/wiki-update.py",
+  "line": 957,
+  "change": "if raw.agreed != \"/\".join(owner_repo).lower():\n            if raw.repo  ->  if raw.agreed == \"/\".join(owner_repo).lower():\n            if raw.repo",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "76/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU19",
+  "file": "scripts/wiki-update.py",
+  "line": 957,
+  "change": "if raw.agreed != \"/\".join(owner_repo).lower():\n            if raw.repo  ->  if raw.agreed != \"/\".join(owner_repo):\n            if raw.repo",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU20",
+  "file": "scripts/wiki-update.py",
+  "line": 958,
+  "change": "if raw.repo and raw.linked and raw.repo != raw.linked:\n                of =  ->  if False:\n                of =",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU21",
+  "file": "scripts/wiki-update.py",
+  "line": 958,
+  "change": "if raw.repo and raw.linked and raw.repo != raw.linked:\n                of =  ->  if raw.repo != raw.linked:\n                of =",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU22",
+  "file": "scripts/wiki-update.py",
+  "line": 958,
+  "change": "if raw.repo and raw.linked and raw.repo != raw.linked:\n                of =  ->  if raw.repo and raw.linked:\n                of =",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU23",
+  "file": "scripts/wiki-update.py",
+  "line": 961,
+  "change": "of = raw.agreed or \"no repository\"  ->  of = raw.agreed or \"\"",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU24",
+  "file": "scripts/wiki-update.py",
+  "line": 961,
+  "change": "of = raw.agreed or \"no repository\"  ->  of = raw.repo or raw.linked or \"no repository\"",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "fetch_only_reuse",
+   "completeness",
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest"
+  ],
+  "killed_by": null,
+  "last_line": "21/21 passed",
+  "killed": false,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU25",
+  "file": "scripts/wiki-update.py",
+  "line": 959,
+  "change": "of = f\"{raw.repo} (repo:) and {raw.linked} (source_url)\"  ->  of = f\"{raw.linked} (repo:) and {raw.repo} (source_url)\"",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU26",
+  "file": "scripts/wiki-update.py",
+  "line": 963,
+  "change": "A raw is filed only for its own repository. If the link's repository is \"\n                    f\"not fetched yet, run:\\n{command}\")  ->  A raw is filed only for its own repository.\")",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "112/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU27",
+  "file": "scripts/wiki-update.py",
+  "line": 967,
+  "change": "and --raw-path {shown_raw}, with no --fetch-only  ->  and --raw-path {raw_path}, with no --fetch-only",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU28",
+  "file": "scripts/wiki-update.py",
+  "line": 965,
+  "change": "{shown} is a GitHub repository, and this route is refused even though {shown_raw} is a raw  ->  {shown} is a GitHub repository, and this route is refused even though {raw_path} is a raw",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU29",
+  "file": "scripts/wiki-update.py",
+  "line": 962,
+  "change": "Refusing: the raw {shown_raw} is of {of}, but the link {shown} names \"\n                    f\"{owner_repo[0]}/{owner_repo[1]}.  ->  Refusing: the raw {raw_path} is of {of}, but the link {shown} names \"\n                    f\"{owner_repo[0]}/{owner_repo[1]}.",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "113/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU30",
+  "file": "scripts/wiki-update.py",
+  "line": 994,
+  "change": "repo_link = next((u for u, is_repo in ((source_url_override, github_repo_link), (source, github_repo_url)) if is_repo(u)), None)  ->  repo_link = next((u for u, is_repo in ((source_url_override, github_repo_url), (source, github_repo_url)) if is_repo(u)), None)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "71/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU31",
+  "file": "scripts/wiki-update.py",
+  "line": 994,
+  "change": "repo_link = next((u for u, is_repo in ((source_url_override, github_repo_link), (source, github_repo_url)) if is_repo(u)), None)  ->  repo_link = next((u for u, is_repo in ((source_url_override, github_repo_link), (source, github_repo_link)) if is_repo(u)), None)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU32",
+  "file": "scripts/wiki-update.py",
+  "line": 994,
+  "change": "repo_link = next((u for u, is_repo in ((source_url_override, github_repo_link), (source, github_repo_url)) if is_repo(u)), None)  ->  repo_link = next((u for u, is_repo in ((source, github_repo_url), (source_url_override, github_repo_link)) if is_repo(u)), None)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU33",
+  "file": "scripts/wiki-update.py",
+  "line": 994,
+  "change": "repo_link = next((u for u, is_repo in ((source_url_override, github_repo_link), (source, github_repo_url)) if is_repo(u)), None)  ->  repo_link = next((u for u, is_repo in ((source_url_override, github_repo_link),) if is_repo(u)), None)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU34",
+  "file": "scripts/wiki-update.py",
+  "line": 994,
+  "change": "repo_link = next((u for u, is_repo in ((source_url_override, github_repo_link), (source, github_repo_url)) if is_repo(u)), None)  ->  repo_link = next((u for u, is_repo in ((source, github_repo_url),) if is_repo(u)), None)",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "44/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU36",
+  "file": "scripts/wiki-update.py",
+  "line": 997,
+  "change": "raw_of_repo = raw_repo(resolve_topic_path(topic_root, raw_path_override)) if raw_path_override else None  ->  raw_of_repo = raw_repo(raw_path_override) if raw_path_override else None",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "63/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU37",
+  "file": "scripts/wiki-update.py",
+  "line": 999,
+  "change": "or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):  ->  or (raw_of_repo.agreed if raw_of_repo else None) != link_repo):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "113/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU38",
+  "file": "scripts/wiki-update.py",
+  "line": 999,
+  "change": "or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):  ->  or (raw_of_repo.agreed if raw_of_repo else None) == link_repo.lower()):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "62/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU39",
+  "file": "scripts/wiki-update.py",
+  "line": 999,
+  "change": "or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):  ->  or False):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "75/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU40",
+  "file": "scripts/wiki-update.py",
+  "line": 999,
+  "change": "or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):  ->  or (raw_of_repo is None)):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "75/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU41",
+  "file": "scripts/wiki-update.py",
+  "line": 999,
+  "change": "or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):  ->  or (raw_of_repo.repo if raw_of_repo else None) != link_repo.lower()):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU42",
+  "file": "scripts/wiki-update.py",
+  "line": 999,
+  "change": "or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):  ->  or (raw_of_repo.linked if raw_of_repo else None) != link_repo.lower()):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "80/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU43",
+  "file": "scripts/wiki-update.py",
+  "line": 1003,
+  "change": "source_url_override = f\"https://github.com/{link_repo}\"  ->  ",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "77/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU44",
+  "file": "scripts/wiki-update.py",
+  "line": 1003,
+  "change": "source_url_override = f\"https://github.com/{link_repo}\"  ->  source_url_override = repo_link",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "77/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU45",
+  "file": "scripts/wiki-update.py",
+  "line": 1003,
+  "change": "source_url_override = f\"https://github.com/{link_repo}\"  ->  source_url_override = f\"https://github.com/{link_repo}\".lower()",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "114/115 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU46",
+  "file": "scripts/wiki-update.py",
+  "line": 1004,
+  "change": "elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):  ->  elif False:",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "71/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU47",
+  "file": "scripts/wiki-update.py",
+  "line": 1004,
+  "change": "elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):  ->  elif any(unreadable_github_link(u) for u in (source_url_override,)):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU48",
+  "file": "scripts/wiki-update.py",
+  "line": 1004,
+  "change": "elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):  ->  elif any(unreadable_github_link(u) for u in (source,)):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "73/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU49",
+  "file": "scripts/wiki-update.py",
+  "line": 1004,
+  "change": "elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):  ->  elif any(unreadable_github_link(u) for u in (source_url_override, source)):",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content"
+  ],
+  "killed_by": "dedup_content",
+  "last_line": "14/15 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU50",
+  "file": "scripts/wiki-update.py",
+  "line": 1004,
+  "change": "elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):  ->  elif all(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU51",
+  "file": "scripts/wiki-update.py",
+  "line": 1008,
+  "change": "Give the repository's own https://github.com/<owner>/<name> link, or the page's own https link.\", file=sys.stderr)\n        return 2  ->  Give the repository's own https://github.com/<owner>/<name> link, or the page's own https link.\", file=sys.stderr)\n        return 1",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "76/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU52",
+  "file": "scripts/wiki-update.py",
+  "line": 1058,
+  "change": "if is_url and not skip_raw_copy and (paper := arxiv_pdf_url(source)):  ->  if is_url and not skip_raw_copy and arxiv_pdf_url(source) and (paper := source):",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "77/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU53",
+  "file": "scripts/wiki-update.py",
+  "line": 1060,
+  "change": "f\"Refusing to fetch: {paper} is an arXiv paper;  ->  f\"Refusing to fetch: {source} is an arXiv paper;",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "79/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU54",
+  "file": "scripts/wiki-update.py",
+  "line": 1061,
+  "change": "--source {paper} --ingested-by <who>  ->  --source {source} --ingested-by <who>",
+  "test_files_run": [
+   "repo_link_forms"
+  ],
+  "killed_by": "repo_link_forms",
+  "last_line": "77/81 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU55",
+  "file": "scripts/wiki-update.py",
+  "line": 924,
+  "change": "if not is_github_repo_raw(raw_path):\n        return\n    try:\n        got = trim_repo_raw(Path(raw_path)  ->  try:\n        got = trim_repo_raw(Path(raw_path)",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "28/29 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NU56",
+  "file": "scripts/wiki-update.py",
+  "line": 924,
+  "change": "if not is_github_repo_raw(raw_path):\n        return\n    try:\n        got = trim_repo_raw(Path(raw_path)  ->  if is_github_repo_raw(raw_path):\n        return\n    try:\n        got = trim_repo_raw(Path(raw_path)",
+  "test_files_run": [
+   "repo_link_forms",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "self_source_url",
+   "dedup_content",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "25/29 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NP1",
+  "file": "scripts/wiki-promote.py",
+  "line": 501,
+  "change": "if not raw.is_file():\n            if github_repo_link(split_frontmatter(text)[0].get(\"source_url\")):\n                _warn(  ->  if not raw.is_file():\n            if False:\n                _warn(",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "28/29 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NP2",
+  "file": "scripts/wiki-promote.py",
+  "line": 501,
+  "change": "if not raw.is_file():\n            if github_repo_link(split_frontmatter(text)[0].get(\"source_url\")):\n                _warn(  ->  if not raw.is_file():\n            if True:\n                _warn(",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "28/29 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NP3",
+  "file": "scripts/wiki-promote.py",
+  "line": 502,
+  "change": "split_frontmatter(text)[0].get(\"source_url\")):\n                _warn(  ->  split_frontmatter(text)[0].get(\"source\")):\n                _warn(",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "28/29 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NP4",
+  "file": "scripts/wiki-promote.py",
+  "line": 502,
+  "change": "if github_repo_link(split_frontmatter(text)[0].get(\"source_url\")):  ->  if github_repo_url(split_frontmatter(text)[0].get(\"source_url\")):",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "25/29 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NP5",
+  "file": "scripts/wiki-promote.py",
+  "line": 503,
+  "change": "_warn(f\"{entry.name}: the raw was not trimmed ({raw} not found)\")\n            return\n        if not is_github_repo_raw(raw):  ->  _warn(f\"{entry.name}: the raw was not trimmed ({raw} not found)\")\n        if not is_github_repo_raw(raw):",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring",
+   "repo_url_stop",
+   "source_identity",
+   "arxiv_abs",
+   "fetch_only_reuse",
+   "completeness",
+   "quote_pieces",
+   "quote_check",
+   "install_manifest",
+   "repo_link_forms",
+   "self_source_url",
+   "dedup_content"
+  ],
+  "killed_by": null,
+  "last_line": "15/15 passed",
+  "killed": false,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NP6",
+  "file": "scripts/wiki-promote.py",
+  "line": 505,
+  "change": "if not is_github_repo_raw(raw):\n            return\n        got = trim_repo_raw  ->  got = trim_repo_raw",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "28/29 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NP7",
+  "file": "scripts/wiki-promote.py",
+  "line": 505,
+  "change": "if not is_github_repo_raw(raw):\n            return\n        got = trim_repo_raw  ->  if is_github_repo_raw(raw):\n            return\n        got = trim_repo_raw",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "26/29 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
+ },
+ {
+  "id": "NP8",
+  "file": "scripts/wiki-promote.py",
+  "line": 503,
+  "change": "_warn(f\"{entry.name}: the raw was not trimmed ({raw} not found)\")  ->  _info(f\"{entry.name}: the raw was not trimmed ({raw} not found)\")",
+  "test_files_run": [
+   "unsure_hold",
+   "checker_hold",
+   "promote_setting",
+   "fetch_repo_code",
+   "fetch_repo",
+   "fetch_repo_rubric",
+   "repo_raw",
+   "repo_trim_wiring"
+  ],
+  "killed_by": "repo_trim_wiring",
+  "last_line": "30/32 passed",
+  "killed": true,
+  "run": 4,
+  "pass": "fix rounds 9, 11, 12, 13"
  }
 ]

@@ -24,8 +24,9 @@ GROUPS = {
     "unsure": ["unsure_hold", "checker_hold", "promote_setting"],
     "quote": ["quote_pieces", "quote_check"],
     "misc": ["install_manifest"],
+    "links": ["repo_link_forms", "repo_url_stop", "source_identity", "arxiv_abs", "self_source_url", "dedup_content"],
 }
-ALL = [f for g in GROUPS.values() for f in g]
+ALL = list(dict.fromkeys(f for g in GROUPS.values() for f in g))
 
 F, S, R, E, U, P, T = ("wiki-fetch-repo.py", "_source_identity.py", "_repo_raw.py", "_entry_checks.py",
                        "wiki-update.py", "wiki-promote.py", "_tier_rubric.py")
@@ -315,6 +316,248 @@ m("T5", "fetch", T, "    print(text)\n", "")
 m("T6", "fetch", T, 'places = [toolset_location()[0] / TOOLSET_FRAMEWORK_DOCS / SPEC_NAME,\n              Path(__file__).resolve().parent.parent / "framework-docs" / SPEC_NAME]',
   'places = [Path(__file__).resolve().parent.parent / "framework-docs" / SPEC_NAME,\n              toolset_location()[0] / TOOLSET_FRAMEWORK_DOCS / SPEC_NAME]')
 
+
+
+
+# Second pass (2026-11-29, verify coverage row 15): fix rounds 9, 11, 12 and 13 changed these script lines; ids start with N.
+# Round 10 and the prose-only round 14 changed comments and docstrings only, so they get no mutant.
+CC = r'CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f-\x9f' + "\u2028\u2029" + r']")'
+
+
+def cc(new_class):
+    return (CC, 'CONTROL_CHARS = re.compile(r"[' + new_class + ']")')
+
+
+# canary: an unchanged line, must be killed
+m("N0", "fetch", F, "if cap_bytes and used + size > cap_bytes:", "if cap_bytes and used + size >= cap_bytes:")
+
+# ---------------- wiki-fetch-repo.py (rounds 9, 11, 12, 13)
+m("NF1", "fetch", F, "DEFAULT_MAX_CODE_KB = 300 ", "DEFAULT_MAX_CODE_KB = 299 ")
+m("NF2", "fetch", F, "DEFAULT_MAX_CODE_KB = 300 ", "DEFAULT_MAX_CODE_KB = 301 ")
+m("NF3", "fetch", F, "LEFT_OUT_LISTED = 100 ", "LEFT_OUT_LISTED = 99 ")
+m("NF4", "fetch", F, "LEFT_OUT_LISTED = 100 ", "LEFT_OUT_LISTED = 101 ")
+m("NF5", "fetch", F, *cc(r"\x01-\x1f\x7f-\x9f\u2028\u2029"))      # NUL not a control character
+m("NF6", "fetch", F, *cc(r"\x00-\x1e\x7f-\x9f\u2028\u2029"))      # US (0x1f) not one
+m("NF7", "fetch", F, *cc(r"\x00-\x1f\x80-\x9f\u2028\u2029"))      # DEL not one
+m("NF8", "fetch", F, *cc(r"\x00-\x1f\x7f-\x9e\u2028\u2029"))      # U+009F not one
+m("NF9", "fetch", F, *cc(r"\x00-\x1f\x7f-\x84\x86-\x9f\u2028\u2029"))  # NEL (U+0085) not one
+m("NF10", "fetch", F, *cc(r"\x00-\x1f\x7f-\x9f\u2029"))           # U+2028 not one
+m("NF11", "fetch", F, *cc(r"\x00-\x1f\x7f-\x9f\u2028"))           # U+2029 not one
+m("NF12", "fetch", F, *cc(r"\x00-\x09\x0b-\x1f\x7f-\x9f\u2028\u2029"))  # LF not one
+m("NF13", "fetch", F, *cc(r"\x00-\x08\x0a-\x1f\x7f-\x9f\u2028\u2029"))  # tab not one
+m("NF14", "fetch", F, *cc(r"\x00-\x0c\x0e-\x1f\x7f-\x9f\u2028\u2029"))  # CR not one
+m("NF15", "fetch", F, *cc(r"\x00-\x1f\x7f\u2028\u2029"))           # C1 range gone
+m("NF16", "fetch", F, 'UNSAFE_PATH = "control character in the path"', 'UNSAFE_PATH = "unsafe path"')
+m("NF17", "fetch", F, 'text = None if b"\\0" in data else data.decode("utf-8")', 'text = data.decode("utf-8")')
+m("NF18", "fetch", F, '("\\\\x%02x" if ord(m.group()) < 0x100 else "\\\\u%04x")', '("\\\\x%02x" if ord(m.group()) < 0x80 else "\\\\u%04x")')
+m("NF19", "fetch", F, '("\\\\x%02x" if ord(m.group()) < 0x100 else "\\\\u%04x")', '("\\\\x%02x" if ord(m.group()) < 0x2100 else "\\\\u%04x")')
+m("NF20", "fetch", F, '("\\\\x%02x" if ord(m.group()) < 0x100 else "\\\\u%04x")', '("\\\\x%04x" if ord(m.group()) < 0x100 else "\\\\u%04x")')
+m("NF21", "fetch", F, '("\\\\x%02x" if ord(m.group()) < 0x100 else "\\\\u%04x")', '("\\\\x%02x" if ord(m.group()) < 0x100 else "\\\\u%02x")')
+m("NF23", "fetch", F, "    if not candidates:\n        lines.append(", "    if candidates:\n        lines.append(")
+m("NF25", "fetch", F, "- `{escape_controls(path)}` · {size / 1024:.1f} KB", "- `{path}` · {size / 1024:.1f} KB")
+m("NF26", "fetch", F, "    if CONTROL_CHARS.search(url.strip()):", "    if False:")
+m("NF27", "fetch", F, "    if CONTROL_CHARS.search(url.strip()):", "    if CONTROL_CHARS.search(url):")
+m("NF28", "fetch", F, "(a line break, tab or line separator would add a line to the raw's frontmatter)\",\n              file=sys.stderr)\n        return 2",
+  "(a line break, tab or line separator would add a line to the raw's frontmatter)\",\n              file=sys.stderr)\n        return 1")
+m("NF29", "fetch", F, "if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):", "if False:")
+m("NF30", "fetch", F, "if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):", "if not GITHUB_NAME.fullmatch(name):")
+m("NF31", "fetch", F, "if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):", "if not GITHUB_NAME.fullmatch(owner):")
+m("NF32", "fetch", F, "if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):", "if not (GITHUB_NAME.fullmatch(owner) or GITHUB_NAME.fullmatch(name)):")
+m("NF33", "fetch", F, "if not (GITHUB_NAME.fullmatch(owner) and GITHUB_NAME.fullmatch(name)):", "if not (GITHUB_NAME.match(owner) and GITHUB_NAME.match(name)):")
+m("NF34", "fetch", F, "(letters, digits, . _ - and not only dots)\",\n              file=sys.stderr)\n        return 2",
+  "(letters, digits, . _ - and not only dots)\",\n              file=sys.stderr)\n        return 3")
+m("NF35", "fetch", F, 'dest = Path(td) / "repo"', "dest = Path(td) / name")
+m("NF36", "fetch", F, [("        listed = subprocess.run([\"git\", \"ls-tree\", \"-r\", \"-l\", \"-z\", \"HEAD\"], cwd=dest, capture_output=True)",
+                         "        listed = git(\"ls-tree\", \"-r\", \"-l\", \"-z\", \"HEAD\", cwd=dest)"),
+                        ("{listed.stderr.decode('utf-8', 'replace').strip()[-400:]}", "{listed.stderr.strip()[-400:]}"),
+                        ("listed.stdout.decode(\"utf-8\", errors=\"replace\").split", "listed.stdout.split")])  # text-mode ls-tree
+m("NF37", "fetch", F, "listed.stdout.decode(\"utf-8\", errors=\"replace\").split", "listed.stdout.decode(\"utf-8\").split")
+m("NF38", "fetch", F, "        unsafe = [e for e in entries if CONTROL_CHARS.search(e[0])]\n        entries = [e for e in entries if not CONTROL_CHARS.search(e[0])]\n",
+  "        unsafe = [e for e in entries if CONTROL_CHARS.search(e[0])]\n")
+m("NF39", "fetch", F, "        unsafe = [e for e in entries if CONTROL_CHARS.search(e[0])]\n        entries = [e for e in entries if not CONTROL_CHARS.search(e[0])]\n",
+  "        unsafe = []\n        entries = [e for e in entries if not CONTROL_CHARS.search(e[0])]\n")
+m("NF40", "fetch", F, "if prose_files([path]) or select_code([(path, size, oid)])]", "if True]")
+m("NF41", "fetch", F, "if prose_files([path]) or select_code([(path, size, oid)])]", "if prose_files([path])]")
+m("NF42", "fetch", F, "if prose_files([path]) or select_code([(path, size, oid)])]", "if select_code([(path, size, oid)])]")
+m("NF43", "fetch", F, "if prose_files([path]) or select_code([(path, size, oid)])]", "if prose_files([path]) and select_code([(path, size, oid)])]")
+m("NF44", "fetch", F, "size_summary(candidates, left_out + skipped)", "size_summary(candidates, left_out)")
+m("NF45", "fetch", F, "size_summary(candidates, left_out + skipped)", "size_summary(candidates, skipped)")
+m("NF46", "fetch", F, "max_code_kb * 1024 if max_code_kb else 0", "max_code_kb * 1000 if max_code_kb else 0")
+m("NF47", "fetch", F, 'default=DEFAULT_MAX_CODE_KB,', 'default=DEFAULT_MAX_CODE_KB * 2,')
+m("NF48", "fetch", F, "text = None if b\"\\0\" in data else data.decode(\"utf-8\")\n            except UnicodeDecodeError:\n                text = None",
+  "text = None if b\"\\0\" in data else data.decode(\"utf-8\")\n            except UnicodeDecodeError:\n                text = \"\"")
+m("NF49", "fetch", F, "            if text is None:\n                left_out.append((path, size, \"binary\"))", "            if not text:\n                left_out.append((path, size, \"binary\"))")
+
+# ---------------- _source_identity.py
+m("NS1", "links", S, 'GITHUB_NAME = re.compile(r"(?!\\.+$)[A-Za-z0-9._-]+")', 'GITHUB_NAME = re.compile(r"[A-Za-z0-9._-]+")')
+m("NS2", "links", S, 'GITHUB_NAME = re.compile(r"(?!\\.+$)[A-Za-z0-9._-]+")', 'GITHUB_NAME = re.compile(r"(?!\\.+$)[A-Za-z0-9.-]+")')
+m("NS3", "links", S, 'GITHUB_NAME = re.compile(r"(?!\\.+$)[A-Za-z0-9._-]+")', 'GITHUB_NAME = re.compile(r"(?!\\.+$)[A-Za-z0-9_-]+")')
+m("NS4", "links", S, 'GITHUB_NAME = re.compile(r"(?!\\.+$)[A-Za-z0-9._-]+")', 'GITHUB_NAME = re.compile(r"(?!\\.+$)[A-Za-z0-9._]+")')
+m("NS5", "links", S, 'GITHUB_NAME = re.compile(r"(?!\\.+$)[A-Za-z0-9._-]+")', 'GITHUB_NAME = re.compile(r"(?!\\.+$)[A-Za-z._-]+")')
+m("NS6", "links", S, 'GITHUB_NAME = re.compile(r"(?!\\.+$)[A-Za-z0-9._-]+")', 'GITHUB_NAME = re.compile(r"(?!\\.$)[A-Za-z0-9._-]+")')
+m("NS7", "links", S, 'host = re.sub(r"\\.$", "", re.sub(r"^www\\.", "", (parts.hostname or "").lower()))',
+  'host = re.sub(r"^www\\.", "", (parts.hostname or "").lower())')
+m("NS8", "links", S, 'host = re.sub(r"\\.$", "", re.sub(r"^www\\.", "", (parts.hostname or "").lower()))',
+  'host = re.sub(r"\\.+$", "", re.sub(r"^www\\.", "", (parts.hostname or "").lower()))')
+m("NS10", "links", S, '    host = re.sub(r"\\.$", "", (parts.hostname or "").lower())   # one trailing dot is the same host\n    host = re.sub(r"^(?:www|m|mobile)',
+  '    host = (parts.hostname or "").lower()\n    host = re.sub(r"^(?:www|m|mobile)')
+m("NS11", "links", S, '    host = re.sub(r"\\.$", "", (parts.hostname or "").lower())   # one trailing dot is the same host\n    host = re.sub(r"^(?:www|m|mobile)',
+  '    host = re.sub(r"\\.+$", "", (parts.hostname or "").lower())\n    host = re.sub(r"^(?:www|m|mobile)')
+AP = 'GITHUB_ADDRESS_PREFIX = re.compile(r"^(?:(?:git\\+)?(?:https?|ssh|git)://|//)?(?:git@)?(?:www\\.)?github\\.com\\.?(?::\\d+)?[:/]", re.I)'
+m("NL1", "links", S, AP, AP.replace("(?:git\\+)?", ""))
+m("NL2", "links", S, AP, AP.replace("(?:https?|ssh|git)://|//", "(?:https?|ssh)://|//"))
+m("NL3", "links", S, AP, AP.replace("(?:https?|ssh|git)://|//", "(?:http|ssh|git)://|//"))
+m("NL4", "links", S, AP, AP.replace("(?:https?|ssh|git)://|//", "(?:https?|git)://|//"))
+m("NL5", "links", S, AP, AP.replace("(?:https?|ssh|git)://|//", "(?:https?|ssh|git)://"))
+m("NL6", "links", S, AP, AP.replace("(?:git@)?", ""))
+m("NL7", "links", S, AP, AP.replace("(?:www\\.)?", ""))
+m("NL8", "links", S, AP, AP.replace("github\\.com\\.?", "github\\.com"))
+m("NL9", "links", S, AP, AP.replace("(?::\\d+)?", ""))
+m("NL10", "links", S, AP, AP.replace("[:/]\", re.I", "/\", re.I"))
+m("NL11", "links", S, AP, AP.replace("[:/]\", re.I", ":\", re.I"))
+m("NL12", "links", S, AP, AP.replace(", re.I)", ")"))
+m("NL13", "links", S, AP, AP.replace("(?::\\d+)?", "(?::\\d*)?"))
+m("NL14", "links", S, 'GITHUB_SCP_PREFIX = re.compile(r"^git@(?:www\\.)?github\\.com\\.?:", re.I)', 'GITHUB_SCP_PREFIX = re.compile(r"^git@github\\.com\\.?:", re.I)')
+m("NL15", "links", S, 'GITHUB_SCP_PREFIX = re.compile(r"^git@(?:www\\.)?github\\.com\\.?:", re.I)', 'GITHUB_SCP_PREFIX = re.compile(r"^git@(?:www\\.)?github\\.com:", re.I)')
+m("NL16", "links", S, 'GITHUB_SCP_PREFIX = re.compile(r"^git@(?:www\\.)?github\\.com\\.?:", re.I)', 'GITHUB_SCP_PREFIX = re.compile(r"^git@(?:www\\.)?github\\.com\\.?:")')
+m("NL17", "links", S, "    m = GITHUB_SCP_PREFIX.match(text) or GITHUB_ADDRESS_PREFIX.match(text)", "    m = GITHUB_ADDRESS_PREFIX.match(text) or GITHUB_SCP_PREFIX.match(text)")
+m("NL18", "links", S, "    m = GITHUB_SCP_PREFIX.match(text) or GITHUB_ADDRESS_PREFIX.match(text)", "    m = GITHUB_ADDRESS_PREFIX.match(text)")
+m("NL19", "links", S, "    m = GITHUB_SCP_PREFIX.match(text) or GITHUB_ADDRESS_PREFIX.match(text)", "    m = GITHUB_SCP_PREFIX.match(text)")
+m("NL20", "links", S, "    direct = github_repo_url(text)\n    if direct:\n        return direct\n", "")
+m("NL21", "links", S, "        text = \"https://github.com/\" + text[m.end():]\n    return github_repo_url(text)", "        text = \"https://github.com/\" + text[m.end():]\n    return None")
+m("NL22", "links", S, "        text = \"https://github.com/\" + text[m.end():]", "        text = \"http://github.com/\" + text[m.end():]")
+m("NL23", "links", S, "    text = str(url or \"\").strip()\n    direct = github_repo_url(text)", "    text = str(url or \"\")\n    direct = github_repo_url(text)")
+HL = 'GITHUB_HOST_LINK = re.compile(r"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])", re.I)'
+m("NH1", "links", S, HL, HL.replace("(?:[a-z][a-z0-9+.-]*:)?//", "(?:https?:)?//"))
+m("NH2", "links", S, HL, HL.replace("(?:[^/@\\s]*@)?", ""))
+m("NH3", "links", S, HL, HL.replace("(?:www\\.)?", ""))
+m("NH4", "links", S, HL, HL.replace("github\\.com\\.?", "github\\.com"))
+m("NH5", "links", S, HL, HL.replace("(?=$|[/:?#])", "(?=$|[/:])"))
+m("NH6", "links", S, HL, HL.replace("(?=$|[/:?#])", "(?=$|[/?#])"))
+m("NH7", "links", S, HL, HL.replace("(?=$|[/:?#])", ""))
+m("NH8", "links", S, HL, HL.replace(", re.I)", ")"))
+m("NH9", "links", S, "    if not m or github_repo_link(text):\n        return False", "    if not m:\n        return False")
+m("NH10", "links", S, "    if not m or github_repo_link(text):\n        return False", "    if github_repo_link(text):\n        return False")
+m("NH11", "links", S, "re.split(r\"[?#]\", text[m.end():], maxsplit=1)[0]", "text[m.end():]")
+m("NH12", "links", S, "re.split(r\"[?#]\", text[m.end():], maxsplit=1)[0]", "re.split(r\"[?]\", text[m.end():], maxsplit=1)[0]")
+m("NH13", "links", S, "re.split(r\"[?#]\", text[m.end():], maxsplit=1)[0]", "re.split(r\"[#]\", text[m.end():], maxsplit=1)[0]")
+m("NH14", "links", S, "segments = [s for s in re.split(r\"[/:]\", rest) if s]", "segments = [s for s in re.split(r\"[/]\", rest) if s]")
+m("NH15", "links", S, "segments = [s for s in re.split(r\"[/:]\", rest) if s]", "segments = re.split(r\"[/:]\", rest)")
+m("NH16", "links", S, "    if m.group(\"scheme\") and rest.startswith(\":\") and segments and segments[0].isdigit():\n        segments = segments[1:]",
+  "    if False:\n        segments = segments[1:]")
+m("NH17", "links", S, "if m.group(\"scheme\") and rest.startswith(\":\") and segments and segments[0].isdigit():", "if rest.startswith(\":\") and segments and segments[0].isdigit():")
+m("NH18", "links", S, "if m.group(\"scheme\") and rest.startswith(\":\") and segments and segments[0].isdigit():", "if m.group(\"scheme\") and segments and segments[0].isdigit():")
+m("NH19", "links", S, "if m.group(\"scheme\") and rest.startswith(\":\") and segments and segments[0].isdigit():", "if m.group(\"scheme\") and rest.startswith(\":\") and segments:")
+m("NH20", "links", S, "    return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS", "    return len(segments) >= 2 and segments[0].lower() not in NOT_REPO_OWNERS")
+m("NH21", "links", S, "    return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS", "    return len(segments) <= 2 and segments[0].lower() not in NOT_REPO_OWNERS")
+m("NH22", "links", S, "    return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS", "    return len(segments) == 2")
+m("NH23", "links", S, "    return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS", "    return len(segments) == 2 and segments[0] not in NOT_REPO_OWNERS")
+m("NH24", "links", S, "    return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS", "    return len(segments) == 2 and segments[0].lower() in NOT_REPO_OWNERS")
+
+# ---------------- _repo_raw.py
+RF = "    if (str(fm.get(\"type\") or \"\").strip() == \"github-repo\" and str(fm.get(\"commit\") or \"\").strip()\n            and re.search(r\"^## Size summary$\", body, re.M)):"
+m("NR1", "raw", R, "    if not p.is_file():\n        return None\n    fm, body", "    fm, body")
+m("NR2", "raw", R, RF, RF.replace("== \"github-repo\"", "!= \"github-repo\""))
+m("NR3", "raw", R, RF, RF.replace(" and str(fm.get(\"commit\") or \"\").strip()", ""))
+m("NR4", "raw", R, RF, RF.replace(" and re.search(r\"^## Size summary$\", body, re.M)", ""))
+m("NR5", "raw", R, RF, RF.replace("r\"^## Size summary$\", body, re.M", "r\"## Size summary\", body"))
+m("NR7", "raw", R, RF, RF.replace("r\"^## Size summary$\"", "r\"^## Size summary\""))
+m("NR8", "raw", R, RF, RF.replace(".get(\"commit\") or \"\").strip()", ".get(\"commit\") or \"\")"))
+m("NR9", "raw", R, RF, RF.replace(".get(\"type\") or \"\").strip()", ".get(\"type\") or \"\")"))
+m("NR10", "raw", R, RF, RF.replace("str(fm.get(\"commit\") or \"\").strip()", "fm.get(\"commit\") is not None"))
+m("NR11", "raw", R, "        if self.repo and self.linked and self.repo != self.linked:\n            return None", "        if self.repo and self.linked and self.repo == self.linked:\n            return None")
+m("NR12", "raw", R, "        if self.repo and self.linked and self.repo != self.linked:", "        if self.repo or self.linked and self.repo != self.linked:")
+m("NR13", "raw", R, "        if self.repo and self.linked and self.repo != self.linked:", "        if self.repo and self.repo != self.linked:")
+m("NR14", "raw", R, "        if self.repo and self.linked and self.repo != self.linked:", "        if self.linked and self.repo != self.linked:")
+m("NR15", "raw", R, "        return self.repo or self.linked or None", "        return self.repo or None")
+m("NR16", "raw", R, "        return self.repo or self.linked or None", "        return self.linked or None")
+m("NR17", "raw", R, "        return self.repo or self.linked or None", "        return self.repo or self.linked")
+m("NR18", "raw", R, "    fm = _fetcher_frontmatter(path)\n    if fm is None:\n        return None\n    link", "    fm = _fetcher_frontmatter(path) or {}\n    link")
+m("NR19", "raw", R, "github_repo_link(fm.get(\"source_url\"))\n    return RawRepo(", "github_repo_url(fm.get(\"source_url\"))\n    return RawRepo(")
+m("NR20", "raw", R, "RawRepo(str(fm.get(\"repo\") or \"\").strip().lower(),", "RawRepo(str(fm.get(\"repo\") or \"\").strip(),")
+m("NR21", "raw", R, "\"/\".join(link).lower() if link else \"\")", "\"/\".join(link) if link else \"\")")
+m("NR22", "raw", R, "RawRepo(str(fm.get(\"repo\") or \"\").strip().lower(),", "RawRepo(str(fm.get(\"repo\") or \"\").lower(),")
+m("NR23", "raw", R, "RawRepo(str(fm.get(\"repo\") or \"\").strip().lower(), \"/\".join(link).lower() if link else \"\")", "RawRepo(\"/\".join(link).lower() if link else \"\", str(fm.get(\"repo\") or \"\").strip().lower())")
+m("NR24", "raw", R, "    for label, kind in ((\"Files\", \"File\"), (\"Code\", \"Code\")):", "    for label, kind in ((\"Code\", \"Code\"),):")
+m("NR25", "raw", R, "    for label, kind in ((\"Files\", \"File\"), (\"Code\", \"Code\")):", "    for label, kind in ((\"Files\", \"File\"),):")
+m("NR26", "raw", R, "        if counted and int(counted.group(1)) != have:", "        if False:")
+m("NR27", "raw", R, "        if counted and int(counted.group(1)) != have:", "        if counted and int(counted.group(1)) > have:")
+m("NR28", "raw", R, "        if counted and int(counted.group(1)) != have:", "        if counted and int(counted.group(1)) < have:")
+m("NR29", "raw", R, "        have = sum(1 for k, _p in listed if k == kind)", "        have = len(listed)")
+m("NR30", "raw", R, "        have = sum(1 for k, _p in listed if k == kind)", "        have = sum(1 for k, _p in listed if k != kind)")
+m("NR31", "raw", R, "        counted = re.search(rf\"\\*\\*{label}\\*\\*: (\\d+)\", head)", "        counted = re.search(rf\"\\*\\*{label}\\*\\*: (\\d+)\", body)")
+m("NR32", "raw", R, "        counted = re.search(rf\"\\*\\*{label}\\*\\*: (\\d+)\", head)", "        counted = re.search(rf\"{label}: (\\d+)\", head)")
+m("NR33", "raw", R, "    if not is_github_repo_raw(raw):\n        print(", "    if False:\n        print(")
+m("NR34", "raw", R, "raw not trimmed: {raw.name} is not a type: github-repo raw the repo fetcher made (type, commit and size summary)", "raw not trimmed: {raw.name} is no repo raw")
+
+# ---------------- wiki-update.py
+HINT_GATE = "    if not all(GITHUB_NAME.fullmatch(part) for part in owner_repo):"
+m("NU1", "links", U, HINT_GATE, "    if False:")
+m("NU2", "links", U, HINT_GATE, "    if not any(GITHUB_NAME.fullmatch(part) for part in owner_repo):")
+m("NU3", "links", U, HINT_GATE, "    if not GITHUB_NAME.fullmatch(owner_repo[0]):")
+m("NU4", "links", U, HINT_GATE, "    if not GITHUB_NAME.fullmatch(owner_repo[1]):")
+m("NU5", "links", U, "    shown = f\"https://github.com/{owner_repo[0]}/{owner_repo[1]}\"", "    shown = url")
+m("NU6", "links", U, "    shown = f\"https://github.com/{owner_repo[0]}/{owner_repo[1]}\"", "    shown = f\"https://github.com/{owner_repo[1]}/{owner_repo[0]}\"")
+m("NU7", "links", U, "    given = Path(resolve_topic_path(topic_root, raw_path)) if raw_path and topic_root is not None else None", "    given = Path(resolve_topic_path(topic_root, raw_path)) if raw_path else None")
+m("NU8", "links", U, "    given = Path(resolve_topic_path(topic_root, raw_path)) if raw_path and topic_root is not None else None", "    given = Path(raw_path) if raw_path and topic_root is not None else None")
+m("NU9", "links", U, "    command = f\"  wiki-fetch-repo.py --topic {topic} --url {shown} --ingested-by <who>\"", "    command = f\"  wiki-fetch-repo.py --topic {topic} --url {url} --ingested-by <who>\"")
+m("NU10", "links", U, "    if given is not None and not given.is_file():", "    if given is not None and given.is_file():")
+m("NU11", "links", U, "    if given is not None and raw is not None:", "    if given is not None:")
+m("NU12", "links", U, "    if given is not None and raw is not None:", "    if raw is not None:")
+m("NU13", "links", U, "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)", "str(resolved)")
+m("NU14", "links", U, "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)", "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(given)")
+m("NU15", "links", U, "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)", "str(given)")
+m("NU16", "links", U, "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)", "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else resolved.name")
+m("NU17", "links", U, "        resolved, root = given.resolve(), Path(topic_root).resolve()", "        resolved, root = given, Path(topic_root)")
+m("NU18", "links", U, "        if raw.agreed != \"/\".join(owner_repo).lower():\n            if raw.repo", "        if raw.agreed == \"/\".join(owner_repo).lower():\n            if raw.repo")
+m("NU19", "links", U, "        if raw.agreed != \"/\".join(owner_repo).lower():\n            if raw.repo", "        if raw.agreed != \"/\".join(owner_repo):\n            if raw.repo")
+m("NU20", "links", U, "            if raw.repo and raw.linked and raw.repo != raw.linked:\n                of =", "            if False:\n                of =")
+m("NU21", "links", U, "            if raw.repo and raw.linked and raw.repo != raw.linked:\n                of =", "            if raw.repo != raw.linked:\n                of =")
+m("NU22", "links", U, "            if raw.repo and raw.linked and raw.repo != raw.linked:\n                of =", "            if raw.repo and raw.linked:\n                of =")
+m("NU23", "links", U, "                of = raw.agreed or \"no repository\"", "                of = raw.agreed or \"\"")
+m("NU24", "links", U, "                of = raw.agreed or \"no repository\"", "                of = raw.repo or raw.linked or \"no repository\"")
+m("NU25", "links", U, "of = f\"{raw.repo} (repo:) and {raw.linked} (source_url)\"", "of = f\"{raw.linked} (repo:) and {raw.repo} (source_url)\"")
+m("NU26", "links", U, "A raw is filed only for its own repository. If the link's repository is \"\n                    f\"not fetched yet, run:\\n{command}\")", "A raw is filed only for its own repository.\")")
+m("NU27", "links", U, "and --raw-path {shown_raw}, with no --fetch-only", "and --raw-path {raw_path}, with no --fetch-only")
+m("NU28", "links", U, "{shown} is a GitHub repository, and this route is refused even though {shown_raw} is a raw", "{shown} is a GitHub repository, and this route is refused even though {raw_path} is a raw")
+m("NU29", "links", U, "Refusing: the raw {shown_raw} is of {of}, but the link {shown} names \"\n                    f\"{owner_repo[0]}/{owner_repo[1]}.", "Refusing: the raw {raw_path} is of {of}, but the link {shown} names \"\n                    f\"{owner_repo[0]}/{owner_repo[1]}.")
+RL = "    repo_link = next((u for u, is_repo in ((source_url_override, github_repo_link), (source, github_repo_url)) if is_repo(u)), None)"
+m("NU30", "links", U, RL, RL.replace("(source_url_override, github_repo_link)", "(source_url_override, github_repo_url)"))
+m("NU31", "links", U, RL, RL.replace("(source, github_repo_url)", "(source, github_repo_link)"))
+m("NU32", "links", U, RL, RL.replace("((source_url_override, github_repo_link), (source, github_repo_url))", "((source, github_repo_url), (source_url_override, github_repo_link))"))
+m("NU33", "links", U, RL, RL.replace("((source_url_override, github_repo_link), (source, github_repo_url))", "((source_url_override, github_repo_link),)"))
+m("NU34", "links", U, RL, RL.replace("((source_url_override, github_repo_link), (source, github_repo_url))", "((source, github_repo_url),)"))
+m("NU36", "links", U, "        raw_of_repo = raw_repo(resolve_topic_path(topic_root, raw_path_override)) if raw_path_override else None", "        raw_of_repo = raw_repo(raw_path_override) if raw_path_override else None")
+m("NU37", "links", U, "                or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):", "                or (raw_of_repo.agreed if raw_of_repo else None) != link_repo):")
+m("NU38", "links", U, "                or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):", "                or (raw_of_repo.agreed if raw_of_repo else None) == link_repo.lower()):")
+m("NU39", "links", U, "                or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):", "                or False):")
+m("NU40", "links", U, "                or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):", "                or (raw_of_repo is None)):")
+m("NU41", "links", U, "                or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):", "                or (raw_of_repo.repo if raw_of_repo else None) != link_repo.lower()):")
+m("NU42", "links", U, "                or (raw_of_repo.agreed if raw_of_repo else None) != link_repo.lower()):", "                or (raw_of_repo.linked if raw_of_repo else None) != link_repo.lower()):")
+m("NU43", "links", U, "        source_url_override = f\"https://github.com/{link_repo}\"\n", "")
+m("NU44", "links", U, "        source_url_override = f\"https://github.com/{link_repo}\"\n", "        source_url_override = repo_link\n")
+m("NU45", "links", U, "        source_url_override = f\"https://github.com/{link_repo}\"\n", "        source_url_override = f\"https://github.com/{link_repo}\".lower()\n")
+m("NU46", "links", U, "    elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):", "    elif False:")
+m("NU47", "links", U, "    elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):", "    elif any(unreadable_github_link(u) for u in (source_url_override,)):")
+m("NU48", "links", U, "    elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):", "    elif any(unreadable_github_link(u) for u in (source,)):")
+m("NU49", "links", U, "    elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):", "    elif any(unreadable_github_link(u) for u in (source_url_override, source)):")
+m("NU50", "links", U, "    elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):", "    elif all(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):")
+m("NU51", "links", U, "Give the repository's own https://github.com/<owner>/<name> link, or the page's own https link.\", file=sys.stderr)\n        return 2", "Give the repository's own https://github.com/<owner>/<name> link, or the page's own https link.\", file=sys.stderr)\n        return 1")
+m("NU52", "links", U, "    if is_url and not skip_raw_copy and (paper := arxiv_pdf_url(source)):", "    if is_url and not skip_raw_copy and arxiv_pdf_url(source) and (paper := source):")
+m("NU53", "links", U, "f\"Refusing to fetch: {paper} is an arXiv paper;", "f\"Refusing to fetch: {source} is an arXiv paper;")
+m("NU54", "links", U, "--source {paper} --ingested-by <who>", "--source {source} --ingested-by <who>")
+m("NU55", "links", U, "    if not is_github_repo_raw(raw_path):\n        return\n    try:\n        got = trim_repo_raw(Path(raw_path)", "    try:\n        got = trim_repo_raw(Path(raw_path)")
+m("NU56", "links", U, "    if not is_github_repo_raw(raw_path):\n        return\n    try:\n        got = trim_repo_raw(Path(raw_path)", "    if is_github_repo_raw(raw_path):\n        return\n    try:\n        got = trim_repo_raw(Path(raw_path)")
+
+# ---------------- wiki-promote.py
+m("NP1", "unsure", P, "        if not raw.is_file():\n            if github_repo_link(split_frontmatter(text)[0].get(\"source_url\")):\n                _warn(", "        if not raw.is_file():\n            if False:\n                _warn(")
+m("NP2", "unsure", P, "        if not raw.is_file():\n            if github_repo_link(split_frontmatter(text)[0].get(\"source_url\")):\n                _warn(", "        if not raw.is_file():\n            if True:\n                _warn(")
+m("NP3", "unsure", P, "split_frontmatter(text)[0].get(\"source_url\")):\n                _warn(", "split_frontmatter(text)[0].get(\"source\")):\n                _warn(")
+m("NP4", "unsure", P, "            if github_repo_link(split_frontmatter(text)[0].get(\"source_url\")):", "            if github_repo_url(split_frontmatter(text)[0].get(\"source_url\")):")
+m("NP5", "unsure", P, "                _warn(f\"{entry.name}: the raw was not trimmed ({raw} not found)\")\n            return\n        if not is_github_repo_raw(raw):", "                _warn(f\"{entry.name}: the raw was not trimmed ({raw} not found)\")\n        if not is_github_repo_raw(raw):")
+m("NP6", "unsure", P, "        if not is_github_repo_raw(raw):\n            return\n        got = trim_repo_raw", "        got = trim_repo_raw")
+m("NP7", "unsure", P, "        if not is_github_repo_raw(raw):\n            return\n        got = trim_repo_raw", "        if is_github_repo_raw(raw):\n            return\n        got = trim_repo_raw")
+m("NP8", "unsure", P, "_warn(f\"{entry.name}: the raw was not trimmed ({raw} not found)\")", "_info(f\"{entry.name}: the raw was not trimmed ({raw} not found)\")")
 
 
 

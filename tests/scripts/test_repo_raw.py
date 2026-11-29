@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import re
 import subprocess
 import sys
 import tempfile
@@ -698,6 +699,92 @@ def repo_raw_helper_ships_with_the_scripts():
           "_repo_raw.py" in mod.TOOLING_HELPER_SCRIPTS and "_repo_raw.py" in mod.SHARED_HELPER_SCRIPTS)
 
 
+def raw_with_the_size_summary_heading_inside_a_line_or_followed_by_words_is_no_repo_raw():
+    name = "raw_with_the_size_summary_heading_inside_a_line_or_followed_by_words_is_no_repo_raw"
+    from _repo_raw import is_github_repo_raw
+    head = "---\nsource_url: https://github.com/example/demo\ntype: github-repo\ncommit: abc\n---\n\n# Demo\n\n"
+    with tempfile.TemporaryDirectory() as td:
+        cases = {"inside a line": (head + "see the ## Size summary below\n", False),
+                 "followed by words": (head + "## Size summary of the repo\n", False),
+                 "as its own line": (head + "## Size summary\n", True)}
+        for label, (text, want) in cases.items():
+            f = Path(td) / "r.md"
+            f.write_text(text, encoding="utf-8")
+            check(f"{name}: the heading {label} gives {want}", is_github_repo_raw(f) is want, is_github_repo_raw(f))
+
+
+def raw_marks_are_read_after_trimming_white_space_plus_an_empty_commit_is_no_mark():
+    name = "raw_marks_are_read_after_trimming_white_space_plus_an_empty_commit_is_no_mark"
+    from _repo_raw import is_github_repo_raw
+    tail = "---\n\n# Demo\n\n## Size summary\n"
+    cases = {"a type with a trailing space": ("source_url: https://github.com/example/demo\ntype: \"github-repo \"\ncommit: abc\n", True),
+             "a commit of spaces only": ("source_url: https://github.com/example/demo\ntype: github-repo\ncommit: \"  \"\n", False),
+             "an empty commit": ("source_url: https://github.com/example/demo\ntype: github-repo\ncommit:\n", False),
+             "a commit missing": ("source_url: https://github.com/example/demo\ntype: github-repo\n", False)}
+    with tempfile.TemporaryDirectory() as td:
+        for label, (fm, want) in cases.items():
+            f = Path(td) / "r.md"
+            f.write_text("---\n" + fm + tail, encoding="utf-8")
+            check(f"{name}: {label} gives {want}", is_github_repo_raw(f) is want, is_github_repo_raw(f))
+
+
+def raw_naming_its_repo_in_one_line_agrees_on_it_while_a_raw_naming_none_agrees_on_none():
+    name = "raw_naming_its_repo_in_one_line_agrees_on_it_while_a_raw_naming_none_agrees_on_none"
+    from _repo_raw import RawRepo, raw_repo
+    tail = "commit: abc\n---\n\n# Demo\n\n## Size summary\n"
+    cases = {"the repo line only": ("repo: a/b\nsource_url: https://example.org/x\ntype: github-repo\n", "a/b"),
+             "the source_url only": ("source_url: https://github.com/c/d\ntype: github-repo\n", "c/d"),
+             "neither": ("source_url: https://example.org/x\ntype: github-repo\n", None)}
+    with tempfile.TemporaryDirectory() as td:
+        for label, (fm, want) in cases.items():
+            f = Path(td) / "r.md"
+            f.write_text("---\n" + fm + tail, encoding="utf-8")
+            got = raw_repo(f)
+            check(f"{name}: {label} agrees on {want!r}", got is not None and got.agreed == want, got)
+    check(f"{name}: a pair with no repository at all agrees on None, not on an empty string", RawRepo("", "").agreed is None, RawRepo("", "").agreed)
+
+
+def trim_leaves_a_raw_untouched_when_its_header_counts_code_files_other_than_it_lists():
+    name = "trim_leaves_a_raw_untouched_when_its_header_counts_code_files_other_than_it_lists"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        text = raw.read_text(encoding="utf-8")
+        cut = re.sub(r"\*\*Code\*\*: \d+", "**Code**: 99", text, count=1)
+        raw.write_text(cut, encoding="utf-8")
+        before = raw.read_bytes()
+        got, printed = trim(raw, "# T\n\nSee docs/guide.md.\n", [])
+        after = raw.read_bytes()
+    check(f"{name}: the count was changed", cut != text)
+    check(f"{name}: the raw is left whole with the reason named", got is None and after == before and "ambiguous" in printed, (got, printed))
+
+
+def trim_leaves_a_raw_untouched_when_its_header_counts_fewer_files_than_it_lists():
+    name = "trim_leaves_a_raw_untouched_when_its_header_counts_fewer_files_than_it_lists"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        text = raw.read_text(encoding="utf-8")
+        cut = re.sub(r"\*\*Files\*\*: \d+", "**Files**: 1", text, count=1)
+        raw.write_text(cut, encoding="utf-8")
+        before = raw.read_bytes()
+        got, printed = trim(raw, "# T\n\nSee docs/guide.md.\n", [])
+        after = raw.read_bytes()
+    check(f"{name}: the count was changed", cut != text)
+    check(f"{name}: the raw is left whole with the reason named", got is None and after == before and "ambiguous" in printed, (got, printed))
+
+
+def trim_reads_the_file_count_from_the_header_only_never_from_a_readme_line():
+    name = "trim_reads_the_file_count_from_the_header_only_never_from_a_readme_line"
+    with tempfile.TemporaryDirectory() as td:
+        raw, _ = make_raw(Path(td), FILES_A)
+        text = raw.read_text(encoding="utf-8")
+        # the header's own count is gone; the README holds a line that looks like one
+        edited = text.replace("**Files**:", "**Fi-les**:", 1).replace("\n## File: README.md\n\n", "\n## File: README.md\n\n**Files**: 9\n\n", 1)
+        raw.write_text(edited, encoding="utf-8")
+        got, printed = trim(raw, "# T\n\nSee docs/guide.md.\n", [])
+    check(f"{name}: the edit was made", edited != text and "**Files**: 9" in edited)
+    check(f"{name}: a header with no count is not checked, so the raw is trimmed", got is not None, (got, printed))
+
+
 TESTS = (
     raw_repo_gives_the_repo_line_plus_the_source_url_repo_as_a_pair_never_a_sentence,
     trim_leaves_a_raw_a_staged_entry_cites_untouched,
@@ -737,6 +824,12 @@ TESTS = (
     trim_keeps_a_readme_whole_that_quotes_a_code_file_list_when_the_repo_has_no_code,
     trim_splits_a_raw_whose_readme_holds_the_heading_line_of_a_file_after_the_next_one,
     trim_raises_value_error_for_a_raw_whose_sections_are_not_in_the_listed_order,
+    raw_with_the_size_summary_heading_inside_a_line_or_followed_by_words_is_no_repo_raw,
+    raw_marks_are_read_after_trimming_white_space_plus_an_empty_commit_is_no_mark,
+    raw_naming_its_repo_in_one_line_agrees_on_it_while_a_raw_naming_none_agrees_on_none,
+    trim_leaves_a_raw_untouched_when_its_header_counts_code_files_other_than_it_lists,
+    trim_leaves_a_raw_untouched_when_its_header_counts_fewer_files_than_it_lists,
+    trim_reads_the_file_count_from_the_header_only_never_from_a_readme_line,
 )
 
 

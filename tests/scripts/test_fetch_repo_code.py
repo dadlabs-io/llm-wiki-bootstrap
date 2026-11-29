@@ -680,6 +680,98 @@ def repo_named_like_a_windows_device_is_cloned_into_a_folder_the_url_does_not_na
     check(f"{name}: the raw holds the README", "END-OF-DEVICE-REPO" in text, text[-300:])
 
 
+def default_code_cap_takes_a_300_kb_file_whole_leaving_out_a_second_file_that_does_not_fit():
+    name = "default_code_cap_takes_a_300_kb_file_whole_leaving_out_a_second_file_that_does_not_fit"
+    files = {"README.md": "# Demo\n", "src/a.py": sized("def a():", "# END-OF-A", 300 * 1024),
+             "src/b.py": sized("def b():", "# END-OF-B", 100)}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-400:])
+    check(f"{name}: the 307200-byte file is taken whole under the default cap",
+          "\n## Code: src/a.py\n" in text and "# END-OF-A" in text, text[:300])
+    check(f"{name}: the 100-byte file after it does not fit, is not in the raw and is listed as over the cap",
+          "END-OF-B" not in text and "- `src/b.py` · 0.1 KB · over cap" in summary_of(text), summary_of(text))
+
+
+def unit_separator_in_a_doc_path_is_left_out_listed_while_a_control_path_no_rule_takes_is_not_listed():
+    name = "unit_separator_in_a_doc_path_is_left_out_listed_while_a_control_path_no_rule_takes_is_not_listed"
+    files = {"README.md": "# Demo\n", "a\x1fb.md": "# U\n\nEND-OF-US-DOC\n", "img\nx.png": "png\n"}
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = plumbing_workspace(Path(td), files)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    summary = summary_of(text)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-400:])
+    check(f"{name}: the doc whose path holds U+001F is left out of the raw and listed escaped with the reason",
+          "END-OF-US-DOC" not in text and "- `a\\x1fb.md` · 0.0 KB · control character in the path" in summary, summary)
+    check(f"{name}: the png whose path holds a line break would never have been taken, so it is not listed",
+          "img" not in summary and "x.png" not in summary, summary)
+
+
+def empty_code_file_is_taken_as_an_empty_section_not_left_out_as_binary():
+    name = "empty_code_file_is_taken_as_an_empty_section_not_left_out_as_binary"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), {"README.md": "# Demo\n", "src/empty.py": ""})
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0", p.returncode == 0, (p.stdout + p.stderr)[-400:])
+    check(f"{name}: the empty file has its code section", "\n## Code: src/empty.py\n" in text, text[-400:])
+    check(f"{name}: it is not listed as left out", "src/empty.py` ·" not in summary_of(text), summary_of(text))
+
+
+def path_that_is_not_utf8_is_ignored_when_no_rule_would_take_it():
+    name = "path_that_is_not_utf8_is_ignored_when_no_rule_would_take_it"
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        repo = td / "demo-code"
+        repo.mkdir()
+        nohooks = td / "nohooks"
+        nohooks.mkdir()
+
+        def git(*a, data=None):
+            return subprocess.run(["git", "-C", str(repo), "-c", f"core.hooksPath={nohooks}", "-c", "user.name=t",
+                                   "-c", "user.email=t@t", *a], input=data, capture_output=True)
+
+        git("init", "-q")
+        oid = git("hash-object", "-w", "--stdin", data=b"# Demo\n").stdout.strip()
+        git("update-index", "--add", "-z", "--index-info",
+            data=b"100644 " + oid + b"\tREADME.md\0" + b"100644 " + oid + b"\tassets/caf\xe9.png\0")
+        commit = git("commit-tree", git("write-tree").stdout.strip().decode(), "-m", "init").stdout.strip().decode()
+        git("update-ref", "HEAD", commit)
+        vault = td / "vault"
+        (vault / "nb" / "wiki").mkdir(parents=True)
+        p = fetch(repo, vault)
+        text = raw_of(vault)
+    check(f"{name}: exit 0 and the README is in the raw (the undecodable path did not crash the listing)",
+          p.returncode == 0 and "\n## File: README.md\n" in text, (p.returncode, (p.stdout + p.stderr)[-400:]))
+
+
+def url_with_a_trailing_line_break_is_read_as_the_plain_link():
+    name = "url_with_a_trailing_line_break_is_read_as_the_plain_link"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), {"README.md": "# Demo\n"})
+        p = subprocess.run([sys.executable, str(SCRIPTS / "wiki-fetch-repo.py"), "--vault", str(vault), "--topic", "nb", "--url",
+                            URL + "\n", "--clone-from", str(repo), "--ingested-by", "test"], capture_output=True, text=True,
+                           encoding="utf-8", timeout=180)
+        text = raw_of(vault)
+    check(f"{name}: exit 0 and a raw is saved (surrounding white space is the user's paste, not a control character in the link)",
+          p.returncode == 0 and "\n## File: README.md\n" in text, (p.returncode, (p.stdout + p.stderr)[-400:]))
+
+
+def owner_with_an_underscore_plus_name_with_a_dot_are_fetched():
+    name = "owner_with_an_underscore_plus_name_with_a_dot_are_fetched"
+    with tempfile.TemporaryDirectory() as td:
+        repo, vault = workspace(Path(td), {"README.md": "# Demo\n"})
+        p = subprocess.run([sys.executable, str(SCRIPTS / "wiki-fetch-repo.py"), "--vault", str(vault), "--topic", "nb", "--url",
+                            "https://github.com/own_er/my.repo", "--clone-from", str(repo), "--ingested-by", "test"],
+                           capture_output=True, text=True, encoding="utf-8", timeout=180)
+        text = raw_of(vault)
+    check(f"{name}: exit 0 and a raw is saved", p.returncode == 0 and "\n## File: README.md\n" in text,
+          (p.returncode, (p.stdout + p.stderr)[-400:]))
+
+
 TESTS = (
     owner_or_name_outside_the_github_alphabet_or_made_of_dots_exits_2_with_no_clone_writing_no_raw,
     repo_named_like_a_windows_device_is_cloned_into_a_folder_the_url_does_not_name,
@@ -719,6 +811,12 @@ TESTS = (
     code_file_one_byte_over_the_cap_is_listed_as_left_out_not_cut_short,
     repo_with_neither_prose_nor_code_exits_2_with_no_raw,
     clone_failure_exits_3_with_no_raw,
+    default_code_cap_takes_a_300_kb_file_whole_leaving_out_a_second_file_that_does_not_fit,
+    unit_separator_in_a_doc_path_is_left_out_listed_while_a_control_path_no_rule_takes_is_not_listed,
+    empty_code_file_is_taken_as_an_empty_section_not_left_out_as_binary,
+    path_that_is_not_utf8_is_ignored_when_no_rule_would_take_it,
+    url_with_a_trailing_line_break_is_read_as_the_plain_link,
+    owner_with_an_underscore_plus_name_with_a_dot_are_fetched,
 )
 
 
