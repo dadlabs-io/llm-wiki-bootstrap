@@ -190,3 +190,10 @@
 - Verify first pass (architect, verification-result.md, 7db6b22): FAIL on findings (approved carries spec-38/spec-40), coverage (step 15's hand mutation not re-run after fix rounds 9/11/12/13), bar-unmoved (floor-guard exit 1: 8 `noqa: E402` on new imports in scripts, 1 N802 in a test HTTP handler, 1 F401 and 4 TODO/NotImplementedError in eval fixture repos; no approval recorded) and in-scope (scope-guard parsed plan.md:112's four comma-joined paths as one). Tests, diff, frozen PASS; tests-bite off (project setting). All 20 stale verdicts re-verified as still holding.
 - Orchestrator after verify: the 20 stale verdicts re-recorded (19 addressed, spec-21 wontfix with its fp-check line); plan.md:112 split one path per bullet, scope-guard re-run: exit 0 PASS, 76 files; agent-toolcache fixture name HEAD https://github.com/llmwiki-fixture-1mqe8ajz7v/agent-toolcache -> 404 (spec-16 residual closed). Developer dispatched for the hand mutation pass on rounds 9/11/12/13. Skill suggestions filed: verifying-before-done (scope-guard comma bullet), constraint-driven-development (floor-guard reads fixture repos).
 - For Mark: the floor-guard exception; and whether to re-run the repo cases on the final tree (plan step 16: a fix round touching a skill a case exercises re-runs those cases, on Mark's go; e35cdf4 changed SKILL.md after runs B and C).
+
+## 2026-11-29 — mutation pass back, full scripts suite run
+
+- Developer's second hand mutation pass (rounds 9, 11, 12, 13): 201 mutants, 193 killed, 8 survivors, each argued equivalent in implement-log.md "Step 15, second pass"; 23 new tests frozen at step 15b. Committed 88a9af8.
+- check-freeze, run by me after the hand-back: exit 0 PASS (245 entries).
+- Full tests/scripts suite, unpiped, one file per process (scratchpad run_all_scripts_tests.py): 75 files, 74 exit 0. test_local_folder.py 20/23, the three test_phase_b_writes_local_readme_with_shipped_bytes_for_{stubs,empty,none}; the same three fail at the fixed point 3eefe7e (run in a scratch worktree), so pre-existing, not this change.
+- Next: verify, second pass.

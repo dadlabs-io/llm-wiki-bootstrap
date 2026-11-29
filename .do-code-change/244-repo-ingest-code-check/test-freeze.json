@@ -4253,5 +4253,18 @@
       "reason": "hand mutation pass 2 (fix rounds 9, 11, 12, 13): a test over lines already written, so it cannot fail first on the real code; its bite is the rerun where the mutants NP8 survived the earlier tests and this file now kills them (hand-mutation-result.json, run 4)",
       "date": "2026-11-29"
     }
+  },
+  {
+    "file": "tests/scripts/test_repo_link_forms.py",
+    "test_name": "relative_raw_path_found_in_the_current_folder_outside_the_topic_root_is_named_by_its_full_path",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "08dc3c17b474795e9e0783a2a66c17ac3429044b844726a85ba0a9bf7308cb77",
+    "frozen_at_step": "15b",
+    "frozen_at": "2026-11-29",
+    "green_reason": {
+      "reason": "kills NU14 (str(given) for str(resolved) in the outside-the-topic-root branch of repo_fetcher_hint): a relative --raw-path found in the current folder gives a relative given and an absolute resolved; run 5 of the hand pass killed NU14 on a scratch copy, repo_link_forms 115/116 against 116/116 unmutated",
+      "date": "2026-11-29"
+    }
   }
 ]

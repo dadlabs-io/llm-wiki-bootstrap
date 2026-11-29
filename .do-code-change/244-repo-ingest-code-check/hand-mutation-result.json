@@ -5069,31 +5069,13 @@
   "line": 956,
   "change": "resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(resolved)  ->  resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else str(given)",
   "test_files_run": [
-   "repo_link_forms",
-   "repo_url_stop",
-   "source_identity",
-   "arxiv_abs",
-   "self_source_url",
-   "dedup_content",
-   "fetch_repo_code",
-   "fetch_repo",
-   "fetch_repo_rubric",
-   "repo_raw",
-   "repo_trim_wiring",
-   "fetch_only_reuse",
-   "completeness",
-   "unsure_hold",
-   "checker_hold",
-   "promote_setting",
-   "quote_pieces",
-   "quote_check",
-   "install_manifest"
+   "repo_link_forms"
   ],
-  "killed_by": null,
-  "last_line": "21/21 passed",
-  "killed": false,
-  "run": 4,
-  "pass": "fix rounds 9, 11, 12, 13"
+  "killed_by": "repo_link_forms",
+  "last_line": "115/116 passed",
+  "killed": true,
+  "run": 5,
+  "pass": "verify second pass: NU14 re-run after the new test (step 15b), killed by relative_raw_path_found_in_the_current_folder_outside_the_topic_root_is_named_by_its_full_path; the run 4 equivalence argument was wrong"
  },
  {
   "id": "NU15",

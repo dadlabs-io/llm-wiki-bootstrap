@@ -534,6 +534,26 @@ def good_raw_outside_the_topic_root_is_named_by_its_full_path_in_the_refusal():
     check(f"{name}: exit 2 naming the whole path", p.returncode == 2 and f"even though {full} is a raw" in p.stderr, (p.returncode, p.stderr[-400:]))
 
 
+def relative_raw_path_found_in_the_current_folder_outside_the_topic_root_is_named_by_its_full_path():
+    name = "relative_raw_path_found_in_the_current_folder_outside_the_topic_root_is_named_by_its_full_path"
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        vault = notebook(td)
+        write_repo_raw(vault)
+        here = td / "elsewhere"
+        here.mkdir()
+        (here / "other-raw.md").write_text((vault / "nb" / "raw" / "repo.md").read_text(encoding="utf-8"), encoding="utf-8")
+        env = dict(os.environ, HTTPS_PROXY=DEAD, HTTP_PROXY=DEAD, https_proxy=DEAD, http_proxy=DEAD, NO_PROXY="", no_proxy="",
+                   PYTHONIOENCODING="utf-8")
+        p = subprocess.run([sys.executable, str(SCRIPTS / "wiki-update.py"), "--vault", str(vault), "--topic", "nb", "--source",
+                            str(file_summary(td)), "--source-url", REPO, "--raw-path", "other-raw.md", "--fetch-only"],
+                           capture_output=True, text=True, encoding="utf-8", env=env, cwd=here, timeout=120)
+        full = str((here / "other-raw.md").resolve())
+    check(f"{name}: exit 2 naming the whole path, not the relative name as typed",
+          p.returncode == 2 and f"even though {full} is a raw" in p.stderr and "even though other-raw.md is a raw" not in p.stderr,
+          (p.returncode, p.stderr[-400:]))
+
+
 def topic_root_written_with_a_dot_dot_still_names_the_raw_relative_to_it():
     name = "topic_root_written_with_a_dot_dot_still_names_the_raw_relative_to_it"
     with tempfile.TemporaryDirectory() as td:
@@ -611,6 +631,7 @@ TESTS = (
     mixed_case_link_with_a_raw_of_the_same_repo_on_a_refused_route_says_the_route_is_refused,
     raw_of_another_repository_is_refused_naming_what_it_is_of_the_link_plus_the_fetcher_command,
     good_raw_outside_the_topic_root_is_named_by_its_full_path_in_the_refusal,
+    relative_raw_path_found_in_the_current_folder_outside_the_topic_root_is_named_by_its_full_path,
     topic_root_written_with_a_dot_dot_still_names_the_raw_relative_to_it,
     local_source_path_that_reads_like_a_scheme_less_repo_link_is_filed_not_refused,
     source_url_decides_the_refused_link_when_source_plus_source_url_are_both_repo_links,
