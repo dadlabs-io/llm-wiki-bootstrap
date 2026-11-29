@@ -197,3 +197,11 @@
 - check-freeze, run by me after the hand-back: exit 0 PASS (245 entries).
 - Full tests/scripts suite, unpiped, one file per process (scratchpad run_all_scripts_tests.py): 75 files, 74 exit 0. test_local_folder.py 20/23, the three test_phase_b_writes_local_readme_with_shipped_bytes_for_{stubs,empty,none}; the same three fail at the fixed point 3eefe7e (run in a scratch worktree), so pre-existing, not this change.
 - Next: verify, second pass.
+
+## 2026-11-29 — verify second pass FAIL; NU14 fixed; stale verdicts re-recorded
+
+- Verify second pass: FAIL on tests (test_local_folder 20/23, pre-existing at 3eefe7e, unapproved), findings (spec-38/spec-40 approved carry to #255; spec-6, spec-7, standards-11 stale after 88a9af8), coverage (NU14 not equivalent), bar-unmoved (floor-guard 14 hits, unapproved).
+- NU14: developer added relative_raw_path_found_in_the_current_folder_outside_the_topic_root_is_named_by_its_full_path; mutant killed (115/116), real code 116/116 (I re-ran it). Committed 14303cf. Mutation total now 201 / 194 killed / 7 equivalent.
+- spec-6, spec-7, standards-11 re-recorded addressed: the architect re-read each at 88a9af8 and all hold; 14303cf touched only test_repo_link_forms.py.
+- Skill suggestion filed: verifying-before-done step-13 author check opens cases.json.
+- Left for Mark (one at a time): (1) floor-guard exception; (2) test_local_folder pre-existing FAIL — accept as parked + new task; (3) paid re-run of repo cases on the final tree. Then verify third pass, then PR (no merge).
