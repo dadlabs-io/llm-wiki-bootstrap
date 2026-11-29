@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "slug": "244-repo-ingest-code-check",
+  "branch": "features/244-repo-ingest-code-check",
+  "fixed_point": "3eefe7e",
+  "head_at_finish": "6a3c2a4",
+  "outcome": "success",
+  "outcome_note": "success with two named FAILs that Mark approved, stated plainly: verify pass 3 ended VERDICT: FAIL on findings-addressed (spec-38 and spec-40, carried to #255) and bar-unmoved (floor-guard's 14 fixture-stub and noqa hits); every other layer PASS, tests-bite off by the project's on-demand setting. No new outcome word is used.",
+  "size": "full",
+  "size_moved_to_full": null,
+  "finishing_decision": {
+    "option": "open a PR, no merge (Mark, standing)",
+    "recorded_in": "checkpoints.md, 'Finishing decision - 2026-11-29'",
+    "tags": ["code-change", "skills", "wiki-update", "wiki-cycle"],
+    "revises": "none"
+  },
+  "stages": [
+    {"step": "clarify", "end": "2026-11-20T18:58:39-05:00", "commit": "a315932", "note": "requirements confirmed in one-question-at-a-time rounds until 2026-11-22 (checkpoints.md)"},
+    {"step": "requirements confirmation", "end": "2026-11-22T11:12:34-05:00", "commit": "fc9472c"},
+    {"step": "plan", "end": "2026-11-22T11:28:00-05:00", "commit": "35c2dd4"},
+    {"step": "red-team", "end": "2026-11-22T11:43:06-05:00", "commit": "5c18be9", "verdict": "VERDICT: KILL-ASSUMPTIONS FOUND; kill-assumptions 1, 4, 5 fixed as plan errors, 2 and 3 answered as Decisions F and G (commit b9b7e3b)", "readonly_guard_check": "exit 0"},
+    {"step": "plan confirmation", "end": "2026-11-23T17:35:57-05:00", "commits": ["3e95f41", "2044b6b"]},
+    {"step": "implement (steps 1-16)", "start": "2026-11-23", "end": "2026-11-29T15:20:59-05:00", "note": "steps 1-9 at 5aa6bc3, steps 10-12 at 605072a, step 13 at 45cfc90, step 14 closed at 5edfd4d, step 15 at d656d70; step 16 install 2026-11-26 and again 2026-11-27 (checkpoints.md)"},
+    {"step": "review", "rounds": 4, "ends": {"1": "2026-11-26 (review-report-round-1.md)", "2": "2026-11-27T11:22:51-05:00", "3": "2026-11-27T12:27:16-05:00", "4": "2026-11-27T13:57:05-05:00"}},
+    {"step": "verify", "passes": 3, "ends": {"1": "2026-11-29T04:05:54-05:00", "2": "2026-11-29 (checkpoints.md)", "3": "2026-11-29T16:40:22-05:00"}},
+    {"step": "finishing decision", "end": "2026-11-29T17:13:09-05:00", "commit": "6a3c2a4"}
+  ],
+  "retries": {
+    "review_rounds": 4,
+    "ceiling": 3,
+    "ceiling_exhausted": true,
+    "ceiling_answer": "Retry-ceiling exhaustion 2026-11-27, Mark: 'Fix 4, carry 2 (Recommended)' (continue manually: fix risk-20, spec-39, standards-54, standards-55; carry spec-38 and spec-40 to #255)",
+    "fix_rounds": 14,
+    "verify_passes": 3,
+    "verify_fail_causes": {
+      "pass_1": ["findings", "coverage (hand mutation not re-run)", "bar-unmoved", "in-scope (plan.md comma-joined paths)"],
+      "pass_2": ["tests (test_local_folder 20/23)", "findings (3 stale verdicts)", "coverage (mutant NU14)", "bar-unmoved"],
+      "pass_3": ["findings-addressed (approved)", "bar-unmoved (approved)"]
+    }
+  },
+  "gates": {
+    "post_plan": "PASS (2026-11-22)",
+    "pre_verify": "not yet met - halt: round 4 is past the cap of 3 (review-ledger.py query exit 3); routed to the Retry-ceiling checkpoint; spec-38 and spec-40 stay open by approval",
+    "pre_finish": "stopped for the requester on the two named FAILs; both approved by Mark"
+  },
+  "verify_pass_3": {
+    "verdict": "FAIL - findings-addressed, bar-unmoved (both approved by Mark)",
+    "tests": "PASS - 75 files of tests/scripts, nonzero 0; test_local_folder 23/23; paid runs on the final tree 19/20 then the one failed check re-run and PASSED (USD 0.44, 20261129-170304)",
+    "diff_contains_fix": "PASS - 77 files changed, 6443 insertions, 207 deletions against 3eefe7e",
+    "findings_addressed": "FAIL (approved) - review-ledger.py exit 3; open: spec-38, spec-40, carried to #255",
+    "frozen_tests": "PASS - check-freeze.py exit 0, 252 entries (+ 250 from earlier changes)",
+    "coverage_map": "PASS - every criterion existing, manual or paid; no proposed or none row",
+    "bar_unmoved": "FAIL (approved) - floor-guard.py exit 1, 14 hits (8 noqa E402 on new imports, 1 N802 test handler, 1 F401 and 4 TODO/NotImplementedError planted in eval fixture repos); Mark 'yes' 2026-11-29",
+    "in_scope": "PASS - scope-guard.py exit 0, 77 files",
+    "tests_bite": "off - project setting, mutation on demand (Mark, 2026-11-20); hand pass: 405 mutants, 389 killed, 16 survived, each explained"
+  },
+  "run_budget_status": [
+    "minutes: 1073 of 1080 active minutes used, 7 left (12863 on the wall clock; a gap over 10 minutes is a wait, not counted)",
+    "turns: 2671 of 2800 used (main session 814, sub-agents 1857), 129 left",
+    "cost: $179.90 of $120.00 used, $-59.90 left (estimated at API list prices as of 2026-10-06)",
+    "NOTICE: cost is past its $120.00 cap; the project's budget setting (.claude/do-code-change.json, Mark, 2026-11-19) makes cost a notice: show the requester this line at the step end, and the run goes on",
+    "run-budget: exit 0 - every cap that stops the run has room left"
+  ],
+  "budget_raises": [
+    {"at": "2026-11-27T15:59:28Z", "from": {"turns": 2200, "minutes": 720.0}, "to": {"minutes": 900}},
+    {"at": "2026-11-27T17:38:08Z", "from": {"turns": 2200, "minutes": 900.0}, "to": {"turns": 2800, "minutes": 1080}}
+  ],
+  "paid_skill_test_cost_usd": "about 208 for the whole run (checkpoints.md, last paid total)",
+  "parked": "parked.md: two items (test_local_folder README bytes, since fixed on this branch at Mark's word; whether small repo raws go to Opus or Fable)",
+  "carried": "#255: spec-38, spec-40 and the _NEG word-list gap of the eval check"
+}
