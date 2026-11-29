@@ -243,3 +243,10 @@ Freeze step label `fix-13`; each test run red first and frozen with `--red-comma
 - Item 2: `raw_repo` returns a `RawRepo(repo, linked)` pair (None for a file that is no repo raw) with an `agreed` property; `wiki-update.py` reads it once per raw and passes it to `repo_fetcher_hint`, which builds the both-names text. Test (`test_repo_raw.py`): `raw_repo_gives_the_repo_line_plus_the_source_url_repo_as_a_pair_never_a_sentence` (red: a string came back). The mismatch tests in `test_repo_link_forms.py` stayed unchanged and green.
 - Not done: spec-38 and spec-40 (carried by Mark). No doubt cycle (no new branching beyond the two checks the tests pin).
 - Suite: test_fetch_repo_code 130/130, test_repo_raw 44/44, test_repo_link_forms 81/81, test_repo_url_stop 86/86, test_source_identity 30/30, test_wiki_update_fixture_repos 33/33, test_arxiv_abs 20/20, test_fetch_repo 27/27, test_repo_trim_wiring 29/29, test_fetch_repo_rubric 12/12, test_fetch_only_reuse 11/11. check-freeze: PASS. Prescan: clean.
+
+## Fix round 14: "a repo you cannot settle is legitimate" misread (2026-11-29)
+
+- Paid run 20261127-163309 (Sonnet) read the bold lead-in in `skills/wiki-update/SKILL.md` as "is legitimate" and filed a low-confidence repo straight into wiki/ without `--unsure`.
+- Reworded the lead-in to "A repo whose legitimacy you cannot settle" and added that not fake is not settled: a repo that explains the gap itself is still unsure. Same wording in `skills/wiki-update/wiki-seed/wiki-update.md`.
+- Checked and left alone (already say "cannot settle as legitimate" or "legitimate" unambiguously): agents/wiki-ingester/AGENT.md and its wiki-seed page, scripts/wiki-update.py `--unsure` help, wiki-promote and wiki-cycle/report SKILL and seed pages, fetchers.md, framework-docs.
+- Install-manifest, global-toolset, install-incomplete, skill-runner, fetch-repo, repo-url-stop scripts all pass; check-freeze exit 0. Behavioural check is the paid skill run, left to the orchestrator.
