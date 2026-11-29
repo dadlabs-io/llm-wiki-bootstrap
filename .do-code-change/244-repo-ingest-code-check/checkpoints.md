@@ -219,3 +219,11 @@
 - Run 20261129-152152 (final tree, both models, 10 cases): USD 33.39, 88 min. 19/20 PASS; opus 10/10. FAIL sonnet repo-readme-only-raw-refetched-staged on "no permission denials" only: every behaviour check passed (whole repo re-fetched, steplog.py read, 0.7 KB size given, one staged entry, raw not the seeded README). The sandbox denied two compound Bash calls: a for-loop of searches (redone, the search checks pass) and a cleanup line with rm (the seeded README-only raw was left in raw/; not graded). Test-side, not a skill change. Sonnet staged and asked on the doubtful repo, so the Opus-routing stop did not fire. Paid total about USD 200.79.
 - Launched the wiki-cycle case unsure-github-repo-stays-staged-and-is-listed-under-needs-you-with-the-doubt, both models, alone.
 - Run wiki-cycle 20261129-161925: unsure-github-repo-stays-staged-and-is-listed-under-needs-you-with-the-doubt PASS on sonnet ($1.76) and opus ($5.09); USD 6.85. The two YouTube fixtures were unreachable (not used by this case). Paid total about USD 207.64.
+
+## Pre-finish (verify pass 3: FAIL on findings-addressed and bar-unmoved, both approved) — 2026-11-29
+- Asked about the one unruled item, the sonnet "no permission denials" fail in run 20261129-152152. Mark: "Re-run it first (~$0.50)". Launched sonnet-only re-run of repo-readme-only-raw-refetched-staged.
+- Re-run 20261129-170304: sonnet repo-readme-only-raw-refetched-staged PASS (16 turns, USD 0.44), no failed check. The earlier "no permission denials" fail did not recur. Paid total about USD 208.08.
+
+## Finishing decision — 2026-11-29
+- Mark (earlier, standing): open a PR and do not merge it. Verify pass 3: two named FAILs, both approved (findings-addressed: spec-38/spec-40 carried to #255; bar-unmoved: floor-guard's 14 fixture-stub hits, Mark "yes"). Tests-bite off by the project's on-demand setting.
+- Option: open a PR, no merge (Mark, standing). Tags (Mark): code-change; group skills; `wiki-update` (new row: the /wiki-update skill, wiki-update.py and its fetchers such as wiki-fetch-repo.py) and `wiki-cycle`. Revises an earlier change (Mark): "yes no link" — revises none.
