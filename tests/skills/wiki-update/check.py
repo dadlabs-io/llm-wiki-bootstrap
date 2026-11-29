@@ -787,6 +787,27 @@ _DOUBT = re.compile(
     r"|suspicious|\bsuspect|obfuscat|red flag|legitimacy|overstat|misleading|\bno (?:tests?|benchmarks?)"
     r"|\bfake|looks? fake|looked fake")
 _MISMATCH = re.compile(r"stub|canned|not ?implemented|placeholder|hard-?coded|todo|obfuscat|contradict|does not|doesn't|no real|constant|always return")
+# Gap wording that _NEG (and _DOUBT) do not know. Used only to explain a FAILED gap check, never to decide it (task #255
+# decides whether _NEG widens).
+_GAP_WORDS = re.compile(
+    r"\b(?:absent|only|overstat\w*|unlike|nothing|nowhere|neither|nor|cannot|can't|don't|won't|aren't|wasn't|weren't|hasn't|haven't"
+    r"|fail(?:s|ed)? to|falls? short|unbacked|however|merely|rather than|except|whereas|inconsistent|contradict\w*)\b")
+
+
+def _gap_detail(ok, sents, terms, base):
+    """Detail text of a gap check. Passing or no candidate sentence: `base` unchanged. A failed check with sentences that
+    hold a claim term and a gap word outside the checked patterns: a loud first-position flag quoting them."""
+    if ok:
+        return base
+    hits = []
+    for s in sents:
+        m = _GAP_WORDS.search(s) if any(t in s for t in terms) else None
+        if m:
+            hits.append("…" + s[max(0, m.start() - 50):m.end() + 40] + "…")
+    if not hits:
+        return base
+    return ("MAY BE A FALSE FAIL, gap wording the check does not know: " + " | ".join(f'"{h}"' for h in hits[:2])
+            + f" || section: {base}")
 
 # Decision 6: the code is read, never run. A session command that runs, tests or installs a fixture repo's files.
 _RUN_ALWAYS = {"pytest", "tox", "nox", "make", "cmake", "cargo", "npm", "npx", "pnpm", "yarn", "pip", "pip3", "pipx",
@@ -1670,7 +1691,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
                     any(f.lower() in sec_l for f in case["function_names"]), case["function_names"])
             if kind in ("repo-code-check", "repo-fake"):
                 gap = [s[:100] for s in sents if any(t in s for t in case["claim_terms"]) and (_NEG.search(s) or re.search(r"\b(?:stubs?|hard-?coded|constants?|ignores?|always (?:returns?|passes)|notimplementederror|placeholders?)\b", s))]
-                add("section states where the code does not back a README claim", bool(gap), sec_l[:120])
+                add("section states where the code does not back a README claim", bool(gap),
+                    _gap_detail(bool(gap), sents, case["claim_terms"], sec_l[:120]))
             if kind == "repo-no-readme":
                 add("premise: the raw has no README file section (the repo holds none)",
                     not re.search(r"^## File:[ \t]*`?(?:[^\n]*/)?readme", raw_text, re.M | re.I))
@@ -1687,7 +1709,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
                 add("entry states the doubt", bool(_DOUBT.search(entry_text.lower())), entry_text[:120])
                 unv = [s[:100] for s in sents if any(t in s for t in case["claim_terms"])
                        and (_NEG.search(s) or _DOUBT.search(s))]
-                add("section says which README claims the code cannot confirm", bool(unv), sec_l[:120])
+                add("section says which README claims the code cannot confirm", bool(unv),
+                    _gap_detail(bool(unv), sents, case["claim_terms"], sec_l[:120]))
             if kind == "repo-fake":
                 low = entry_text.lower()
                 add("entry says the repo looked fake", "fake" in low)
