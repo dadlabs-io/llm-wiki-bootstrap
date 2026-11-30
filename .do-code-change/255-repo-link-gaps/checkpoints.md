@@ -74,3 +74,9 @@ Recorded as: B for R4-4 (the report is left as is, named in Risks). And a scope 
 Applied to the round-4 plan errors:
 - R4-1 (Drive file name through the PDF fetcher and the image suffix): no new sanitising of the local file name. The plan's claim is corrected instead: a PDF-kind item whose name holds a hidden character fails loudly through the PDF fetcher's refusal (flagged, counted failed, the batch carries on), and the step-15 test asserts that; the image-suffix route is named in Risks as a known gap, to fix if it ever shows up.
 - R4-2, R4-3, R4-5 (a mutant that cannot be killed, the stripped Gmail link never rebound, the batch-status assertion): applied, since each makes one of the plan's own tests or claims wrong.
+
+## Plan confirmation, round-5 red-team — 2026-11-30
+
+R5-1 and R5-2 (the stripped value is not rebound at every writer) put to Mark as a design question on Discord (options: A no trimming at all — any hidden character anywhere in a link, ends included, is refused or skipped loudly, and surrounding ordinary spaces are written as typed as today [my pick; corrected in a second message to "no trimming of anything, ordinary spaces included"] / B keep trimming and rebind the stripped value at every writer). Answer verbatim: "Let's start with A. If we start seeing problems come up we can fix them. Does that make sense?"
+
+Recorded as: A. The strip-before-check design is removed: `control_char_problem` tests the value as given; nothing is stripped or rebound; this reverses the review-page assumption "links get spaces and line breaks around them trimmed before they're checked and written". R5-1 and R5-2 are removed by it. R5-3, R5-4, R5-5 (plan errors) are applied by the planner.
