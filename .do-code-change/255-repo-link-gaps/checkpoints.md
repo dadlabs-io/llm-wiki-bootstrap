@@ -112,3 +112,4 @@ File-name space, answer verbatim: "You seem to understand the space, so what are
 ## Plan confirmation, Ponytail review — 2026-11-30
 
 Mark suggested a Ponytail review ("You could also ask ponytail to give it a review as well"; then "dont worry so much about ponytail if you want"); it was already running and finished (plan-ponytail-review.md). Finding 1 (drive letter read as a scheme) and finding 5 (test trim) applied as plan errors. Findings 2-4 put to Mark on Discord (drop the Drive typed-link and Gmail `link`-kind checks, bad links still refused at filing; drop the paid model case for a PENDING.md row; my pick both). Mark: "which doi hyou recommend". Answered: both. Recorded as: both dropped. Gmail `email`-kind keeps its check (it writes a raw).
+Mark, verbatim: "ok drop both".
