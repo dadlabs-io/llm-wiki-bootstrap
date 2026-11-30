@@ -21,3 +21,28 @@ Size: full — existing refusals change (newly refused control-character URLs an
 Branch: features/255-repo-link-gaps — Mark: "features/255-repo-link-gaps (Recommended)".
 
 Load-bearing (non-binding opinion): moderately — Decisions 4 and 8 decide which links get through to an entry; the rest follow the repo fetcher's existing behaviour.
+
+## Plan confirmation — 2026-11-30
+
+Put to Mark on a review page (https://claude.ai/artifact/X4kvBmygTW24hoXJCLJjKv), one question per `## Decisions needed` item and per red-team choice, each with background, the options, my pick (and the planner's where it differed), and a notes box. His notes, verbatim, read from the page's `notes` collection:
+
+- q0, a simpler tidy rule (round-2 red-team; options: use the tidied link only when it reads as a clean `github.com/owner/name` repo link, else judge the link as typed [my pick] / keep tidying every link and patch each edge case): "agreed - simple /smallst fix makes sense"
+- q8, a space or `..` deep in a GitHub page link (round-2 R2-4; options: refuse it anywhere / refuse it only where it spoils a repo link [my pick]): "agreed"
+- q1 = plan Decisions needed 5, keep the paid before-and-after run? (options: free replay only [my pick] / green-only run / full red-green as chosen): "agreed"
+- q2 = plan Decisions needed 4, a model case for the new refusals? (options: add one case, run red then green, about USD 3-4 [my pick] / waive it with a PENDING.md row): "agreed"
+- q3 = plan Decisions needed 6, Drive and Gmail names and subjects (options: escape them now [my pick; the planner's was the follow-up] / card a follow-up): "agreed"
+- q4 = plan Decisions needed 7, an empty segment deeper in a long GitHub path (options: refuse as unreadable [my pick; the planner's was leave as a page] / leave as a page): "agreed"
+- q5 = plan Decisions needed 2, a Gmail link with a hidden character (options: skip that link loudly and carry on [my pick] / stop the batch): "agredg"
+- q6 = plan Decisions needed 1, split the `_NEG` change off (options: keep it in this run [my pick; the planner's was split] / split): "agreed"
+- q7 = plan Decisions needed 3, the new import lines (options: plain import, no noqa [my pick; the planner's was keep the marker as a named exception] / keep the marker / import inside the function): "agreed"
+- q0-general, the assumptions list: "all sopunds good"
+
+Recorded as: every question answered with my pick. Decision 6 in requirements.md is rewritten (free replay only, no paid red-green of the repo cases; the one new model case is separate).
+
+Red-team items:
+- Round 1: K3 and K4 (plan errors) fixed by the planner (470dca9). K1, K2, K5 (choices) are Decisions needed above, answered.
+- Round 2: R2-1, R2-2, R2-5 (plan errors) are removed by q0's design (the tidied link is used only when it reads as a clean repo link, so no link refused today becomes a filed page); R2-3 (plan error: where the whitespace-after-host test sits) is applied by the planner as a plan error; R2-4 (choice) is q8, answered.
+
+Next: the planner revises plan.md in place for these answers, then a red-team of the revision before implement.
+
+Load-bearing (non-binding opinion): yes — q0 decides which mangled links are refused and which are filed, the point of the change.
