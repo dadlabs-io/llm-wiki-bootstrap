@@ -96,3 +96,13 @@ Round 6 found four plan errors (no choices), applied by the planner (90c4bd5). A
 ## Plan confirmation, round-7 red-team — 2026-11-30
 
 Round 7 found five plan errors (test strength, one sentence), applied by the planner (4691eae). Asked on Discord: A start coding (my pick) / B another red-team first. Answer verbatim: "b"
+
+## Plan confirmation, round-8 red-team — 2026-11-30
+
+Round 8 found two plan errors, applied by the planner (6882ae3); its noted item (a local PDF whose path holds a space, passed as `--source-url file://...`, now refused) was put to Mark with A start coding / B another red-team. Answer verbatim:
+
+"for a file a space *IS* allowed though. I try not to put spaces in but some might. Although we havent had any yet so lets wait and see if we get any. That make sense? So yes it can fail with a space and we can address it then or think it makes sense to deal with it now?
+
+If the plan needs fixes lets do the fixes and then review again. Easier then fixing the code that has the errors in it"
+
+Recorded as: B, and a standing rule for this run: plan fixes are followed by another red-team until one comes back clean. The file-name space asked back (my pick: a `file://` link skips only the white-space rule, control characters still refused).
