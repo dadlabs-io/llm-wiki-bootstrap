@@ -62,3 +62,15 @@ Next: the planner revises plan.md for these, then a red-team of that revision.
 ## Plan confirmation, Gmail non-email link kinds — 2026-11-30
 
 Raised by the planner while applying R3-1: a Gmail candidate whose kind is not `email` hands its link to `wiki-list-add.py` unchecked and unstripped. Asked on Discord (options: A every kind's link through the same check, a hidden character skipped loudly and the batch carries on [my pick] / B leave the other kinds and name the gap). Answer verbatim: "Agreed all links go through the same check"
+
+## Plan confirmation, round-4 red-team — 2026-11-30
+
+R4-4, the Gmail step report prints skipped/deferred links raw (options: A escape them through the shared check [my pick] / B leave the report and note it). Asked on Discord. Answer verbatim:
+
+"We don't need to handle every single way. A link could be bad. We just need to be able to flag it so when we have one we can correct it. There are so many ways we could have one that's invalid and trying to solve. All of those right now is pointless. Most of them are shared using Google's share for a link so they should be pretty clean, but if it isn't, we need to know about it and we can address it then"
+
+Recorded as: B for R4-4 (the report is left as is, named in Risks). And a scope rule for the rest of the run: a bad link or name is flagged loudly so it can be corrected when one shows up; the change does not try to close every way one could be malformed.
+
+Applied to the round-4 plan errors:
+- R4-1 (Drive file name through the PDF fetcher and the image suffix): no new sanitising of the local file name. The plan's claim is corrected instead: a PDF-kind item whose name holds a hidden character fails loudly through the PDF fetcher's refusal (flagged, counted failed, the batch carries on), and the step-15 test asserts that; the image-suffix route is named in Risks as a known gap, to fix if it ever shows up.
+- R4-2, R4-3, R4-5 (a mutant that cannot be killed, the stripped Gmail link never rebound, the batch-status assertion): applied, since each makes one of the plan's own tests or claims wrong.
