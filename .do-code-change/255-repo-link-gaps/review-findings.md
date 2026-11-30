@@ -1,208 +1,167 @@
-# Review report, round 1: 255-repo-link-gaps
+# Review report, round 2 (focused): 255-repo-link-gaps
 
-Fixed point a02efca, working tree at 5a0c741. Spec source: `plan.md` and `requirements.md` in this folder. No repo CODING_STANDARDS or CONTRIBUTING file exists. The prescan was exit 0, so the Standards lens skipped review ids, round numbers, dates in Python comments and line width. Both lenses ran in the foreground (each reported as a later completion notification).
+Fixed point a02efca, working tree at 61fee97 (merge-base a02efca, no untracked files). Spec source: `plan.md` and `requirements.md` in this folder, read as amended by the plan amendment at the end of `checkpoints.md` (standards-1: `link_problem` carries the #244 unreadable-pair test as its last rule, the early call in `wiki-update.py` is gone, a link matching an existing entry gets the dedup skip before the refusal). No repo CODING_STANDARDS or CONTRIBUTING file exists. The prescan exited 0, so the Standards lens skipped review ids, round numbers and dates in Python comments, and width.
 
-Size: 14 changed files, about 1,160 changed lines, so one part per axis.
+Focused round: the moved files of fix round 1 plus the sibling sites of each addressed finding (every caller of `link_problem`: `wiki-update.py`, `wiki-fetch-pdf.py`, `wiki-fetch-page.py`, `wiki-fetch-youtube.py`, `wiki-fetch-gmail.py`). Left open on purpose and not re-raised: standards-3, -7, -8, -11, -12. Mark's rule applied: no new odd link forms raised. Files the earlier round reviewed and the fix left alone (`tests/scripts/replay_wiki_update_gap_words.py`, `tests/skills/PENDING.md`) are out of this round; `scripts/wiki-fetch-repo.py` was not moved by the fix round and was read as diff only.
+
+The lenses were spawned with `run_in_background: false`; the harness ran them in the background anyway, and each report arrived as a completion notification before this report was assembled. They ran in the foreground in intent, as asked. A narrow Spec retry ran for the three fetchers the first Spec lens had read by grep only (PDF, page, YouTube), as the retry rule asks.
+
+Size: 1,172 changed lines over 16 files, one part per axis.
 
 ## File table
 
-Read depth "in part" for an existing file means every changed hunk was read plus the surrounding code; each lens states that it read the changed lines.
-
 | File | Risk | Part | Standards | Spec | Change risk |
 |---|---|---|---|---|---|
-| `scripts/_source_identity.py` | MEDIUM (new shared link rule) | 1 | in full | in full | not run |
-| `scripts/wiki-update.py` | MEDIUM (new refusal gate) | 1 | in part (changed hunks 59, 994-1008, 1040-1044, 1055-1071) | in part (980-1114, changed lines) | not run |
-| `scripts/wiki-fetch-pdf.py` | MEDIUM | 1 | in part (49, 233-237) | in part (225-254) | not run |
-| `scripts/wiki-fetch-page.py` | MEDIUM | 1 | in part (47, 391-394) | in part (changed lines 47, 392-394) | not run |
-| `scripts/wiki-fetch-youtube.py` | MEDIUM | 1 | in part (46, 257-262) | in part (changed lines 46, 259-261) | not run |
-| `scripts/wiki-fetch-gmail.py` | MEDIUM | 1 | in part (80, 766-787) | in part (740-804) | not run |
-| `scripts/wiki-fetch-repo.py` | MEDIUM (constants moved) | 1 | in full | in part (changed lines by grep and 200-217) | not run |
-| `skills/wiki-update/fetchers.md` | LOW | 1 | in part (20-23) | in part (20-59) | not run |
-| `skills/wiki-update/wiki-seed/wiki-update.md` | LOW | 1 | in part (61-64) | in part (44-65) | not run |
-| `CHANGELOG.md` | LOW | 1 | in full | in part (1-20) | not run |
-| `tests/skills/PENDING.md` | LOW | 1 | in part (27-28) | in part (0-30) | not run |
-| `tests/skills/wiki-update/check.py` | LOW (test) | 1 | in part (760-811) | in part (768-812) | not run |
+| `scripts/_source_identity.py` | MEDIUM (shared link rule) | 1 | in part (90-170, every changed line) | in part (88-172) | not run |
+| `scripts/wiki-update.py` | MEDIUM (refusal gate, order moved) | 1 | in part (960-1075) | in part (203-224, 259-261, 629-631, 968-1082) | not run |
+| `scripts/wiki-fetch-pdf.py` | MEDIUM | 1 | in full | in full (retry) | not run |
+| `scripts/wiki-fetch-page.py` | MEDIUM | 1 | in full | in full (retry) | not run |
+| `scripts/wiki-fetch-youtube.py` | MEDIUM | 1 | in full | in full (retry) | not run |
+| `scripts/wiki-fetch-gmail.py` | MEDIUM | 1 | in full | in part (766-781) | not run |
+| `scripts/wiki-fetch-repo.py` | MEDIUM (not moved this round) | 1 | not read (diff only) | in part (200-222) | not run |
+| `skills/wiki-update/fetchers.md` | LOW | 1 | diff only | in part (18-25) | not run |
+| `skills/wiki-update/wiki-seed/wiki-update.md` | LOW | 1 | diff only | in part (61-64) | not run |
+| `CHANGELOG.md` | LOW | 1 | diff only | in part (14-16) | not run |
+| `tests/skills/wiki-update/check.py` | LOW (test) | 1 | in part (diff hunks) | in part (772-796) | not run |
 | `tests/scripts/test_link_problem.py` | LOW | 1 | in full | in full | not run |
 | `tests/scripts/test_fetcher_link_checks.py` | LOW | 1 | in full | in full | not run |
 | `tests/scripts/test_wiki_update_gap_words.py` | LOW | 1 | in full | in full | not run |
-| `tests/scripts/replay_wiki_update_gap_words.py` | LOW | 1 | in full | in full | not run |
+| `tests/scripts/replay_wiki_update_gap_words.py`, `tests/skills/PENDING.md` | LOW | n/a | out of round (not moved) | out of round | not run |
+
+Files not read in full by an axis: `wiki-update.py`, `_source_identity.py` (changed lines and their context were read; the files are existing, so "in part" is the changed hunks), `wiki-fetch-repo.py` by Standards (not moved this round), `check.py` (diff hunks).
 
 ## Standards
 
-- [important] `scripts/_source_identity.py:99` and `:128`, with `scripts/wiki-update.py:1004` and `:1069`: one GitHub-link decision now has two overlapping rules.
-  - Quote, line 99: `GITHUB_HOST_LINK = re.compile(r"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\s]*@)?(?:www\.)?github\.com\.?(?=$|[/:?#])", re.I)`. Quote, line 128: `GITHUB_ANY_LINK = re.compile(r"^(?P<scheme>[a-z][a-z0-9+.-]+:)?(?P<slashes>[/\\]*)(?:[^/\\@\s?#]*@)?(?:www\.)?github\.com\.?(?=$|[/\\:?#])", re.I)`. Both feed `UNREADABLE_LINK`.
-  - Defect (S2, S5, R3): `add_to_wiki` runs `unreadable_github_link` (line 1004) and `link_problem` (line 1069) on the same question, with dedup between them (lines 1040-1044). The naming also splits ("unreadable" versus "problem").
-  - Fix: keep one GitHub-host rule and one regex. If the early check must stay before dedup, make `link_problem` the only rule and call it at line 1004.
-- [suggestion] `scripts/_source_identity.py:145` and `scripts/wiki-update.py:1069`: dense compound conditions with no named intermediate (G19, G28).
-  - Quote, line 145: `if "\\" in link or (scheme and (slashes != "//" or scheme != scheme.lower())) or (not scheme and slashes not in ("", "//")):`. Quote, line 1069: `if problem := link_problem(source_url_override, "--source-url") or (None if source_is_file else link_problem(source, "--source")):`.
-  - Fix: name each clause (for example `upper_scheme`, `bad_slashes`), and name `source_problem` before the `or`.
-- [suggestion] `scripts/wiki-fetch-repo.py:208`: `if CONTROL_CHARS.search(url.strip()):` re-implements the first test of `link_problem` on a stripped copy, although the `link_problem` docstring says "nothing is stripped" (S2).
-  - Fix: call `link_problem(url, "--url")`. That changes the pinned repo-fetcher message, so the old-literal test in `test_link_problem.py` must change with it.
-- [suggestion] `tests/scripts/test_wiki_update_gap_words.py:115-129`: `test_neg_accepts_overstates` and `test_neg_accepts_overstated` check the same four `OVERSTAT_FORMS` sentences (S2). Line 116 is an obscured one-liner (G16): `(neg_hit(s) or [None]) and getattr(neg_hit(s), "group", lambda i: None)(0)`.
-  - Fix: keep one loop test, and write `m = neg_hit(s)` then `m and m.group(0)`.
-  - Note: this file is the eval-case-writer's text saved unchanged; a change goes back through that writer.
-- [suggestion] `tests/scripts/test_wiki_update_gap_words.py:96`: `lowers = re.search(r'sec_l\s*=\s*\(sec or ""\)\.lower\(\)', src) is not None` (R13). The test pins check.py's source text, not its behaviour.
-  - Fix: test the lowercasing by behaviour, or drop the source-text check.
-- [nit] `tests/skills/wiki-update/check.py:790-792`: "`absent`, `unlike` and `overstat\w*` moved into _NEG (task #255 Decision 5)" narrates change history (C1).
-  - Fix: state the rule only: which words `_GAP_WORDS` holds, and why `only` stays out of `_NEG`.
-- [nit] `tests/skills/wiki-update/check.py:778` and `:787`: `overstat\w*` is in `_NEG`, and `overstat` is in `_DOUBT` (S2).
-  - Fix: keep the term in one pattern.
-- [nit] `tests/scripts/test_link_problem.py:32-35` and `tests/scripts/test_fetcher_link_checks.py:31-35` copy `CONTROL_SENTENCE` and `UNREADABLE_SENTENCE` (S2).
-  - Fix: one shared test helper.
-- [nit] `scripts/wiki-update.py:1065-1068`: `except (OSError, ValueError): source_is_file = False` has no test (T3). No test passes an unreadable `--source`.
-  - Fix: one test, or drop the try if `exists()` cannot raise here.
-- [nit] `scripts/wiki-update.py:1063-1071`: a seven-line refusal block grows `add_to_wiki` inline (S13). The file already extracts `repo_fetcher_hint` for a similar block.
-  - Fix: extract a named `_link_refusal(source, source_url_override)` helper.
-- [nit] `tests/scripts/test_fetcher_link_checks.py:77`: `pdf.download_pdf = lambda url, temp_dir, calls=calls: calls.append(url)` replaces module-level names of the module under test (PY9). The same applies to `page.acquire_fetch_slot`, `page.render` and `youtube.download_transcript`, all restored in `finally`. The lens judged the stub to be the network boundary and would keep it.
-  - Fix: none required; named for the record.
-- [nit] `CHANGELOG.md:15-16`, `skills/wiki-update/fetchers.md:22` and `skills/wiki-update/wiki-seed/wiki-update.md:63`: the same refusal rule is written out three times (S2, docs).
-  - Fix: the usage page and fetchers.md, and a shorter CHANGELOG entry.
+- [suggestion] `scripts/_source_identity.py:99` and `:128` (S2): two patterns for one github.com host grammar. Line 99: `(?:www\.)?github\.com\.?(?=$|[/:?#])`. Line 128: `(?:www\.)?github\.com\.?(?=$|[/\\:?#])`. They differ only in the backslash; `unreadable_github_link` reads one and `link_problem` the other.
+  - Sibling site of standards-1: the early call is gone, but the host rule is still written twice in one module.
+  - Fix: one shared host pattern with the backslash and lookahead in it.
+- [suggestion] `scripts/wiki-update.py:972` and `:1068`, `scripts/_source_identity.py:122` and `:124` (R3): `def link_refusal(source, source_url_override)` returns a reason sentence, not a refusal; the caller names it `problem` (`if problem := link_refusal(...)`), the same word `link_problem` returns. The constants also split: `CONTROL_CHAR_PROBLEM` against `UNREADABLE_LINK`.
+  - Fix: rename `link_refusal` to a name that says it returns a problem, and `UNREADABLE_LINK` to `UNREADABLE_LINK_PROBLEM`.
+- [suggestion] `scripts/wiki-update.py:976` (R9, T5): `source_problem = None if Path(source).expanduser().exists() else link_problem(source, "--source")` has no handler. The lens cites the repo's CPython 3.12.12 `Lib/pathlib.py:1402-1406`, which raises `RuntimeError("Could not determine home directory.")` for an unresolvable `~user` prefix, so `--source "~nosuchuser/x.md"` raises out of `link_refusal`; `exists()` (`pathlib.py:859-868`) does catch the NUL `ValueError`.
+  - Sibling site of standards-9: removing the try/except covered NUL but not this raise path.
+  - Fix: catch `RuntimeError` around `expanduser()` and add a `~nosuchuser/x.md` case to the loop at `tests/scripts/test_link_problem.py:333`.
+- [nit] `scripts/wiki-fetch-pdf.py:235` and `:246` (S2): `source.startswith(("http://", "https://"))` is repeated by `is_url = source.startswith(("http://", "https://"))`.
+  - Fix: compute `is_url` before the guard.
+- [nit] `tests/scripts/test_link_problem.py:333` (G16, PY9): `"C:/no/such/" + chr(0x3a) + "file"` builds a `:`, not a NUL, in a loop beside a NUL test.
+  - Fix: write `"\x00"` or `chr(0)`, or name the case.
+- [nit] `tests/scripts/test_wiki_update_gap_words.py:42` (S1): `ALL = (S_ABSENT, ...)` is a module-scope tuple with a vague name.
+  - Fix: `ALL_SENTENCES`.
+- [nit] `tests/scripts/test_fetcher_link_checks.py:69` (G25, G2): `("https://github.com//o/r/x.pdf", None)`, where `None` selects the GitHub sentence at `:86`.
+  - Fix: store the expected sentence in each row.
 
 Unverified:
-- `tests/scripts/replay_wiki_update_gap_words.py` has no caller in the repository (Grep finds only its own docstring). Its docstring calls it a one-off replay. Whether it stays is a question for a person: delete it, or give it a caller (R26 / the no-dead-code rule). The plan names it as a test-side file of step 5, so the plan may cover it.
-- Whether `unreadable_github_link` can be removed depends on the dedup order at `wiki-update.py:1040-1044`, which the lens did not trace further.
+- Whether `--source "~nosuchuser/x"` already raised on the old path: `acquire_source` and the rest of `add_to_wiki` after `wiki-update.py:1075` were not read by this lens. (The Spec lens read `acquire_source` at `wiki-update.py:259-260`: `src_path = Path(source).expanduser().resolve()`, outside a handler too.)
+- Link-kind candidates skip `link_problem` at the Gmail queue step (`wiki-fetch-gmail.py:786-788`); whether `wiki-list-add.py` refuses them was not read (the plan says the ticket is refused when it is filed).
+- An existing local path with a control character is exempt (`wiki-update.py:976`) and is written as `source_url: file://...` (`wiki-fetch-pdf.py:247`): a design question for a person, not a standards finding.
+- `_gap_detail` in `check.py` was not checked; `find_existing_by_url` and trailing line-break normalisation were not read.
 
 Checks made:
-- The old `wiki-fetch-repo.py` `CONTROL_CHARS` class ended in the literal U+2028 U+2029 (`git grep -P` on a02efca matched), so the new escaped class holds the same members.
-- Files read "in part" by the Standards lens are existing files; its read windows cover the changed hunks shown in the diff. I did not re-run those files.
+- Callers of `link_problem` (Grep in `scripts/`): `wiki-update.py:975-976`, `wiki-fetch-pdf.py:235`, `wiki-fetch-page.py:392`, `wiki-fetch-youtube.py:259`, `wiki-fetch-gmail.py:775`; `unreadable_github_link` has one caller, `_source_identity.py:145`, so it is not dead.
+- standards-1: fixed as to the call (no early call; the pair rule is `link_problem`'s last line); the duplicate host pattern and vocabulary split remain as the first two findings.
+- standards-2: fixed (`_github_link_spelled_oddly` with named clauses at `_source_identity.py:151-156`; `link_refusal` extracted).
+- standards-4 and -5: fixed (one overstat loop at `test_wiki_update_gap_words.py:110-117`; the source-text check is gone).
+- standards-6: fixed (the `check.py` comment states a rule, no history).
+- standards-9: fixed as specified (try/except removed, NUL test added); residual raise path is the third finding.
+- standards-10: fixed (`link_refusal` at `wiki-update.py:972-977`, called at `:1068-1070`).
+- Sibling call sites: message prefixes differ by script (`Refusing:`, `ERROR:`, `error:`), each in its own script's style, labels match each flag, each check runs before the topic check. Consistent.
 
 | Rule | Verdict | Search |
 |---|---|---|
-| S1 Mysterious Name | clear | every added identifier read in context |
-| S2 Duplicated Code | found | `_source_identity.py:99/128`, check.py `overstat`, test helpers |
-| S3 Feature Envy | clear | `link_problem` reads only its argument |
-| S4 Data Clumps | clear | added call sites read |
-| S5 Primitive Obsession | found | the GitHub-link rule in two places (see the first finding) |
-| S6 Repeated Switches | clear | no new type or mode branch |
-| S7 Shotgun Surgery | clear | Grep `link_problem`: six callers, one definition |
-| S8 Divergent Change | clear | `_source_identity` keeps link identity only |
-| S9 Speculative Generality | clear | no single-implementation interface added |
-| S10 Message Chains | clear | added lines read |
-| S11 Middle Man | clear | no forwarding wrapper |
-| S12 Refused Bequest | clear | no subclass |
-| G25 Magic numbers | clear | code points named in `CONTROL_CHARS` |
-| F3 Flag Argument | clear | `label` is data, not a mode flag |
-| R1 Answers and mutates | clear | `link_problem` is pure |
-| N7/G20 Hidden side effect | clear | no writes in new functions |
-| C5 Commented-out code | clear | none in added lines |
-| R26 New code nothing uses | clear, one question | Grep: `link_problem`, `CONTROL_CHARS`, `CONTROL_CHAR_PROBLEM`, `UNREADABLE_LINK`, `GITHUB_ANY_LINK` all used; replay file in Unverified |
-| C1 Metadata in comment | found | `check.py:790-792` |
-| C2 Obsolete comment | clear | comments beside changed lines read |
-| C3 Redundant comment | clear | `_source_identity.py:118-127` give rationale |
-| R2 TODO with no next step | clear | no TODO in added lines |
-| N2, N3, N5, N6 | clear | names read |
-| R3 Two words, one concept | found | "unreadable" versus "problem" |
-| S13/G30 Long Function | found | nit above |
-| G34 Mixed levels | clear | `link_problem` is one level |
-| S14 Long Parameter List | clear | two parameters, one defaulted |
-| G19 Missing variable | found | `_source_identity.py:145` |
-| G28 Condition not encapsulated | found | `wiki-update.py:1069` |
-| G29 Negative conditional | clear | none |
-| R4 Deep nesting | clear | max depth two |
-| G31 Temporal coupling | clear | none |
-| G16 Obscured intent | found | `test_wiki_update_gap_words.py:116` |
-| S15 Dead Code | clear | every new import used |
-| S16, G8, G17, G18, G13, S17, R5, R6, G35 | clear | module is cohesive; constants and pure functions only |
-| R7 Happy path buried | clear | guard clauses at the top of each caller |
-| R8 Absence sentinel | clear | `-> str \| None` declared |
-| R9 Error without context | clear | sentences name the label |
-| G4 Overridden safety | clear | narrow except assigns a default (see T3) |
-| R10 Cleanup | clear | no resources |
-| R11 Error semantics changed | clear | dedup-before-refusal order pinned by a test |
-| G3 Boundary | clear | empty, None, non-string tested |
-| G33, G26 | clear | none |
-| G2 Surprising behaviour | clear | non-string gives None, documented |
-| T1 Behaviour, no test | clear | each caller has a test in the two new files |
-| T3 Trivial path untested | found | `wiki-update.py:1065-1068` |
-| T5 Boundaries untested | clear | empty, None, every break character |
-| T6 Neighbours | clear | first, middle, last positions tested |
-| R12 Several concepts in one test | clear | one outcome per check |
-| R13 Coupled to implementation | found | `test_wiki_update_gap_words.py:96` |
-| R14 Not isolated | clear | tempdirs, dead proxy |
-| R15 Softened assertion | clear | none |
-| T4 Skipped test | clear | Grep: no skip in new tests |
-| R21 Behaviour in refactor | clear | repo-fetcher move keeps the old message, pinned |
-| R22 Big-bang rewrite | clear | new code only |
-| R23 Failing test deleted | clear | none deleted |
-| R24 Touched code worse | clear | none |
-| R25 Cleanup past task | clear | none |
-| PY1-PY8 | clear | no cast/Any, no async, stdlib only |
-| PY9 Test passes wrong way | found (nit) | `test_fetcher_link_checks.py:77` |
-| PY10 unittest or fixtures | clear | sibling `test_repo_link_forms.py` uses the same plain-function runner |
-| PY11 Coverage as proof | clear | CHANGELOG cites mutations, not a percentage |
+| S1 Mysterious Name | found (nit) | `ALL` |
+| S2 Duplicated Code | found | host patterns; `is_url` |
+| S3 Feature Envy | clear | new functions read their own argument |
+| S4 Data Clumps | clear | `(url, label)` appears once |
+| S5 Primitive Obsession | clear | link validated only in `link_problem` |
+| S6 Repeated Switches | clear | http(s) branches read in context |
+| S7 Shotgun Surgery | clear | one concept, one function |
+| S8 Divergent Change | clear | no new responsibility |
+| S9 Speculative Generality | clear | no one-implementation interface |
+| S10 Message Chains | clear | none |
+| S11 Middle Man | clear | none |
+| S12 Refused Bequest | n/a | no subclass |
+| G25 Magic numbers | found (nit, test data) | `test_fetcher_link_checks.py:69` |
+| F3 Flag Argument | clear | none added |
+| R1 Answers and mutates | clear | both functions only return |
+| N7 Hidden Side Effect | clear | no write in new functions |
+| C5 Commented-out code | clear | diff comments read |
+| R26 New code nothing uses | clear | Grep: every new name has a caller |
+| Comments and docstrings (C1-C3, R2) | clear | added comments read |
+| Names (N2, N3, N5, N6, R3) | found (R3) | new names against `link_problem` |
+| Functions (S13, G34, S14, G19, G28, G29, R4, G31, G16, S15) | found (G16 nit) | test loop at `:333` |
+| Classes and modules (S16-S18, G8, G7, G17, G18, G13, R5, R6, G35, G1) | clear | no new globals |
+| Error handling (R7-R11, G4) | found (R9) | `wiki-update.py:976` |
+| Boundaries (G3, G33, G26, G2) | clear | empty, non-string, None handled |
+| Tests (T1, T3, T4-T6, R12-R15) | found (nit) | three test files in full |
+| Refactoring (R21-R25) | clear | the stated extraction |
+| Python (PY1-PY11) | found (PY9 nit) | `:333`; PY10 clear |
 
-Well built: `link_problem` is one pure function that tests the link as given and returns one sentence or None. Six callers use it, and the new test files pin each sentence and each caller's exit path.
+Well built: the refusal decision lives in one function with named clauses and returns None for a clean link, and the tests pin each sentence and the write-nothing behaviour at every caller.
 
 ## Spec
 
-- [nit] `skills/wiki-update/fetchers.md:22` says `wiki-fetch-repo.py` refuses "any white space" and "an upper-case scheme" with "one plain sentence, printed by the script". The repo fetcher checks only control characters.
-  - **Intent:** plan.md:52 puts "`wiki-fetch-repo.py`'s own link reading" out of scope. requirements.md:55: "`wiki-fetch-repo.py` is not changed for link reading (it already fails closed on an odd spelling)."
-  - **Implemented:** `scripts/wiki-fetch-repo.py:208-209` (`if CONTROL_CHARS.search(url.strip()):` then `print(f"ERROR: the URL {CONTROL_CHAR_PROBLEM}"`). A plain space falls to `scripts/wiki-fetch-repo.py:213`: `"ERROR: not a GitHub repository URL: {url} (expected ...)"`, a different sentence that prints the link text. `scripts/_source_identity.py:67` accepts `HTTPS://github.com/o/r`, and `scripts/wiki-fetch-repo.py:289` (`f"source_url: {url.strip()}"`) writes it as typed.
-  - **Affected:** a reader of the fetcher docs; the doc overstates the repo fetcher's refusals. The mismatch is in the docs; the plan excludes the fetcher's link reading, so it is not a code defect against plan.md.
-  - **Fix:** reword the repo-fetcher clause in `fetchers.md:22` and `skills/wiki-update/wiki-seed/wiki-update.md:63`: a control character gets the control-character sentence; any other form it cannot read gets its own "not a GitHub repository URL" message. Refusing upper-case for this writer too would be a scope decision (requirements Decision 4), not a doc fix.
-- [nit] `CHANGELOG.md:16` "Newly refused:" omits two forms the plan lists as changed outcomes.
-  - **Intent:** plan.md:128: "`https://github.com/o/r//x`, `/orgs/x//`, `/o/r/./`, `https://github.com//o/r/blob/main/x.md` and `https://github.com//` were pages (filed), now refused".
-  - **Implemented:** `CHANGELOG.md:16` lists `https://github.com/o/r//x`, `/orgs/x//`, `https://github.com//o/r/blob/main/x.md`, `mailto:x@github.com` and any link with a plain space; `/o/r/./` and `https://github.com//` are absent. The code does refuse them (`scripts/_source_identity.py:152`).
-  - **Affected:** readers of the changelog's migration note. Nothing breaks.
-  - **Fix:** add `/o/r/./` and `https://github.com//` to that list.
-- [nit] Per-writer control-character tests cover fewer code points than requirements Decision 10 asks for.
-  - **Intent:** requirements.md:76: "one control-character test per writer (U+0085, U+2028, U+2029 and a line break)".
-  - **Implemented:** `tests/scripts/test_fetcher_link_checks.py:68` (`BAD_LINKS`) uses U+2028, a space and `\n` only, and the PDF, page, YouTube and Gmail tests reuse it. `tests/scripts/test_link_problem.py:37` (`BREAKS`) covers U+0085 and U+2029, but only at the `link_problem` level.
-  - **Affected:** no behaviour is untested, since all writers call the same function; the gap is against Decision 10's literal wording.
-  - **Fix:** add a U+0085 and a U+2029 link (as escapes) to `BAD_LINKS`, and a `wiki-update` `--source-url` case with U+0085, so each writer test covers all four.
+- [nit] `tests/scripts/test_fetcher_link_checks.py:131`, `:175-176`, `:249`: spec-3 is only partly fixed.
+  - Intent: requirements.md:76 "one control-character test per writer (U+0085, U+2028, U+2029 and a line break)".
+  - Implemented: the page test (`:131`) and the YouTube test (`:175-176`) cover U+2028, U+0085, U+2029 and a space, with no line break; the Gmail test (`:249`) uses only a link holding a line break (`"https://example.org/zzbad\ntitle: x"` as the lens read it). The PDF list (`:68-69`) is complete; `test_link_problem.py:169` covers all four for `--source-url`.
+  - Affected: no code path is unchecked (every writer calls `link_problem`); Decision 10's literal layout is unmet for page, YouTube and Gmail.
+  - Fix: add `"\n"` to the page and YouTube lists; give the Gmail test U+0085, U+2029 and U+2028 as well (one candidate each, or a loop).
+- [suggestion] `scripts/wiki-update.py:976`: `link_refusal` calls `exists()` outside any handler.
+  - Intent: plan.md:26 "the `Path(text).expanduser().exists()` test `acquire_source` makes, False on `OSError` or `ValueError`".
+  - Implemented: `source_problem = None if Path(source).expanduser().exists() else link_problem(source, "--source")` has no handler; `acquire_source` does `src_path = Path(source).expanduser().resolve()` then `if not src_path.exists():` (`wiki-update.py:259-260`), also without one. The new test covers NUL and an invalid name (`test_link_problem.py:325-339`), not `OSError`.
+  - Affected: a `--source` whose stat raises would fail with a traceback at `:976`; the plan's "False on OSError" is not implemented. (The Standards lens cites `RuntimeError` from `expanduser()` for `~user`; whether `OSError` re-raises from `exists()` on Windows is unverified.)
+  - Fix: `try: exists = Path(source).expanduser().exists()` with `except (OSError, ValueError, RuntimeError): exists = False`, plus a test; or correct plan.md:26 to the `resolve()` form.
+- [nit] `skills/wiki-update/fetchers.md:22` and `skills/wiki-update/wiki-seed/wiki-update.md:63`: spec-1 is fixed in substance, but "`wiki-fetch-repo.py` refuses a control character with the control-character sentence" still overstates.
+  - Intent: plan.md Decisions: the repo fetcher "strips first; its tests pin that".
+  - Implemented: `scripts/wiki-fetch-repo.py:208` `if CONTROL_CHARS.search(url.strip()):` strips first, so a leading or trailing control character is not refused.
+  - Affected: a reader who expects a trailing line break to be refused.
+  - Fix: say "a control character inside the URL (surrounding white space is stripped first)" in both docs.
 
 Unverified:
-- The hand-mutation kill verdicts (`hand-mutation-result.json`, `-followup.json`) are the producer's claim; the lens did not run `hand-mutation.py`.
-- The free replay output (`step5-replay-output.txt`), the eval-case-writer provenance of the `_NEG` change, and the green-reason text in `test-freeze.json` were not read. Frozen-tests-unedited is for `check-freeze.py` at verify.
-- The notebook page `project/architecture/20-ingesting-a-source.md` is outside the repo and was not read.
-- `wiki-update.py` `main()` (line 1406 onward) was not read, so "nothing written before the check" is verified only inside `add_to_wiki` (lines 972-1069, no write call).
+- A Spec retry lens (the three fetchers, read in full) raised one item labelled `important`: `scripts/wiki-fetch-pdf.py:235` and `:246` test the scheme case-sensitively (`source.startswith(("http://", "https://"))`), so `HTTPS://github.com/o/r/blob/main/x.md` skips the check, `raw/` is created (`:244`) and the run exits 1 with "PDF not found" (`:260-263`) instead of exiting 2. It is an upper-case-scheme link form in a writer, so under Mark's rule (flag bad input, do not chase every odd form) it is not counted as a finding here. It is a sibling of the `is_url` duplicate in the Standards section. Whether the plan meant "only when it is a URL" to include mixed case is not stated.
+- Whether CPython `Path.exists()` re-raises an `OSError` such as access denied on Windows (the second finding depends on it): settled by running it on a path under a denied folder.
+- `test_link_problem.py:247` expects a repeat with a trailing `\n` to hit the dedup skip; that depends on `find_existing_by_url` and `normalize_source_url` (`wiki-update.py:629`), not read. Tests were not run.
+- The Spec retry lens did not read `wiki-update.py:975-976` or the Gmail placement (the first Spec lens did).
 
 Checks made:
-- `UNREADABLE_LINK` against the old sentence: the diff's removed `wiki-update.py` print and the new constant carry the same text ("a link on github.com is written in a form this script cannot read as a repository link or a page. Give the repository's own https://github.com/<owner>/<name> link, or the page's own https link."), only the `Refusing: ` prefix stays in the caller. Byte identical.
-- The `_GAP_WORDS` entries the lens could not place (`aren't`, `wasn't`, `weren't`, `hasn't`, `haven't`, `fail(s|ed) to`) sit on a line the diff leaves unchanged, so they predate this change.
-- The repo fetcher's control-character sentence: the removed inline text and `CONTROL_CHAR_PROBLEM` read the same in the diff.
+- spec-1: fixed in substance (the repo-fetcher clause matches `wiki-fetch-repo.py:208-215`); the strip-first overstatement is the third finding.
+- spec-2: fixed (`CHANGELOG.md:16` now lists `/o/r/./` and `https://github.com//`).
+- spec-3: not fixed fully (first finding).
+- standards-1 amendment: confirmed. `wiki-update.py` no longer imports or calls `unreadable_github_link` (Grep: only `_source_identity.py:102` and `:145`); `link_problem`'s last line is `return UNREADABLE_LINK if unreadable_github_link(link) else None`; dedup (`wiki-update.py:1043-1051`) runs before `link_refusal` (`:1068`); `UNREADABLE_LINK` is byte-identical to the old sentence (`test_link_problem.py:116-117`); no link text is printed on that path.
+- The new outcomes in the developer's note ("a non-URL `--source` is now checked by the pair rule"; "`github.com/o:r` refused by the PDF, page, YouTube and Gmail writers too"): plan Decision 3 and "Changed outcomes" cover a no-file `--source` that reads like a link, and the amendment puts the pair rule in `link_problem`, so it reaches every caller. The note overstates for the PDF writer: its check runs only for `http(s)` sources (`wiki-fetch-pdf.py:235`), so a scheme-less `github.com/o:r` passes it, as the plan says (URL sources only). Not a finding.
+- Placement, label, exit code and prefix of the five callers match plan.md "Where each writer calls it" (retry lens: pdf `:235`, page `:392-394` with `_err` printing `error: `, YouTube `:259-261`, each before any directory, slot or fetch; Gmail `:775-780` with `failed += 1`).
+- `_NEG` (`check.py:778`) adds `absent|unlike|overstat\w*`; `_GAP_WORDS` (`:793-795`) drops them and keeps `only`: matches Decision 5.
 
-| Plan step / invariant / decision | Verdict | Search or reading behind it |
+| Plan step / invariant / decision | Verdict | Search or reading |
 |---|---|---|
-| Step 1 `link_problem` rules and filing-script refusal | clear | `_source_identity.py:120-154` read in full, matched item by item; `wiki-update.py:1063-1071`; `test_link_problem.py` |
-| Step 2 repo fetcher migration | clear | Grep `CONTROL_CHARS`, `CONTROL_CHAR_PROBLEM` in `scripts/`: import at `wiki-fetch-repo.py:38`, uses at 173, 208-209, 253-254; no local class |
-| Step 3 PDF, page, YouTube | clear | `wiki-fetch-pdf.py:235-237` before the mkdir; `wiki-fetch-page.py:392-394` first statement of `run`; `wiki-fetch-youtube.py:259-261` before the transcript call |
-| Step 4 Gmail | clear | `wiki-fetch-gmail.py:775-780` before `_raw_for` and `wiki-list-add`; `failed += 1`; status `partial`, exit 1 |
-| Step 5 `_NEG` words | clear | `check.py:778`, `:790-795`; 17 tests read; replay output unverified |
-| Step 6 docs and rows | found (2 nits) | `fetchers.md:22`, `wiki-update.md:63`, `CHANGELOG.md:16`; the `PENDING.md:27` row present; INSTALL-INVENTORY row lists helper names, no edit needed |
-| Step 7 hand mutation | not looked at | result files exist; kill claims unverified |
-| Invariant: repo routes and refusals unchanged | clear | `wiki-update.py:994-1004` unchanged; frozen names in `test_repo_link_forms.py` |
-| Invariant: unreadable and name refusals keep text and exit 2 | clear | constant at `_source_identity.py:124-125`; `wiki-update.py:1007-1008` |
-| Invariant: clean link written as given | clear | `_source_identity.py:137-154` |
-| Invariant: local `--source` file filed | clear | `wiki-update.py:1065-1069` and its test |
-| Invariant: repo fetcher exit codes and message | clear | `wiki-fetch-repo.py:209`; the old-literal test |
-| Invariant: `only` out of `_NEG` | clear | `check.py:778`; `:793-795` keeps it in `_GAP_WORDS` |
-| Invariant: frozen tests unedited | not looked at | left to `check-freeze.py` at verify |
-| Out of scope: tidying links | clear | `link_problem` returns a string only |
-| Out of scope: queue tools, Drive, transcribe, Gmail link kind | clear | diff file list; Grep `link_problem` shows only the five writers; `wiki-fetch-gmail.py:775` email kind only |
-| Out of scope: clean repo routing, repo fetcher link reading | clear | `wiki-fetch-repo.py` touched at imports, control check and message only; see the first nit |
-| Out of scope: paid run, full suite | clear | no model case in the diff; PENDING row |
-| Scope list | clear | every changed file is in plan.md Scope |
-| Decisions 1, 2, 3, 5, 6, 7, 8 | clear | writers call the check before the first fetch or write; `wiki-update.py:1066-1069`; `check.py:778`; no new sentence in writers |
-| Decision 4 odd GitHub spelling refused | clear for the listed writers | `_source_identity.py:141-154`; repo-fetcher route is the first nit |
-| Decision 10 test layout | found (nit) | `test_fetcher_link_checks.py:68` |
+| Step 1 `link_problem` rules, order (amended) | clear | `_source_identity.py:131-162`; pair rule last at `:145` |
+| Step 1 filing-script refusal after dedup, before fetch | clear | `wiki-update.py:1043-1070` |
+| Step 1 existing-file test "False on OSError or ValueError" | found (suggestion) | `wiki-update.py:976`, `:259-260` |
+| Step 2 repo fetcher migration | found (nit, doc) | `wiki-fetch-repo.py:208-215` |
+| Step 3 PDF, page, YouTube placement | clear | retry lens read all three in full; Grep `link_problem` |
+| Step 4 Gmail | clear | `wiki-fetch-gmail.py:770-780` |
+| Step 5 `_NEG` words | clear | `check.py:778`, `:793-795` |
+| Step 6 docs | found (nit) | `fetchers.md:22`, `wiki-update.md:63`, `CHANGELOG.md:16` |
+| Decision 10 test layout | found (nit) | `test_fetcher_link_checks.py:68,131,175,249`; `test_link_problem.py:169` |
+| Invariant: unreadable sentence byte-identical, exit 2, no link text | clear | `test_link_problem.py:116-122`, `:179-192` |
+| Invariant: local `--source` file filed | clear | `wiki-update.py:976`; `test_link_problem.py:229-238` |
+| Invariant: `only` out of `_NEG` | clear | `check.py:778` |
+| Out of scope: tidying, repo routing | clear | `link_problem` returns str or None only |
 
-Well built: one shared `link_problem` with its branches in plan order, no rewriting, and each writer checks before its first fetch or write. The tests map one-to-one to the plan's steps.
+Well built: `link_problem` is one pure function with the amended rule order, and `add_to_wiki` checks after dedup and the arXiv refusal, as the amendment requires.
 
 ## Change risk
 
 | File | Risk | Why |
 |---|---|---|
-| all 16 files | no file HIGH | the writers' edits add a refusal check before their existing external calls; no validation is removed (the repo fetcher's control-character class moved to the shared module with the same members); no auth, session, crypto, payment or migration code |
+| all 16 files (14 in the round) | no file HIGH | the writers add a refusal check before their external calls; the early `unreadable_github_link` branch moved into `link_problem` as its last rule, so no validation is removed (a link matching an existing entry now gets the dedup skip before the refusal, by the owner's amendment); no auth, session, crypto, payment or migration code |
 
 No high-risk file; the change-risk lens was not run.
 
 ## needs-a-human
 
-None. A spec resolved, and no finding is in auth, authz, token or session handling, or a data migration. One question for a person sits under Standards Unverified: whether `replay_wiki_update_gap_words.py` stays.
+None. A spec resolved, and no finding is in auth, authz, token or session handling, or a data migration. Questions for a person sit under Unverified: an existing local path holding a control character is exempt from the check and written as `source_url: file://...` (Standards); whether the PDF fetcher's scheme test should be case-insensitive (Spec).
 
 ## Summary
 
-Standards: 11 findings (1 important, 4 suggestions, 6 nits); worst is the two overlapping GitHub-link rules in `_source_identity.py` and `wiki-update.py`. Spec: 3 findings (all nits); worst is `fetchers.md:22` overstating what the repo fetcher refuses. Change risk: not run. The two axes do not overlap on a finding. Both axes' findings are worth reading before the change moves on; none is rolled up.
+Standards: 7 findings (3 suggestions, 4 nits); worst is the host pattern written twice in `_source_identity.py` (a leftover of standards-1), then the unhandled `expanduser()` raise path. Spec: 3 findings (1 suggestion, 2 nits); worst is `link_refusal` calling `exists()` with no handler where the plan says "False on OSError or ValueError". Of the addressed round-1 findings, the checks found standards-1, -2, -4, -5, -6, -10, spec-1 (in substance) and spec-2 fixed; standards-9 fixed as specified with a residual raise path; spec-3 not fully fixed. The two axes agree on the `exists()`/`expanduser()` error path at `wiki-update.py:976`. Change risk: not run. Acting on the findings in the two axes is worth doing before the change moves on; none is rolled up.
 
 VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk NOT RUN · needs-a-human 0
