@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "step": "red-team",
- "captured_at": "2026-11-30T18:18:06Z",
+ "captured_at": "2026-11-30T18:52:09Z",
  "repo_root": "C:/github.com/llm-wiki-bootstrap",
- "head": "1858718aa9ec624b6ea3580d011465712d436156",
+ "head": "9cc5b08568300aac751dd2d83b07f88b9a269533",
  "files": {
   ".claude/do-code-change.json": "sha256:fb76e2342b68d8f614df3ab65cd2020412a1c189b3c36e3b73a99e31a3d115c3",
   ".claude/hooks/enforce_uv.py": "sha256:fc843a1ced65d6c785ad1fec03a933157bd0d6932cb7a51d8d4b26559b46b579",
@@ -15,7 +15,8 @@
   ".do-code-change/255-repo-link-gaps/plan-red-team-4.md": "sha256:7a76dae637fa45fd8d01749404a972dbebcf55ccd79b32cf4c6a9f8a95a9de5c",
   ".do-code-change/255-repo-link-gaps/plan-red-team-5.md": "sha256:b630db9f627678a417178116d83887fcbf0654870fce5893b12028732e575363",
   ".do-code-change/255-repo-link-gaps/plan-red-team-6.md": "sha256:c318a51b6eb4a94215999fe9980f8893186865783758247e3e1e17e02ac7bb1a",
-  ".do-code-change/255-repo-link-gaps/plan.md": "sha256:90b1a7caf59c210d52b1bdcc59df8cca782033289599de4e072684958ff71a6f",
+  ".do-code-change/255-repo-link-gaps/plan-red-team-7.md": "sha256:c04c531b6db3b3da823eb6b5ff0428358d1fe550c5e651fe2e1c47f2b6df9f5c",
+  ".do-code-change/255-repo-link-gaps/plan.md": "sha256:2daedaf36524e9bbb565be7fda6081372abcf496bb3c02af0193bf005f27e29b",
   ".do-code-change/255-repo-link-gaps/requirements.md": "sha256:61f9b5cad3c86150d67268103a4ed97b27f424faa710f5681e27fe389fb11666",
   ".do-code-change/archive/2026-11-12-241-pre-commit-dcc-check/budget.json": "sha256:ab7918689969d433a7b72c15db08dbdaf370dd630e2176eab64ef2cb1b7c8529",
   ".do-code-change/archive/2026-11-12-241-pre-commit-dcc-check/checkpoints.md": "sha256:8c5958c1d594536d44eef2f246feca997d1e04eb067e36c5d98fbbd61293cdf7",
