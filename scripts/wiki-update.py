@@ -973,7 +973,11 @@ def link_refusal(source, source_url_override):
     """The sentence to refuse `--source-url` or `--source` with when it is not a clean link, else None. A `--source` that
     names an existing local file is a path, not a link."""
     source_url_problem = link_problem(source_url_override, "--source-url")
-    source_problem = None if Path(source).expanduser().exists() else link_problem(source, "--source")
+    try:
+        is_local_file = Path(source).expanduser().exists()
+    except (OSError, ValueError, RuntimeError):   # no home folder for a `~`, an unreadable path: not a file, so the link rule decides
+        is_local_file = False
+    source_problem = None if is_local_file else link_problem(source, "--source")
     return source_url_problem or source_problem
 
 

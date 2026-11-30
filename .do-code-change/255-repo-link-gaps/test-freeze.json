@@ -476,30 +476,6 @@
     "unfrozen_reason": "name review round 1: assertions strengthened to check what the name claims; none loosened"
   },
   {
-    "file": "tests/scripts/test_fetcher_link_checks.py",
-    "test_name": "gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "a5d35619be72739c7d3817499cd533960a96b7cd7bc5de16bbeab2c6faf7e1db",
-    "frozen_at_step": 4,
-    "frozen_at": "2026-11-30",
-    "red": {
-      "command": "uv run python tests/scripts/test_fetcher_link_checks.py",
-      "exit": 1,
-      "tail": "PASS youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': returns 2 with the sentence\nPASS youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': no transcript fetch (so no 429 fallback), no raw folder\nPASS youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given: the fake saw the link as given, once, and the run ended with exit 1\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: exit 1 and the step is partial  [(0, 'completed', '')]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: only the clean candidate is queued  [(['https://example.org/clean-newsletter', 'https://example.org/zzbad'], [{'priority': 3, 'url': 'https://example.org/zzbad\\u2028title: x', 'reason': 'test', 'timestamp': '2026-11-30T15:47:38-05:00'}, {'priority': 3, 'url': 'https://example.org/clean-newsletter', 'reason': 'test', 'timestamp': '2026-11-30T15:47:38-05:00'}])]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: only one raw is copied, none for the bad candidate  [['2026-11-30-mail-1.md', '2026-11-30-mail-2.md']]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: the bad one is deferred with the sentence as its reason  [[]]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: stderr names candidate 1 and the sentence, not the link\nPASS gmail_candidate_not_approved_or_of_link_kind_is_not_checked_here: a bad email candidate that is not approved is skipped as not approved, exit 0, completed\nPASS gmail_candidate_not_approved_or_of_link_kind_is_not_checked_here: a link-kind candidate gets no check from this script\nPASS gmail_clean_batch_still_ends_completed_with_exit_0: exit 0, completed, both queued\n33/38 passed",
-      "date": "2026-11-30"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
-        "date": "2026-11-30",
-        "step": 4,
-        "hash": "a5d35619be72739c7d3817499cd533960a96b7cd7bc5de16bbeab2c6faf7e1db"
-      }
-    ],
-    "unfrozen_reason": "name review round 1: assertions strengthened to check what the name claims; none loosened"
-  },
-  {
     "file": "tests/scripts/test_wiki_update_gap_words.py",
     "test_name": "test_neg_accepts_absent",
     "hash_of": "test",
@@ -960,19 +936,6 @@
   },
   {
     "file": "tests/scripts/test_link_problem.py",
-    "test_name": "link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "c85d37edef758ac58e1d4fa50cbfe694627279639972763c94fb087d5af18981",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-11-30",
-    "green_reason": {
-      "reason": "standards-9: shows Path(source).exists() does not raise for a NUL or an invalid name on this Python (3.13, and 3.12 catches ValueError inside Path.exists), so the try/except around it is removed; bite: re-adding nothing needed, a missing --source check makes the sentence line fail",
-      "date": "2026-11-30"
-    }
-  },
-  {
-    "file": "tests/scripts/test_link_problem.py",
     "test_name": "control_character_in_source_url_is_refused_writing_nothing",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -997,36 +960,6 @@
         "date": "2026-11-30",
         "step": "fix-1",
         "hash": "9af68ab9c28bbb4cde9792fcbabf9bb4b0c3f95ffe1966afd0a402da285d0edf"
-      }
-    ],
-    "unfrozen_reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened"
-  },
-  {
-    "file": "tests/scripts/test_fetcher_link_checks.py",
-    "test_name": "page_url_that_is_unclean_is_refused_before_the_fetch_slot",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "b242d43a79bec7f9d7ef31e7c24bc02b87782ba9077661c3ccb52b1ab0934773",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-11-30",
-    "red": {
-      "command": "uv run python tests/scripts/test_fetcher_link_checks.py",
-      "exit": 1,
-      "tail": "FAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://example.com/a b': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': exit 2 with the sentence  [(5, 'error: no page-fetch slot came free in 300s; retry later\\n')]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nPASS page_url_that_is_clean_reaches_the_fetch_slot: the slot was asked for once and no link refusal was printed\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc\\u2028def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': no transcript fetch (so no 429 fallback), no raw folder  [(['https://github.com//o/r'], True)]\nPASS youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given: the fake saw the link as given, once, and the run ended with exit 1\n6/30 passed",
-      "date": "2026-11-30"
-    },
-    "unfreezes": [
-      {
-        "reason": "the raw U+2028 character the writing tool had put into the test source is written as the escape it stands for; the value tested is identical, no assertion changed",
-        "date": "2026-11-30",
-        "step": 3,
-        "hash": "40e6a6c3e505839f74337df54c1296b69886c8362d0daad6325ecf9ab431ec81"
-      },
-      {
-        "reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened",
-        "date": "2026-11-30",
-        "step": "fix-1",
-        "hash": "b242d43a79bec7f9d7ef31e7c24bc02b87782ba9077661c3ccb52b1ab0934773"
       }
     ],
     "unfrozen_reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened"
@@ -1063,42 +996,6 @@
         "date": "2026-11-30",
         "step": "fix-1",
         "hash": "eaa2e85ac2b9c2e34b79fb868290aa0757138d7c457cf48f9dc2873bdc7478b4"
-      }
-    ],
-    "unfrozen_reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened"
-  },
-  {
-    "file": "tests/scripts/test_fetcher_link_checks.py",
-    "test_name": "youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "04598069a12232fa6b4ee733db09150697afcba308c8e4d6f6040dea0c068596",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-11-30",
-    "red": {
-      "command": "uv run python tests/scripts/test_fetcher_link_checks.py",
-      "exit": 1,
-      "tail": "FAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://example.com/a b': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': exit 2 with the sentence  [(5, 'error: no page-fetch slot came free in 300s; retry later\\n')]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nPASS page_url_that_is_clean_reaches_the_fetch_slot: the slot was asked for once and no link refusal was printed\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc\\u2028def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': no transcript fetch (so no 429 fallback), no raw folder  [(['https://github.com//o/r'], True)]\nPASS youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given: the fake saw the link as given, once, and the run ended with exit 1\n6/30 passed",
-      "date": "2026-11-30"
-    },
-    "unfreezes": [
-      {
-        "reason": "the raw U+2028 character the writing tool had put into the test source is written as the escape it stands for; the value tested is identical, no assertion changed",
-        "date": "2026-11-30",
-        "step": 3,
-        "hash": "25823262ad155a70b0b8b9dc8ed19e0e750683b226b5923160774ff449efb993"
-      },
-      {
-        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
-        "date": "2026-11-30",
-        "step": 3,
-        "hash": "4c2a349a27117cdd6c86f528e240bd06b517a678627dc6862eb0a621829769e5"
-      },
-      {
-        "reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened",
-        "date": "2026-11-30",
-        "step": "fix-1",
-        "hash": "04598069a12232fa6b4ee733db09150697afcba308c8e4d6f6040dea0c068596"
       }
     ],
     "unfrozen_reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened"
@@ -1160,5 +1057,137 @@
       }
     ],
     "unfrozen_reason": "fix round 1 standards-4/5: writer replay (writer-reply-fix1.md, saved whole): the two overlapping overstat tests merged into this one loop; the lowercase test no longer reads check.py's source; no assertion loosened except the source-text half the review asked to drop"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6e96802be1cfc6ccf8ea07fb77c3eef1ba0b5be385c81b0af22469d0017de56e",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "PASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/o/r.git: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/someone: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/orgs/o/people: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/o/r/pull/5: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: git@github.com:o/r.git: clean\nPASS odd_two_segment_github_link_matching_an_existing_entry_prints_the_dedup_skip: exit 0 with the dedup skip, no refusal, nothing new written\nPASS link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising: the --source sentence\nPASS link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising: 'https://x.org/a?b<c>|d*' does not raise\nFAIL link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising: '~/x.md' does not raise  [RuntimeError('Could not determine home directory.')]\nFAIL link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising: '~nosuchuser/x.md' does not raise  [RuntimeError('Could not determine home directory.')]\nPASS link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising: 'C:/no/such/\\x00file' does not raise\n207/209 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 2 standards-15/spec-5: sources ~/x.md and ~nosuchuser/x.md run with no home folder set (red: link_refusal raises RuntimeError); standards-17: the odd name meant a NUL, now chr(0) (the colon was an invented example, a mistake)",
+        "date": "2026-11-30",
+        "step": "fix-2",
+        "hash": "6e96802be1cfc6ccf8ea07fb77c3eef1ba0b5be385c81b0af22469d0017de56e"
+      }
+    ],
+    "unfrozen_reason": "fix round 2 standards-15/spec-5: sources ~/x.md and ~nosuchuser/x.md run with no home folder set (red: link_refusal raises RuntimeError); standards-17: the odd name meant a NUL, now chr(0) (the colon was an invented example, a mistake)"
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "75fd49c8a0a942d757bbcd4997e737d630b1c7f6d9e2501ca92c8c4524f9faf4",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetcher_link_checks.py",
+      "exit": 1,
+      "tail": "PASS youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': returns 2 with the sentence\nPASS youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': no transcript fetch (so no 429 fallback), no raw folder\nPASS youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given: the fake saw the link as given, once, and the run ended with exit 1\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: exit 1 and the step is partial  [(0, 'completed', '')]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: only the clean candidate is queued  [(['https://example.org/clean-newsletter', 'https://example.org/zzbad'], [{'priority': 3, 'url': 'https://example.org/zzbad\\u2028title: x', 'reason': 'test', 'timestamp': '2026-11-30T15:47:38-05:00'}, {'priority': 3, 'url': 'https://example.org/clean-newsletter', 'reason': 'test', 'timestamp': '2026-11-30T15:47:38-05:00'}])]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: only one raw is copied, none for the bad candidate  [['2026-11-30-mail-1.md', '2026-11-30-mail-2.md']]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: the bad one is deferred with the sentence as its reason  [[]]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: stderr names candidate 1 and the sentence, not the link\nPASS gmail_candidate_not_approved_or_of_link_kind_is_not_checked_here: a bad email candidate that is not approved is skipped as not approved, exit 0, completed\nPASS gmail_candidate_not_approved_or_of_link_kind_is_not_checked_here: a link-kind candidate gets no check from this script\nPASS gmail_clean_batch_still_ends_completed_with_exit_0: exit 0, completed, both queued\n33/38 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 4,
+        "hash": "a5d35619be72739c7d3817499cd533960a96b7cd7bc5de16bbeab2c6faf7e1db"
+      },
+      {
+        "reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-2",
+        "hash": "75fd49c8a0a942d757bbcd4997e737d630b1c7f6d9e2501ca92c8c4524f9faf4"
+      }
+    ],
+    "unfrozen_reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened"
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "page_url_that_is_unclean_is_refused_before_the_fetch_slot",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4c48bd31fcfebfc23b653720434952ef9bb48589b1bbb29d63cbf0933d53fbf5",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetcher_link_checks.py",
+      "exit": 1,
+      "tail": "FAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://example.com/a b': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': exit 2 with the sentence  [(5, 'error: no page-fetch slot came free in 300s; retry later\\n')]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nPASS page_url_that_is_clean_reaches_the_fetch_slot: the slot was asked for once and no link refusal was printed\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc\\u2028def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': no transcript fetch (so no 429 fallback), no raw folder  [(['https://github.com//o/r'], True)]\nPASS youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given: the fake saw the link as given, once, and the run ended with exit 1\n6/30 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "the raw U+2028 character the writing tool had put into the test source is written as the escape it stands for; the value tested is identical, no assertion changed",
+        "date": "2026-11-30",
+        "step": 3,
+        "hash": "40e6a6c3e505839f74337df54c1296b69886c8362d0daad6325ecf9ab431ec81"
+      },
+      {
+        "reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-1",
+        "hash": "b242d43a79bec7f9d7ef31e7c24bc02b87782ba9077661c3ccb52b1ab0934773"
+      },
+      {
+        "reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-2",
+        "hash": "4c48bd31fcfebfc23b653720434952ef9bb48589b1bbb29d63cbf0933d53fbf5"
+      }
+    ],
+    "unfrozen_reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened"
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b3d9fa8439e42d80eb4b0e07ce3846b4e24a3585239a9891975ff075f65cacb9",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetcher_link_checks.py",
+      "exit": 1,
+      "tail": "FAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://example.com/a b': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': exit 2 with the sentence  [(5, 'error: no page-fetch slot came free in 300s; retry later\\n')]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nPASS page_url_that_is_clean_reaches_the_fetch_slot: the slot was asked for once and no link refusal was printed\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc\\u2028def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': no transcript fetch (so no 429 fallback), no raw folder  [(['https://github.com//o/r'], True)]\nPASS youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given: the fake saw the link as given, once, and the run ended with exit 1\n6/30 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "the raw U+2028 character the writing tool had put into the test source is written as the escape it stands for; the value tested is identical, no assertion changed",
+        "date": "2026-11-30",
+        "step": 3,
+        "hash": "25823262ad155a70b0b8b9dc8ed19e0e750683b226b5923160774ff449efb993"
+      },
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 3,
+        "hash": "4c2a349a27117cdd6c86f528e240bd06b517a678627dc6862eb0a621829769e5"
+      },
+      {
+        "reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-1",
+        "hash": "04598069a12232fa6b4ee733db09150697afcba308c8e4d6f6040dea0c068596"
+      },
+      {
+        "reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-2",
+        "hash": "b3d9fa8439e42d80eb4b0e07ce3846b4e24a3585239a9891975ff075f65cacb9"
+      }
+    ],
+    "unfrozen_reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened"
   }
 ]

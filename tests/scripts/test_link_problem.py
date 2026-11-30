@@ -330,13 +330,18 @@ def link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_
     spec.loader.exec_module(wu)
     got = wu.link_refusal("a" + chr(0) + "b", None)
     check(f"{name}: the --source sentence", got == f"--source {CONTROL_SENTENCE}", got)
-    for odd_name in ("https://x.org/a?b<c>|d*", "C:/no/such/" + chr(0x3a) + "file"):
-        try:
-            wu.link_refusal(odd_name, None)
-            raised = None
-        except Exception as e:  # the point of the test: asking whether a --source is a file never raises
-            raised = repr(e)
-        check(f"{name}: {odd_name!r} does not raise", raised is None, raised)
+    home_vars = ("USERPROFILE", "HOME", "HOMEDRIVE", "HOMEPATH")
+    saved = {k: os.environ.pop(k) for k in home_vars if k in os.environ}   # no home folder: `~` cannot be expanded
+    try:
+        for odd_name in ("https://x.org/a?b<c>|d*", "~/x.md", "~nosuchuser/x.md", "C:/no/such/" + chr(0) + "file"):
+            try:
+                wu.link_refusal(odd_name, None)
+                raised = None
+            except Exception as e:  # the point of the test: asking whether a --source is a file never raises
+                raised = repr(e)
+            check(f"{name}: {odd_name!r} does not raise", raised is None, raised)
+    finally:
+        os.environ.update(saved)
 
 
 TESTS = (

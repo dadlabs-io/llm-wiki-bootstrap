@@ -129,6 +129,7 @@ def page_url_that_is_unclean_is_refused_before_the_fetch_slot():
     name = "page_url_that_is_unclean_is_refused_before_the_fetch_slot"
     real = page.acquire_fetch_slot
     for link, sentence in (("https://example.com/a\u2028b", CONTROL_SENTENCE), ("https://example.com/a\u0085b", CONTROL_SENTENCE), ("https://example.com/a\u2029b", CONTROL_SENTENCE), ("https://example.com/a b", CONTROL_SENTENCE),
+                           ("https://example.com/a\nb", CONTROL_SENTENCE),
                            ("https://github.com//o/r/x", None)):
         calls: list = []
         page.acquire_fetch_slot = lambda *a, calls=calls, **k: calls.append(a)
@@ -173,7 +174,8 @@ def youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder():
     name = "youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder"
     real = youtube.download_transcript
     for link, sentence in (("https://www.youtube.com/watch?v=abc\u2028def", CONTROL_SENTENCE), ("https://www.youtube.com/watch?v=abc\u0085def", CONTROL_SENTENCE), ("https://www.youtube.com/watch?v=abc\u2029def", CONTROL_SENTENCE), 
-                           ("https://www.youtube.com/watch?v=abc def", CONTROL_SENTENCE), ("https://github.com//o/r", None)):
+                           ("https://www.youtube.com/watch?v=abc def", CONTROL_SENTENCE),
+                           ("https://www.youtube.com/watch?v=abc\ndef", CONTROL_SENTENCE), ("https://github.com//o/r", None)):
         calls: list = []
         youtube.download_transcript = lambda url, calls=calls: calls.append(url)
         try:
@@ -246,18 +248,25 @@ def queued_sources(nb: Path) -> list[str]:
 
 def gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued():
     name = "gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued"
-    bad, good = "https://example.org/zzbad\u2028title: x", "https://example.org/clean-newsletter"
+    good = "https://example.org/clean-newsletter"
+    for c in ("\u2028", "\u0085", "\u2029", "\n"):
+        bad = f"https://example.org/zzbad{c}title: x"
+        check_one(name, c, bad, good)
+
+
+def check_one(name, c, bad, good):
+    label = f"{name}: U+{ord(c):04X}"
     with tempfile.TemporaryDirectory() as td:
         p, nb, run = gmail_queue(Path(td), [("email", bad), ("email", good)], "recommended")
         step = json.loads((run / "email-fetch.json").read_text(encoding="utf-8"))
         raws = sorted(f.name for f in (nb / "raw").glob("*")) if (nb / "raw").is_dir() else []
         sources = queued_sources(nb)
-    check(f"{name}: exit 1 and the step is partial", p.returncode == 1 and step["status"] == "partial", (p.returncode, step["status"], p.stderr[-300:]))
-    check(f"{name}: only the clean candidate is queued", sources == [good] and [r["url"] for r in step["queued"]] == [good], (sources, step["queued"]))
-    check(f"{name}: only the second mail's raw is copied, none for the bad candidate", raws == ["2026-11-30-mail-2.md"], raws)
-    check(f"{name}: the bad one is deferred with the sentence as its reason",
+    check(f"{label}: exit 1 and the step is partial", p.returncode == 1 and step["status"] == "partial", (p.returncode, step["status"], p.stderr[-300:]))
+    check(f"{label}: only the clean candidate is queued", sources == [good] and [r["url"] for r in step["queued"]] == [good], (sources, step["queued"]))
+    check(f"{label}: only the second mail's raw is copied, none for the bad candidate", raws == ["2026-11-30-mail-2.md"], raws)
+    check(f"{label}: the bad one is deferred with the sentence as its reason",
           [(r["url"], r["reason"]) for r in step["deferred"]] == [(bad, f"the link {CONTROL_SENTENCE}")], step["deferred"])
-    check(f"{name}: stderr names candidate 1 and the sentence, not the link",
+    check(f"{label}: stderr names candidate 1 and the sentence, not the link",
           "candidate 1" in p.stderr and CONTROL_SENTENCE in p.stderr and "zzbad" not in p.stderr, p.stderr[-300:])
 
 
