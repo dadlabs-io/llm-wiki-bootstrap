@@ -106,3 +106,5 @@ Round 8 found two plan errors, applied by the planner (6882ae3); its noted item 
 If the plan needs fixes lets do the fixes and then review again. Easier then fixing the code that has the errors in it"
 
 Recorded as: B, and a standing rule for this run: plan fixes are followed by another red-team until one comes back clean. The file-name space asked back (my pick: a `file://` link skips only the white-space rule, control characters still refused).
+
+File-name space, answer verbatim: "You seem to understand the space, so what are you asking? Lets fix it now". Recorded as: a `file://` link skips only the white-space rule; control characters are still refused; one test.
