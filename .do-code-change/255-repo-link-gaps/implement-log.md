@@ -46,3 +46,6 @@ All exit 0 except two, both pre-existing: `test_wiki_update_fixture_repos.py` 32
 ## Follow-up round (coordinator)
 Name fixes and the second writer replay as in `name-review.md`. `_GAP_WORDS` question: Mark's ruling relayed by the coordinator, absent/unlike/overstat leave it (as applied). M72 rerun and the last full-suite run: see the hand-back.
 M72 rerun after the writer's second replay: killed by `wiki_update_gap_words` ("_NEG rejects a claim sentence whose only gap-like word, 'cannot', ..."). Rerun of M12, M41, M57, M70, M71, M72 on the renamed tests: all killed. Final table: 50 mutants, 50 killed, 0 survived (`hand-mutation-result.json`, rerun detail in `hand-mutation-result-followup.json`).
+
+## Prescan follow-up
+`review-prescan.py --diff-base a02efca` flagged the review id `standards-28` in two comments. Both reworded in plain words (`tests/scripts/test_wiki_update_gap_words.py` docstring line 9 and the comment above `_GAP_WORDS` in `tests/skills/wiki-update/check.py`): "the earlier #244 fix that took it out". This is a comment-only divergence from the eval-case-writer's returned text (`writer-reply-step5.md` and `writer-reply-step5b.md` keep the original wording); the pattern text is byte for byte the writer's. No test hash changed, so no re-freeze. Prescan now exit 0.

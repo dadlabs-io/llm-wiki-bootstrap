@@ -6,7 +6,7 @@
 Loads tests/skills/wiki-update/check.py and runs its `_NEG` over claim sentences: a sentence a model could write in an
 entry's `## Code sanity check`, holding a claim term of the repo-code-check, repo-fake or repo-doubt case named beside
 it (the terms are read from cases.json). `absent`, `unlike` and `overstat\\w*` must be accepted (the stem by four
-words); `only` must not be (adding it back reverses the #244 standards-28 fix), nor `unlikely`, `absently`, a gap word
+words); `only` must not be (adding it back reverses the earlier #244 fix that took it out), nor `unlikely`, `absently`, a gap word
 inside a longer word (`cannot` holds `not`, which kills a `_NEG` without its left word boundary), or a sentence with no
 gap word. `only` is covered by the shipped 'MAY BE A FALSE FAIL' flag of `_gap_detail`, tested here too, against a
 control sentence that differs from it by the word `only` alone. The sentences are lowercase, as check() lowercases the

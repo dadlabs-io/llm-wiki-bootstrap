@@ -789,7 +789,7 @@ _DOUBT = re.compile(
 _MISMATCH = re.compile(r"stub|canned|not ?implemented|placeholder|hard-?coded|todo|obfuscat|contradict|does not|doesn't|no real|constant|always return")
 # Gap wording that _NEG (and _DOUBT) do not know. Used only to explain a FAILED gap check, never to decide it. `absent`,
 # `unlike` and `overstat\w*` moved into _NEG (task #255 Decision 5); `only` stays out of _NEG (adding it back reverses the
-# #244 standards-28 fix: a claim sentence with `only` once passed by accident) and is flagged here instead.
+# earlier #244 fix that took it out: a claim sentence with `only` once passed by accident) and is flagged here instead.
 _GAP_WORDS = re.compile(
     r"\b(?:only|nothing|nowhere|neither|nor|cannot|can't|don't|won't|aren't|wasn't|weren't|hasn't|haven't"
     r"|fail(?:s|ed)? to|falls? short|unbacked|however|merely|rather than|except|whereas|inconsistent|contradict\w*)\b")
