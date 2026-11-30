@@ -46,3 +46,15 @@ Red-team items:
 Next: the planner revises plan.md in place for these answers, then a red-team of the revision before implement.
 
 Load-bearing (non-binding opinion): yes — q0 decides which mangled links are refused and which are filed, the point of the change.
+
+## Plan confirmation, round-3 red-team choices — 2026-11-30
+
+Asked on Discord, one at a time, background first. Answers verbatim:
+
+- R3-1, the queue ticket gets the raw name/link (options: A the Drive and Gmail writers pass the escaped name and stripped link to `wiki-list-add.py`, that script unchanged [my pick] / B leave out and say so / C card a follow-up). Mark first asked: "Should we treat all weeks the same characters and everything? Like do we need to have separate processes for each and" (answered: one shared check every writer calls; only the action on a hit differs, a link refused, a name escaped). Then: "A"
+- R3-3 (2), the no-`only` pin (options: A keep the must-fail sentences as a kept test file [my pick] / B mark the row `none`, the replay as one-off proof): "A"
+- R3-4, repo typos the small rule leaves as pages (`https//github.com/o/r`, `https:// github.com/o/r`, `github.com\o\r`) (options: A keep the small rule and list them as not fixed, filed as today [my pick] / B widen the repair): "A let's wait until these actually show up as a problem"
+
+Plan errors, applied by the planner without a question: R3-2 (the mixed dot-and-empty tail forms in step 2's list, the table and Risks; the dot drop and trailing-empty drop repeat until neither applies) and R3-3 (1) (step 17's refusal reworded to "edits the branch of an existing kind"; the shared `_NEG` constant is the allowed edit).
+
+Next: the planner revises plan.md for these, then a red-team of that revision.
