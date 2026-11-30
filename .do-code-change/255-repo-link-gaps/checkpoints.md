@@ -58,3 +58,7 @@ Asked on Discord, one at a time, background first. Answers verbatim:
 Plan errors, applied by the planner without a question: R3-2 (the mixed dot-and-empty tail forms in step 2's list, the table and Risks; the dot drop and trailing-empty drop repeat until neither applies) and R3-3 (1) (step 17's refusal reworded to "edits the branch of an existing kind"; the shared `_NEG` constant is the allowed edit).
 
 Next: the planner revises plan.md for these, then a red-team of that revision.
+
+## Plan confirmation, Gmail non-email link kinds — 2026-11-30
+
+Raised by the planner while applying R3-1: a Gmail candidate whose kind is not `email` hands its link to `wiki-list-add.py` unchecked and unstripped. Asked on Discord (options: A every kind's link through the same check, a hidden character skipped loudly and the batch carries on [my pick] / B leave the other kinds and name the gap). Answer verbatim: "Agreed all links go through the same check"
