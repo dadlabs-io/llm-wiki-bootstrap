@@ -775,7 +775,7 @@ def _gt_lines(body: str) -> list[str]:
 
 
 REPO_KINDS = ("repo-code-check", "repo-refetch", "repo-docs-only", "repo-no-readme", "repo-doubt", "repo-fake", "non-repo-source")
-_NEG = re.compile(r"\b(not|no|never|lacks?|missing|without|instead|doesn't|does not|isn't|unsupported|none)\b")
+_NEG = re.compile(r"\b(not|no|never|lacks?|missing|without|instead|doesn't|does not|isn't|unsupported|none|absent|unlike|overstat\w*)\b")
 # The same text as DOUBT in tests/skills/wiki-cycle/check.py (two check.py files cannot import each other, so the
 # pattern is kept identical in both; change one, change the other).
 _DOUBT = re.compile(
@@ -787,10 +787,11 @@ _DOUBT = re.compile(
     r"|suspicious|\bsuspect|obfuscat|red flag|legitimacy|overstat|misleading|\bno (?:tests?|benchmarks?)"
     r"|\bfake|looks? fake|looked fake")
 _MISMATCH = re.compile(r"stub|canned|not ?implemented|placeholder|hard-?coded|todo|obfuscat|contradict|does not|doesn't|no real|constant|always return")
-# Gap wording that _NEG (and _DOUBT) do not know. Used only to explain a FAILED gap check, never to decide it (task #255
-# decides whether _NEG widens).
+# Gap wording that _NEG (and _DOUBT) do not know. Used only to explain a FAILED gap check, never to decide it. `absent`,
+# `unlike` and `overstat\w*` moved into _NEG (task #255 Decision 5); `only` stays out of _NEG (adding it back reverses the
+# #244 standards-28 fix: a claim sentence with `only` once passed by accident) and is flagged here instead.
 _GAP_WORDS = re.compile(
-    r"\b(?:absent|only|overstat\w*|unlike|nothing|nowhere|neither|nor|cannot|can't|don't|won't|aren't|wasn't|weren't|hasn't|haven't"
+    r"\b(?:only|nothing|nowhere|neither|nor|cannot|can't|don't|won't|aren't|wasn't|weren't|hasn't|haven't"
     r"|fail(?:s|ed)? to|falls? short|unbacked|however|merely|rather than|except|whereas|inconsistent|contradict\w*)\b")
 
 

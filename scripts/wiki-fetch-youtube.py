@@ -43,6 +43,7 @@ from _atomic_io import atomic_write_text  # noqa: E402
 # historical private names so the rest of this script is unchanged.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _wiki_config import default_vault as _default_vault, default_topic as _default_topic, resolve_vault_topic as _resolve_vault_topic  # noqa: E402
+from _source_identity import link_problem
 # Force UTF-8 stdout on Windows
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -254,6 +255,10 @@ def load_transcriber():
 
 
 def fetch_to_raw(vault_root, topic, url, ingested_by, slug_override=None):
+    # a link that would add a line to the raw's frontmatter, or an oddly spelled GitHub link, is refused before any write (task #255)
+    if problem := link_problem(url, "--url"):
+        print(f"ERROR: {problem}", file=sys.stderr)
+        return 2
     topic_root = Path(vault_root) / topic
     if not topic_root.exists():
         print(f"ERROR: topic '{topic}' not found at {topic_root}", file=sys.stderr)

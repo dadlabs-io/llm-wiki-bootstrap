@@ -77,6 +77,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text  # noqa: E402
 from _wiki_config import load_config, now_stamp, today_label, topic_root  # noqa: E402
 from _markdown import html_to_markdown  # noqa: E402 — a full-text email's saved text is Markdown (task #71)
+from _source_identity import link_problem
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -770,6 +771,12 @@ def cmd_queue(args) -> int:
         reason = (review.get(str(c["n"])) or {}).get("reason", "")
         if c["n"] not in approved:
             skipped.append(_row(c["url"], f"not approved ({review[str(c['n'])]['decision']}): {reason}", stamp))
+            continue
+        if c["kind"] == "email" and (problem := link_problem(c["url"])):
+            # an email's link is written into its raw's frontmatter: a link that would add a line there is skipped, loudly (task #255)
+            failed += 1
+            step["deferred"].append(_row(c["url"], problem, stamp))
+            print(f"error: candidate {c['n']} not queued: {problem}", file=sys.stderr)
             continue
         cmd = [sys.executable, str(add), "--topic", args.topic, "--title", c["title"][:200],
                "--added-by", "email-fetch", "--priority", str(args.priority)]

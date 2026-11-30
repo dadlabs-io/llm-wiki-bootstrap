@@ -115,6 +115,45 @@ def unreadable_github_link(url) -> bool:
     return len(segments) == 2 and segments[0].lower() not in NOT_REPO_OWNERS
 
 
+# a path or URL holding one cannot sit on one line of a raw's header or frontmatter: the C0 and C1 controls, DEL and the
+# two Unicode line and paragraph separators, which with them are every character str.splitlines() breaks a line on
+CONTROL_CHARS = re.compile("[\x00-\x1f\x7f-\x9f\u2028\u2029]")
+# the sentence after the label when a link holds one
+CONTROL_CHAR_PROBLEM = "holds a control character (a line break, tab or line separator would add a line to the raw's frontmatter)"
+# the sentence for a link on github.com spelled in a form this module cannot read; it prints no text of the link
+UNREADABLE_LINK = ("a link on github.com is written in a form this script cannot read as a repository link or a page. "
+                   "Give the repository's own https://github.com/<owner>/<name> link, or the page's own https link.")
+# a link on github.com in any spelling: an optional scheme (two letters or more, so a drive letter `C:` is none), the
+# slashes, a `user@`, `www.`, the host with one trailing dot; the host ends the link or is followed by `/ \ : ? #`
+GITHUB_ANY_LINK = re.compile(r"^(?P<scheme>[a-z][a-z0-9+.-]+:)?(?P<slashes>[/\\]*)(?:[^/\\@\s?#]*@)?(?:www\.)?github\.com\.?(?=$|[/\\:?#])", re.I)
+
+
+def link_problem(link, label="the link") -> str | None:
+    """Why `link` is not clean, as one plain sentence, else None (also for a non-string or an empty string). It tests the
+    link exactly as given: nothing is stripped, trimmed or rewritten. Not clean: a control character or any white space
+    anywhere in it (a `file://` link may hold white space, a local path may), or a link on github.com spelled oddly: a
+    backslash, a scheme not in lower case, other slashes than `//` after a scheme (or than nothing or `//` with none), or an
+    empty, `.` or `..` segment in the path."""
+    if not isinstance(link, str) or not link:
+        return None
+    if CONTROL_CHARS.search(link) or (not link.startswith("file://") and re.search(r"\s", link)):
+        return f"{label} {CONTROL_CHAR_PROBLEM}"
+    m = GITHUB_ANY_LINK.match(link)
+    if not m:
+        return None
+    scheme, slashes = m.group("scheme"), m.group("slashes")
+    if "\\" in link or (scheme and (slashes != "//" or scheme != scheme.lower())) or (not scheme and slashes not in ("", "//")):
+        return UNREADABLE_LINK
+    path = re.split(r"[?#]", link[m.end():], maxsplit=1)[0]
+    if path[:1] in ("/", ":"):
+        path = path[1:]
+    if path.endswith("/") and path != "/":
+        path = path[:-1]
+    if path and any(segment in ("", ".", "..") for segment in path.split("/")):
+        return UNREADABLE_LINK
+    return None
+
+
 def _youtube_id(host: str, path: str, query: dict) -> str | None:
     if host == "youtu.be":
         vid = path.strip("/").split("/")[0]

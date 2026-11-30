@@ -35,7 +35,7 @@ from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text  # noqa: E402
-from _source_identity import GITHUB_NAME, github_repo_url  # noqa: E402
+from _source_identity import CONTROL_CHAR_PROBLEM, CONTROL_CHARS, GITHUB_NAME, github_repo_url  # noqa: E402
 from _tier_rubric import print_tier_rubric  # noqa: E402
 from _wiki_config import default_vault as _default_vault, resolve_vault_topic as _resolve_vault_topic  # noqa: E402
 
@@ -67,9 +67,6 @@ GENERATED_NAME_ENDS = (".d.ts", ".map", ".lock")        # the file name ends wit
 GENERATED_STEM_ENDS = (".min", "_pb2", "_pb2_grpc")     # the name without its last suffix ends with one of these
 DEFAULT_MAX_CODE_KB = 300   # the code taken by default, in KB of 1024 bytes
 LEFT_OUT_LISTED = 100       # the size summary lists this many left-out files, then counts the rest
-# a path or URL holding one cannot sit on one line of the raw's header or frontmatter: the C0 and C1 controls, DEL and
-# the two Unicode line and paragraph separators, which with them are every character str.splitlines() breaks a line on
-CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f-\x9f  ]")
 UNSAFE_PATH = "control character in the path"
 
 
@@ -209,8 +206,7 @@ def git(*args: str, cwd: Path | None = None) -> subprocess.CompletedProcess:
 
 def fetch_repo(vault_root, topic, url, ingested_by, max_kb, clone_from=None, max_code_kb=DEFAULT_MAX_CODE_KB) -> int:
     if CONTROL_CHARS.search(url.strip()):
-        print("ERROR: the URL holds a control character (a line break, tab or line separator would add a line to the raw's frontmatter)",
-              file=sys.stderr)
+        print(f"ERROR: the URL {CONTROL_CHAR_PROBLEM}", file=sys.stderr)
         return 2
     repo_id = github_repo_url(url)
     if not repo_id:

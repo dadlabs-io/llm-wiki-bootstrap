@@ -56,7 +56,7 @@ from _markdown import html_to_markdown  # noqa: E402 — HTML pages saved as Mar
 from _raw_dedup import check_raw, citing_entries, report  # noqa: E402 — content dedup (task #81 P5)
 from _repo_raw import is_github_repo_raw, raw_repo, section_paths, trim_repo_raw  # noqa: E402 — a repo raw is trimmed after filing (task #244)
 from _tier_rubric import print_tier_rubric  # noqa: E402 — the rubric printed after a fetch; one copy shared with wiki-fetch-repo.py (task #244)
-from _source_identity import arxiv_pdf_url, GITHUB_NAME, github_repo_link, github_repo_url, source_key, unreadable_github_link  # noqa: E402 — one source identity for every dedup (task #96)
+from _source_identity import arxiv_pdf_url, GITHUB_NAME, github_repo_link, github_repo_url, link_problem, source_key, unreadable_github_link, UNREADABLE_LINK  # noqa: E402 — one source identity for every dedup (task #96)
 # Force UTF-8 stdout on Windows so Unicode in wiki content doesn't crash printing
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -1004,8 +1004,7 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
     elif any(unreadable_github_link(u) for u in ((source_url_override, source) if is_url else (source_url_override,))):
         # a link on github.com that no known form reads is refused, never passed on as a page (no list of link forms is
         # complete); no text of the link is printed
-        print("Refusing: a link on github.com is written in a form this script cannot read as a repository link or a page. "
-              "Give the repository's own https://github.com/<owner>/<name> link, or the page's own https link.", file=sys.stderr)
+        print(f"Refusing: {UNREADABLE_LINK}", file=sys.stderr)
         return 2
 
     # Fail fast on a folder that would create a phantom new top-level wiki
@@ -1060,6 +1059,15 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
         print(f"Refusing to fetch: {paper} is an arXiv paper; this fetch would save no paper text. Run:\n"
               f"  wiki-fetch-pdf.py --topic {topic} --source {paper} --ingested-by <who>\n"
               "(it downloads the PDF and keeps this link as source_url; then continue at step 2)", file=sys.stderr)
+        return 2
+    # A link that would add a line to the frontmatter, or a GitHub link spelled oddly, is refused before anything is fetched or
+    # written (task #255); a --source naming an existing local file is a path, not a link
+    try:
+        source_is_file = Path(source).expanduser().exists()
+    except (OSError, ValueError):
+        source_is_file = False
+    if problem := link_problem(source_url_override, "--source-url") or (None if source_is_file else link_problem(source, "--source")):
+        print(f"Refusing: {problem}", file=sys.stderr)
         return 2
     # A source fetched before is read from that raw, not fetched again (task #106); --refetch saves a
     # new copy on purpose (the source changed). A raw an entry already cites is a duplicate.

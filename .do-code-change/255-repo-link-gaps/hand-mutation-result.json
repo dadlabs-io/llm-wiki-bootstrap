@@ -1,0 +1,412 @@
+[
+ {
+  "id": "M0",
+  "file": "scripts/_source_identity.py",
+  "change": "if not m:\n        return None\n    scheme, slashes  ->  if not m:\n        return UNREADABLE_LINK\n    scheme, slashes",
+  "killed_by": "link_problem",
+  "last_line": "171/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M1",
+  "file": "scripts/_source_identity.py",
+  "change": "\"[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]\"  ->  \"[\\x7f-\\x9f\\u2028\\u2029]\"",
+  "killed_by": "link_problem",
+  "last_line": "140/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M2",
+  "file": "scripts/_source_identity.py",
+  "change": "\"[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]\"  ->  \"[\\x00-\\x1f\\x80-\\x9f\\u2028\\u2029]\"",
+  "killed_by": "link_problem",
+  "last_line": "181/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M3",
+  "file": "scripts/_source_identity.py",
+  "change": "\"[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]\"  ->  \"[\\x00-\\x1f\\x7f\\u2028\\u2029]\"",
+  "killed_by": "link_problem",
+  "last_line": "151/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M4",
+  "file": "scripts/_source_identity.py",
+  "change": "\"[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]\"  ->  \"[\\x00-\\x1f\\x7f-\\x9f\\u2029]\"",
+  "killed_by": "link_problem",
+  "last_line": "181/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M5",
+  "file": "scripts/_source_identity.py",
+  "change": "\"[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]\"  ->  \"[\\x00-\\x1f\\x7f-\\x9f\\u2028]\"",
+  "killed_by": "link_problem",
+  "last_line": "183/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M6",
+  "file": "scripts/_source_identity.py",
+  "change": "or (not link.startswith(\"file://\") and re.search(r\"\\s\", link))  ->  or False",
+  "killed_by": "link_problem",
+  "last_line": "176/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M7",
+  "file": "scripts/_source_identity.py",
+  "change": "if CONTROL_CHARS.search(link) or (not link  ->  if (CONTROL_CHARS.search(link) and not link.startswith(\"file://\")) or (not link",
+  "killed_by": "link_problem",
+  "last_line": "183/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M8",
+  "file": "scripts/_source_identity.py",
+  "change": "not link.startswith(\"file://\") and re.search  ->  not \"://\" in link and re.search",
+  "killed_by": "link_problem",
+  "last_line": "179/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M9",
+  "file": "scripts/_source_identity.py",
+  "change": "if \"\\\\\" in link or  ->  if False or",
+  "killed_by": "link_problem",
+  "last_line": "183/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M10",
+  "file": "scripts/_source_identity.py",
+  "change": "(scheme and (slashes != \"//\" or scheme != scheme.lower()))  ->  (scheme and (scheme != scheme.lower()))",
+  "killed_by": "link_problem",
+  "last_line": "177/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M11",
+  "file": "scripts/_source_identity.py",
+  "change": "(scheme and (slashes != \"//\" or scheme != scheme.lower()))  ->  (scheme and (slashes != \"//\"))",
+  "killed_by": "link_problem",
+  "last_line": "184/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M12",
+  "file": "scripts/_source_identity.py",
+  "change": "or (not scheme and slashes not in (\"\", \"//\")):  ->  :",
+  "killed_by": "link_problem",
+  "last_line": "190/191 passed",
+  "killed": true,
+  "second_run": "rerun after the follow-up round"
+ },
+ {
+  "id": "M13",
+  "file": "scripts/_source_identity.py",
+  "change": "path = path[1:]  ->  path = path.lstrip(\"/:\")",
+  "killed_by": "link_problem",
+  "last_line": "183/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M14",
+  "file": "scripts/_source_identity.py",
+  "change": "if path.endswith(\"/\") and path != \"/\":  ->  if False:",
+  "killed_by": "link_problem",
+  "last_line": "183/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M15",
+  "file": "scripts/_source_identity.py",
+  "change": "for segment in path.split(\"/\")  ->  for segment in path.split(\"/\") if segment != \".\"",
+  "killed_by": "link_problem",
+  "last_line": "183/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M16",
+  "file": "scripts/_source_identity.py",
+  "change": "segment in (\"\", \".\", \"..\")  ->  segment in (\"\", \".\")",
+  "killed_by": "link_problem",
+  "last_line": "184/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M17",
+  "file": "scripts/_source_identity.py",
+  "change": "segment in (\"\", \".\", \"..\")  ->  segment in (\".\", \"..\")",
+  "killed_by": "link_problem",
+  "last_line": "179/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M18",
+  "file": "scripts/_source_identity.py",
+  "change": "(?P<scheme>[a-z][a-z0-9+.-]+:)?  ->  (?P<scheme>[a-z][a-z0-9+.-]*:)?",
+  "killed_by": "link_problem",
+  "last_line": "183/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M19",
+  "file": "scripts/_source_identity.py",
+  "change": "(?:[^/\\\\@\\s?#]*@)?  ->  (?:[^/\\\\@\\s]*@)?",
+  "killed_by": "link_problem",
+  "last_line": "183/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M20",
+  "file": "scripts/_source_identity.py",
+  "change": "if not isinstance(link, str) or not link:  ->  if not link:",
+  "killed_by": "link_problem",
+  "last_line": "182/183 passed",
+  "killed": true
+ },
+ {
+  "id": "M21",
+  "file": "scripts/_source_identity.py",
+  "change": "return f\"{label} {CONTROL_CHAR_PROBLEM}\"  ->  return CONTROL_CHAR_PROBLEM",
+  "killed_by": "link_problem",
+  "last_line": "149/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M22",
+  "file": "scripts/_source_identity.py",
+  "change": "if path and any(  ->  if any(",
+  "killed_by": "link_problem",
+  "last_line": "183/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M23",
+  "file": "scripts/_source_identity.py",
+  "change": "holds a control character (a line break  ->  holds a control char (a line break",
+  "killed_by": "link_problem",
+  "last_line": "146/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M24",
+  "file": "scripts/_source_identity.py",
+  "change": "a link on github.com is written in a form  ->  a link on github is written in a form",
+  "killed_by": "link_problem",
+  "last_line": "164/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M25",
+  "file": "scripts/_source_identity.py",
+  "change": "(?:www\\.)?github\\.com\\.?(?=$|[/\\\\:?#])  ->  (?:www\\.)?github\\.com\\.?",
+  "killed_by": "link_problem",
+  "last_line": "188/191 passed",
+  "killed": true,
+  "first_run": "SURVIVED (tests then: no test file killed it)"
+ },
+ {
+  "id": "M26",
+  "file": "scripts/_source_identity.py",
+  "change": "if path[:1] in (\"/\", \":\"):  ->  if path[:1] in (\"/\",):",
+  "killed_by": "link_problem",
+  "last_line": "190/191 passed",
+  "killed": true,
+  "first_run": "SURVIVED (tests then: no test file killed it)"
+ },
+ {
+  "id": "M30",
+  "file": "scripts/wiki-update.py",
+  "change": "block starting '# A link that would add a line to the fr' moved in front of 'is_url = source.startswith((\"http://\", \"https://\")'",
+  "killed_by": "link_problem",
+  "last_line": "184/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M31",
+  "file": "scripts/wiki-update.py",
+  "change": "block starting '# A link that would add a line to the fr' moved in front of '# An arXiv paper link is a PDF: this fetch'",
+  "killed_by": "repo_link_forms",
+  "last_line": "114/116 passed",
+  "killed": true
+ },
+ {
+  "id": "M32",
+  "file": "scripts/wiki-update.py",
+  "change": "block starting '# A link that would add a line to the fr' moved in front of '# Dedup: if --source-url override'",
+  "killed_by": "link_problem",
+  "last_line": "184/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M33",
+  "file": "scripts/wiki-update.py",
+  "change": "or (None if source_is_file else link_problem(source, \"--source\"))  ->  ",
+  "killed_by": "link_problem",
+  "last_line": "181/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M34",
+  "file": "scripts/wiki-update.py",
+  "change": "(None if source_is_file else link_problem(source, \"--source\"))  ->  link_problem(source, \"--source\")",
+  "killed_by": "link_problem",
+  "last_line": "184/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M35",
+  "file": "scripts/wiki-update.py",
+  "change": "link_problem(source_url_override, \"--source-url\") or  ->  ",
+  "killed_by": "link_problem",
+  "last_line": "175/185 passed",
+  "killed": true
+ },
+ {
+  "id": "M36",
+  "file": "scripts/wiki-update.py",
+  "change": "print(f\"Refusing: {UNREADABLE_LINK}\", file=sys.stderr)  ->  print(\"Refusing: a link on github.com\", file=sys.stderr)",
+  "killed_by": "link_problem",
+  "last_line": "190/191 passed",
+  "killed": true,
+  "first_run": "SURVIVED (tests then: no test file killed it)"
+ },
+ {
+  "id": "M40",
+  "file": "scripts/wiki-fetch-gmail.py",
+  "change": "failed += 1\n            step[\"deferred\"].append(_row(c[\"url\"], problem, stamp))  ->  step[\"deferred\"].append(_row(c[\"url\"], problem, stamp))",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "37/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M41",
+  "file": "scripts/wiki-fetch-gmail.py",
+  "change": "if c[\"kind\"] == \"email\" and (problem := link_problem(c[\"url\"])):  ->  if (problem := link_problem(c[\"url\"])):",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "37/38 passed",
+  "killed": true,
+  "second_run": "rerun after the follow-up round"
+ },
+ {
+  "id": "M42",
+  "file": "scripts/wiki-fetch-gmail.py",
+  "change": "print(f\"error: candidate {c['n']} not queued: {problem}\", file=sys.stderr)\n            continue  ->  print(f\"error: candidate {c['n']} not queued: {problem}\", file=sys.stderr)",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "36/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M43",
+  "file": "scripts/wiki-fetch-gmail.py",
+  "change": "step[\"deferred\"].append(_row(c[\"url\"], problem, stamp))\n            print(f\"error: candidate  ->  print(f\"error: candidate",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "37/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M44",
+  "file": "scripts/wiki-fetch-gmail.py",
+  "change": "print(f\"error: candidate {c['n']} not queued: {problem}\", file=sys.stderr)  ->  pass",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "37/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M50",
+  "file": "scripts/wiki-fetch-pdf.py",
+  "change": "if source.startswith((\"http://\", \"https://\")) and (problem := link_problem(source, \"--source\")):  ->  if (problem := link_problem(source, \"--source\")):",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "37/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M51",
+  "file": "scripts/wiki-fetch-pdf.py",
+  "change": "block starting '# a URL that would add a line to the raw' moved in front of 'is_url = source.startswith((\"http://\", \"https://\")'",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "34/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M52",
+  "file": "scripts/wiki-fetch-pdf.py",
+  "change": "print(f\"ERROR: {problem}\", file=sys.stderr)\n        return 2  ->  print(f\"ERROR: {problem}\", file=sys.stderr)\n        return 1",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "34/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M53",
+  "file": "scripts/wiki-fetch-page.py",
+  "change": "block starting 'if problem := link_problem(args.url' moved in front of 'print(f\"Fetching (playwright'",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "32/38 passed",
+  "killed": true,
+  "first_run": "SURVIVED (tests then: no test file killed it)"
+ },
+ {
+  "id": "M54",
+  "file": "scripts/wiki-fetch-page.py",
+  "change": "_err(problem)\n        return 2  ->  _err(problem)\n        return 1",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "35/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M55",
+  "file": "scripts/wiki-fetch-youtube.py",
+  "change": "block starting '# a link that would add a line to the ra' moved in front of 'td = download_transcript(url)'",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "35/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M56",
+  "file": "scripts/wiki-fetch-youtube.py",
+  "change": "print(f\"ERROR: {problem}\", file=sys.stderr)\n        return 2  ->  print(f\"ERROR: {problem}\", file=sys.stderr)\n        return 1",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "35/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M57",
+  "file": "scripts/wiki-fetch-repo.py",
+  "change": "print(f\"ERROR: the URL {CONTROL_CHAR_PROBLEM}\", file=sys.stderr)  ->  print(f\"ERROR: the URL holds a control char\", file=sys.stderr)",
+  "killed_by": "link_problem",
+  "last_line": "188/191 passed",
+  "killed": true,
+  "second_run": "rerun after the follow-up round"
+ },
+ {
+  "id": "M70",
+  "file": "tests/skills/wiki-update/check.py",
+  "change": "|none|absent|unlike|overstat  ->  |none|only|absent|unlike|overstat",
+  "killed_by": "wiki_update_gap_words",
+  "last_line": "  - _NEG rejects a claim sentence whose only gap word is 'only', and _GAP_WORDS finds 'only' in it and nothing else (re-adding 'only' to _NEG fails here)  [{'_NEG': 'only', '_GAP_WORDS': ['only']}]",
+  "killed": true,
+  "second_run": "rerun after the follow-up round"
+ },
+ {
+  "id": "M71",
+  "file": "tests/skills/wiki-update/check.py",
+  "change": "|none|absent|unlike|overstat\\w*)  ->  |none|absent|unlike)",
+  "killed_by": "wiki_update_gap_words",
+  "last_line": "  - _GAP_WORDS no longer carries 'overstat' (overstates, overstated, overstating, overstatement; each is in _NEG now)  [[('overstates', None, None), ('overstated', None, None), ('overstating', None, None), ('overstatement', None, None)]]",
+  "killed": true,
+  "second_run": "rerun after the follow-up round"
+ },
+ {
+  "id": "M72",
+  "file": "tests/skills/wiki-update/check.py",
+  "change": "_NEG = re.compile(r\"\\b(not|no|never  ->  _NEG = re.compile(r\"(not|no|never",
+  "killed_by": "wiki_update_gap_words",
+  "last_line": "  - _NEG rejects a claim sentence whose only gap-like word, 'cannot', holds 'not' inside it (a _NEG without its left word boundary fails here)  [{'_NEG': 'not', '_GAP_WORDS': ['cannot']}]",
+  "killed": true,
+  "second_run": "rerun after the follow-up round"
+ }
+]
