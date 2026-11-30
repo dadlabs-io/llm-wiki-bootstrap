@@ -119,3 +119,7 @@ Mark, verbatim: "ok drop both".
 Rounds 12 and 15 came back NONE FOUND (rounds 13-14: one test row, one regex class, applied). The plan's link rule was run as written over 50 examples (`probe-link-rule.py`, no mismatches). Asked on Discord whether to start coding. Answer verbatim: "Yes. Begin coding"
 
 Load-bearing (non-binding opinion): moderately — the rule decides which links are refused; every refusal is loud and nothing is tidied.
+
+## Review round 1, standards-1 (2026-11-30)
+- Finding: two GitHub-link rules (`unreadable_github_link` from #244, new `link_problem`). fp-check (`review-report-fp-check-round-1.md`): FALSE POSITIVE as worded, since neither rule subsumes the other.
+- Mark (Discord): "why do we need 2?" Answer given: two checks, one function. Plan amendment: `link_problem` takes the #244 unreadable-pair test as its last rule; the separate early call in `wiki-update.py` goes; a link matching an existing entry then gets the dedup skip before the refusal. Done in fix round 1; tests decide what else moves.
