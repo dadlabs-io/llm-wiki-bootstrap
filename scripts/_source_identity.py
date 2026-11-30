@@ -133,25 +133,33 @@ def link_problem(link, label="the link") -> str | None:
     link exactly as given: nothing is stripped, trimmed or rewritten. Not clean: a control character or any white space
     anywhere in it (a `file://` link may hold white space, a local path may), or a link on github.com spelled oddly: a
     backslash, a scheme not in lower case, other slashes than `//` after a scheme (or than nothing or `//` with none), or an
-    empty, `.` or `..` segment in the path."""
+    empty, `.` or `..` segment in the path; or a github.com link that names an `<owner>/<name>` pair no repository form
+    reads (`unreadable_github_link`: a stray colon, a double slash)."""
     if not isinstance(link, str) or not link:
         return None
     if CONTROL_CHARS.search(link) or (not link.startswith("file://") and re.search(r"\s", link)):
         return f"{label} {CONTROL_CHAR_PROBLEM}"
     m = GITHUB_ANY_LINK.match(link)
-    if not m:
-        return None
-    scheme, slashes = m.group("scheme"), m.group("slashes")
-    if "\\" in link or (scheme and (slashes != "//" or scheme != scheme.lower())) or (not scheme and slashes not in ("", "//")):
+    if m and _github_link_spelled_oddly(link, m):
         return UNREADABLE_LINK
+    return UNREADABLE_LINK if unreadable_github_link(link) else None
+
+
+def _github_link_spelled_oddly(link: str, m: re.Match) -> bool:
+    """True for a github.com link (`m` is its `GITHUB_ANY_LINK` match) with a backslash, a scheme not in lower case, other
+    slashes than `//` after a scheme (or than nothing or `//` with none), or an empty, `.` or `..` path segment."""
+    scheme, slashes = m.group("scheme"), m.group("slashes")
+    has_backslash = "\\" in link
+    upper_case_scheme = bool(scheme) and scheme != scheme.lower()
+    wrong_slashes = slashes != "//" if scheme else slashes not in ("", "//")
+    if has_backslash or upper_case_scheme or wrong_slashes:
+        return True
     path = re.split(r"[?#]", link[m.end():], maxsplit=1)[0]
     if path[:1] in ("/", ":"):
         path = path[1:]
     if path.endswith("/") and path != "/":
         path = path[:-1]
-    if path and any(segment in ("", ".", "..") for segment in path.split("/")):
-        return UNREADABLE_LINK
-    return None
+    return bool(path) and any(segment in ("", ".", "..") for segment in path.split("/"))
 
 
 def _youtube_id(host: str, path: str, query: dict) -> str | None:

@@ -2,10 +2,11 @@
  {
   "id": "M0",
   "file": "scripts/_source_identity.py",
-  "change": "if not m:\n        return None\n    scheme, slashes  ->  if not m:\n        return UNREADABLE_LINK\n    scheme, slashes",
+  "change": "if m and _github_link_spelled_oddly(link, m):  ->  if False and _github_link_spelled_oddly(link, m):",
   "killed_by": "link_problem",
-  "last_line": "171/185 passed",
-  "killed": true
+  "last_line": "187/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M1",
@@ -74,75 +75,84 @@
  {
   "id": "M9",
   "file": "scripts/_source_identity.py",
-  "change": "if \"\\\\\" in link or  ->  if False or",
+  "change": "has_backslash = \"\\\\\" in link  ->  has_backslash = False",
   "killed_by": "link_problem",
-  "last_line": "183/185 passed",
-  "killed": true
+  "last_line": "205/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M10",
   "file": "scripts/_source_identity.py",
-  "change": "(scheme and (slashes != \"//\" or scheme != scheme.lower()))  ->  (scheme and (scheme != scheme.lower()))",
+  "change": "wrong_slashes = slashes != \"//\" if scheme  ->  wrong_slashes = False if scheme",
   "killed_by": "link_problem",
-  "last_line": "177/185 passed",
-  "killed": true
+  "last_line": "199/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M11",
   "file": "scripts/_source_identity.py",
-  "change": "(scheme and (slashes != \"//\" or scheme != scheme.lower()))  ->  (scheme and (slashes != \"//\"))",
+  "change": "upper_case_scheme = bool(scheme) and scheme != scheme.lower()  ->  upper_case_scheme = False",
   "killed_by": "link_problem",
-  "last_line": "184/185 passed",
-  "killed": true
+  "last_line": "206/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M12",
   "file": "scripts/_source_identity.py",
-  "change": "or (not scheme and slashes not in (\"\", \"//\")):  ->  :",
+  "change": "else slashes not in (\"\", \"//\")  ->  else False",
   "killed_by": "link_problem",
-  "last_line": "190/191 passed",
+  "last_line": "206/207 passed",
   "killed": true,
-  "second_run": "rerun after the follow-up round"
+  "second_run": "rerun after the follow-up round",
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M13",
   "file": "scripts/_source_identity.py",
   "change": "path = path[1:]  ->  path = path.lstrip(\"/:\")",
   "killed_by": "link_problem",
-  "last_line": "183/185 passed",
-  "killed": true
+  "last_line": "205/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M14",
   "file": "scripts/_source_identity.py",
   "change": "if path.endswith(\"/\") and path != \"/\":  ->  if False:",
   "killed_by": "link_problem",
-  "last_line": "183/185 passed",
-  "killed": true
+  "last_line": "205/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M15",
   "file": "scripts/_source_identity.py",
   "change": "for segment in path.split(\"/\")  ->  for segment in path.split(\"/\") if segment != \".\"",
   "killed_by": "link_problem",
-  "last_line": "183/185 passed",
-  "killed": true
+  "last_line": "205/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M16",
   "file": "scripts/_source_identity.py",
   "change": "segment in (\"\", \".\", \"..\")  ->  segment in (\"\", \".\")",
   "killed_by": "link_problem",
-  "last_line": "184/185 passed",
-  "killed": true
+  "last_line": "206/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M17",
   "file": "scripts/_source_identity.py",
   "change": "segment in (\"\", \".\", \"..\")  ->  segment in (\".\", \"..\")",
   "killed_by": "link_problem",
-  "last_line": "179/185 passed",
-  "killed": true
+  "last_line": "202/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M18",
@@ -179,10 +189,11 @@
  {
   "id": "M22",
   "file": "scripts/_source_identity.py",
-  "change": "if path and any(  ->  if any(",
+  "change": "return bool(path) and any(  ->  return any(",
   "killed_by": "link_problem",
-  "last_line": "183/185 passed",
-  "killed": true
+  "last_line": "205/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M23",
@@ -223,8 +234,9 @@
   "file": "scripts/wiki-update.py",
   "change": "block starting '# A link that would add a line to the fr' moved in front of 'is_url = source.startswith((\"http://\", \"https://\")'",
   "killed_by": "link_problem",
-  "last_line": "184/185 passed",
-  "killed": true
+  "last_line": "205/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M31",
@@ -232,48 +244,54 @@
   "change": "block starting '# A link that would add a line to the fr' moved in front of '# An arXiv paper link is a PDF: this fetch'",
   "killed_by": "repo_link_forms",
   "last_line": "114/116 passed",
-  "killed": true
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M32",
   "file": "scripts/wiki-update.py",
   "change": "block starting '# A link that would add a line to the fr' moved in front of '# Dedup: if --source-url override'",
   "killed_by": "link_problem",
-  "last_line": "184/185 passed",
-  "killed": true
+  "last_line": "205/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M33",
   "file": "scripts/wiki-update.py",
-  "change": "or (None if source_is_file else link_problem(source, \"--source\"))  ->  ",
+  "change": "source_problem = None if Path(source).expanduser().exists() else link_problem(source, \"--source\")  ->  source_problem = None",
   "killed_by": "link_problem",
-  "last_line": "181/185 passed",
-  "killed": true
+  "last_line": "202/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M34",
   "file": "scripts/wiki-update.py",
-  "change": "(None if source_is_file else link_problem(source, \"--source\"))  ->  link_problem(source, \"--source\")",
+  "change": "None if Path(source).expanduser().exists() else link_problem(source, \"--source\")  ->  link_problem(source, \"--source\")",
   "killed_by": "link_problem",
-  "last_line": "184/185 passed",
-  "killed": true
+  "last_line": "206/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M35",
   "file": "scripts/wiki-update.py",
-  "change": "link_problem(source_url_override, \"--source-url\") or  ->  ",
+  "change": "source_url_problem = link_problem(source_url_override, \"--source-url\")  ->  source_url_problem = None",
   "killed_by": "link_problem",
-  "last_line": "175/185 passed",
-  "killed": true
+  "last_line": "191/207 passed",
+  "killed": true,
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M36",
   "file": "scripts/wiki-update.py",
-  "change": "print(f\"Refusing: {UNREADABLE_LINK}\", file=sys.stderr)  ->  print(\"Refusing: a link on github.com\", file=sys.stderr)",
+  "change": "print(f\"Refusing: {problem}\", file=sys.stderr)  ->  print(f\"Refusing: {problem[:20]}\", file=sys.stderr)",
   "killed_by": "link_problem",
-  "last_line": "190/191 passed",
+  "last_line": "195/207 passed",
   "killed": true,
-  "first_run": "SURVIVED (tests then: no test file killed it)"
+  "first_run": "SURVIVED (tests then: no test file killed it)",
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M40",
@@ -389,7 +407,8 @@
   "killed_by": "wiki_update_gap_words",
   "last_line": "  - _NEG rejects a claim sentence whose only gap word is 'only', and _GAP_WORDS finds 'only' in it and nothing else (re-adding 'only' to _NEG fails here)  [{'_NEG': 'only', '_GAP_WORDS': ['only']}]",
   "killed": true,
-  "second_run": "rerun after the follow-up round"
+  "second_run": "rerun after the follow-up round",
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M71",
@@ -398,7 +417,8 @@
   "killed_by": "wiki_update_gap_words",
   "last_line": "  - _GAP_WORDS no longer carries 'overstat' (overstates, overstated, overstating, overstatement; each is in _NEG now)  [[('overstates', None, None), ('overstated', None, None), ('overstating', None, None), ('overstatement', None, None)]]",
   "killed": true,
-  "second_run": "rerun after the follow-up round"
+  "second_run": "rerun after the follow-up round",
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
  },
  {
   "id": "M72",
@@ -407,6 +427,34 @@
   "killed_by": "wiki_update_gap_words",
   "last_line": "  - _NEG rejects a claim sentence whose only gap-like word, 'cannot', holds 'not' inside it (a _NEG without its left word boundary fails here)  [{'_NEG': 'not', '_GAP_WORDS': ['cannot']}]",
   "killed": true,
-  "second_run": "rerun after the follow-up round"
+  "second_run": "rerun after the follow-up round",
+  "fix_round_1": "rerun on the code after the pair rule moved into link_problem"
+ },
+ {
+  "id": "M80",
+  "file": "scripts/_source_identity.py",
+  "change": "return UNREADABLE_LINK if unreadable_github_link(link) else None  ->  return None",
+  "killed_by": "link_problem",
+  "last_line": "205/207 passed",
+  "killed": true,
+  "fix_round_1": "new mutant of fix round 1"
+ },
+ {
+  "id": "M81",
+  "file": "scripts/_source_identity.py",
+  "change": "if m and _github_link_spelled_oddly(link, m):  ->  if m:",
+  "killed_by": "link_problem",
+  "last_line": "185/207 passed",
+  "killed": true,
+  "fix_round_1": "new mutant of fix round 1"
+ },
+ {
+  "id": "M82",
+  "file": "scripts/wiki-update.py",
+  "change": "return source_url_problem or source_problem  ->  return source_problem",
+  "killed_by": "link_problem",
+  "last_line": "191/207 passed",
+  "killed": true,
+  "fix_round_1": "new mutant of fix round 1"
  }
 ]

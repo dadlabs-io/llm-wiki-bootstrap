@@ -49,3 +49,11 @@ M72 rerun after the writer's second replay: killed by `wiki_update_gap_words` ("
 
 ## Prescan follow-up
 `review-prescan.py --diff-base a02efca` flagged the review id `standards-28` in two comments. Both reworded in plain words (`tests/scripts/test_wiki_update_gap_words.py` docstring line 9 and the comment above `_GAP_WORDS` in `tests/skills/wiki-update/check.py`): "the earlier #244 fix that took it out". This is a comment-only divergence from the eval-case-writer's returned text (`writer-reply-step5.md` and `writer-reply-step5b.md` keep the original wording); the pattern text is byte for byte the writer's. No test hash changed, so no re-freeze. Prescan now exit 0.
+
+## Fix round 1 (review round 1)
+- standards-1: the #244 pair rule is `link_problem`'s last rule (`unreadable_github_link` kept as the function it calls: `test_repo_link_forms.py` still calls it directly, so it is not dead); the early branch in `wiki-update.py` and its imports are gone. No frozen test pinned the old before-dedup order; none moved. Red first: `github_owner_colon_name_link_gets_the_unreadable_sentence` and `odd_two_segment_github_link_matching_an_existing_entry_prints_the_dedup_skip`. New outcomes: `github.com/o:r` refused by the PDF, page, YouTube and Gmail writers too; a non-URL `--source` is now checked by the pair rule (it was only for http(s) before).
+- standards-2/10: `_github_link_spelled_oddly` with named clauses; `link_refusal` helper in `wiki-update.py`.
+- standards-9: `link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising` shows `Path.exists()` does not raise for NUL or an invalid name, so the try/except is removed.
+- standards-4/5: writer replay, `writer-reply-fix1.md`, applied unchanged; `test_neg_accepts_overstated` retired (merged). standards-6: `_GAP_WORDS` comment states the rule. Writer-text divergence: none beyond the earlier comment rewording.
+- spec-1/2/3: docs, CHANGELOG list, U+0085 and U+2029 in the bad-link lists and the `--source-url` case (frozen tests re-frozen).
+- Hand mutants: 24 rerun on the moved code plus M80-M82 new (pair rule dropped, every github link odd, `--source-url` sentence lost); all killed (`hand-mutation-result.json`). Full suite: all exit 0 except the pre-existing `test_wiki_update_fixture_repos.py` 32/33.

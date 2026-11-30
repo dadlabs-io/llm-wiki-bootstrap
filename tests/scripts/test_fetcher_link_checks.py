@@ -65,7 +65,7 @@ def notebook(td: Path, topic: str) -> Path:
 
 
 # one unclean link of each kind: a Unicode line separator, a plain space, a line break, a github.com link spelled oddly
-BAD_LINKS = (("https://example.com/a\u2028b.pdf", CONTROL_SENTENCE), ("https://example.com/a b.pdf", CONTROL_SENTENCE),
+BAD_LINKS = (("https://example.com/a\u2028b.pdf", CONTROL_SENTENCE), ("https://example.com/a\u0085b.pdf", CONTROL_SENTENCE), ("https://example.com/a\u2029b.pdf", CONTROL_SENTENCE), ("https://example.com/a b.pdf", CONTROL_SENTENCE),
              ("https://example.com/a\nb.pdf", CONTROL_SENTENCE), ("https://github.com//o/r/x.pdf", None))
 
 
@@ -128,7 +128,7 @@ def missing_local_pdf_still_exits_1():
 def page_url_that_is_unclean_is_refused_before_the_fetch_slot():
     name = "page_url_that_is_unclean_is_refused_before_the_fetch_slot"
     real = page.acquire_fetch_slot
-    for link, sentence in (("https://example.com/a\u2028b", CONTROL_SENTENCE), ("https://example.com/a b", CONTROL_SENTENCE),
+    for link, sentence in (("https://example.com/a\u2028b", CONTROL_SENTENCE), ("https://example.com/a\u0085b", CONTROL_SENTENCE), ("https://example.com/a\u2029b", CONTROL_SENTENCE), ("https://example.com/a b", CONTROL_SENTENCE),
                            ("https://github.com//o/r/x", None)):
         calls: list = []
         page.acquire_fetch_slot = lambda *a, calls=calls, **k: calls.append(a)
@@ -172,7 +172,7 @@ def page_url_that_is_clean_reaches_the_fetch_slot():
 def youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder():
     name = "youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder"
     real = youtube.download_transcript
-    for link, sentence in (("https://www.youtube.com/watch?v=abc\u2028def", CONTROL_SENTENCE),
+    for link, sentence in (("https://www.youtube.com/watch?v=abc\u2028def", CONTROL_SENTENCE), ("https://www.youtube.com/watch?v=abc\u0085def", CONTROL_SENTENCE), ("https://www.youtube.com/watch?v=abc\u2029def", CONTROL_SENTENCE), 
                            ("https://www.youtube.com/watch?v=abc def", CONTROL_SENTENCE), ("https://github.com//o/r", None)):
         calls: list = []
         youtube.download_transcript = lambda url, calls=calls: calls.append(url)

@@ -15,6 +15,7 @@ PY = str(REPO / ".venv" / "Scripts" / "python.exe")
 FILES = ["link_problem", "fetcher_link_checks", "repo_link_forms", "repo_url_stop", "fetch_repo", "fetch_repo_code",
          "wiki_update_gap_words"]
 B = chr(92)
+BS, Q = chr(92), chr(34)
 SI, WU, GM, PDF, PAGE, YT, CHK = ("_source_identity.py", "wiki-update.py", "wiki-fetch-gmail.py", "wiki-fetch-pdf.py",
                                    "wiki-fetch-page.py", "wiki-fetch-youtube.py", None)
 M = []  # (id, relative path under the repo, function text -> text)
@@ -49,7 +50,7 @@ def m(i, path, fn):
 S = "scripts/" + SI
 CC = '"[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]"'   # the class as it stands in the source
 # canary: not a changed line, must be killed
-m("M0", S, sub("    if not m:\n        return None\n    scheme, slashes", "    if not m:\n        return UNREADABLE_LINK\n    scheme, slashes"))
+m("M0", S, sub("if m and _github_link_spelled_oddly(link, m):", "if False and _github_link_spelled_oddly(link, m):"))   # canary: the odd-spelling rules off
 m("M1", S, sub(CC, '"[\\x7f-\\x9f\\u2028\\u2029]"'))                    # C0 dropped
 m("M2", S, sub(CC, '"[\\x00-\\x1f\\x80-\\x9f\\u2028\\u2029]"'))          # DEL dropped
 m("M3", S, sub(CC, '"[\\x00-\\x1f\\x7f\\u2028\\u2029]"'))                # C1 dropped
@@ -58,10 +59,10 @@ m("M5", S, sub(CC, '"[\\x00-\\x1f\\x7f-\\x9f\\u2028]"'))                 # U+202
 m("M6", S, sub('or (not link.startswith("file://") and re.search(r"\\s", link))', "or False"))       # white-space test dropped
 m("M7", S, sub('if CONTROL_CHARS.search(link) or (not link', 'if (CONTROL_CHARS.search(link) and not link.startswith("file://")) or (not link'))  # exemption skips control chars too
 m("M8", S, sub('not link.startswith("file://") and re.search', 'not "://" in link and re.search'))     # exemption widened to every scheme
-m("M9", S, sub('if "\\\\" in link or', "if False or"))                                                 # backslash rule dropped
-m("M10", S, sub('(scheme and (slashes != "//" or scheme != scheme.lower()))', '(scheme and (scheme != scheme.lower()))'))   # slash rule after a scheme dropped
-m("M11", S, sub('(scheme and (slashes != "//" or scheme != scheme.lower()))', '(scheme and (slashes != "//"))'))               # scheme case dropped
-m("M12", S, sub(' or (not scheme and slashes not in ("", "//")):', ":"))                               # no-scheme leading-slash branch dropped
+m("M9", S, sub("has_backslash = " + Q + BS + BS + Q + " in link", "has_backslash = False"))   # backslash rule dropped
+m("M10", S, sub("wrong_slashes = slashes != " + Q + "//" + Q + " if scheme", "wrong_slashes = False if scheme"))   # slash rule after a scheme dropped
+m("M11", S, sub("upper_case_scheme = bool(scheme) and scheme != scheme.lower()", "upper_case_scheme = False"))   # scheme case dropped
+m("M12", S, sub("else slashes not in (" + Q + Q + ", " + Q + "//" + Q + ")", "else False"))   # no-scheme leading-slash branch dropped
 m("M13", S, sub('path = path[1:]', 'path = path.lstrip("/:")'))                                          # all leading slashes after the host
 m("M14", S, sub('if path.endswith("/") and path != "/":', "if False:"))                                  # trailing-slash allowance dropped
 m("M15", S, sub('for segment in path.split("/")', 'for segment in path.split("/") if segment != "."'))  # dot segment dropped
@@ -71,21 +72,24 @@ m("M18", S, sub("(?P<scheme>[a-z][a-z0-9+.-]+:)?", "(?P<scheme>[a-z][a-z0-9+.-]*
 m("M19", S, sub("(?:[^/\\\\@\\s?#]*@)?", "(?:[^/\\\\@\\s]*@)?"))                                         # user@ may run into a query
 m("M20", S, sub("if not isinstance(link, str) or not link:", "if not link:"))                           # non-string guard dropped
 m("M21", S, sub('return f"{label} {CONTROL_CHAR_PROBLEM}"', "return CONTROL_CHAR_PROBLEM"))             # label dropped
-m("M22", S, sub("    if path and any(", "    if any("))                                                   # bare host odd
+m("M22", S, sub("return bool(path) and any(", "return any("))   # bare host odd
 m("M23", S, sub("holds a control character (a line break", "holds a control char (a line break"))       # sentence changed
 m("M24", S, sub("a link on github.com is written in a form", "a link on github is written in a form"))   # sentence changed
 m("M25", S, sub("(?:www\\.)?github\\.com\\.?(?=$|[/\\\\:?#])", "(?:www\\.)?github\\.com\\.?"))           # host boundary dropped
 m("M26", S, sub('if path[:1] in ("/", ":"):', 'if path[:1] in ("/",):'))                                  # colon (port) not dropped
 W = "scripts/" + WU
-BLOCK_START = "    # A link that would add a line to the frontmatter, or a GitHub link spelled oddly"
+BLOCK_START = "    # A link that would add a line to the frontmatter, or a github.com link no known form reads"
 BLOCK_END = '        print(f"Refusing: {problem}", file=sys.stderr)\n        return 2\n'
 m("M30", W, move(BLOCK_START, BLOCK_END, "    is_url = source.startswith((\"http://\", \"https://\"))"))   # before the repo gate
 m("M31", W, move(BLOCK_START, BLOCK_END, "    # An arXiv paper link is a PDF: this fetch"))        # no-op position (kept as a control: it IS before arXiv)
 m("M32", W, move(BLOCK_START, BLOCK_END, "    # Dedup: if --source-url override"))                  # before dedup
-m("M33", W, sub(' or (None if source_is_file else link_problem(source, "--source"))', ""))                # --source check dropped
-m("M34", W, sub("(None if source_is_file else link_problem(source, \"--source\"))", "link_problem(source, \"--source\")"))  # exemption dropped
-m("M35", W, sub('link_problem(source_url_override, "--source-url") or ', ""))                           # --source-url check dropped
-m("M36", W, sub('print(f"Refusing: {UNREADABLE_LINK}", file=sys.stderr)', 'print("Refusing: a link on github.com", file=sys.stderr)'))
+m("M33", W, sub("source_problem = None if Path(source).expanduser().exists() else link_problem(source, " + Q + "--source" + Q + ")", "source_problem = None"))   # --source check dropped
+m("M34", W, sub("None if Path(source).expanduser().exists() else link_problem(source, " + Q + "--source" + Q + ")", "link_problem(source, " + Q + "--source" + Q + ")"))   # exemption dropped
+m("M35", W, sub("source_url_problem = link_problem(source_url_override, " + Q + "--source-url" + Q + ")", "source_url_problem = None"))   # --source-url check dropped
+m("M36", W, sub("print(f" + Q + "Refusing: {problem}" + Q + ", file=sys.stderr)", "print(f" + Q + "Refusing: {problem[:20]}" + Q + ", file=sys.stderr)"))
+m("M80", S, sub("return UNREADABLE_LINK if unreadable_github_link(link) else None", "return None"))   # the folded pair rule dropped
+m("M81", S, sub("if m and _github_link_spelled_oddly(link, m):", "if m:"))   # every github link odd
+m("M82", W, sub("return source_url_problem or source_problem", "return source_problem"))   # --source-url sentence lost when --source is clean
 G = "scripts/" + GM
 m("M40", G, sub("            failed += 1\n            step[\"deferred\"].append(_row(c[\"url\"], problem, stamp))", "            step[\"deferred\"].append(_row(c[\"url\"], problem, stamp))"))   # skip without failed += 1
 m("M41", G, sub('if c["kind"] == "email" and (problem := link_problem(c["url"])):', 'if (problem := link_problem(c["url"])):'))   # link kind checked too

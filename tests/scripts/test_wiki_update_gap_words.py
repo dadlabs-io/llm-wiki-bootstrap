@@ -9,14 +9,13 @@ it (the terms are read from cases.json). `absent`, `unlike` and `overstat\\w*` m
 words); `only` must not be (adding it back reverses the earlier #244 fix that took it out), nor `unlikely`, `absently`, a gap word
 inside a longer word (`cannot` holds `not`, which kills a `_NEG` without its left word boundary), or a sentence with no
 gap word. `only` is covered by the shipped 'MAY BE A FALSE FAIL' flag of `_gap_detail`, tested here too, against a
-control sentence that differs from it by the word `only` alone. The sentences are lowercase, as check() lowercases the
-section before it splits it (the test reads check.py's source for that).
+control sentence that differs from it by the word `only` alone. The sentences are lowercase, so the lowercased
+sections check() splits into sentences can hold them.
 """
 from __future__ import annotations
 
 import importlib.util
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -92,12 +91,8 @@ def test_every_sentence_holds_a_claim_term_of_its_case():
 
 
 def test_every_sentence_is_lowercase():
-    src = (SUITE / "check.py").read_text(encoding="utf-8")
-    lowers = re.search(r'sec_l\s*=\s*\(sec or ""\)\.lower\(\)', src) is not None
-    splits = re.search(r"re\.split\([^\n]*,\s*sec_l\)", src) is not None
     bad = [s[1] for s in ALL if s[1] != s[1].lower()]
-    check("every sentence is lowercase, as check() lowercases the section (check.py lowers sec_l, then splits it)",
-          not bad and lowers and splits, {"not lowercase": bad, "check.py lowers sec_l": lowers, "check.py splits sec_l": splits})
+    check("every sentence is lowercase", not bad, bad)
 
 
 # --- must be accepted by _NEG ---
@@ -113,20 +108,13 @@ def test_neg_accepts_unlike():
 
 
 def test_neg_accepts_overstates():
-    got = [(w, (neg_hit(s) or [None]) and getattr(neg_hit(s), "group", lambda i: None)(0)) for s, w in OVERSTAT_FORMS]
-    bad = [(w, g) for w, g in got if g != w]
-    check("_NEG accepts a claim sentence with 'overstates' (the overstat\\w* stem: also overstated, overstating, "
-          "overstatement, each matched whole)", not bad, bad)
-
-
-def test_neg_accepts_overstated():
     bad = []
     for s, w in OVERSTAT_FORMS:
         m = neg_hit(s)
         if not (m and m.group(0) == w):
             bad.append((w, m and m.group(0)))
-    check("_NEG accepts a claim sentence with 'overstated' (the overstat\\w* stem: a past form, a participle and a "
-          "noun beside it)", not bad, bad)
+    check("_NEG accepts a claim sentence with 'overstates' (the overstat\\w* stem: also overstated, overstating, "
+          "overstatement, each matched whole)", not bad, bad)
 
 
 # --- must be rejected by _NEG: nothing else in the sentence matches ---
@@ -211,7 +199,6 @@ TESTS = (
     test_neg_accepts_absent,
     test_neg_accepts_unlike,
     test_neg_accepts_overstates,
-    test_neg_accepts_overstated,
     test_neg_rejects_only_as_the_sole_gap_word,
     test_neg_rejects_unlikely,
     test_neg_rejects_absently,

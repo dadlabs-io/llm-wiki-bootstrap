@@ -166,7 +166,7 @@ def file_summary(folder: Path) -> Path:
 
 def control_character_in_source_url_is_refused_writing_nothing():
     name = "control_character_in_source_url_is_refused_writing_nothing"
-    for c in ("\u2028", "\n"):
+    for c in ("\u2028", "\n", "\x85", "\u2029"):
         with tempfile.TemporaryDirectory() as td:
             vault = notebook(Path(td))
             p = update(vault, "--source", str(file_summary(Path(td) / "src")), "--source-url", f"https://example.com/a{c}title: x")
@@ -298,6 +298,47 @@ def double_slash_repo_link_prints_the_unreadable_sentence_exactly_as_before():
     check(f"{name}: stderr has Refusing and the old sentence", f"Refusing: {UNREADABLE_SENTENCE}" in p.stderr, p.stderr[-300:])
 
 
+def github_owner_colon_name_link_gets_the_unreadable_sentence():
+    for link in ("https://github.com/o:r", "github.com/o:r"):
+        check(f"github_owner_colon_name_link_gets_the_unreadable_sentence: {link}: unreadable", link_problem(link) == UNREADABLE_SENTENCE, link_problem(link))
+
+
+def known_github_page_links_stay_clean_beside_the_pair_rule():
+    for link in ("https://github.com/o/r", "https://github.com/o/r.git", "https://github.com/someone",
+                 "https://github.com/orgs/o/people", "https://github.com/o/r/pull/5", "git@github.com:o/r.git"):
+        check(f"known_github_page_links_stay_clean_beside_the_pair_rule: {link}: clean", link_problem(link) is None, link_problem(link))
+
+
+def odd_two_segment_github_link_matching_an_existing_entry_prints_the_dedup_skip():
+    name = "odd_two_segment_github_link_matching_an_existing_entry_prints_the_dedup_skip"
+    link = "https://github.com//zowner/zrepo"
+    with tempfile.TemporaryDirectory() as td:
+        vault = notebook(Path(td))
+        (vault / "nb" / "wiki" / "known.md").write_text(f"---\ntitle: Known\nsource_url: {link}\n---\n\n# Known\n", encoding="utf-8")
+        p = update(vault, "--source", str(file_summary(Path(td) / "src")), "--source-url", link)
+        written = files_under(vault / "nb" / "wiki")
+    check(f"{name}: exit 0 with the dedup skip, no refusal, nothing new written",
+          p.returncode == 0 and "Skip (dedup)" in p.stdout and "Refusing" not in p.stderr and written == ["known.md"],
+          (p.returncode, p.stdout[-200:], p.stderr[-200:], written))
+
+
+def link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising():
+    import importlib.util
+    name = "link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising"
+    spec = importlib.util.spec_from_file_location("wiki_update_link_refusal", SCRIPTS / "wiki-update.py")
+    wu = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wu)
+    got = wu.link_refusal("a" + chr(0) + "b", None)
+    check(f"{name}: the --source sentence", got == f"--source {CONTROL_SENTENCE}", got)
+    for odd_name in ("https://x.org/a?b<c>|d*", "C:/no/such/" + chr(0x3a) + "file"):
+        try:
+            wu.link_refusal(odd_name, None)
+            raised = None
+        except Exception as e:  # the point of the test: asking whether a --source is a file never raises
+            raised = repr(e)
+        check(f"{name}: {odd_name!r} does not raise", raised is None, raised)
+
+
 TESTS = (
     none_empty_or_non_string_link_gives_none,
     control_character_in_the_middle_or_at_either_end_gets_the_sentence_naming_the_label,
@@ -326,6 +367,10 @@ TESTS = (
     host_that_only_starts_with_github_com_is_no_github_link,
     colon_then_slash_after_the_github_host_gets_the_unreadable_sentence,
     double_slash_repo_link_prints_the_unreadable_sentence_exactly_as_before,
+    github_owner_colon_name_link_gets_the_unreadable_sentence,
+    known_github_page_links_stay_clean_beside_the_pair_rule,
+    odd_two_segment_github_link_matching_an_existing_entry_prints_the_dedup_skip,
+    link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising,
 )
 
 
