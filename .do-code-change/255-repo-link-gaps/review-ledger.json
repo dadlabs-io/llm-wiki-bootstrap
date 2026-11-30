@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "diff_base": "a02efca",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-11-30T22:52:34Z",
+      "diff_sha256": "6dbb28cd511ac8da97a2cf82c87c87e93f6bfa02a80d3d328c01c906527d6c00",
+      "findings_sha256": "d34beae88f641370e60948c0f7f3214c6a5c77be2f94cf5b0915e81c6c888206",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "standards-12",
+        "spec-1",
+        "spec-2",
+        "spec-3"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "standards-12",
+        "spec-1",
+        "spec-2",
+        "spec-3"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "b539382a9b295ca3cc416fc792763476071f1b7286e6fa8bcdc57ff1f0d4bcb0",
+        "scripts/_source_identity.py": "6935d0482cdbdd827173f880daf990e2590dd41af26741c5d469718a9c536e84",
+        "scripts/wiki-fetch-gmail.py": "4649279677e8c6e5079aa4abdeb0ce528c6c57bbc45e480e03da90002503cc00",
+        "scripts/wiki-fetch-page.py": "1c99d4f0d0da870af2ff68aa1c0389311a96d817c5fdbbca1b436872b5ddd037",
+        "scripts/wiki-fetch-pdf.py": "968205c78f0646fbb5675cad83d47e8808e9c71bad3188facda032a1fc4f1f24",
+        "scripts/wiki-fetch-repo.py": "58fea756f6fdfe01358aec3d902a65d88994ac9f97b3a87b442c45ab94d08d66",
+        "scripts/wiki-fetch-youtube.py": "b833c9e0169035b6fcc0ac44d60cb618bc3dc1a653e769d3d184ce7d9f14fb6c",
+        "scripts/wiki-update.py": "69b8797b707a09b99fb38f344a95e424c26bc6377f94c6b96c52b8dc97f4a7e8",
+        "skills/wiki-update/fetchers.md": "a7a6d06e7a027bd19ba4ba21aad2bbbd38d666ba6aaf660c5d4357d58d8ed184",
+        "skills/wiki-update/wiki-seed/wiki-update.md": "6ca74048bae7a774a05fedb8ac47d41509c0dbadf46ef6c54e11a94323100737",
+        "tests/scripts/replay_wiki_update_gap_words.py": "e52f7a958dc32831bc8b20299cefbfab09522980f9f0cc754907e1e7493faade",
+        "tests/scripts/test_fetcher_link_checks.py": "6c013691509957a3f9931022f99a2a4c632eb5b293e075cbfb6e619230c0e9ce",
+        "tests/scripts/test_link_problem.py": "2bde10b8e47116713305175f05116920d5207507966dfdedd1677346f323bcb5",
+        "tests/scripts/test_wiki_update_gap_words.py": "35b0bd54c5a6439714c14b9c05bf8cf827ee930c70411b94907030e6783f676a",
+        "tests/skills/PENDING.md": "a6ac1c1ae4eeb31954f598d93810637cd7454906d6f5a02740e4449272ee4480",
+        "tests/skills/wiki-update/check.py": "43c7c13004aa50494e22f6e89dfc22996dcb091928cc1c5bffb812ad0740b778"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] `scripts/_source_identity.py:99` and `:128`, with `scripts/wiki-update.py:1004` and `:1069`: one GitHub-link decision now has two overlapping rules. Quote, line 99: `GITHUB_HOST_LINK = re.compile(r\"^(?P<scheme>(?:[a-z][a-z0-9+.-]*:)?//)?(?:[^/@\\s]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/:?#])\", re.I)`. Quote, line 128: `GITHUB_ANY_LINK = re.compile(r\"^(?P<scheme>[a-z][a-z0-9+.-]+:)?(?P<slashes>[/\\\\]*)(?:[^/\\\\@\\s?#]*@)?(?:www\\.)?github\\.com\\.?(?=$|[/\\\\:?#])\", re.I)`. Both feed `UNREADABLE_LINK`. Defect (S2, S5, R3): `add_to_wiki` runs `unreadable_github_link` (line 1004) and `link_problem` (line 1069) on the same question, with dedup between them (lines 1040-1044). The naming also splits (\"unreadable\" versus \"problem\"). Fix: keep one GitHub-host rule and one regex. If the early check must stay before dedup, make `link_problem` the only rule and call it at line 1004.",
+      "file": "scripts/_source_identity.py",
+      "line": 99,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "6935d0482cdbdd827173f880daf990e2590dd41af26741c5d469718a9c536e84",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "6935d0482cdbdd827173f880daf990e2590dd41af26741c5d469718a9c536e84"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_source_identity.py:145` and `scripts/wiki-update.py:1069`: dense compound conditions with no named intermediate (G19, G28). Quote, line 145: `if \"\\\\\" in link or (scheme and (slashes != \"//\" or scheme != scheme.lower())) or (not scheme and slashes not in (\"\", \"//\")):`. Quote, line 1069: `if problem := link_problem(source_url_override, \"--source-url\") or (None if source_is_file else link_problem(source, \"--source\")):`. Fix: name each clause (for example `upper_scheme`, `bad_slashes`), and name `source_problem` before the `or`.",
+      "file": "scripts/_source_identity.py",
+      "line": 145,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "930c2f7543086ab77c8a1574164777a4b2d2b0b5fd050376f7c0fce427c71a35",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "930c2f7543086ab77c8a1574164777a4b2d2b0b5fd050376f7c0fce427c71a35"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/wiki-fetch-repo.py:208`: `if CONTROL_CHARS.search(url.strip()):` re-implements the first test of `link_problem` on a stripped copy, although the `link_problem` docstring says \"nothing is stripped\" (S2). Fix: call `link_problem(url, \"--url\")`. That changes the pinned repo-fetcher message, so the old-literal test in `test_link_problem.py` must change with it.",
+      "file": "scripts/wiki-fetch-repo.py",
+      "line": 208,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "58fea756f6fdfe01358aec3d902a65d88994ac9f97b3a87b442c45ab94d08d66",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "58fea756f6fdfe01358aec3d902a65d88994ac9f97b3a87b442c45ab94d08d66"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_wiki_update_gap_words.py:115-129`: `test_neg_accepts_overstates` and `test_neg_accepts_overstated` check the same four `OVERSTAT_FORMS` sentences (S2). Line 116 is an obscured one-liner (G16): `(neg_hit(s) or [None]) and getattr(neg_hit(s), \"group\", lambda i: None)(0)`. Fix: keep one loop test, and write `m = neg_hit(s)` then `m and m.group(0)`. Note: this file is the eval-case-writer's text saved unchanged; a change goes back through that writer.",
+      "file": "tests/scripts/test_wiki_update_gap_words.py",
+      "line": 115,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "3901e502991c05872d72573039d8d197ff77f821bca2d2e5310d01f643a4a694",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "3901e502991c05872d72573039d8d197ff77f821bca2d2e5310d01f643a4a694"
+        }
+      ]
+    },
+    "standards-5": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_wiki_update_gap_words.py:96`: `lowers = re.search(r'sec_l\\s*=\\s*\\(sec or \"\"\\)\\.lower\\(\\)', src) is not None` (R13). The test pins check.py's source text, not its behaviour. Fix: test the lowercasing by behaviour, or drop the source-text check.",
+      "file": "tests/scripts/test_wiki_update_gap_words.py",
+      "line": 96,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "3901e502991c05872d72573039d8d197ff77f821bca2d2e5310d01f643a4a694",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "3901e502991c05872d72573039d8d197ff77f821bca2d2e5310d01f643a4a694"
+        }
+      ]
+    },
+    "standards-6": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/wiki-update/check.py:790-792`: \"`absent`, `unlike` and `overstat\\w*` moved into _NEG (task #255 Decision 5)\" narrates change history (C1). Fix: state the rule only: which words `_GAP_WORDS` holds, and why `only` stays out of `_NEG`.",
+      "file": "tests/skills/wiki-update/check.py",
+      "line": 790,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "69f3a92806705d1e1daa620798228ca72ed9f7293fef3b93aad90c069a683778",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "69f3a92806705d1e1daa620798228ca72ed9f7293fef3b93aad90c069a683778"
+        }
+      ]
+    },
+    "standards-7": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/wiki-update/check.py:778` and `:787`: `overstat\\w*` is in `_NEG`, and `overstat` is in `_DOUBT` (S2). Fix: keep the term in one pattern.",
+      "file": "tests/skills/wiki-update/check.py",
+      "line": 778,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "8fbf9b35d2a88e2ab24fcad21e29ae1aea43b430a09382d5f9570773544d7411",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "8fbf9b35d2a88e2ab24fcad21e29ae1aea43b430a09382d5f9570773544d7411"
+        }
+      ]
+    },
+    "standards-8": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_link_problem.py:32-35` and `tests/scripts/test_fetcher_link_checks.py:31-35` copy `CONTROL_SENTENCE` and `UNREADABLE_SENTENCE` (S2). Fix: one shared test helper.",
+      "file": "tests/scripts/test_link_problem.py",
+      "line": 32,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "cdb30379d001f487efe3c8fe2ced3ee16a92feb7f59937cc1918039713670e79",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cdb30379d001f487efe3c8fe2ced3ee16a92feb7f59937cc1918039713670e79"
+        }
+      ]
+    },
+    "standards-9": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/wiki-update.py:1065-1068`: `except (OSError, ValueError): source_is_file = False` has no test (T3). No test passes an unreadable `--source`. Fix: one test, or drop the try if `exists()` cannot raise here.",
+      "file": "scripts/wiki-update.py",
+      "line": 1065,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "3a1a5c5d5af800f04af740d19ddf48c38e385ab9a8a6b52ae329ff4e82419d2c",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "3a1a5c5d5af800f04af740d19ddf48c38e385ab9a8a6b52ae329ff4e82419d2c"
+        }
+      ]
+    },
+    "standards-10": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/wiki-update.py:1063-1071`: a seven-line refusal block grows `add_to_wiki` inline (S13). The file already extracts `repo_fetcher_hint` for a similar block. Fix: extract a named `_link_refusal(source, source_url_override)` helper.",
+      "file": "scripts/wiki-update.py",
+      "line": 1063,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "3a1a5c5d5af800f04af740d19ddf48c38e385ab9a8a6b52ae329ff4e82419d2c",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "3a1a5c5d5af800f04af740d19ddf48c38e385ab9a8a6b52ae329ff4e82419d2c"
+        }
+      ]
+    },
+    "standards-11": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_fetcher_link_checks.py:77`: `pdf.download_pdf = lambda url, temp_dir, calls=calls: calls.append(url)` replaces module-level names of the module under test (PY9). The same applies to `page.acquire_fetch_slot`, `page.render` and `youtube.download_transcript`, all restored in `finally`. The lens judged the stub to be the network boundary and would keep it. Fix: none required; named for the record.",
+      "file": "tests/scripts/test_fetcher_link_checks.py",
+      "line": 77,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "e6dbb3db5b46b6e954620d1b6b9eb8e1e561a75b4f8c8869c1ccfa93263fdd31",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "e6dbb3db5b46b6e954620d1b6b9eb8e1e561a75b4f8c8869c1ccfa93263fdd31"
+        }
+      ]
+    },
+    "standards-12": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `CHANGELOG.md:15-16`, `skills/wiki-update/fetchers.md:22` and `skills/wiki-update/wiki-seed/wiki-update.md:63`: the same refusal rule is written out three times (S2, docs). Fix: the usage page and fetchers.md, and a shorter CHANGELOG entry.",
+      "file": "CHANGELOG.md",
+      "line": 15,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "4fad9ac915a8f44b1561a9c29747e2090bbda4a500c55d30633b69b3d2a394c5",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "4fad9ac915a8f44b1561a9c29747e2090bbda4a500c55d30633b69b3d2a394c5"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `skills/wiki-update/fetchers.md:22` says `wiki-fetch-repo.py` refuses \"any white space\" and \"an upper-case scheme\" with \"one plain sentence, printed by the script\". The repo fetcher checks only control characters. **Intent:** plan.md:52 puts \"`wiki-fetch-repo.py`'s own link reading\" out of scope. requirements.md:55: \"`wiki-fetch-repo.py` is not changed for link reading (it already fails closed on an odd spelling).\" **Implemented:** `scripts/wiki-fetch-repo.py:208-209` (`if CONTROL_CHARS.search(url.strip()):` then `print(f\"ERROR: the URL {CONTROL_CHAR_PROBLEM}\"`). A plain space falls to `scripts/wiki-fetch-repo.py:213`: `\"ERROR: not a GitHub repository URL: {url} (expected ...)\"`, a different sentence that prints the link text. `scripts/_source_identity.py:67` accepts `HTTPS://github.com/o/r`, and `scripts/wiki-fetch-repo.py:289` (`f\"source_url: {url.strip()}\"`) writes it as typed. **Affected:** a reader of the fetcher docs; the doc overstates the repo fetcher's refusals. The mismatch is in the docs; the plan excludes the fetcher's link reading, so it is not a code defect against plan.md. **Fix:** reword the repo-fetcher clause in `fetchers.md:22` and `skills/wiki-update/wiki-seed/wiki-update.md:63`: a control character gets the control-character sentence; any other form it cannot read gets its own \"not a GitHub repository URL\" message. Refusing upper-case for this writer too would be a scope decision (requirements Decision 4), not a doc fix.",
+      "file": "skills/wiki-update/fetchers.md",
+      "line": 22,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "2d0e386927f0b014442cafe9efb184b57eb4f53df9e104541309789e30806f7e",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "2d0e386927f0b014442cafe9efb184b57eb4f53df9e104541309789e30806f7e"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `CHANGELOG.md:16` \"Newly refused:\" omits two forms the plan lists as changed outcomes. **Intent:** plan.md:128: \"`https://github.com/o/r//x`, `/orgs/x//`, `/o/r/./`, `https://github.com//o/r/blob/main/x.md` and `https://github.com//` were pages (filed), now refused\". **Implemented:** `CHANGELOG.md:16` lists `https://github.com/o/r//x`, `/orgs/x//`, `https://github.com//o/r/blob/main/x.md`, `mailto:x@github.com` and any link with a plain space; `/o/r/./` and `https://github.com//` are absent. The code does refuse them (`scripts/_source_identity.py:152`). **Affected:** readers of the changelog's migration note. Nothing breaks. **Fix:** add `/o/r/./` and `https://github.com//` to that list.",
+      "file": "CHANGELOG.md",
+      "line": 16,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "4fad9ac915a8f44b1561a9c29747e2090bbda4a500c55d30633b69b3d2a394c5",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "4fad9ac915a8f44b1561a9c29747e2090bbda4a500c55d30633b69b3d2a394c5"
+        }
+      ]
+    },
+    "spec-3": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] Per-writer control-character tests cover fewer code points than requirements Decision 10 asks for. **Intent:** requirements.md:76: \"one control-character test per writer (U+0085, U+2028, U+2029 and a line break)\". **Implemented:** `tests/scripts/test_fetcher_link_checks.py:68` (`BAD_LINKS`) uses U+2028, a space and `\\n` only, and the PDF, page, YouTube and Gmail tests reuse it. `tests/scripts/test_link_problem.py:37` (`BREAKS`) covers U+0085 and U+2029, but only at the `link_problem` level. **Affected:** no behaviour is untested, since all writers call the same function; the gap is against Decision 10's literal wording. **Fix:** add a U+0085 and a U+2029 link (as escapes) to `BAD_LINKS`, and a `wiki-update` `--source-url` case with U+0085, so each writer test covers all four.",
+      "file": "tests/scripts/test_fetcher_link_checks.py",
+      "line": 68,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "e6dbb3db5b46b6e954620d1b6b9eb8e1e561a75b4f8c8869c1ccfa93263fdd31",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "e6dbb3db5b46b6e954620d1b6b9eb8e1e561a75b4f8c8869c1ccfa93263fdd31"
+        }
+      ]
+    }
+  }
+}
