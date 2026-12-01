@@ -133,3 +133,7 @@ Load-bearing (non-binding opinion): moderately — the rule decides which links 
 - tests layer: `test_wiki_update_fixture_repos.py` seed README check fails on CRLF line endings (pre-existing on a02efca). Decision: fix it in this run; scope amendment adds `tests/scripts/test_wiki_update_fixture_repos.py`.
 - bar-unmoved (four `# noqa: E402`): the real fix is a package layout for the whole repo; asked Mark to approve the four lines and add that as its own task. Answer pending.
 - Mark (Discord, 2026-12-01): "ok so yes for both for now, but lets create a card so we can do 2." Approved: the four `# noqa: E402` lines stand as a named exception for this change (bar-unmoved layer); task #257 created for the package layout. The fixture-repos test fix goes ahead in this run.
+
+## Finishing decision (2026-12-01)
+- Mark (Discord): "6 of 8... So we not fixing the 2?" Answered: bar-unmoved is his approved noqa exception (#257); tests-bite is off by the project's on-demand setting, hand pass 50/50 plus 1. Mutation tool offered, recommended skip.
+- Mark: "Ok so it's good. We merge with A pr now". Option: open a PR and merge it. Pre-finish: bar-unmoved taken as the approved named FAIL.
