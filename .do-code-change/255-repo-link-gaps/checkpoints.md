@@ -123,3 +123,7 @@ Load-bearing (non-binding opinion): moderately — the rule decides which links 
 ## Review round 1, standards-1 (2026-11-30)
 - Finding: two GitHub-link rules (`unreadable_github_link` from #244, new `link_problem`). fp-check (`review-report-fp-check-round-1.md`): FALSE POSITIVE as worded, since neither rule subsumes the other.
 - Mark (Discord): "why do we need 2?" Answer given: two checks, one function. Plan amendment: `link_problem` takes the #244 unreadable-pair test as its last rule; the separate early call in `wiki-update.py` goes; a link matching an existing entry then gets the dedup skip before the refusal. Done in fix round 1; tests decide what else moves.
+
+## Review round 3, closing review (2026-11-30)
+- Ledger query: met (0 open blocking, 3 rounds). Round 3's 8 findings are non-blocking nits/suggestions, left open; the review loop stops here and goes to verify.
+- Plan amendment (fix round 2, from review finding standards-15): `link_refusal`'s `exists()` catches `RuntimeError` as well as `OSError`/`ValueError` (plan.md:26), because `Path("~/x.md").expanduser()` raises it when no home folder can be found.

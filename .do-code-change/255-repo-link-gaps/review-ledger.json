@@ -115,6 +115,54 @@
         "tests/skills/PENDING.md": "a6ac1c1ae4eeb31954f598d93810637cd7454906d6f5a02740e4449272ee4480",
         "tests/skills/wiki-update/check.py": "9af40b86101b99f916dc5a523231601b0e9ffcccd0678051687644896444e062"
       }
+    },
+    {
+      "round": 3,
+      "at": "2026-12-01T00:02:04Z",
+      "diff_sha256": "1ae6c8033a59ea74efe4edfb3e78cf952c4db78d515a1005324021bbc5054402",
+      "findings_sha256": "75e18a4ce42c69103460e8bbdfc90e9ff8a01f8f9bea4a7137d4f43fd8e00d9e",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-20",
+        "standards-21",
+        "standards-22",
+        "spec-7",
+        "spec-8",
+        "spec-9",
+        "spec-10",
+        "spec-11"
+      ],
+      "new": [
+        "standards-20",
+        "standards-21",
+        "standards-22",
+        "spec-7",
+        "spec-8",
+        "spec-9",
+        "spec-10",
+        "spec-11"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "64a4fa02db08b63f9a8209b2495cfda549cb8eeabcd86411a62e6614e675bb44",
+        "scripts/_source_identity.py": "1da52fa0ab1eb0d9f275a5e6e21f78c0c8da57b98613a7fec71ae71190009bd1",
+        "scripts/wiki-fetch-gmail.py": "4649279677e8c6e5079aa4abdeb0ce528c6c57bbc45e480e03da90002503cc00",
+        "scripts/wiki-fetch-page.py": "1c99d4f0d0da870af2ff68aa1c0389311a96d817c5fdbbca1b436872b5ddd037",
+        "scripts/wiki-fetch-pdf.py": "968205c78f0646fbb5675cad83d47e8808e9c71bad3188facda032a1fc4f1f24",
+        "scripts/wiki-fetch-repo.py": "58fea756f6fdfe01358aec3d902a65d88994ac9f97b3a87b442c45ab94d08d66",
+        "scripts/wiki-fetch-youtube.py": "b833c9e0169035b6fcc0ac44d60cb618bc3dc1a653e769d3d184ce7d9f14fb6c",
+        "scripts/wiki-update.py": "3418ccdaa1a817a1f1de34d095dacb510a46b6659fec8a55a1f6edfcbc64885f",
+        "skills/wiki-update/fetchers.md": "46765ceed9cfc2d1a0a212210fda614806c4df288224653c9c6dafbf895e03db",
+        "skills/wiki-update/wiki-seed/wiki-update.md": "df1f00b099bede0dc3291932dec79c36afac96038d931128c529502cb0e338e8",
+        "tests/scripts/replay_wiki_update_gap_words.py": "e52f7a958dc32831bc8b20299cefbfab09522980f9f0cc754907e1e7493faade",
+        "tests/scripts/test_fetcher_link_checks.py": "d195464d2219f35e5071b26d7785807d328c36f76a64760885a7979672cfee1f",
+        "tests/scripts/test_link_problem.py": "75f60b9b57137ff984c8fd1c3df27d2346e3a62891c7ddbf897d9a811f029138",
+        "tests/scripts/test_wiki_update_gap_words.py": "abb13ebc53b6851bdb09bceb9cc90ed6f8e8778ac87436e333bf16c3beb490f5",
+        "tests/skills/PENDING.md": "a6ac1c1ae4eeb31954f598d93810637cd7454906d6f5a02740e4449272ee4480",
+        "tests/skills/wiki-update/check.py": "9af40b86101b99f916dc5a523231601b0e9ffcccd0678051687644896444e062"
+      }
     }
   ],
   "items": {
@@ -765,6 +813,174 @@
           "round": 2,
           "verdict": "addressed",
           "fingerprint": "16244de71b6fd5864c8d3a74fe5a0f4f7ece3d7b2aae8f9d63adc2a7e70ba25c"
+        }
+      ]
+    },
+    "standards-20": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_link_problem.py:325` (C2): the test name says only \"null character\", but the body (line 336) now also covers `~/x.md`, `~nosuchuser/x.md` and a path with a NUL. Quote: `def link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising():`, with line 336 `for odd_name in (\"https://x.org/a?b<c>|d*\", \"~/x.md\", \"~nosuchuser/x.md\", \"C:/no/such/\" + chr(0) + \"file\"):`. Fix: rename it to say sources that must not raise, and use that name at lines 327 and 378.",
+      "file": "tests/scripts/test_link_problem.py",
+      "line": 325,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a2dddd327e820a42fe13ef7215d4ba18ccda7998a59647192eab1502d06141f8",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "a2dddd327e820a42fe13ef7215d4ba18ccda7998a59647192eab1502d06141f8"
+        }
+      ]
+    },
+    "standards-21": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_link_problem.py:342` (R15, T5): the four odd names assert only `raised is None`, never the returned value. `~/x.md` and `~nosuchuser/x.md` should return None and the NUL name the `--source` sentence. Fix: after the no-raise check, assert `wu.link_refusal(odd_name, None)` equals the expected value for each name.",
+      "file": "tests/scripts/test_link_problem.py",
+      "line": 342,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a2dddd327e820a42fe13ef7215d4ba18ccda7998a59647192eab1502d06141f8",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "a2dddd327e820a42fe13ef7215d4ba18ccda7998a59647192eab1502d06141f8"
+        }
+      ]
+    },
+    "standards-22": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_fetcher_link_checks.py:68`, `:131`, `:176` and `:252` (S2): the same control-character set is written out in four lists; the round-2 hunk added two more copies (line 252: `for c in (\"\\u2028\", \"\\u0085\", \"\\u2029\", \"\\n\"):`). Fix: one module-level tuple of the control characters reused by the four lists.",
+      "file": "tests/scripts/test_fetcher_link_checks.py",
+      "line": 68,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "2e02f4716f4f5cfdb73f9e365262c34ecbccf639087d9918f9a71b860985fd7d",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "2e02f4716f4f5cfdb73f9e365262c34ecbccf639087d9918f9a71b860985fd7d"
+        }
+      ]
+    },
+    "spec-7": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_link_problem.py:269`: the repo-fetcher writer test omits U+2029 (spec-4 not fully met for this writer). Intent: requirements.md:76 \"one control-character test per writer (U+0085, U+2028, U+2029 and a line break)\". Implemented: `for c in (\"\\u2028\", \"\\n\", \"\\x85\"):` (read by me at `:269`); U+2029 is pinned only by the shared class test. Affected: nobody at runtime (the repo fetcher uses the shared `CONTROL_CHARS`); the per-writer done criterion is unmet. Fix: add `\"\\u2029\"` to that tuple.",
+      "file": "tests/scripts/test_link_problem.py",
+      "line": 269,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a2dddd327e820a42fe13ef7215d4ba18ccda7998a59647192eab1502d06141f8",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "a2dddd327e820a42fe13ef7215d4ba18ccda7998a59647192eab1502d06141f8"
+        }
+      ]
+    },
+    "spec-8": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `scripts/wiki-update.py:978`: `except (OSError, ValueError, RuntimeError):` is wider than the plan. Intent: plan.md:26 \"False on `OSError` or `ValueError`\". Implemented: RuntimeError is also caught, which `Path.expanduser` raises for `~` with no home; the new test depends on it. Affected: none; the plan text is stale. Fix: amend plan.md:26 to name RuntimeError and why.",
+      "file": "scripts/wiki-update.py",
+      "line": 978,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "5e97816e887270cb4701808180acf20c5630d2d2be81818de1f83de38e7a0641",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "5e97816e887270cb4701808180acf20c5630d2d2be81818de1f83de38e7a0641"
+        }
+      ]
+    },
+    "spec-9": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `skills/wiki-update/fetchers.md:22` and `skills/wiki-update/wiki-seed/wiki-update.md:63` (\"strips surrounding white space first\"): `wiki-fetch-repo.py:208` `if CONTROL_CHARS.search(url.strip()):`. Intent: plan.md decision that the repo fetcher \"strips first\". Implemented: `str.strip()` also removes U+0085, U+2028, U+2029 and U+001C-U+001F, which `CONTROL_CHARS` holds, so a URL ending in U+2028 passes this fetcher's check and is refused later by `link_problem` (`_source_identity.py:140`); the written value is `url.strip()` (`wiki-fetch-repo.py:289`), so frontmatter stays clean. Affected: no entry is harmed; the doc understates what the repo fetcher accepts. Fix: say \"strips surrounding white space (Python's strip, which also takes the line separators and C1 controls at the ends)\".",
+      "file": "skills/wiki-update/fetchers.md",
+      "line": 22,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "16244de71b6fd5864c8d3a74fe5a0f4f7ece3d7b2aae8f9d63adc2a7e70ba25c",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "16244de71b6fd5864c8d3a74fe5a0f4f7ece3d7b2aae8f9d63adc2a7e70ba25c"
+        }
+      ]
+    },
+    "spec-10": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `skills/wiki-update/fetchers.md:22`: \"any other form it cannot read as a repository gets its own 'not a GitHub repository URL' message\" is not the only second message. Intent: the doc's account of the repo fetcher's refusals (spec-6 addressed this clause). Implemented: `wiki-fetch-repo.py:217-219` prints \"the owner or name is outside what GitHub allows\" for a URL `github_repo_url` reads but whose owner fails `GITHUB_NAME` (`https://github.com/../x`, `_source_identity.py:72`). This is an existing form, not a new one. Affected: a reader of the fetcher docs. Fix: name both messages, or narrow \"cannot read\" to the URL-shape failure.",
+      "file": "skills/wiki-update/fetchers.md",
+      "line": 22,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "16244de71b6fd5864c8d3a74fe5a0f4f7ece3d7b2aae8f9d63adc2a7e70ba25c",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "16244de71b6fd5864c8d3a74fe5a0f4f7ece3d7b2aae8f9d63adc2a7e70ba25c"
+        }
+      ]
+    },
+    "spec-11": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_link_problem.py:336-342`: the `~` forms assert only \"does not raise\", not the value (expected None). On POSIX `~/x.md` expands through `pwd` and never reaches the except branch; only `~nosuchuser/x.md` does. Intent: plan.md:26 (the existing-file test returns False on error, so the link rule decides). Fix: assert `wu.link_refusal(odd, None) is None` for the `~` forms (the same fix as the Standards R15 finding).",
+      "file": "tests/scripts/test_link_problem.py",
+      "line": 336,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a2dddd327e820a42fe13ef7215d4ba18ccda7998a59647192eab1502d06141f8",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "a2dddd327e820a42fe13ef7215d4ba18ccda7998a59647192eab1502d06141f8"
         }
       ]
     }
