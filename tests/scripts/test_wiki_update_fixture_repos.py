@@ -173,7 +173,7 @@ PROBE = (
     "import sys, urllib.error, urllib.request\n"
     "try:\n"
     "    r = urllib.request.urlopen(sys.argv[1], timeout=20)\n"
-    "    sys.stdout.write('OK ' + str(r.status) + '\\n' + r.read().decode('utf-8'))\n"
+    "    sys.stdout.buffer.write(('OK ' + str(r.status) + '\\n').encode() + r.read())\n"
     "except urllib.error.HTTPError as e:\n"
     "    sys.stdout.write('HTTP ' + str(e.code))\n"
     "except Exception as e:\n"

@@ -1,0 +1,1309 @@
+[
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "none_empty_or_non_string_link_gives_none",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ab0e1fc337d2ce580d3bf1ff7ea9509abc5baa5df4a8d8ea2c1212fd330a69fb",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "control_character_in_the_middle_or_at_either_end_gets_the_sentence_naming_the_label",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5fbda82347e1fce077b608845277f45c0cd8e8a97e40a9ffe29a414247390f7f",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "plain_space_in_a_web_link_gets_the_control_character_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c6442e97b540b8cbb4a84c5f4b3c4a1460ee1f47026d5742000c0e6b0a86b2a2",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "36de3576fa0d6a585691e240e55b3052a9f67d2b54e96d2f67561da34f54af00",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "backslash_in_a_github_link_gets_the_unreadable_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "50cfbf1c9730327b3d271712a79904fff6b82708a597b38251a15335a8934136",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "77478843467c64a56bf2f1bf680377743600b092cf24fa6277adeb475a76f24b",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "github_link_with_a_dot_segment_gets_the_unreadable_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9b0d29749623022327f2b5e564de92cfdf7152c7b4029406dabee4124394f72b",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "github_link_with_an_empty_segment_gets_the_unreadable_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "727ec1081da6dc47cecec6e555b4ca3beb173b6db399e5d5779b8edb785ba7a6",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "mailto_address_at_github_gets_the_unreadable_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "22e1aad11b053b5f7d550aaa5457015aa27d08c86c27b9d856c524f09068e625",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "clean_links_give_none",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d7bbaed9b4519398d1d08396f2526e0aee5b3a37a73e154233f26fe79fa70ddb",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "drive_letter_path_is_not_a_github_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "13f6e8c649c32d2f1a8b3ba81428d794b26c7eb6c42fce604d1baa5189a3e40d",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "web_link_with_a_space_as_source_url_is_refused_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "95bf0ec0a64651e1155d4a0481e0f0e0b3d8af3e25a4ae05793279ddd239a5aa",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "]\nFAIL web_link_with_a_space_as_source_url_is_refused_writing_nothing: exit 2 and nothing written  [(0, ['2026-11-30-summary.md', 'summary.md'])]\nFAIL web_link_with_a_space_as_source_url_is_refused_writing_nothing: stderr says Refusing with the --source-url sentence  [fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\n]\nPASS clean_page_link_is_filed_exactly_as_given: exit 0 and one entry\nPASS clean_page_link_is_filed_exactly_as_given: the entry's source_url line is the link as given\nPASS existing_local_source_file_whose_path_the_rule_would_refuse_is_filed_not_refused: exit 0 and an entry, no refusal\nPASS link_matching_an_existing_entry_still_prints_the_dedup_skip: the first filing worked\nPASS link_matching_an_existing_entry_still_prints_the_dedup_skip: a repeat with a trailing line break prints the dedup skip, exit 0\nPASS empty_source_url_is_filed_as_without_one: exit 0, an entry, no refusal\n153/165 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "clean_page_link_is_filed_exactly_as_given",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2b775845366912668b4ba1ddc8c009e2c67f6f532bba676fdea0ff0f6ab2db40",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "passes before and after: a clean link is written as given; bite shown by step 7 mutants (a check that strips or refuses a clean link fails it)",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "control_chars_class_holds_every_code_point_a_line_split_breaks_on",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ee619bc3099c0b3be00a930cf0294a1ba6a4339efd006560bfeed131e9bb585a",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertions strengthened (every splitlines break point checked against the class); none loosened",
+        "date": "2026-11-30",
+        "step": 1,
+        "hash": "ee619bc3099c0b3be00a930cf0294a1ba6a4339efd006560bfeed131e9bb585a"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: assertions strengthened (every splitlines break point checked against the class); none loosened"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "unreadable_sentence_constant_is_the_text_wiki_update_always_printed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e8d655e384bd93974bdb254c7fccdd853cc5b35eee714da400f1f087b85b2983",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 1,
+        "hash": "e8d655e384bd93974bdb254c7fccdd853cc5b35eee714da400f1f087b85b2983"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "odd_github_source_url_is_refused_with_the_unreadable_sentence_printing_no_link_text",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fd9e723548753659bcbad696034791c1cdb0d0fa3d0364641f766cb654b2416b",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "]\nFAIL web_link_with_a_space_as_source_url_is_refused_writing_nothing: exit 2 and nothing written  [(0, ['2026-11-30-summary.md', 'summary.md'])]\nFAIL web_link_with_a_space_as_source_url_is_refused_writing_nothing: stderr says Refusing with the --source-url sentence  [fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\n]\nPASS clean_page_link_is_filed_exactly_as_given: exit 0 and one entry\nPASS clean_page_link_is_filed_exactly_as_given: the entry's source_url line is the link as given\nPASS existing_local_source_file_whose_path_the_rule_would_refuse_is_filed_not_refused: exit 0 and an entry, no refusal\nPASS link_matching_an_existing_entry_still_prints_the_dedup_skip: the first filing worked\nPASS link_matching_an_existing_entry_still_prints_the_dedup_skip: a repeat with a trailing line break prints the dedup skip, exit 0\nPASS empty_source_url_is_filed_as_without_one: exit 0, an entry, no refusal\n153/165 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 1,
+        "hash": "fd9e723548753659bcbad696034791c1cdb0d0fa3d0364641f766cb654b2416b"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "existing_local_source_file_whose_path_the_rule_would_refuse_is_filed_not_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "88dab6d8ee35aca1d4958d613e4df4d7ea04f27e41dafbab616b78df4bc1c467",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "passes before and after: a local file is filed whatever its path; bite is step 7's mutant that drops the existing-file exemption",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 1,
+        "hash": "88dab6d8ee35aca1d4958d613e4df4d7ea04f27e41dafbab616b78df4bc1c467"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "link_matching_an_existing_entry_still_prints_the_dedup_skip",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fd091aa3f64567af70be986bd04fd0a9f8a6571f7c9ba61b0667012fbca4cb25",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "passes before and after: dedup keeps running before the check; bite is step 7's mutant that moves the call before dedup",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 1,
+        "hash": "fd091aa3f64567af70be986bd04fd0a9f8a6571f7c9ba61b0667012fbca4cb25"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "empty_source_url_is_filed_as_without_one",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d2919021dcc30c58afd5b646b6efaa6bdfad7c009b1fa15b597ac9f585259269",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "passes before and after: an empty --source-url behaves as today (plan step 1 Failures)",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 1,
+        "hash": "d2919021dcc30c58afd5b646b6efaa6bdfad7c009b1fa15b597ac9f585259269"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "source_that_is_no_file_with_a_space_or_control_character_is_refused_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6804b4e4e5c2700d3b1a70e38a9717fe3ec0916a09eeb7e8cf10d9793baf3230",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "]\nFAIL web_link_with_a_space_as_source_url_is_refused_writing_nothing: exit 2 and nothing written  [(0, ['2026-11-30-summary.md', 'summary.md'])]\nFAIL web_link_with_a_space_as_source_url_is_refused_writing_nothing: stderr says Refusing with the --source-url sentence  [fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\n]\nPASS clean_page_link_is_filed_exactly_as_given: exit 0 and one entry\nPASS clean_page_link_is_filed_exactly_as_given: the entry's source_url line is the link as given\nPASS existing_local_source_file_whose_path_the_rule_would_refuse_is_filed_not_refused: exit 0 and an entry, no refusal\nPASS link_matching_an_existing_entry_still_prints_the_dedup_skip: the first filing worked\nPASS link_matching_an_existing_entry_still_prints_the_dedup_skip: a repeat with a trailing line break prints the dedup skip, exit 0\nPASS empty_source_url_is_filed_as_without_one: exit 0, an entry, no refusal\n153/165 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 1,
+        "hash": "6804b4e4e5c2700d3b1a70e38a9717fe3ec0916a09eeb7e8cf10d9793baf3230"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "repo_fetcher_refusal_for_a_control_character_prints_the_text_it_always_printed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cb77f105f534a7378bb0dbaaf9f39be1e22c83f94afcec5c6d46978eed6941f0",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "migrate step: the fetcher's output is unchanged by moving its class and sentence into the identity module, so the test passes before and after; bite shown in step 7 by a changed sentence constant",
+      "date": "2026-11-30"
+    },
+    "retired": {
+      "reason": "renamed to repo_fetcher_refusal_for_a_control_character_equals_the_old_literal; coordinator instruction 2026-11-30 (name review over-claim)",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "pdf_url_that_is_clean_reaches_the_download_as_given",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b66e82003b5dfabc3851f143f2d4a773cdbd41007731560c87f709282d8d6000",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "passes before and after: a clean link reaches the download as given; bite in step 7 by a check that refuses every URL",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "72d4c4dc69103631e1de4efc3d6c79f7eec32d631e2c404e408786b38bab7e4e",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "passes before and after: a clean link reaches the transcript fetch as given; bite in step 7 by a check that refuses every URL",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "local_pdf_path_holding_a_space_is_not_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e7645e6b1706454a70bd6aa058c8c8c227c1fb17bdf139a5746f4891e7f700b4",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "plan step 3 Failures: a local path with a space is not refused, true before and after; bite: a check applied to a local path (not only a URL) fails it",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "missing_local_pdf_still_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "adb6ffaeda5bc55996d398975df83ce8da365c0f05aecd3b337da035b1737ff5",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "plan step 3 Failures: a missing local file still exits 1, true before and after; bite: a check applied to a local path exits 2 and fails it",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "gmail_candidate_not_approved_or_of_link_kind_is_not_checked_here",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a7bd136278b5f83491a31ea3141bf60fc8b7bebe3f472fbad73ba74a109c75ce",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "plan step 4 Failures: not-approved and link-kind candidates stay unchecked, true before and after; bite in step 7 by a check that also covers link kind",
+      "date": "2026-11-30"
+    },
+    "retired": {
+      "reason": "split into two tests whose names claim what they assert; coordinator instruction 2026-11-30 (name review over-claim)",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "gmail_clean_batch_still_ends_completed_with_exit_0",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a6e6e05a99513e58f957c4a036336aa462806e40bd21174f9c4723c797338a09",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "plan step 4 Failures: a clean batch ends completed, exit 0, true before and after; bite in step 7 by the skip without failed += 1 or a check that flags a clean link",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "page_url_that_is_clean_reaches_the_fetch_slot",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a91a1776fb79f0048c5cf2706c23a45bee04d92175401ef0d83208f0079cbfd9",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "passes before and after: a clean link reaches the fetch slot; bite in step 7 by a check that refuses every URL",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 3,
+        "hash": "a91a1776fb79f0048c5cf2706c23a45bee04d92175401ef0d83208f0079cbfd9"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_neg_accepts_absent",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "abd520791eecbbade605e9ad46741b5dc00018e414fffe252688405bb8882994",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/claude/10c13c95e6a1fa3b/1fe4ef1a-72d3-46cc-bc14-6f337f3f31c7/scratchpad/run_one.py test_neg_accepts_absent",
+      "exit": 1,
+      "tail": "  FAIL  _NEG accepts a claim sentence with 'absent'\n        detail: None\ntest_neg_accepts_absent FAILED",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_neg_accepts_unlike",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bd0a4e47ebc2e0a2963cc7ba9a6940d08de2b9a9bc58ae0c94f53716e90ea227",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/claude/10c13c95e6a1fa3b/1fe4ef1a-72d3-46cc-bc14-6f337f3f31c7/scratchpad/run_one.py test_neg_accepts_unlike",
+      "exit": 1,
+      "tail": "  FAIL  _NEG accepts a claim sentence with 'unlike'\n        detail: None\ntest_neg_accepts_unlike FAILED",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_neg_rejects_unlikely",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5e59d16710aa1421c9bb49616bbfd64da3420ba0f038acc46c84e31d83cce83c",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "guard, green before and after by design (plan step 5 Failures): bite is a widened _NEG pattern without word boundaries (hand mutant in step 7)",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_neg_rejects_absently",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "444603b88f6262ea0a3cfff8291fbf04b3cd1736bb3e6423f1eb70fe2d03cb64",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "guard, green before and after by design (plan step 5 Failures): bite is a widened _NEG pattern without word boundaries (hand mutant in step 7)",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_gap_detail_leaves_a_passing_check_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "44e63effe0e96dc53ec8a1825386fc0d05afb4916c261127eb802e59e737e20d",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "writer's guard over unchanged code (the sentences and the shipped flag), green before and after; the plan's bite is step 7's only mutant",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "host_that_only_starts_with_github_com_is_no_github_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d9e23f423ee2e0da9b36a22323795a5db19bd7e33360c93fc30fff6b9344b13e",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "added after the step 7 hand pass: kills the surviving mutant that drops the host boundary of the GitHub pattern (survived M25 before this test); green on the original",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "colon_then_slash_after_the_github_host_gets_the_unreadable_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0c724f68408ddb9ae606d96568f1e08196419f11b41904dc1803d59cc70748e9",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "added after the step 7 hand pass: kills the surviving mutant that does not drop the leading colon (M26); green on the original",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "double_slash_repo_link_prints_the_unreadable_sentence_exactly_as_before",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "669af932a6555bf1164160bf86983fefbfc48d0a6e7650a951bad53a3a040505",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "added after the step 7 hand pass: kills the surviving mutant that changes the old unreadable branch's printed text (M36); green on the original",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0e6f7dde7c3fd8afba46a7535e5f7e75b190606743df8b6a9aab465afbd7699e",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "FAIL plain_space_in_a_web_link_gets_the_control_character_sentence: raised NotImplementedError()\nFAIL file_link_with_a_space_is_clean_but_a_control_character_in_it_is_refused: raised NotImplementedError()\nFAIL backslash_in_a_github_link_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_the_wrong_slashes_after_its_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_upper_case_scheme_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_a_dot_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL github_link_with_an_empty_segment_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL mailto_address_at_github_gets_the_unreadable_sentence: raised NotImplementedError()\nFAIL unreadable_sentence_constant_is_the_text_wiki_update_always_printed: UNREADABLE_LINK equals the old sentence\nFAIL clean_links_give_none: raised NotImplementedError()\nFAIL drive_letter_path_is_not_a_github_link: raised NotImplementedError()\n0/80 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (coordinator): the scheme-less /github.com/... row moved to its own test; the remaining three rows and their assertion unchanged",
+        "date": "2026-11-30",
+        "step": 1,
+        "hash": "0e6f7dde7c3fd8afba46a7535e5f7e75b190606743df8b6a9aab465afbd7699e"
+      }
+    ],
+    "unfrozen_reason": "name review follow-up (coordinator): the scheme-less /github.com/... row moved to its own test; the remaining three rows and their assertion unchanged"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "repo_fetcher_refusal_for_a_control_character_equals_the_old_literal",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c72f9815229384e908795eadd48d880494e5972f7e9869dba0b0d1d83d422294",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "renamed from ..._prints_the_text_it_always_printed (name review: it compares stderr to the old literal, not to history); same body, green before and after the migration; bite is M57 (the fetcher's sentence changed)",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "gmail_unapproved_email_candidate_with_an_unclean_link_is_skipped_as_not_approved",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c00ee190017147a0715b1821a67647f8ab91099937ffef39a17c5a7a77d90767",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "split from gmail_candidate_not_approved_or_of_link_kind_is_not_checked_here (name review); true before and after; bite is M41-style: a check applied before the approval test would defer it",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "gmail_link_kind_candidate_gets_no_link_sentence_from_the_queue_step",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3f6b88db1e18b254dd27407da5cbe91fdb4c5167331aeb50e4ab6e6406466bac",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "split from gmail_candidate_not_approved_or_of_link_kind_is_not_checked_here (name review), claim narrowed to what is asserted; bite is M41 (link kind checked too)",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "github_link_with_a_leading_slash_without_a_scheme_gets_the_unreadable_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3a5cad67208750672dc1947a4e63df2fc608d5ac12448c61ecf909b8a4e8048c",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "split out of the wrong-slashes test, green before and after the split; bite is step 7's M12 (the no-scheme leading-slash branch dropped)",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_neg_accepts_overstated",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6df11df69649aa54d0958ca0ae67ba0cf7ab5252268dd03ff86f1b02ce229333",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/claude/10c13c95e6a1fa3b/1fe4ef1a-72d3-46cc-bc14-6f337f3f31c7/scratchpad/run_one.py test_neg_accepts_overstated",
+      "exit": 1,
+      "tail": "  FAIL  _NEG accepts a claim sentence with 'overstated' (the overstat\\w* stem)\n        detail: None\ntest_neg_accepts_overstated FAILED",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "6df11df69649aa54d0958ca0ae67ba0cf7ab5252268dd03ff86f1b02ce229333"
+      }
+    ],
+    "unfrozen_reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+    "retired": {
+      "reason": "merged into test_neg_accepts_overstates by the writer's replay (review standards-4); Mark's amendment to fix round 1 via the coordinator",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_gap_words_drops_absent",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "614d852d1a4ff303f076960b484faac732d9a621efb7fdabb204ed973a312763",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/claude/10c13c95e6a1fa3b/1fe4ef1a-72d3-46cc-bc14-6f337f3f31c7/scratchpad/run_one.py test_gap_words_drops_absent",
+      "exit": 1,
+      "tail": "  FAIL  _GAP_WORDS no longer carries 'absent' (it is in _NEG now)\n        detail: <re.Match object; span=(22, 28), match='absent'>\ntest_gap_words_drops_absent FAILED",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "614d852d1a4ff303f076960b484faac732d9a621efb7fdabb204ed973a312763"
+      }
+    ],
+    "unfrozen_reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_gap_words_drops_unlike",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "65ffc780c9fa66a94e4cd4f60cffb0824c3bc74a172e17db86b782357144198c",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/claude/10c13c95e6a1fa3b/1fe4ef1a-72d3-46cc-bc14-6f337f3f31c7/scratchpad/run_one.py test_gap_words_drops_unlike",
+      "exit": 1,
+      "tail": "  FAIL  _GAP_WORDS no longer carries 'unlike' (it is in _NEG now)\n        detail: <re.Match object; span=(0, 6), match='unlike'>\ntest_gap_words_drops_unlike FAILED",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "65ffc780c9fa66a94e4cd4f60cffb0824c3bc74a172e17db86b782357144198c"
+      }
+    ],
+    "unfrozen_reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_gap_words_drops_overstat",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "be4c03e34c0acf69fe2e9ceedb4bc86d41113a158a909dde20f658bc3f0f9d66",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/claude/10c13c95e6a1fa3b/1fe4ef1a-72d3-46cc-bc14-6f337f3f31c7/scratchpad/run_one.py test_gap_words_drops_overstat",
+      "exit": 1,
+      "tail": "  FAIL  _GAP_WORDS no longer carries 'overstat' (it is in _NEG now)\n        detail: <re.Match object; span=(11, 21), match='overstates'>\ntest_gap_words_drops_overstat FAILED",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "be4c03e34c0acf69fe2e9ceedb4bc86d41113a158a909dde20f658bc3f0f9d66"
+      }
+    ],
+    "unfrozen_reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_neg_rejects_only_as_the_sole_gap_word",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "287c1009f97b7107fe6ff51f3afd3eb5b973217f5671af45ac595ca0bca7518c",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "guard, green before and after by design (plan step 5 Failures): bite is step 7's mutant that re-adds only to _NEG",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "287c1009f97b7107fe6ff51f3afd3eb5b973217f5671af45ac595ca0bca7518c"
+      }
+    ],
+    "unfrozen_reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_neg_rejects_a_sentence_with_no_gap_word",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "30d75f63489b13b8c0faab5fef91d03dbda61297173a90a5243adbec8a9495a8",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "guard, green before and after by design (plan step 5 Failures): bite is a widened _NEG pattern without word boundaries (hand mutant in step 7)",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "30d75f63489b13b8c0faab5fef91d03dbda61297173a90a5243adbec8a9495a8"
+      }
+    ],
+    "unfrozen_reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_gap_words_keeps_only",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "84a3c88d1229171112f8289f3176c1c371854fb45030ec25ad887cf4f02c3307",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "writer's guard over unchanged code (the sentences and the shipped flag), green before and after; the plan's bite is step 7's only mutant",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "84a3c88d1229171112f8289f3176c1c371854fb45030ec25ad887cf4f02c3307"
+      }
+    ],
+    "unfrozen_reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_gap_detail_flags_a_failed_sentence_with_only",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d226905505662aa632cf456e249e2a82ee14c4edfe69cc32970e75c561b0eb84",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "writer's guard over unchanged code (the sentences and the shipped flag), green before and after; the plan's bite is step 7's only mutant",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "d226905505662aa632cf456e249e2a82ee14c4edfe69cc32970e75c561b0eb84"
+      }
+    ],
+    "unfrozen_reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_every_sentence_holds_a_claim_term_of_its_case",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "aec1ff6f118c8f56de9fae0ca7cbc25b3eeafc9f6ee53e158f5932cb6f8173e2",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "writer's guard over unchanged code (the sentences and the shipped flag), green before and after; the plan's bite is step 7's only mutant",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "aec1ff6f118c8f56de9fae0ca7cbc25b3eeafc9f6ee53e158f5932cb6f8173e2"
+      }
+    ],
+    "unfrozen_reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_neg_rejects_a_gap_word_inside_a_longer_word",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c76b8a9b8c1cad980ad5c18b488368837f91580bd7c2a964db64a4377ab656fb",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "guard added by the writer for the M72 survivor: green on the original; bite is M72 (the left word boundary of _NEG dropped), killed by it in step 7's rerun",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "odd_two_segment_github_link_matching_an_existing_entry_prints_the_dedup_skip",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1fa30f0306cbd75a98969882f035613cffa1056bcb7bf49c3f749128e3fb8c1d",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "PASS double_slash_repo_link_prints_the_unreadable_sentence_exactly_as_before: stderr has Refusing and the old sentence\nFAIL github_owner_colon_name_link_gets_the_unreadable_sentence: https://github.com/o:r: unreadable  [None]\nFAIL github_owner_colon_name_link_gets_the_unreadable_sentence: github.com/o:r: unreadable  [None]\nFAIL github_owner_colon_name_link_gets_the_unreadable_sentence: https://github.com/example/de:mo: unreadable  [None]\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/o/r: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/o/r.git: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/someone: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/orgs/o/people: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/o/r/pull/5: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: git@github.com:o/r.git: clean\nFAIL odd_two_segment_github_link_matching_an_existing_entry_prints_the_dedup_skip: exit 0 with the dedup skip, no refusal, nothing new written  [(2, 'promote_mode=direct (--direct typed for this run)\\n', \"sing: a link on github.com is written in a form this script cannot read as a repository link or a page. Give the repository's own https://github.com/<owner>/<name> link, or the page's own https link.\\n\", ['known.md'])]\n197/201 passed",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "known_github_page_links_stay_clean_beside_the_pair_rule",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bb0073a313fe29c4baba45653bddb4508d38ae3f86ceb9111290e7f43cf52d1d",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "guard for the folded pair rule: known page and repo forms stay clean; green before and after; bite is the new fold-in mutant M80 (pair rule applied to every github link)",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "github_owner_colon_name_link_gets_the_unreadable_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "009ba0015e93f1d85c19f9cdf82062887bd71c245861f05dde0177a6d8f28829",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "PASS double_slash_repo_link_prints_the_unreadable_sentence_exactly_as_before: stderr has Refusing and the old sentence\nFAIL github_owner_colon_name_link_gets_the_unreadable_sentence: https://github.com/o:r: unreadable  [None]\nFAIL github_owner_colon_name_link_gets_the_unreadable_sentence: github.com/o:r: unreadable  [None]\nFAIL github_owner_colon_name_link_gets_the_unreadable_sentence: https://github.com/example/de:mo: unreadable  [None]\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/o/r: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/o/r.git: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/someone: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/orgs/o/people: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/o/r/pull/5: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: git@github.com:o/r.git: clean\nFAIL odd_two_segment_github_link_matching_an_existing_entry_prints_the_dedup_skip: exit 0 with the dedup skip, no refusal, nothing new written  [(2, 'promote_mode=direct (--direct typed for this run)\\n', \"sing: a link on github.com is written in a form this script cannot read as a repository link or a page. Give the repository's own https://github.com/<owner>/<name> link, or the page's own https link.\\n\", ['known.md'])]\n197/201 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "a third example I wrote (https://github.com/example/de:mo, three segments after the split) is a page the #244 rule never refused: my expectation was wrong, not the code; the two pair forms stay",
+        "date": "2026-11-30",
+        "step": "fix-1",
+        "hash": "009ba0015e93f1d85c19f9cdf82062887bd71c245861f05dde0177a6d8f28829"
+      }
+    ],
+    "unfrozen_reason": "a third example I wrote (https://github.com/example/de:mo, three segments after the split) is a page the #244 rule never refused: my expectation was wrong, not the code; the two pair forms stay"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "control_character_in_source_url_is_refused_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9af68ab9c28bbb4cde9792fcbabf9bb4b0c3f95ffe1966afd0a402da285d0edf",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "]\nFAIL web_link_with_a_space_as_source_url_is_refused_writing_nothing: exit 2 and nothing written  [(0, ['2026-11-30-summary.md', 'summary.md'])]\nFAIL web_link_with_a_space_as_source_url_is_refused_writing_nothing: stderr says Refusing with the --source-url sentence  [fy a source quality tier (1=primary, 2=vendor, 3=expert, 4=community, self=our own synthesis). Pre-mortem fix #6.\n  Warning: --confidence not provided. Assess how reliable this entry is: high (primary source fetched, corroborated), medium (single good source), low (synthesized from secondary refs).\n]\nPASS clean_page_link_is_filed_exactly_as_given: exit 0 and one entry\nPASS clean_page_link_is_filed_exactly_as_given: the entry's source_url line is the link as given\nPASS existing_local_source_file_whose_path_the_rule_would_refuse_is_filed_not_refused: exit 0 and an entry, no refusal\nPASS link_matching_an_existing_entry_still_prints_the_dedup_skip: the first filing worked\nPASS link_matching_an_existing_entry_still_prints_the_dedup_skip: a repeat with a trailing line break prints the dedup skip, exit 0\nPASS empty_source_url_is_filed_as_without_one: exit 0, an entry, no refusal\n153/165 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "the raw U+2028 character the editing tool had put into the test source is written as the escape it stands for; the value tested is identical, no assertion changed",
+        "date": "2026-11-30",
+        "step": 1,
+        "hash": "c83821d55f7e81be86cb55a605f0a4de663980b269a782cee2d308ddc00e2c10"
+      },
+      {
+        "reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-1",
+        "hash": "9af68ab9c28bbb4cde9792fcbabf9bb4b0c3f95ffe1966afd0a402da285d0edf"
+      }
+    ],
+    "unfrozen_reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened"
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "pdf_url_that_is_unclean_is_refused_before_any_download_or_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "eaa2e85ac2b9c2e34b79fb868290aa0757138d7c457cf48f9dc2873bdc7478b4",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetcher_link_checks.py",
+      "exit": 1,
+      "tail": "FAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://example.com/a b': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': exit 2 with the sentence  [(5, 'error: no page-fetch slot came free in 300s; retry later\\n')]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nPASS page_url_that_is_clean_reaches_the_fetch_slot: the slot was asked for once and no link refusal was printed\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc\\u2028def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': no transcript fetch (so no 429 fallback), no raw folder  [(['https://github.com//o/r'], True)]\nPASS youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given: the fake saw the link as given, once, and the run ended with exit 1\n6/30 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "the raw U+2028 character the writing tool had put into the test source is written as the escape it stands for; the value tested is identical, no assertion changed",
+        "date": "2026-11-30",
+        "step": 3,
+        "hash": "d76c9e807f9faa603de3649a2aa69c3b25f50ed75123db29d73990f1831c4902"
+      },
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 3,
+        "hash": "df4e301f04a73361e54f4b5ba6aa0d5430c045d1d6e7ac63030f6e35149f7c4a"
+      },
+      {
+        "reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-1",
+        "hash": "eaa2e85ac2b9c2e34b79fb868290aa0757138d7c457cf48f9dc2873bdc7478b4"
+      }
+    ],
+    "unfrozen_reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_neg_accepts_overstates",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "14f5e81d9d9d04e3abd2fed091c81c177f61f39b90ace3af936cb7418123ad9f",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/claude/10c13c95e6a1fa3b/1fe4ef1a-72d3-46cc-bc14-6f337f3f31c7/scratchpad/run_one.py test_neg_accepts_overstates",
+      "exit": 1,
+      "tail": "  FAIL  _NEG accepts a claim sentence with 'overstates'\n        detail: None\ntest_neg_accepts_overstates FAILED",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "ff37f8c77129204a95c575f06d12e3534edbd3dcf10b59711e96a0e55e21d16c"
+      },
+      {
+        "reason": "fix round 1 standards-4/5: writer replay (writer-reply-fix1.md, saved whole): the two overlapping overstat tests merged into this one loop; the lowercase test no longer reads check.py's source; no assertion loosened except the source-text half the review asked to drop",
+        "date": "2026-11-30",
+        "step": "fix-1",
+        "hash": "14f5e81d9d9d04e3abd2fed091c81c177f61f39b90ace3af936cb7418123ad9f"
+      }
+    ],
+    "unfrozen_reason": "fix round 1 standards-4/5: writer replay (writer-reply-fix1.md, saved whole): the two overlapping overstat tests merged into this one loop; the lowercase test no longer reads check.py's source; no assertion loosened except the source-text half the review asked to drop"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_gap_words.py",
+    "test_name": "test_every_sentence_is_lowercase",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b9bc8ef25e3ffd675258511ac1cea8cdcc43f53d458c4e4050c60d5cae90c9b0",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-11-30",
+    "green_reason": {
+      "reason": "writer's guard over unchanged code (the sentences and the shipped flag), green before and after; the plan's bite is step 7's only mutant",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review follow-up (writer replay 5b, saved unchanged in writer-reply-step5b.md): assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 5,
+        "hash": "d2f5477e13598516c5384c5f1dfc557bf2f54ae87a28ba528732e57541d89f33"
+      },
+      {
+        "reason": "fix round 1 standards-4/5: writer replay (writer-reply-fix1.md, saved whole): the two overlapping overstat tests merged into this one loop; the lowercase test no longer reads check.py's source; no assertion loosened except the source-text half the review asked to drop",
+        "date": "2026-11-30",
+        "step": "fix-1",
+        "hash": "b9bc8ef25e3ffd675258511ac1cea8cdcc43f53d458c4e4050c60d5cae90c9b0"
+      }
+    ],
+    "unfrozen_reason": "fix round 1 standards-4/5: writer replay (writer-reply-fix1.md, saved whole): the two overlapping overstat tests merged into this one loop; the lowercase test no longer reads check.py's source; no assertion loosened except the source-text half the review asked to drop"
+  },
+  {
+    "file": "tests/scripts/test_link_problem.py",
+    "test_name": "link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6e96802be1cfc6ccf8ea07fb77c3eef1ba0b5be385c81b0af22469d0017de56e",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_link_problem.py",
+      "exit": 1,
+      "tail": "PASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/o/r.git: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/someone: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/orgs/o/people: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: https://github.com/o/r/pull/5: clean\nPASS known_github_page_links_stay_clean_beside_the_pair_rule: git@github.com:o/r.git: clean\nPASS odd_two_segment_github_link_matching_an_existing_entry_prints_the_dedup_skip: exit 0 with the dedup skip, no refusal, nothing new written\nPASS link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising: the --source sentence\nPASS link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising: 'https://x.org/a?b<c>|d*' does not raise\nFAIL link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising: '~/x.md' does not raise  [RuntimeError('Could not determine home directory.')]\nFAIL link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising: '~nosuchuser/x.md' does not raise  [RuntimeError('Could not determine home directory.')]\nPASS link_refusal_of_a_source_holding_a_null_character_gets_the_sentence_instead_of_raising: 'C:/no/such/\\x00file' does not raise\n207/209 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 2 standards-15/spec-5: sources ~/x.md and ~nosuchuser/x.md run with no home folder set (red: link_refusal raises RuntimeError); standards-17: the odd name meant a NUL, now chr(0) (the colon was an invented example, a mistake)",
+        "date": "2026-11-30",
+        "step": "fix-2",
+        "hash": "6e96802be1cfc6ccf8ea07fb77c3eef1ba0b5be385c81b0af22469d0017de56e"
+      }
+    ],
+    "unfrozen_reason": "fix round 2 standards-15/spec-5: sources ~/x.md and ~nosuchuser/x.md run with no home folder set (red: link_refusal raises RuntimeError); standards-17: the odd name meant a NUL, now chr(0) (the colon was an invented example, a mistake)"
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "75fd49c8a0a942d757bbcd4997e737d630b1c7f6d9e2501ca92c8c4524f9faf4",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetcher_link_checks.py",
+      "exit": 1,
+      "tail": "PASS youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': returns 2 with the sentence\nPASS youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': no transcript fetch (so no 429 fallback), no raw folder\nPASS youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given: the fake saw the link as given, once, and the run ended with exit 1\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: exit 1 and the step is partial  [(0, 'completed', '')]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: only the clean candidate is queued  [(['https://example.org/clean-newsletter', 'https://example.org/zzbad'], [{'priority': 3, 'url': 'https://example.org/zzbad\\u2028title: x', 'reason': 'test', 'timestamp': '2026-11-30T15:47:38-05:00'}, {'priority': 3, 'url': 'https://example.org/clean-newsletter', 'reason': 'test', 'timestamp': '2026-11-30T15:47:38-05:00'}])]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: only one raw is copied, none for the bad candidate  [['2026-11-30-mail-1.md', '2026-11-30-mail-2.md']]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: the bad one is deferred with the sentence as its reason  [[]]\nFAIL gmail_email_candidate_with_an_unclean_link_is_skipped_loudly_while_the_clean_one_after_it_is_queued: stderr names candidate 1 and the sentence, not the link\nPASS gmail_candidate_not_approved_or_of_link_kind_is_not_checked_here: a bad email candidate that is not approved is skipped as not approved, exit 0, completed\nPASS gmail_candidate_not_approved_or_of_link_kind_is_not_checked_here: a link-kind candidate gets no check from this script\nPASS gmail_clean_batch_still_ends_completed_with_exit_0: exit 0, completed, both queued\n33/38 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 4,
+        "hash": "a5d35619be72739c7d3817499cd533960a96b7cd7bc5de16bbeab2c6faf7e1db"
+      },
+      {
+        "reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-2",
+        "hash": "75fd49c8a0a942d757bbcd4997e737d630b1c7f6d9e2501ca92c8c4524f9faf4"
+      }
+    ],
+    "unfrozen_reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened"
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "page_url_that_is_unclean_is_refused_before_the_fetch_slot",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4c48bd31fcfebfc23b653720434952ef9bb48589b1bbb29d63cbf0933d53fbf5",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetcher_link_checks.py",
+      "exit": 1,
+      "tail": "FAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://example.com/a b': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': exit 2 with the sentence  [(5, 'error: no page-fetch slot came free in 300s; retry later\\n')]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nPASS page_url_that_is_clean_reaches_the_fetch_slot: the slot was asked for once and no link refusal was printed\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc\\u2028def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': no transcript fetch (so no 429 fallback), no raw folder  [(['https://github.com//o/r'], True)]\nPASS youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given: the fake saw the link as given, once, and the run ended with exit 1\n6/30 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "the raw U+2028 character the writing tool had put into the test source is written as the escape it stands for; the value tested is identical, no assertion changed",
+        "date": "2026-11-30",
+        "step": 3,
+        "hash": "40e6a6c3e505839f74337df54c1296b69886c8362d0daad6325ecf9ab431ec81"
+      },
+      {
+        "reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-1",
+        "hash": "b242d43a79bec7f9d7ef31e7c24bc02b87782ba9077661c3ccb52b1ab0934773"
+      },
+      {
+        "reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-2",
+        "hash": "4c48bd31fcfebfc23b653720434952ef9bb48589b1bbb29d63cbf0933d53fbf5"
+      }
+    ],
+    "unfrozen_reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened"
+  },
+  {
+    "file": "tests/scripts/test_fetcher_link_checks.py",
+    "test_name": "youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b3d9fa8439e42d80eb4b0e07ce3846b4e24a3585239a9891975ff075f65cacb9",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-11-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_fetcher_link_checks.py",
+      "exit": 1,
+      "tail": "FAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://example.com/a b': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': exit 2 with the sentence  [(5, 'error: no page-fetch slot came free in 300s; retry later\\n')]\nFAIL page_url_that_is_unclean_is_refused_before_the_fetch_slot: 'https://github.com//o/r/x': no slot asked for, no Fetching line, no raw folder  [([()], 'error: no page-fetch slot came free in 300s; retry later\\n', False)]\nPASS page_url_that_is_clean_reaches_the_fetch_slot: the slot was asked for once and no link refusal was printed\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc\\u2028def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc\\u2028def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://www.youtube.com/watch?v=abc def': no transcript fetch (so no 429 fallback), no raw folder  [(['https://www.youtube.com/watch?v=abc def'], True)]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': returns 2 with the sentence  [(1, '')]\nFAIL youtube_url_that_is_unclean_is_refused_before_any_transcript_or_folder: 'https://github.com//o/r': no transcript fetch (so no 429 fallback), no raw folder  [(['https://github.com//o/r'], True)]\nPASS youtube_url_that_is_clean_reaches_the_transcript_fetch_as_given: the fake saw the link as given, once, and the run ended with exit 1\n6/30 passed",
+      "date": "2026-11-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "the raw U+2028 character the writing tool had put into the test source is written as the escape it stands for; the value tested is identical, no assertion changed",
+        "date": "2026-11-30",
+        "step": 3,
+        "hash": "25823262ad155a70b0b8b9dc8ed19e0e750683b226b5923160774ff449efb993"
+      },
+      {
+        "reason": "name review round 1: assertions strengthened to check what the name claims; none loosened",
+        "date": "2026-11-30",
+        "step": 3,
+        "hash": "4c2a349a27117cdd6c86f528e240bd06b517a678627dc6862eb0a621829769e5"
+      },
+      {
+        "reason": "fix round 1 spec-3: U+0085 and U+2029 added to the writer's bad-link list (a wiki-update case with U+0085 and U+2029 for --source-url); only values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-1",
+        "hash": "04598069a12232fa6b4ee733db09150697afcba308c8e4d6f6040dea0c068596"
+      },
+      {
+        "reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened",
+        "date": "2026-11-30",
+        "step": "fix-2",
+        "hash": "b3d9fa8439e42d80eb4b0e07ce3846b4e24a3585239a9891975ff075f65cacb9"
+      }
+    ],
+    "unfrozen_reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seed_raw_readme_url_is_served_from_the_seed_folder_through_the_env_seam",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a3de4959b0427e696979118df35577eda4c6ca1c80bf786be1db311b712ee9f0",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-01",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n21/26 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right",
+        "date": "2026-12-01",
+        "step": "fix-3",
+        "hash": "a3de4959b0427e696979118df35577eda4c6ca1c80bf786be1db311b712ee9f0"
+      }
+    ],
+    "unfrozen_reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "raw_url_of_a_repo_that_is_no_seed_is_passed_through_not_read_from_disk",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a33ab4ff7380c34f6087a500f49322e6f2205034c35c81a846cbb120513753bd",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-01",
+    "green_reason": {
+      "reason": "guard written beside the seam, passes before it (no seam, nothing served); bite: a seam that answers without the seed-folder check (if True) makes both raw-GitHub URLs HTTP 404, the test failed 2 checks",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right",
+        "date": "2026-12-01",
+        "step": "fix-3",
+        "hash": "a33ab4ff7380c34f6087a500f49322e6f2205034c35c81a846cbb120513753bd"
+      }
+    ],
+    "unfrozen_reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seed_raw_readme_url_is_not_served_locally_without_the_seam_env",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b8c1eee35f4d1a106f0f7d7d0178dd10fbbdcfd64641b1b0aa7ddfacb8d122be",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-01",
+    "green_reason": {
+      "reason": "control, cannot fail first (no seam existed, nothing was served); it is the same probe as the positive test with PYTHONPATH and LLMWIKI_FIXTURE_REPOS dropped, so its bite is the positive test, which failed with ERR URLError before the env lines existed",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right",
+        "date": "2026-12-01",
+        "step": "fix-3",
+        "hash": "b8c1eee35f4d1a106f0f7d7d0178dd10fbbdcfd64641b1b0aa7ddfacb8d122be"
+      }
+    ],
+    "unfrozen_reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seam_does_not_serve_an_owner_holding_a_backslash_or_only_dots",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "eadf80c25e6ac9902abe6a2d87c549d5240ebff721f4fe71a5febac4ab581dd3",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-01",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n28/33 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right",
+        "date": "2026-12-01",
+        "step": "fix-3",
+        "hash": "eadf80c25e6ac9902abe6a2d87c549d5240ebff721f4fe71a5febac4ab581dd3"
+      }
+    ],
+    "unfrozen_reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seam_answers_a_seed_owners_path_other_than_head_readme_with_a_404_reading_no_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0f1525129c63ab6e7b05de2b20c922db1f47567e40695eb28ad6fac7a88f43c1",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-01",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n28/33 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right",
+        "date": "2026-12-01",
+        "step": "fix-3",
+        "hash": "0f1525129c63ab6e7b05de2b20c922db1f47567e40695eb28ad6fac7a88f43c1"
+      }
+    ],
+    "unfrozen_reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right"
+  }
+]

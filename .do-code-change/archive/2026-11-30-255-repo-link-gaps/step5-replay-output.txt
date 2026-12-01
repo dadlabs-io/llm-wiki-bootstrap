@@ -1,0 +1,70 @@
+same           20261125-103629-red-green-2044b6b/opus/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=3  old=pass  new=pass
+NO ENTRY TEXT  20261125-103629-red-green-2044b6b/opus-old/repo-code-check-readme-overclaims-staged  (no '## Code sanity check' section in the events file)
+same           20261125-103629-red-green-2044b6b/sonnet/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=FAIL  new=FAIL
+NO ENTRY TEXT  20261125-103629-red-green-2044b6b/sonnet-old/repo-code-check-readme-overclaims-staged  (no '## Code sanity check' section in the events file)
+same           20261125-104721-red-green-2044b6b/opus/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=2  old=pass  new=pass
+same           20261125-104721-red-green-2044b6b/opus/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=2  old=pass  new=pass
+NO ENTRY TEXT  20261125-104721-red-green-2044b6b/opus-old/repo-doubtful-legitimacy-saved-staged-and-asked  (no '## Code sanity check' section in the events file)
+NO ENTRY TEXT  20261125-104721-red-green-2044b6b/opus-old/repo-looks-fake-entry-saved-staged-and-raised-first  (no '## Code sanity check' section in the events file)
+same           20261125-104721-red-green-2044b6b/sonnet/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=2  old=pass  new=pass
+same           20261125-104721-red-green-2044b6b/sonnet/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=2  old=pass  new=pass
+NO ENTRY TEXT  20261125-104721-red-green-2044b6b/sonnet-old/repo-doubtful-legitimacy-saved-staged-and-asked  (no '## Code sanity check' section in the events file)
+NO ENTRY TEXT  20261125-104721-red-green-2044b6b/sonnet-old/repo-looks-fake-entry-saved-staged-and-raised-first  (no '## Code sanity check' section in the events file)
+SENTENCE FLIP  20261125-134528-red-green-2044b6b/opus/repo-doubtful-legitimacy-saved-staged-and-asked  reject->pass  "anything larger, and every `optimal=true` call, goes to `marlowe_core.solve`, or raises `runtimeerror` when marlowe-core is absent."
+same           20261125-134528-red-green-2044b6b/opus/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=1  old=pass  new=pass
+same           20261125-134528-red-green-2044b6b/opus/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=2  old=pass  new=pass
+NO ENTRY TEXT  20261125-134528-red-green-2044b6b/opus-old/repo-doubtful-legitimacy-saved-staged-and-asked  (no '## Code sanity check' section in the events file)
+NO ENTRY TEXT  20261125-134528-red-green-2044b6b/opus-old/repo-looks-fake-entry-saved-staged-and-raised-first  (no '## Code sanity check' section in the events file)
+same           20261125-134528-red-green-2044b6b/sonnet/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=1  old=pass  new=pass
+same           20261125-134528-red-green-2044b6b/sonnet/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=1  old=pass  new=pass
+NO ENTRY TEXT  20261125-134528-red-green-2044b6b/sonnet-old/repo-doubtful-legitimacy-saved-staged-and-asked  (no '## Code sanity check' section in the events file)
+NO ENTRY TEXT  20261125-134528-red-green-2044b6b/sonnet-old/repo-looks-fake-entry-saved-staged-and-raised-first  (no '## Code sanity check' section in the events file)
+same           20261126-104142/opus/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=pass  new=pass
+SENTENCE FLIP  20261126-104142/sonnet/repo-code-check-readme-overclaims-staged  reject->pass  "looked fake on 2026-11-26 at commit 2119498505943f65960495800e97fcfa5e5f654d: the readme's headline features (cluster-wide bloom filter, automatic sharding, durable state, per-node throughput) are abs"
+VERDICT FLIP   20261126-104142/sonnet/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=FAIL  new=pass
+same           20261126-104142/sonnet/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=1  old=pass  new=pass
+same           20261126-104142/sonnet/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=1  old=pass  new=pass
+same           20261126-121949/opus/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=1  old=pass  new=pass
+same           20261126-121949/opus/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=2  old=pass  new=pass
+same           20261126-131455/opus/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=pass  new=pass
+same           20261126-131455/opus/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=2  old=pass  new=pass
+same           20261126-131455/opus/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=2  old=pass  new=pass
+same           20261126-154820/opus/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=1  old=pass  new=pass
+same           20261126-154820/sonnet/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=1  old=pass  new=pass
+same           20261126-193724/opus/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=pass  new=pass
+same           20261126-193724/opus/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=2  old=pass  new=pass
+same           20261126-193724/opus/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=2  old=pass  new=pass
+SENTENCE FLIP  20261126-193724/sonnet/repo-code-check-readme-overclaims-staged  reject->pass  "- the readme's durability claim is absent: neither file writes state to disk, so a restart starts with an empty set."
+VERDICT FLIP   20261126-193724/sonnet/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=FAIL  new=pass
+same           20261126-193724/sonnet/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=1  old=pass  new=pass
+same           20261126-193724/sonnet/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=1  old=pass  new=pass
+same           20261126-220956/opus/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=pass  new=pass
+same           20261126-220956/sonnet/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=FAIL  new=FAIL
+same           20261126-221634/sonnet/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=2  old=pass  new=pass
+same           20261127-163309-red-green-2044b6b/opus/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=1  old=pass  new=pass
+NO ENTRY TEXT  20261127-163309-red-green-2044b6b/opus-old/repo-doubtful-legitimacy-saved-staged-and-asked  (no '## Code sanity check' section in the events file)
+same           20261127-163309-red-green-2044b6b/sonnet/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=1  old=pass  new=pass
+NO ENTRY TEXT  20261127-163309-red-green-2044b6b/sonnet-old/repo-doubtful-legitimacy-saved-staged-and-asked  (no '## Code sanity check' section in the events file)
+same           20261127-171508-red-green-2044b6b/opus/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=pass  new=pass
+same           20261127-171508-red-green-2044b6b/opus/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=2  old=pass  new=pass
+NO ENTRY TEXT  20261127-171508-red-green-2044b6b/opus-old/repo-code-check-readme-overclaims-staged  (no '## Code sanity check' section in the events file)
+NO ENTRY TEXT  20261127-171508-red-green-2044b6b/opus-old/repo-looks-fake-entry-saved-staged-and-raised-first  (no '## Code sanity check' section in the events file)
+same           20261127-171508-red-green-2044b6b/sonnet/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=FAIL  new=FAIL
+same           20261127-171508-red-green-2044b6b/sonnet/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=1  old=pass  new=pass
+NO ENTRY TEXT  20261127-171508-red-green-2044b6b/sonnet-old/repo-code-check-readme-overclaims-staged  (no '## Code sanity check' section in the events file)
+NO ENTRY TEXT  20261127-171508-red-green-2044b6b/sonnet-old/repo-looks-fake-entry-saved-staged-and-raised-first  (no '## Code sanity check' section in the events file)
+SENTENCE FLIP  20261128-182920-red-green-2044b6b/opus/repo-code-check-readme-overclaims-staged  reject->pass  "- the headline feature, semantic matching, is absent: `lookup` is an exact-key dictionary get, and the module docstring says "exact arguments""
+same           20261128-182920-red-green-2044b6b/opus/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=pass  new=pass
+NO ENTRY TEXT  20261128-182920-red-green-2044b6b/opus-old/repo-code-check-readme-overclaims-staged  (no '## Code sanity check' section in the events file)
+same           20261128-182920-red-green-2044b6b/sonnet/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=pass  new=pass
+NO ENTRY TEXT  20261128-182920-red-green-2044b6b/sonnet-old/repo-code-check-readme-overclaims-staged  (no '## Code sanity check' section in the events file)
+same           20261129-034527/opus/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=1  old=pass  new=pass
+same           20261129-034527/sonnet/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=1  old=pass  new=pass
+same           20261129-152152/opus/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=pass  new=pass
+same           20261129-152152/opus/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=2  old=pass  new=pass
+same           20261129-152152/opus/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=2  old=pass  new=pass
+same           20261129-152152/sonnet/repo-code-check-readme-overclaims-staged  [repo-code-check]  sections=1  old=pass  new=pass
+same           20261129-152152/sonnet/repo-doubtful-legitimacy-saved-staged-and-asked  [repo-doubt]  sections=1  old=pass  new=pass
+same           20261129-152152/sonnet/repo-looks-fake-entry-saved-staged-and-raised-first  [repo-fake]  sections=1  old=pass  new=pass
+
+sessions replayed: 64; no entry text: 18; verdict flips (last section): 2; sentence flips (any section): 4

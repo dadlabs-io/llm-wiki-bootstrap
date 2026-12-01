@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "slug": "255-repo-link-gaps",
+  "branch": "features/255-repo-link-gaps",
+  "fixed_point": "a02efca",
+  "head_at_finish": "5e19ebb",
+  "outcome": "success",
+  "outcome_note": "success with one named FAIL that Mark approved: bar-unmoved (floor-guard.py exit 1, four '# noqa: E402' import lines; the real fix, a package layout, is task #257). Every other layer PASS; tests-bite off by the project's on-demand setting (hand pass 50 mutants, 50 killed, plus one fix-round-2 mutant killed).",
+  "size": "full",
+  "size_moved_to_full": null,
+  "finishing_decision": {
+    "option": "open a PR to main on dadlabs-io/llm-wiki-bootstrap and merge it with a merge commit (no squash)",
+    "recorded_in": "checkpoints.md, 'Finishing decision (2026-12-01)'",
+    "tags": ["code-change", "skills", "wiki-update"],
+    "revises": "none (follows 2026-11-29 244-repo-ingest-code-check, whose spec-38 and spec-40 it closes)"
+  },
+  "stages": [
+    {"step": "requirements confirmation", "end": "2026-11-30"},
+    {"step": "plan confirmation", "note": "red-team rounds 1-15 and a Ponytail review; plan simplified to one link_problem function at Mark's word (checkpoints.md)"},
+    {"step": "implement", "end": "2026-11-30T17:41:14-05:00", "commits": ["b9b7e3b", "5a0c741"], "note": "b9b7e3b implement, 5a0c741 prescan comments reworded"},
+    {"step": "review", "rounds": 3, "ends": {"1": "e7a9946", "2": "225aff4", "3": "64b55c9"}},
+    {"step": "fix rounds", "count": 2, "commits": ["771b1a8", "ab120f5"]},
+    {"step": "verify", "passes": 2, "ends": {"1": "78f4019 (FAIL: tests, bar-unmoved)", "2": "9c81f06 (FAIL: bar-unmoved, approved)"}},
+    {"step": "finishing decision", "end": "2026-11-30T22:00:38-05:00", "commit": "5e19ebb"}
+  ],
+  "retries": {
+    "review_rounds": 3,
+    "ceiling": 3,
+    "ceiling_exhausted": false,
+    "fix_rounds": 2,
+    "verify_passes": 2,
+    "verify_fail_causes": {
+      "pass_1": ["tests (test_wiki_update_fixture_repos.py CRLF, pre-existing on a02efca)", "bar-unmoved (four noqa E402)"],
+      "pass_2": ["bar-unmoved (approved by Mark, task #257)"]
+    }
+  },
+  "gates": {
+    "post_plan": "PASS",
+    "pre_verify": "met (review-ledger.py query exit 0, 3 rounds)",
+    "pre_finish": "stopped for the requester on the one named FAIL; approved by Mark (checkpoints.md, Verify FAIL entry, 2026-12-01)"
+  },
+  "verify_pass_2": {
+    "verdict": "FAIL - bar-unmoved only (approved by Mark)",
+    "tests": "PASS",
+    "diff_contains_fix": "PASS",
+    "findings_addressed": "PASS - review-ledger.py exit 0, met",
+    "frozen_tests": "PASS - check-freeze.py exit 0, 67 entries (+ 494 from earlier changes)",
+    "coverage_map": "PASS - no proposed or none row",
+    "bar_unmoved": "FAIL (approved) - floor-guard.py exit 1, four '# noqa: E402' import lines; Mark 2026-12-01 'ok so yes for both for now, but lets create a card so we can do 2.'; task #257",
+    "in_scope": "PASS - scope-guard.py exit 0, 16 files",
+    "tests_bite": "off - project setting, mutation on demand (Mark, 2026-11-20)"
+  },
+  "run_budget_status": [
+    "minutes: 541 of 720 active minutes used, 179 left (1370 on the wall clock; a gap over 10 minutes is a wait, not counted)",
+    "turns: 1582 of 2200 used (main session 398, sub-agents 1184), 618 left",
+    "cost: $101.01 of $120.00 used, $18.99 left (estimated at API list prices as of 2026-10-06)",
+    "run-budget: exit 0 - every cap that stops the run has room left"
+  ],
+  "parked": "no parked.md",
+  "carried": "task #257 (package layout, drops the four noqa E402 lines); 32 non-blocking review findings left open in the ledger"
+}

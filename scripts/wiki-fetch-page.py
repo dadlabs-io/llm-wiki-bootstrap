@@ -44,6 +44,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from _atomic_io import atomic_write_text  # noqa: E402
 from _markdown import html_to_markdown  # noqa: E402
+from _source_identity import link_problem
 from _wiki_config import resolve_vault_topic  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -388,6 +389,9 @@ def build_raw(url: str, page: dict, ingested_by: str) -> tuple[str, bool]:
 
 
 def run(args) -> int:
+    if problem := link_problem(args.url, "--url"):   # a link that would add a line to the raw's frontmatter, or an oddly spelled GitHub link (task #255)
+        _err(problem)
+        return 2
     vault, topic = resolve_vault_topic(args.topic, args.vault)
     root = Path(vault) / topic
     if not root.is_dir():

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "M12",
+  "file": "scripts/_source_identity.py",
+  "change": "or (not scheme and slashes not in (\"\", \"//\")):  ->  :",
+  "killed_by": "link_problem",
+  "last_line": "190/191 passed",
+  "killed": true
+ },
+ {
+  "id": "M41",
+  "file": "scripts/wiki-fetch-gmail.py",
+  "change": "if c[\"kind\"] == \"email\" and (problem := link_problem(c[\"url\"])):  ->  if (problem := link_problem(c[\"url\"])):",
+  "killed_by": "fetcher_link_checks",
+  "last_line": "37/38 passed",
+  "killed": true
+ },
+ {
+  "id": "M57",
+  "file": "scripts/wiki-fetch-repo.py",
+  "change": "print(f\"ERROR: the URL {CONTROL_CHAR_PROBLEM}\", file=sys.stderr)  ->  print(f\"ERROR: the URL holds a control char\", file=sys.stderr)",
+  "killed_by": "link_problem",
+  "last_line": "188/191 passed",
+  "killed": true
+ },
+ {
+  "id": "M70",
+  "file": "tests/skills/wiki-update/check.py",
+  "change": "|none|absent|unlike|overstat  ->  |none|only|absent|unlike|overstat",
+  "killed_by": "wiki_update_gap_words",
+  "last_line": "  - _NEG rejects a claim sentence whose only gap word is 'only', and _GAP_WORDS finds 'only' in it and nothing else (re-adding 'only' to _NEG fails here)  [{'_NEG': 'only', '_GAP_WORDS': ['only']}]",
+  "killed": true
+ },
+ {
+  "id": "M71",
+  "file": "tests/skills/wiki-update/check.py",
+  "change": "|none|absent|unlike|overstat\\w*)  ->  |none|absent|unlike)",
+  "killed_by": "wiki_update_gap_words",
+  "last_line": "  - _GAP_WORDS no longer carries 'overstat' (overstates, overstated, overstating, overstatement; each is in _NEG now)  [[('overstates', None, None), ('overstated', None, None), ('overstating', None, None), ('overstatement', None, None)]]",
+  "killed": true
+ },
+ {
+  "id": "M72",
+  "file": "tests/skills/wiki-update/check.py",
+  "change": "_NEG = re.compile(r\"\\b(not|no|never  ->  _NEG = re.compile(r\"(not|no|never",
+  "killed_by": "wiki_update_gap_words",
+  "last_line": "  - _NEG rejects a claim sentence whose only gap-like word, 'cannot', holds 'not' inside it (a _NEG without its left word boundary fails here)  [{'_NEG': 'not', '_GAP_WORDS': ['cannot']}]",
+  "killed": true
+ }
+]

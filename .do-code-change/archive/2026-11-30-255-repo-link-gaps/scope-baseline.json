@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "captured_at": "2026-11-30T20:12:42Z",
+  "repo_root": "C:/github.com/llm-wiki-bootstrap",
+  "baseline_sha": "a02efca7df74c6f3532b8d44da0a835edfce9777",
+  "head_at_capture": "a02efca7df74c6f3532b8d44da0a835edfce9777",
+  "tree_was_clean": true,
+  "untracked_at_baseline": {},
+  "untracked_capped": false,
+  "artifact_dir": ".do-code-change/255-repo-link-gaps"
+}

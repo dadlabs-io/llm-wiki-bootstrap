@@ -46,7 +46,7 @@ from typing import List, Optional, Tuple
 # historical private names so the rest of this script is unchanged.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _wiki_config import default_vault as _default_vault, default_topic as _default_topic, resolve_vault_topic as _resolve_vault_topic  # noqa: E402
-from _source_identity import arxiv_pdf_url  # noqa: E402 — an arXiv abs link is fetched as its PDF (task #104)
+from _source_identity import arxiv_pdf_url, link_problem  # noqa: E402 — an arXiv abs link is fetched as its PDF (task #104)
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -231,6 +231,10 @@ def download_pdf(url, temp_dir):
 
 
 def fetch_pdf(vault_root, topic, source, ingested_by, ocr_mode, quality_threshold, slug_override=None, keep_pdf=True):
+    # a URL that would add a line to the raw's frontmatter, or a GitHub link spelled oddly, is refused before any write (task #255)
+    if source.startswith(("http://", "https://")) and (problem := link_problem(source, "--source")):
+        print(f"ERROR: {problem}", file=sys.stderr)
+        return 2
     topic_root = Path(vault_root) / topic
     if not topic_root.exists():
         print(f"ERROR: topic '{topic}' not found at {topic_root}", file=sys.stderr)

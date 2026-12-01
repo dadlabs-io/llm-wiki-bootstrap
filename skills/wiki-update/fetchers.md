@@ -19,6 +19,8 @@ Step 1 of the `/wiki-update` flow, by source. Every fetcher prints `raw_path=<pa
 
 `--fetch-only` saves an HTML page as Markdown (MarkItDown, in the scripts' environment): headings, links, lists and quotes are kept, and so are the site's menus and footer, so read past them. It prints `Converted: Markdown`; `Converted: plain text (<reason>)` means MarkItDown was unavailable and the page was saved as before, without links or headings.
 
+**A link that is not clean is refused, nothing written (task #255).** `wiki-update.py` (`--source-url`, and `--source` unless it names an existing local file), `wiki-fetch-pdf.py` (a URL source), `wiki-fetch-page.py` and `wiki-fetch-youtube.py` stop with exit 2 and one plain sentence, printed by the script, for a link that holds a control character or any white space (a `file://` link may hold white space), or a GitHub link written oddly (a backslash, `https:` without `//`, a `.`, `..` or empty path segment, an upper-case scheme, an `<owner>:<name>` pair no repository form reads). Nothing is tidied: fix the link and run again. `wiki-fetch-repo.py` strips surrounding white space first, then refuses a control character inside the URL with the control-character sentence; any other form it cannot read as a repository gets its own "not a GitHub repository URL" message. The Gmail step skips an email candidate with such a link, loudly, and carries on (the step ends `partial`).
+
 A raw under about 1 KB, one that is mostly navigation, or one that says "enable JavaScript" came from the wrong fetcher: use the [page fetcher](#pages-that-need-javascript). An X post is short by nature: judge it by whether the text reads complete, not by its size.
 
 ## YouTube
