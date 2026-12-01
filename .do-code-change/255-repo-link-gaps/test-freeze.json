@@ -1189,5 +1189,121 @@
       }
     ],
     "unfrozen_reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seed_raw_readme_url_is_served_from_the_seed_folder_through_the_env_seam",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a3de4959b0427e696979118df35577eda4c6ca1c80bf786be1db311b712ee9f0",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-01",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n21/26 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right",
+        "date": "2026-12-01",
+        "step": "fix-3",
+        "hash": "a3de4959b0427e696979118df35577eda4c6ca1c80bf786be1db311b712ee9f0"
+      }
+    ],
+    "unfrozen_reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "raw_url_of_a_repo_that_is_no_seed_is_passed_through_not_read_from_disk",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a33ab4ff7380c34f6087a500f49322e6f2205034c35c81a846cbb120513753bd",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-01",
+    "green_reason": {
+      "reason": "guard written beside the seam, passes before it (no seam, nothing served); bite: a seam that answers without the seed-folder check (if True) makes both raw-GitHub URLs HTTP 404, the test failed 2 checks",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right",
+        "date": "2026-12-01",
+        "step": "fix-3",
+        "hash": "a33ab4ff7380c34f6087a500f49322e6f2205034c35c81a846cbb120513753bd"
+      }
+    ],
+    "unfrozen_reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seed_raw_readme_url_is_not_served_locally_without_the_seam_env",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b8c1eee35f4d1a106f0f7d7d0178dd10fbbdcfd64641b1b0aa7ddfacb8d122be",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-01",
+    "green_reason": {
+      "reason": "control, cannot fail first (no seam existed, nothing was served); it is the same probe as the positive test with PYTHONPATH and LLMWIKI_FIXTURE_REPOS dropped, so its bite is the positive test, which failed with ERR URLError before the env lines existed",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right",
+        "date": "2026-12-01",
+        "step": "fix-3",
+        "hash": "b8c1eee35f4d1a106f0f7d7d0178dd10fbbdcfd64641b1b0aa7ddfacb8d122be"
+      }
+    ],
+    "unfrozen_reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seam_does_not_serve_an_owner_holding_a_backslash_or_only_dots",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "eadf80c25e6ac9902abe6a2d87c549d5240ebff721f4fe71a5febac4ab581dd3",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-01",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n28/33 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right",
+        "date": "2026-12-01",
+        "step": "fix-3",
+        "hash": "eadf80c25e6ac9902abe6a2d87c549d5240ebff721f4fe71a5febac4ab581dd3"
+      }
+    ],
+    "unfrozen_reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right"
+  },
+  {
+    "file": "tests/scripts/test_wiki_update_fixture_repos.py",
+    "test_name": "seam_answers_a_seed_owners_path_other_than_head_readme_with_a_404_reading_no_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0f1525129c63ab6e7b05de2b20c922db1f47567e40695eb28ad6fac7a88f43c1",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-01",
+    "red": {
+      "command": "uv run --project C:/github.com/llm-wiki-bootstrap python tests/scripts/test_wiki_update_fixture_repos.py",
+      "exit": 1,
+      "tail": "PASS clone_without_the_env_mapping_exits_3_with_no_raw: no raw is written\nPASS two_seed_folders_get_two_numbered_env_mappings: GIT_CONFIG_COUNT is 2\nPASS two_seed_folders_get_two_numbered_env_mappings: key 0 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: key 1 is url.<sandbox repo folder>.insteadOf and that folder is a git repo\nPASS two_seed_folders_get_two_numbered_env_mappings: each clone URL (owner and repo split at the first double underscore) maps to its own seed's folder\nPASS seed_folder_named_without_double_underscore_raises_naming_the_folder: a ValueError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: a FileExistsError names the folder\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: the folder already there is unchanged (no README copied in, no .git made)\nPASS existing_sandbox_repo_folder_raises_leaving_its_content_untouched: its file still reads as before\nPASS seed_folder_holding_neither_readme_nor_code_is_still_a_repo: the folder is a git repo with a commit\n28/33 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-11-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right",
+        "date": "2026-12-01",
+        "step": "fix-3",
+        "hash": "0f1525129c63ab6e7b05de2b20c922db1f47567e40695eb28ad6fac7a88f43c1"
+      }
+    ],
+    "unfrozen_reason": "verify fix (Mark: fix, not excuse): the probe child wrote the body in text mode, so a CRLF checkout of the seed README (index LF, working tree CRLF under core.autocrlf=true) came back as CR CR LF; the probe now writes the served bytes unchanged. The 404 and ERR checks and every assertion are unchanged; the seam's served bytes were right"
   }
 ]
