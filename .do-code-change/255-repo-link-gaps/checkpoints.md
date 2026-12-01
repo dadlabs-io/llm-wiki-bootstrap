@@ -127,3 +127,8 @@ Load-bearing (non-binding opinion): moderately — the rule decides which links 
 ## Review round 3, closing review (2026-11-30)
 - Ledger query: met (0 open blocking, 3 rounds). Round 3's 8 findings are non-blocking nits/suggestions, left open; the review loop stops here and goes to verify.
 - Plan amendment (fix round 2, from review finding standards-15): `link_refusal`'s `exists()` catches `RuntimeError` as well as `OSError`/`ValueError` (plan.md:26), because `Path("~/x.md").expanduser()` raises it when no home folder can be found.
+
+## Verify FAIL, Mark's question (2026-12-01)
+- Mark: "why should we allow these exceptions instead of fixing them?"
+- tests layer: `test_wiki_update_fixture_repos.py` seed README check fails on CRLF line endings (pre-existing on a02efca). Decision: fix it in this run; scope amendment adds `tests/scripts/test_wiki_update_fixture_repos.py`.
+- bar-unmoved (four `# noqa: E402`): the real fix is a package layout for the whole repo; asked Mark to approve the four lines and add that as its own task. Answer pending.
