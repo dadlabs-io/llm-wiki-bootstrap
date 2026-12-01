@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "started_at": "2026-12-01T19:12:06Z",
+ "session_id": "7faeb318-73df-4bfb-9599-aff0413af92f",
+ "transcript": "C:/Users/mark/.claude/projects/C--github-com-llm-wiki-bootstrap/7faeb318-73df-4bfb-9599-aff0413af92f.jsonl",
+ "caps": {
+  "turns": 2200,
+  "minutes": 720.0,
+  "cost": 120.0
+ },
+ "budget_setting": {
+  "file": ".claude/do-code-change.json",
+  "decided_by": "Mark",
+  "date": "2026-11-19"
+ },
+ "notice": [
+  "cost"
+ ]
+}
