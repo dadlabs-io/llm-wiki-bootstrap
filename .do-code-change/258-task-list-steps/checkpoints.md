@@ -12,3 +12,16 @@ Load-bearing (non-binding opinion): moderately — the script every bot's task l
 
 Size: full — the change touches what is used outside it (Stack.check feeds wiki-lint-mechanical.py and every write; a new refusal is added). Mark: "full yes".
 Branch: features/258-task-list-steps — Mark: "full yes".
+
+## Plan confirmation — 2026-12-01
+
+Red-team round 1 put to Mark in the terminal, one at a time, background first. Plan errors 4, 5, 6 applied by the planner without a question.
+
+- K1 (`## Steps` headings), options (a) recognise `#+ Steps` / `#+ Log` too [my pick] / (b) step commands refuse on such a card. Answer verbatim: "a"
+- K2 (note on an already-ticked step): shown, not asked, my pick: exit 2, nothing written, when `--note` is given on an unchanged step. No objection.
+- K7 (indented continuation lines): shown, not asked, my pick: insert after the last box line's indented continuation lines. No objection.
+- K3 / plan Decision needed 1 (eval rows), options (a) skill says use `step` first, hand edits still allowed; cases check the command was used (no Write/Edit on the card) and a tick note lands in the Log [planner's and my pick] / (b) #108 loss-only rows. Answer verbatim: "a"
+
+Next: the planner revises plan.md in place (plan errors K4-K6, answers K1, K2, K3, K7), then a red-team of the revision.
+
+Load-bearing (non-binding opinion): moderately — K1 and K3 decide which cards the commands work on and whether the tests can catch a regression.
