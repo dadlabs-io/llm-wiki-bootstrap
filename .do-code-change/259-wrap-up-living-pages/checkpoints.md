@@ -47,4 +47,13 @@ Run's own calls on the eval-case-writer's fix-round-2 questions (2026-12-02; Mar
 - (2) pyproject.toml has no pyright config, so the `Callable`/`ModuleType` typing checks nothing yet; it is harmless and kept.
 - (3) The merge of the two staged-entry entry points is accepted: no check name changed, and run 20261202-165141 shows 0 regressions.
 
+## Pre-finish gate — 2026-12-02
+
+Verify (`verification-result.md`) gave three named FAILs: tests (`pinned-page-moves-to-latest-commit`, the sandbox commit hook), findings-addressed (standards-1) and bar-unmoved (floor-guard, the same replacement). I offered "approve as named exceptions and finish". Mark answered: "why would we not fix these first?". So all three are fixed in this run:
+- **The sandbox commit.** The eval-case-writer gives wrap-up's fixture commits the no-hooks `core.hooksPath` that `tests/skills/wiki-update/check.py:137` already uses. The regression four then re-run on both models.
+- **The floor-guard.** Mark's choice B is recorded in `floor-approvals.json` with `floor-guard.py approve-deletion`, and the guard re-runs with `--approvals`.
+- **The README rule.** I asked whether `tests/skills/README.md`'s "an existing kind is never changed" should allow a replacement the requester chooses at plan confirmation. Mark answered "Amend the rule (Recommended)". The README is amended, then fp-check is run on standards-1.
+
+Scope widened on these answers: `tests/skills/README.md`, plus the fixture-commit lines of `tests/skills/wrap-up/check.py`, which the writer edits.
+
 Load-bearing opinion: this one mattered. Choice A removed a test that could only have passed on both copies, and B settled a clash between two standing rules.
