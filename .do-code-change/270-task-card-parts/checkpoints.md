@@ -1,0 +1,37 @@
+# Checkpoints — 270-task-card-parts
+
+Fixed point: 4481c22 (main, clean tree at the run start, 2026-12-02 ~00:30 local).
+
+## Standing instruction from the requester — 2026-12-02
+
+Mark, terminal, verbatim, before going to bed (back late morning):
+
+> yes alothough I amn headed to bed. Id like you to try your best to get as far as you can on 270. Please review break into subtasks. And proceed. Proceed with development after hte planning. Give it a few reviews to try to iron out any issues. You cna use ponytail to help as well. Although you hav eto do it manually (yuo can ask agenmt-builder for help). I will not be here until late morning, but I want you to trty your bnest to get this feature completed. You can test (budgets are eased, I just reset and we have 100% of our quota to use in 1 day).
+
+How the run reads it (recorded so every later checkpoint can cite it):
+
+- Requirements confirmation and Plan confirmation are passed by the run on its own recommendations, each call
+  written as `decided by the run under Mark's 2026-12-02 instruction` with its alternative, and every one listed in
+  `morning-review.md` for Mark to reverse in the morning.
+- "a few reviews": up to three red-team rounds on the plan plus one ponytail review (done by hand: a read-only agent
+  applies `C:/github.com/ponytail/skills/ponytail/SKILL.md` and `skills/ponytail-review/SKILL.md` to the final plan,
+  folded in like a red-team round, as #255 did); the code review rounds run to the workflow's ceiling.
+- "You can test": paid skill cases red then green on both models are approved.
+- Not covered, so the run stops for Mark: the Retry-ceiling and Budget checkpoints, any named FAIL at Pre-finish, and
+  the merge itself (the Finishing decision leaves the PR open and unmerged). Nothing is installed (task #269).
+
+## Requirements confirmation — 2026-12-02
+
+Not put to Mark (asleep); decided by the run under his 2026-12-02 instruction above, each listed in `morning-review.md`.
+
+- Decisions 1-7: the recommendation, as written in requirements.md (part_of on the part; one level; rule 8; two-level
+  NOW line with 258's step tail; a Parts column; `show <N>` lists parts; `done` on a bigger card warns, never refuses).
+- The clarifier's three unsettled points, taken as assumed: hook unchanged (a bigger card above its parts makes the
+  bigger card NOW; the skill says to put the card being worked on top); fallback current part = lowest-numbered
+  not-done part in any list; rule 8 rather than folding into rule 4.
+- The `follows from` Facts: shown in morning-review.md; none objected to (no requester present).
+
+Load-bearing (non-binding opinion): moderately — the shared task script every bot's list runs on; a new optional field, the format otherwise unchanged.
+
+Size: full — four criteria fail (schema change: a new field and rule 8; outside users: lint, hook, eval checker, pane; a new refusal on existing commands; open Decisions). Decided by the run (Mark's instruction; #258 was full on the same grounds and he said "full yes").
+Branch: features/270-task-card-parts — decided by the run (as #258, which Mark took onto a features branch).
