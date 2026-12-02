@@ -73,3 +73,15 @@ instruction (each in morning-review.md):
   as today. Step 6 goes. requirements.md rewritten. (Mark never asked for it; nothing is lost without it.)
 - RT2 implementation note passed on: the linked-stack test helper writes ORDER.md with the real titles.
 Next: planner revises plan.md in place, red-team round 3 (the last planned).
+
+## Plan confirmation, final — 2026-12-02
+
+Red-team round 3 (`plan-red-team-3.md`): seven plan errors, all at test-detail level (which card a chain flags, red
+witnesses for tests green on the old tree, an argparse exit 2 that passes for the wrong reason, a literal for the
+`done` invariant, stale line references, `run_lint --vault`, helpers writing raw YAML), no choices. The planner
+applies them without a question (Fix class: plan error). No round 4: three rounds plus the ponytail review is the
+"few reviews" Mark asked for, and round 3 found no design or scope error; the review rounds of the code come next.
+Decided by the run under Mark's 2026-12-02 instruction: plan confirmed once the planner's revision lands; implement
+starts. Trivial stakes: step 6 (docs) yes, as recorded in round 1; every other step no.
+
+Load-bearing (non-binding opinion): moderately — the shared task script; the format is unchanged except an optional field.
