@@ -406,6 +406,179 @@ with tempfile.TemporaryDirectory() as tmp:
           == "decide-the-c-ceiling-120-or-200")
     check("slug: one word longer than 50 is still cut at 50", len(tcm.slugify("x" * 70)) == 50)
 
+# --- steps (task #258): the Steps / Log heading recogniser, the details guard, rule 7, the `step` commands, the
+# Steps column, the size warning. Each check is a top-level function (the freeze finds a test by its name), run on its
+# own scratch stack by the driver at the end of this section; a function that raises is one FAIL, never a crash.
+def put_card(tasks: Path, n: int, body: str = "", **kw) -> Path:
+    """One card written the way Card.text() writes it (fields, then a blank line, then the body)."""
+    fm = {"id": n, "title": kw.get("title", f"Card {n}"), "owner": kw.get("owner", "main"),
+          "list": kw.get("list", "current"), "status": kw.get("status", "ready"), "next": "", "waiting_on": "",
+          "priority": "", "tags": [], "created": "2026-10-10", "updated": "2026-10-10", "links": []}
+    text = "---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True) + "---\n" + (f"\n{body}\n" if body else "")
+    p = tasks / f"{n}-card-{n}.md"
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+def mk_stack(base: Path, cards: dict) -> Path:
+    """A scratch stack under base/wiki/tasks: {id: body} or {id: (body, {field: value})}; the current cards in ORDER.md."""
+    tasks = base / "wiki" / "tasks"
+    tasks.mkdir(parents=True)
+    current = []
+    for n, spec in cards.items():
+        body, kw = spec if isinstance(spec, tuple) else (spec, {})
+        put_card(tasks, n, body, **kw)
+        if kw.get("list", "current") == "current":
+            current.append(n)
+    (tasks / "ORDER.md").write_text("<!-- next-id: 100 -->\n" + "".join(f"- {n} Card {n}\n" for n in current),
+                                    encoding="utf-8")
+    return tasks
+
+
+def body_of(tasks: Path, n: int) -> str:
+    return card(tasks, n)[1].strip("\n")
+
+
+def fields_of(tasks: Path, n: int) -> dict:
+    """The card's front matter as parsed fields, `updated` left out (a write sets it to today)."""
+    return {k: v for k, v in card(tasks, n)[0].items() if k != "updated"}
+
+
+STEPS_HEADED = {
+    1: "Old details\n\n**Steps**\n- [ ] 1. a\n\n**Log**\n\n- 2026-10-10: x",
+    2: "Old details\n\n**Steps** (plan: x)\n- [ ] 1. a",
+    3: "Old details\n\n## Steps\n- [ ] 1. a\n\n**Log**\n\n- 2026-10-10: x",
+}
+DETAILS_FLAGS = (("--details", "--replace-details"), ("--details",), ("--append-details",))
+
+
+def set_refuses_details_text_with_a_steps_heading_line_leaving_the_card_untouched(td: Path):
+    name = "set_refuses_details_text_with_a_steps_heading_line_leaving_the_card_untouched"
+    tasks = mk_stack(td, STEPS_HEADED)
+    for n in STEPS_HEADED:
+        for heading in ("**Steps**", "## Steps", "**Steps** (note)"):
+            for flags in DETAILS_FLAGS:
+                before = snapshot(tasks)
+                flag, extra = flags[0], flags[1:]
+                p = run(tasks, "set", str(n), flag, f"x\n{heading}\n- [ ] 1", *extra)
+                check(f"{name}: #{n} {' '.join(flags)} with {heading!r} exits 2, names the line and `step {n} add`, "
+                      "writes nothing",
+                      p.returncode == 2 and snapshot(tasks) == before and heading in p.stderr
+                      and f"step {n} add" in p.stderr, (p.returncode, p.stderr, snapshot(tasks) == before))
+
+
+def set_refuses_details_text_with_a_log_heading_line_pointing_to_the_log_command(td: Path):
+    name = "set_refuses_details_text_with_a_log_heading_line_pointing_to_the_log_command"
+    tasks = mk_stack(td, {1: "Old details\n\n**Log**\n\n- 2026-10-10: x", 2: ""})
+    for n in (1, 2):
+        for heading in ("**Log**", "## Log", "**Log** (2026)"):
+            before = snapshot(tasks)
+            p = run(tasks, "set", str(n), "--details", f"x\n{heading}\ny", "--replace-details")
+            check(f"{name}: #{n} with {heading!r} exits 2, names the line and `log {n}`, writes nothing",
+                  p.returncode == 2 and snapshot(tasks) == before and heading in p.stderr
+                  and f'log {n} "<text>"' in p.stderr, (p.returncode, p.stderr, snapshot(tasks) == before))
+
+
+def done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done(td: Path):
+    name = "done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done"
+    tasks = mk_stack(td, {1: "Old details", 2: ""})
+    for n in (1, 2):
+        before = snapshot(tasks)
+        p = run(tasks, "done", str(n), "--details", "x\n**Steps**\n- [ ] 1", "--replace-details")
+        check(f"{name}: #{n} exits 2 naming `step {n} add`, the card not marked done",
+              p.returncode == 2 and f"step {n} add" in p.stderr and snapshot(tasks) == before
+              and card(tasks, n)[0]["status"] == "ready", (p.returncode, p.stderr))
+
+
+def add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical(td: Path):
+    name = "add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical"
+    tasks = mk_stack(td, {1: ""})
+    before = snapshot(tasks)
+    p = run(tasks, "add", "T", "--details", "a\n**Log**\nb")
+    check(f"{name}: exit 2, no card file, ORDER.md and next-id unchanged",
+          p.returncode == 2 and snapshot(tasks) == before and sorted(x.name for x in tasks.glob("*.md"))
+          == ["1-card-1.md", "ORDER.md"], (p.returncode, p.stderr))
+
+
+def replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading(td: Path):
+    name = "replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading"
+    cards = {2: "Old details\n\n**Steps** (plan: x)\n- [ ] 1. a\n- [x] 2. b",
+             3: "Old details\n\n## Steps\n- [ ] 1. a\n\n**Log**\n\n- 2026-10-10: x"}
+    tasks = mk_stack(td, cards)
+    for n, body in cards.items():
+        p = run(tasks, "set", str(n), "--details", "New details", "--replace-details")
+        check(f"{name}: #{n} only the details change",
+              p.returncode == 0 and body_of(tasks, n) == body.replace("Old details", "New details"),
+              (p.returncode, p.stderr, body_of(tasks, n)))
+
+
+def log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section(td: Path):
+    name = "log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section"
+    cards = {1: "Details\n\n**Log** (2026)\n\n- 2026-10-01: a", 2: "Details\n\n## Log\n\n- 2026-10-01: a"}
+    tasks = mk_stack(td, cards)
+    for n, body in cards.items():
+        p = run(tasks, "log", str(n), "x")
+        lines = body_of(tasks, n).split("\n")
+        heads = [ln for ln in lines if re.match(r"(\*\*Log\*\*|## Log)", ln)]
+        check(f"{name}: #{n} one Log heading, the entry right under the old one",
+              p.returncode == 0 and len(heads) == 1 and lines[:-1] == body.split("\n")
+              and re.fullmatch(r"- \d{4}-\d{2}-\d{2}: x", lines[-1]) is not None, (p.returncode, p.stderr, lines))
+
+
+def heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form(td: Path):
+    name = "heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form"
+    table = [("**Steps**", "Steps"), ("**Log**", "Log"), ("  **Steps**  ", "Steps"), ("**Steps** (plan: x)", "Steps"),
+             ("**Log** (2026)", "Log"), ("**Steps**: x", "Steps"), ("# Steps", "Steps"), ("## Steps", "Steps"),
+             ("### Log", "Log"), ("## Steps (plan)", "Steps"), ("## Steps.", "Steps"),
+             ("a **Steps** b", None), ("**Logs**", None), ("**Stepsx**", None), ("##Steps", None),
+             ("## Stepsx", None), ("## steps", None), ("**steps**", None), ("## Logs", None), ("- [ ] x", None),
+             ("", None), ("Steps", None), ("# Other", None)]
+    got = [(line, tcm.heading_of(line), want) for line, want in table]
+    check(f"{name}: {len(table)} lines", all(g == w for _, g, w in got), [t for t in got if t[1] != t[2]])
+
+
+def details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line(td: Path):
+    name = "details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line"
+    tasks = mk_stack(td, {1: "", 2: ""})
+    text = "a **Steps** b\n**Logs**\n- [ ] loose\n- [x] y\nthe **Log** is later"
+    p = run(tasks, "set", "1", "--details", text)
+    check(f"{name}: a heading mid-line, `**Logs**` and loose checkboxes land in the details",
+          p.returncode == 0 and body_of(tasks, 1) == text, (p.returncode, p.stderr, body_of(tasks, 1)))
+    p = run(tasks, "add", "T", "--details", text)
+    check(f"{name}: add takes the same text", p.returncode == 0 and body_of(tasks, 100) == text, (p.returncode, p.stderr))
+    p = run(tasks, "set", "1", "--details", "", "--replace-details")
+    check(f"{name}: an empty --details still clears the details", p.returncode == 0 and body_of(tasks, 1) == "",
+          (p.returncode, p.stderr, body_of(tasks, 1)))
+
+
+def details_refusal_message_cuts_a_long_heading_line_at_80_characters(td: Path):
+    name = "details_refusal_message_cuts_a_long_heading_line_at_80_characters"
+    tasks = mk_stack(td, {1: ""})
+    line = "**Steps** " + "w" * 100
+    p = run(tasks, "set", "1", "--details", f"a\n{line}\nb")
+    check(f"{name}: 77 characters and `...` are named (80 in all), the 78th is not",
+          p.returncode == 2 and line[:77] + "..." in p.stderr and line[:78] not in p.stderr, (p.returncode, p.stderr))
+
+
+STEPS_TESTS = [
+    set_refuses_details_text_with_a_steps_heading_line_leaving_the_card_untouched,
+    set_refuses_details_text_with_a_log_heading_line_pointing_to_the_log_command,
+    done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done,
+    add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical,
+    replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading,
+    log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section,
+    heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form,
+    details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line,
+    details_refusal_message_cuts_a_long_heading_line_at_80_characters,
+]
+
+with tempfile.TemporaryDirectory() as tmp_steps:
+    for i, fn in enumerate(STEPS_TESTS):
+        try:
+            fn(Path(tmp_steps) / f"t{i}")
+        except Exception as e:  # noqa: BLE001 - a raising test is one FAIL line, not a crashed script
+            check(f"{fn.__name__}: raised {e!r}", False)
+
 failed = [n for ok, n in results if not ok]
 for ok, n in results:
     print(("PASS " if ok else "FAIL ") + n)

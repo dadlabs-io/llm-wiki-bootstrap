@@ -50,11 +50,22 @@ BACKLOG = "Backlog"
 NEXT_ID_RE = re.compile(r"<!--\s*next-id:\s*(\d+)\s*-->")
 ORDER_LINE_RE = re.compile(r"^\s*-\s+(\d+)\b")
 CARD_ID_RE = re.compile(r"^(\d+)-")
-SECTION_MARKS = ("**Steps**", "**Log**")
+MARKDOWN_HEADING_RE = re.compile(r"#+\s+(Steps|Log)\b")
 
 
 class UserError(Exception):
     pass
+
+
+def heading_of(line: str) -> str | None:
+    """`Steps` or `Log` when the line heads that section, else None: the bold form by its start (`**Steps**`,
+    `**Steps** (plan: x)`), or a Markdown heading of any level (`## Steps`)."""
+    s = line.strip()
+    for name in ("Steps", "Log"):
+        if s.startswith(f"**{name}**"):
+            return name
+    m = MARKDOWN_HEADING_RE.match(s)
+    return m.group(1) if m else None
 
 
 def tasks_dir_of(wiki: Path) -> Path:
@@ -148,7 +159,7 @@ class Card:
     # --- the body: details first, then the **Steps** / **Log** sections, kept as written
     def _split(self) -> tuple[list[str], list[str]]:
         lines = self.body.split("\n") if self.body else []
-        cut = next((i for i, ln in enumerate(lines) if ln.strip() in SECTION_MARKS), len(lines))
+        cut = next((i for i, ln in enumerate(lines) if heading_of(ln)), len(lines))
         return lines[:cut], lines[cut:]
 
     def details_lines(self) -> list[str]:
@@ -163,7 +174,7 @@ class Card:
     def add_log(self, line: str) -> None:
         lines = self.body.split("\n") if self.body else []
         entry = f"- {line}"
-        i = next((k for k, ln in enumerate(lines) if ln.strip() == "**Log**"), None)
+        i = next((k for k, ln in enumerate(lines) if heading_of(ln) == "Log"), None)
         if i is None:
             self.body = "\n".join(lines + ([""] if lines else []) + ["**Log**", "", entry]).strip("\n")
             return

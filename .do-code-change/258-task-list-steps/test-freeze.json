@@ -1,0 +1,135 @@
+[
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_refuses_details_text_with_a_steps_heading_line_leaving_the_card_untouched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "05f550b8b5d4adb732bb0d8f89e161aee6b1e4995feba6540cf821e0c5d9e876",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_refuses_details_text_with_a_log_heading_line_pointing_to_the_log_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f681ea1ed72bb9b0c3aae57a926faaeea5896957efe85faf05a62abb1bf0585d",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1d708ff2c9cd8b0038da5c1598c36b9de6559e626cf573e6beb76afe987862ea",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "67ccf373407b2faa05436b32044cddfbfbaf9713f05f959a190068c1e7d1aaf1",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "71bf0f82b4e4cf2b29fbbe087fc883f377d554705061daaf8e773cac935cf89a",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "96ecdf8e5188a2b9fa2dd868871414826f98c9de24286eeaf6d1c138956f59d9",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f9b497895684c5596fe199c35ad24d960e45935e6bbf120783e6813f4a79b663",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "78447ba3791fa1d3ed7ee6fd9d48aa02c9d93a6b39459d5e44bdee9fe18fdce0",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "an over-refusal guard: it passes on today's code (nothing is refused yet) and must stay green once the guard exists; bite is proven in the step-6 hand mutation pass by mutants heading_of startswith -> in (mid-line **Steps** refused), the guard refusing any line holding a checkbox, and the guard refusing the empty --details",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "details_refusal_message_cuts_a_long_heading_line_at_80_characters",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5224535f600224a62b4e56c73abff8aaddef34f7953884f4448c65e6328c659f",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\nFAIL details_refusal_message_cuts_a_long_heading_line_at_80_characters: 77 characters and `...` are named (80 in all), the 78th is not  [(0, '')]\n75/117 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  }
+]

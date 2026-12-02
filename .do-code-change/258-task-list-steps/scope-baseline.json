@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-02T00:18:32Z",
+  "repo_root": "C:/github.com/llm-wiki-bootstrap",
+  "baseline_sha": "7798bd3de3c0786331f28f44e5806dd8cbd80877",
+  "head_at_capture": "7798bd3de3c0786331f28f44e5806dd8cbd80877",
+  "tree_was_clean": true,
+  "untracked_at_baseline": {},
+  "untracked_capped": false,
+  "artifact_dir": ".do-code-change/258-task-list-steps"
+}

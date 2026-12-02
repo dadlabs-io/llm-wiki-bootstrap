@@ -90,6 +90,15 @@ def new_details(n: int, current: list[str], args) -> list[str] | None:
         raise UserError("pass --details (with --replace-details) or --append-details, not both")
     if replace and text is None:
         raise UserError("--replace-details goes with --details \"<the new text>\" (\"\" clears them)")
+    for given in (text, extra):
+        for ln in str(given if given is not None else "").replace("\r\n", "\n").split("\n"):
+            kind = tc.heading_of(ln)
+            if kind:
+                shown = " ".join(ln.split())
+                shown = shown if len(shown) <= 80 else shown[:77] + "..."
+                use = f'step {n} add "<title>"' if kind == "Steps" else f'log {n} "<text>"'
+                raise UserError(f"the details text holds a line that starts the card's {kind} section "
+                                f"(\"{shown}\"); nothing written. Details never hold it: use `{use}`")
     current = _detail_lines("\n".join(current))
     if text is not None:
         if current and not replace:
