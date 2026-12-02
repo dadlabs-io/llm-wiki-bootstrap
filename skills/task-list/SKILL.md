@@ -1,6 +1,6 @@
 ---
 name: task-list
-description: "Keeps the project's task list, a stack of task cards in the wiki: one card per task in wiki/tasks/ (its fields: owner, status ready / doing / waiting / done, the next step or what it waits on, priority, tags; then its details, an optional Steps checklist and a dated Log), and tasks/ORDER.md, the current tasks in working order, where NOW is the first card not done. A set-aside task goes to the backlog and keeps its owner; a number is never reused. Shows the list (NOW, the order, the backlog; one card in full on request), adds a task, changes a task's status, owner or next step, reorders ('put 5 first', 'do 5 after 3'), adds a dated note to a card ('note on 12: …'), moves one to the backlog and back, marks one done, and removes one only when the user says so. Use when the user types /task-list, or says 'add a task', 'new task', 'put X on the list', 'delete task 4', 'remove task 4', 'mark 2 done', 'task 3 is done', 'task 3 is waiting on Y', 'move task 5 to <owner>', 'move 5 to the backlog', 'take 5 off the backlog', 'put 5 first', 'note on 12: …', 'what's NOW', 'what's on my list', 'show my tasks', 'what's left', 'show my tasks with details', 'details on 25', 'what's waiting', 'what's waiting on me'. Not Claude Code's /tasks (background jobs), and not a session's own scratch to-do list."
+description: "Keeps the project's task list, a stack of task cards in the wiki: one card per task in wiki/tasks/ (its fields: owner, status ready / doing / waiting / done, the next step or what it waits on, priority, tags; then its details, an optional Steps checklist and a dated Log), and tasks/ORDER.md, the current tasks in working order, where NOW is the first card not done. A set-aside task goes to the backlog and keeps its owner; a number is never reused. Shows the list (NOW, the order, the backlog; one card in full on request), adds a task, changes a task's status, owner or next step, reorders ('put 5 first', 'do 5 after 3'), adds a dated note to a card ('note on 12: …'), ticks or unticks a step and adds a step to a card, shows each card's steps done/total and NOW's current step, moves one to the backlog and back, marks one done, and removes one only when the user says so. Use when the user types /task-list, or says 'add a task', 'new task', 'put X on the list', 'delete task 4', 'remove task 4', 'mark 2 done', 'task 3 is done', 'task 3 is waiting on Y', 'move task 5 to <owner>', 'move 5 to the backlog', 'take 5 off the backlog', 'put 5 first', 'note on 12: …', 'tick step A2 on 12', 'add a step to 12', 'how many steps are done', 'what's NOW', 'what's on my list', 'show my tasks', 'what's left', 'show my tasks with details', 'details on 25', 'what's waiting', 'what's waiting on me'. Not Claude Code's /tasks (background jobs), and not a session's own scratch to-do list."
 last_reviewed: 2026-10-12
 review_after: 2027-01-10
 reviewed_for_model: claude-opus-5-5
@@ -23,8 +23,8 @@ The list is a folder of cards in the wiki, plain Markdown, so the user, every se
   as ready; "parked" moves the task to the backlog). `Backlog` is never an owner name; the script refuses it.
 
 **Fields and ORDER.md change only through the script**: it keeps the numbering and refuses any write that would
-break one of the six rules (exit 2, the rule named). The body may be edited by hand (the details, ticking a step,
-adding one); after a hand edit run `check`, and fix what it lists (exit 1) until it passes (exit 3 means it found no cards to check).
+break one of the seven rules (exit 2, the rule named). To tick a step or add one, use `step`, never `--details`. The body may
+still be edited by hand (Steps included); after a hand edit run `check`, and fix what it lists (exit 1) until it passes (exit 3 means it found no cards to check).
 
 ```bash
 uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py show [<N>] [--details] [--tag <tag>] [--waiting [<who>]]
@@ -33,6 +33,9 @@ uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py 
 uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py done <N> [--next "<short>"] [--append-details "<more>"]
 uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py order <N> --top|--bottom|--before <M>|--after <M>
 uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py log <N> "<what happened>"
+uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py step <N> add "<title>" [--label <L>]
+uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py step <N> tick <label> [--note "<what happened>"]
+uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py step <N> untick <label>
 uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py backlog <N>
 uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py unbacklog <N> [--owner <owner>]
 uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py remove <N> --confirmed
@@ -45,15 +48,21 @@ from the working directory; `--cwd <dir>` resolves from elsewhere. Every call en
 first `add` in a project with no `tasks/ORDER.md` starts the list.
 
 **Short fields, details apart** (Mark, 2026-10-04): a title is at most 70 characters and `next` at most 60; a
-longer one is refused (exit 2). Everything else (the why, the steps, file names, the evidence) goes in `--details`,
-the card's body. `--append-details` adds a paragraph and keeps what is there. `--details` on a card that already has
+longer one is refused (exit 2). Everything else (the why, file names, the evidence) goes in `--details`, the card's
+body. Steps never do: add one with `step <N> add "<title>"` (the card's line is `- [ ] <label>. <title>`) and tick it
+with `step <N> tick <label>`; `--details` text holding a `**Steps**` or `**Log**` line is refused (it would
+stack a second copy of the section). `--append-details` adds a paragraph and keeps what is there. `--details` on a card that already has
 details is refused (exit 2, nothing written; task #101, a progress note once wiped a card's steps); replace them
 only when the user asks, with `--details "<new>" --replace-details`. Progress goes in the Log: `log <N> "<note>"`.
 
 `show` prints NOW, then the ORDER.md tasks in order, then the backlog by owner (each owner's cards doing, ready, then waiting); `show <N>` prints the card in full;
 `show --waiting` lists every waiting card (current and backlog) with what it waits on, and `show --waiting <who>` only
 those whose `waiting_on` names them;
-`show --details` adds every current card's body.
+`show --details` adds every current card's body. Each card's row has its steps done/total, and the NOW line ends with
+the current step.
+
+**Size** (Mark): a task is a small piece, easily defined, tested and understood, about 8-10 steps. More means too
+much detail, or the task should be split into smaller cards. `add` and `check` warn past 10 steps; they never refuse.
 
 Exit 2 means bad input, an unknown number, no wiki found, or `remove` without `--confirmed`; exit 3 means `show`
 found no tasks yet. Read the message and fix the call, don't retry blindly and don't fall back to editing fields
@@ -97,6 +106,8 @@ is refused).
 | "add X to the backlog" | `add "<X>" --backlog`, owner as below |
 | "make 5 a P1", "tag 5 pilot", "show me the pilot items" | `set 5 --priority P1`, `set 5 --tags "pilot"`, `show --tag pilot` |
 | "note on 12: …", progress on 12 | `log 12 "<the note>"` |
+| "step A2 of 12 is done", "tick A2 on 12" (with "…, tests green": a note) | `step 12 tick A2` (`--note "tests green"`); `step 12 untick A2` undoes it |
+| "add a step to 12: …" | `step 12 add "<title>"` |
 | "add to 25's details: …" | `set 25 --append-details "<…>"` |
 | "replace 25's details with …" | `set 25 --details "<…>" --replace-details` |
 

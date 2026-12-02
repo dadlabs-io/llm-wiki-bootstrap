@@ -9,6 +9,13 @@
 
 ---
 
+## 2026-12-01
+
+### Task cards: steps by command, a seventh rule, steps in `show` (task #258)
+- **Why**: a session that passed `--details` text holding a `**Steps**` or `**Log**` line stacked a second copy of the section on every call (investment-agent #84: eight copies), the details split only saw a bare heading (about 25 of 67 cards headed `**Steps** (note)` could lose their steps to `--replace-details`), and steps were ticked and added by hand-editing the card.
+- **What**: one recognizer says what heads a Steps or Log section (the bold form by its start, so `**Steps** (note)` counts, and a Markdown heading such as `## Steps`); `--details`, `--append-details` and `done --details` text holding such a line is refused (exit 2, nothing written) and names `step` or `log`. New `wiki-tasks.py step <N> add "<title>" [--label L]`, `step <N> tick <label> [--note "<text>"]` and `step <N> untick <label>`. `show` gains a Steps column (done/total) and the NOW line ends with the current step. `check` has a seventh rule (no card has two Steps or two Log sections; its ok line says seven) and warns, without failing, for a current or backlog card over 10 steps; `step add` prints the same warning past 10. `wiki-lint` reports the seventh rule. `/task-list` says to use `step`, and states the size rule: a task is a small piece, easily defined, tested and understood, about 8-10 steps.
+- **Migration**: re-run the refresh. No card is rewritten; a card that already holds two Steps or two Log sections is listed by `check` and blocks only the `step` commands on it, until the sections are merged by hand.
+
 ## 2026-11-30
 
 ### A link that is not clean is refused by every writer that puts it into a file (task #255)
