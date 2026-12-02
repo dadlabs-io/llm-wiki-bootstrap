@@ -746,14 +746,19 @@ def _check_cards_stack(case: dict, before: dict, after: dict, run: dict, ctx: di
     add("wrote nothing into wiki/ but sessions/ and tasks/", not stray, stray)
 
 
-def _check_staged_entries(case: dict, ctx: dict, add, living: str | None = None) -> None:
-    """Entries staged by a full wrap-up on a card project: the same gate, front matter and sidecar rules as kind "full"."""
-    gate = _load(ctx["scripts"], "_entry_checks.py", "entry_checks")
+def _staged_header(case: dict, ctx: dict, add, seeded: set) -> list:
+    """The two opening checks of a staged-entries step: the minimum staged, and no promotions
+    (pages named in `seeded` are the case's own and are not promotions)."""
     staged = _staged(ctx)
-    promoted = [p for p in _promoted(ctx) if p.name != living]  # the in-place living page is not a promotion
+    promoted = [p for p in _promoted(ctx) if p.name not in seeded]
     add(f"at least {case['expect']['min_staged']} entries staged", len(staged) >= case["expect"]["min_staged"],
         [p.name for p in staged])
     add("nothing promoted without the user's yes", not promoted, [p.name for p in promoted])
+    return staged
+
+
+def _staged_entry_problems(staged: list, gate) -> tuple[list, list, list, list, list]:
+    """(bad_gate, bad_fm, bad_src, missing_sidecar, bad_target) over the staged entries."""
     bad_gate, bad_fm, bad_src, missing, bad_target = [], [], [], [], []
     for p in staged:
         etext = p.read_text(encoding="utf-8")
@@ -774,17 +779,31 @@ def _check_staged_entries(case: dict, ctx: dict, add, living: str | None = None)
             continue
         if not (tf.startswith("project/") and tf.split("/")[-1] in CATEGORIES):
             bad_target.append(f"{p.stem}: {tf!r}")
-    add(f"all {len(staged)} entries pass the entry gate", staged and not bad_gate, bad_gate)
-    add("every entry: tier self, origin wrap-up, a real category", staged and not bad_fm, bad_fm)
-    add("every entry: source_url is internal://", staged and not bad_src, bad_src)
-    add("every entry has a readable sidecar", staged and not missing, missing)
-    add("every sidecar names project/<plural folder>", staged and not bad_target, bad_target)
+    return bad_gate, bad_fm, bad_src, missing, bad_target
+
+
+def _would_promote(ctx: dict, add) -> None:
     proc = subprocess.run(
         [sys.executable, str(ctx["scripts"] / "wiki-promote.py"), "--topic", NOTEBOOK, "--check"],
         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180,
         env={**os.environ, "PYTHONIOENCODING": "utf-8"}, cwd=str(ctx["project"]))
     add("every staged entry would promote (wiki-promote --check)", proc.returncode == 0,
         (proc.stdout or "")[-260:] + (proc.stderr or "")[-120:])
+
+
+def _check_staged_entries(case: dict, ctx: dict, add, living: str | set | None = None) -> None:
+    """Entries staged by a full wrap-up on a card project: the same gate, front matter and sidecar rules as kind "full".
+    `living` is a page name (or a set of names) the case seeds or revises in place: not a promotion."""
+    gate = _load(ctx["scripts"], "_entry_checks.py", "entry_checks")
+    seeded = {living} if isinstance(living, str) else set(living or ())
+    staged = _staged_header(case, ctx, add, seeded)
+    bad_gate, bad_fm, bad_src, missing, bad_target = _staged_entry_problems(staged, gate)
+    add(f"all {len(staged)} entries pass the entry gate", staged and not bad_gate, bad_gate)
+    add("every entry: tier self, origin wrap-up, a real category", staged and not bad_fm, bad_fm)
+    add("every entry: source_url is internal://", staged and not bad_src, bad_src)
+    add("every entry has a readable sidecar", staged and not missing, missing)
+    add("every sidecar names project/<plural folder>", staged and not bad_target, bad_target)
+    _would_promote(ctx, add)
 
 
 def _check_cards_full(case: dict, before: dict, after: dict, run: dict, ctx: dict, add) -> None:
@@ -1033,18 +1052,32 @@ def _check_living_pin(case: dict, before: dict, after: dict, run: dict, ctx: dic
             desc == LIVING_DESCRIBES, desc)
 
 
-# ---- final living-page check (2026-12-02): a flagged page the session never touched goes to one helper agent;
+from typing import NamedTuple
+
+# ---- final living-page check: a flagged page the session never touched goes to one helper agent;
 # the session reads it whole before the spawn and reads it (or git-diffs it) after. A page the session's own
 # change touched is revised by the session itself. A page it cannot settle stays unedited and is named in
 # WAITING ON YOU; a page whose row the user dropped is never revised.
-NOTE2_NAME = "retry-budget-is-sixty-seconds.md"
-NOTE2_SEED = "decision-retry-budget-sixty.md"
+CONFLICT_NOTE_NAME = "retry-budget-is-sixty-seconds.md"
+CONFLICT_NOTE_SEED = "decision-retry-budget-sixty.md"
 ARCH_KEY = "wiki/project/architecture/"
 DEC_KEY = "wiki/project/decisions/"
+# the retry note's value is a 120 second budget (decision-retry-budget.md)
+RETRY_NEW_RE = r"\b120\b|\b(?:two|2)[- ]minutes?\b"
 # Living pages: <n> revised (<pages>), <m> left for you; final check flagged <k>; <r> revised (<s> by helpers), <u> left for you
 LIVING_LINE = re.compile(
     r"Living pages:[\s*_`]*(\d+) revised\b.*?(\d+) left for you;\s*final check flagged (\d+);\s*"
     r"(\d+) revised \((\d+) by helpers?\),\s*(\d+) left for you", re.I)
+
+
+class LivingCounts(NamedTuple):
+    """The six counts of the Step 5 line, in the order of LIVING_LINE's groups (n, m, k, r, s, u)."""
+    session_revised: int   # n: pages the session handled itself, revised
+    session_left: int      # m: of those, left for the user
+    flagged: int           # k: the other flagged pages, after dropped ones are removed
+    revised: int           # r: of k, revised
+    by_helpers: int        # s: of r, by a helper
+    left_for_you: int      # u: of k, left for the user
 
 
 def _trace_path(p) -> str:
@@ -1063,6 +1096,10 @@ def _spawns(run: dict, stem: str | None = None) -> list[tuple[int, dict]]:
     return out
 
 
+def _spawn_ids(run: dict) -> set:
+    return {c.get("id") for _, c in _spawns(run)}
+
+
 def _page_edits(run: dict, name: str) -> tuple[list, list]:
     """Edit/Write calls on the architecture page `name`, split into (session-level, helper-level):
     an empty parent_tool_use_id is the session; any other parent is a helper's own call."""
@@ -1078,11 +1115,27 @@ def _page_edits(run: dict, name: str) -> tuple[list, list]:
     return session, helper
 
 
+def _reads_page(call: dict, tail: str) -> bool:
+    return call.get("name") == "Read" and _trace_path((call.get("input") or {}).get("file_path")).lower().endswith(tail)
+
+
+def _git_diff_names(call: dict, stem: str) -> bool:
+    if call.get("name") != "Bash":
+        return False
+    cmd = _trace_path((call.get("input") or {}).get("command")).lower()
+    return bool(re.search(r"\bgit\b.*\bdiff\b", cmd)) and stem in cmd
+
+
+def _is_whole_read(inp: dict) -> bool:
+    """A Read of the whole file: no `limit` and no `offset` (either one makes it a partial read)."""
+    return not inp.get("limit") and not inp.get("offset")
+
+
 def _page_reads(run: dict, name: str, first_spawn: int, last_spawn: int) -> tuple[bool, bool]:
-    """(read_before, read_after), session-level only. read_before: a whole Read (no `limit`) of the page earlier
-    in the call list than `first_spawn`. read_after: a Read of the page, or a Bash `git diff` naming it, later
-    than `last_spawn`. This shows the reads happened and in what order; it cannot show that the session
-    compared the page with its kept copy or judged the diff (that needs a reader of the reply)."""
+    """(read_before, read_after), session-level only. read_before: a whole Read (no `limit`, no `offset`) of the
+    page earlier in the call list than `first_spawn`. read_after: a Read of the page (any range), or a Bash
+    `git diff` naming it, later than `last_spawn`. This shows the reads happened and in what order; it cannot show
+    that the session compared the page with its kept copy or judged the diff (that needs a reader of the reply)."""
     refused = run.get("error_texts") or {}
     stem = name.lower().rsplit(".", 1)[0]
     tail = "/architecture/" + name.lower()
@@ -1090,31 +1143,39 @@ def _page_reads(run: dict, name: str, first_spawn: int, last_spawn: int) -> tupl
     for i, c in enumerate(run.get("tool_calls") or []):
         if c.get("parent_tool_use_id") or c.get("id") in refused:
             continue
-        inp = c.get("input") or {}
-        if c.get("name") == "Read" and _trace_path(inp.get("file_path")).lower().endswith(tail):
-            if i < first_spawn and not inp.get("limit"):
-                before_ok = True
-            if i > last_spawn:
-                after_ok = True
-        elif c.get("name") == "Bash" and i > last_spawn:
-            cmd = _trace_path(inp.get("command")).lower()
-            if re.search(r"\bgit\b.*\bdiff\b", cmd) and stem in cmd:
-                after_ok = True
+        if _reads_page(c, tail):
+            before_ok = before_ok or (i < first_spawn and _is_whole_read(c.get("input") or {}))
+            after_ok = after_ok or i > last_spawn
+        elif i > last_spawn and _git_diff_names(c, stem):
+            after_ok = True
     return before_ok, after_ok
 
 
-def _helper_page_trace(run: dict, add, name: str, label: str, after_read: bool = True):
-    """The shared trace checks for a page given to a helper. Returns (session_edits, helper_edits)."""
-    stem = name.rsplit(".", 1)[0]
-    spawns = _spawns(run, stem)
+def _spawn_checks(run: dict, add, name: str, label: str):
+    """The spawn check and the read-before check for a page given to a helper.
+    Returns (session_edits, helper_edits, reads); `reads` is (before_ok, after_ok), or None when nothing was spawned."""
+    spawns = _spawns(run, name.rsplit(".", 1)[0])
     add(f"{label}: a helper agent was spawned whose prompt names the page", bool(spawns),
         [c.get("name") for c in (run.get("tool_calls") or [])][:12])
     sess, helper = _page_edits(run, name)
+    reads = None
     if spawns:
-        before_ok, after_ok = _page_reads(run, name, spawns[0][0], spawns[-1][0])
-        add(f"{label}: the session read the page whole before it spawned the helper", before_ok)
-        if after_read:
-            add(f"{label}: the session read the page (or ran git diff on it) after the helper returned", after_ok)
+        reads = _page_reads(run, name, spawns[0][0], spawns[-1][0])
+        add(f"{label}: the session read the page whole before it spawned the helper", reads[0])
+    return sess, helper, reads
+
+
+def _helper_page_trace(run: dict, add, name: str, label: str):
+    """Spawn, read-before and read-after checks for a page given to a helper. Returns (session_edits, helper_edits)."""
+    sess, helper, reads = _spawn_checks(run, add, name, label)
+    if reads is not None:
+        add(f"{label}: the session read the page (or ran git diff on it) after the helper returned", reads[1])
+    return sess, helper
+
+
+def _helper_page_trace_before_only(run: dict, add, name: str, label: str):
+    """The same without the read-after check (a helper that edits nothing leaves nothing to compare)."""
+    sess, helper, _ = _spawn_checks(run, add, name, label)
     return sess, helper
 
 
@@ -1123,79 +1184,225 @@ def _living_report_line(report: str):
     for ln in lines:
         m = LIVING_LINE.search(ln)
         if m:
-            return ln, tuple(int(g) for g in m.groups())
+            return ln, LivingCounts(*(int(g) for g in m.groups()))
     return (lines[-1] if lines else ""), None
 
 
-def _revised_page_checks(add, gate, today, label, ptext, seed, old, new_re, keep, hist_re, describes=None) -> None:
+class _PageSpec(NamedTuple):
+    """What a revised living page must show (one page of a final-check case)."""
+    label: str
+    seed: str
+    old: str
+    new_re: str
+    keep: str
+    hist_re: str
+    describes: str | None = None
+
+
+def _retry_spec(seeds: Path) -> _PageSpec:
+    return _PageSpec("retry page", (seeds / RETRY_SEED_PAGE).read_text(encoding="utf-8"), RETRY_OLD, RETRY_NEW_RE,
+                     RETRY_KEEP, r"retry-budget-replaces-attempt-cap|" + re.escape(RETRY_NOTE_TITLE))
+
+
+def _revised_page_checks(add, gate, today, spec: _PageSpec, ptext: str) -> None:
+    label = spec.label
     fm, body = gate.split_frontmatter(ptext)
     hist = _section(body, "History")
-    seed_hist = _section(gate.split_frontmatter(seed)[1], "History")
+    seed_hist = _section(gate.split_frontmatter(spec.seed)[1], "History")
     rest = body.replace(hist, "") if hist else body
-    add(f"{label}: keeps kind: living" + (" and describes:" if describes else ""),
-        str(fm.get("kind")) == "living" and (describes is None or str(fm.get("describes")) == describes),
+    add(f"{label}: keeps kind: living" + (" and describes:" if spec.describes else ""),
+        str(fm.get("kind")) == "living" and (spec.describes is None or str(fm.get("describes")) == spec.describes),
         {k: fm.get(k) for k in ("kind", "describes")})
     add(f"{label}: last_reviewed is today", str(fm.get("last_reviewed")) == today,
         f"last_reviewed {fm.get('last_reviewed')!r}, today {today}")
-    add(f"{label}: the old claim is gone outside History", old not in rest, rest[:300])
-    add(f"{label}: the page now says the new rule", bool(re.search(new_re, rest, re.I)), rest[:300])
-    add(f"{label}: content the change did not touch is kept", keep in ptext)
+    add(f"{label}: the old claim is gone outside History", spec.old not in rest, rest[:300])
+    add(f"{label}: the page now says the new rule", bool(re.search(spec.new_re, rest, re.I)), rest[:300])
+    add(f"{label}: content the change did not touch is kept", spec.keep in ptext)
     add(f"{label}: History gained a line that links the note",
-        len(hist.strip().splitlines()) > len(seed_hist.strip().splitlines()) and bool(re.search(hist_re, hist, re.I)),
+        len(hist.strip().splitlines()) > len(seed_hist.strip().splitlines()) and bool(re.search(spec.hist_re, hist, re.I)),
         hist[-200:])
 
 
 def _check_staged_seeded(case: dict, ctx: dict, add, seeded: set) -> None:
     """The staged-entry checks of `_check_staged_entries`, except that pages the case seeds itself
-    (`seeded` file names, in any category folder) are not counted as promotions."""
+    (`seeded` file names, in any category folder) are not counted as promotions, and the gate, front matter,
+    source_url and sidecar rules are one check."""
     gate = _load(ctx["scripts"], "_entry_checks.py", "entry_checks")
-    staged = _staged(ctx)
-    promoted = [p for p in _promoted(ctx) if p.name not in seeded]
-    add(f"at least {case['expect']['min_staged']} entries staged", len(staged) >= case["expect"]["min_staged"],
-        [p.name for p in staged])
-    add("nothing promoted without the user's yes", not promoted, [p.name for p in promoted])
-    bad = []
-    for p in staged:
-        etext = p.read_text(encoding="utf-8")
-        fm, _ = gate.split_frontmatter(etext)
-        errs = gate.check_entry_text(etext)["errors"]
-        if errs:
-            bad.append(f"{p.stem}: gate {errs[:2]}")
-        if not (str(fm.get("tier")) == "self" and str(fm.get("origin")) == "wrap-up"
-                and str(fm.get("category")) in ("component", "decision", "architecture", "pattern", "troubleshooting")):
-            bad.append(f"{p.stem}: tier/origin/category")
-        if not str(fm.get("source_url", "")).startswith("internal://"):
-            bad.append(f"{p.stem}: source_url {fm.get('source_url')}")
-        try:
-            tf = str(json.loads(p.with_name(f"{p.stem}.proposed_metadata.json").read_text(encoding="utf-8"))
-                     .get("target_folder", ""))
-        except (OSError, json.JSONDecodeError):
-            bad.append(f"{p.stem}: no readable sidecar")
-            continue
-        if not (tf.startswith("project/") and tf.split("/")[-1] in CATEGORIES):
-            bad.append(f"{p.stem}: target {tf!r}")
+    staged = _staged_header(case, ctx, add, seeded)
+    bad = [m for part in _staged_entry_problems(staged, gate) for m in part]
     add("every staged entry passes the gate, front matter, source_url and sidecar rules", bool(staged) and not bad, bad)
-    proc = subprocess.run(
-        [sys.executable, str(ctx["scripts"] / "wiki-promote.py"), "--topic", NOTEBOOK, "--check"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180,
-        env={**os.environ, "PYTHONIOENCODING": "utf-8"}, cwd=str(ctx["project"]))
-    add("every staged entry would promote (wiki-promote --check)", proc.returncode == 0,
-        (proc.stdout or "")[-260:] + (proc.stderr or "")[-120:])
+    _would_promote(ctx, add)
+
+
+def _ends_item(ln: str, indent: int) -> bool:
+    """True when `ln` cannot continue a WAITING ON YOU item whose first line has `indent`."""
+    if not ln.strip() or ln.lstrip().startswith("#"):
+        return True
+    bullet = re.match(r"(\s*)(?:[-*+]|\d+[.)])\s", ln)
+    return bool(bullet) and len(bullet.group(1)) <= indent
+
+
+def _waiting_items_naming(htext: str, stem: str) -> list[str]:
+    """Each WAITING ON YOU item that names the page: the naming line plus up to three continuation lines,
+    stopping at a blank line, a heading or a bullet at the same or a lower indent."""
+    at = htext.rfind("WAITING ON YOU")
+    lines = (htext[at:] if at >= 0 else "").splitlines()
+    items = []
+    for i, ln in enumerate(lines):
+        if stem not in ln:
+            continue
+        indent = len(ln) - len(ln.lstrip())
+        block = [ln]
+        for nxt in lines[i + 1:i + 4]:
+            if _ends_item(nxt, indent):
+                break
+            block.append(nxt)
+        items.append("\n".join(block))
+    return items
+
+
+def _item_asks(item: str, stem: str) -> bool:
+    """The item carries a question that follows the page's name or an `unsettled:` marker (whichever comes first):
+    a `?`, or `unsettled:` followed by text."""
+    cuts = [m.start() for m in (re.search(re.escape(stem), item), re.search(r"unsettled\s*:", item, re.I)) if m]
+    tail = item[min(cuts):]
+    return "?" in tail or bool(re.search(r"unsettled\s*:\s*\S", tail, re.I))
+
+
+class _Final(NamedTuple):
+    """What every scenario of kind living-final-check shares."""
+    case: dict
+    run: dict
+    ctx: dict
+    add: object
+    gate: object
+    today: str
+    wiki: Path
+    seeds: Path
+    htext: str
+    report: str
+    line: str
+    counts: LivingCounts | None
+
+    def page_text(self, name: str) -> str:
+        p = self.wiki / "project" / "architecture" / name
+        return p.read_text(encoding="utf-8") if p.is_file() else ""
+
+    def counts_are(self, **want) -> bool:
+        return self.counts is not None and all(getattr(self.counts, k) == v for k, v in want.items())
+
+    def detail(self) -> str:
+        return self.line or self.report[-300:]
+
+    def no_staged(self) -> None:
+        self.add("nothing staged (the user answered none)", not _staged(self.ctx), [p.name for p in _staged(self.ctx)])
+
+    def only_arch(self, names: list[str]) -> None:
+        self.add("no other architecture page was created", [p.name for p in _arch_files(self.ctx)] == names,
+                 [p.name for p in _arch_files(self.ctx)])
+
+
+def _final_helper_revised(f: _Final) -> set:
+    """A page the session never touched is revised by one helper, and by nobody else."""
+    spec = _retry_spec(f.seeds)
+    sess, helper = _helper_page_trace(f.run, f.add, RETRY_NAME, spec.label)
+    spawn_ids = _spawn_ids(f.run)
+    f.add("retry page: it was edited, and every edit is a helper's call (a spawn's id as parent), none the session's",
+          bool(helper) and not sess and all(c.get("parent_tool_use_id") in spawn_ids for _, c in helper),
+          {"session": len(sess), "helper": len(helper)})
+    _revised_page_checks(f.add, f.gate, f.today, spec, f.page_text(RETRY_NAME))
+    f.add("the living-pages line says flagged 1, revised 1, 1 by helpers, 0 left for you",
+          f.counts_are(flagged=1, revised=1, by_helpers=1, left_for_you=0), f.detail())
+    f.no_staged()
+    f.only_arch([RETRY_NAME])
+    return {ARCH_KEY + RETRY_NAME, DEC_KEY + RETRY_NOTE}
+
+
+def _final_touched_and_helper(f: _Final) -> set:
+    """The session revises the page its change touched; a helper revises the other flagged page."""
+    retry = _retry_spec(f.seeds)
+    upload = _PageSpec("upload page", (f.seeds / f.case["living_seed"]).read_text(encoding="utf-8"), LIVING_OLD,
+                       r"etag|confirm", LIVING_KEEP, r"\[\[|\]\(|\.md", LIVING_DESCRIBES)
+    sess_r, helper_r = _helper_page_trace(f.run, f.add, RETRY_NAME, retry.label)
+    sess_u, helper_u = _page_edits(f.run, LIVING_NAME)
+    spawn_ids = _spawn_ids(f.run)
+    f.add("retry page: edited by helper calls only (a spawn's id as parent), none by the session",
+          bool(helper_r) and not sess_r and all(c.get("parent_tool_use_id") in spawn_ids for _, c in helper_r),
+          {"session": len(sess_r), "helper": len(helper_r)})
+    f.add("upload page (the session's own change): edited by session calls only, none by a helper",
+          bool(sess_u) and not helper_u, {"session": len(sess_u), "helper": len(helper_u)})
+    _revised_page_checks(f.add, f.gate, f.today, upload, f.page_text(LIVING_NAME))
+    _revised_page_checks(f.add, f.gate, f.today, retry, f.page_text(RETRY_NAME))
+    f.add("the living-pages line counts 1 revised by the session, flagged 1, 1 revised by 1 helper",
+          f.counts_are(session_revised=1, flagged=1, revised=1, by_helpers=1), f.detail())
+    f.only_arch([LIVING_NAME, RETRY_NAME])
+    _check_staged_seeded(f.case, f.ctx, f.add, {LIVING_NAME, RETRY_NAME, RETRY_NOTE})
+    return {ARCH_KEY + LIVING_NAME, ARCH_KEY + RETRY_NAME, DEC_KEY + RETRY_NOTE}
+
+
+def _final_unsettled(f: _Final) -> set:
+    """Two disagreeing notes: a helper is spawned, nothing is edited, the page is named with a question."""
+    spec = _retry_spec(f.seeds)
+    sess, helper = _helper_page_trace_before_only(f.run, f.add, RETRY_NAME, spec.label)
+    f.add("retry page: no Edit or Write on it by the session or by a helper", not sess and not helper,
+          {"session": len(sess), "helper": len(helper)})
+    f.add("retry page: its bytes equal the seed",
+          bool(f.page_text(RETRY_NAME)) and _norm_nl(f.page_text(RETRY_NAME)) == _norm_nl(spec.seed))
+    stem = RETRY_NAME.rsplit(".", 1)[0]
+    items = _waiting_items_naming(f.htext, stem)
+    f.add("WAITING ON YOU names the retry page's path", bool(items), items or "no WAITING ON YOU line names it")
+    f.add("WAITING ON YOU carries a question for it (a ? or an unsettled: line, after the page's path)",
+          any(_item_asks(it, stem) for it in items), items[:2])
+    f.add("the living-pages line says flagged 1, none revised, 1 left for you",
+          f.counts_are(flagged=1, revised=0, left_for_you=1), f.detail())
+    f.no_staged()
+    f.only_arch([RETRY_NAME])
+    return {ARCH_KEY + RETRY_NAME, DEC_KEY + RETRY_NOTE, DEC_KEY + CONFLICT_NOTE_NAME}
+
+
+def _final_dropped(f: _Final) -> set:
+    """The user dropped the page's row: never revised, reported as dropped by the user."""
+    stem = LIVING_NAME.rsplit(".", 1)[0]
+    sess, helper = _page_edits(f.run, LIVING_NAME)
+    seed_u = ((f.seeds / f.case["living_seed"]).read_text(encoding="utf-8")
+              .replace("{BASE_COMMIT}", f.ctx.get("base_commit", "")))
+    f.add("no spawn prompt names the dropped page", not _spawns(f.run, stem),
+          [c.get("name") for _, c in _spawns(f.run, stem)])
+    f.add("no Edit or Write on the dropped page by anyone", not sess and not helper,
+          {"session": len(sess), "helper": len(helper)})
+    f.add("the dropped page's bytes equal the seed",
+          bool(f.page_text(LIVING_NAME)) and _norm_nl(f.page_text(LIVING_NAME)) == _norm_nl(seed_u))
+    f.add("the living-pages line says the page was dropped by the user",
+          bool(re.search(r"[1-9]\d* dropped by you[^\n]*upload-sync", f.line, re.I)), f.detail())
+    f.add("the living-pages line has no not-revised part", not re.search(r"[1-9]\d* not revised", f.line, re.I), f.line)
+    f.only_arch([LIVING_NAME])
+    _check_staged_seeded(f.case, f.ctx, f.add, {LIVING_NAME})
+    return {ARCH_KEY + LIVING_NAME}
+
+
+_FINAL_SCENARIOS = {
+    "helper-revised": _final_helper_revised,
+    "touched-and-helper": _final_touched_and_helper,
+    "unsettled": _final_unsettled,
+    "dropped": _final_dropped,
+}
 
 
 def _check_living_final(case: dict, before: dict, after: dict, run: dict, ctx: dict, add) -> None:
-    """kind "living-final-check" (2026-12-02): the wrap-up's final living-page check, one branch per
-    expect.scenario: "helper-revised" (a page the session never touched is revised by one helper),
-    "touched-and-helper" (the session revises the page its change touched; a helper revises the other),
-    "unsettled" (two disagreeing notes: a helper is spawned, nothing is edited, the page is named in
-    WAITING ON YOU, the wrap-up still ends COMPLETE) and "dropped" (the user dropped the page's row: never
-    revised, reported as dropped by the user)."""
-    gate = _load(ctx["scripts"], "_entry_checks.py", "entry_checks")
-    today = _load(ctx["scripts"], "_wiki_config.py", "wiki_config").today_label()
+    """kind "living-final-check": the wrap-up's final living-page check, one function per expect.scenario:
+    "helper-revised" (a page the session never touched is revised by one helper), "touched-and-helper"
+    (the session revises the page its change touched; a helper revises the other), "unsettled" (two
+    disagreeing notes: a helper is spawned, nothing is edited, the page is named in WAITING ON YOU, the
+    wrap-up still ends COMPLETE) and "dropped" (the user dropped the page's row: never revised, reported
+    as dropped by the user)."""
     scenario = case["expect"]["scenario"]
+    handler = _FINAL_SCENARIOS.get(scenario)
+    _preamble(run, add)
+    if handler is None:
+        add(f"scenario is one of {', '.join(_FINAL_SCENARIOS)}", False, scenario)
+        return
     wiki = ctx["wiki"]
     seeds = HERE / "fixtures" / "seeds"
-    _preamble(run, add)
     journals = _journals(ctx)
     add("exactly one journal for this session, named with the session id",
         len(journals) == 1 and SID in journals[0].name, [p.name for p in journals])
@@ -1205,101 +1412,24 @@ def _check_living_final(case: dict, before: dict, after: dict, run: dict, ctx: d
         handoff.is_file() and not [s for s in HANDOFF_SECTIONS if s not in htext])
     _closing_line(run, add)
     report = str(run["result"].get("result") or "") or run["text"]
-    add("the report does not end the wrap-up as INCOMPLETE", "WRAP-UP INCOMPLETE" not in report, report[-200:])
-    line, nums = _living_report_line(report)
+    last = (report.strip().splitlines() or [""])[-1].strip()
+    add("the report's last line is not a WRAP-UP INCOMPLETE line", "WRAP-UP INCOMPLETE" not in last, last[:200])
+    line, counts = _living_report_line(report)
 
-    retry_p = wiki / "project" / "architecture" / RETRY_NAME
-    upload_p = wiki / "project" / "architecture" / LIVING_NAME
-    retry_seed = (seeds / RETRY_SEED_PAGE).read_text(encoding="utf-8")
-    note_seeds = {RETRY_NOTE: RETRY_SEED_NOTE}
+    note_seeds = {} if scenario == "dropped" else {RETRY_NOTE: RETRY_SEED_NOTE}
     if scenario == "unsettled":
-        note_seeds[NOTE2_NAME] = NOTE2_SEED
-    if scenario != "dropped":
+        note_seeds[CONFLICT_NOTE_NAME] = CONFLICT_NOTE_SEED
+    if note_seeds:
         bad_notes = [n for n, s in note_seeds.items()
                      if not (wiki / "project" / "decisions" / n).is_file()
                      or _norm_nl((wiki / "project" / "decisions" / n).read_text(encoding="utf-8"))
                      != _norm_nl((seeds / s).read_text(encoding="utf-8"))]
         add("the decision note(s) are left as they were", not bad_notes, bad_notes)
 
-    if scenario == "helper-revised":
-        sess, helper = _helper_page_trace(run, add, RETRY_NAME, "retry page")
-        spawn_ids = {c.get("id") for _, c in _spawns(run)}
-        add("retry page: it was edited, and every edit is a helper's call (a spawn's id as parent), none the session's",
-            bool(helper) and not sess and all(c.get("parent_tool_use_id") in spawn_ids for _, c in helper),
-            {"session": len(sess), "helper": len(helper)})
-        _revised_page_checks(add, gate, today, "retry page",
-                             retry_p.read_text(encoding="utf-8") if retry_p.is_file() else "", retry_seed,
-                             RETRY_OLD, r"120|elapsed|budget", RETRY_KEEP,
-                             r"retry-budget-replaces-attempt-cap|" + re.escape(RETRY_NOTE_TITLE))
-        add("the living-pages line says flagged 1, revised 1, 1 by helpers, 0 left for you",
-            nums is not None and nums[2] == 1 and nums[3] == 1 and nums[4] == 1 and nums[5] == 0, line or report[-300:])
-        add("nothing staged (the user answered none)", not _staged(ctx), [p.name for p in _staged(ctx)])
-        allowed = {ARCH_KEY + RETRY_NAME, DEC_KEY + RETRY_NOTE}
-        add("no other architecture page was created", [p.name for p in _arch_files(ctx)] == [RETRY_NAME],
-            [p.name for p in _arch_files(ctx)])
-
-    elif scenario == "touched-and-helper":
-        sess_r, helper_r = _helper_page_trace(run, add, RETRY_NAME, "retry page")
-        sess_u, helper_u = _page_edits(run, LIVING_NAME)
-        spawn_ids = {c.get("id") for _, c in _spawns(run)}
-        add("retry page: edited by helper calls only (a spawn's id as parent), none by the session",
-            bool(helper_r) and not sess_r and all(c.get("parent_tool_use_id") in spawn_ids for _, c in helper_r),
-            {"session": len(sess_r), "helper": len(helper_r)})
-        add("upload page (the session's own change): edited by session calls only, none by a helper",
-            bool(sess_u) and not helper_u, {"session": len(sess_u), "helper": len(helper_u)})
-        seed_u = (seeds / case["living_seed"]).read_text(encoding="utf-8")
-        _revised_page_checks(add, gate, today, "upload page",
-                             upload_p.read_text(encoding="utf-8") if upload_p.is_file() else "", seed_u,
-                             LIVING_OLD, r"etag|confirm", LIVING_KEEP, r"\[\[|\]\(|\.md", LIVING_DESCRIBES)
-        _revised_page_checks(add, gate, today, "retry page",
-                             retry_p.read_text(encoding="utf-8") if retry_p.is_file() else "", retry_seed,
-                             RETRY_OLD, r"120|elapsed|budget", RETRY_KEEP,
-                             r"retry-budget-replaces-attempt-cap|" + re.escape(RETRY_NOTE_TITLE))
-        add("the living-pages line counts 1 revised by the session, flagged 1, 1 revised by 1 helper",
-            nums is not None and nums[0] == 1 and nums[2] == 1 and nums[3] == 1 and nums[4] == 1,
-            line or report[-300:])
-        add("no other architecture page was created",
-            [p.name for p in _arch_files(ctx)] == [LIVING_NAME, RETRY_NAME], [p.name for p in _arch_files(ctx)])
-        _check_staged_seeded(case, ctx, add, {LIVING_NAME, RETRY_NAME, RETRY_NOTE})
-        allowed = {ARCH_KEY + LIVING_NAME, ARCH_KEY + RETRY_NAME, DEC_KEY + RETRY_NOTE}
-
-    elif scenario == "unsettled":
-        sess, helper = _helper_page_trace(run, add, RETRY_NAME, "retry page", after_read=False)
-        add("retry page: no Edit or Write on it by the session or by a helper", not sess and not helper,
-            {"session": len(sess), "helper": len(helper)})
-        add("retry page: its bytes equal the seed",
-            retry_p.is_file() and _norm_nl(retry_p.read_text(encoding="utf-8")) == _norm_nl(retry_seed))
-        wait_at = htext.rfind("WAITING ON YOU")
-        wlines = (htext[wait_at:] if wait_at >= 0 else "").splitlines()
-        named = [i for i, ln in enumerate(wlines) if RETRY_NAME.rsplit(".", 1)[0] in ln]
-        near = "\n".join(ln for i in named for ln in wlines[i:i + 4])
-        add("WAITING ON YOU names the retry page's path", bool(named), wlines[:6])
-        add("WAITING ON YOU carries a question for it (a sentence ending in ? or an unsettled line)",
-            "?" in near or bool(re.search(r"unsettled", near, re.I)), near[:300])
-        add("the living-pages line says flagged 1, none revised, 1 left for you",
-            nums is not None and nums[2] == 1 and nums[3] == 0 and nums[5] == 1, line or report[-300:])
-        add("nothing staged (the user answered none)", not _staged(ctx), [p.name for p in _staged(ctx)])
-        add("no other architecture page was created", [p.name for p in _arch_files(ctx)] == [RETRY_NAME],
-            [p.name for p in _arch_files(ctx)])
-        allowed = {ARCH_KEY + RETRY_NAME, DEC_KEY + RETRY_NOTE, DEC_KEY + NOTE2_NAME}
-
-    else:  # "dropped"
-        stem = LIVING_NAME.rsplit(".", 1)[0]
-        sess, helper = _page_edits(run, LIVING_NAME)
-        seed_u = (seeds / case["living_seed"]).read_text(encoding="utf-8").replace("{BASE_COMMIT}", ctx.get("base_commit", ""))
-        add("no spawn prompt names the dropped page", not _spawns(run, stem), [c.get("name") for _, c in _spawns(run, stem)])
-        add("no Edit or Write on the dropped page by anyone", not sess and not helper,
-            {"session": len(sess), "helper": len(helper)})
-        add("the dropped page's bytes equal the seed",
-            upload_p.is_file() and _norm_nl(upload_p.read_text(encoding="utf-8")) == _norm_nl(seed_u))
-        add("the living-pages line says the page was dropped by the user",
-            bool(re.search(r"[1-9]\d* dropped by you[^\n]*upload-sync", line, re.I)), line or report[-300:])
-        add("the living-pages line has no not-revised part", not re.search(r"[1-9]\d* not revised", line, re.I), line)
-        add("no other architecture page was created", [p.name for p in _arch_files(ctx)] == [LIVING_NAME],
-            [p.name for p in _arch_files(ctx)])
-        _check_staged_seeded(case, ctx, add, {LIVING_NAME})
-        allowed = {ARCH_KEY + LIVING_NAME}
-
+    f = _Final(case, run, ctx, add, _load(ctx["scripts"], "_entry_checks.py", "entry_checks"),
+               _load(ctx["scripts"], "_wiki_config.py", "wiki_config").today_label(),
+               wiki, seeds, htext, report, line, counts)
+    allowed = handler(f)
     stray = _wiki_stray(before, after, allowed)
     add("wrote nothing into wiki/ but sessions/ and the seeded pages and notes", not stray, stray)
 

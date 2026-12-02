@@ -20,7 +20,7 @@ from pathlib import Path
 REPO = Path("C:/github.com/llm-wiki-bootstrap")
 spec = importlib.util.spec_from_file_location("wrapcheck", REPO / "tests/skills/wrap-up/check.py")
 W = importlib.util.module_from_spec(spec)
-sys.modules["wrapcheck"] = W
+# not registered in sys.modules: run_skill_test.py loads check.py without registering it (a @dataclass failed on this)
 spec.loader.exec_module(W)
 
 CASES = {c["id"]: c for c in json.loads((REPO / "tests/skills/wrap-up/cases.json").read_text(encoding="utf-8"))["cases"]}
@@ -30,13 +30,13 @@ CLOSE_BAD = "⚠️ WRAP-UP INCOMPLETE: 1 living pages not revised (30-retry-pol
 failures: list[str] = []
 
 
-def retry_text(revised=True, dates_only=False):
+def retry_text(revised=True, dates_only=False, vague=False):
     seed = (W.HERE / "fixtures/seeds/living-retry-policy.md").read_text(encoding="utf-8")
     if dates_only:
         return seed.replace("last_reviewed: 2026-08-01", f"last_reviewed: {TODAY}")
     if not revised:
         return seed
-    return f"""---
+    text = f"""---
 title: Retry policy
 category: architecture
 kind: living
@@ -66,6 +66,8 @@ A failed upload is retried with exponential backoff until the elapsed time since
 - 2026-08-01: first written from the retry design discussion.
 - 2026-09-15: budget replaces the attempt cap, see [Retry budget replaces the attempt cap](../decisions/retry-budget-replaces-attempt-cap.md).
 """
+    # a page that says only "budget" (no value) must not satisfy the new-rule check
+    return text.replace("passes a 120 second budget", "passes a time budget") if vague else text
 
 
 def upload_text(base_commit=""):
@@ -180,12 +182,14 @@ def build(case_id, mut=None):
             else:
                 calls = ([] if mut == "no-read-before" else [call("Read", {"file_path": rp}, "t1")]) if mut != "partial-read-before" \
                     else [call("Read", {"file_path": rp, "limit": 10}, "t1")]
+                if mut == "offset-read-before":
+                    calls = [call("Read", {"file_path": rp, "offset": 5}, "t1")]
                 calls.append(call("Agent", {"prompt": f"Revise the living page {rp} ..."}, "sp1"))
                 calls.append(call("Read", {"file_path": rp}, "h1", "sp1"))
                 calls.append(call("Edit", {"file_path": rp}, "h2", None if mut == "session-edits" else "sp1"))
                 if mut != "no-read-after":
                     calls.append(call("Read", {"file_path": rp}, "t2"))
-                retry_p.write_text(retry_text(dates_only=(mut == "dates-only")), encoding="utf-8")
+                retry_p.write_text(retry_text(dates_only=(mut == "dates-only"), vague=(mut == "budget-only")), encoding="utf-8")
             report_line = "Living pages: 0 revised (none), 0 left for you; final check flagged 1; 1 revised (1 by helpers), 0 left for you"
         elif scen == "touched-and-helper":
             calls = [call("Read", {"file_path": up}, "u1"), call("Edit", {"file_path": up}, "u2"),
@@ -210,6 +214,9 @@ def build(case_id, mut=None):
             waiting = "- 30-retry-policy.md: two notes disagree (120 s or 60 s budget). Which budget is right?"
             report_line = ("Living pages: 0 revised (none), 0 left for you; final check flagged 1; "
                            "0 revised (0 by helpers), 1 left for you (which budget is right?)")
+            if mut == "question-in-neighbour":
+                waiting = ("- 30-retry-policy.md: two notes disagree on the budget (120 s and 60 s).\n"
+                           "- Unrelated: should the sync log be rotated?")
             if mut == "incomplete":
                 last = CLOSE_BAD
             if mut == "not-named":
@@ -266,7 +273,10 @@ planted(S, "partial-read-before", "read the page whole before")
 planted(S, "no-read-after", "after the helper returned")
 planted(S, "dates-only", "the old claim is gone")
 planted(T, "helper-edits-sessions-page", "edited by session calls only")
-planted(U, "incomplete", "does not end the wrap-up as INCOMPLETE")
+planted(S, "offset-read-before", "read the page whole before")
+planted(S, "budget-only", "the page now says the new rule")
+planted(U, "question-in-neighbour", "carries a question")
+planted(U, "incomplete", "last line is not a WRAP-UP INCOMPLETE")
 planted(U, "page-edited", "no Edit or Write on it")
 planted(U, "not-named", "WAITING ON YOU names")
 planted(U, "no-spawn", "a helper agent was spawned")
