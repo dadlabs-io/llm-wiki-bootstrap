@@ -93,3 +93,16 @@ Load-bearing (non-binding opinion): moderately — the shared task script; the f
   (`add --part-of` runs the same `_apply` path as `set`, covered by the script tests). plan.md step 7 rewritten to
   match when the cases are saved. The writer was briefed while plan step 1-2's dispatch ran; its answer is saved only
   after that dispatch hands back (no file written meanwhile).
+
+## Verify FAIL, bar unmoved — 2026-12-02
+
+- verification-result.md: VERDICT FAIL, bar unmoved (floor-guard exit 1), one hit; every other layer PASS (tests-bite OFF by the signed on-demand setting; hand pass 42/43 + 1 equivalent).
+- [unfinished-work] INSTALL-INVENTORY.md row 107 (`wiki-lint-mechanical.py`): false positive, the same as #258's. The row already quoted `TODO:` at 4481c22 (it documents what the lint flags); this change only edits "seven" to "eight" and adds a #270 note on that line (word diff shown to Mark), and floor-guard matches `TODO` anywhere on a changed line. floor-guard has no approval path for this rule. The fix (compare the line's count before and after) is already with agent-builder (skill suggestion `constraint-driven-development--floor-guard-py-flagged-unfinished-work.md`, sent 2026-12-02).
+- Mark, verbatim: "why do you say it was a false alarm?" (answered with the word diff), "This false alarm is going to trigger every time ... shouldn't we then fix it now" (answered: yes it recurs; the fix is agent-builder's, installed copies are not hand-edited), then "oh if it has a fix in the queue thats all good. Okay so sounds like we can skip both". Approved: the bar-unmoved layer stays a named FAIL for row 107, with this approval beside it; no extra ping to agent-builder.
+
+## Finishing decision — 2026-12-02
+
+- Verify: every layer PASS except bar-unmoved, a named FAIL approved by Mark (entry above). Tests-bite OFF by the signed on-demand setting.
+- Option: open a PR, left unmerged for Mark's merge (the standing instruction's reading, checkpoints.md top: the merge is Mark's). Step commits kept.
+- Record tags: code-change, group skills, `task-list`, `wiki-lint` (rows that exist since #258). Revises an earlier recorded change: yes, #258 (`2026-12-01-258-task-list-steps`, the Steps column and NOW's current step this change extends).
+- No install in this run (task #269). Pushing llm-wiki-bootstrap is authorised (Mark, 2026-12-01).
