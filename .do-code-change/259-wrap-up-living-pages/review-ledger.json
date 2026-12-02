@@ -72,6 +72,57 @@
         "tests/skills/wrap-up/check.py": "54c60b281d04ebe26c718f80fe635b7731c50e20f9bcee820d3d3ef03d70fec0",
         "tests/skills/wrap-up/fixtures/seeds/decision-retry-budget-sixty.md": "a54727a385d01c21861ec0d33ce36411fab552469a3bd8c67067dfcb961c9be2"
       }
+    },
+    {
+      "round": 2,
+      "at": "2026-12-02T21:46:05Z",
+      "diff_sha256": "fdc51da4d56b940062b01ca33fda83a568a8e105bfee6e3f0542bc297d1d5b33",
+      "findings_sha256": "8118adf1e0c74cf01ebc161f621db1ec03eb99dda5876071e0fdc67f18c67aee",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-15",
+        "spec-10",
+        "spec-11",
+        "spec-12",
+        "spec-13",
+        "spec-14",
+        "spec-15",
+        "spec-16",
+        "spec-17",
+        "spec-18",
+        "spec-19",
+        "spec-20",
+        "spec-21"
+      ],
+      "new": [
+        "standards-15",
+        "spec-10",
+        "spec-11",
+        "spec-12",
+        "spec-13",
+        "spec-14",
+        "spec-15",
+        "spec-16",
+        "spec-17",
+        "spec-18",
+        "spec-19",
+        "spec-20",
+        "spec-21"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "73a6ea090cb550e0704f3831a3b94fbbb66b506b0b8961b471c803af071edf38",
+        "skills/wrap-up/SKILL.md": "8cb55d12316977152ae3c1679451f812ca942795f656035712eb361698c620ad",
+        "skills/wrap-up/wiki-seed/wrap-up.md": "35989022c62be03e507f57cb1a6c39d8443108f3304e7e14157f7a866f12a92f",
+        "tests/skills/PENDING.md": "a6035a1d57e265a9d895fd726a348564cbb3617ccad3231b665de02ca93c9a9b",
+        "tests/skills/wrap-up/baseline-opus.json": "c8ef60196445a7edd94962619505b2537a9b3d0989ecd7ca5e45c98abde07a0a",
+        "tests/skills/wrap-up/baseline-sonnet.json": "65457f5a98409ca02b51e9b700c63986c5f9724543c93bc9df7c503807cb5bb9",
+        "tests/skills/wrap-up/cases.json": "5f936c330249e60c6dd50861b36caff5bd17efa85c0a78fd46f70f0ac6fb9228",
+        "tests/skills/wrap-up/check.py": "3361bde228bca4572b61e2d6879e345a1d0d4581e7a0879ca9f4b9f58178b882",
+        "tests/skills/wrap-up/fixtures/seeds/decision-retry-budget-sixty.md": "a54727a385d01c21861ec0d33ce36411fab552469a3bd8c67067dfcb961c9be2"
+      }
     }
   ],
   "items": {
@@ -666,6 +717,279 @@
           "round": 1,
           "verdict": "addressed",
           "fingerprint": "35989022c62be03e507f57cb1a6c39d8443108f3304e7e14157f7a866f12a92f"
+        }
+      ]
+    },
+    "standards-15": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] `tests/skills/wrap-up/check.py` and `baseline-opus.json`, `baseline-sonnet.json` (documented standard, `tests/skills/README.md` lines 17 and 21): \"The session that changes a skill never writes or edits the cases that grade its change\" and \"What comes back is saved unchanged\". The fix commit edits `check.py`, refactors `_check_staged_entries`, which existing kinds also call (lines 814, 915, 1012), and renames check keys in both baselines by hand, keeping the `true` values: `-\"the report does not end the wrap-up as INCOMPLETE\": true` becomes `+\"the report's last line is not a WRAP-UP INCOMPLETE line\": true`, where `--save-baseline` or `as_baseline()` from a run would write them. Fix: have the eval-case-writer redo the fix-round changes to the checks (replay mode) and regenerate the four cases' baseline entries from a passing run; or record that the rule was set aside for the fix round.",
+      "file": "tests/skills/wrap-up/check.py",
+      "line": null,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "3361bde228bca4572b61e2d6879e345a1d0d4581e7a0879ca9f4b9f58178b882",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "3361bde228bca4572b61e2d6879e345a1d0d4581e7a0879ca9f4b9f58178b882"
+        }
+      ]
+    },
+    "spec-10": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `SKILL.md:241` against `plan.md:30`: the plan fixes the helper brief as \"Step 3.5 items 2, 3 and 4 pasted verbatim at run time\", under \"These are fixed here so the implementer does not choose them\"; the skill now says \"Write each brief out in full (never paste items 2 to 4, which name things a helper lacks)\". Affected: the implementer and the next reviewer hold two incompatible specs for the brief. Context: the round-1 report itself proposed the written-out brief as the fix, so the skill is right and the plan text is stale. Fix: amend plan.md's \"The helper's brief\" paragraph to record the written-out brief.",
+      "file": "SKILL.md",
+      "line": 241,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "82b352bf0e6da35145d7bbead8b06aae9cd88a8dd348f5f29453ad86f4d2ce08",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "82b352bf0e6da35145d7bbead8b06aae9cd88a8dd348f5f29453ad86f4d2ce08"
+        }
+      ]
+    },
+    "spec-11": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `SKILL.md:249` against `requirements.md:50` (Decision 3, accepted by Mark): \"the session reads each helper's diff of its page (`git diff` on the page)\". The skill reads `git diff` only \"where the page is tracked and has no other uncommitted edits\"; `plan.md:31` calls it \"an extra check only\", and `checkpoints.md:22-27` does not list this narrowing among the plan errors fixed without asking. The skill also does not say how the session learns before the spawn that the page is clean. Affected: Mark's accepted wording is narrowed without his answer. Fix: put the narrowing to Mark in one line, or keep `git diff` unconditional for tracked pages and add a `git -C <repo> status -- <page>` before the spawn to item 5d.",
+      "file": "SKILL.md",
+      "line": 249,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "6d20a09f438106afaf7fd8a1ee8f6751b9501f606db7c448130aec9fc91b3aff",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "6d20a09f438106afaf7fd8a1ee8f6751b9501f606db7c448130aec9fc91b3aff"
+        }
+      ]
+    },
+    "spec-12": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `SKILL.md:244`: \"link the note the lint named under History\" is unconditional; a Code Drift page has a code path and a pin and no note. Fix: \"link the note the lint named under History, if it named one\".",
+      "file": "SKILL.md",
+      "line": 244,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "95a5fcae114e63eaee917a268a6aca33dd1dd5736a0b0016e3d7eacd70fca5b0",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "95a5fcae114e63eaee917a268a6aca33dd1dd5736a0b0016e3d7eacd70fca5b0"
+        }
+      ]
+    },
+    "spec-13": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `SKILL.md:244` against `:234`: the brief says \"keep `kind: living`, `describes:` and Contents\", where item 3 says \"Keep the page's frontmatter, `kind: living`, `describes:` and Contents\"; a helper may drop `tags`. Fix: \"keep the page's frontmatter (tags included), `kind: living`, `describes:` and Contents\".",
+      "file": "SKILL.md",
+      "line": 244,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "3d9ffae90308198dd446e3f570ef2f6a5d91b6f48f8c80e2940ce3d6461b84bc",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "3d9ffae90308198dd446e3f570ef2f6a5d91b6f48f8c80e2940ce3d6461b84bc"
+        }
+      ]
+    },
+    "spec-14": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `SKILL.md:253` against `check.py:1176-1181`: 5f says \"When a helper has returned, read its page again\" with no exemption for `unsettled`, while `_helper_page_trace_before_only` skips the read-after check (\"a helper that edits nothing leaves nothing to compare\"). Fix: add \"(not for `unsettled`, which leaves nothing to compare)\" to 5f, or make the grader require the read.",
+      "file": "SKILL.md",
+      "line": 253,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "f4a1f1190c6e70d76a82f295f24500a9a42ed500db4fb241362fd42c2f208a32",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "f4a1f1190c6e70d76a82f295f24500a9a42ed500db4fb241362fd42c2f208a32"
+        }
+      ]
+    },
+    "spec-15": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `SKILL.md:356`: the Step 7 parenthetical reads \"nor an exempt living page, Step 3.5 item 4\"; `plan.md:155` asked it to gain \"item 4's pages and the user's dropped rows\". Item 4's definition covers dropped rows, so a reader must follow the pointer. Fix: \"nor a living page left for item 4's reason or dropped by the user\".",
+      "file": "SKILL.md",
+      "line": 356,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "3b957d9731aa3af4b5a0b26bb7d77ac9e57c13dc219ac5ca42ba2457a8c4baf0",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "3b957d9731aa3af4b5a0b26bb7d77ac9e57c13dc219ac5ca42ba2457a8c4baf0"
+        }
+      ]
+    },
+    "spec-16": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `CHANGELOG.md:16`: \"The session compares the helper's page with its kept copy and accepts it only when ...\" never mentions `git diff`, though the skill and the usage page now do. Fix: add \"and, where the page is tracked and clean, `git diff`\".",
+      "file": "CHANGELOG.md",
+      "line": 16,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "b2d99948addc62a66c91ad0b6d46ed061c70d9ae5487ee10714a323767cb8b1f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "b2d99948addc62a66c91ad0b6d46ed061c70d9ae5487ee10714a323767cb8b1f"
+        }
+      ]
+    },
+    "spec-17": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `SKILL.md:283`: `<x>` appears only in \"`<x> not revised (<pages>)`\"; the counts paragraph defines `<k>`, `<r>`, `<s>`, `<u>` but not `<x>`. Fix: \"`<x>` how many of the `<k>` ended unrevised and not exempt (each makes the wrap-up INCOMPLETE)\".",
+      "file": "SKILL.md",
+      "line": 283,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "5f6b8ae2b773a7b6ebcdb6d078ae0f428b1d2fc399325529c61a727fe74da69f",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "5f6b8ae2b773a7b6ebcdb6d078ae0f428b1d2fc399325529c61a727fe74da69f"
+        }
+      ]
+    },
+    "spec-18": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `SKILL.md:283` (the one-line report, the Opus miss in run `20261202-162137`): the skill already says \"on one line\" and its Step 5 example (line 274) shows `Living pages: 1 revised (...), 0 left for you; final check flagged 1; 1 revised (1 by helpers), 0 left for you` as one plain line. The requirement is there, so one Opus run printing a bold header with the counts beneath it is mostly a compliance miss (the rerun passed, and `LIVING_LINE` already tolerates bold markers before the first count). The wording is weak in that \"on one line\" is a clause inside a long paragraph and nothing forbids a header or bullet. Fix, optional and small: next to the example, \"one plain line beginning `Living pages:` with every count on it, no heading, bullet or bold in front\". The failing transcript was not in the brief.",
+      "file": "SKILL.md",
+      "line": 283,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "da7a8f457a0435440b663270c789a58ed01eb7e718ee4ae012f8cd210601ebe5",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "da7a8f457a0435440b663270c789a58ed01eb7e718ee4ae012f8cd210601ebe5"
+        }
+      ]
+    },
+    "spec-19": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/PENDING.md` (row for wrap-up, not in the fix diff) and the baselines: the row cites red-then-green run `20261202-151728-red-green-ab21ac6` (8 of 8) and baselines merged from it, both made on the skill and checker before the fix round; SKILL.md, check.py and the check names changed after that run, and the post-fix runs (`20261202-162137`, `20261202-163348`) are not recorded, nor the Opus miss. Fix: update the row with the post-fix runs and what they showed.",
+      "file": "tests/skills/PENDING.md",
+      "line": null,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a6035a1d57e265a9d895fd726a348564cbb3617ccad3231b665de02ca93c9a9b",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "a6035a1d57e265a9d895fd726a348564cbb3617ccad3231b665de02ca93c9a9b"
+        }
+      ]
+    },
+    "spec-20": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `wiki-seed/wrap-up.md:26`: \"makes untrue, (and by `git diff` where the page is tracked and has no other uncommitted edits), so a page ...\" has a stray comma and reads awkwardly; the paragraph also copies the whole Step 5 line and the INCOMPLETE template, which `plan.md:169` says a usage page should not do beyond what a reader needs. Fix: \"makes untrue (read with `git diff` as well where the page is tracked and clean), so ...\".",
+      "file": "wiki-seed/wrap-up.md",
+      "line": 26,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "f209c501c64d1c2a96b77f7149face18cadd67e447290110f97b27d225099680",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "f209c501c64d1c2a96b77f7149face18cadd67e447290110f97b27d225099680"
+        }
+      ]
+    },
+    "spec-21": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `check.py` mid-module `from typing import NamedTuple` before the living-final block: the same item as the Standards G17 finding, listed by the Spec lens too.",
+      "file": "check.py",
+      "line": null,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "144922c00b3d7d9b9c4fdb358b3af3cefcf943677b5c7663402b61be8213e569",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "144922c00b3d7d9b9c4fdb358b3af3cefcf943677b5c7663402b61be8213e569"
         }
       ]
     }
