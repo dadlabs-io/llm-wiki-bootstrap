@@ -1178,7 +1178,7 @@ with tempfile.TemporaryDirectory() as tmp_steps:
     for i, fn in enumerate(STEPS_TESTS):
         try:
             fn(Path(tmp_steps) / f"t{i}")
-        except Exception as e:  # noqa: BLE001 - a raising test is one FAIL line, not a crashed script
+        except Exception as e:  # a raising test is one FAIL line, not a crashed script
             check(f"{fn.__name__}: raised {e!r}", False)
 
 failed = [n for ok, n in results if not ok]

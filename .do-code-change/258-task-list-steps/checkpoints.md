@@ -47,3 +47,9 @@ Load-bearing (non-binding opinion): moderately — the shared task script; the f
 - standards-1 (eval checker still six rules): plan.md had left `_card_rules` and its "the six rules hold" row on purpose (baseline churn). Ruling, told to Mark in the terminal before the fix round: fix it — rule 7 added to the eval checker, the row renamed "the seven rules hold" in check.py and both baselines (a name change, no paid rerun). This reverses the plan's out-of-scope line; plan.md is rewritten to match.
 - spec-4 (four cases, three kinds, not the plan's three cases / one kind): ruling, accepted — the orchestrator asked the case-writer for four cases (tick, tick with a note, add, show), and its format needs one kind per check; plan.md step 8 rewritten to match.
 - Fix round 1 also takes the suggestions standards-2, -3, -4 and spec-1, -2, -3. The nits stay open (non-blocking).
+
+## Verify FAIL, bar unmoved — 2026-12-02
+
+- verification-result.md: VERDICT FAIL, bar unmoved (floor-guard exit 1), two hits; every other layer PASS (tests-bite OFF by the signed on-demand setting).
+- [silenced-checker] `# noqa: BLE001` on the new test driver's `except Exception` (tests/scripts/test_task_cards.py:1181): fixed by the orchestrator (no linter is configured in this repo, the marker silenced nothing; the reason kept as a plain comment); test_task_cards.py 264/264 after.
+- [unfinished-work] INSTALL-INVENTORY.md row 107 (`wiki-lint-mechanical.py`): false positive. The row already quoted `TODO:` at b173e0f (it documents what the lint flags); the change only edits "six" to "seven" on that line, and floor-guard matches `TODO` anywhere on a changed line. A rewording that keeps the word still matches; the original wording is kept. Skill suggestion filed (constraint-driven-development). Put to Mark as a named exception.
