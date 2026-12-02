@@ -35,3 +35,15 @@ Load-bearing (non-binding opinion): moderately — the shared task script every 
 
 Size: full — four criteria fail (schema change: a new field and rule 8; outside users: lint, hook, eval checker, pane; a new refusal on existing commands; open Decisions). Decided by the run (Mark's instruction; #258 was full on the same grounds and he said "full yes").
 Branch: features/270-task-card-parts — decided by the run (as #258, which Mark took onto a features branch).
+
+## Plan confirmation, round 1 — 2026-12-02
+
+Red-team round 1 (`plan-red-team.md`): four plan errors (eval check code and rule 8 oracle authored by the
+writer; `_card_head` must not use `_cell`; the parts index lifetime; SKILL.md line 19 and check.py:153) go back to
+the planner without a question. Choices, decided by the run under Mark's 2026-12-02 instruction (in morning-review.md):
+- Install deferral vs the CLAUDE.md refresh procedure: keep the deferral (Mark's own call: #269 deploys the
+  improver-pass cards together).
+- Step 7 `Trivial stakes: yes`: kept (docs only; the behaviour is proved by step 8's red-then-green).
+- `--part-of` value not stripped (unlike `--priority`): kept, digits only, refused loudly.
+- A >4300-digit `--part-of` raising ValueError: not handled (Mark's flag-loudly rule; it fails loudly already).
+Next: planner revises plan.md in place, red-team round 2.
