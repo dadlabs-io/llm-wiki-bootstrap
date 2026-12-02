@@ -25,3 +25,9 @@ Red-team round 1 put to Mark in the terminal, one at a time, background first. P
 Next: the planner revises plan.md in place (plan errors K4-K6, answers K1, K2, K3, K7), then a red-team of the revision.
 
 Load-bearing (non-binding opinion): moderately — K1 and K3 decide which cards the commands work on and whether the tests can catch a regression.
+
+## Plan confirmation, final — 2026-12-01
+
+Red-team rounds 2 and 3 found only plan errors (applied by the planner; plan-red-team-2.md, plan-red-team-3.md). Mark asked whether any review comments were outstanding: answered none (every round-1 to round-3 finding applied or decided). Step 7 Trivial stakes: yes (docs only) shown with the plan. Asked: start coding (my pick) or another red-team. Answer verbatim: "start codinog yes"
+
+Load-bearing (non-binding opinion): moderately — the shared task script; the format is unchanged.
