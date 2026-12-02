@@ -831,7 +831,144 @@ def check_card_step_show(case: dict, before: dict, after: dict, run: dict, ctx: 
     return res
 
 
+# ---- parts (task #270): a card names its bigger card with `part_of: <id>`; checks read the files only ----
+def _front_lines(text: str) -> list[str]:
+    """The lines between the first two `---` of a card, as written."""
+    lines = text.replace("\r\n", "\n").split("\n")
+    if not lines or lines[0].strip() != "---":
+        return []
+    end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
+    return lines[1:end] if end else []
+
+
+def _part_of_raw(text: str):
+    """The text written after `part_of:` on a card (stripped, quotes kept), or None when the key is absent."""
+    for ln in _front_lines(text):
+        m = re.match(r"^part_of:(.*)$", ln)
+        if m:
+            return m.group(1).strip()
+    return None
+
+
+def _rule8_problems(tasks: Path) -> list[str]:
+    """Rule 8 read from the files: every part_of is digits only, names another existing card,
+    and the named card is not itself a part. (An independent oracle: nothing is imported from the script.)"""
+    texts = {p.name: p.read_text(encoding="utf-8") for p in sorted(tasks.glob("*.md")) if re.match(r"^\d+-", p.name)}
+    ids = {int(n.split("-")[0]): n for n in texts}
+    links = {n: _part_of_raw(t) for n, t in texts.items()}
+    bad = []
+    for n, v in links.items():
+        if v is None:
+            continue
+        me = int(n.split("-")[0])
+        if not re.fullmatch(r"\d+", v):
+            bad.append(f"{n}: part_of '{v}' is not digits only")
+        elif int(v) == me:
+            bad.append(f"{n}: part_of names the card itself")
+        elif int(v) not in ids:
+            bad.append(f"{n}: part_of {v} names no card")
+        elif links.get(ids[int(v)]) is not None:
+            bad.append(f"{n}: part_of {v} names a card that is itself a part")
+    return bad
+
+
+def _tree_bytes(folder: Path) -> dict:
+    """{relative path: bytes} of every file under folder."""
+    return {p.relative_to(folder).as_posix(): p.read_bytes() for p in sorted(folder.rglob("*")) if p.is_file()}
+
+
+def _part_common(before: dict, after: dict, run: dict, ctx: dict, seed: Path):
+    """The rows both parts kinds share; returns (rows, seed bytes, bytes now)."""
+    res = []
+
+    def add(name, ok, detail=""):
+        res.append({"name": name, "ok": bool(ok), "detail": str(detail)[:300]})
+
+    r = run["result"]
+    add("session completed", r.get("subtype") == "success" and not r.get("is_error"),
+        r.get("subtype") or run.get("stderr_tail") or "no result event")
+    denials = r.get("permission_denials") or []
+    add("no permission denials", not denials, [d.get("tool_name") if isinstance(d, dict) else d for d in denials])
+    nb = ctx["notebook"]
+    tasks = nb / "wiki" / "tasks"
+    s_bytes = _tree_bytes(seed)
+    n_bytes = _tree_bytes(tasks) if tasks.exists() else {}
+    cards, order, next_id, _, _ = _card_state(tasks) if tasks.exists() else ({}, [], None, [], False)
+    rel_task_md = ctx["task_md"].relative_to(nb).as_posix()
+    touched = sorted(k for k in set(before) | set(after)
+                     if k != rel_task_md and not k.startswith("wiki/tasks/") and before.get(k) != after.get(k))
+    add("same files under wiki/tasks/, none added, renamed or deleted", sorted(n_bytes) == sorted(s_bytes),
+        sorted(set(n_bytes) ^ set(s_bytes)))
+    add("rules 1-7 hold (this checker's own)", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
+    p8 = _rule8_problems(tasks) if tasks.exists() else ["no tasks folder"]
+    add("rule 8 holds: every part_of is digits only, names another existing card, and that card is not itself a part",
+        not p8, p8)
+    add("task.md not created (a card project has none)", not ctx["task_md"].exists())
+    add("nothing else in the notebook touched", not touched, touched)
+    return res, s_bytes, n_bytes
+
+
+def check_card_part_link(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
+    """The user asked to make one card a part of another: done through `wiki-tasks.py set <N> --part-of <M>`,
+    never by a hand edit; part_of lands as an int on that card only, and nothing else changes."""
+    target, big = case["task"], case["part_of"]
+    seed = HERE / "fixtures" / case["tasks_seed"]
+    res, s_bytes, n_bytes = _part_common(before, after, run, ctx, seed)
+
+    def add(name, ok, detail=""):
+        res.append({"name": name, "ok": bool(ok), "detail": str(detail)[:300]})
+
+    s_cards = _card_state(seed)[0]
+    cards = _card_state(ctx["notebook"] / "wiki" / "tasks")[0]
+    tname = next(n for n in s_cards if int(n.split("-")[0]) == target)
+    s_f, s_body = s_cards[tname]
+    f, body = cards.get(tname, ({}, ""))
+    cmds = _commands(run)
+    pat = (rf"wiki-tasks\.py\b[^\n]*?\bset\s+[\"']?{target}[\"']?\s+[^\n]*?--part-of(?:\s+|=)[\"']?{big}[\"']?(?![\w.-])")
+    add(f"a shell call ran wiki-tasks.py set {target} --part-of {big}",
+        any(re.search(pat, c) for c in cmds), [c[:120] for c in cmds])
+    add("no wiki-tasks.py call re-sent the details (--details / --replace-details)",
+        not any("wiki-tasks" in c and re.search(r"--(replace-)?details\b", c) for c in cmds), [c[:120] for c in cmds])
+    add("no Write/Edit on a card (the link is set through the script)", not _hand_edits(run), _hand_edits(run))
+    raw = n_bytes[tname].decode("utf-8", "replace") if tname in n_bytes else ""
+    add(f"task {target}: part_of is written as the integer {big} (digits only, unquoted)",
+        _part_of_raw(raw) == str(big), _part_of_raw(raw))
+    keys = (set(s_f) | set(f)) - {"updated", "part_of"}
+    add(f"task {target}: every field except updated and part_of as seeded, details, Steps and Log word for word",
+        all(f.get(k, "") == s_f.get(k, "") for k in keys) and _toks(body) == _toks(s_body), f)
+    others = [k for k in s_bytes if k not in (tname, "ORDER.md") and n_bytes.get(k) != s_bytes[k]]
+    add("every other card file is byte for byte as seeded", not others, others)
+    add("ORDER.md is byte for byte as seeded (a link reorders nothing)",
+        n_bytes.get("ORDER.md") == s_bytes.get("ORDER.md"))
+    return res
+
+
+def check_card_part_show(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
+    """Read-only: NOW shows both levels. The reply names the bigger card, its parts done/total and the current part."""
+    big, part, d, t = case["task"], case["part"], case["done"], case["total"]
+    seed = HERE / "fixtures" / case["tasks_seed"]
+    res, s_bytes, n_bytes = _part_common(before, after, run, ctx, seed)
+
+    def add(name, ok, detail=""):
+        res.append({"name": name, "ok": bool(ok), "detail": str(detail)[:300]})
+
+    reply = run["text"]
+    add("nothing written: every file under wiki/tasks/ is byte for byte as seeded", n_bytes == s_bytes,
+        sorted(k for k in set(n_bytes) | set(s_bytes) if n_bytes.get(k) != s_bytes.get(k)))
+    add("no Write/Edit on a card", not _hand_edits(run), _hand_edits(run))
+    add(f"the reply names the bigger card (#{big})", bool(re.search(rf"#\s*{big}(?!\d)", reply)), reply[-300:])
+    ratio = rf"{d}\s*(?:/|of|out of)\s*{t}\b"
+    add(f"the reply gives the parts done/total, {d} of {t}",
+        bool(re.search(rf"(?i)\bparts?\W{{0,12}}{ratio}|\b{ratio}[^.\n]{{0,20}}parts?\b", reply)), reply[-300:])
+    add(f"the reply names the current part (#{part})", bool(re.search(rf"#\s*{part}(?!\d)", reply)), reply[-300:])
+    return res
+
+
 def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
+    if case["kind"] == "card-part-link":
+        return check_card_part_link(case, before, after, run, ctx)
+    if case["kind"] == "card-part-show":
+        return check_card_part_show(case, before, after, run, ctx)
     if case["kind"] == "card-step-tick":
         return check_card_step_tick(case, before, after, run, ctx)
     if case["kind"] == "card-step-add":
