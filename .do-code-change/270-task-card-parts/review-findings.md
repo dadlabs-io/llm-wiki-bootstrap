@@ -1,88 +1,58 @@
-# Review report, round 1: 270-task-card-parts
+# Review report, round 2 (focused): 270-task-card-parts
 
-Fixed point 4481c22 .. HEAD 0b2310f (merge-base 4481c22; working tree clean, no untracked files). 1,290 changed lines over 25 files, so one part per axis. No HIGH file, so the change-risk lens was not run. Both lenses were spawned as `code-reviewer-lens` with `run_in_background: false`. The harness returned launch notices anyway; I waited for each report and assembled after both arrived. Prescan was passed to the Standards lens (review ids, round/Q numbers, dates in Python comments and docstrings, width). Spec lens got plan.md (step 7 as amended: two cases), requirements.md, checkpoints.md, morning-review.md and doubt-log.md, with the instruction not to re-open recorded decisions.
+Fixed point 4481c22, HEAD 83e0871. Scope: the fix round's diff (`git diff 0b2310f..83e0871`: CHANGELOG.md +1/-1, scripts/_task_cards.py +18/-12, tests/skills/PENDING.md +1/-1, 34 changed lines, one part per axis), plus sibling sites of each addressed finding (standards-1, standards-3, spec-2, and the PENDING note for spec-3). Open findings spec-1, spec-3 (the check.py row itself), standards-2, standards-4 were not re-raised; the fix did not make them worse. Files round 1 reviewed that the fix did not move are out of the round and nothing new was raised in them. No HIGH file, so the change-risk lens was not run. Both lenses ran as `code-reviewer-lens` with `run_in_background: false` written out (the harness returned launch notices; I waited for both completion notifications). Prescan (review ids, round numbers, dates, width) was passed to the Standards lens. I ran `uv run python -B tests/scripts/test_task_cards.py`: 346/346 passed; the tree stayed clean (only the pre-existing `readonly-review.json` change).
 
 ## Standards
 
-- [suggestion] S13 Long Function / G19 Missing explanatory variable: `scripts/_task_cards.py:583-596` (inside `render`). Quote: `elif parent_of(now, cards) is not None:` then `bigger = cards[parent_of(now, cards)]`.
-  The four-branch NOW-line decision sits inline in `render`, which also builds both tables, and `parent_of(now, cards)` is called twice.
-  Fix: `bigger_id = parent_of(now, cards)` once, and move the NOW branches into `def _now_line(stack, now, cards, index) -> str`, called as `out.append(_now_line(stack, now, cards, index))`.
-- [nit] C1 plan and run labels in comments: `tests/scripts/test_task_cards.py:1361` `# --- step 2: rule 8`; `:1572` `# --- step 3: the Parts column`; `:1646` `# --- step 4: ...`; `:1762` `# --- step 5: ...`; `:1815` `# --- added after the hand mutation pass (survivors A1, A3, A4, S3)`; `:1898` the freeze-command note.
-  These point at a plan and a mutation run the repo does not carry. (The prescan skips ids, round and Q numbers and dates; "step N" and "survivors A1..." were not obviously covered, so they are listed.)
-  Fix: name each section by what it checks (`# --- rule 8: a part's bigger card`, `# --- the Parts column`, `# --- the two-level NOW line`, `# --- show <N> lists the parts`), move the survivor note to the commit message, and reword the argv note as "with test names on the command line, only those tests' lines print".
-- [nit] C1 change history in a docstring: `scripts/_task_cards.py:548`, the `_card_head` docstring ends "...as the NOW line always wrote it."
-  The clause records how the line used to read; git holds that.
-  Fix: end the docstring at "never through `_cell`)."
-- [nit] S2 Duplicated Code: `tests/skills/task-list/check.py:835-841` `_front_lines` repeats the splitter in `_card_fields` (`:110-115`).
-  `_part_of_raw` needs quotes kept, which `_card_fields` strips, so only the splitter is shared.
-  Fix: share one raw-lines helper only if the existing kind's helper may change; otherwise leave it with a one-line comment saying why. These lines were written by `eval-case-writer` and saved unchanged, so any fix goes back to that writer, not the editing session.
+No findings.
 
 Unverified:
-- Whether the new `check.py` code was written by `eval-case-writer`, as `tests/skills/README.md` requires. The diff does not show the author; PENDING.md and the run notes say it was.
-- `tests/skills/README.md` was read only at lines 15-24 and 110-114.
+- T1 / Tests section: the Standards lens did not look at the test side (outside this round's diff). The refactor is behaviour-preserving, and the existing NOW-line tests in `tests/scripts/test_task_cards.py` pass 346/346 (my run).
 
-Coverage (Standards): all 18 every-diff rules, the pasted when-touched sections and the Python rows were checked. `found`: S2 (check.py splitter), C1 (the comments above), S13/G19 (`render`). Every other row `clear`, each with its search recorded by the lens (R26: callers read for `parent_of`, `part_index`, `parts_progress`, `is_part_done`, `part_lines`, `_card_head`, `--part-of`; S7: Grep "seven" over scripts, skills, wiki-seed, seed, tests/scripts and templates left no stale task-rule count except the frozen test name and the deliberately untouched `_card_rules`). PY10 and PY11 `n/a` (standalone-script convention; no coverage claim), PY4-6 `n/a` (no async), Refactoring and Concurrency sections `n/a`. Language note: Python has a section; Markdown and JSON were reviewed on the language-agnostic rules alone.
+Coverage: every every-diff rule S1-S12, G25, F3, R1, N7, C5, R26 `clear` (`_now_line` has one caller at `_task_cards.py:602`, only returns, no literals, 14 lines). Comments/docstrings C1-C3, R2 `clear` (grep of `_task_cards.py` for "used to / previously / formerly / no longer / always wrote / as it was" finds no history clause; the `_card_head` docstring now ends at "never through `_cell`)."). Names, Functions and control flow (S13, S14, G19, G28, G29, G31, G16, R4, S15) `clear`. Refactoring R21-R25 `clear`: the lens compared the removed `render` branches with `_now_line` branch by branch (same order, same f-strings; `index[bigger_id]` always present because `part_index` lists every effective part under its bigger card; `cards` and `index` are defined at `render` lines 585-586 before the call). PY1-PY3, PY7-PY8 `clear`; PY4-PY6, PY9-PY11 `n/a` (no async, no test in the diff, standalone-script convention).
+Sibling sites: Grep `parent_of\(` gives 308, 387, 449, 554, 575, 592; none calls it twice on one value. No other docstring records how a line used to read.
 
-Well built: the NOW line and `show` parts logic have known-answer tests on both levels, every added function has a caller, and rule 8 is checked by an oracle that reads the card files without importing the script.
-
-Checks made:
-- I opened the diff files and the plan to confirm the helper names, the message forms and the `render` hunk the findings cite. All match the lens's quotes.
+Well built: `_now_line` puts the four-way NOW logic in one named helper with one `parent_of` call, with branch order and text unchanged.
 
 ## Spec
 
-- [suggestion] A dangling or blank link on a bigger card makes its valid parts fail rule 8, and the message misstates why.
-  Intent: plan.md "Implementation Decisions", `parent_of` docstring: "one that itself has no `part_of` key"; rule 8 text: "must name another card that is not itself a part".
-  Implemented: `scripts/_task_cards.py:316` `    if bigger is None or "part_of" in bigger.fields:`, with rule 8 at `scripts/_task_cards.py:449-451`. Card 3 holding `part_of: 99` makes card 5 (`part_of: 3`) flagged as naming "a card that is itself a part", though 3 is not an effective part. A new `set 7 --part-of 3` is then refused by `save`, and 3's existing parts drop out of the Parts cell and NOW.
-  Affected: a user with one bad hand-typed link on a bigger card. No step's failure list or test covers this shape (the chain tests use a valid middle card). This follows the plan's literal wording, so it is a design question for Mark, not a deviation. The implementer's doubt-log records only the `id: true`, duplicate-id, unparseable-target and message-dependence trade-offs; this cascade is not among them.
-  Fix: decide whether a bigger card with a dangling key counts as "not a part" (`parent_of` could test the bigger card's effective link instead of the key), or reword the message so it names the cause.
-- [nit] CHANGELOG overstates how a link is made. `CHANGELOG.md:17` says "a card is linked only by `--part-of`", but `scripts/_task_cards.py:313-317` accepts any hand-typed int `part_of` as a valid link and `check` prints `ok:`.
-  Fix: "a card is linked with `--part-of` (a hand-typed `part_of:` is accepted when it names a valid bigger card, and listed by `check` otherwise)".
-- [nit] The part-show eval row "the reply names the bigger card (#1)" cannot tell the old tree from the new. `tests/skills/task-list/check.py:959` `add(f"the reply names the bigger card (#{big})", bool(re.search(rf"#\s*{big}(?!\d)", reply)), ...)`: the old NOW line already names `#1`.
-  The red-then-green claim for `part-show-both-levels` therefore rests on the parts-count row (line 961). This is eval-case-writer's code, saved unchanged, so a fix goes back to that writer.
-  Fix: say so in the PENDING row, or require the `parts` wording next to `#1`.
+No findings.
 
 Unverified:
-- Test counts (346/346, hand mutation 42/43), the red-green run ids and costs in PENDING.md: no test was run in this review.
-- `Card.text()` writes `part_of` after `links:`, and `save`'s ORDER.md rewrite keeps bytes on link or clear: `Card.text` and the `save` body were not read by the lens.
-- Whether the "current part" row (`check.py:963`) passes on the old tree: depends on a model's reply text.
+- The Spec lens raised a nit that `tests/skills/PENDING.md:28` names only the parts-count row (`check.py:961`) as carrying the show case's red, and that the current-part row (`check.py:963`, `re.search(rf"#\s*{part}(?!\d)", reply)`) "also cannot pass on the old tree". I could not back it. That row only needs `#3` in the reply, and the old `show` output also prints the Order table, which lists `| 3 |` and could carry `#3` in a model's reply. Whether row 963 failed on the old copy needs the run folder `20261202-104707-red-green-4481c22`, which no lens or I read. Left unverified, not counted.
+- Which rows failed on the old copy (PENDING.md's red claim, run `20261202-104707-red-green-4481c22`) was taken from the PENDING text; no run folder was read.
 
-Coverage (Spec):
+Checks made:
+- The new CHANGELOG sentence ("linked with `--part-of` (a hand-typed `part_of:` is read too when it names a valid bigger card, and `check` lists it otherwise)") against `parent_of` (`_task_cards.py:308-318`: real int, an existing other card, one with no `part_of` key) and rule 8 (`:448-451`, lists every other `part_of` key; `wiki-tasks.py:301,305` print and exit 1): true.
+- Sibling sites of spec-2: no doc says a card is linked only or solely by `--part-of` (SKILL.md:17-18, task-list.md:32 and INSTALL-INVENTORY.md:117 say "written only when set", which is a different claim and true).
+- The PENDING clause "that parts-count row carries the show case's red, since the old NOW line already names `#1`" is accurate for row 961 (fixture ORDER.md lists #1 first) and consistent with the rest of the row.
+- The NOW line shapes against plan.md "NOW, two levels" (bigger-card branch `:554-558`; part branch `:559-564`; unlinked branch `:565`; all start `NOW: #<id> `; `_card_head` prints the title raw): match. `Stack.now()` (`:371-377`) is unchanged; its callers are `_task_cards.py:596` and `wiki-session-start.py:137`, and the hook file is outside the diff.
 
 | Item | Verdict | Search |
 |---|---|---|
-| Step 1 (`--part-of`, `_apply`) | clear | `wiki-tasks.py:212-220`, fields group on add and set; tests in the diff |
-| Step 2 (rule 8, `parent_of`, ok line, lint line) | clear | `_task_cards.py:308-318, 448-451`; `wiki-tasks.py:301`; `wiki-lint-mechanical.py:988` |
-| Step 3 (Parts column, `part_index`, `is_part_done`, `parts_progress`) | clear | `_task_cards.py:379-390, 92-96`, `render` |
-| Step 4 (two-level NOW, `_card_head`) | clear | `render` branches against the spec shapes |
-| Step 5 (`part_lines`, show branch) | clear | `part_lines`; show branch |
-| Step 6 (docs, inventory, CHANGELOG) | found | CHANGELOG:17 nit; Grep "seven" in Scope files leaves only `_card_rules` and the old baseline rows, as the plan allows |
-| Step 7 amended (two cases, two kinds, seed, baselines, PENDING) | found | `check.py:959` nit; fixture verified (done 1 of 3, current #3, bigger #1); baselines additions only |
-| Invariants (old rules, #101 guard, breach on disk, NOW prefix, no card migrated, `done` unchanged, `now()` and hook untouched, lint clean line) | clear | diff of `check()` adds only rule 8; `save`, `done` and `now()` not in the diff |
-| Invariant: ORDER.md bytes unchanged on link or clear | unverified | see Unverified |
-| Decisions 1, 2, 3, 5, 6, 7 | clear | as the step rows |
-| Decision 4 (two-level NOW) | found | the cascade suggestion above |
-| Exclusions | clear | diff file list; no size warning, reorder or hook change |
+| spec-2 CHANGELOG sentence true | clear | Read `parent_of`, rule 8, `wiki-tasks.py:296-305` |
+| spec-2 sibling docs "linked only by" | clear | Grep `--part-of` / `part_of` over the repo outside `.do-code-change`; none says "only" |
+| spec-3 PENDING clause accurate and consistent | clear | Read PENDING.md:28, check.py:940-984, fixture ORDER.md |
+| NOW shapes unchanged vs plan | clear | Read `_task_cards.py:547-565` against plan lines 45-47 |
+| `now()` and hook untouched | clear | Grep `\.now\(\)` in scripts/ |
+| `if current` truthiness safe | clear | Grep `__len__\|__bool__` in scripts/: none |
 
-Well built: the two-level NOW, the Parts column and rule 8 each go through one helper (`parent_of`, `part_index`), and the exact message, ok and lint strings in the plan are matched character for character.
+Well built: the CHANGELOG sentence states exactly what `parent_of` and rule 8 enforce, and the NOW refactor keeps all three shapes with `Stack.now()` untouched.
 
 ## Change risk
 
 | File | Risk | Part | Standards | Spec | Change risk |
 |---|---|---|---|---|---|
-| `scripts/_task_cards.py` | MEDIUM (business logic, new rule, new views) | 1 | in full | in full | not run |
-| `scripts/wiki-tasks.py` | MEDIUM (new public CLI flag) | 1 | in full | in full | not run |
-| `scripts/wiki-lint-mechanical.py` | LOW (one string) | 1 | in full | in full | not run |
-| `tests/scripts/test_task_cards.py` | LOW | 1 | in full | in full | not run |
-| `tests/skills/task-list/check.py`, `cases.json`, both baselines | LOW | 1 | in full | in full | not run |
-| `tests/skills/task-list/fixtures/card-project-parts/*` (7 files) | LOW | 1 | in full | in full | not run |
-| `tests/skills/PENDING.md` | LOW | 1 | in full | in full | not run |
-| `skills/task-list/SKILL.md`, `skills/task-list/wiki-seed/task-list.md`, `skills/wiki-lint/SKILL.md`, `skills/wiki-lint/wiki-seed/wiki-lint.md` | LOW (docs) | 1 | in full | in full | not run |
-| `wiki-seed/commands.md`, `llm-wiki.md`, `user-guide.md`, `INSTALL-INVENTORY.md`, `CHANGELOG.md` | LOW (docs) | 1 | in full | in full | not run |
+| `scripts/_task_cards.py` | MEDIUM (business logic; the NOW line moved, behaviour unchanged) | 1 | in full (changed lines 547-602; context 300-330, 379-395, 440-455, 520-620) | in full (changed hunks 547-602; context 296-620) | not run |
+| `CHANGELOG.md` | LOW (docs) | 1 | in full (the one changed line, from the diff) | in full (the changed line and its entry, lines 1-30) | not run |
+| `tests/skills/PENDING.md` | LOW (docs) | 1 | in full (the one changed row, from the diff) | in full (the changed row, line 28) | not run |
 
-No high-risk file (no auth, authz, token, crypto, payment, external call, data migration or removed validation); the change-risk lens was not run.
+Out of the round (reviewed in round 1, not moved by the fix): all other changed files of the change. Nothing was raised in them.
+
+No high-risk file; the change-risk lens was not run.
 
 ## Summary
 
-Standards: 4 findings (1 suggestion, 3 nits; the worst is the inline NOW branching in `render`). Spec: 3 findings (1 suggestion, 2 nits; the worst is the dangling-key cascade through `parent_of`). Change risk: not run. needs-a-human: 0. Both eval-suite findings (S2 in `check.py`, the `check.py:959` row) would go back to `eval-case-writer`. No test was run in this review. Advise acting on the Spec suggestion, since it is a decision about behavior, and on the Standards suggestion.
+Standards: 0 findings. Spec: 0 findings (one nit the lens raised sits under Unverified, as I could not back it). Change risk: not run. needs-a-human: 0. The fix addressed standards-1, standards-3 and spec-2 as intended; the NOW line is byte-for-byte the previous behaviour, and the 346 script checks pass. The spec-3 PENDING clause is accurate for the row it names; whether the current-part row (`check.py:963`) also carries red needs the run folder, which was not read. The earlier open items (spec-1 and the check.py items for `eval-case-writer`) stay as recorded in round 1.
 
-VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk NOT RUN · needs-a-human 0
+VERDICT: Standards CLEAR · Spec CLEAR · Change risk NOT RUN · needs-a-human 0

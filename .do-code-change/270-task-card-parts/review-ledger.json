@@ -56,6 +56,45 @@
         "wiki-seed/llm-wiki.md": "e41e5e09886e59bbe07c0e956c1f2dc484b81231618d556587a9747666feddaf",
         "wiki-seed/user-guide.md": "b1cc58da62e1adc359a7a208aa308560c86e07b39df4ab816984250fd023e7bf"
       }
+    },
+    {
+      "round": 2,
+      "at": "2026-12-02T16:07:16Z",
+      "diff_sha256": "4882d58728c7a3feedbc9b409dccd8c3618b6748fc6acea2e3fab3d6b0d88fc0",
+      "findings_sha256": "2365c2a8dbf381398fbd33a3178e8a9f83f83d5cfa861f289d3a87b00493636a",
+      "review_only": false,
+      "confirming": false,
+      "seen": [],
+      "new": [],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "77b49b724e249c5dfd4cd037eb8ba41d293f8b82b753ce3bf57628d75d9206b7",
+        "INSTALL-INVENTORY.md": "9885dd1f3ffedfd6f0f9d29bd5c089964b0674b464e4085a60b9dba798cfca3a",
+        "scripts/_task_cards.py": "3c83bc84758e8359c14080325ab6cdf53af7607ad301d061c9a2ed50b6ad733a",
+        "scripts/wiki-lint-mechanical.py": "ca1fad339d4825b0e110f5a52e83cec4d212d84b86eba6a86a2459da37250f85",
+        "scripts/wiki-tasks.py": "9de1c10850b52cc721f1fd77e216d4b68b3a150ba5a88199bd93422007a07035",
+        "skills/task-list/SKILL.md": "0b0379b450a037760a11fc491aa282d6acac98d03500ba70d40ff793f35dbe1a",
+        "skills/task-list/wiki-seed/task-list.md": "aaa937b9926456e7c8d66008b6185eae4c4b38de6e7d29cb354419ecf3665111",
+        "skills/wiki-lint/SKILL.md": "5669e8bcef4e90bd758a7401d1e17c6c96efb9c69b9356ae159202cb56987deb",
+        "skills/wiki-lint/wiki-seed/wiki-lint.md": "a098b61bb762afbd52ad65a8d5aa68a858d671b345ea6f05cd3ee7692f1e670e",
+        "tests/scripts/test_task_cards.py": "2b09eda3206c7b7e5a981c52bdab7e389c086f5a349255fda0ad7b34b451d5c5",
+        "tests/skills/PENDING.md": "4dbe2b32312bff840a1678cff195ec3bee31073e094a563249c95b1725ef9bee",
+        "tests/skills/task-list/baseline-opus.json": "925fa93b532046566e5f7baa147b641839937ef1c55810b83b883a752236deb8",
+        "tests/skills/task-list/baseline-sonnet.json": "b5737b9237cfe120a60dec0bdaf4a4b63ecd04bf347a1b098c21619d45a76118",
+        "tests/skills/task-list/cases.json": "6a8a37ebc4c1437c094315106c8900775f99411a7d8454feb9352c00e277dd61",
+        "tests/skills/task-list/check.py": "183f2578305d67332497ea4f08e2527e5574362e4dc855e3764cbc64dc277724",
+        "tests/skills/task-list/fixtures/card-project-parts/1-deploy-the-docs-site.md": "6d7a97c7f2cd923c106fd8ac06b2a92ec588b4b3f37bc61c73d2ccce3a051921",
+        "tests/skills/task-list/fixtures/card-project-parts/2-choose-the-hosting-provider.md": "746f6cbf05516a2a042a7dec688e8c947a62cbb0afedb2607fcc6d5d9e4e2aef",
+        "tests/skills/task-list/fixtures/card-project-parts/3-build-the-docs-site-image.md": "4d0ff17a4c89396758adab9dd68e0a1212883bba4f8bfd5e9b8360123ef6eca0",
+        "tests/skills/task-list/fixtures/card-project-parts/4-set-up-the-dns-records.md": "a35dc5bea52a6b1ced6e11e84a5d9741afe7dd71c325eb48d4997babce464cfb",
+        "tests/skills/task-list/fixtures/card-project-parts/5-review-the-screenshots-for-the-install-page.md": "590fa9561cfa8086aa1dde439ebd682890ea7d7deee8a005be10113876ce5851",
+        "tests/skills/task-list/fixtures/card-project-parts/6-port-the-docs-to-the-new-theme.md": "d8062645f1b99dcf883e4cd702c3d063dfaaf944fe069b61351d371d4b730196",
+        "tests/skills/task-list/fixtures/card-project-parts/ORDER.md": "87d4693f7751b4493022537beb22fa15562550f25c8da40bbe366e4f2dd51e7e",
+        "wiki-seed/commands.md": "8b811b35552d1e672fe035d1ef37a0f7ecb5062b3bb917efd7c612cc7dc2383a",
+        "wiki-seed/llm-wiki.md": "e41e5e09886e59bbe07c0e956c1f2dc484b81231618d556587a9747666feddaf",
+        "wiki-seed/user-guide.md": "b1cc58da62e1adc359a7a208aa308560c86e07b39df4ab816984250fd023e7bf"
+      }
     }
   ],
   "items": {
