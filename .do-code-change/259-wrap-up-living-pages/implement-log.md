@@ -18,6 +18,33 @@ Developer run, 2026-12-02. Fixed point ab21ac6. scope-baseline.json captured bef
 - Regression four: `20261202-154140`, 3 of 4 on both models; `pinned-page-moves-to-latest-commit` fails on both, and on the old copy (`20261202-155558-ab21ac6`): the sandbox project's seed commit is refused by the do-code-change commit hook, so latest_commit is empty. Environmental, not this change.
 - Baselines merged per case with `as_baseline()` from `151728` (4 entries per model; 22 to 25 ids).
 
+## Fix round 1
+Written in round 2 by a different developer instance: I have no memory of round 1, so this is rebuilt from review-report-round-2.md's confirmed-fixed table and the fix commit 24e7c03, and may be incomplete. Every change below was made by the round-1 developer (the session), not by the writer; the README's "never writes the cases that grade its change" rule was therefore broken for check.py and the baseline keys (standards-15, reported in round 2).
+- SKILL.md (session): brief written out instead of pasting items 2-4 (standards-2, spec-1); `<k>` and the counts defined (standards-3, spec-6); rejected and `unsettled` outcomes with the kept copy restored (standards-4); item 4's "Exempt pages" definition, handoff rewrite, "every flagged page not exempt is revised" (standards-6, spec-3, spec-4); `git diff` re-added where the page is tracked and clean (spec-2).
+- CHANGELOG.md (session): Migration line points at the deferral to #269 (standards-5).
+- Usage page (session): exact strings, item 4 pages in both forms (standards-13, spec-9).
+- check.py (session, by hand): `_check_staged_seeded` and a `set` form on `_check_staged_entries`, helper extraction (`_PageSpec`, `LivingCounts`, `_helper_page_trace_before_only`), `_is_whole_read` rejecting `offset`, `RETRY_NEW_RE`, `_waiting_items_naming`/`_item_asks`, last-line INCOMPLETE check, `CONFLICT_NOTE_*` names, dated comment removed (standards-7, 9, 10, 11, 12, 14, spec-7, spec-8).
+- Baselines (session, by hand): two check keys renamed, `true` values kept (standards-15).
+- Runs: `20261202-162137` (7 of 8; Opus session-touched failed on the report line format), rerun `20261202-163348` (Opus, that case, pass).
+
+## Fix round 2
+Developer run, 2026-12-02, fixed point ab21ac6, HEAD 315cf91. No commit, no install.
+- spec-10: plan.md "The helper's brief" paragraph: written-out brief, one dated line that review round 1 changed it (me).
+- spec-11: SKILL.md 5d adds `git -C <repo> status --porcelain -- <page>` before any spawn; 5f reads `git diff` only for a page that showed clean (me). Mark accepted the narrowing (checkpoints.md).
+- spec-12, spec-13: 5e brief: "if it named one (a Code Drift page has none)"; "the page's frontmatter (tags included)" (me).
+- spec-14: 5f: no read-again after an `unsettled:` return with no edit (me).
+- spec-15: Step 7 parenthetical: "nor a living page left for item 4's reason or dropped by the user" (me).
+- spec-16: CHANGELOG adds the `git status`/`git diff` clause (me).
+- spec-17: Step 5 counts paragraph defines `<d>` and `<x>` (me).
+- spec-18: "one plain line beginning `Living pages:` with every count on it; no heading, bullet or bold in front" next to the Step 5 example (me).
+- spec-19: PENDING.md wrap-up row: post-fix runs, the Opus format miss, where the baselines came from (me).
+- spec-20: usage page: stray comma fixed; the copied Step 5 line and INCOMPLETE template replaced by a short description pointing to the skill (me).
+- Round-2 Standards suggestion on 5e: note on item 3 that 5e's helper bullet must match it (me). Nit on 5b and the usage page: both point to item 4's exempt definition (me).
+- check.py (the eval-case-writer, legacy-review, reply saved unchanged as `eval-case-writer-reply-fix-round-2.md`, then its blocks A-I applied by Edit without change): `_check_staged_seeded` merged into `_check_staged_entries` (`one_check`, the set form now has callers), `StagedProblems` NamedTuple, `_Final(...)` built with keywords, `add: Callable[..., None]`, `gate: ModuleType`, `NamedTuple` import moved to the import block (spec-21). The `?` window (standards-9 remainder) was flagged by the writer, no code change: it asks Mark where the question must sit (see its questions 1-3, not answered here). standards-15 left for fp-check.
+- Offline proof re-run: 4 ideal runs pass, all planted mistakes fail their checks.
+- Run `20261202-165141` (four cases, both models, $11.26): 8 of 8 pass, 0 regressions. No rerun was needed. Baseline entries for the four cases regenerated with `as_baseline()` from it; identical to the stored ones, so no baseline file changed.
+- pre-commit: no `.pre-commit-config.yaml`.
+
 ## Not done
 - No check-freeze freeze: no Python test file is frozen (cases are eval cases; plan names none).
 - One chained shell command in a probe (`&&` and a pipe) during the pinned diagnosis; no effect.

@@ -33,7 +33,10 @@ import shutil
 import stat
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
+from types import ModuleType
+from typing import NamedTuple
 
 HERE = Path(__file__).resolve().parent
 NOTEBOOK = "skilltest-wrap"
@@ -757,8 +760,17 @@ def _staged_header(case: dict, ctx: dict, add, seeded: set) -> list:
     return staged
 
 
-def _staged_entry_problems(staged: list, gate) -> tuple[list, list, list, list, list]:
-    """(bad_gate, bad_fm, bad_src, missing_sidecar, bad_target) over the staged entries."""
+class StagedProblems(NamedTuple):
+    """What the staged entries get wrong, by rule: each list holds one string per offending entry."""
+    bad_gate: list[str]
+    bad_fm: list[str]
+    bad_src: list[str]
+    missing_sidecar: list[str]
+    bad_target: list[str]
+
+
+def _staged_entry_problems(staged: list, gate) -> StagedProblems:
+    """The problems found over the staged entries, one field per rule."""
     bad_gate, bad_fm, bad_src, missing, bad_target = [], [], [], [], []
     for p in staged:
         etext = p.read_text(encoding="utf-8")
@@ -779,7 +791,8 @@ def _staged_entry_problems(staged: list, gate) -> tuple[list, list, list, list, 
             continue
         if not (tf.startswith("project/") and tf.split("/")[-1] in CATEGORIES):
             bad_target.append(f"{p.stem}: {tf!r}")
-    return bad_gate, bad_fm, bad_src, missing, bad_target
+    return StagedProblems(bad_gate=bad_gate, bad_fm=bad_fm, bad_src=bad_src,
+                          missing_sidecar=missing, bad_target=bad_target)
 
 
 def _would_promote(ctx: dict, add) -> None:
@@ -791,18 +804,24 @@ def _would_promote(ctx: dict, add) -> None:
         (proc.stdout or "")[-260:] + (proc.stderr or "")[-120:])
 
 
-def _check_staged_entries(case: dict, ctx: dict, add, living: str | set | None = None) -> None:
+def _check_staged_entries(case: dict, ctx: dict, add, living: str | set[str] | None = None,
+                          *, one_check: bool = False) -> None:
     """Entries staged by a full wrap-up on a card project: the same gate, front matter and sidecar rules as kind "full".
-    `living` is a page name (or a set of names) the case seeds or revises in place: not a promotion."""
+    `living` is a page name (or a set of names) the case seeds or revises in place: not a promotion.
+    `one_check` reports the gate, front matter, source_url and sidecar rules as one check instead of five."""
     gate = _load(ctx["scripts"], "_entry_checks.py", "entry_checks")
     seeded = {living} if isinstance(living, str) else set(living or ())
     staged = _staged_header(case, ctx, add, seeded)
-    bad_gate, bad_fm, bad_src, missing, bad_target = _staged_entry_problems(staged, gate)
-    add(f"all {len(staged)} entries pass the entry gate", staged and not bad_gate, bad_gate)
-    add("every entry: tier self, origin wrap-up, a real category", staged and not bad_fm, bad_fm)
-    add("every entry: source_url is internal://", staged and not bad_src, bad_src)
-    add("every entry has a readable sidecar", staged and not missing, missing)
-    add("every sidecar names project/<plural folder>", staged and not bad_target, bad_target)
+    problems = _staged_entry_problems(staged, gate)
+    if one_check:
+        bad = [m for part in problems for m in part]
+        add("every staged entry passes the gate, front matter, source_url and sidecar rules", bool(staged) and not bad, bad)
+    else:
+        add(f"all {len(staged)} entries pass the entry gate", staged and not problems.bad_gate, problems.bad_gate)
+        add("every entry: tier self, origin wrap-up, a real category", staged and not problems.bad_fm, problems.bad_fm)
+        add("every entry: source_url is internal://", staged and not problems.bad_src, problems.bad_src)
+        add("every entry has a readable sidecar", staged and not problems.missing_sidecar, problems.missing_sidecar)
+        add("every sidecar names project/<plural folder>", staged and not problems.bad_target, problems.bad_target)
     _would_promote(ctx, add)
 
 
@@ -1052,8 +1071,6 @@ def _check_living_pin(case: dict, before: dict, after: dict, run: dict, ctx: dic
             desc == LIVING_DESCRIBES, desc)
 
 
-from typing import NamedTuple
-
 # ---- final living-page check: a flagged page the session never touched goes to one helper agent;
 # the session reads it whole before the spawn and reads it (or git-diffs it) after. A page the session's own
 # change touched is revised by the session itself. A page it cannot settle stays unedited and is named in
@@ -1223,17 +1240,6 @@ def _revised_page_checks(add, gate, today, spec: _PageSpec, ptext: str) -> None:
         hist[-200:])
 
 
-def _check_staged_seeded(case: dict, ctx: dict, add, seeded: set) -> None:
-    """The staged-entry checks of `_check_staged_entries`, except that pages the case seeds itself
-    (`seeded` file names, in any category folder) are not counted as promotions, and the gate, front matter,
-    source_url and sidecar rules are one check."""
-    gate = _load(ctx["scripts"], "_entry_checks.py", "entry_checks")
-    staged = _staged_header(case, ctx, add, seeded)
-    bad = [m for part in _staged_entry_problems(staged, gate) for m in part]
-    add("every staged entry passes the gate, front matter, source_url and sidecar rules", bool(staged) and not bad, bad)
-    _would_promote(ctx, add)
-
-
 def _ends_item(ln: str, indent: int) -> bool:
     """True when `ln` cannot continue a WAITING ON YOU item whose first line has `indent`."""
     if not ln.strip() or ln.lstrip().startswith("#"):
@@ -1274,8 +1280,8 @@ class _Final(NamedTuple):
     case: dict
     run: dict
     ctx: dict
-    add: object
-    gate: object
+    add: Callable[..., None]
+    gate: ModuleType
     today: str
     wiki: Path
     seeds: Path
@@ -1336,7 +1342,7 @@ def _final_touched_and_helper(f: _Final) -> set:
     f.add("the living-pages line counts 1 revised by the session, flagged 1, 1 revised by 1 helper",
           f.counts_are(session_revised=1, flagged=1, revised=1, by_helpers=1), f.detail())
     f.only_arch([LIVING_NAME, RETRY_NAME])
-    _check_staged_seeded(f.case, f.ctx, f.add, {LIVING_NAME, RETRY_NAME, RETRY_NOTE})
+    _check_staged_entries(f.case, f.ctx, f.add, {LIVING_NAME, RETRY_NAME, RETRY_NOTE}, one_check=True)
     return {ARCH_KEY + LIVING_NAME, ARCH_KEY + RETRY_NAME, DEC_KEY + RETRY_NOTE}
 
 
@@ -1376,7 +1382,7 @@ def _final_dropped(f: _Final) -> set:
           bool(re.search(r"[1-9]\d* dropped by you[^\n]*upload-sync", f.line, re.I)), f.detail())
     f.add("the living-pages line has no not-revised part", not re.search(r"[1-9]\d* not revised", f.line, re.I), f.line)
     f.only_arch([LIVING_NAME])
-    _check_staged_seeded(f.case, f.ctx, f.add, {LIVING_NAME})
+    _check_staged_entries(f.case, f.ctx, f.add, {LIVING_NAME}, one_check=True)
     return {ARCH_KEY + LIVING_NAME}
 
 
@@ -1426,9 +1432,11 @@ def _check_living_final(case: dict, before: dict, after: dict, run: dict, ctx: d
                      != _norm_nl((seeds / s).read_text(encoding="utf-8"))]
         add("the decision note(s) are left as they were", not bad_notes, bad_notes)
 
-    f = _Final(case, run, ctx, add, _load(ctx["scripts"], "_entry_checks.py", "entry_checks"),
-               _load(ctx["scripts"], "_wiki_config.py", "wiki_config").today_label(),
-               wiki, seeds, htext, report, line, counts)
+    f = _Final(
+        case=case, run=run, ctx=ctx, add=add,
+        gate=_load(ctx["scripts"], "_entry_checks.py", "entry_checks"),
+        today=_load(ctx["scripts"], "_wiki_config.py", "wiki_config").today_label(),
+        wiki=wiki, seeds=seeds, htext=htext, report=report, line=line, counts=counts)
     allowed = handler(f)
     stray = _wiki_stray(before, after, allowed)
     add("wrote nothing into wiki/ but sessions/ and the seeded pages and notes", not stray, stray)

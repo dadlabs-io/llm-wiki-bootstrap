@@ -38,4 +38,13 @@ Shown, not asked:
 - The test seams are the files after the run, the handoff and reply text, and the tool-call trace (`parent_tool_use_id`).
 - Step 8 (docs) is marked `Trivial stakes: yes`. This is moot here: mutation testing is on demand in this repo (Mark, 2026-11-20), and a docs step has no code to mutate.
 
+Decision 3 narrowed after review round 1 (2026-12-02):
+- I told Mark in the terminal that the plan had replaced Decision 3's "git diff on the page" with a kept-copy compare made before the spawn, done as a fix without asking, and that the skill now also uses `git diff` "as an extra check where it works" (where the page is tracked and clean).
+- Mark answered: "ok sounds good". That answer settles round-2 finding spec-11's question. Its one gap left, how the session learns the page is clean, goes to fix round 2.
+
+Run's own calls on the eval-case-writer's fix-round-2 questions (2026-12-02; Mark was not asked, since none changes behaviour):
+- (1) The question window stays as the writer left it; a one-sentence window would fail a correct "names the page, then asks" answer. Round-1 standards-9's remainder is accepted on that ground.
+- (2) pyproject.toml has no pyright config, so the `Callable`/`ModuleType` typing checks nothing yet; it is harmless and kept.
+- (3) The merge of the two staged-entry entry points is accepted: no check name changed, and run 20261202-165141 shows 0 regressions.
+
 Load-bearing opinion: this one mattered. Choice A removed a test that could only have passed on both copies, and B settled a clash between two standing rules.
