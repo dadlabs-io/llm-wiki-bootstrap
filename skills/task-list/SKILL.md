@@ -1,6 +1,6 @@
 ---
 name: task-list
-description: "Keeps the project's task list, a stack of task cards in the wiki: one card per task in wiki/tasks/ (its fields: owner, status ready / doing / waiting / done, the next step or what it waits on, priority, tags; then its details, an optional Steps checklist and a dated Log), and tasks/ORDER.md, the current tasks in working order, where NOW is the first card not done. A set-aside task goes to the backlog and keeps its owner; a number is never reused. Shows the list (NOW, the order, the backlog; one card in full on request), adds a task, changes a task's status, owner or next step, reorders ('put 5 first', 'do 5 after 3'), adds a dated note to a card ('note on 12: …'), ticks or unticks a step and adds a step to a card, shows each card's steps done/total and NOW's current step, moves one to the backlog and back, marks one done, and removes one only when the user says so. Use when the user types /task-list, or says 'add a task', 'new task', 'put X on the list', 'delete task 4', 'remove task 4', 'mark 2 done', 'task 3 is done', 'task 3 is waiting on Y', 'move task 5 to <owner>', 'move 5 to the backlog', 'take 5 off the backlog', 'put 5 first', 'note on 12: …', 'tick step A2 on 12', 'add a step to 12', 'how many steps are done', 'what's NOW', 'what's on my list', 'show my tasks', 'what's left', 'show my tasks with details', 'details on 25', 'what's waiting', 'what's waiting on me'. Not Claude Code's /tasks (background jobs), and not a session's own scratch to-do list."
+description: "Keeps the project's task list, a stack of task cards in the wiki: one card per task in wiki/tasks/ (its fields: owner, status ready / doing / waiting / done, the next step or what it waits on, priority, tags; then its details, an optional Steps checklist and a dated Log), and tasks/ORDER.md, the current tasks in working order, where NOW is the first card not done (a part's NOW line opens with its bigger card). A set-aside task goes to the backlog and keeps its owner; a number is never reused. Shows the list (NOW, the order, the backlog; one card in full on request), adds a task, changes a task's status, owner or next step, reorders ('put 5 first', 'do 5 after 3'), adds a dated note to a card ('note on 12: …'), ticks or unticks a step and adds a step to a card, shows each card's steps done/total and NOW's current step, links a card as a part of a bigger card and shows the parts, moves one to the backlog and back, marks one done, and removes one only when the user says so. Use when the user types /task-list, or says 'add a task', 'new task', 'put X on the list', 'delete task 4', 'remove task 4', 'mark 2 done', 'task 3 is done', 'task 3 is waiting on Y', 'move task 5 to <owner>', 'move 5 to the backlog', 'take 5 off the backlog', 'put 5 first', 'note on 12: …', 'tick step A2 on 12', 'add a step to 12', 'how many steps are done', 'make 5 a part of 3', 'what are the parts of 269', 'unlink 5', 'what's NOW', 'what's on my list', 'show my tasks', 'what's left', 'show my tasks with details', 'details on 25', 'what's waiting', 'what's waiting on me'. Not Claude Code's /tasks (background jobs), and not a session's own scratch to-do list."
 last_reviewed: 2026-10-12
 review_after: 2027-01-10
 reviewed_for_model: claude-opus-5-5
@@ -14,16 +14,17 @@ The list is a folder of cards in the wiki, plain Markdown, so the user, every se
 - **A card per task:** `<wiki>/tasks/<id>-<slug>.md`. YAML fields on top (`id`, `title`, `owner`, `list`, `status`,
   `next`, `waiting_on`, `priority`, `tags`, `created`, `updated`, `links`), then the body: the details, an optional
   `**Steps**` checklist (`- [ ] A2. Short title (details)`), and a dated `**Log**`. The slug is a label: never rename
-  a card, and find it by its number.
+  a card, and find it by its number. A card that is part of a bigger job has one more field, `part_of: <the bigger
+  card's number>`, written only when set; the bigger card keeps no list.
 - **`tasks/ORDER.md`:** `<!-- next-id: N -->`, then one `- <id> <title>` line per current task, in working order.
-- **NOW** is the first card in ORDER.md whose status is not done. A done card above it is finished and waiting for
-  the user's word: name it and ask whether to remove it.
+- **NOW** is the first card in ORDER.md whose status is not done. When it is a part, the NOW line opens with its
+  bigger card. A done card above it is finished and waiting for the user's word: name it and ask whether to remove it.
 - `list` is `current` (in ORDER.md), `backlog` (set aside, keeps its owner) or `done` (the user said to remove it;
   the card stays, so its number is never reused). `status` is `ready`, `doing`, `waiting` or `done` ("to do" reads
   as ready; "parked" moves the task to the backlog). `Backlog` is never an owner name; the script refuses it.
 
 **Fields and ORDER.md change only through the script**: it keeps the numbering and refuses any write that would
-break one of the seven rules (exit 2, the rule named). To tick a step or add one, use `step`, never `--details`. The body may
+break one of the eight rules (exit 2, the rule named). To tick a step or add one, use `step`, never `--details`. The body may
 still be edited by hand (Steps included); after a hand edit run `check`, and fix what it lists (exit 1) until it passes (exit 3 means it found no cards to check).
 
 ```bash
@@ -42,8 +43,8 @@ uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py 
 uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-tasks.py check
 ```
 
-`add` and `set` also take `--priority P1|P2|P3`, `--tags "a,b"` (replaces the tags), `--waiting-on "<text>"` and
-`--link <target>`. Run it from the project folder: it finds the wiki from `.claude/wiki-config.json`, walking up
+`add` and `set` also take `--priority P1|P2|P3`, `--tags "a,b"` (replaces the tags), `--waiting-on "<text>"`,
+`--link <target>` and `--part-of <N>` (the bigger card's number, digits only; `""` clears it). Run it from the project folder: it finds the wiki from `.claude/wiki-config.json`, walking up
 from the working directory; `--cwd <dir>` resolves from elsewhere. Every call ends with `tasks_dir=<path>`. The
 first `add` in a project with no `tasks/ORDER.md` starts the list.
 
@@ -59,12 +60,15 @@ only when the user asks, with `--details "<new>" --replace-details`. Progress go
 `show` prints NOW, then the ORDER.md tasks in order, then the backlog by owner (each owner's cards doing, ready, then waiting); `show <N>` prints the card in full;
 `show --waiting` lists every waiting card (current and backlog) with what it waits on, and `show --waiting <who>` only
 those whose `waiting_on` names them;
-`show --details` adds every current card's body. Each card's row has its steps done/total, and the NOW line ends with
-the current step.
+`show --details` adds every current card's body. Each card's row has its steps done/total and its parts (a bigger
+card's parts done/total, a part's bigger card). The NOW line names the bigger card, then the current part and its
+current step. `show <N>` lists a bigger card's parts, or a part's bigger card.
 
 **Size** (Mark): a task is a small piece, easily defined, tested and understood, at most about 8-10 steps. More means
 too much detail, or the task should be split into smaller cards. `step add` and `check` warn past 10 steps; they
-never refuse.
+never refuse. Steps are small pieces inside one task; parts are other cards that make up a bigger job. Separate
+pieces of work get separate cards, and 10 steps is a guideline, not a cap. A bad `--part-of` is refused (exit 2); read
+the script's message.
 
 Exit 2 means bad input, an unknown number, no wiki found, or `remove` without `--confirmed`; exit 3 means `show`
 found no tasks yet. Read the message and fix the call, don't retry blindly and don't fall back to editing fields
@@ -110,6 +114,9 @@ is refused).
 | "note on 12: …", progress on 12 | `log 12 "<the note>"` |
 | "step A2 of 12 is done", "tick A2 on 12" (with "…, tests green": a note) | `step 12 tick A2` (`--note "tests green"`); `step 12 untick A2` undoes it |
 | "add a step to 12: …" | `step 12 add "<title>"` |
+| "make 5 a part of 3", "5 belongs under 3" | `set 5 --part-of 3` (`add "<X>" --part-of 3` for a new one) |
+| "take 5 out of 3", "unlink 5" | `set 5 --part-of ""` |
+| "what are the parts of 269", "what is 5 part of" | `show 269` or `show 5`: the parts, or the bigger card, follow the card |
 | "add to 25's details: …" | `set 25 --append-details "<…>"` |
 | "replace 25's details with …" | `set 25 --details "<…>" --replace-details` |
 
@@ -120,7 +127,9 @@ is refused).
 - Write the task as a short line a stranger could act on, and the next step as a few words. Anything longer is
   details: pass it as `--details` on the same call.
 - **While working a task, keep its card current:** starting it, `set <N> --status doing` and `order <N> --top`, so
-  NOW is the real work; a task left waiting goes below the one being worked (`order <N> --after <M>`).
+  NOW is the real work; a task left waiting goes below the one being worked (`order <N> --after <M>`). Put the
+  part being worked on top, so NOW and the session's startup read name that part; a bigger card above its parts is
+  itself NOW.
 
 After a change, reply with the one line the script printed. Show the whole list only when asked.
 
