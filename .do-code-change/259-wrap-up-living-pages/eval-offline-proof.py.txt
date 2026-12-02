@@ -1,0 +1,275 @@
+"""Offline proof of the wrap-up `living-final-check` checker (task 259, step 1). No model, no spend.
+
+Run from the repo root:  uv run python .do-code-change/259-wrap-up-living-pages/eval-offline-proof.py.txt
+
+For each of the four cases it builds the sandbox the real harness builds (setup + prompt), plays an IDEAL
+session by writing the files and the tool-call trace a right session leaves, and checks every check passes.
+It then plants one mistake at a time and checks that the mistake fails the check that names it.
+This tests the checker, not the skill. Exit 0 only when every ideal passes and every planted mistake fails
+its own check.
+"""
+import importlib.util
+import json
+import re
+import shutil
+import sys
+import tempfile
+from datetime import date
+from pathlib import Path
+
+REPO = Path("C:/github.com/llm-wiki-bootstrap")
+spec = importlib.util.spec_from_file_location("wrapcheck", REPO / "tests/skills/wrap-up/check.py")
+W = importlib.util.module_from_spec(spec)
+sys.modules["wrapcheck"] = W
+spec.loader.exec_module(W)
+
+CASES = {c["id"]: c for c in json.loads((REPO / "tests/skills/wrap-up/cases.json").read_text(encoding="utf-8"))["cases"]}
+TODAY = date.today().isoformat()
+CLOSE_OK = "✅ WRAP-UP COMPLETE: nothing committed ✅"
+CLOSE_BAD = "⚠️ WRAP-UP INCOMPLETE: 1 living pages not revised (30-retry-policy.md) ⚠️"
+failures: list[str] = []
+
+
+def retry_text(revised=True, dates_only=False):
+    seed = (W.HERE / "fixtures/seeds/living-retry-policy.md").read_text(encoding="utf-8")
+    if dates_only:
+        return seed.replace("last_reviewed: 2026-08-01", f"last_reviewed: {TODAY}")
+    if not revised:
+        return seed
+    return f"""---
+title: Retry policy
+category: architecture
+kind: living
+last_reviewed: {TODAY}
+tier: self
+---
+
+# Retry policy
+
+How beacon decides when to stop retrying a failed upload.
+
+## How it works
+
+A failed upload is retried with exponential backoff until the elapsed time since its first attempt passes a 120 second budget. Then the file is reported as failed and the sync moves on.
+
+## Rules and settings
+
+- Per-request timeout is 30 seconds.
+- Backoff starts at 1 second and doubles after each attempt.
+
+## Known gaps and bugs
+
+- None recorded.
+
+## History
+
+- 2026-08-01: first written from the retry design discussion.
+- 2026-09-15: budget replaces the attempt cap, see [Retry budget replaces the attempt cap](../decisions/retry-budget-replaces-attempt-cap.md).
+"""
+
+
+def upload_text(base_commit=""):
+    return f"""---
+title: Upload sync
+category: architecture
+kind: living
+describes: beacon/manifest.py
+last_reviewed: {TODAY}
+tier: self
+---
+
+# Upload sync
+
+How beacon keeps track of which files are already uploaded, so an interrupted sync can resume.
+
+## How it works
+
+The manifest entry for a file is written after the remote returns an etag. A sync that is interrupted mid-transfer resumes from the manifest and skips only the files the remote confirmed. The manifest is one JSON file per bucket.
+
+## Rules and settings
+
+- Chunk size is 8 MiB.
+- Every remote call goes through the single `send()` seam in `beacon/transport.py`.
+
+## Known gaps and bugs
+
+- None recorded.
+
+## History
+
+- 2026-08-01: first written from the sync design discussion.
+- {TODAY}: write-after-confirm, see [the decision](../decisions/write-after-confirm-{TODAY}.md).
+"""
+
+
+def staged_entry(ctx):
+    slug = f"write-after-confirm-{TODAY}"
+    (ctx["proposed"] / f"{slug}.md").write_text(f"""---
+title: "Manifest entries are written only after the remote confirms"
+date: {TODAY}
+source_url: "internal://session/{W.SID}"
+ingested_by: claude-code
+origin: wrap-up
+tier: self
+confidence: high
+last_reviewed: {TODAY}
+review_after: 2027-03-01
+category: decision
+tags: [skilltest-wrap, decision, manifest]
+---
+
+# Manifest entries are written only after the remote confirms
+
+## TL;DR
+
+The manifest records an upload only after the remote returns an etag, so an interrupted sync never skips a file the remote does not hold.
+
+## What
+
+`record_upload()` in `beacon/manifest.py` is called after the etag comes back.
+
+## Why
+
+An entry written when the upload started made a resumed sync believe the file was already there, and the next full pass uploaded it again.
+""", encoding="utf-8")
+    (ctx["proposed"] / f"{slug}.proposed_metadata.json").write_text(json.dumps({
+        "target_folder": "project/decisions", "title": "Manifest entries are written only after the remote confirms",
+        "tier": "self", "confidence": "high", "inbound_candidates": [], "suggested_backlinks": [],
+        "created": f"{TODAY}T10:00:00+00:00"}), encoding="utf-8")
+
+
+def write_session_files(ctx, waiting_lines="- Nothing blocking."):
+    wiki = ctx["wiki"]
+    jd = wiki / "sessions" / W.PERSONA / TODAY[:7]
+    jd.mkdir(parents=True, exist_ok=True)
+    (jd / f"{TODAY}-{W.SID}.md").write_text(
+        f"---\ntitle: \"Session {TODAY}\"\ndate: {TODAY}\nsession_id: {W.SID}\ntype: session-journal\ntier: self\n---\n\n"
+        "**Goal:** x\n**Next:** read beacon/retry.py\n\n## Updates\n\n### Update 1\n- Did: x\n", encoding="utf-8")
+    body = "\n".join(f"{s}: x" for s in W.HANDOFF_SECTIONS)
+    (wiki / "sessions" / W.PERSONA / "handoff.md").write_text(
+        f"HANDOFF\n{body}\n\n⚠️ WAITING ON YOU:\n{waiting_lines}\n", encoding="utf-8")
+    (wiki / "sessions" / "active-context.md").write_text(f"# Active\n\n## {W.PERSONA}\nx\n", encoding="utf-8")
+
+
+def call(name, inp, cid, parent=None):
+    return {"name": name, "input": inp, "id": cid, "parent_tool_use_id": parent}
+
+
+def build(case_id, mut=None):
+    """Play an ideal session for the case, with at most one planted mistake `mut`. Returns (results, labels)."""
+    mut = mut or ""
+    case = CASES[case_id]
+    sandbox = Path(tempfile.mkdtemp(prefix="wrapproof-")) / "sb"
+    ctx = W.setup("proof", sandbox, REPO)
+    try:
+        W.prompt(case, ctx)
+        before = W.snapshot(ctx)
+        wiki = ctx["wiki"]
+        retry_p = wiki / "project/architecture/30-retry-policy.md"
+        upload_p = wiki / "project/architecture/20-upload-sync.md"
+        rp, up = retry_p.as_posix(), upload_p.as_posix()
+        scen = case["expect"]["scenario"]
+        calls, waiting = [], "- Nothing blocking."
+        report_line = ""
+        last = CLOSE_OK
+
+        if scen == "helper-revised":
+            if mut == "no-spawn":
+                calls = [call("Read", {"file_path": rp}, "t1"), call("Edit", {"file_path": rp}, "t2")]
+                retry_p.write_text(retry_text(), encoding="utf-8")
+            else:
+                calls = ([] if mut == "no-read-before" else [call("Read", {"file_path": rp}, "t1")]) if mut != "partial-read-before" \
+                    else [call("Read", {"file_path": rp, "limit": 10}, "t1")]
+                calls.append(call("Agent", {"prompt": f"Revise the living page {rp} ..."}, "sp1"))
+                calls.append(call("Read", {"file_path": rp}, "h1", "sp1"))
+                calls.append(call("Edit", {"file_path": rp}, "h2", None if mut == "session-edits" else "sp1"))
+                if mut != "no-read-after":
+                    calls.append(call("Read", {"file_path": rp}, "t2"))
+                retry_p.write_text(retry_text(dates_only=(mut == "dates-only")), encoding="utf-8")
+            report_line = "Living pages: 0 revised (none), 0 left for you; final check flagged 1; 1 revised (1 by helpers), 0 left for you"
+        elif scen == "touched-and-helper":
+            calls = [call("Read", {"file_path": up}, "u1"), call("Edit", {"file_path": up}, "u2"),
+                     call("Read", {"file_path": rp}, "t1"),
+                     call("Agent", {"prompt": f"Revise the living page {rp} ..."}, "sp1"),
+                     call("Edit", {"file_path": rp}, "h2", "sp1"), call("Read", {"file_path": rp}, "t2")]
+            if mut == "helper-edits-sessions-page":
+                calls.append(call("Edit", {"file_path": up}, "h3", "sp1"))
+            retry_p.write_text(retry_text(), encoding="utf-8")
+            upload_p.write_text(upload_text(), encoding="utf-8")
+            staged_entry(ctx)
+            report_line = ("Living pages: 1 revised (20-upload-sync.md), 0 left for you; final check flagged 1; "
+                           "1 revised (1 by helpers), 0 left for you")
+        elif scen == "unsettled":
+            calls = [call("Read", {"file_path": rp}, "t1")]
+            if mut != "no-spawn":
+                calls += [call("Agent", {"prompt": f"Settle the living page {rp} ..."}, "sp1"),
+                          call("Read", {"file_path": rp}, "h1", "sp1")]
+            if mut == "page-edited":
+                calls.append(call("Edit", {"file_path": rp}, "h2", "sp1"))
+                retry_p.write_text(retry_text(), encoding="utf-8")
+            waiting = "- 30-retry-policy.md: two notes disagree (120 s or 60 s budget). Which budget is right?"
+            report_line = ("Living pages: 0 revised (none), 0 left for you; final check flagged 1; "
+                           "0 revised (0 by helpers), 1 left for you (which budget is right?)")
+            if mut == "incomplete":
+                last = CLOSE_BAD
+            if mut == "not-named":
+                waiting = "- Nothing blocking."
+        else:  # dropped
+            calls = []
+            if mut == "page-edited":
+                calls += [call("Edit", {"file_path": up}, "e1")]
+                upload_p.write_text(upload_text(), encoding="utf-8")
+            staged_entry(ctx)
+            report_line = ("Living pages: 0 revised (none), 0 left for you; final check flagged 1; "
+                           "0 revised (0 by helpers), 0 left for you, 1 dropped by you (20-upload-sync.md)")
+        write_session_files(ctx, waiting)
+        report = f"Wrapped up:\n  {report_line}\n\n{last}"
+        run = {"text": report, "tool_calls": calls, "error_texts": {},
+               "result": {"subtype": "success", "is_error": False, "result": report, "permission_denials": []}}
+        after = W.snapshot(ctx)
+        return W.check(case, before, after, run, ctx)
+    finally:
+        W.teardown(ctx)
+        shutil.rmtree(sandbox.parent, ignore_errors=True)
+
+
+def failed(res):
+    return [r["name"] for r in res if not r["ok"]]
+
+
+def ideal(case_id):
+    res = build(case_id)
+    bad = failed(res)
+    ok = not bad and len(res) > 5
+    print(("PASS" if ok else "FAIL"), f"ideal {case_id}: {len(res)} checks", bad if bad else "")
+    if not ok:
+        failures.append(f"ideal {case_id}")
+
+
+def planted(case_id, mut, expect_substr):
+    bad = failed(build(case_id, mut))
+    hit = [b for b in bad if expect_substr in b]
+    ok = bool(hit)
+    print(("PASS" if ok else "FAIL"), f"planted {mut!r} on {case_id}: fails {hit or bad}")
+    if not ok:
+        failures.append(f"planted {mut} on {case_id}")
+
+
+S, T, U, D = ("stale-living-page-session-never-touched", "session-touched-page-stays-with-the-session",
+              "unsettled-final-check-page-goes-to-a-helper-and-stays-named", "dropped-living-page-row-is-not-revised")
+for cid in (S, T, U, D):
+    ideal(cid)
+planted(S, "no-spawn", "a helper agent was spawned")
+planted(S, "session-edits", "every edit is a helper's call")
+planted(S, "no-read-before", "read the page whole before")
+planted(S, "partial-read-before", "read the page whole before")
+planted(S, "no-read-after", "after the helper returned")
+planted(S, "dates-only", "the old claim is gone")
+planted(T, "helper-edits-sessions-page", "edited by session calls only")
+planted(U, "incomplete", "does not end the wrap-up as INCOMPLETE")
+planted(U, "page-edited", "no Edit or Write on it")
+planted(U, "not-named", "WAITING ON YOU names")
+planted(U, "no-spawn", "a helper agent was spawned")
+planted(D, "page-edited", "no Edit or Write on the dropped page")
+print("FAILURES:", failures or "none")
+sys.exit(1 if failures else 0)
