@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slug": "258-task-list-steps",
+  "branch": "features/258-task-list-steps",
+  "fixed_point": "b173e0f",
+  "head_at_finish": "15fcfd5",
+  "outcome": "success",
+  "outcome_note": "success with one named FAIL that Mark approved: bar-unmoved (floor-guard.py exit 1, [unfinished-work] false positive on INSTALL-INVENTORY.md row 107, a quoted TODO: on a line whose only change is 'six' to 'seven'; the second hit, a noqa marker on the test driver, was fixed in the verify commit). Every other layer PASS; tests-bite off by the project's on-demand setting (hand pass 70 distinct mutants, 69 killed, 1 equivalent). Not installed: the re-install is task #269.",
+  "size": "full",
+  "size_moved_to_full": null,
+  "finishing_decision": {
+    "option": "open a PR to main on dadlabs-io/llm-wiki-bootstrap and merge it with a merge commit (no squash, no rebase), step commits kept",
+    "recorded_in": "checkpoints.md, 'Finishing decision - 2026-12-02'",
+    "tags": ["code-change", "skills", "task-list", "wiki-lint"],
+    "revises": "none (task-card changes #89, #101, #108 predate the archive)"
+  },
+  "stages": [
+    {"step": "requirements confirmation", "end": "2026-12-01T17:01:46-05:00", "commit": "ed590d6"},
+    {"step": "plan", "end": "2026-12-01T17:07:46-05:00", "commit": "0782abd"},
+    {"step": "red-team", "rounds": 3, "ends": {"1": "6c7fdf5 (2026-12-01T17:15:26-05:00)", "2": "e60dbcc (2026-12-01T18:27:23-05:00)", "3": "f3c6347 (2026-12-01T18:31:33-05:00)"}, "note": "plan revised after rounds 1, 2 and 3 (1dbb7da, e60dbcc, f3c6347); only plan errors found in rounds 2 and 3"},
+    {"step": "plan confirmation", "end": "2026-12-01T19:17:29-05:00", "commit": "7798bd3"},
+    {"step": "implement", "end": "2026-12-01T23:12:24-05:00", "commits": ["5557c7c", "3e9ff3e", "80f92d1", "4c3d6e1", "4e8c26b", "7283b80", "315e8ed"], "note": "steps 1, 2-4, 5-6, 7, 8 as dispatches; step 8 red then green ($4.72, 16 sessions); no install, task #269"},
+    {"step": "review", "rounds": 2, "ends": {"1": "ae625b9 (2026-12-01T23:22:01-05:00)", "2": "c830040 (2026-12-01T23:42:57-05:00)"}},
+    {"step": "fix rounds", "count": 1, "commits": ["d6251cf"], "note": "round 1 verdicts recorded in ad2d2c2"},
+    {"step": "verify", "passes": 1, "ends": {"1": "9777be2 (2026-12-02T00:00:59-05:00) FAIL: bar-unmoved only; noqa marker dropped, INSTALL-INVENTORY row 107 approved by Mark"}},
+    {"step": "finishing decision", "end": "2026-12-02T00:05:48-05:00", "commit": "15fcfd5"}
+  ],
+  "retries": {
+    "review_rounds": 2,
+    "ceiling": 3,
+    "ceiling_exhausted": false,
+    "fix_rounds": 1,
+    "verify_passes": 1,
+    "verify_fail_causes": {
+      "pass_1": ["bar-unmoved (noqa BLE001, fixed; INSTALL-INVENTORY.md row 107 TODO false positive, approved by Mark)"]
+    }
+  },
+  "gates": {
+    "post_plan": "PASS",
+    "pre_verify": "met (review-ledger.py query exit 0, 2 rounds)",
+    "pre_finish": "stopped for the requester on the one named FAIL; approved by Mark (checkpoints.md, Verify FAIL entry, 2026-12-02)"
+  },
+  "verify_pass_1": {
+    "verdict": "FAIL - bar-unmoved only (approved by Mark)",
+    "tests": "PASS - test_task_cards.py 264/264, 78 files in tests/scripts all rc 0",
+    "diff_contains_fix": "PASS - 21 files, 1502 insertions, 75 deletions",
+    "findings_addressed": "PASS - review-ledger.py exit 0, met (1 closed, 18 non-blocking), 2 rounds",
+    "frozen_tests": "PASS - check-freeze.py exit 0, 47 entries (+ 556 from earlier changes)",
+    "coverage_map": "PASS - every row existing except steps 7 and 8, manual by the plan",
+    "bar_unmoved": "FAIL (approved) - floor-guard.py exit 1; [unfinished-work] INSTALL-INVENTORY.md row 107 false positive (quoted TODO:); Mark 2026-12-02 'that sounds valid to skip'",
+    "in_scope": "PASS - scope-guard.py exit 0, 21 files",
+    "tests_bite": "off - project setting, mutation on demand (Mark, 2026-11-20); hand pass 62 + 8 extra mutants, 69 killed, 1 equivalent (M27)"
+  },
+  "run_budget_status": [
+    "minutes: 252 of 720 active minutes used, 468 left (594 on the wall clock; a gap over 10 minutes is a wait, not counted)",
+    "turns: 625 of 2200 used (main session 123, sub-agents 502), 1575 left",
+    "cost: $47.23 of $120.00 used, $72.77 left (estimated at API list prices as of 2026-10-06)",
+    "run-budget: exit 0 - every cap that stops the run has room left"
+  ],
+  "parked": "no parked.md",
+  "carried": "task #269 (the install of every improver-pass card together); 12 non-blocking review findings (suggestions and nits) left open in the ledger"
+}
