@@ -123,6 +123,47 @@
         "tests/skills/wrap-up/check.py": "3361bde228bca4572b61e2d6879e345a1d0d4581e7a0879ca9f4b9f58178b882",
         "tests/skills/wrap-up/fixtures/seeds/decision-retry-budget-sixty.md": "a54727a385d01c21861ec0d33ce36411fab552469a3bd8c67067dfcb961c9be2"
       }
+    },
+    {
+      "round": 3,
+      "at": "2026-12-02T22:14:31Z",
+      "diff_sha256": "41005879a67a2726c56ce27b2bb2f9b004b8a10aa380cdb6c0135af7e39cfc78",
+      "findings_sha256": "d46631aa4942a51db18e92960f8592c99cfb657e522df820d8d4e45ac4330759",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-16",
+        "standards-17",
+        "standards-18",
+        "spec-22",
+        "spec-23",
+        "spec-24",
+        "spec-25",
+        "spec-26"
+      ],
+      "new": [
+        "standards-16",
+        "standards-17",
+        "standards-18",
+        "spec-22",
+        "spec-23",
+        "spec-24",
+        "spec-25",
+        "spec-26"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "570007e74c24c120ba6f6612ef8076aa73155179fbca79f705d5879f999fa97e",
+        "skills/wrap-up/SKILL.md": "f2d13bca44b5a37603b6875aee18c0d877eeb5e7566cda56c2046ef1416c8d71",
+        "skills/wrap-up/wiki-seed/wrap-up.md": "a82887d7c22c5e396391b39ba70c1e29ea19e2f07eebf5818e6363bf1546b9d5",
+        "tests/skills/PENDING.md": "7501764595d36ea630ef419818a6d56f61cdf661c8dad026a7eaf0d351188913",
+        "tests/skills/wrap-up/baseline-opus.json": "c8ef60196445a7edd94962619505b2537a9b3d0989ecd7ca5e45c98abde07a0a",
+        "tests/skills/wrap-up/baseline-sonnet.json": "65457f5a98409ca02b51e9b700c63986c5f9724543c93bc9df7c503807cb5bb9",
+        "tests/skills/wrap-up/cases.json": "5f936c330249e60c6dd50861b36caff5bd17efa85c0a78fd46f70f0ac6fb9228",
+        "tests/skills/wrap-up/check.py": "45b93f1b661e623d69cb5a375e2265c7cca5a8ffee7141bb7e5a8fd40681f3fd",
+        "tests/skills/wrap-up/fixtures/seeds/decision-retry-budget-sixty.md": "a54727a385d01c21861ec0d33ce36411fab552469a3bd8c67067dfcb961c9be2"
+      }
     }
   ],
   "items": {
@@ -1055,6 +1096,174 @@
           "round": 2,
           "verdict": "addressed",
           "fingerprint": "144922c00b3d7d9b9c4fdb358b3af3cefcf943677b5c7663402b61be8213e569"
+        }
+      ]
+    },
+    "standards-16": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wrap-up/check.py:807-813` (PY3): `living: str | set[str] | None` is a union parameter the body must branch on: `seeded = {living} if isinstance(living, str) else set(living or ())`. The diff changed the annotation from `set` to `set[str]` and left the union. Fix: make `living` a `set[str]` only, with the two string callers (lines 934 and 1031) passing `{LIVING_NAME}`, or split it into two named parameters.",
+      "file": "tests/skills/wrap-up/check.py",
+      "line": 807,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "ac3fcf3a8ae4f812ad25d10452b290a64f1ab71367c3cfd768977b3147928da7",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "ac3fcf3a8ae4f812ad25d10452b290a64f1ab71367c3cfd768977b3147928da7"
+        }
+      ]
+    },
+    "standards-17": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `check.py` lines 763-769 (N5): the new public NamedTuple's fields `bad_fm` and `bad_src` are abbreviations at module scope. The repo's own `fm` convention makes it a judgement call. Fix: `bad_frontmatter` and `bad_source_url`.",
+      "file": "check.py",
+      "line": null,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "594ec96e3dd0437cd4d3b1958ce0844fdc4db6f834eb3e524c414b4024f93e63",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "594ec96e3dd0437cd4d3b1958ce0844fdc4db6f834eb3e524c414b4024f93e63"
+        }
+      ]
+    },
+    "standards-18": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `check.py` line 122 against the `StagedProblems(... missing_sidecar=missing ...)` construction (R3): one list is `missing` in the body and `missing_sidecar` in the field. Fix: use `missing_sidecar` for the local too.",
+      "file": "check.py",
+      "line": null,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "6b831727bab4d3d80aa63364275b8e7147e7c4fbc9b06f9be06d16982c6d23e1",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "6b831727bab4d3d80aa63364275b8e7147e7c4fbc9b06f9be06d16982c6d23e1"
+        }
+      ]
+    },
+    "spec-22": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `skills/wrap-up/SKILL.md:249` and `:251` (reopens spec-14): the fix says \"After an `unsettled:` return with no edit there is nothing to compare, so no read-again is required\", while the `unsettled` bullet says \"restore the kept copy if the helper edited the page anyway\". Intent: plan Invariant 3 and the usage page: an item-4 page is \"left unedited\". Code: with no read after the return the session cannot tell whether the helper edited; the same gap sits in the neither-line fallback (line 254, \"revise that page yourself by items 2-3\"), which has no restore step. Affected: the page's content, and the accuracy of its WAITING ON YOU entry. Fix: restore the kept copy unconditionally on any `unsettled:` or neither-line return (a Write of text the session holds), or read the page after every return and compare it with the kept copy.",
+      "file": "skills/wrap-up/SKILL.md",
+      "line": 249,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d1636953f91e3346eab6d570b6919fcfdc21eac1c701ece44905fb0c8bd4e88d",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "d1636953f91e3346eab6d570b6919fcfdc21eac1c701ece44905fb0c8bd4e88d"
+        }
+      ]
+    },
+    "spec-23": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `skills/wrap-up/SKILL.md:240` and `:249` (the new text for spec-11): `git -C <repo> status --porcelain -- <page>` uses `<repo>`, which item 3 (line 234) defines for the code repo. Intent: plan Decision 3 as narrowed: `git diff` only where the page is tracked and clean, learned before the spawn. Code: a reader cannot tell whether `<repo>` is the notebook root or the project. With the wrong repo git errors on stderr and prints nothing on stdout, which reads as \"tracked and clean\", so 5f would run `git diff` on a page it never checked. Fix: name the root at each use, `git -C <notebook root> status --porcelain -- <page>` and `git -C <notebook root> diff -- <page>`.",
+      "file": "skills/wrap-up/SKILL.md",
+      "line": 240,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d1636953f91e3346eab6d570b6919fcfdc21eac1c701ece44905fb0c8bd4e88d",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "d1636953f91e3346eab6d570b6919fcfdc21eac1c701ece44905fb0c8bd4e88d"
+        }
+      ]
+    },
+    "spec-24": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `skills/wrap-up/wiki-seed/wrap-up.md` line 32, a sibling of SKILL line 356 (the closing-line rule the fix rewrote): \"(a failed commit or push, an answer you still owe, or flagged living pages left unrevised)\" omits the exemption, so a reader takes every unrevised page as INCOMPLETE. Fix: \"flagged living pages left unrevised that are not exempt (Step 3.5 item 4)\".",
+      "file": "skills/wrap-up/wiki-seed/wrap-up.md",
+      "line": null,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a82887d7c22c5e396391b39ba70c1e29ea19e2f07eebf5818e6363bf1546b9d5",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "a82887d7c22c5e396391b39ba70c1e29ea19e2f07eebf5818e6363bf1546b9d5"
+        }
+      ]
+    },
+    "spec-25": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `skills/wrap-up/wiki-seed/wrap-up.md:73` (residual of spec-20, found by the reviewer): the shortened paragraph dropped \"(`none`, `drop all` and `skip` exempt nothing the final check flags)\" and says only \"a page whose `living page` row you dropped\". Plan Step 8 asks the usage page to say only item 4's pages and the user's by-row drops are left, and the confirmed Fact says a `none` at Step 2 exempts nothing; a reader of the usage page alone now cannot tell that `drop all` does not exempt a page. Fix: \"a page whose `living page` row you dropped by its number (`none`, `drop all` and `skip` exempt nothing)\".",
+      "file": "skills/wrap-up/wiki-seed/wrap-up.md",
+      "line": 73,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a82887d7c22c5e396391b39ba70c1e29ea19e2f07eebf5818e6363bf1546b9d5",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "a82887d7c22c5e396391b39ba70c1e29ea19e2f07eebf5818e6363bf1546b9d5"
+        }
+      ]
+    },
+    "spec-26": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `skills/wrap-up/SKILL.md:356`: `living pages not revised` appears twice on the line (the template and the example `2 living pages not revised (a.md, b.md)`); plan Step 6's done criterion says \"once\". Fix: amend the criterion to name the template, or drop the example.",
+      "file": "skills/wrap-up/SKILL.md",
+      "line": 356,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "386a67921137175cfa2eb89d5a45b5380e0fac1a6935141b0dda2d7cffbf0b1a",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "386a67921137175cfa2eb89d5a45b5380e0fac1a6935141b0dda2d7cffbf0b1a"
         }
       ]
     }
