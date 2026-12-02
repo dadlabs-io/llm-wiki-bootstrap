@@ -53,3 +53,11 @@ Load-bearing (non-binding opinion): moderately — the shared task script; the f
 - verification-result.md: VERDICT FAIL, bar unmoved (floor-guard exit 1), two hits; every other layer PASS (tests-bite OFF by the signed on-demand setting).
 - [silenced-checker] `# noqa: BLE001` on the new test driver's `except Exception` (tests/scripts/test_task_cards.py:1181): fixed by the orchestrator (no linter is configured in this repo, the marker silenced nothing; the reason kept as a plain comment); test_task_cards.py 264/264 after.
 - [unfinished-work] INSTALL-INVENTORY.md row 107 (`wiki-lint-mechanical.py`): false positive. The row already quoted `TODO:` at b173e0f (it documents what the lint flags); the change only edits "six" to "seven" on that line, and floor-guard matches `TODO` anywhere on a changed line. A rewording that keeps the word still matches; the original wording is kept. Skill suggestion filed (constraint-driven-development). Put to Mark as a named exception.
+- Mark, verbatim: "that sounds valid to skip - is that because it looks for TODO and in that file we are explaining TODO?" Answered yes. Approved: the bar-unmoved layer stays a named FAIL for the INSTALL-INVENTORY.md row 107 false positive, with this approval beside it.
+
+## Finishing decision — 2026-12-02
+
+- Verify: every layer PASS except bar-unmoved, a named FAIL approved by Mark (INSTALL-INVENTORY.md row 107, a quoted TODO; entry above). Tests-bite OFF by the signed on-demand setting, hand pass 69/70 + 1 equivalent.
+- Options put: (a) open a PR and merge it, step commits kept [my pick] / (b) merge locally. Answer verbatim: "a"
+- Record tags (shown, not objected to): code-change, group skills, new tag `task-list` (a row added to project/code-changes/README.md), `wiki-lint`. Revises an earlier recorded change: no (task-card changes #89, #101, #108 predate the archive).
+- No install in this run (task #269). Pushing llm-wiki-bootstrap is authorised (Mark, 2026-12-01).
