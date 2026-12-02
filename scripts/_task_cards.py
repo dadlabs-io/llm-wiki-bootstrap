@@ -19,7 +19,7 @@ A project has a list when its wiki has `tasks/ORDER.md` (detection, never a sett
 NOW is the first card in ORDER.md whose status is not done. A card is never deleted, so a
 number is never reused: `list: done` is the user's word that it is finished with.
 
-The six rules (`check`; every write is refused if it adds a breach, a hand edit is caught by
+The seven rules (`check`; every write is refused if it adds a breach, a hand edit is caught by
 `check`):
   1. every `list: current` card is in ORDER.md exactly once, and no other card is
   2. every id in ORDER.md has a card
@@ -27,6 +27,7 @@ The six rules (`check`; every write is refused if it adds a breach, a hand edit 
   4. the required fields are present, and list and status use their fixed words
   5. `waiting_on` is filled exactly when status is waiting
   6. next-id is above every card's id
+  7. no card has two **Steps** or two **Log** sections
 """
 
 from __future__ import annotations
@@ -34,6 +35,7 @@ from __future__ import annotations
 import datetime as _dt
 import re
 from pathlib import Path
+from typing import NamedTuple
 
 import yaml
 
@@ -51,6 +53,11 @@ NEXT_ID_RE = re.compile(r"<!--\s*next-id:\s*(\d+)\s*-->")
 ORDER_LINE_RE = re.compile(r"^\s*-\s+(\d+)\b")
 CARD_ID_RE = re.compile(r"^(\d+)-")
 MARKDOWN_HEADING_RE = re.compile(r"#+\s+(Steps|Log)\b")
+STEP_RE = re.compile(r"^\s*[-*]\s+\[([ xX])\]\s*(.*)$")
+BOX_RE = re.compile(r"\[[ xX]\]")
+LABEL_RE = re.compile(r"^([A-Za-z]*)(\d+)")
+STEP_LIMIT = 10
+SPLIT_ADVICE = "a task is a small piece with about 8-10 steps: split it into smaller cards"
 
 
 class UserError(Exception):
@@ -66,6 +73,26 @@ def heading_of(line: str) -> str | None:
             return name
     m = MARKDOWN_HEADING_RE.match(s)
     return m.group(1) if m else None
+
+
+class Step(NamedTuple):
+    idx: int  # the line's index in the card's `body.split("\n")`
+    label: str
+    done: bool
+    text: str
+
+
+def label_of(text: str) -> str:
+    """A step's label: its first word without a trailing `.`, `:` or `)`, kept only when it holds a digit."""
+    words = text.split()
+    word = words[0].rstrip(".:)") if words else ""
+    return word if any(ch.isdigit() for ch in word) else ""
+
+
+def next_label(labels: list[str]) -> str:
+    """The label for a new step: the last labelled step's letter prefix and the highest number plus one, else `1`."""
+    found = [m for m in (LABEL_RE.match(x) for x in labels) if m]
+    return "1" if not found else found[-1].group(1) + str(max(int(m.group(2)) for m in found) + 1)
 
 
 def tasks_dir_of(wiki: Path) -> Path:
@@ -162,6 +189,81 @@ class Card:
         cut = next((i for i, ln in enumerate(lines) if heading_of(ln)), len(lines))
         return lines[:cut], lines[cut:]
 
+    def duplicate_sections(self) -> list[tuple[str, int]]:
+        """The sections (`Steps`, `Log`) the body heads more than once, with how many times: rule 7."""
+        heads = [heading_of(ln) for ln in self.body.split("\n")]
+        return [(kind, heads.count(kind)) for kind in ("Steps", "Log") if heads.count(kind) > 1]
+
+    def steps(self) -> list[Step]:
+        """The steps: single-box lines of the first Steps section (to the next Steps or Log heading, else the end).
+        A line holding two or more boxes is a phase line and is skipped."""
+        lines = self.body.split("\n")
+        start = next((i for i, ln in enumerate(lines) if heading_of(ln) == "Steps"), None)
+        if start is None:
+            return []
+        end = next((i for i in range(start + 1, len(lines)) if heading_of(lines[i])), len(lines))
+        out = []
+        for i in range(start + 1, end):
+            m = STEP_RE.match(lines[i])
+            if m and len(BOX_RE.findall(lines[i])) == 1:
+                out.append(Step(i, label_of(m.group(2)), m.group(1) in "xX", m.group(2)))
+        return out
+
+    def add_step(self, title: str, label: str | None) -> str:
+        """Write `- [ ] <label>. <title>` into the Steps section (made when the card has none); returns the line."""
+        title = title.strip()
+        if not title or "\n" in title:
+            raise UserError("the step's title must be one non-empty line")
+        have = [s.label for s in self.steps() if s.label]
+        if label is None:
+            label = next_label(have)
+        elif not any(ch.isdigit() for ch in label) or any(ch.isspace() for ch in label):
+            raise UserError(f"the label {label!r} must hold a digit and no white space")
+        elif label.lower() in (h.lower() for h in have):
+            raise UserError(f"a step labelled {label!r} is already on the card; labels there: {', '.join(have)}")
+        line = f"- [ ] {label}. {title}"
+        lines = self.body.split("\n") if self.body else []
+        start = next((i for i, ln in enumerate(lines) if heading_of(ln) == "Steps"), None)
+        if start is None:
+            details, rest = self._split()
+            while details and not details[-1].strip():
+                details.pop()
+            self.body = "\n".join(details + ([""] if details else []) + ["**Steps**", "", line]
+                                  + ([""] + rest if rest else [])).strip("\n")
+            return line
+        end = next((i for i in range(start + 1, len(lines)) if heading_of(lines[i])), len(lines))
+        boxes = [i for i in range(start + 1, end) if STEP_RE.match(lines[i])]
+        if boxes:
+            indent = len(lines[boxes[-1]]) - len(lines[boxes[-1]].lstrip())
+            at = boxes[-1] + 1
+            while at < end and lines[at].strip() and len(lines[at]) - len(lines[at].lstrip()) > indent:
+                at += 1
+        else:
+            if not (start + 1 < end and not lines[start + 1].strip()):
+                lines.insert(start + 1, "")
+            at = start + 2
+        lines.insert(at, line)
+        self.body = "\n".join(lines)
+        return line
+
+    def set_step(self, label: str, done: bool) -> tuple[str, bool]:
+        """Set the box of the one step labelled `label` (any case); returns its line and whether it changed."""
+        steps = self.steps()
+        labels = ", ".join(s.label for s in steps if s.label) or "none"
+        lines = self.body.split("\n")
+        hits = [s for s in steps if s.label and s.label.lower() == label.strip().lower()]
+        if not hits:
+            raise UserError(f"no step labelled {label!r} on the card; its labels: {labels}")
+        if len(hits) > 1:
+            raise UserError(f"{label!r} is on {len(hits)} lines, so none is changed: "
+                            + "; ".join(lines[s.idx].strip() for s in hits))
+        step = hits[0]
+        if step.done == done:
+            return lines[step.idx], False
+        lines[step.idx] = BOX_RE.sub("[x]" if done else "[ ]", lines[step.idx], count=1)
+        self.body = "\n".join(lines)
+        return lines[step.idx], True
+
     def details_lines(self) -> list[str]:
         """The body's details: everything above **Steps** / **Log**."""
         return self._split()[0]
@@ -242,7 +344,7 @@ class Stack:
         cards = self.by_id()
         return [cards[n] for n in self.order if n in cards and cards[n].get("status") == "done"]
 
-    # --- the six rules
+    # --- the seven rules
     def check(self) -> list[str]:
         errs: list[str] = []
         seen: dict[int, Path] = {}
@@ -274,6 +376,8 @@ class Stack:
                 errs.append(f"rule 5: {name}: status is waiting but `waiting_on` is empty")
             if filled and not waiting:
                 errs.append(f"rule 5: {name}: `waiting_on` is filled but status is {c.fields.get('status')!r}")
+            for kind, k in c.duplicate_sections():
+                errs.append(f"rule 7: {name}: {k} **{kind}** sections (one is allowed; merge them by hand)")
         cards = self.by_id()
         counts: dict[int, int] = {}
         for n in self.order:
@@ -310,7 +414,7 @@ class Stack:
             self.dirty.add(c.id)
 
     def save(self, before: list[str]) -> None:
-        """Write the touched cards and ORDER.md, refusing a state that adds a breach of the six rules."""
+        """Write the touched cards and ORDER.md, refusing a state that adds a breach of the seven rules."""
         new = [e for e in self.check() if e not in before]
         if new:
             raise UserError("refused: the change would break the task rules:\n  " + "\n  ".join(new))

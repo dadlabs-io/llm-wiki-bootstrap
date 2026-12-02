@@ -5,7 +5,7 @@
 
 agent-builder's design (its task 173, agreed with Mark 2026-10-10): each task is a card,
 tasks/<id>-<slug>.md (YAML fields, then the body); ORDER.md lists the current cards' ids in
-working order with the next-id counter; NOW is the first card there not done. `check` runs six
+working order with the next-id counter; NOW is the first card there not done. `check` runs seven
 rules, and every write that would add a breach is refused.
 
 Task #90 (2026-10-12, every notebook on cards): cards are the only layout. The task.md list, its
@@ -15,6 +15,7 @@ written past (Mark: nothing gets lost).
 """
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import re
@@ -441,7 +442,7 @@ def body_of(tasks: Path, n: int) -> str:
 
 def fields_of(tasks: Path, n: int) -> dict:
     """The card's front matter as parsed fields, `updated` left out (a write sets it to today)."""
-    return {k: v for k, v in card(tasks, n)[0].items() if k != "updated"}
+    return {k: "" if v is None else v for k, v in card(tasks, n)[0].items() if k != "updated"}  # `next: ''` is written `next:`
 
 
 STEPS_HEADED = {
@@ -560,6 +561,417 @@ def details_refusal_message_cuts_a_long_heading_line_at_80_characters(td: Path):
           p.returncode == 2 and line[:77] + "..." in p.stderr and line[:78] not in p.stderr, (p.returncode, p.stderr))
 
 
+RULE_7_CARDS = {
+    1: "Intro\n\n**Steps**\n- [ ] 1. a\n\n**Steps**\n- [ ] 2. b",
+    2: "Intro\n\n**Steps**\n- [ ] 1. a\n\n**Steps** (plan: x)\n- [ ] 2. b",
+    3: "Intro\n\n**Log**\n\n- 2026-10-01: a\n\n**Log**\n\n- 2026-10-02: b",
+    4: "Intro\n\n**Steps**\n- [ ] 1. a\n\n## Steps\n- [ ] 2. b",
+    5: "Intro\n\n**Steps**\n- [ ] 1. a\n\n**Log**\n\n- 2026-10-01: a",
+}
+
+
+def check_exits_1_naming_rule_7_for_a_card_with_two_steps_or_two_log_headings(td: Path):
+    name = "check_exits_1_naming_rule_7_for_a_card_with_two_steps_or_two_log_headings"
+    tasks = mk_stack(td, RULE_7_CARDS)
+    p = run(tasks, "check")
+    check(f"{name}: exit 1, no ok line", p.returncode == 1 and "ok:" not in p.stdout, (p.returncode, p.stdout))
+    for n, kind in ((1, "Steps"), (2, "Steps"), (3, "Log"), (4, "Steps")):
+        check(f"{name}: #{n} two {kind} headings are named by file",
+              f"rule 7: {n}-card-{n}.md: 2 **{kind}** sections" in p.stdout, p.stdout)
+    check(f"{name}: the card with one Steps and one Log is not named", "5-card-5.md" not in p.stdout, p.stdout)
+
+
+def check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section(td: Path):
+    name = "check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section"
+    hand_edited = ("Intro\n\n**Steps** (plan: x)\n- [x] Requirements . [x] Plan\n- [ ] 5.1 odd\n  - [ ] 5.2 indented\n"
+                   "- [ ] 5.1 duplicate label\n- [ ] no label\n\n**Log**\n\n- 2026-10-01: a")
+    tasks = mk_stack(td, {1: hand_edited, 2: "just details", 3: "**Steps**\n- [ ] A1. x"})
+    p = run(tasks, "check")
+    check(f"{name}: exit 0 and the seven-rules line with the card count",
+          p.returncode == 0 and "ok: the seven task rules hold (3 cards checked)" in p.stdout, (p.returncode, p.stdout))
+
+
+def lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none(td: Path):
+    name = "lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none"
+    proj = td / "proj"
+    (proj / ".claude").mkdir(parents=True)
+    (proj / ".claude" / "wiki-config.json").write_text(json.dumps({"vault_root": str(proj), "wiki_topic": "llm-wiki"}),
+                                                       encoding="utf-8")
+    tasks = mk_stack(proj / "llm-wiki", {1: RULE_7_CARDS[5], 2: "x"})
+    entry = proj / "llm-wiki" / "wiki" / "project" / "decisions" / "decide-the-stack.md"
+    entry.parent.mkdir(parents=True)
+    entry.write_text('---\ntitle: "Decide the stack"\ndate: 2026-10-11\ntier: self\nconfidence: high\n---\n\nA decision.\n',
+                     encoding="utf-8")
+    p = run_lint("--vault", str(proj), "--strict")
+    check(f"{name}: a clean stack: the report says the seven rules hold and counts no breach",
+          "**Task cards (`tasks/`)**: 0" in p.stdout and "_None — the seven task rules hold._" in p.stdout,
+          (p.returncode, p.stdout[-600:], p.stderr[-300:]))
+    put_card(tasks, 1, RULE_7_CARDS[1])
+    p = run_lint("--vault", str(proj), "--strict")
+    check(f"{name}: a card with two Steps headings: exit 1, the rule 7 line listed",
+          p.returncode == 1 and "rule 7: 1-card-1.md: 2 **Steps** sections" in p.stdout, (p.returncode, p.stdout[-600:]))
+
+
+def save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7(td: Path):
+    name = "save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7"
+    tasks = mk_stack(td, {1: "Intro\n\n**Steps**\n- [ ] 1. a\n\n**Log**\n\n- 2026-10-01: a"})
+    for kind in ("Steps", "Log"):
+        stack = tcm.Stack(tasks)
+        before = stack.check()
+        c = stack.find(1)
+        c.body += f"\n\n**{kind}**\n\n- 2026-10-02: b"
+        stack.touch(c, "2026-12-01")
+        snap = snapshot(tasks)
+        try:
+            stack.save(before)
+            raised = None
+        except tcm.UserError as e:
+            raised = str(e)
+        check(f"{name}: a second {kind} heading is refused naming rule 7, nothing written",
+              raised is not None and f"rule 7: 1-card-1.md: 2 **{kind}** sections" in raised and snapshot(tasks) == snap,
+              raised)
+
+
+def a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write(td: Path):
+    name = "a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write"
+    tasks = mk_stack(td, {1: RULE_7_CARDS[1]})
+    p = run(tasks, "set", "1", "--next", "unrelated edit")
+    check(f"{name}: exit 0, the field written, the body as it was",
+          p.returncode == 0 and card(tasks, 1)[0]["next"] == "unrelated edit" and body_of(tasks, 1) == RULE_7_CARDS[1],
+          (p.returncode, p.stderr))
+    p = run(tasks, "check")
+    check(f"{name}: check still names the breach", p.returncode == 1 and "rule 7: 1-card-1.md" in p.stdout, p.stdout)
+
+
+def add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote(td: Path):
+    name = "add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote"
+    tasks = mk_stack(td, {1: ""})
+    for heading, use in (("**Steps**", "step "), ("**Log**", "log ")):
+        before = snapshot(tasks)
+        p = run(tasks, "add", "T", "--details", f"a\n{heading}\nb")
+        check(f"{name}: {heading} exits 2, writes nothing, tells to add the task without the line, then use "
+              f"`{use}<id>`, and never names card 100",
+              p.returncode == 2 and snapshot(tasks) == before and "without" in p.stderr
+              and f"`{use}<id>" in p.stderr and "100" not in p.stderr, (p.returncode, p.stderr))
+
+
+def refused(p: subprocess.CompletedProcess) -> bool:
+    """A refusal by the script itself (exit 2 and its own `error:` line), never argparse's usage error."""
+    return p.returncode == 2 and p.stderr.startswith("error:")
+
+
+def today() -> str:
+    return datetime.date.today().strftime("%Y-%m-%d")
+
+
+FOUR = "- [ ] A1. one\n- [ ] A2. two\n- [ ] A3. three\n- [ ] A4. four"
+TICK_CARDS = {
+    1: f"Intro\n\n**Steps**\n\n{FOUR}\n\n**Log**\n\n- 2026-10-01: a",
+    2: f"Intro\n\n**Steps**\n{FOUR}",
+    3: f"Intro\n\n**Steps** (plan: x)\n{FOUR}\n\n**Log**\n\n- 2026-10-01: a",
+}
+TWELVE = "Intro\n\n**Steps**\n" + "\n".join(f"- [ ] {i}. step {i}" for i in range(1, 13)) + "\n\n**Log**\n\n- 2026-10-01: a"
+PHASE = "- [x] Requirements (Q644-Q650) . [x] Plan . [x] Red-team (twice) . [x] Plan confirmation (Q651-Q654)"
+SHAPE_93 = ("Intro\n\n**Steps** (2026-10-11)\n" + PHASE + "\n"
+            + "\n".join(f"- [{'x' if i < 6 else ' '}] {i}. numbered {i}" for i in range(1, 18))
+            + "\n- [ ] Review, fix all\n- [ ] Finish\n\n**Log**\n\n- 2026-10-01: a")
+
+
+def tick_sets_only_the_named_box_printing_the_line_with_updated_today(td: Path):
+    name = "tick_sets_only_the_named_box_printing_the_line_with_updated_today"
+    tasks = mk_stack(td, TICK_CARDS)
+    for n, body in TICK_CARDS.items():
+        fields = fields_of(tasks, n)
+        p = run(tasks, "step", str(n), "tick", "a2")
+        lines = p.stdout.splitlines()
+        check(f"{name}: #{n} exit 0, the changed line then tasks_dir=",
+              p.returncode == 0 and "- [x] A2. two" in lines[0] and lines[-1].startswith("tasks_dir="),
+              (p.returncode, p.stdout, p.stderr))
+        check(f"{name}: #{n} the body differs by that one box",
+              body_of(tasks, n) == body.replace("- [ ] A2. two", "- [x] A2. two"), body_of(tasks, n))
+        check(f"{name}: #{n} the fields are as they were and updated is today",
+              fields_of(tasks, n) == fields and card(tasks, n)[0]["updated"] == today(), card(tasks, n)[0])
+
+
+def tick_with_a_note_adds_one_dated_log_line_creating_the_log_when_the_card_has_none(td: Path):
+    name = "tick_with_a_note_adds_one_dated_log_line_creating_the_log_when_the_card_has_none"
+    tasks = mk_stack(td, TICK_CARDS)
+    entry = f"- {today()}: step A2: tests green"
+    for n, body in TICK_CARDS.items():
+        p = run(tasks, "step", str(n), "tick", "A2", "--note", "tests   green")
+        ticked = body.replace("- [ ] A2. two", "- [x] A2. two")
+        want = ticked + f"\n{entry}" if "**Log**" in body else ticked + f"\n\n**Log**\n\n{entry}"
+        check(f"{name}: #{n} the box and one Log line, nothing else",
+              p.returncode == 0 and body_of(tasks, n) == want, (p.returncode, p.stderr, body_of(tasks, n)))
+
+
+def untick_restores_the_box_that_tick_set(td: Path):
+    name = "untick_restores_the_box_that_tick_set"
+    tasks = mk_stack(td, TICK_CARDS)
+    for n, body in TICK_CARDS.items():
+        p = run(tasks, "step", str(n), "tick", "A2")
+        check(f"{name}: #{n} tick first set the box", p.returncode == 0 and "- [x] A2. two" in body_of(tasks, n),
+              (p.returncode, p.stderr))
+        p = run(tasks, "step", str(n), "untick", "A2")
+        check(f"{name}: #{n} exit 0, the line printed unticked, the body as it was",
+              p.returncode == 0 and "- [ ] A2. two" in p.stdout.splitlines()[0] and body_of(tasks, n) == body,
+              (p.returncode, p.stdout, body_of(tasks, n)))
+
+
+def tick_matches_a_label_written_dotted_letter_suffixed_or_indented_in_any_case(td: Path):
+    name = "tick_matches_a_label_written_dotted_letter_suffixed_or_indented_in_any_case"
+    lines = ["- [ ] 5.1 dotted", "- [ ] 6.4.12b odd", "  - [ ] 7. indented", "- [ ] 8) paren", "- [ ] 9: colon",
+             "* [ ] 10. star", "- [ ] W1. letter"]
+    body = "Intro\n\n**Steps**\n" + "\n".join(lines)
+    tasks = mk_stack(td, {1: body})
+    for i, label in enumerate(("5.1", "6.4.12B", "7", "8", "9", "10", "w1")):
+        p = run(tasks, "step", "1", "tick", label)
+        lines[i] = lines[i].replace("[ ]", "[x]", 1)
+        check(f"{name}: {label} ticks only its line", p.returncode == 0
+              and body_of(tasks, 1) == "Intro\n\n**Steps**\n" + "\n".join(lines), (p.returncode, p.stderr, body_of(tasks, 1)))
+
+
+def tick_refuses_an_unknown_empty_or_unlabelled_target_listing_the_labels_on_the_card(td: Path):
+    name = "tick_refuses_an_unknown_empty_or_unlabelled_target_listing_the_labels_on_the_card"
+    body = f"Intro\n\n**Steps**\n- [ ] 1. a . [ ] 2. b\n{FOUR}\n- [x] Finish"
+    tasks = mk_stack(td, {1: body})
+    for target in ("A9", "", "Finish", "1", "b"):
+        before = snapshot(tasks)
+        p = run(tasks, "step", "1", "tick", target)
+        check(f"{name}: {target!r} refused, lists A1, A2, A3, A4, writes nothing",
+              refused(p) and "A1, A2, A3, A4" in p.stderr and snapshot(tasks) == before, (p.returncode, p.stderr))
+
+
+def tick_refuses_a_label_on_two_lines_naming_both_lines(td: Path):
+    name = "tick_refuses_a_label_on_two_lines_naming_both_lines"
+    tasks = mk_stack(td, {1: "**Steps**\n- [ ] A1. first\n- [ ] a1. second\n- [ ] A2. other"})
+    before = snapshot(tasks)
+    p = run(tasks, "step", "1", "tick", "A1")
+    check(f"{name}: refused, both lines named, nothing written",
+          refused(p) and "A1. first" in p.stderr and "a1. second" in p.stderr and snapshot(tasks) == before,
+          (p.returncode, p.stderr))
+
+
+def step_refuses_an_unknown_card_or_two_steps_or_log_headings_naming_check(td: Path):
+    name = "step_refuses_an_unknown_card_or_two_steps_or_log_headings_naming_check"
+    tasks = mk_stack(td, {1: RULE_7_CARDS[1], 3: RULE_7_CARDS[3], 5: RULE_7_CARDS[5]})
+    before = snapshot(tasks)
+    p = run(tasks, "step", "99", "tick", "1")
+    check(f"{name}: unknown card", refused(p) and "no card #99" in p.stderr and snapshot(tasks) == before, p.stderr)
+    for n in (1, 3):
+        for extra in ((), ("--note", "x")):
+            p = run(tasks, "step", str(n), "tick", "1", *extra)
+            check(f"{name}: #{n} {extra} refused naming check, nothing written",
+                  refused(p) and "check" in p.stderr and snapshot(tasks) == before, (p.returncode, p.stderr))
+    p = run(tasks, "step", "5", "tick", "1")
+    check(f"{name}: a card with one Steps and one Log is not refused for that", p.returncode == 0, p.stderr)
+
+
+def step_refuses_a_label_with_tick_a_note_with_untick_or_an_empty_note(td: Path):
+    name = "step_refuses_a_label_with_tick_a_note_with_untick_or_an_empty_note"
+    tasks = mk_stack(td, {1: f"**Steps**\n{FOUR}"})
+    before = snapshot(tasks)
+    for args, flag in ((("tick", "A1", "--label", "X1"), "--label"), (("untick", "A1", "--label", "X1"), "--label"),
+                       (("untick", "A1", "--note", "x"), "--note"), (("tick", "A1", "--note", ""), "--note")):
+        p = run(tasks, "step", "1", *args)
+        check(f"{name}: {' '.join(args)!r} refused naming {flag}, nothing written",
+              refused(p) and flag in p.stderr and snapshot(tasks) == before, (p.returncode, p.stderr))
+
+
+def tick_on_an_already_ticked_step_exits_0_saying_so_writing_nothing(td: Path):
+    name = "tick_on_an_already_ticked_step_exits_0_saying_so_writing_nothing"
+    tasks = mk_stack(td, {1: "**Steps**\n- [x] A1. one\n- [ ] A2. two"})
+    before = snapshot(tasks)
+    p = run(tasks, "step", "1", "tick", "A1")
+    check(f"{name}: tick of a ticked step", p.returncode == 0 and "already ticked" in p.stdout
+          and p.stdout.splitlines()[-1].startswith("tasks_dir=") and snapshot(tasks) == before, (p.stdout, p.stderr))
+    p = run(tasks, "step", "1", "untick", "A2")
+    check(f"{name}: untick of an unticked step", p.returncode == 0 and "already unticked" in p.stdout
+          and snapshot(tasks) == before, (p.stdout, p.stderr))
+
+
+def tick_with_a_note_on_an_unchanged_step_is_refused_saying_it_is_already_so(td: Path):
+    name = "tick_with_a_note_on_an_unchanged_step_is_refused_saying_it_is_already_so"
+    tasks = mk_stack(td, {1: "**Steps**\n- [x] A1. one\n- [ ] A2. two"})
+    before = snapshot(tasks)
+    p = run(tasks, "step", "1", "tick", "A1", "--note", "again")
+    check(f"{name}: a note on a ticked step", refused(p) and "already ticked" in p.stderr and snapshot(tasks) == before,
+          (p.returncode, p.stderr))
+
+
+def tick_changes_one_box_on_a_12_step_card_or_a_93_shaped_card_leaving_the_phase_line_untouched(td: Path):
+    name = "tick_changes_one_box_on_a_12_step_card_or_a_93_shaped_card_leaving_the_phase_line_untouched"
+    tasks = mk_stack(td, {1: TWELVE, 2: SHAPE_93})
+    for n, body, old, new in ((1, TWELVE, "- [ ] 7. step 7", "- [x] 7. step 7"),
+                              (2, SHAPE_93, "- [ ] 9. numbered 9", "- [x] 9. numbered 9")):
+        fields = fields_of(tasks, n)
+        run(tasks, "step", str(n), "tick", "9" if n == 2 else "7")
+        check(f"{name}: #{n} without a note the body differs in that box only",
+              body_of(tasks, n) == body.replace(old, new) and fields_of(tasks, n) == fields, body_of(tasks, n))
+        run(tasks, "step", str(n), "untick", "9" if n == 2 else "7")
+        run(tasks, "step", str(n), "tick", "9" if n == 2 else "7", "--note", "n")
+        check(f"{name}: #{n} with a note the body differs in that box plus one Log line",
+              body_of(tasks, n) == body.replace(old, new) + f"\n- {today()}: step {'9' if n == 2 else '7'}: n",
+              body_of(tasks, n))
+
+
+def steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels(td: Path):
+    name = "steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels"
+    body = "\n".join(["- [ ] loose before", "**Steps** (plan)", "- [x] Requirements . [ ] Plan", "- [ ] A1. first",
+                    "  - [X] A2. indented done", "* [ ] 5.1 star", "- [ ] Finish", "plain text", "**Log**",
+                    "- [ ] in log"])
+    got = [tuple(s) for s in tcm.Card(td, {}, body).steps()]
+    check(f"{name}: a phase line, loose and Log boxes are not steps", got == [
+        (3, "A1", False, "A1. first"), (4, "A2", True, "A2. indented done"), (5, "5.1", False, "5.1 star"),
+        (6, "", False, "Finish")], got)
+    got = [s.label for s in tcm.Card(td, {}, "**Steps**\n- [ ] 1. a\n**Steps**\n- [ ] 2. b").steps()]
+    check(f"{name}: a second Steps heading ends the section", got == ["1"], got)
+    got = [s.label for s in tcm.Card(td, {}, "## Steps\n- [ ] 1. a").steps()]
+    check(f"{name}: a Markdown heading starts it", got == ["1"], got)
+    table = [("1. a", "1"), ("A2. x", "A2"), ("5.1 y", "5.1"), ("6.4.12b z", "6.4.12b"), ("4b. q", "4b"),
+             ("Finish", ""), ("2) x", "2"), ("A2: x", "A2"), ("", "")]
+    got = [(t, tcm.label_of(t), w) for t, w in table]
+    check(f"{name}: label_of", all(g == w for _, g, w in got), [t for t in got if t[1] != t[2]])
+
+
+def with_line_after(body: str, after: str, new: str) -> str:
+    lines = body.split("\n")
+    lines.insert(lines.index(after) + 1, new)
+    return "\n".join(lines)
+
+
+def add_puts_the_new_step_right_after_the_last_box_line_continuing_the_cards_label_scheme(td: Path):
+    name = "add_puts_the_new_step_right_after_the_last_box_line_continuing_the_cards_label_scheme"
+    tail = "\n\n**Log**\n\n- 2026-10-01: a"
+    cases = [
+        ("A scheme", "Intro\n\n**Steps**\n\n- [ ] A1. one\n- [x] A2. two\n- [ ] A3. three" + tail, (), "- [ ] A3. three",
+         "- [ ] A4. New one"),
+        ("numbers", "Intro\n\n**Steps**\n- [ ] 1. a\n- [ ] 2. b\n- [ ] 3. c" + tail, (), "- [ ] 3. c", "- [ ] 4. New one"),
+        ("dotted", "Intro\n\n**Steps**\n- [ ] 5.1 a" + tail, (), "- [ ] 5.1 a", "- [ ] 6. New one"),
+        ("unlabelled", "Intro\n\n**Steps**\n- [ ] Finish" + tail, (), "- [ ] Finish", "- [ ] 1. New one"),
+        ("explicit label", "Intro\n\n**Steps**\n- [ ] A1. one" + tail, ("--label", "X9"), "- [ ] A1. one",
+         "- [ ] X9. New one"),
+        ("highest number", "**Steps**\n- [ ] A3. a\n- [ ] A1. b\n- [ ] A2. c", (), "- [ ] A2. c", "- [ ] A4. New one"),
+        ("title stripped", "**Steps**\n- [ ] 1. a", (), "- [ ] 1. a", "- [ ] 2. New one"),
+    ]
+    tasks = mk_stack(td, {i: c[1] for i, c in enumerate(cases, 1)})
+    for i, (what, body, extra, after, new) in enumerate(cases, 1):
+        fields = fields_of(tasks, i)
+        title = "  New one  " if what == "title stripped" else "New one"
+        p = run(tasks, "step", str(i), "add", title, *extra)
+        lines = p.stdout.splitlines()
+        check(f"{name}: {what}: exit 0, the written line printed, then tasks_dir=",
+              p.returncode == 0 and new in lines[0] and lines[-1].startswith("tasks_dir="), (p.returncode, p.stdout, p.stderr))
+        check(f"{name}: {what}: the body gains that one line after {after!r}",
+              body_of(tasks, i) == with_line_after(body, after, new), body_of(tasks, i))
+        check(f"{name}: {what}: fields as they were, updated today",
+              fields_of(tasks, i) == fields and card(tasks, i)[0]["updated"] == today(), card(tasks, i)[0])
+
+
+def add_creates_a_steps_section_above_the_log_or_at_the_end_when_the_card_has_none(td: Path):
+    name = "add_creates_a_steps_section_above_the_log_or_at_the_end_when_the_card_has_none"
+    cases = {1: ("Intro\n\n**Log**\n\n- 2026-10-01: a", "Intro\n\n**Steps**\n\n- [ ] 1. New\n\n**Log**\n\n- 2026-10-01: a"),
+             2: ("Intro", "Intro\n\n**Steps**\n\n- [ ] 1. New"),
+             3: ("", "**Steps**\n\n- [ ] 1. New"),
+             4: ("**Log**\n\n- 2026-10-01: a", "**Steps**\n\n- [ ] 1. New\n\n**Log**\n\n- 2026-10-01: a")}
+    tasks = mk_stack(td, {n: c[0] for n, c in cases.items()})
+    for n, (body, want) in cases.items():
+        p = run(tasks, "step", str(n), "add", "New")
+        check(f"{name}: #{n} {body[:12]!r}", p.returncode == 0 and body_of(tasks, n) == want,
+              (p.returncode, p.stderr, body_of(tasks, n)))
+
+
+def add_puts_the_new_step_after_the_continuation_lines_of_the_last_box_line(td: Path):
+    name = "add_puts_the_new_step_after_the_continuation_lines_of_the_last_box_line"
+    tail = "\n\n**Log**\n\n- 2026-10-01: a"
+    cases = {1: ("**Steps**\n- [ ] A1. one\n  note under one\n  more note" + tail, "  more note", "- [ ] A2. New"),
+             2: ("**Steps**\n- [ ] A1. one\n  - [ ] A1a. sub\n    deeper text" + tail, "    deeper text", "- [ ] A2. New"),
+             3: ("**Steps**\n- [ ] A1. one\n  note\nunindented prose" + tail, "  note", "- [ ] A2. New")}
+    tasks = mk_stack(td, {n: c[0] for n, c in cases.items()})
+    for n, (body, after, new) in cases.items():
+        p = run(tasks, "step", str(n), "add", "New")
+        check(f"{name}: #{n} the new top-level line follows {after!r}",
+              p.returncode == 0 and body_of(tasks, n) == with_line_after(body, after, new), (p.stderr, body_of(tasks, n)))
+
+
+def add_under_a_steps_heading_with_no_box_line_inserts_one_blank_line_between(td: Path):
+    name = "add_under_a_steps_heading_with_no_box_line_inserts_one_blank_line_between"
+    tasks = mk_stack(td, {1: "Intro\n\n**Steps** (plan: x)"})
+    p = run(tasks, "step", "1", "add", "New")
+    check(f"{name}: a blank line, then the step", p.returncode == 0
+          and body_of(tasks, 1) == "Intro\n\n**Steps** (plan: x)\n\n- [ ] 1. New", (p.stderr, body_of(tasks, 1)))
+
+
+def add_to_a_markdown_steps_heading_adds_a_fifth_box_in_that_section_keeping_one_heading(td: Path):
+    name = "add_to_a_markdown_steps_heading_adds_a_fifth_box_in_that_section_keeping_one_heading"
+    body = "Intro\n\n## Steps\n\n- [x] 1. a\n- [x] 2. b\n- [ ] 3. c\n- [ ] 4. d\n\n**Log**\n\n- 2026-10-01: x"
+    tasks = mk_stack(td, {1: body})
+    p = run(tasks, "step", "1", "add", "New")
+    check(f"{name}: the fifth box follows the fourth, one heading",
+          p.returncode == 0 and body_of(tasks, 1) == with_line_after(body, "- [ ] 4. d", "- [ ] 5. New"), (p.stderr, body_of(tasks, 1)))
+    p = run(tasks, "check")
+    check(f"{name}: check is clean", p.returncode == 0, p.stdout)
+
+
+def add_past_ten_steps_writes_the_line_then_warns_with_the_count(td: Path):
+    name = "add_past_ten_steps_writes_the_line_then_warns_with_the_count"
+    def steps_of(k: int) -> str:
+        return "**Steps**\n" + "\n".join(f"- [ ] {i}. s{i}" for i in range(1, k + 1))
+    tasks = mk_stack(td, {1: steps_of(9), 2: steps_of(10), 3: steps_of(12)})
+    p = run(tasks, "step", "1", "add", "New")
+    check(f"{name}: the 10th step is written without a warning", p.returncode == 0 and "warning" not in p.stdout
+          and "- [ ] 10. New" in body_of(tasks, 1), (p.stdout, p.stderr))
+    for n, k in ((2, 11), (3, 13)):
+        p = run(tasks, "step", str(n), "add", "New")
+        lines = p.stdout.splitlines()
+        check(f"{name}: #{n} step {k} is written, then the warning, exit 0",
+              p.returncode == 0 and f"- [ ] {k}. New" in body_of(tasks, n) and f"- [ ] {k}. New" in lines[0]
+              and lines[1] == f"warning: #{n} now has {k} steps; a task is a small piece with about 8-10 steps: "
+                              "split it into smaller cards" and lines[-1].startswith("tasks_dir="), (p.returncode, p.stdout))
+
+
+def add_to_a_93_shaped_card_adds_only_the_one_line_after_the_last_box(td: Path):
+    name = "add_to_a_93_shaped_card_adds_only_the_one_line_after_the_last_box"
+    tasks = mk_stack(td, {1: SHAPE_93})
+    fields = fields_of(tasks, 1)
+    p = run(tasks, "step", "1", "add", "New")
+    check(f"{name}: label 18, the phase line and the rest as they were",
+          p.returncode == 0 and body_of(tasks, 1) == with_line_after(SHAPE_93, "- [ ] Finish", "- [ ] 18. New")
+          and fields_of(tasks, 1) == fields, (p.stderr, body_of(tasks, 1)))
+
+
+def step_add_refuses_a_bad_title_label_or_note_writing_nothing(td: Path):
+    name = "step_add_refuses_a_bad_title_label_or_note_writing_nothing"
+    tasks = mk_stack(td, {1: "**Steps**\n- [ ] A1. one"})
+    before = snapshot(tasks)
+    for what, args in (("empty title", ("",)), ("blank title", ("   ",)), ("newline title", ("a\nb",)),
+                       ("label on the card", ("T", "--label", "A1")), ("label on the card, other case", ("T", "--label", "a1")),
+                       ("label with no digit", ("T", "--label", "X")), ("label with white space", ("T", "--label", "A 2")),
+                       ("a note", ("T", "--note", "x"))):
+        p = run(tasks, "step", "1", "add", *args)
+        check(f"{name}: {what}", refused(p) and snapshot(tasks) == before, (p.returncode, p.stderr))
+
+
+def step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings(td: Path):
+    name = "step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings"
+    tasks = mk_stack(td, {n: RULE_7_CARDS[n] for n in (1, 2, 3, 4)})
+    before = snapshot(tasks)
+    p = run(tasks, "step", "99", "add", "T")
+    check(f"{name}: unknown card", refused(p) and "no card #99" in p.stderr and snapshot(tasks) == before, p.stderr)
+    for n in (1, 2, 3, 4):
+        p = run(tasks, "step", str(n), "add", "T")
+        check(f"{name}: #{n} refused naming check", refused(p) and "check" in p.stderr and snapshot(tasks) == before,
+              (p.returncode, p.stderr))
+
+
+def next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1(td: Path):
+    name = "next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1"
+    table = [([], "1"), (["A1", "A2"], "A3"), (["1", "2", "3"], "4"), (["5.1"], "6"), (["A3", "B1"], "B4"),
+             (["A3", "A1"], "A4"), (["4b"], "5"), (["6.4.12b"], "7"), (["(2"], "1")]
+    got = [(labels, tcm.next_label(labels), want) for labels, want in table]
+    check(f"{name}: {len(table)} label lists", all(g == w for _, g, w in got), [t for t in got if t[1] != t[2]])
+
+
 STEPS_TESTS = [
     set_refuses_details_text_with_a_steps_heading_line_leaving_the_card_untouched,
     set_refuses_details_text_with_a_log_heading_line_pointing_to_the_log_command,
@@ -570,6 +982,34 @@ STEPS_TESTS = [
     heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form,
     details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line,
     details_refusal_message_cuts_a_long_heading_line_at_80_characters,
+    check_exits_1_naming_rule_7_for_a_card_with_two_steps_or_two_log_headings,
+    check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section,
+    lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none,
+    save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7,
+    a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write,
+    add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote,
+    tick_sets_only_the_named_box_printing_the_line_with_updated_today,
+    tick_with_a_note_adds_one_dated_log_line_creating_the_log_when_the_card_has_none,
+    untick_restores_the_box_that_tick_set,
+    tick_matches_a_label_written_dotted_letter_suffixed_or_indented_in_any_case,
+    tick_refuses_an_unknown_empty_or_unlabelled_target_listing_the_labels_on_the_card,
+    tick_refuses_a_label_on_two_lines_naming_both_lines,
+    step_refuses_an_unknown_card_or_two_steps_or_log_headings_naming_check,
+    step_refuses_a_label_with_tick_a_note_with_untick_or_an_empty_note,
+    tick_on_an_already_ticked_step_exits_0_saying_so_writing_nothing,
+    tick_with_a_note_on_an_unchanged_step_is_refused_saying_it_is_already_so,
+    tick_changes_one_box_on_a_12_step_card_or_a_93_shaped_card_leaving_the_phase_line_untouched,
+    steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels,
+    add_puts_the_new_step_right_after_the_last_box_line_continuing_the_cards_label_scheme,
+    add_creates_a_steps_section_above_the_log_or_at_the_end_when_the_card_has_none,
+    add_puts_the_new_step_after_the_continuation_lines_of_the_last_box_line,
+    add_under_a_steps_heading_with_no_box_line_inserts_one_blank_line_between,
+    add_to_a_markdown_steps_heading_adds_a_fifth_box_in_that_section_keeping_one_heading,
+    add_past_ten_steps_writes_the_line_then_warns_with_the_count,
+    add_to_a_93_shaped_card_adds_only_the_one_line_after_the_last_box,
+    step_add_refuses_a_bad_title_label_or_note_writing_nothing,
+    step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings,
+    next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1,
 ]
 
 with tempfile.TemporaryDirectory() as tmp_steps:

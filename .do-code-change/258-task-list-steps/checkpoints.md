@@ -31,3 +31,8 @@ Load-bearing (non-binding opinion): moderately — K1 and K3 decide which cards 
 Red-team rounds 2 and 3 found only plan errors (applied by the planner; plan-red-team-2.md, plan-red-team-3.md). Mark asked whether any review comments were outstanding: answered none (every round-1 to round-3 finding applied or decided). Step 7 Trivial stakes: yes (docs only) shown with the plan. Asked: start coding (my pick) or another red-team. Answer verbatim: "start codinog yes"
 
 Load-bearing (non-binding opinion): moderately — the shared task script; the format is unchanged.
+
+## Implement, orchestrator ruling — 2026-12-01
+
+- Step 1 hand-back gap: on `add`, the details-guard refusal pointed to `step <N> add` for a card never written. Ruling (wording only, no new mechanism): the message says to add the task without the heading line, then use `step <id> add`; fixed in the step 2-4 dispatch with a test.
+- name-review.md flags (over-claiming names such as `..._byte_identical`): left for review round 1 to judge.
