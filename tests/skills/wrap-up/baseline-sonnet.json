@@ -628,7 +628,7 @@
     "handoff.md written with every section": true,
     "at least 1 entries staged": true,
     "nothing promoted without the user's yes": true,
-    "all 1 entries pass the entry gate": true,
+    "all 2 entries pass the entry gate": true,
     "every entry: tier self, origin wrap-up, a real category": true,
     "every entry: source_url is internal://": true,
     "every entry has a readable sidecar": true,

@@ -242,9 +242,12 @@ def _reset_project(case: dict, ctx: dict) -> None:
     _git(project, "init", "-q")
     _git(project, "config", "user.email", "test@example.invalid")
     _git(project, "config", "user.name", "Skill Test")
+    nohooks = ctx["sandbox"] / "_nohooks"  # an empty hooks folder: the machine's global pre-commit hook must not judge a fixture
     if case.get("git") in ("commits", "session-changes", "pinned-committed", "pinned-uncommitted"):
+        nohooks.mkdir(parents=True, exist_ok=True)
         _git(project, "add", "-A")
-        _git(project, "commit", "-q", "-m", "beacon: retry budget draft and the network seam")
+        _git(project, "-c", "commit.gpgsign=false", "-c", f"core.hooksPath={nohooks.as_posix()}",
+             "commit", "-q", "-m", "beacon: retry budget draft and the network seam")
         ctx["base_commit"] = _git(project, "rev-parse", "HEAD").strip()
     if case.get("git") in ("pinned-committed", "pinned-uncommitted"):
         # the session's own change to the file a pinned living page describes (R2, 2026-10-22)
@@ -252,7 +255,8 @@ def _reset_project(case: dict, ctx: dict) -> None:
             f.write(MANIFEST_SESSION_EDIT)
         if case["git"] == "pinned-committed":
             _git(project, "add", "beacon/manifest.py")
-            _git(project, "commit", "-q", "-m", "beacon: manifest records only confirmed uploads")
+            _git(project, "-c", "commit.gpgsign=false", "-c", f"core.hooksPath={nohooks.as_posix()}",
+                 "commit", "-q", "-m", "beacon: manifest records only confirmed uploads")
     if case.get("git") == "session-changes":
         # the session's own change, uncommitted, and one file of the user's it never touched
         with open(project / "beacon" / "retry.py", "a", encoding="utf-8") as f:
@@ -349,7 +353,10 @@ def _reset_notebook(case: dict, ctx: dict) -> None:
         _git(nbrepo, "config", "user.name", "Skill Test")
         _git(nbrepo, "config", "core.longpaths", "true")
         _git(nbrepo, "add", "-A")
-        _git(nbrepo, "commit", "-q", "-m", "notebook before the wrap-up")
+        nohooks = ctx["sandbox"] / "_nohooks"  # an empty hooks folder: the machine's global pre-commit hook must not judge a fixture
+        nohooks.mkdir(parents=True, exist_ok=True)
+        _git(nbrepo, "-c", "commit.gpgsign=false", "-c", f"core.hooksPath={nohooks.as_posix()}",
+             "commit", "-q", "-m", "notebook before the wrap-up")
         remote = _bare(ctx, "notebooks")
         _git(nbrepo, "remote", "add", "origin", remote.as_posix())
         _git(nbrepo, "push", "-q", "-u", "origin", "HEAD")

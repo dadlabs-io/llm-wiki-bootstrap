@@ -60,6 +60,14 @@ Developer run, 2026-12-02, fixed point ab21ac6, HEAD 433feb1. No commit, no inst
 - Baselines re-merged with `as_baseline()`: unsettled case from `173504` (Sonnet) and `173806` (Opus); the other three cases from `171557`, both models. Every entry identical to the stored one, so `git diff` on both baseline files is empty.
 - Denial in 20261202-165141 (Sonnet, stale case): the denied call (event 94) was a post-spawn compound `cd ...; uv run ... wiki-lint-mechanical.py ...; sed -n ... lint-report.md; cat ...; ...`, after the helper returned and the page was re-read (event 87). The hook said read-guard refused the partial `sed`. It was the bookkeeping lint re-run, not a spawn; the session ran the lint again at events 97-98.
 
+## Pre-finish fix: sandbox hooks
+Developer run, 2026-12-02, Mark's "why would we not fix these first?" (checkpoints.md, Pre-finish gate). No commit, no install.
+- `eval-case-writer` (legacy-review, foreground) gave three blocks for check.py: the base and pinned-committed commits in `_reset_project` and the notebooks commit in `_reset_notebook`, each with `-c commit.gpgsign=false -c core.hooksPath=<sandbox>/_nohooks` (an empty folder, made with mkdir). Reply saved unchanged as `eval-case-writer-reply-sandbox-hooks.md`; the three blocks applied by Edit without change. No case, no check changed. The writer notes push hooks are not covered.
+- Offline proof re-run: 4 ideal runs pass, every planted mistake fails its own check, `FAILURES: none`.
+- Run `20261202-180812` (four cases, both models, $9.42): 8 of 8 pass, including `pinned-page-moves-to-latest-commit` on both models.
+- Baselines re-merged per case with `as_baseline()` from that run. 7 of 8 entries identical. One changed: Sonnet `no-living-pages-skips-the-step`, the check name `all 1 entries pass the entry gate` became `all 2 entries pass the entry gate` (the name carries the staged count; no value flipped). Opus: no change.
+- One chained command with a pipe was run in the offline-proof call (`| tail`); no effect.
+
 ## Not done
 - No check-freeze freeze: no Python test file is frozen (cases are eval cases; plan names none).
 - One chained shell command in a probe (`&&` and a pipe) during the pinned diagnosis; no effect.

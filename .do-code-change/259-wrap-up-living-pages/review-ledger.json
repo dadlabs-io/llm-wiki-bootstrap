@@ -175,11 +175,11 @@
       "line": null,
       "first_round": 1,
       "last_seen_round": 1,
-      "verdict": "open",
-      "verdict_round": null,
+      "verdict": "wontfix",
+      "verdict_round": 3,
       "fingerprint": "5f936c330249e60c6dd50861b36caff5bd17efa85c0a78fd46f70f0ac6fb9228",
       "fingerprint_kind": "file-diff",
-      "fp_verdict": null,
+      "fp_verdict": "VERDICT: standards-1 FALSE POSITIVE \u2014 gate 4 (Proof) FAIL: Mark chose \"Writer replaces it\" at plan confirmation (checkpoints.md as committed in e481a83; AskUserQuestion option 1 plus his queued correction \"I meant 1 (B of 4)\"), eval-case-writer a43b55c90af1075d0 (the only writer before f344255) delivered the living-final-check kind and the exact deletion of _check_living_stale and its dispatch in one SubagentHandback, and rebuilding f344255's check.py from f344255^ plus that reply (plus the brief's Agent/Task line) equals the committed file (True), with all four cases and the seed verbatim, which meets the amended tests/skills/README.md rule",
       "history": [
         {
           "round": 1,
@@ -191,6 +191,11 @@
           "verdict": "open",
           "fingerprint": "5f936c330249e60c6dd50861b36caff5bd17efa85c0a78fd46f70f0ac6fb9228",
           "note": "wontfix refused: no FALSE POSITIVE verdict line from fp-check for this id"
+        },
+        {
+          "round": 3,
+          "verdict": "wontfix",
+          "fingerprint": "5f936c330249e60c6dd50861b36caff5bd17efa85c0a78fd46f70f0ac6fb9228"
         }
       ]
     },
