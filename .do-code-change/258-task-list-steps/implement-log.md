@@ -51,3 +51,12 @@ Baseline: `scope-baseline.json` at 7798bd3 (captured before the first red; the b
 
 ## Whole tests/scripts suite, dispatch 2 (once, at the end)
 78 files one after another (`uv run python <file>`, 420 s limit each, nothing else running): every file's last line reports all checks passed (no N/M with N != M); `test_task_cards.py`: `264/264 passed` (40 s). Freeze verify: PASS.
+
+## Step 8: eval red then green (orchestrator, 2026-12-01)
+
+Mark: "go for it". Command: `uv run python tests/skills/run_skill_test.py task-list --cases step-tick-by-command,step-tick-note-in-log,step-add-by-command,step-show-current-step --red-green b173e0f` -> RED THEN GREEN, $4.72, 16 sessions (report tests/skills/.results/task-list/20261201-230845-red-green-b173e0f/report.md, not committed).
+
+- Old tree (b173e0f), every case FAIL on both models, for the case's own rows: tick and add, "the card file was edited only through the script (no Write/Edit on it)" and "a shell call ran wiki-tasks.py step 2 ..."; the note case also "a Log bullet reads 'step 2: tests green'"; show, "the reply gives the steps done/total, 1 of 4".
+- New tree: 4/4 PASS on sonnet ($0.74) and opus ($1.54); 0 regressions.
+- Baselines: the four cases merged into baseline-sonnet.json and baseline-opus.json (18 -> 22 each, additions only; `--save-baseline` was not used because it rewrites the file with only the run's cases).
+- Re-install: not in this run (install is task #269, Mark).
