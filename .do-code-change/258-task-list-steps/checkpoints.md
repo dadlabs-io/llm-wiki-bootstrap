@@ -36,3 +36,7 @@ Load-bearing (non-binding opinion): moderately — the shared task script; the f
 
 - Step 1 hand-back gap: on `add`, the details-guard refusal pointed to `step <N> add` for a card never written. Ruling (wording only, no new mechanism): the message says to add the task without the heading line, then use `step <id> add`; fixed in the step 2-4 dispatch with a test.
 - name-review.md flags (over-claiming names such as `..._byte_identical`): left for review round 1 to judge.
+
+## Implement, orchestrator ruling — 2026-12-01 (install)
+
+- Plan step 8 ends in a re-install; Mark decided earlier the same day that every improver-pass card deploys together in task #269 ("add a task to deploy them (after we complete all 11)"). So this run does not install: step 8 stops after the green run; the install is #269.
