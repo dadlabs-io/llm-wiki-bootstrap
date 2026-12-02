@@ -791,7 +791,7 @@
       "last_seen_round": 2,
       "verdict": "wontfix",
       "verdict_round": 3,
-      "fingerprint": "45b93f1b661e623d69cb5a375e2265c7cca5a8ffee7141bb7e5a8fd40681f3fd",
+      "fingerprint": "6f89385b575f2e71c30bf1e2be1dd530e39fcec75aa39d96cdac55acc3b78d74",
       "fingerprint_kind": "file-diff",
       "fp_verdict": "VERDICT: standards-15 FALSE POSITIVE \u2014 gate 4 (Proof) FAIL: check.py at 24e7c03 equals 24e7c03^ with eval-case-writer a3431731a3881b4fb's Block 1/Block 2 spliced in plus writer a1269d15b6345a08e's three NamedTuple edits (rebuilt == committed: True), and every changed baseline entry equals as_baseline() of runs 20261202-162137 / 163348 (8 of 8 match)",
       "history": [
@@ -809,6 +809,11 @@
           "round": 3,
           "verdict": "wontfix",
           "fingerprint": "45b93f1b661e623d69cb5a375e2265c7cca5a8ffee7141bb7e5a8fd40681f3fd"
+        },
+        {
+          "round": 3,
+          "verdict": "wontfix",
+          "fingerprint": "6f89385b575f2e71c30bf1e2be1dd530e39fcec75aa39d96cdac55acc3b78d74"
         }
       ]
     },

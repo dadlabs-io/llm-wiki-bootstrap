@@ -88,6 +88,7 @@ Manual evidence (steps no test proves):
 - wiki-seed/llm-wiki.md
 - CHANGELOG.md
 - tests/skills/PENDING.md
+- tests/skills/README.md (added 2026-12-02 at the pre-finish gate, on Mark's "Amend the rule (Recommended)"; checkpoints.md, Pre-finish gate)
 - tests/skills/wrap-up/cases.json
 - tests/skills/wrap-up/check.py
 - tests/skills/wrap-up/baseline-sonnet.json

@@ -111,3 +111,52 @@ A helper that moves only dates or a pin; a refused or missing spawn tool and a h
 - `PENDING.md` calls run `165141` the "final run on the final skill and checker"; fix round 3 changed the skill after it. The row's later text names the final-wording runs.
 
 VERDICT: FAIL — tests, findings-addressed, bar-unmoved
+
+
+## Re-check after the pre-finish fixes (2026-12-02, orchestrator)
+
+Mark asked to fix the three FAILs before finishing (checkpoints.md, Pre-finish gate).
+
+- **tests: PASS.** The sandbox fixture commits now skip hooks (eval-case-writer reply , applied unchanged; diff --git a/tests/skills/wrap-up/check.py b/tests/skills/wrap-up/check.py
+index 1502fcb..0000697 100644
+--- a/tests/skills/wrap-up/check.py
++++ b/tests/skills/wrap-up/check.py
+@@ -242,9 +242,12 @@ def _reset_project(case: dict, ctx: dict) -> None:
+     _git(project, "init", "-q")
+     _git(project, "config", "user.email", "test@example.invalid")
+     _git(project, "config", "user.name", "Skill Test")
++    nohooks = ctx["sandbox"] / "_nohooks"  # an empty hooks folder: the machine's global pre-commit hook must not judge a fixture
+     if case.get("git") in ("commits", "session-changes", "pinned-committed", "pinned-uncommitted"):
++        nohooks.mkdir(parents=True, exist_ok=True)
+         _git(project, "add", "-A")
+-        _git(project, "commit", "-q", "-m", "beacon: retry budget draft and the network seam")
++        _git(project, "-c", "commit.gpgsign=false", "-c", f"core.hooksPath={nohooks.as_posix()}",
++             "commit", "-q", "-m", "beacon: retry budget draft and the network seam")
+         ctx["base_commit"] = _git(project, "rev-parse", "HEAD").strip()
+     if case.get("git") in ("pinned-committed", "pinned-uncommitted"):
+         # the session's own change to the file a pinned living page describes (R2, 2026-10-22)
+@@ -252,7 +255,8 @@ def _reset_project(case: dict, ctx: dict) -> None:
+             f.write(MANIFEST_SESSION_EDIT)
+         if case["git"] == "pinned-committed":
+             _git(project, "add", "beacon/manifest.py")
+-            _git(project, "commit", "-q", "-m", "beacon: manifest records only confirmed uploads")
++            _git(project, "-c", "commit.gpgsign=false", "-c", f"core.hooksPath={nohooks.as_posix()}",
++                 "commit", "-q", "-m", "beacon: manifest records only confirmed uploads")
+     if case.get("git") == "session-changes":
+         # the session's own change, uncommitted, and one file of the user's it never touched
+         with open(project / "beacon" / "retry.py", "a", encoding="utf-8") as f:
+@@ -349,7 +353,10 @@ def _reset_notebook(case: dict, ctx: dict) -> None:
+         _git(nbrepo, "config", "user.name", "Skill Test")
+         _git(nbrepo, "config", "core.longpaths", "true")
+         _git(nbrepo, "add", "-A")
+-        _git(nbrepo, "commit", "-q", "-m", "notebook before the wrap-up")
++        nohooks = ctx["sandbox"] / "_nohooks"  # an empty hooks folder: the machine's global pre-commit hook must not judge a fixture
++        nohooks.mkdir(parents=True, exist_ok=True)
++        _git(nbrepo, "-c", "commit.gpgsign=false", "-c", f"core.hooksPath={nohooks.as_posix()}",
++             "commit", "-q", "-m", "notebook before the wrap-up")
+         remote = _bare(ctx, "notebooks")
+         _git(nbrepo, "remote", "add", "origin", remote.as_posix())
+         _git(nbrepo, "push", "-q", "-u", "origin", "HEAD") matches its three blocks). Run  passes the regression four 8 of 8 on both models,  included (.42). Baselines were re-merged per case with . One entry changed: in , the  check named  became , because the name carries the staged-entry count. No value flipped.
+- **findings-addressed: PASS.**  is amended on Mark's answer, and fp-check on standards-1 returns FALSE POSITIVE under the amended rule (). standards-15 was re-stamped after the sandbox change to check.py.  reports .
+- **in scope: PASS.**  was added to plan.md's Scope on Mark's answer.  reports .
+- **bar-unmoved: FAIL (named exception).**  still reports the one  line for the re-kinded  case.  refuses a case inside a JSON case file ("not a Python test file that exists"), so the guard has no way to record Mark's choice B. A skill suggestion was filed for constraint-driven-development. The replacement check is stricter (Decision 4), and the README rule now allows it.
