@@ -533,7 +533,7 @@ def heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form(td: Pa
              ("### Log", "Log"), ("## Steps (plan)", "Steps"), ("## Steps.", "Steps"),
              ("a **Steps** b", None), ("**Logs**", None), ("**Stepsx**", None), ("##Steps", None),
              ("## Stepsx", None), ("## steps", None), ("**steps**", None), ("## Logs", None), ("- [ ] x", None),
-             ("", None), ("Steps", None), ("# Other", None)]
+             ("", None), ("Steps", None), ("# Other", None), ("see ## Steps", None)]
     got = [(line, tcm.heading_of(line), want) for line, want in table]
     check(f"{name}: {len(table)} lines", all(g == w for _, g, w in got), [t for t in got if t[1] != t[2]])
 
@@ -550,6 +550,15 @@ def details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line(td:
     p = run(tasks, "set", "1", "--details", "", "--replace-details")
     check(f"{name}: an empty --details still clears the details", p.returncode == 0 and body_of(tasks, 1) == "",
           (p.returncode, p.stderr, body_of(tasks, 1)))
+
+
+def details_refusal_message_keeps_a_heading_line_of_exactly_80_characters(td: Path):
+    name = "details_refusal_message_keeps_a_heading_line_of_exactly_80_characters"
+    tasks = mk_stack(td, {1: ""})
+    line = "**Steps** " + "w" * 70
+    p = run(tasks, "set", "1", "--details", f"a\n{line}\nb")
+    check(f"{name}: the 80 characters are named whole, with no `...`",
+          len(line) == 80 and p.returncode == 2 and f'("{line}")' in p.stderr, (p.returncode, p.stderr))
 
 
 def details_refusal_message_cuts_a_long_heading_line_at_80_characters(td: Path):
@@ -815,6 +824,15 @@ def tick_changes_one_box_on_a_12_step_card_or_a_93_shaped_card_leaving_the_phase
               body_of(tasks, n))
 
 
+def tick_note_logs_the_label_as_written_on_the_card_not_as_typed(td: Path):
+    name = "tick_note_logs_the_label_as_written_on_the_card_not_as_typed"
+    tasks = mk_stack(td, {1: TICK_CARDS[1]})
+    p = run(tasks, "step", "1", "tick", "a2", "--note", "x")
+    check(f"{name}: `tick a2` on step A2 logs `step A2: x`",
+          p.returncode == 0 and f"- {today()}: step A2: x" in body_of(tasks, 1).split("\n")
+          and "- [x] A2. two" in body_of(tasks, 1), (p.returncode, p.stderr, body_of(tasks, 1)))
+
+
 def steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels(td: Path):
     name = "steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels"
     body = "\n".join(["- [ ] loose before", "**Steps** (plan)", "- [x] Requirements . [ ] Plan", "- [ ] A1. first",
@@ -972,6 +990,140 @@ def next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1(td: 
     check(f"{name}: {len(table)} label lists", all(g == w for _, g, w in got), [t for t in got if t[1] != t[2]])
 
 
+def cells(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line(td: Path):
+    name = "show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line"
+    all_done = "**Steps**\n" + "\n".join(f"- [x] {i}. s{i}" for i in range(1, 8))
+    tasks = mk_stack(td, {1: "**Steps**\n- [x] A1. one\n- [x] A2. two\n- [ ] A3. three\n- [ ] A4. four",
+                          2: all_done, 3: "just details", 4: SHAPE_93,
+                          5: ("**Steps**\n- [x] A1. one\n- [ ] A2. two", {"list": "backlog"}),
+                          6: ("no steps here", {"list": "backlog"})})
+    p = run(tasks, "show")
+    head = "| # | Task | Owner | Status | Steps | P | Next / waiting on |"
+    sep = "|---|---|---|---|---|---|---|"
+    check(f"{name}: both tables carry the Steps column after Status",
+          p.returncode == 0 and p.stdout.count(head) == 2 and p.stdout.count(sep) == 2, (p.returncode, p.stdout, p.stderr))
+    rows = {int(cs[0]): cs for ln in p.stdout.splitlines() if ln.startswith("| ") and (cs := cells(ln))[0].isdigit()}
+    got = {n: rows[n][4] for n in rows}
+    check(f"{name}: done/total per card, empty with no steps, the phase line not counted",
+          got == {1: "2/4", 2: "7/7", 3: "", 4: "5/19", 5: "1/2", 6: ""}, got)
+    check(f"{name}: the cells around Steps are where they were",
+          rows[1] == ["1", "Card 1", "main", "ready", "2/4", "", ""], rows[1])
+
+
+def show_names_the_first_open_step_on_the_now_line_or_says_all_ticked_or_adds_nothing(td: Path):
+    name = "show_names_the_first_open_step_on_the_now_line_or_says_all_ticked_or_adds_nothing"
+    long_text = "L1. " + "w" * 90
+    cases = [
+        ("a labelled step", "**Steps**\n- [x] A1. one\n- [x] A2. two\n- [ ] A3. three\n- [ ] A4. four",
+         "NOW: #1 Card 1 (ready, owner main) - step 3 of 4: A3. three"),
+        ("a phase line before the steps", SHAPE_93, "NOW: #1 Card 1 (ready, owner main) - step 6 of 19: 6. numbered 6"),
+        ("unlabelled steps", "**Steps**\n- [x] Draft\n- [ ] Finish\n- [ ] Ship",
+         "NOW: #1 Card 1 (ready, owner main) - step 2 of 3: Finish"),
+        ("a long step", f"**Steps**\n- [ ] {long_text}", f"NOW: #1 Card 1 (ready, owner main) - step 1 of 1: {long_text[:77]}..."),
+        ("an 80-character step", f"**Steps**\n- [ ] {long_text[:80]}",
+         f"NOW: #1 Card 1 (ready, owner main) - step 1 of 1: {long_text[:80]}"),
+        ("every step ticked", "**Steps**\n- [x] 1. a\n- [x] 2. b\n- [X] 3. c", "NOW: #1 Card 1 (ready, owner main) - all 3 steps ticked"),
+        ("no steps", "Just details", "NOW: #1 Card 1 (ready, owner main)"),
+        ("two Steps headings", "**Steps**\n- [x] 1. a\n- [ ] 2. b\n\n**Steps**\n- [ ] 3. c",
+         "NOW: #1 Card 1 (ready, owner main) - step 2 of 2: 2. b"),
+    ]
+    for what, body, want in cases:
+        tasks = mk_stack(td / what.replace(" ", "-"), {1: body})
+        p = run(tasks, "show")
+        now = next((ln for ln in p.stdout.splitlines() if ln.startswith("NOW: ")), None)
+        check(f"{name}: {what}", p.returncode == 0 and now == want, (p.returncode, now, p.stderr))
+
+
+def a_markdown_steps_card_shows_its_list_counted_with_the_added_step(td: Path):
+    name = "a_markdown_steps_card_shows_its_list_counted_with_the_added_step"
+    body = "Intro\n\n## Steps\n\n- [x] 1. a\n- [x] 2. b\n- [ ] 3. c\n- [ ] 4. d\n\n**Log**\n\n- 2026-10-01: x"
+    tasks = mk_stack(td, {1: body})
+    p = run(tasks, "step", "1", "add", "New")
+    check(f"{name}: the step is added", p.returncode == 0, (p.returncode, p.stderr))
+    p = run(tasks, "show")
+    row = next((cells(ln) for ln in p.stdout.splitlines() if ln.startswith("| 1 |")), [])
+    check(f"{name}: show counts n/5", len(row) == 7 and row[4] == "2/5", (row, p.stdout))
+    check(f"{name}: and names step 3 as the current one", "NOW: #1 Card 1 (ready, owner main) - step 3 of 5: 3. c" in p.stdout,
+          p.stdout)
+    p = run(tasks, "set", "1", "--details", "Fresh intro", "--replace-details")
+    want = with_line_after(body, "- [ ] 4. d", "- [ ] 5. New").replace("Intro", "Fresh intro")
+    check(f"{name}: set --replace-details keeps the list and the Log", p.returncode == 0 and body_of(tasks, 1) == want,
+          (p.stderr, body_of(tasks, 1)))
+
+
+def n_steps(k: int) -> str:
+    return "Intro\n\n**Steps**\n" + "\n".join(f"- [ ] {i}. s{i}" for i in range(1, k + 1)) + "\n\n**Log**\n\n- 2026-10-01: a"
+
+
+SIZE_ADVICE = "a task is a small piece with about 8-10 steps: split it into smaller cards"
+
+
+def check_lists_each_card_over_ten_steps_as_a_warning_after_the_ok_line_exit_0(td: Path):
+    name = "check_lists_each_card_over_ten_steps_as_a_warning_after_the_ok_line_exit_0"
+    tasks = mk_stack(td, {1: n_steps(12), 2: (n_steps(12), {"list": "backlog"}), 3: n_steps(10), 4: n_steps(11),
+                          5: (n_steps(20), {"list": "done"}), 6: "no steps"})
+    p = run(tasks, "check")
+    lines = p.stdout.splitlines()
+    want = ["ok: the seven task rules hold (6 cards checked)",
+            f"warning: 1-card-1.md: 12 steps (more than 10): {SIZE_ADVICE}",
+            f"warning: 2-card-2.md: 12 steps (more than 10): {SIZE_ADVICE}",
+            f"warning: 4-card-4.md: 11 steps (more than 10): {SIZE_ADVICE}"]
+    check(f"{name}: exit 0, the ok line, one warning per card over 10 (not 10, not a done card), then tasks_dir=",
+          p.returncode == 0 and lines[:-1] == want and lines[-1].startswith("tasks_dir="), (p.returncode, p.stdout, p.stderr))
+
+
+def check_prints_a_rule_7_error_before_a_size_warning_exit_1(td: Path):
+    name = "check_prints_a_rule_7_error_before_a_size_warning_exit_1"
+    tasks = mk_stack(td, {1: RULE_7_CARDS[1], 2: n_steps(12)})
+    p = run(tasks, "check")
+    lines = p.stdout.splitlines()
+    check(f"{name}: errors first, the warning after, then tasks_dir=, exit 1",
+          p.returncode == 1 and len(lines) == 3 and lines[0].startswith("rule 7: 1-card-1.md")
+          and lines[1] == f"warning: 2-card-2.md: 12 steps (more than 10): {SIZE_ADVICE}"
+          and lines[2].startswith("tasks_dir="), (p.returncode, p.stdout))
+
+
+def size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it(td: Path):
+    name = "size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it"
+    tasks = mk_stack(td, {1: n_steps(12), 2: n_steps(10)})
+    stack = tcm.Stack(tasks)
+    check(f"{name}: check() has no error for a card of 12 steps", stack.check() == [], stack.check())
+    check(f"{name}: size_warnings() names the one card with its count",
+          stack.size_warnings() == [f"warning: 1-card-1.md: 12 steps (more than 10): {SIZE_ADVICE}"], stack.size_warnings())
+
+
+def a_card_of_93_steps_never_makes_a_write_or_check_refuse(td: Path):
+    name = "a_card_of_93_steps_never_makes_a_write_or_check_refuse"
+    tasks = mk_stack(td, {1: n_steps(93), 2: "x"})
+    cmds = (("check",), ("set", "1", "--next", "n"), ("set", "1", "--details", "d", "--replace-details"),
+            ("step", "1", "tick", "50"), ("step", "1", "untick", "50"), ("step", "1", "add", "More"),
+            ("log", "1", "note"), ("set", "2", "--next", "other"), ("done", "1"))
+    for args in cmds:
+        p = run(tasks, *args)
+        check(f"{name}: `{' '.join(args)}` exits 0", p.returncode == 0, (p.returncode, p.stdout, p.stderr))
+
+
+def lint_reports_no_task_card_problem_for_a_card_over_ten_steps(td: Path):
+    name = "lint_reports_no_task_card_problem_for_a_card_over_ten_steps"
+    proj = td / "proj"
+    (proj / ".claude").mkdir(parents=True)
+    (proj / ".claude" / "wiki-config.json").write_text(json.dumps({"vault_root": str(proj), "wiki_topic": "llm-wiki"}),
+                                                       encoding="utf-8")
+    mk_stack(proj / "llm-wiki", {1: n_steps(12), 2: "x"})
+    entry = proj / "llm-wiki" / "wiki" / "project" / "decisions" / "decide-the-stack.md"
+    entry.parent.mkdir(parents=True)
+    entry.write_text('---\ntitle: "Decide the stack"\ndate: 2026-10-11\ntier: self\nconfidence: high\n---\n\nA decision.\n',
+                     encoding="utf-8")
+    p = run_lint("--vault", str(proj), "--strict")
+    check(f"{name}: zero task-card problems, the seven-rules line, no steps warning",
+          "**Task cards (`tasks/`)**: 0" in p.stdout and "_None — the seven task rules hold._" in p.stdout
+          and "12 steps" not in p.stdout, (p.returncode, p.stdout[-600:], p.stderr[-300:]))
+
+
 STEPS_TESTS = [
     set_refuses_details_text_with_a_steps_heading_line_leaving_the_card_untouched,
     set_refuses_details_text_with_a_log_heading_line_pointing_to_the_log_command,
@@ -982,6 +1134,8 @@ STEPS_TESTS = [
     heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form,
     details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line,
     details_refusal_message_cuts_a_long_heading_line_at_80_characters,
+    details_refusal_message_keeps_a_heading_line_of_exactly_80_characters,
+    tick_note_logs_the_label_as_written_on_the_card_not_as_typed,
     check_exits_1_naming_rule_7_for_a_card_with_two_steps_or_two_log_headings,
     check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section,
     lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none,
@@ -1010,6 +1164,14 @@ STEPS_TESTS = [
     step_add_refuses_a_bad_title_label_or_note_writing_nothing,
     step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings,
     next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1,
+    show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line,
+    show_names_the_first_open_step_on_the_now_line_or_says_all_ticked_or_adds_nothing,
+    a_markdown_steps_card_shows_its_list_counted_with_the_added_step,
+    check_lists_each_card_over_ten_steps_as_a_warning_after_the_ok_line_exit_0,
+    check_prints_a_rule_7_error_before_a_size_warning_exit_1,
+    size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it,
+    a_card_of_93_steps_never_makes_a_write_or_check_refuse,
+    lint_reports_no_task_card_problem_for_a_card_over_ten_steps,
 ]
 
 with tempfile.TemporaryDirectory() as tmp_steps:

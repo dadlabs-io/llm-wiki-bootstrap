@@ -399,6 +399,12 @@ class Stack:
             errs.append(f"rule 1: {self.order_path} does not exist")
         return errs
 
+    def size_warnings(self) -> list[str]:
+        """One line per current or backlog card over STEP_LIMIT steps. Never in `check()`: a size is no breach."""
+        return [f"warning: {c.path.name}: {len(c.steps())} steps (more than {STEP_LIMIT}): {SPLIT_ADVICE}"
+                for c in self.cards
+                if c.get("list") in ("current", "backlog") and len(c.steps()) > STEP_LIMIT]
+
     # --- writing
     def order_text(self) -> str:
         cards = self.by_id()
@@ -468,6 +474,23 @@ def _next_cell(c: Card) -> str:
     return str(c.get("next"))
 
 
+def _steps_cell(c: Card) -> str:
+    steps = c.steps()
+    return f"{sum(s.done for s in steps)}/{len(steps)}" if steps else ""
+
+
+def _now_step(c: Card) -> str:
+    """The NOW line's tail: the first open step by its position, or that all are ticked, or nothing with no steps."""
+    steps = c.steps()
+    if not steps:
+        return ""
+    for k, s in enumerate(steps, 1):
+        if not s.done:
+            text = s.text if len(s.text) <= 80 else s.text[:77] + "..."
+            return f" - step {k} of {len(steps)}: {text}"
+    return f" - all {len(steps)} steps ticked"
+
+
 def render(stack: Stack, tag: str | None = None) -> list[str]:
     def keep(c: Card) -> bool:
         return tag is None or tag.lower() in [str(t).lower() for t in (c.get("tags") or [])]
@@ -477,21 +500,22 @@ def render(stack: Stack, tag: str | None = None) -> list[str]:
     now = stack.now()
     for c in stack.done_above_now():
         out.append(f"Done, waiting for the user's word to remove: #{c.id} {c.get('title')}")
-    out.append(f"NOW: #{now.id} {now.get('title')} ({now.get('status')}, owner {now.get('owner')})"
+    out.append(f"NOW: #{now.id} {now.get('title')} ({now.get('status')}, owner {now.get('owner')}){_now_step(now)}"
                if now else "NOW: nothing open in ORDER.md (ask the user what to work on)")
-    out += ["", "### Order", "", "| # | Task | Owner | Status | P | Next / waiting on |", "|---|---|---|---|---|---|"]
+    out += ["", "### Order", "", "| # | Task | Owner | Status | Steps | P | Next / waiting on |",
+            "|---|---|---|---|---|---|---|"]
     for n in stack.order:
         c = cards.get(n)
         if c is None or not keep(c):
             continue
         out.append(f"| {n} | {_cell(c.get('title'))} | {_cell(c.get('owner'))} | {c.get('status')} | "
-                   f"{_cell(c.get('priority'))} | {_cell(_next_cell(c))} |")
+                   f"{_steps_cell(c)} | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |")
     # each owner's cards doing, ready, then waiting: the backlog has no ORDER.md, so `order` cannot place them
     rank = {"doing": 0, "ready": 1, "waiting": 2}
     backlog = sorted((c for c in stack.cards if c.get("list") == "backlog" and c.id is not None and keep(c)),
                      key=lambda c: (str(c.get("owner")).lower(), rank.get(c.get("status"), 3), c.id))
-    out += ["", f"### {BACKLOG}", "", "| # | Task | Owner | Status | P | Next / waiting on |",
-            "|---|---|---|---|---|---|"]
+    out += ["", f"### {BACKLOG}", "", "| # | Task | Owner | Status | Steps | P | Next / waiting on |",
+            "|---|---|---|---|---|---|---|"]
     out += [f"| {c.id} | {_cell(c.get('title'))} | {_cell(c.get('owner'))} | {c.get('status')} | "
-            f"{_cell(c.get('priority'))} | {_cell(_next_cell(c))} |" for c in backlog]
+            f"{_steps_cell(c)} | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |" for c in backlog]
     return out

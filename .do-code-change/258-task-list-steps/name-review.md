@@ -30,3 +30,15 @@ Holds: the `set` Steps and Log tests, the `log_appends...` test, the 80-characte
 - `step_add_refuses_a_bad_title_label_or_note_writing_nothing`: "writing nothing" by `snapshot()` over `*.md`. Trade-off accepted.
 - `add_past_ten_steps_writes_the_line_then_warns_with_the_count`: "without a warning" is read on stdout only. Trade-off accepted (the script prints no warning to stderr).
 - Holds: the other seven. `tcm` is defined at module level earlier in the file (the dump does not list it).
+
+## Step 5 (one doubt-reviewer, `check-freeze.py names --step 5` output read from a file)
+- `show_puts_steps_done_over_total_...`: the "cells around Steps" check compares cells 0-3 and the row length of card 1 only (P and Next not compared); `rows` is a dict by id, so "both tables" is checked by the header count (2) and per card, no card is in both tables. Trade-off accepted: the header and separator counts of 2 pin both tables; a card is never in both. Held for a strengthening after the mutation pass.
+- `show_names_the_first_open_step_...`: cases also assert the 77+`...` cut, `[X]` as ticked and a second Steps heading ignored; name states the one fact (the NOW tail), the cases are its variants. Trade-off accepted.
+- `a_markdown_steps_card_shows_...`: also asserts the NOW line and `set --replace-details` keeping list and Log; the NOW check is a substring of stdout; `step add`'s exit is not asserted (the 2/5 count and the exact-body check after `set` catch a missing add). Held for a strengthening (exit of `step add`, name) after the mutation pass.
+- Could not settle: whether a failed `check()` turns the test red: it does, the driver counts every FAIL line and the script exits 1 (seen in the red runs of steps 1-6).
+
+## Step 6 (one doubt-reviewer, `check-freeze.py names --step 6` output read from a file)
+- `tick_note_logs_the_label_...`: the tick itself was not asserted. Fixed: the box is asserted ticked; re-frozen with a reason.
+- `a_card_of_93_steps_never_makes_a_write_or_check_refuse`: exit 0 only, no read-back; a refusal that exits 0 is not seen. Trade-off accepted: every refusal in this script exits 2 (the other tests assert it), the write's effect is pinned by the step 3 and 4 tests.
+- `lint_reports_no_task_card_problem_...`: no positive proof the card was scanned; exit code not asserted (the lint exits 3 in a scratch project, no qmd collection). Trade-off accepted; M33 shows it reads the card (fails when the warning joins `check()`).
+- Holds: the three `check`/`size_warnings` tests and the 80-character test.

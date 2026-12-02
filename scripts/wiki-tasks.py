@@ -35,7 +35,7 @@ Usage:
   python wiki-tasks.py log <N> "<what happened>"
   python wiki-tasks.py step <N> add "<title>" [--label <L>] | tick <label> [--note "<text>"] | untick <label>
   python wiki-tasks.py remove <N> --confirmed
-  python wiki-tasks.py check                         # the seven rules; exit 1 on a breach
+  python wiki-tasks.py check                         # the seven rules; exit 1 on a breach; a card over 10 steps is a warning
 add/set also take --priority P1|P2|P3, --tags "a,b", --waiting-on "<text>", --link <target>.
 Every command takes --cwd <dir> (resolve the wiki from there) and --tasks-dir <dir> (the cards folder itself;
 tests). Statuses: ready, doing, waiting, done ("to do" reads as ready; "parked" moves the task to the backlog).
@@ -290,6 +290,8 @@ def run_command(args, stack: "tc.Stack") -> int:
             print(where)
             return 3
         print("\n".join(errs) if errs else f"ok: the seven task rules hold ({len(stack.cards)} cards checked)")
+        for warning in stack.size_warnings():
+            print(warning)
         print(where)
         return 1 if errs else 0
 

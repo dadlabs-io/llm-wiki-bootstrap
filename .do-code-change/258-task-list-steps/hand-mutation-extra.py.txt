@@ -1,0 +1,9 @@
+# extra mutants for hand-mutation.py.txt (its EXTRA hook): the heading_of over-accepting forms, and changed lines the first list missed
+m("E1", TC, sub('if s.startswith(f"**{name}**"):', 'if f"**{name}**" in s:'))                         # a heading accepted mid-line
+m("E2", TC, sub('if s.startswith(f"**{name}**"):', 'if s.startswith(f"**{name}"):'))                  # `**Logs**` accepted
+m("E3", TC, sub("m = MARKDOWN_HEADING_RE.match(s)", "m = MARKDOWN_HEADING_RE.search(s)"))               # a Markdown heading anywhere in the line
+m("E4", TC, sub("title = title.strip()", "title = title"))                                              # title not stripped
+m("E5", TC, sub("while details and not details[-1].strip():\n                details.pop()", "while False:\n                details.pop()"))   # trailing blanks of the details kept
+m("E6", TC, sub("STEP_RE = re.compile(r\"^\\s*[-*]\\s+\\[([ xX])\\]\\s*(.*)$\")", "STEP_RE = re.compile(r\"^\\s*[-]\\s+\\[([ xX])\\]\\s*(.*)$\")"))   # `*` bullets not steps
+m("E7", TC, sub('c.get("list") in ("current", "backlog") and len(c.steps()) > STEP_LIMIT]', 'c.get("list") in ("current", "backlog") and len(c.steps()) > STEP_LIMIT + 1]'))   # the limit off by one
+m("E8", TC, sub("            return f\" - step {k} of {len(steps)}: {text}\"", "            return f\" - step {k} of {len(steps)}: {s.label}\""))   # the label alone, not the text

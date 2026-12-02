@@ -91,21 +91,6 @@
   },
   {
     "file": "tests/scripts/test_task_cards.py",
-    "test_name": "heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "f9b497895684c5596fe199c35ad24d960e45935e6bbf120783e6813f4a79b663",
-    "frozen_at_step": 1,
-    "frozen_at": "2026-12-02",
-    "red": {
-      "command": "uv run python tests/scripts/test_task_cards.py",
-      "exit": 1,
-      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
-      "date": "2026-12-02"
-    }
-  },
-  {
-    "file": "tests/scripts/test_task_cards.py",
     "test_name": "details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -594,5 +579,192 @@
       }
     ],
     "unfrozen_reason": "name review round 1: the name claims two Steps or Log headings; the noted and Markdown second-heading forms were staged but unused, now all four are asserted"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_names_the_first_open_step_on_the_now_line_or_says_all_ticked_or_adds_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "650adae90803ea5b63a6399d96815457b454c479eff5c1dcfa266b0c2ed19470",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL a_markdown_steps_card_counts_its_list_after_step_add_and_keeps_it_through_replace_details: and names step 3 as the current one  [NOW: #1 Card 1 (ready, owner main)\n### Order\n| # | Task | Owner | Status | P | Next / waiting on |\n|---|---|---|---|---|---|\n| 1 | Card 1 | main | ready |  |  |\n### Backlog\n| # | Task | Owner | Status | P | Next / waiting on |\n|---|---|---|---|---|---|\ntasks_dir=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmplukexf9j\\t39\\wiki\\tasks\n]\nPASS a_markdown_steps_card_counts_its_list_after_step_add_and_keeps_it_through_replace_details: set --replace-details keeps the list and the Log\n235/247 passed",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_lists_each_card_over_ten_steps_as_a_warning_after_the_ok_line_exit_0",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0ae6abac4798550beb3e49a9aaaf515b4f93f761e4875f4124c56eb7e65c76c5",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it: raised NotImplementedError()\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `check` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --next n` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --details d --replace-details` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 tick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 untick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 add More` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `log 1 note` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 2 --next other` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `done 1` exits 0\nPASS lint_reports_no_task_card_problem_for_a_card_over_ten_steps: zero task-card problems, the seven-rules line, no steps warning\n258/261 passed",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_prints_a_rule_7_error_before_a_size_warning_exit_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "69cfeab5bba0b9eb40e38fbfa2961ef929ad632ec0e792b1dc0019daa2254d89",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it: raised NotImplementedError()\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `check` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --next n` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --details d --replace-details` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 tick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 untick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 add More` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `log 1 note` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 2 --next other` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `done 1` exits 0\nPASS lint_reports_no_task_card_problem_for_a_card_over_ten_steps: zero task-card problems, the seven-rules line, no steps warning\n258/261 passed",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fb0e199dc1e2f9ccbb678e4d63e52bd47a1a75d059cf17ae7c772d1936cd4a51",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it: raised NotImplementedError()\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `check` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --next n` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --details d --replace-details` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 tick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 untick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 add More` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `log 1 note` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 2 --next other` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `done 1` exits 0\nPASS lint_reports_no_task_card_problem_for_a_card_over_ten_steps: zero task-card problems, the seven-rules line, no steps warning\n258/261 passed",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_card_of_93_steps_never_makes_a_write_or_check_refuse",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5aeb0cb4f0e005c14bb1791edb4243574ae03832bc2786ba61e9a808c953263d",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "an invariant guard, green on the stub; bite shown by hand mutant M33 (size warnings moved into check()): its run fails this test on 'check exits 0' and 'step 1 add More exits 0' (implement-log, step 6)",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "lint_reports_no_task_card_problem_for_a_card_over_ten_steps",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "499a268a993fdb4e78f765c9fc64b1f55951d3a65815b29db853754f5e9aad9d",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "an invariant guard, green on the stub; bite shown by hand mutant M33 (size warnings moved into check()): its run fails this test on 'zero task-card problems' (implement-log, step 6)",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "details_refusal_message_keeps_a_heading_line_of_exactly_80_characters",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2a58a416388ffd17ee58bd5a7d94dea2d084b69893fc782965608726e345fbf6",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a survivor test: hand mutant W6 (<= 80 changed to < 80) survived the first pass; the rerun (hand-mutation-rerun-result.json) kills it with this test",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c7e608d61aa8f40030ef15e7d2418379836054535b3938888cf5d9295ee7e2cc",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a row added to a table test that was red before; E3 killed with it (hand-mutation-rerun-result.json)",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "hand mutation: row 'see ## Steps' added; hand mutant E3 (Markdown regex .match -> .search) survived without it",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "c7e608d61aa8f40030ef15e7d2418379836054535b3938888cf5d9295ee7e2cc"
+      }
+    ],
+    "unfrozen_reason": "hand mutation: row 'see ## Steps' added; hand mutant E3 (Markdown regex .match -> .search) survived without it"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9ee7c83e5a08a9d61c507082bfa8873e36b41f7dbb98c9ed7cf98188427dcdbc",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a strengthened check of a test that was red before the Steps column existed (step 5 red run); the stricter row equality passes on the green code",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: the whole row of card 1 is compared (P and Next cells), not its first four cells",
+        "date": "2026-12-02",
+        "step": 5,
+        "hash": "9ee7c83e5a08a9d61c507082bfa8873e36b41f7dbb98c9ed7cf98188427dcdbc"
+      }
+    ],
+    "unfrozen_reason": "name review: the whole row of card 1 is compared (P and Next cells), not its first four cells"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_markdown_steps_card_shows_its_list_counted_with_the_added_step",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "701250f34bb6c94d6c72354cd915fe8391c0147fe1497e3145c20781f7acd4a9",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a strengthened check of a test that was red before the Steps column existed (step 5 red run); the added assertion passes on the green code",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: the exit of step add is asserted",
+        "date": "2026-12-02",
+        "step": 5,
+        "hash": "701250f34bb6c94d6c72354cd915fe8391c0147fe1497e3145c20781f7acd4a9"
+      }
+    ],
+    "unfrozen_reason": "name review: the exit of step add is asserted"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "tick_note_logs_the_label_as_written_on_the_card_not_as_typed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "81fac96ad72459cd46dcd6d6abeaf2369adba292d4af21041476e68e58646338",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a survivor test: hand mutant W14 survived the first pass; the rerun (hand-mutation-rerun-result.json) kills it; the added box assertion passes on the green code",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: the box of A2 is asserted ticked",
+        "date": "2026-12-02",
+        "step": 6,
+        "hash": "81fac96ad72459cd46dcd6d6abeaf2369adba292d4af21041476e68e58646338"
+      }
+    ],
+    "unfrozen_reason": "name review: the box of A2 is asserted ticked"
   }
 ]

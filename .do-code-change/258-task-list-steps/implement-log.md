@@ -27,3 +27,27 @@ Baseline: `scope-baseline.json` at 7798bd3 (captured before the first red; the b
 
 ## Whole tests/scripts suite, once, at the end of the dispatch
 78 files run one after another (`uv run python <file>`): 77 exit 0 with every check passed (counts in the hand-back). `test_task_cards.py` hit the 280 s per-file limit of the loop while three reviewer runs and waits shared the machine (rc 124, no result line); alone it ran `233/233 passed` in 52 s.
+
+## Step 5 - `show`: Steps column, NOW's current step (dispatch 2)
+- 3 tests frozen red (witness: whole script exit 1). Red run: `235/247 passed`; each new check red for its own reason (header without `Steps`, empty cell, NOW line with no tail). The `set --replace-details` check inside the Markdown test was already green (nothing to change there). One rename (the freeze tool refused `and` in a name).
+- Green: `uv run python tests/scripts/test_task_cards.py` -> `247/247 passed`. Code: `_steps_cell`, `_now_step`, `render` in `_task_cards.py`. NOW cut: 77 characters + `...` (80 in all), as the guard message does.
+- Name review: `name-review.md`; two tests strengthened (whole row of card 1; exit of `step add`), re-frozen with reasons.
+- Doubt: no non-trivial decision (a count and a string).
+
+## Step 6 - the over-10 warning in `check`
+- `STEP_LIMIT` and `SPLIT_ADVICE` already existed (step 4). Stub `Stack.size_warnings` (NotImplementedError); 3 tests frozen red. Red run: `258/261 passed` (the two `check` output tests, the direct `size_warnings` test). Two invariant tests (a 93-step card never refused; the lint's clean line with a 12-step card) were green on the stub: frozen green with reasons, bite shown by hand mutant M33 below.
+- Green: `261/261 passed`. Code: `Stack.size_warnings`, `wiki-tasks.py check` prints them after the ok line / the errors, before `tasks_dir=`; the usage line says so.
+- Doubt: no non-trivial decision (a filter over `steps()`; the "never in check()" property is pinned by tests and M33).
+
+## Hand mutation pass (mutation is on demand; script `hand-mutation.py.txt`, extra `hand-mutation-extra.py.txt`)
+- Run on a scratch copy of `scripts/` and the test file (one change at a time, never in the repo). First pass `hand-mutation-result.json`: 62 mutants, killed 59, survived 3 (M27, W6, W14); baseline 261/261.
+  - M27 (`BOX_RE.sub` without `count=1`): equivalent. `steps()` returns only lines with exactly one box, and `set_step` changes only those lines, so replacing every box equals replacing the first.
+  - W6 (`<= 80` to `< 80` in the guard message cut): survived, no test had a heading line of exactly 80 characters. New test `details_refusal_message_keeps_a_heading_line_of_exactly_80_characters`.
+  - W14 (the Log label as typed, not as on the card): survived, every note test typed the card's own case. New test `tick_note_logs_the_label_as_written_on_the_card_not_as_typed`.
+- Second run `hand-mutation-rerun-result.json` (baseline 264/264 with the new tests): W6, W14 and 8 extra mutants (E1 a heading accepted mid-line, E2 `**Logs**` accepted, E3 Markdown regex `.search`, E4 title not stripped, E5 trailing blanks kept, E6 `*` bullets not steps, E7 limit off by one, E8 NOW shows the label only) all killed; M27 still survives (equivalent). One row ('see ## Steps') was added to the `heading_of` table test because the table had no line with a heading mid-line in Markdown form (E3 not run without it, so no survivor is claimed).
+- M33 (warnings moved into `check()`), run once by hand on the scratch copy with the updated test file: 255/264, FAIL lines in `add_past_ten...`, `add_to_a_93_shaped_card...`, the three step-6 check tests, `a_card_of_93_steps_never_makes_a_write_or_check_refuse` (`check` and `step add`) and `lint_reports_no_task_card_problem_for_a_card_over_ten_steps`.
+- Net: 70 distinct mutants (62 + E1-E8); 69 killed by a test (59 in the first pass, W6 and W14 after their new tests, E1-E8 in the second run), 1 equivalent (M27).
+- Changed logic lines with no mutant, left out: the `ok:` text (`seven`) and docstrings (text only); `Step` NamedTuple fields (pure data); the `label.strip()` in `set_step` (covered by the tick tests' lower-case labels only); `ORDER` / `touch` calls unchanged from before the change.
+
+## Whole tests/scripts suite, dispatch 2 (once, at the end)
+78 files one after another (`uv run python <file>`, 420 s limit each, nothing else running): every file's last line reports all checks passed (no N/M with N != M); `test_task_cards.py`: `264/264 passed` (40 s). Freeze verify: PASS.

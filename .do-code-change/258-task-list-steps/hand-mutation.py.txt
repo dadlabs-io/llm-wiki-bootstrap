@@ -1,0 +1,142 @@
+"""Hand mutation pass for change 258 (mutation is on demand here; prove_tests_bite.py cannot see scripts/).
+
+Usage: uv run python hand-mutation.py <scratch-root> <result.json> [ids|-]      (DRY=1: only check every old text is found once)
+<scratch-root> holds a copy of the repo's scripts/ and tests/scripts/test_task_cards.py (the test finds the repo from its own
+__file__, ROOT = parents[2]). One bug is planted at a time, in the copy only, never in the repo. A mutant is killed when the
+test file exits non-zero or its last line is not 'N/N passed'.
+Pattern: .do-code-change/archive/2026-11-30-255-repo-link-gaps/hand-mutation.py.txt."""
+import json, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+REPO = Path(r"C:\github.com\llm-wiki-bootstrap")
+SCRATCH = Path(sys.argv[1])
+OUT = Path(sys.argv[2])
+PY = str(REPO / ".venv" / "Scripts" / "python.exe")
+FILES = ["task_cards"]
+M = []  # (id, relative path under the repo, function text -> text)
+
+
+def sub(old, new):
+    def f(text):
+        assert text.count(old) == 1, f"{text.count(old)} occurrences of {old!r}"
+        return text.replace(old, new)
+    f.desc = f"{old.strip()}  ->  {new.strip()}"
+    return f
+
+
+def m(i, path, fn):
+    M.append((i, path, fn))
+
+
+TC, WT, WL = "scripts/_task_cards.py", "scripts/wiki-tasks.py", "scripts/wiki-lint-mechanical.py"
+# canary: a line the plan lists, must be killed
+m("M0", TC, sub('if s.startswith(f"**{name}**"):', 'if s == f"**{name}**":'))                      # recognizer: startswith -> ==
+m("M1", TC, sub("return m.group(1) if m else None", "return None"))                                   # Markdown branch of heading_of dropped
+m("M2", TC, sub('r"#+\\s+(Steps|Log)\\b"', 'r"#+\\s+(Steps|Log)"'))                                  # word boundary dropped
+m("M3", TC, sub('r"#+\\s+(Steps|Log)\\b"', 'r"#\\s+(Steps|Log)\\b"'))                                # only a level-1 heading
+m("M4", TC, sub("s = line.strip()", "s = line"))                                                      # no trim
+m("M5", TC, sub("if heading_of(ln)), len(lines))\n        return lines[:cut]", 'if ln.strip() in ("**Steps**", "**Log**")), len(lines))\n        return lines[:cut]'))   # _split back to the exact test
+m("M6", TC, sub('if heads.count(kind) > 1]', 'if heads.count(kind) > 2]'))                            # rule 7: three needed
+m("M7", TC, sub('if heads.count(kind) > 1]', 'if heads.count(kind) >= 1]'))                           # rule 7: one is enough
+m("M8", TC, sub('for kind in ("Steps", "Log") if heads.count', 'for kind in ("Log",) if heads.count'))  # rule 7 for Log only
+m("M9", TC, sub('for kind in ("Steps", "Log") if heads.count', 'for kind in ("Steps",) if heads.count'))  # rule 7 for Steps only
+m("M10", TC, sub("if m and len(BOX_RE.findall(lines[i])) == 1:", "if m:"))                            # phase-line skip dropped
+m("M11", TC, sub("if heading_of(lines[i])), len(lines))\n        out = []", "if False), len(lines))\n        out = []"))   # steps(): the section never ends
+m("M12", TC, sub('m.group(1) in "xX"', 'm.group(1) == "x"'))                                          # capital X is not done
+m("M13", TC, sub("return word if any(ch.isdigit() for ch in word) else \"\"", "return word"))          # label_of: no digit needed
+m("M14", TC, sub('words[0].rstrip(".:)")', 'words[0].rstrip(".")'))                                    # label_of: only a dot stripped
+m("M15", TC, sub("str(max(int(m.group(2)) for m in found) + 1)", "str(len(found) + 1)"))              # next_label: count + 1
+m("M16", TC, sub("found[-1].group(1) + str(max(int(m.group(2)) for m in found) + 1)", "found[0].group(1) + str(max(int(m.group(2)) for m in found) + 1)"))   # first prefix
+m("M17", TC, sub("max(int(m.group(2)) for m in found)", "int(found[-1].group(2))"))                    # last number, not the highest
+m("M18", TC, sub("at = boxes[-1] + 1", "at = start + 2"))                                              # add: after the heading, not the last box
+m("M19", TC, sub("len(lines[at]) - len(lines[at].lstrip()) > indent:", "len(lines[at]) - len(lines[at].lstrip()) > 999:"))   # continuation lines not skipped
+m("M20", TC, sub("if not (start + 1 < end and not lines[start + 1].strip()):", "if False:"))          # no blank line inserted under a bare heading
+m("M21", TC, sub("elif label.lower() in (h.lower() for h in have):", "elif label in have:"))          # duplicate label: case-sensitive
+m("M22", TC, sub("elif not any(ch.isdigit() for ch in label) or any(ch.isspace() for ch in label):", "elif any(ch.isspace() for ch in label):"))   # digit rule dropped
+m("M23", TC, sub("elif not any(ch.isdigit() for ch in label) or any(ch.isspace() for ch in label):", "elif not any(ch.isdigit() for ch in label):"))   # white-space rule dropped
+m("M24", TC, sub('if not title or "\\n" in title:', "if not title:"))                                  # newline title allowed
+m("M25", TC, sub("s.label.lower() == label.strip().lower()", "s.label == label.strip()"))             # case-insensitive match dropped
+m("M26", TC, sub("if len(hits) > 1:", "if False:"))                                                    # ambiguous label branch dropped
+m("M27", TC, sub('BOX_RE.sub("[x]" if done else "[ ]", lines[step.idx], count=1)', 'BOX_RE.sub("[x]" if done else "[ ]", lines[step.idx])'))   # replaces every box
+m("M28", TC, sub("if step.done == done:", "if False:"))                                               # unchanged step is changed again
+m("M29", TC, sub('if heading_of(ln) == "Log"), None)', 'if ln.strip() == "**Log**"), None)'))          # add_log back to the exact test
+m("M30", TC, sub("> STEP_LIMIT]", ">= STEP_LIMIT]"))                                                    # size warning at 10
+m("M31", TC, sub('c.get("list") in ("current", "backlog")', 'c.get("list") in ("current", "backlog", "done")'))   # list: done not excluded
+m("M32", TC, sub('c.get("list") in ("current", "backlog")', 'c.get("list") in ("current",)'))        # backlog not listed
+m("M33", TC, sub('            errs.append(f"rule 1: {self.order_path} does not exist")\n        return errs', '            errs.append(f"rule 1: {self.order_path} does not exist")\n        errs += self.size_warnings()\n        return errs'))   # warnings in check()
+m("M34", TC, sub("for k, s in enumerate(steps, 1):", "for k, s in enumerate(steps):"))                # NOW position 0-based
+m("M35", TC, sub('return f" - step {k} of {len(steps)}: {text}"', 'return f" - step {k} of {len(steps)}: {s.text}"'))   # no cut
+m("M36", TC, sub("text = s.text if len(s.text) <= 80 else s.text[:77] + \"...\"", "text = s.text if len(s.text) < 80 else s.text[:77] + \"...\""))   # cut boundary
+m("M37", TC, sub("s.text[:77] + \"...\"", "s.text[:78] + \"...\""))                                    # cut length
+m("M38", TC, sub('return f" - all {len(steps)} steps ticked"', 'return ""'))                           # all ticked says nothing
+m("M39", TC, sub("return f\"{sum(s.done for s in steps)}/{len(steps)}\" if steps else \"\"", "return f\"{sum(s.done for s in steps)}/{len(steps)}\""))   # 0/0 cell
+m("M40", TC, sub("return f\"{sum(s.done for s in steps)}/{len(steps)}\" if steps else \"\"", "return f\"{len(steps)}/{len(steps)}\" if steps else \"\""))   # total twice
+m("M41", TC, sub("            return f\" - step {k} of {len(steps)}: {text}\"", "            return f\" - step {k + 1} of {len(steps)}: {text}\""))   # position + 1
+m("M42", TC, sub('["**Steps**", "", line]\n                                  + ([""] + rest if rest else [])', '["**Steps**", "", line]\n                                  + (rest if rest else [])'))   # no blank before a following Log
+m("M43", TC, sub('self.body = "\\n".join(details + ([""] if details else [])', 'self.body = "\\n".join(details'))   # no blank before a new Steps heading
+m("W0", WT, sub("if not changed:", "if False:"))                                                       # unchanged step is written
+m("W1", WT, sub("if args.note is not None:\n            raise UserError(f\"that step is already", "if False:\n            raise UserError(f\"that step is already"))   # note on an unchanged step dropped silently
+m("W2", WT, sub("for given in (text, extra):", "for given in (extra,):"))                              # guard off for --details
+m("W3", WT, sub("for given in (text, extra):", "for given in (text,):"))                               # guard off for --append-details
+m("W4", WT, sub("kind = tc.heading_of(ln)", 'kind = None if getattr(args, "cmd", None) == "done" else tc.heading_of(ln)'))   # guard off for done
+m("W5", WT, sub('if getattr(args, "cmd", None) == "add":  # the card does not exist yet', 'if False:  # the card does not exist yet'))   # add wording dropped
+m("W6", WT, sub('shown = shown if len(shown) <= 80 else shown[:77] + "..."', 'shown = shown if len(shown) < 80 else shown[:77] + "..."'))   # guard cut boundary
+m("W7", WT, sub("if len(c.steps()) > tc.STEP_LIMIT:", "if len(c.steps()) >= tc.STEP_LIMIT:"))        # add warns at 10
+m("W8", WT, sub("            print(warning)", "            pass"))                                    # check prints no warning
+m("W9", WT, sub("for kind, _ in c.duplicate_sections():", "for kind, _ in []:"))                      # step refuses no duplicate section
+m("W10", WT, sub('if args.label is not None and args.action != "add":', "if False:"))                 # --label with tick allowed
+m("W11", WT, sub('if args.note is not None and args.action != "tick":', "if False:"))                 # --note with untick allowed
+m("W12", WT, sub("if args.note is not None and not args.note.strip():", "if False:"))                  # empty note allowed
+m("W13", WT, sub("{' '.join(args.note.split())}\")\n    stack.touch", "{args.note}\")\n    stack.touch"))   # note white space kept
+m("W14", WT, sub("label = tc.label_of(tc.STEP_RE.match(line).group(2))", "label = args.arg"))       # Log label as typed, not as on the card
+m("W15", WT, sub('done = args.action == "tick"', 'done = args.action != "tick"'))                    # tick and untick swapped
+m("W16", WT, sub("print(f\"warning: #{c.id} now has {len(c.steps())} steps; {tc.SPLIT_ADVICE}\")", "print(f\"warning: #{c.id} now has {len(c.steps())} steps\")"))   # advice dropped
+m("L0", WL, sub("_None — the seven task rules hold._", "_None — the six task rules hold._"))         # lint text
+
+EXTRA = Path(sys.argv[4]) if len(sys.argv) > 4 else None
+if EXTRA:
+    exec(EXTRA.read_text(encoding="utf-8"))
+
+
+def run_file(name):
+    p = subprocess.run([PY, f"tests/scripts/test_{name}.py"], cwd=SCRATCH, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=600, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    lines = p.stdout.strip().splitlines() or [""]
+    tail = lines[-1] if lines[-1] else (p.stderr.strip().splitlines() or [""])[-1]
+    return p.returncode == 0 and re.match(r"^(\d+)/\1 passed", lines[-1]) is not None, tail
+
+
+only = set(sys.argv[3].split(",")) if len(sys.argv) > 3 and sys.argv[3] != "-" else None
+if os.environ.get("DRY"):
+    for mid, rel, fn in M:
+        fn((REPO / rel).read_text(encoding="utf-8"))
+    print(f"dry: {len(M)} mutants apply once each")
+    sys.exit(0)
+for f in FILES:
+    ok, tail = run_file(f)
+    print(f"baseline {f}: {tail}", flush=True)
+    assert ok, f"unmutated {f} is not green: {tail}"
+results = []
+for mid, rel, fn in M:
+    if only and mid not in only:
+        continue
+    target, orig_path = SCRATCH / rel, REPO / rel
+    orig = orig_path.read_text(encoding="utf-8")
+    target.write_text(fn(orig), encoding="utf-8", newline="\n")
+    killed_by, tail, t0 = None, "", time.time()
+    try:
+        for f in FILES:
+            ok, tail = run_file(f)
+            if not ok:
+                killed_by = f
+                break
+    except subprocess.TimeoutExpired:
+        killed_by, tail = f, "timeout"
+    finally:
+        shutil.copyfile(orig_path, target)
+    r = {"id": mid, "file": rel, "change": fn.desc, "killed_by": killed_by, "last_line": tail, "killed": killed_by is not None}
+    results.append(r)
+    print(f"{mid} {rel}: {'killed by ' + killed_by + ' (' + tail[:70] + ')' if killed_by else 'SURVIVED'}  [{time.time() - t0:.0f}s]", flush=True)
+    OUT.write_text(json.dumps(results, indent=1), encoding="utf-8")
+s = sum(not r["killed"] for r in results)
+print(f"total {len(results)}, killed {len(results) - s}, survived {s}")
