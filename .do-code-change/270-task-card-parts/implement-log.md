@@ -64,3 +64,9 @@ on the old tree through other tests). No shared helper and no frozen test was ed
 - Full file: `346/346 passed`. `check-freeze.py` over test-freeze.json: `check-freeze: exit 0 - PASS: every frozen test matches, or changed with a reason`.
 - No `.pre-commit-config.yaml` in the repo, so no commit hooks to run (`uv run pre-commit` is not installed either).
 - Departures from the rules: one `cd` and `sed -i` (a rename of two test names, early in step 3) and two shell pipes (`| tail`) in test runs; the plan's files were not affected by them.
+
+## Step 6 and step 7 (orchestrator)
+
+- Step 6, docs: written by a developer instance (no TDD; trivial stakes). `new-wiki.py --phase docs --check` lists the five changed usage pages as REPLACE (expected; nothing installed, #269). `test_task_cards.py` 346/346 after.
+- Step 7, eval: the writer's answer saved unchanged (check code above `def check(`, two `kind ==` branches, two cases, seed `card-project-parts`, 14 + 12 baseline rows per model merged by hand; every diff an addition only). Offline proof 5/5 (`eval-offline-proof.py.txt`). Paid run `20261202-104707-red-green-4481c22` ($3.34): red then green on both models; the old copy failed `a shell call ran wiki-tasks.py set 6 --part-of 1`, `task 6: part_of is written as the integer 1 (digits only, unquoted)` and `the reply gives the parts done/total, 1 of 3`. PENDING.md row added.
+- Orchestrator departure: the first write of these two lines went through a double-quoted shell string, so the shell tried to run each backticked span as a command (all "command not found", nothing written or changed elsewhere); fixed by Edit.
