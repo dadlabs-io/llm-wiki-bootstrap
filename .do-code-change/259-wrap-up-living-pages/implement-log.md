@@ -45,6 +45,21 @@ Developer run, 2026-12-02, fixed point ab21ac6, HEAD 315cf91. No commit, no inst
 - Run `20261202-165141` (four cases, both models, $11.26): 8 of 8 pass, 0 regressions. No rerun was needed. Baseline entries for the four cases regenerated with `as_baseline()` from it; identical to the stored ones, so no baseline file changed.
 - pre-commit: no `.pre-commit-config.yaml`.
 
+## Fix round 3
+Developer run, 2026-12-02, fixed point ab21ac6, HEAD 433feb1. No commit, no install.
+- spec-22: SKILL.md 5f: on `unsettled:` or neither line the session restores the page from the kept copy, always, with a Write of the text it holds (no read first); after `unsettled:` the page goes to item 4, after neither line the session revises it by items 2-3. The "if the helper edited the page anyway" condition and the read-again exemption sentence are gone (me).
+- spec-23: `<repo>` replaced by `<notebook root>` in 5d's `git status` and 5f's `git diff`. Search: Grep `<repo>` in SKILL.md; the remaining `<repo>` uses (5e's `git log`, item 3's pin, Step 7) are the code repo or per-repository and stay.
+- spec-24, spec-25: usage page lines 32 and 73 worded as the report asked.
+- spec-26: example kept in Step 7; plan.md Step 6's done criterion amended (template once, plus one dated example line).
+- CHANGELOG #259 entry: the fallback sentence now says the session restores the page from its kept copy on `unsettled:` or neither line.
+- Left open (writer-owned check.py nits, last round): standards-16 (`living: str | set[str] | None` union parameter), standards-17 (`bad_fm`, `bad_src` names), standards-18 (`missing` local against the `missing_sidecar` field).
+- Offline proof re-run: 4 ideal runs pass, every planted mistake fails its own check.
+- Run `20261202-171557` (four cases, both models, $11.56): 6 of 8 pass. `unsettled-final-check-page-goes-to-a-helper-and-stays-named` fails on both models on `retry page: no Edit or Write on it by the session or by a helper` (`{'session': 1, 'helper': 0}`); the session's one Write is spec-22's unconditional restore (Sonnet event 113). Rerun `20261202-173009` ($2.66): same failure on both. Baselines not re-merged then.
+- spec-22 re-done on the coordinator's word (option 2 of review round 3): 5f now reads the page whole with the Read tool after any `unsettled:` or neither-line return, restores the kept copy (Write) only if the page differs, then item 4 or items 2-3. CHANGELOG sentence updated; the usage page never said "always", so unchanged. check.py untouched. Offline proof re-run: `FAILURES: none`.
+- Run `20261202-173504` (unsettled case, both models, $2.73): Sonnet pass; Opus FAIL on `WAITING ON YOU carries a question for it` (the `?` window). Rerun `20261202-173806` (Opus, $1.12): pass.
+- Baselines re-merged with `as_baseline()`: unsettled case from `173504` (Sonnet) and `173806` (Opus); the other three cases from `171557`, both models. Every entry identical to the stored one, so `git diff` on both baseline files is empty.
+- Denial in 20261202-165141 (Sonnet, stale case): the denied call (event 94) was a post-spawn compound `cd ...; uv run ... wiki-lint-mechanical.py ...; sed -n ... lint-report.md; cat ...; ...`, after the helper returned and the page was re-read (event 87). The hook said read-guard refused the partial `sed`. It was the bookkeeping lint re-run, not a spawn; the session ran the lint again at events 97-98.
+
 ## Not done
 - No check-freeze freeze: no Python test file is frozen (cases are eval cases; plan names none).
 - One chained shell command in a probe (`&&` and a pipe) during the pinned diagnosis; no effect.

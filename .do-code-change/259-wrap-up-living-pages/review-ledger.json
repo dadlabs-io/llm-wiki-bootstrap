@@ -1170,9 +1170,9 @@
       "line": 249,
       "first_round": 3,
       "last_seen_round": 3,
-      "verdict": "open",
-      "verdict_round": null,
-      "fingerprint": "d1636953f91e3346eab6d570b6919fcfdc21eac1c701ece44905fb0c8bd4e88d",
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "aa4aaf2488b39bf516d957aa9ce4be13db27bf2ba196bad7669d1340be0cc3d4",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -1180,6 +1180,11 @@
           "round": 3,
           "verdict": "open",
           "fingerprint": "d1636953f91e3346eab6d570b6919fcfdc21eac1c701ece44905fb0c8bd4e88d"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "aa4aaf2488b39bf516d957aa9ce4be13db27bf2ba196bad7669d1340be0cc3d4"
         }
       ]
     },
@@ -1191,9 +1196,9 @@
       "line": 240,
       "first_round": 3,
       "last_seen_round": 3,
-      "verdict": "open",
-      "verdict_round": null,
-      "fingerprint": "d1636953f91e3346eab6d570b6919fcfdc21eac1c701ece44905fb0c8bd4e88d",
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "aa4aaf2488b39bf516d957aa9ce4be13db27bf2ba196bad7669d1340be0cc3d4",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -1201,6 +1206,11 @@
           "round": 3,
           "verdict": "open",
           "fingerprint": "d1636953f91e3346eab6d570b6919fcfdc21eac1c701ece44905fb0c8bd4e88d"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "aa4aaf2488b39bf516d957aa9ce4be13db27bf2ba196bad7669d1340be0cc3d4"
         }
       ]
     },
@@ -1212,9 +1222,9 @@
       "line": null,
       "first_round": 3,
       "last_seen_round": 3,
-      "verdict": "open",
-      "verdict_round": null,
-      "fingerprint": "a82887d7c22c5e396391b39ba70c1e29ea19e2f07eebf5818e6363bf1546b9d5",
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "1f101ef791339c3c3dbe2bb95ad1c51a38d46e228b0ebcc9ca45d224bb62da95",
       "fingerprint_kind": "file-diff",
       "fp_verdict": null,
       "history": [
@@ -1222,6 +1232,11 @@
           "round": 3,
           "verdict": "open",
           "fingerprint": "a82887d7c22c5e396391b39ba70c1e29ea19e2f07eebf5818e6363bf1546b9d5"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "1f101ef791339c3c3dbe2bb95ad1c51a38d46e228b0ebcc9ca45d224bb62da95"
         }
       ]
     },
@@ -1233,9 +1248,9 @@
       "line": 73,
       "first_round": 3,
       "last_seen_round": 3,
-      "verdict": "open",
-      "verdict_round": null,
-      "fingerprint": "a82887d7c22c5e396391b39ba70c1e29ea19e2f07eebf5818e6363bf1546b9d5",
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "1f101ef791339c3c3dbe2bb95ad1c51a38d46e228b0ebcc9ca45d224bb62da95",
       "fingerprint_kind": "file-diff",
       "fp_verdict": null,
       "history": [
@@ -1243,6 +1258,11 @@
           "round": 3,
           "verdict": "open",
           "fingerprint": "a82887d7c22c5e396391b39ba70c1e29ea19e2f07eebf5818e6363bf1546b9d5"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "1f101ef791339c3c3dbe2bb95ad1c51a38d46e228b0ebcc9ca45d224bb62da95"
         }
       ]
     },
@@ -1254,8 +1274,8 @@
       "line": 356,
       "first_round": 3,
       "last_seen_round": 3,
-      "verdict": "open",
-      "verdict_round": null,
+      "verdict": "addressed",
+      "verdict_round": 3,
       "fingerprint": "386a67921137175cfa2eb89d5a45b5380e0fac1a6935141b0dda2d7cffbf0b1a",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
@@ -1263,6 +1283,11 @@
         {
           "round": 3,
           "verdict": "open",
+          "fingerprint": "386a67921137175cfa2eb89d5a45b5380e0fac1a6935141b0dda2d7cffbf0b1a"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
           "fingerprint": "386a67921137175cfa2eb89d5a45b5380e0fac1a6935141b0dda2d7cffbf0b1a"
         }
       ]
