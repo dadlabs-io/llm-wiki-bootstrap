@@ -40,3 +40,10 @@ Load-bearing (non-binding opinion): moderately — the shared task script; the f
 ## Implement, orchestrator ruling — 2026-12-01 (install)
 
 - Plan step 8 ends in a re-install; Mark decided earlier the same day that every improver-pass card deploys together in task #269 ("add a task to deploy them (after we complete all 11)"). So this run does not install: step 8 stops after the green run; the install is #269.
+
+## Review round 1 — 2026-12-01
+
+- Reviewer labelled 7 findings [minor], which review-ledger.py refused (exit 2); sent back to the reviewer, relabelled [suggestion]; recorded: 14 findings, 1 blocking (standards-1).
+- standards-1 (eval checker still six rules): plan.md had left `_card_rules` and its "the six rules hold" row on purpose (baseline churn). Ruling, told to Mark in the terminal before the fix round: fix it — rule 7 added to the eval checker, the row renamed "the seven rules hold" in check.py and both baselines (a name change, no paid rerun). This reverses the plan's out-of-scope line; plan.md is rewritten to match.
+- spec-4 (four cases, three kinds, not the plan's three cases / one kind): ruling, accepted — the orchestrator asked the case-writer for four cases (tick, tick with a note, add, show), and its format needs one kind per check; plan.md step 8 rewritten to match.
+- Fix round 1 also takes the suggestions standards-2, -3, -4 and spec-1, -2, -3. The nits stay open (non-blocking).

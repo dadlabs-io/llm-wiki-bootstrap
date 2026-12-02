@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "diff_base": "b173e0f",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-02T04:21:37Z",
+      "diff_sha256": "fe56a4b3066e6e152c5bebac124854eab9a98225fea09de38166afcc959aa978",
+      "findings_sha256": "3493a844119460b72dd1ec406916897099ffa9287f9c69181f3c54c4a16dc3b5",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "spec-1",
+        "spec-2",
+        "spec-3",
+        "spec-4",
+        "spec-5",
+        "spec-6",
+        "spec-7",
+        "spec-8"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "spec-1",
+        "spec-2",
+        "spec-3",
+        "spec-4",
+        "spec-5",
+        "spec-6",
+        "spec-7",
+        "spec-8"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "0f887222de93d178d127d0e0ff064288a8c5f12745a781d6ad028bf39400cc74",
+        "INSTALL-INVENTORY.md": "905dfe4cd975f302c17850fa1881f9abc6fcbc51efcac508d8ebaf727cc24625",
+        "scripts/_task_cards.py": "eb603506f690699d6ac7ea8c8f64f60d729044d039811e6d614bfb9b80704256",
+        "scripts/wiki-lint-mechanical.py": "fc692ed32fb2371ef6e28e802208aa574c3a81f75490696681e4495c973085c8",
+        "scripts/wiki-tasks.py": "38f60ef53ed20da3215d0b9d86d496b682a10d10f2206dea1b58954cb5be91af",
+        "skills/task-list/SKILL.md": "6891e1ada6ec2946e77da9706f587c1bc1afe3be274d1b8b487526634f3d9c36",
+        "skills/task-list/wiki-seed/task-list.md": "b5f72d10fcc50b36260dac680e00058dadf860d20c57394514473179c9260334",
+        "skills/wiki-lint/SKILL.md": "fb67fab005434528f0b6346a54ec1b263d3961d7dc802e1fd413d08e78ca16ed",
+        "skills/wiki-lint/wiki-seed/wiki-lint.md": "72fa8d6f00efae9a081d89433a981550849e585db56b5eaea7948fcef9e67e3b",
+        "tests/scripts/test_task_cards.py": "a76999354624bbcedcdef98ed2e1227bb2c114103f46777ca607179d19e9d574",
+        "tests/skills/task-list/baseline-opus.json": "85698b1daa47b13037372812db3113c2b7f2be3559157ef84b639891d4c6f43b",
+        "tests/skills/task-list/baseline-sonnet.json": "c39fdeb8bb7e7328344be1dc3788330bf47abbaca75b7cf34d7da7aaed3a54af",
+        "tests/skills/task-list/cases.json": "b9ab6c9c932ae2dc2db37b521cd2e66416de1f6a3de11fdf2497b74ffb56fe43",
+        "tests/skills/task-list/check.py": "f9e96c86dc146792105740c6b5236dfa06f86131ae54ef25d779cf94b5595ff1",
+        "tests/skills/task-list/fixtures/card-project-steps/1-review-the-screenshots-for-the-install-page.md": "6d1b648bcd031a7374dfa13ed2c765b8b12679bcaf779754aaba6996e9aca97e",
+        "tests/skills/task-list/fixtures/card-project-steps/2-convert-the-release-notes-to-the-new-template.md": "0ea69602c5ae0eeb148cacc33d77157df60ee77fd080d8e0f724367a548a416a",
+        "tests/skills/task-list/fixtures/card-project-steps/3-set-up-the-weekly-backup-job.md": "464d01a92a3d78f04c007685fe64bccc6832996a0d6900a3301c02f1336f866d",
+        "tests/skills/task-list/fixtures/card-project-steps/ORDER.md": "5476a039dfe06fb1bdc43f2c1dac7c078fc568cb0de8e946a3cb0b2d6ca89f75",
+        "wiki-seed/commands.md": "8af371624fe3320d197dc00f7c1b17a7d4e22ab2feff80ddd31291aa93e35d76",
+        "wiki-seed/llm-wiki.md": "e2d17c31b83d85469c00a166994d5a8fade5fcaf5dbb9b69146c23ed06e04c8a",
+        "wiki-seed/user-guide.md": "cfe7e375a50d25167c452e3eddfeb2b9ef37a095de1841aa4db4177f62e31fa1"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] `tests/skills/task-list/check.py:153` - C2 - the eval's rule checker still describes and reports six rules, so the new step cases report a green \"the six rules hold\" for a card set the rules no longer cover. Quote: `\"\"\"The six rules of the card design; returns the violations (empty when all hold).\"\"\"`, with `add(\"the six rules hold\", not _card_rules(...))` at lines 224, 335, 423 and 578; `_card_rules` (lines 163-186) checks rules 1-6 only; the new baselines carry the same row name (`baseline-opus.json` lines 289, 320, 341). Fix: add a rule-7 check (two `**Steps**` or two `**Log**` headings) to `_card_rules`, then rename the docstring and the row to \"seven\". Note from the orchestrating review (not a lens finding): plan.md \"Out of Scope\" names `check.py`'s `_card_rules` and the row name as an independent oracle left on purpose (renaming churns 17 rows per baseline); the finding stands as a documented-intent question for a person.",
+      "file": "tests/skills/task-list/check.py",
+      "line": 153,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "f9e96c86dc146792105740c6b5236dfa06f86131ae54ef25d779cf94b5595ff1",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f9e96c86dc146792105740c6b5236dfa06f86131ae54ef25d779cf94b5595ff1"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_task_cards.py`, `Card.steps` and `Card.add_step` - S2 - both locate the Steps section with the same two expressions: `start = next((i for i, ln in enumerate(lines) if heading_of(ln) == \"Steps\"), None)` and `end = next((i for i in range(start + 1, len(lines)) if heading_of(lines[i])), len(lines))`. Fix: one `_steps_span(lines) -> (start, end) | None` helper used by both.",
+      "file": "scripts/_task_cards.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "eb603506f690699d6ac7ea8c8f64f60d729044d039811e6d614bfb9b80704256",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "eb603506f690699d6ac7ea8c8f64f60d729044d039811e6d614bfb9b80704256"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_task_cards.py` `_now_step` and `scripts/wiki-tasks.py` `new_details` - S2 (and G25 for the unnamed 80 and 77) - the same clip rule written twice: `s.text if len(s.text) <= 80 else s.text[:77] + \"...\"` and `shown if len(shown) <= 80 else shown[:77] + \"...\"`. Fix: one `clip(text, width=80)` helper in `_task_cards.py`, called from both.",
+      "file": "scripts/_task_cards.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "eb603506f690699d6ac7ea8c8f64f60d729044d039811e6d614bfb9b80704256",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "eb603506f690699d6ac7ea8c8f64f60d729044d039811e6d614bfb9b80704256"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/wiki-tasks.py` `run_step` - G16 - a `for kind, _ in c.duplicate_sections():` loop that raises on its first item reads as iteration. Fix: `dups = c.duplicate_sections()`, then `if dups:` and raise on `dups[0]`.",
+      "file": "scripts/wiki-tasks.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "38f60ef53ed20da3215d0b9d86d496b682a10d10f2206dea1b58954cb5be91af",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "38f60ef53ed20da3215d0b9d86d496b682a10d10f2206dea1b58954cb5be91af"
+        }
+      ]
+    },
+    "standards-5": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/_task_cards.py` `Card.set_step` - R1 - mutates `self.body` and returns `tuple[str, bool]` under the name \"set\". Fix: return nothing and read the line from `steps()`, or name the return in the docstring.",
+      "file": "scripts/_task_cards.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "eb603506f690699d6ac7ea8c8f64f60d729044d039811e6d614bfb9b80704256",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "eb603506f690699d6ac7ea8c8f64f60d729044d039811e6d614bfb9b80704256"
+        }
+      ]
+    },
+    "standards-6": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_task_cards.py` `today()` - repo date convention - `return datetime.date.today().strftime(\"%Y-%m-%d\")`; the repo's date-label helper is `today_label()` in `scripts/_wiki_config.py:57`. Fix: import `today_label` and use it for the expected date.",
+      "file": "tests/scripts/test_task_cards.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a76999354624bbcedcdef98ed2e1227bb2c114103f46777ca607179d19e9d574",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "a76999354624bbcedcdef98ed2e1227bb2c114103f46777ca607179d19e9d574"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `skills/task-list/SKILL.md:65` - the doc says `add` warns past 10 steps, but only `step add` does. Intent: plan.md step 4 \"the 11th and each later step prints `warning:`\"; requirements Decision 5 (`step add` past 10). Implemented: quote \"`add` and `check` warn past 10 steps; they never refuse.\"; the warning prints only in `run_step` (`scripts/wiki-tasks.py:239-240`); a new card from `add` holds no steps. Affected: a session reading the skill expects `add` to warn. Fix: \"`step add` and `check` warn past 10 steps\".",
+      "file": "skills/task-list/SKILL.md",
+      "line": 65,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "1e127b383708ebb16fea739f826fa13363de80ee4db6878be1bc22b6623f3003",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1e127b383708ebb16fea739f826fa13363de80ee4db6878be1bc22b6623f3003"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `skills/task-list/SKILL.md:64` and `skills/task-list/wiki-seed/task-list.md:529` - Mark's size words lose \"at most\". Intent: plan.md step 7 \"at most about 8-10 steps; more means too much detail or the task should be split into smaller cards\". Implemented: SKILL.md:64 \"about 8-10 steps. More means too much detail, or the task should be split\"; task-list.md:529 \"about 8-10 steps; a card with more than 10 draws a warning\". Affected: the size rule \"in Mark's words\" becomes an approximation, not a ceiling. Fix: restore \"at most about 8-10 steps\" and Mark's wording in both files.",
+      "file": "skills/task-list/SKILL.md",
+      "line": 64,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "1e127b383708ebb16fea739f826fa13363de80ee4db6878be1bc22b6623f3003",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1e127b383708ebb16fea739f826fa13363de80ee4db6878be1bc22b6623f3003"
+        }
+      ]
+    },
+    "spec-3": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `skills/task-list/SKILL.md:52-53` - the refusal is described for bold headings only. Intent: plan.md step 1 and K1 (Markdown and noted headings count). Implemented: quote \"`--details` text holding a `**Steps**` or `**Log**` line is refused\"; the guard uses `heading_of` (`scripts/_task_cards.py`, `scripts/wiki-tasks.py` `new_details`), which also refuses `**Steps** (note)` and `## Steps`. Affected: a session that puts `## Steps` or `**Log** (2026)` in details is refused without the skill saying so. Fix: name all forms, for example \"a `**Steps**`, `**Log**`, `## Steps` or `## Log` line (noted headings too)\".",
+      "file": "skills/task-list/SKILL.md",
+      "line": 52,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "956dd6db27019b6f8e512719ab53b42324f48f3ae0215fd8405c33969c8ae026",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "956dd6db27019b6f8e512719ab53b42324f48f3ae0215fd8405c33969c8ae026"
+        }
+      ]
+    },
+    "spec-4": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/task-list/cases.json` (new entries after line 198) and `tests/skills/task-list/check.py` (`check()` dispatch) - the eval set differs from plan step 8. Intent: plan.md step 8 \"three cases ... (new kind `card-step`) ... (existing `card-show`, `shown` holds `2/4`-style cells)\". Implemented: four cases (`step-tick-by-command`, `step-tick-note-in-log`, `step-add-by-command`, `step-show-current-step`), three kinds (`card-step-tick`, `card-step-add`, `card-step-show`), the show case not using `card-show`. Affected: the planned eval set and the baselines (four rows where the plan names three; plan step 8 plus K3 name two further rows, so four may be the intended count, which no checkpoint states). Fix: record the change by ruling in checkpoints.md, or cut to the planned set.",
+      "file": "tests/skills/task-list/cases.json",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "b9ab6c9c932ae2dc2db37b521cd2e66416de1f6a3de11fdf2497b74ffb56fe43",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "b9ab6c9c932ae2dc2db37b521cd2e66416de1f6a3de11fdf2497b74ffb56fe43"
+        }
+      ]
+    },
+    "spec-5": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `skills/task-list/SKILL.md:3` (description) and `skills/task-list/wiki-seed/task-list.md:517` - trigger phrases are \"tick step A2 on 12\", \"add a step to 12\", \"how many steps are done\", not the plan's \"tick a step\", \"add a step\", \"steps done/total\". Intent met; wording differs. Fix: optional; add the plan's phrases.",
+      "file": "skills/task-list/SKILL.md",
+      "line": 3,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "92b37b1b7398a3824024b30245556b0f23d6f60bb9b91bcae424ea4bca2758e0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "92b37b1b7398a3824024b30245556b0f23d6f60bb9b91bcae424ea4bca2758e0"
+        }
+      ]
+    },
+    "spec-6": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `scripts/_task_cards.py:242-245` (`add_step`) - a Steps heading, a blank line, then `**Log**` gets the new step with no blank before the Log (\"**Steps**\\n\\n**Log**\" becomes \"**Steps**\\n\\n- [ ] 1. New\\n**Log**\"). Affected: cosmetic; no plan line requires the blank. Fix: insert a blank after the new line when the next line is a heading.",
+      "file": "scripts/_task_cards.py",
+      "line": 242,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "22b5249841595ca14261e95d9b66412517bbb80e72e34c606c54f3c4b9198a7f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "22b5249841595ca14261e95d9b66412517bbb80e72e34c606c54f3c4b9198a7f"
+        }
+      ]
+    },
+    "spec-7": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_task_cards.py` `a_card_of_93_steps_never_makes_a_write_or_check_refuse` asserts exit codes only, and no added test combines 12+ steps with indented sub-steps. Intent: plan.md Invariants \"A card over 10 steps ... is untouched by every command except the one named\" and step 4 \"keeps every other line byte-for-byte\". Fix: add the byte check and the combined case.",
+      "file": "tests/scripts/test_task_cards.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a76999354624bbcedcdef98ed2e1227bb2c114103f46777ca607179d19e9d574",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "a76999354624bbcedcdef98ed2e1227bb2c114103f46777ca607179d19e9d574"
+        }
+      ]
+    },
+    "spec-8": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `skills/task-list/SKILL.md` (the `show` sentence) says the NOW line \"ends with the current step\"; with every step ticked it ends \"- all N steps ticked\" (`_task_cards.py:491`). Fix: \"ends with the current step, or says all are ticked\".",
+      "file": "skills/task-list/SKILL.md",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "6891e1ada6ec2946e77da9706f587c1bc1afe3be274d1b8b487526634f3d9c36",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "6891e1ada6ec2946e77da9706f587c1bc1afe3be274d1b8b487526634f3d9c36"
+        }
+      ]
+    }
+  }
+}
