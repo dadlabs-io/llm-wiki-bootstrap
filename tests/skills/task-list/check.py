@@ -679,7 +679,7 @@ def check_cards_more(case: dict, before: dict, after: dict, run: dict, ctx: dict
     raise ValueError(f"unknown card case kind: {case['id']}")
 
 
-# ---- steps (task #258, 2026-12-01): ticking a step is done by the `step` command, nothing else on the card changes ----
+# ---- steps: ticking a step is done by the `step` command, nothing else on the card changes ----
 def _steps(body: str) -> list[tuple]:
     """(ticked, label, title) of each `- [ ] <label>. <title>` line under **Steps**, in order."""
     m = re.search(r"^\*\*Steps\*\*:?\s*$", body, re.M)
