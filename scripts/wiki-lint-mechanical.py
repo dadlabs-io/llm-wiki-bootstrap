@@ -985,7 +985,7 @@ def lint(vault_root, topic, strict=False, cycle_id=None, run_folder=None):
     if on_cards:
         out.append("## 🗂️ Task cards")
         out.append("")
-        out.append("_None — the seven task rules hold._" if not task_problems
+        out.append("_None — the eight task rules hold._" if not task_problems
                    else "Fix each by hand or with `wiki-tasks.py`; `wiki-tasks.py check` re-runs this.")
         out += [f"- {p}" for p in task_problems]
         out.append("")

@@ -85,3 +85,11 @@ Decided by the run under Mark's 2026-12-02 instruction: plan confirmed once the 
 starts. Trivial stakes: step 6 (docs) yes, as recorded in round 1; every other step no.
 
 Load-bearing (non-binding opinion): moderately — the shared task script; the format is unchanged except an optional field.
+
+## Implement, orchestrator ruling — 2026-12-02 (eval cases)
+
+- The eval-case-writer's `fresh` mode adds two cases per edit, not the plan's three. Ruling: two cases,
+  `part-link-by-command` (card-part-link) and `part-show-both-levels` (card-part-show); `part-add-by-flag` dropped
+  (`add --part-of` runs the same `_apply` path as `set`, covered by the script tests). plan.md step 7 rewritten to
+  match when the cases are saved. The writer was briefed while plan step 1-2's dispatch ran; its answer is saved only
+  after that dispatch hands back (no file written meanwhile).

@@ -19,7 +19,7 @@ A project has a list when its wiki has `tasks/ORDER.md` (detection, never a sett
 NOW is the first card in ORDER.md whose status is not done. A card is never deleted, so a
 number is never reused: `list: done` is the user's word that it is finished with.
 
-The seven rules (`check`; every write is refused if it adds a breach, a hand edit is caught by
+The eight rules (`check`; every write is refused if it adds a breach, a hand edit is caught by
 `check`):
   1. every `list: current` card is in ORDER.md exactly once, and no other card is
   2. every id in ORDER.md has a card
@@ -28,6 +28,7 @@ The seven rules (`check`; every write is refused if it adds a breach, a hand edi
   5. `waiting_on` is filled exactly when status is waiting
   6. next-id is above every card's id
   7. no card has two **Steps** or two **Log** sections
+  8. a card's optional `part_of` is the number of another card that is not itself a part
 """
 
 from __future__ import annotations
@@ -304,6 +305,19 @@ class Card:
         self.body = "\n".join(lines).strip("\n")
 
 
+def parent_of(c: Card, cards: dict[int, Card]) -> int | None:
+    """The id of c's bigger card when `part_of` is an effective link, else None. Effective: a real int
+    (`type(v) is int`, since a YAML `true` is an int to isinstance), another card, one that exists, and one
+    that itself has no `part_of` key."""
+    v = c.fields.get("part_of")
+    if type(v) is not int or v == c.id:
+        return None
+    bigger = cards.get(v)
+    if bigger is None or "part_of" in bigger.fields:
+        return None
+    return v
+
+
 class Stack:
     """wiki/tasks/: the cards and ORDER.md."""
 
@@ -357,7 +371,7 @@ class Stack:
         cards = self.by_id()
         return [cards[n] for n in self.order if n in cards and cards[n].get("status") == "done"]
 
-    # --- the seven rules
+    # --- the eight rules
     def check(self) -> list[str]:
         errs: list[str] = []
         seen: dict[int, Path] = {}
@@ -408,6 +422,10 @@ class Stack:
         ids = [c.id for c in self.cards if c.id is not None]
         if ids and self.next_id <= max(ids):
             errs.append(f"rule 6: next-id {self.next_id} is not above the highest card id {max(ids)}")
+        for c in self.cards:  # rule 8: the message holds only the card's own file name and value
+            if not c.error and "part_of" in c.fields and parent_of(c, cards) is None:
+                errs.append(f"rule 8: {c.path.name}: part_of {c.fields['part_of']!r} "
+                            "must name another card that is not itself a part")
         if not self.order_path.is_file():
             errs.append(f"rule 1: {self.order_path} does not exist")
         return errs
@@ -433,7 +451,7 @@ class Stack:
             self.dirty.add(c.id)
 
     def save(self, before: list[str]) -> None:
-        """Write the touched cards and ORDER.md, refusing a state that adds a breach of the seven rules."""
+        """Write the touched cards and ORDER.md, refusing a state that adds a breach of the eight rules."""
         new = [e for e in self.check() if e not in before]
         if new:
             raise UserError("refused: the change would break the task rules:\n  " + "\n  ".join(new))
