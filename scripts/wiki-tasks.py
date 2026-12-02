@@ -35,8 +35,8 @@ Usage:
   python wiki-tasks.py log <N> "<what happened>"
   python wiki-tasks.py step <N> add "<title>" [--label <L>] | tick <label> [--note "<text>"] | untick <label>
   python wiki-tasks.py remove <N> --confirmed
-  python wiki-tasks.py check                         # the seven rules; exit 1 on a breach; a card over 10 steps is a warning
-add/set also take --priority P1|P2|P3, --tags "a,b", --waiting-on "<text>", --link <target>.
+  python wiki-tasks.py check                         # the eight rules; exit 1 on a breach; a card over 10 steps is a warning
+add/set also take --priority P1|P2|P3, --tags "a,b", --waiting-on "<text>", --link <target>, --part-of <N> ("" clears).
 Every command takes --cwd <dir> (resolve the wiki from there) and --tasks-dir <dir> (the cards folder itself;
 tests). Statuses: ready, doing, waiting, done ("to do" reads as ready; "parked" moves the task to the backlog).
 
@@ -48,6 +48,7 @@ tasks yet.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -208,6 +209,14 @@ def _apply(c: "tc.Card", stack: "tc.Stack", args) -> None:
         if p and p not in tc.PRIORITIES:
             raise UserError(f"priority must be one of {', '.join(tc.PRIORITIES)} (or \"\" to clear it)")
         c.fields["priority"] = p
+    if getattr(args, "part_of", None) is not None:
+        v = args.part_of.strip()
+        if v == "":
+            c.fields.pop("part_of", None)  # cleared: the key goes, a blank `part_of:` line is never written
+        elif re.fullmatch(r"[0-9]+", v):
+            c.fields["part_of"] = int(v)
+        else:
+            raise UserError("--part-of takes a card number, digits only (3, not #3), or \"\" to clear the link")
     if getattr(args, "tags", None) is not None:
         c.fields["tags"] = [t.strip() for t in args.tags.split(",") if t.strip()]
     if getattr(args, "link", None):
@@ -269,7 +278,8 @@ def run_command(args, stack: "tc.Stack") -> int:
         stack.next_id = max(stack.next_id, 1)
     if args.cmd == "show":
         if args.n is not None:
-            print(stack.find(args.n).path.read_text(encoding="utf-8").rstrip())
+            c = stack.find(args.n)
+            print("\n".join([c.path.read_text(encoding="utf-8").rstrip(), *tc.part_lines(stack, c)]))
         elif args.waiting is not None:
             print("\n".join(render_waiting(stack, args.waiting.strip())))
         else:
@@ -288,7 +298,7 @@ def run_command(args, stack: "tc.Stack") -> int:
             print(f"NOT checked: ORDER.md is there but {stack.dir} holds no cards")
             print(where)
             return 3
-        print("\n".join(errs) if errs else f"ok: the seven task rules hold ({len(stack.cards)} cards checked)")
+        print("\n".join(errs) if errs else f"ok: the eight task rules hold ({len(stack.cards)} cards checked)")
         for warning in stack.size_warnings():
             print(warning)
         print(where)
@@ -370,6 +380,7 @@ def main(argv: list[str]) -> int:
     fields.add_argument("--priority")
     fields.add_argument("--tags", help="comma-separated; replaces the card's tags")
     fields.add_argument("--waiting-on")
+    fields.add_argument("--part-of", help="the number of the bigger card this one is a part of; \"\" clears the link")
     fields.add_argument("--link", action="append", help="a link to keep on the card (repeatable)")
     ap = argparse.ArgumentParser(description="The project's task cards: wiki/tasks/ and tasks/ORDER.md.")
     sub = ap.add_subparsers(dest="cmd")

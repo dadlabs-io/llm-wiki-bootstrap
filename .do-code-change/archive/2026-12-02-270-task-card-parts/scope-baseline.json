@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-02T06:36:51Z",
+  "repo_root": "C:/github.com/llm-wiki-bootstrap",
+  "baseline_sha": "0e355596f130bcf88d202b7bec3f971003a63ef1",
+  "head_at_capture": "0e355596f130bcf88d202b7bec3f971003a63ef1",
+  "tree_was_clean": true,
+  "untracked_at_baseline": {},
+  "untracked_capped": false,
+  "artifact_dir": ".do-code-change/270-task-card-parts"
+}

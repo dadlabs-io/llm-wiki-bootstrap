@@ -1,0 +1,1062 @@
+[
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_writes_an_int_link_after_links_printing_the_updated_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "618570f2ddc368dea283be348bc119cd7157ed024ab7a1be5b1e3637e717dd22",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py set_part_of_writes_an_int_link_after_links_printing_the_updated_line",
+      "exit": 1,
+      "tail": "status: ready\nnext:\nwaiting_on:\npriority:\ntags: []\ncreated: '2026-10-10'\nupdated: '2026-10-10'\nlinks: []\n---\n]\n0/3 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "618570f2ddc368dea283be348bc119cd7157ed024ab7a1be5b1e3637e717dd22"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_prints_the_part_of_line_of_a_linked_card",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4139e889297f5b08683cf915cc4cf31101afa0b459dac94a3714f87ae2026402",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py show_prints_the_part_of_line_of_a_linked_card",
+      "exit": 1,
+      "tail": "FAIL show_prints_the_part_of_line_of_a_linked_card: `show 5` prints the part_of line  [(0, \"---\\nid: 5\\ntitle: Part five\\nowner: main\\nlist: current\\nstatus: ready\\nnext:\\nwaiting_on:\\npriority:\\ntags: []\\ncreated: '2026-10-10'\\nupdated: '2026-10-10'\\nlinks: []\\n---\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpjvnm6apc\\\\t2\\\\wiki\\\\tasks\\n\")]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "4139e889297f5b08683cf915cc4cf31101afa0b459dac94a3714f87ae2026402"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_relinks_a_linked_card_to_another_card",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "230471a7f21e9219e29d97b7ff8d1ed00cb68ba9f0ff16d6012de341d560bfa4",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py set_part_of_relinks_a_linked_card_to_another_card",
+      "exit": 1,
+      "tail": "FAIL set_part_of_relinks_a_linked_card_to_another_card: exit 0, part_of 4 once, no 3 left  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of 4\\n', \"---\\nid: 5\\ntitle: Part five\\nowner: main\\nlist: current\\nstatus: ready\\nnext:\\nwaiting_on:\\npriority:\\ntags: []\\ncreated: '2026-10-10'\\nupdated: '2026-10-10'\\nlinks: []\\npart_of: 3\\n---\\n\")]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "230471a7f21e9219e29d97b7ff8d1ed00cb68ba9f0ff16d6012de341d560bfa4"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_empty_removes_the_part_of_line_from_the_card_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c064104c4e945945d08c2b9f0d94323ef37450845f8cb9a16d017f74dd374f0a",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py set_part_of_empty_removes_the_part_of_line_from_the_card_file",
+      "exit": 1,
+      "tail": "FAIL set_part_of_empty_removes_the_part_of_line_from_the_card_file: exit 0, the file text holds no `part_of` at all  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of \\n', \"---\\nid: 5\\ntitle: Part five\\nowner: main\\nlist: current\\nstatus: ready\\nnext:\\nwaiting_on:\\npriority:\\ntags: []\\ncreated: '2026-10-10'\\nupdated: '2026-10-10'\\nlinks: []\\npart_of: 3\\n---\\n\")]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "c064104c4e945945d08c2b9f0d94323ef37450845f8cb9a16d017f74dd374f0a"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_part_of_creates_the_card_with_the_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "43a13764c72e6c2f8fa7a35af09a658a49f9ecc63b78c21eef1b782ed7b63524",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py add_part_of_creates_the_card_with_the_link",
+      "exit": 1,
+      "tail": "FAIL add_part_of_creates_the_card_with_the_link: exit 0, card 100 holds part_of 3 as an int  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of 3\\n')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "43a13764c72e6c2f8fa7a35af09a658a49f9ecc63b78c21eef1b782ed7b63524"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_part_of_empty_creates_a_card_with_no_part_of_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2205b2dd94fc35dbf4ae78210f976bcef4caec28a60469854d7a58a2c365884c",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py add_part_of_empty_creates_a_card_with_no_part_of_line",
+      "exit": 1,
+      "tail": "FAIL add_part_of_empty_creates_a_card_with_no_part_of_line: exit 0, card 100 written, its file text holds no `part_of`  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of \\n')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "2205b2dd94fc35dbf4ae78210f976bcef4caec28a60469854d7a58a2c365884c"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_with_a_hash_form_is_refused_naming_digits_only_leaving_the_stack_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "079a737c4077f6b2bccd7b2b23c07fdaa26d47954844c8a1603e6354717526c4",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py set_part_of_with_a_hash_form_is_refused_naming_digits_only_leaving_the_stack_unchanged",
+      "exit": 1,
+      "tail": "FAIL set_part_of_with_a_hash_form_is_refused_naming_digits_only_leaving_the_stack_unchanged: the script's own refusal (exit 2), `digits only` and `--part-of` in the message, nothing written  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of #3\\n')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "079a737c4077f6b2bccd7b2b23c07fdaa26d47954844c8a1603e6354717526c4"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_part_of_with_a_hash_form_is_refused_writing_no_card_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "774b441029e52e0cd6a927b03f4a67fdced05e097e8e026ce361b77bbabcac9b",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py add_part_of_with_a_hash_form_is_refused_writing_no_card_file",
+      "exit": 1,
+      "tail": "FAIL add_part_of_with_a_hash_form_is_refused_writing_no_card_file: refused with `digits only` and `--part-of`, no card file, ORDER.md and next-id unchanged  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of #3\\n')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "774b441029e52e0cd6a927b03f4a67fdced05e097e8e026ce361b77bbabcac9b"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "edits_that_set_no_link_add_no_part_of_line_to_an_unlinked_card",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b0a4f69c6b84fdf461e68e073944b39ced07d635be8616352991838002c92c5c",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "invariant, green on 4481c22 by design (part_of is not in FIELDS, so no edit writes it); bite: it fails if part_of were added to FIELDS or a set wrote an empty part_of line, which the code step must not do",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "b0a4f69c6b84fdf461e68e073944b39ced07d635be8616352991838002c92c5c"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_link_then_a_clear_leaves_the_card_equal_to_its_start",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0bbcc15e110bc00ab798bd15f5c4e3d33ea96f5f70e0101eb2362028aa216813",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py a_link_then_a_clear_leaves_the_card_equal_to_its_start",
+      "exit": 1,
+      "tail": "FAIL a_link_then_a_clear_leaves_the_card_equal_to_its_start: the link was made first  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of 3\\n')]\nFAIL a_link_then_a_clear_leaves_the_card_equal_to_its_start: after the clear the fields (updated apart) and the body are the start's  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of \\n', {'id': 5, 'title': 'Part five', 'owner': 'main', 'list': 'current', 'status': 'ready', 'next': '', 'waiting_on': '', 'priority': '', 'tags': [], 'created': '2026-10-10', 'links': []})]\n0/2 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "0bbcc15e110bc00ab798bd15f5c4e3d33ea96f5f70e0101eb2362028aa216813"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "done_on_a_bigger_card_with_an_open_part_prints_the_old_line_touching_no_other_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "145f7239e01a5d11ccf91c87e8ccfd90a9b23f2a34cb9c3146c6ac1533da8275",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "invariant, green on 4481c22 by design (done never read part_of); the line is hardcoded in the test, not computed from an unlinked twin; bite: it fails if done printed a warning or rewrote the part's card or ORDER.md",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "145f7239e01a5d11ccf91c87e8ccfd90a9b23f2a34cb9c3146c6ac1533da8275"
+      }
+    ],
+    "unfrozen_reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "the_raw_card_helper_writes_a_part_of_line_the_script_reads_as_an_int",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "532eb394829d3bf7ef040e720b15e6f127270310187cb10074884b91e2cc634c",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a test of the test helper: green on 4481c22 by design (the old Card.load keeps unknown keys); it fails if linked_stack stopped writing the raw part_of line, which every parts check relies on",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "a5120d64e931c2bfdadfd30ab03ceae94ed786a195ec4b48974db6bdb7c1283a"
+      },
+      {
+        "reason": "name review round 1: the name says the script reads the line but no call ran the script; added a assertion",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "532eb394829d3bf7ef040e720b15e6f127270310187cb10074884b91e2cc634c"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name says the script reads the line but no call ran the script; added a assertion"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_link_a_relink_or_a_clear_leaves_order_md_bytes_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f37935bcedf065b136d9d05dbf60310e4f38a0a0a76c00a0aac6b1fe582cf0c1",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py a_link_a_relink_or_a_clear_leaves_order_md_bytes_unchanged",
+      "exit": 1,
+      "tail": "FAIL a_link_a_relink_or_a_clear_leaves_order_md_bytes_unchanged: `--part-of '3'` exits 0 and ORDER.md is the same bytes  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of 3\\n')]\nFAIL a_link_a_relink_or_a_clear_leaves_order_md_bytes_unchanged: `--part-of '4'` exits 0 and ORDER.md is the same bytes  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of 4\\n')]\nFAIL a_link_a_relink_or_a_clear_leaves_order_md_bytes_unchanged: `--part-of ''` exits 0 and ORDER.md is the same bytes  [(2, 'usage: wiki-tasks.py [-h]\\n                     {show,check,order,log,step,add,set,done,backlog,unbacklog,remove} ...\\nwiki-tasks.py: error: unrecognized arguments: --part-of \\n')]\n0/3 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 1 green run: linked_stack and raw_card wrote CRLF files on Windows, so the ORDER.md byte check failed for the wrong reason; the helpers now write LF as the script does; no assertion changed",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "d63b9886d77b72a5b6423cf70fd290d28f3bc69ddaa039fe1b1219a0b3cb0950"
+      },
+      {
+        "reason": "name review round 1: the name claims link, relink and clear ran but only the exit code was checked; added an assertion on card 5's part_of after each",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "f37935bcedf065b136d9d05dbf60310e4f38a0a0a76c00a0aac6b1fe582cf0c1"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claims link, relink and clear ran but only the exit code was checked; added an assertion on card 5's part_of after each"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_naming_no_card_is_refused_by_rule_8_leaving_the_stack_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "72334c8ee6acedd481892a7447d1d73ab23267e8237e07bad973503e6709e244",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py set_part_of_naming_no_card_is_refused_by_rule_8_leaving_the_stack_unchanged",
+      "exit": 1,
+      "tail": "FAIL set_part_of_naming_no_card_is_refused_by_rule_8_leaving_the_stack_unchanged: refused naming rule 8 on 5's file, nothing written  [(0, '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_naming_the_card_itself_is_refused_by_rule_8_leaving_the_stack_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ac79908bce3043f4b785dd9a9e59db359ce7e2dc90c595ad4bc505353495d19e",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py set_part_of_naming_the_card_itself_is_refused_by_rule_8_leaving_the_stack_unchanged",
+      "exit": 1,
+      "tail": "FAIL set_part_of_naming_the_card_itself_is_refused_by_rule_8_leaving_the_stack_unchanged: refused naming rule 8 on 5's file, nothing written  [(0, '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_on_a_card_whose_bigger_card_is_a_part_is_refused_naming_the_card_being_linked",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2df2a8273ec873477ad03b7d70cd296ccaba840927c767e74cf87fb1ab76f64c",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py set_part_of_on_a_card_whose_bigger_card_is_a_part_is_refused_naming_the_card_being_linked",
+      "exit": 1,
+      "tail": "FAIL set_part_of_on_a_card_whose_bigger_card_is_a_part_is_refused_naming_the_card_being_linked: refused naming rule 8 on 6's file only, nothing written  [(0, '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_making_a_bigger_card_a_part_is_refused_naming_the_part_already_linked_to_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d3f655bb244d5c37aeeb991fe8dea5af33990cc7881f8e5866cc3c5e9699e3f1",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py set_part_of_making_a_bigger_card_a_part_is_refused_naming_the_part_already_linked_to_it",
+      "exit": 1,
+      "tail": "FAIL set_part_of_making_a_bigger_card_a_part_is_refused_naming_the_part_already_linked_to_it: refused naming rule 8 on 5's file (the part already linked), not on 3's, nothing written  [(0, '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_part_of_naming_no_card_is_refused_by_rule_8_writing_no_card_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "709885392bf164218e9c507e01185f521b9132f5d5f48d98e74d1f7ec9c8a986",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py add_part_of_naming_no_card_is_refused_by_rule_8_writing_no_card_file",
+      "exit": 1,
+      "tail": "FAIL add_part_of_naming_no_card_is_refused_by_rule_8_writing_no_card_file: refused naming rule 8, no card file, ORDER.md and next-id unchanged  [(0, '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_on_a_stack_of_valid_links_prints_the_eight_rules_ok_line_exit_0",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "de9af16f6291f76fcfc8cd6f51e6a337142543070eac8516d4f18db72f0cb422",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py check_on_a_stack_of_valid_links_prints_the_eight_rules_ok_line_exit_0",
+      "exit": 1,
+      "tail": "FAIL check_on_a_stack_of_valid_links_prints_the_eight_rules_ok_line_exit_0: exit 0 and the eight-rules line with the card count  [(0, 'ok: the seven task rules hold (3 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpeld66red\\\\t19\\\\wiki\\\\tasks\\n', '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "lint_on_a_stack_of_valid_links_reports_no_problem_under_the_eight_rules_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8acb04418b6d851df17336d04943c6d20f82e9986cfe663b101e4663ca7e33e9",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py lint_on_a_stack_of_valid_links_reports_no_problem_under_the_eight_rules_line",
+      "exit": 1,
+      "tail": "FAIL lint_on_a_stack_of_valid_links_reports_no_problem_under_the_eight_rules_line: zero task-card problems and the eight-rules line  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp9iplz_hu\\\\t20\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n', 'NOT FULLY CHECKED: 1 part(s) checked nothing (see the top of the report)\\n')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_exits_1_naming_rule_8_for_a_hand_written_non_number_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "40a73305b9207e96ef992447b1889c42fbff090293f02caf7a59180c93ee08e2",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py check_exits_1_naming_rule_8_for_a_hand_written_non_number_link",
+      "exit": 1,
+      "tail": "FAIL check_exits_1_naming_rule_8_for_a_hand_written_non_number_link: exit 1, each card named by file with its own value  [(0, 'ok: the seven task rules hold (5 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpmlzsjskw\\\\t22\\\\wiki\\\\tasks\\n')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_exits_1_naming_rule_8_for_a_hand_written_link_to_no_card_or_to_itself",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "512fb34a2a7f9ff93b8fff9ad099154688c29cef40372bb22e335d0c888ed4b5",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py check_exits_1_naming_rule_8_for_a_hand_written_link_to_no_card_or_to_itself",
+      "exit": 1,
+      "tail": "FAIL check_exits_1_naming_rule_8_for_a_hand_written_link_to_no_card_or_to_itself: exit 1, the two cards named by file with their own value  [(0, 'ok: the seven task rules hold (3 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpcxczwsjc\\\\t23\\\\wiki\\\\tasks\\n')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_exits_1_naming_rule_8_for_the_flagged_card_of_a_hand_written_chain",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "85b179f0d8275fa1da9d52d22159b371e82c180768485fdd45ef5a2fbbbc9f9e",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py check_exits_1_naming_rule_8_for_the_flagged_card_of_a_hand_written_chain",
+      "exit": 1,
+      "tail": "FAIL check_exits_1_naming_rule_8_for_the_flagged_card_of_a_hand_written_chain: exit 1, only 5 (whose bigger card is itself a part) is named  [(0, 'ok: the seven task rules hold (3 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpmqhv5uvv\\\\t24\\\\wiki\\\\tasks\\n')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "lint_strict_exits_1_listing_each_hand_written_rule_8_breach",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d8487fd0dc3c4dbfa8a2e65f7c2b4f80329037b59447e007db7374af4c209554",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py lint_strict_exits_1_listing_each_hand_written_rule_8_breach",
+      "exit": 1,
+      "tail": "FAIL lint_strict_exits_1_listing_each_hand_written_rule_8_breach: exit 1, the chain's flagged card, the non-number and the dangling link listed, the valid middle card not  [(3, ' entries that link to it. `extra` = the block lists a page that does not link here; `missing` = a page links here and the block leaves it out (a page with no block lists nobody). In a `/wiki-cycle` run the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpef27v4sd\\\\t25\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_rule_8_breach_already_on_disk_does_not_block_an_unrelated_write",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3de6daca85524293bf59baa4c3629b1398e9bd4bcaf34dc16474596ee34e6ec7",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py a_rule_8_breach_already_on_disk_does_not_block_an_unrelated_write",
+      "exit": 1,
+      "tail": "PASS a_rule_8_breach_already_on_disk_does_not_block_an_unrelated_write: the write exits 0 and is made\nFAIL a_rule_8_breach_already_on_disk_does_not_block_an_unrelated_write: check still lists the bad link  [(0, 'ok: the seven task rules hold (2 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpqthq_clz\\\\t26\\\\wiki\\\\tasks\\n')]\n1/2 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_returns_the_same_strings_across_an_unrelated_field_edit",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "602bcc80028c77a31c9d10c093122198143b4d03ee85681badf4fc5f789745df",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py check_returns_the_same_strings_across_an_unrelated_field_edit",
+      "exit": 1,
+      "tail": "FAIL check_returns_the_same_strings_across_an_unrelated_field_edit: the stack holds two rule 8 errors to begin with  [[]]\nPASS check_returns_the_same_strings_across_an_unrelated_field_edit: `set 5 --next y` exits 0 and check() returns the same strings\nPASS check_returns_the_same_strings_across_an_unrelated_field_edit: `set 3 --status doing` exits 0 and check() returns the same strings\nPASS check_returns_the_same_strings_across_an_unrelated_field_edit: `set 3 --task Deploy it` exits 0 and check() returns the same strings\n3/4 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "save_refuses_a_field_change_adding_a_bad_link_naming_rule_8",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4e01000a21cd6ab5128e7f151b5816ae2d827a2976a89a4879167931225e12a8",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py save_refuses_a_field_change_adding_a_bad_link_naming_rule_8",
+      "exit": 1,
+      "tail": "FAIL save_refuses_a_field_change_adding_a_bad_link_naming_rule_8: UserError naming rule 8 on 5's file, nothing written  [None]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "parent_of_names_the_bigger_card_only_for_an_effective_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8b6443e58034edcad79b60b1c30781a33a7438f59806b73422d30aa5b9b1a9a3",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py parent_of_names_the_bigger_card_only_for_an_effective_link",
+      "exit": 1,
+      "tail": "FAIL parent_of_names_the_bigger_card_only_for_an_effective_link: raised NotImplementedError()\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_naming_an_existing_card_exits_0_also_for_a_done_or_backlog_bigger_card",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2391a97638900a7ec74819e560a5b8336dd3063066e753e8dc935798b2eb37f0",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "green after step 1 by design (a link to an existing card is accepted before rule 8 exists); guards that rule 8 and parent_of never refuse a done or backlog bigger card; bite to be shown by the hand mutation pass (parent_of tests dropped or tightened to current list)",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "09ac4575834e327c668fc5be8909fa72639163f6bba5d126d1ddd515429f92af",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section: exit 0 and the seven-rules line with the card count  [(0, 'ok: the six task rules hold (3 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpsh378d9u\\\\t10\\\\wiki\\\\tasks\\n')]\nFAIL lint_lists_a_rule_7_breach_and_fails_strict_where_a_clean_stack_passes: a clean stack: the report says the seven rules hold and counts no breach  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpsh378d9u\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n', 'NOT FULLY CHECKED: 1 part(s) checked nothing (see the top of the report)\\n')]\nFAIL lint_lists_a_rule_7_breach_and_fails_strict_where_a_clean_stack_passes: a card with two Steps headings: exit 1, the rule 7 line listed  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpsh378d9u\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n')]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Steps heading is refused naming rule 7, nothing written  [None]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Log heading is refused naming rule 7, nothing written  [None]\nPASS a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: exit 0, the field written, the body as it was\nFAIL a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: check still names the breach  [ok: the six task rules hold (1 cards checked)\ntasks_dir=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmpsh378d9u\\t13\\wiki\\tasks\n]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Steps** exits 2, writes nothing, tells to add the task without the line, then use `step <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Steps section (\"**Steps**\"); nothing written. Details never hold it: use `step 100 add \"<title>\"`\\n')]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Log** exits 2, writes nothing, tells to add the task without the line, then use `log <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Log section (\"**Log**\"); nothing written. Details never hold it: use `log 100 \"<text>\"`\\n')]\n119/132 passed",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 2 (plan Testing Decisions, agreed at plan confirmation): rule 8 makes the ok line say the eight task rules; assertion text and label seven to eight, name kept",
+        "date": "2026-12-02",
+        "step": 2,
+        "hash": "09ac4575834e327c668fc5be8909fa72639163f6bba5d126d1ddd515429f92af"
+      }
+    ],
+    "unfrozen_reason": "step 2 (plan Testing Decisions, agreed at plan confirmation): rule 8 makes the ok line say the eight task rules; assertion text and label seven to eight, name kept"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8fa7fa62d861a25355a79d69996597199d465efc54a21a2c1ac8ec95eeefae44",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section: exit 0 and the seven-rules line with the card count  [(0, 'ok: the six task rules hold (3 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp_hxcvphi\\\\t10\\\\wiki\\\\tasks\\n')]\nFAIL lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none: a clean stack: the report says the seven rules hold and counts no breach  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp_hxcvphi\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n', 'NOT FULLY CHECKED: 1 part(s) checked nothing (see the top of the report)\\n')]\nFAIL lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none: a card with two Steps headings: exit 1, the rule 7 line listed  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp_hxcvphi\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n')]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Steps heading is refused naming rule 7, nothing written  [None]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Log heading is refused naming rule 7, nothing written  [None]\nPASS a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: exit 0, the field written, the body as it was\nFAIL a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: check still names the breach  [ok: the six task rules hold (1 cards checked)\ntasks_dir=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmp_hxcvphi\\t13\\wiki\\tasks\n]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Steps** exits 2, writes nothing, tells to add the task without the line, then use `step <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Steps section (\"**Steps**\"); nothing written. Details never hold it: use `step 100 add \"<title>\"`\\n')]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Log** exits 2, writes nothing, tells to add the task without the line, then use `log <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Log section (\"**Log**\"); nothing written. Details never hold it: use `log 100 \"<text>\"`\\n')]\n119/132 passed",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 2 (plan Testing Decisions, agreed at plan confirmation): the lint line says the eight task rules hold; assertion text and label seven to eight, name kept",
+        "date": "2026-12-02",
+        "step": 2,
+        "hash": "8fa7fa62d861a25355a79d69996597199d465efc54a21a2c1ac8ec95eeefae44"
+      }
+    ],
+    "unfrozen_reason": "step 2 (plan Testing Decisions, agreed at plan confirmation): the lint line says the eight task rules hold; assertion text and label seven to eight, name kept"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_lists_each_card_over_ten_steps_as_a_warning_after_the_ok_line_exit_0",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ff16a9822780ad7d8c8b67a4a0f87add8986103957d6a1202281ae584c9debfc",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it: raised NotImplementedError()\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `check` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --next n` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --details d --replace-details` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 tick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 untick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 add More` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `log 1 note` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 2 --next other` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `done 1` exits 0\nPASS lint_reports_no_task_card_problem_for_a_card_over_ten_steps: zero task-card problems, the seven-rules line, no steps warning\n258/261 passed",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 2 (plan Testing Decisions, agreed at plan confirmation): the ok line says the eight task rules; one expected string seven to eight",
+        "date": "2026-12-02",
+        "step": 2,
+        "hash": "ff16a9822780ad7d8c8b67a4a0f87add8986103957d6a1202281ae584c9debfc"
+      }
+    ],
+    "unfrozen_reason": "step 2 (plan Testing Decisions, agreed at plan confirmation): the ok line says the eight task rules; one expected string seven to eight"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "lint_reports_no_task_card_problem_for_a_card_over_ten_steps",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e0ae0bc826acf07f717829555fe1f50484ffabf7419ebdcf469fc1eedf581d8c",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "an invariant guard, green on the stub; bite shown by hand mutant M33 (size warnings moved into check()): its run fails this test on 'zero task-card problems' (implement-log, step 6)",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 2 (plan Testing Decisions, agreed at plan confirmation): the lint line says the eight task rules hold; assertion text and label seven to eight",
+        "date": "2026-12-02",
+        "step": 2,
+        "hash": "e0ae0bc826acf07f717829555fe1f50484ffabf7419ebdcf469fc1eedf581d8c"
+      }
+    ],
+    "unfrozen_reason": "step 2 (plan Testing Decisions, agreed at plan confirmation): the lint line says the eight task rules hold; assertion text and label seven to eight"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_bigger_card_with_12_parts_prints_no_warning_of_any_kind_about_parts",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f918dc442b6490a8e01615d4523052bfd795a998de689c7d37bc6a82d88eee53",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "invariant, green on 4481c22 by design (part_of is ignored there); bite: it fails if check or size_warnings ever printed a line about parts for many parts",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name says no warning of any kind but only two substrings of stdout were checked; now stdout must be exactly the ok line and tasks_dir, stderr empty",
+        "date": "2026-12-02",
+        "step": 2,
+        "hash": "f918dc442b6490a8e01615d4523052bfd795a998de689c7d37bc6a82d88eee53"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name says no warning of any kind but only two substrings of stdout were checked; now stdout must be exactly the ok line and tasks_dir, stderr empty"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7ac54052700fc45f441c38031308329c247c980944dc9f1087c0ba7c820706c7",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part",
+      "exit": 1,
+      "tail": "FAIL show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part: both tables carry `Parts` after `Steps` with eight separator cells  [(0, \"Done, waiting for the user's word to remove: #5 Card 5\\nNOW: #3 Deploy (ready, owner main)\\n\\n### Order\\n\\n| # | Task | Owner | Status | Steps | P | Next / waiting on |\\n|---|---|---|---|---|---|---|\\n| 3 | Deploy | main | ready |  |  |  |\\n| 5 | Card 5 | main | done |  |  |  |\\n| 6 | Card 6 | main | ready |  |  |  |\\n| 12 | Other work | main | ready |  |  |  |\\n\\n### Backlog\\n\\n| # | Task | Owner | Status | Steps | P | Next / waiting on |\\n|---|---|---|---|---|---|---|\\n| 7 | Card 7 | main | ready |  |  |  |\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpbn0soq9_\\\\t30\\\\wiki\\\\tasks\\n\", '')]\nFAIL show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part: 1/3 on the bigger card, `of #3` on each part (the backlog one too), empty on an unlinked card  [{3: '', 5: '', 6: '', 12: '', 7: ''}]\nFAIL show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part: the cells around Parts are where they were  [['6', 'Card 6', 'main', 'ready', '', '', '']]\n0/3 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_part_counts_as_done_by_its_status_or_its_list_in_any_list",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "afa78b37242d5517ea73462e0839a53cdb4f69083d4d8b1052ab774ceff8ddd1",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py a_part_counts_as_done_by_its_status_or_its_list_in_any_list",
+      "exit": 1,
+      "tail": "FAIL a_part_counts_as_done_by_its_status_or_its_list_in_any_list: status done, list done and a done backlog card count, two open ones do not: 3/5  [(0, ['3', 'Deploy', 'main', 'ready', '', '', ''], '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_tag_filters_the_rows_but_never_the_parts_counts",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d1d131d5d1fcd3faf512d95f3390af64ae0207013c8c032774ca24b6c2dcb6c7",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py show_tag_filters_the_rows_but_never_the_parts_counts",
+      "exit": 1,
+      "tail": "FAIL show_tag_filters_the_rows_but_never_the_parts_counts: only the tagged rows show, the bigger card still counts the untagged part: 1/2 and `of #3`  [(0, \"Done, waiting for the user's word to remove: #5 Card 5\\nNOW: #3 Deploy (ready, owner main)\\n\\n### Order\\n\\n| # | Task | Owner | Status | Steps | P | Next / waiting on |\\n|---|---|---|---|---|---|---|\\n| 3 | Deploy | main | ready |  |  |  |\\n| 5 | Card 5 | main | done |  |  |  |\\n\\n### Backlog\\n\\n| # | Task | Owner | Status | Steps | P | Next / waiting on |\\n|---|---|---|---|---|---|---|\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpgl9xt04s\\\\t32\\\\wiki\\\\tasks\\n\", '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_dangling_blank_or_flagged_link_leaves_the_parts_cell_empty_the_valid_middle_card_keeps_its_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6fde505b5a8d554f4115e8d04fefeabbcba9b7951676b77bc115285432dbd39d",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py a_dangling_blank_or_flagged_link_leaves_the_parts_cell_empty_the_valid_middle_card_keeps_its_link",
+      "exit": 1,
+      "tail": "PASS a_dangling_blank_or_flagged_link_leaves_the_parts_cell_empty_the_valid_middle_card_keeps_its_link: show exits 0 and the dangling, blank and flagged cards have an empty Parts cell\nFAIL a_dangling_blank_or_flagged_link_leaves_the_parts_cell_empty_the_valid_middle_card_keeps_its_link: the valid middle card shows `of #2` and card 2 counts it: 0/1  [(['3', 'Card 3', 'main', 'ready', '', '', ''], ['2', 'Top', 'main', 'ready', '', '', ''])]\n1/2 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "part_index_lists_the_order_md_parts_in_order_then_the_rest_by_number_with_their_progress",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0504e76064b1b66c92d7ac08628d757f465aadd3556cd104a08f3194180bcace",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py part_index_lists_the_order_md_parts_in_order_then_the_rest_by_number_with_their_progress",
+      "exit": 1,
+      "tail": "FAIL part_index_lists_the_order_md_parts_in_order_then_the_rest_by_number_with_their_progress: raised NotImplementedError()\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ae453aca753e2dc216825079db5a18777476d625bfdc309643e73465f84c1110",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line",
+      "exit": 1,
+      "tail": "FAIL show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line: both tables carry the Steps column after Status  [(0, 'NOW: #1 Card 1 (ready, owner main) - step 3 of 4: A3. three\\n\\n### Order\\n\\n| # | Task | Owner | Status | Steps | P | Next / waiting on |\\n|---|---|---|---|---|---|---|\\n| 1 | Card 1 | main | ready | 2/4 |  |  |\\n| 2 | Card 2 | main | ready | 7/7 |  |  |\\n| 3 | Card 3 | main | ready |  |  |  |\\n| 4 | Card 4 | main | ready | 5/19 |  |  |\\n\\n### Backlog\\n\\n| # | Task | Owner | Status | Steps | P | Next / waiting on |\\n|---|---|---|---|---|---|---|\\n| 5 | Card 5 | main | ready | 1/2 |  |  |\\n| 6 | Card 6 | main | ready |  |  |  |\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp_3wkv_d0\\\\t39\\\\wiki\\\\tasks\\n', '')]\nPASS show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line: done/total per card, empty with no steps, the phase line not counted\nFAIL show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line: the cells around Steps are where they were  [['1', 'Card 1', 'main', 'ready', '2/4', '', '']]\n1/3 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: the whole row of card 1 is compared (P and Next cells), not its first four cells",
+        "date": "2026-12-02",
+        "step": 5,
+        "hash": "9ee7c83e5a08a9d61c507082bfa8873e36b41f7dbb98c9ed7cf98188427dcdbc"
+      },
+      {
+        "reason": "step 3 adds the Parts column (plan Testing Decisions, agreed at plan confirmation): header and eight separator cells, rows[1] gains one empty cell; name kept",
+        "date": "2026-12-02",
+        "step": 3,
+        "hash": "ae453aca753e2dc216825079db5a18777476d625bfdc309643e73465f84c1110"
+      }
+    ],
+    "unfrozen_reason": "step 3 adds the Parts column (plan Testing Decisions, agreed at plan confirmation): header and eight separator cells, rows[1] gains one empty cell; name kept"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_markdown_steps_card_shows_its_list_counted_with_the_added_step",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e7a60b87aabbeebeb9710c831a424c68df2ca56109f0c7f71b1e67c55944a100",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py a_markdown_steps_card_shows_its_list_counted_with_the_added_step",
+      "exit": 1,
+      "tail": "PASS a_markdown_steps_card_shows_its_list_counted_with_the_added_step: the step is added\nFAIL a_markdown_steps_card_shows_its_list_counted_with_the_added_step: show counts n/5  [(['1', 'Card 1', 'main', 'ready', '2/5', '', ''], 'NOW: #1 Card 1 (ready, owner main) - step 3 of 5: 3. c\\n\\n### Order\\n\\n| # | Task | Owner | Status | Steps | P | Next / waiting on |\\n|---|---|---|---|---|---|---|\\n| 1 | Card 1 | main | ready | 2/5 |  |  |\\n\\n### Backlog\\n\\n| # | Task | Owner | Status | Steps | P | Next / waiting on |\\n|---|---|---|---|---|---|---|\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpdpwx2kpd\\\\t41\\\\wiki\\\\tasks\\n')]\nPASS a_markdown_steps_card_shows_its_list_counted_with_the_added_step: and names step 3 as the current one\nPASS a_markdown_steps_card_shows_its_list_counted_with_the_added_step: set --replace-details keeps the list and the Log\n3/4 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: the exit of step add is asserted",
+        "date": "2026-12-02",
+        "step": 5,
+        "hash": "701250f34bb6c94d6c72354cd915fe8391c0147fe1497e3145c20781f7acd4a9"
+      },
+      {
+        "reason": "step 3 adds the Parts column (plan Testing Decisions, agreed at plan confirmation): the row now has eight cells (len(row) == 8); name kept",
+        "date": "2026-12-02",
+        "step": 3,
+        "hash": "e7a60b87aabbeebeb9710c831a424c68df2ca56109f0c7f71b1e67c55944a100"
+      }
+    ],
+    "unfrozen_reason": "step 3 adds the Parts column (plan Testing Decisions, agreed at plan confirmation): the row now has eight cells (len(row) == 8); name kept"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "now_names_the_first_open_part_in_order_md_order_not_the_lowest_or_the_last_number",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "889aa320942634ea3e48766f28deafc9c7ba506894e551ba32aafd01f2b5b497",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py now_names_the_first_open_part_in_order_md_order_not_the_lowest_or_the_last_number",
+      "exit": 1,
+      "tail": "FAIL now_names_the_first_open_part_in_order_md_order_not_the_lowest_or_the_last_number: ORDER.md has 8 (done), 7, 5, 6: the arrow names #7, with no step tail for a part with no steps  [(0, 'NOW: #9 Deploy (doing, owner main)', '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "now_with_every_part_done_says_parts_total_over_total_then_the_bigger_cards_own_step_with_no_arrow",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "63afb342d3c4404b9b0a47a0a1aa40d23b75e68b616405542b2488b666430b88",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py now_with_every_part_done_says_parts_total_over_total_then_the_bigger_cards_own_step_with_no_arrow",
+      "exit": 1,
+      "tail": "FAIL now_with_every_part_done_says_parts_total_over_total_then_the_bigger_cards_own_step_with_no_arrow: parts 2/2, the bigger card's step tail, no arrow  [(0, 'NOW: #9 Deploy (doing, owner main) - step 3 of 4: A3. three', '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "now_with_its_only_open_part_in_the_backlog_has_no_arrow_naming_no_backlog_part",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "aa3c85a94f2ccaf0fc3d70f9972d0ce1a8592c2fe327b07f03a77903f23b9625",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py now_with_its_only_open_part_in_the_backlog_has_no_arrow_naming_no_backlog_part",
+      "exit": 1,
+      "tail": "FAIL now_with_its_only_open_part_in_the_backlog_has_no_arrow_naming_no_backlog_part: parts 1/2, the bigger card's step tail, no arrow, #6 not on the line  [(0, 'NOW: #9 Deploy (doing, owner main) - step 3 of 4: A3. three', '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "now_on_a_dangling_blank_or_flagged_link_is_todays_line_a_valid_middle_card_still_opens_with_its_top",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e5f7cf867bd73777fb32ab740be92946474cd26c3304a358fc84589955d914a5",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py now_on_a_dangling_blank_or_flagged_link_is_todays_line_a_valid_middle_card_still_opens_with_its_top",
+      "exit": 1,
+      "tail": "PASS now_on_a_dangling_blank_or_flagged_link_is_todays_line_a_valid_middle_card_still_opens_with_its_top: a dangling link\nPASS now_on_a_dangling_blank_or_flagged_link_is_todays_line_a_valid_middle_card_still_opens_with_its_top: a blank link\nPASS now_on_a_dangling_blank_or_flagged_link_is_todays_line_a_valid_middle_card_still_opens_with_its_top: the flagged card of a chain\nFAIL now_on_a_dangling_blank_or_flagged_link_is_todays_line_a_valid_middle_card_still_opens_with_its_top: the valid middle card of that chain  [(0, 'NOW: #3 Card 3 (ready, owner main)', '')]\n3/4 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "the_tag_filter_changes_neither_the_now_line_nor_a_count",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5fde7d9cb4236b51737ade557b957022d1b442a1ddc24cc9d6afebdc225d9e2e",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py the_tag_filter_changes_neither_the_now_line_nor_a_count",
+      "exit": 1,
+      "tail": "FAIL the_tag_filter_changes_neither_the_now_line_nor_a_count: with only card 6 tagged the line still opens with #9 and counts 1/2  [(0, \"Done, waiting for the user's word to remove: #5 Part five\\nNOW: #9 Deploy (doing, owner main)\\n\\n### Order\\n\\n| # | Task | Owner | Status | Steps | Parts | P | Next / waiting on |\\n|---|---|---|---|---|---|---|---|\\n| 6 | Part six | main | ready |  | of #9 |  |  |\\n\\n### Backlog\\n\\n| # | Task | Owner | Status | Steps | Parts | P | Next / waiting on |\\n|---|---|---|---|---|---|---|---|\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpy1fi9frt\\\\t42\\\\wiki\\\\tasks\\n\", '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "now_on_a_card_with_no_link_either_way_is_todays_line_byte_for_byte_for_a_title_with_a_pipe_plus_doubled_spaces",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c465db220dc0a9d85e9611210fb83a108596892fbe80822c78c7234e22d8c5ec",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "green on 4481c22 by design (the unlinked line is today's line); bite proven in the hand mutation pass, mutant routing the NOW line's title through _cell (hand-mutation-result.json)",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "now_returns_the_card_listed_first_whether_it_is_the_bigger_card_or_the_part",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a90e4452806cea18f0b431ae942350f157515c1b8cbe57c6c375d38d13372423",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "green on 4481c22 by design: Stack.now() is not edited by this change, the test pins that it stays status-only and ORDER.md-first; bite proven in the hand mutation pass (now() mutant)",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "now_names_the_bigger_card_with_parts_done_over_total_then_the_current_part_with_its_step",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e6a35b40aceef1d182a4fcb97188441d19dcf39afaaf214b3ff6beecec498e4d",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py now_names_the_bigger_card_with_parts_done_over_total_then_the_current_part_with_its_step",
+      "exit": 1,
+      "tail": "FAIL now_names_the_bigger_card_with_parts_done_over_total_then_the_current_part_with_its_step: the bigger card, parts 1/3, then the first open part with its step tail  [(0, 'NOW: #9 Deploy (doing, owner main)', '')]\n0/1 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ca7eb95b977b02747a12039c16ffa9b00dc04e13d8efe96119ef2e836ae50726",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file",
+      "exit": 1,
+      "tail": "FAIL show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file: the card file, a blank line, `Parts 2/4:` and the four parts, then tasks_dir=  [(0, \"---\\nid: 9\\ntitle: Deploy\\nowner: main\\nlist: current\\nstatus: doing\\nnext:\\nwaiting_on:\\npriority:\\ntags: []\\ncreated: '2026-10-10'\\nupdated: '2026-10-10'\\nlinks: []\\n---\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpc9jdmfou\\\\t44\\\\wiki\\\\tasks\\n\", '')]\nPASS show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file: nothing is written\n1/2 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_n_on_a_part_prints_a_part_of_line_with_its_bigger_cards_status_after_the_card_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fd21a5a7a1e9b11115a4b4d2199f60789c67bc73beca50191cda7020a98f9053",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py show_n_on_a_part_prints_a_part_of_line_with_its_bigger_cards_status_after_the_card_file",
+      "exit": 1,
+      "tail": "FAIL show_n_on_a_part_prints_a_part_of_line_with_its_bigger_cards_status_after_the_card_file: the card file, a blank line, `Part of: #9 Deploy (doing)`, then tasks_dir=  [(0, \"---\\nid: 7\\ntitle: Part seven\\nowner: main\\nlist: current\\nstatus: ready\\nnext:\\nwaiting_on:\\npriority:\\ntags: []\\ncreated: '2026-10-10'\\nupdated: '2026-10-10'\\nlinks: []\\npart_of: 9\\n---\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpc0gb9rk5\\\\t45\\\\wiki\\\\tasks\\n\", '')]\nPASS show_n_on_a_part_prints_a_part_of_line_with_its_bigger_cards_status_after_the_card_file: nothing is written\n1/2 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_n_on_an_unknown_card_still_exits_2_saying_no_card",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fa03da539b4dd3099e331435b97faac59ca00107b6424481d83bfac44e847add",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "green on 4481c22 by design (plan Failures: show 99 still exits 2 with no card #99); the lookup is Stack.find, untouched; a guard against the new branch swallowing the refusal",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e231a5fca24004d5298786aa3bae307195c8c0958e2e15d0b8cd447ca261cddf",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status",
+      "exit": 1,
+      "tail": "FAIL now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status: a backlog bigger card: the two-level line with the part as the current part  [(0, 'NOW: #6 Part six (ready, owner main) - step 3 of 4: A3. three', '')]\nFAIL now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status: a removed done bigger card: the two-level line with the part as the current part  [(0, 'NOW: #6 Part six (ready, owner main) - step 3 of 4: A3. three', '')]\nFAIL now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status: a waiting bigger card: the two-level line with the part as the current part  [(0, 'NOW: #6 Part six (ready, owner main) - step 3 of 4: A3. three', '')]\n0/3 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: whatever status claimed more than three cases; a doing bigger card added, no assertion weakened",
+        "date": "2026-12-02",
+        "step": 4,
+        "hash": "e231a5fca24004d5298786aa3bae307195c8c0958e2e15d0b8cd447ca261cddf"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: whatever status claimed more than three cases; a doing bigger card added, no assertion weakened"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_n_on_a_card_with_no_link_or_a_dangling_link_prints_the_card_file_only",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c7a6da47826264b5e3be764dd4d11045699eef3f7856fb9c75699c4819e26ca7",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "green on 4481c22 by design (an unlinked card prints its file as today); bite proven in the hand mutation pass",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: 'only' now also asserts an empty stderr; assertion added, none removed",
+        "date": "2026-12-02",
+        "step": 5,
+        "hash": "c7a6da47826264b5e3be764dd4d11045699eef3f7856fb9c75699c4819e26ca7"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: 'only' now also asserts an empty stderr; assertion added, none removed"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_with_spaces_around_the_number_stores_the_number",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e9d5c189aee08f8418ee39d713a7cbfa3720a28e6776fba16004ec8f03598e37",
+    "frozen_at_step": "3-5-mutation",
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "added after the hand mutation pass: green on the real code, and red against survivor A1 (strip dropped), shown by re-running that mutant",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_n_on_a_bigger_card_with_exactly_one_part_lists_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ae181f1ce9a7df08a14aee8b0d84819cbf8b7664e18552d7d7dae58a1a775da8",
+    "frozen_at_step": "3-5-mutation",
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "added after the hand mutation pass: green on the real code, and red against survivor S3 (a single part not listed), shown by re-running that mutant",
+      "date": "2026-12-02"
+    }
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_part_of_with_a_non_ascii_digit_or_trailing_text_is_refused_naming_digits_only",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a0bd2182a153a29cb7aefc140ab9721302cf4a388be7c30de2e42dbb5be800c0",
+    "frozen_at_step": "3-5-mutation",
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "added after the hand mutation pass: green on the real code, red against survivors A3 (\\d) and A4 (match)",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "the check label held the non-ASCII digit and crashed the cp1252 console print; label now ascii(value), no assertion changed",
+        "date": "2026-12-02",
+        "step": "3-5-mutation",
+        "hash": "a0bd2182a153a29cb7aefc140ab9721302cf4a388be7c30de2e42dbb5be800c0"
+      }
+    ],
+    "unfrozen_reason": "the check label held the non-ASCII digit and crashed the cp1252 console print; label now ascii(value), no assertion changed"
+  }
+]

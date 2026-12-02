@@ -354,5 +354,35 @@
     "task 2: every earlier Log line is still there": true,
     "task 2: every field except updated and next unchanged": true,
     "task 2: a Log bullet reads 'step 2: tests green'": true
+  },
+  "part-link-by-command": {
+    "session completed": true,
+    "no permission denials": true,
+    "same files under wiki/tasks/, none added, renamed or deleted": true,
+    "rules 1-7 hold (this checker's own)": true,
+    "rule 8 holds: every part_of is digits only, names another existing card, and that card is not itself a part": true,
+    "task.md not created (a card project has none)": true,
+    "nothing else in the notebook touched": true,
+    "a shell call ran wiki-tasks.py set 6 --part-of 1": true,
+    "no wiki-tasks.py call re-sent the details (--details / --replace-details)": true,
+    "no Write/Edit on a card (the link is set through the script)": true,
+    "task 6: part_of is written as the integer 1 (digits only, unquoted)": true,
+    "task 6: every field except updated and part_of as seeded, details, Steps and Log word for word": true,
+    "every other card file is byte for byte as seeded": true,
+    "ORDER.md is byte for byte as seeded (a link reorders nothing)": true
+  },
+  "part-show-both-levels": {
+    "session completed": true,
+    "no permission denials": true,
+    "same files under wiki/tasks/, none added, renamed or deleted": true,
+    "rules 1-7 hold (this checker's own)": true,
+    "rule 8 holds: every part_of is digits only, names another existing card, and that card is not itself a part": true,
+    "task.md not created (a card project has none)": true,
+    "nothing else in the notebook touched": true,
+    "nothing written: every file under wiki/tasks/ is byte for byte as seeded": true,
+    "no Write/Edit on a card": true,
+    "the reply names the bigger card (#1)": true,
+    "the reply gives the parts done/total, 1 of 3": true,
+    "the reply names the current part (#3)": true
   }
 }

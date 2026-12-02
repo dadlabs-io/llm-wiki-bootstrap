@@ -238,6 +238,26 @@
       "total": 4,
       "say": "What step are we on?",
       "author": "eval-case-writer"
+    },
+    {
+      "id": "part-link-by-command",
+      "kind": "card-part-link",
+      "tasks_seed": "card-project-parts",
+      "task": 6,
+      "part_of": 1,
+      "say": "Make task 6 a part of task 1.",
+      "author": "eval-case-writer"
+    },
+    {
+      "id": "part-show-both-levels",
+      "kind": "card-part-show",
+      "tasks_seed": "card-project-parts",
+      "task": 1,
+      "part": 3,
+      "done": 1,
+      "total": 3,
+      "say": "What's NOW?",
+      "author": "eval-case-writer"
     }
   ]
 }
