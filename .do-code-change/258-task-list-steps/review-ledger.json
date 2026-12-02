@@ -66,6 +66,53 @@
         "wiki-seed/llm-wiki.md": "e2d17c31b83d85469c00a166994d5a8fade5fcaf5dbb9b69146c23ed06e04c8a",
         "wiki-seed/user-guide.md": "cfe7e375a50d25167c452e3eddfeb2b9ef37a095de1841aa4db4177f62e31fa1"
       }
+    },
+    {
+      "round": 2,
+      "at": "2026-12-02T04:42:49Z",
+      "diff_sha256": "7999d4aa852135ce0958bca5cc762dc1a17a9209dcdfef877437166f7fac9d80",
+      "findings_sha256": "fbb1321b61d5d272bd97755c5b1d7d5b2f68c7802485d16ef1a6aa47ee690de3",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-7",
+        "standards-8",
+        "spec-9",
+        "spec-10",
+        "spec-11"
+      ],
+      "new": [
+        "standards-7",
+        "standards-8",
+        "spec-9",
+        "spec-10",
+        "spec-11"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "0f887222de93d178d127d0e0ff064288a8c5f12745a781d6ad028bf39400cc74",
+        "INSTALL-INVENTORY.md": "905dfe4cd975f302c17850fa1881f9abc6fcbc51efcac508d8ebaf727cc24625",
+        "scripts/_task_cards.py": "883dca96efddfe41b6e92207438680d52f9dfd6e6bf6236e6a68fa859d1d44ad",
+        "scripts/wiki-lint-mechanical.py": "fc692ed32fb2371ef6e28e802208aa574c3a81f75490696681e4495c973085c8",
+        "scripts/wiki-tasks.py": "c86bfdeeeeb7f05e705d07b5151fa8f3c0fceb996b400ac2e578562a33b40c24",
+        "skills/task-list/SKILL.md": "4c67c0830e7957d3d42acbdb9faff424979cf28ff9cb050f586648f54ad0f169",
+        "skills/task-list/wiki-seed/task-list.md": "cd3f215257414b1da8281d94a08e026df90fdccbf0879f15e2671f0c170c7c07",
+        "skills/wiki-lint/SKILL.md": "fb67fab005434528f0b6346a54ec1b263d3961d7dc802e1fd413d08e78ca16ed",
+        "skills/wiki-lint/wiki-seed/wiki-lint.md": "72fa8d6f00efae9a081d89433a981550849e585db56b5eaea7948fcef9e67e3b",
+        "tests/scripts/test_task_cards.py": "a76999354624bbcedcdef98ed2e1227bb2c114103f46777ca607179d19e9d574",
+        "tests/skills/task-list/baseline-opus.json": "276822a2b1e38b6e3a7b54a2ba041156989bd439bb901847ad2c85c6eb036e04",
+        "tests/skills/task-list/baseline-sonnet.json": "f3c56bcd98ec68f2099abe88283ece97a2354481a754f6d33ad6e6b6db743d8f",
+        "tests/skills/task-list/cases.json": "b9ab6c9c932ae2dc2db37b521cd2e66416de1f6a3de11fdf2497b74ffb56fe43",
+        "tests/skills/task-list/check.py": "f3afac95f0e6c16a617916f9c87d48c7d8cc2f62caaa6882313be5474b176560",
+        "tests/skills/task-list/fixtures/card-project-steps/1-review-the-screenshots-for-the-install-page.md": "6d1b648bcd031a7374dfa13ed2c765b8b12679bcaf779754aaba6996e9aca97e",
+        "tests/skills/task-list/fixtures/card-project-steps/2-convert-the-release-notes-to-the-new-template.md": "0ea69602c5ae0eeb148cacc33d77157df60ee77fd080d8e0f724367a548a416a",
+        "tests/skills/task-list/fixtures/card-project-steps/3-set-up-the-weekly-backup-job.md": "464d01a92a3d78f04c007685fe64bccc6832996a0d6900a3301c02f1336f866d",
+        "tests/skills/task-list/fixtures/card-project-steps/ORDER.md": "5476a039dfe06fb1bdc43f2c1dac7c078fc568cb0de8e946a3cb0b2d6ca89f75",
+        "wiki-seed/commands.md": "8af371624fe3320d197dc00f7c1b17a7d4e22ab2feff80ddd31291aa93e35d76",
+        "wiki-seed/llm-wiki.md": "e2d17c31b83d85469c00a166994d5a8fade5fcaf5dbb9b69146c23ed06e04c8a",
+        "wiki-seed/user-guide.md": "cfe7e375a50d25167c452e3eddfeb2b9ef37a095de1841aa4db4177f62e31fa1"
+      }
     }
   ],
   "items": {
@@ -430,6 +477,111 @@
           "round": 1,
           "verdict": "open",
           "fingerprint": "4c67c0830e7957d3d42acbdb9faff424979cf28ff9cb050f586648f54ad0f169"
+        }
+      ]
+    },
+    "standards-7": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/task-list/check.py:157` - S2/G5 (two recognisers disagree on one input) - the rule-7 regex lets `\\s` cross a newline, so a body holding a line `#` followed by a line `Steps` counts as a Steps heading in the eval checker but not in the script. Quote: `heads = re.findall(rf\"^\\s*(?:\\*\\*{kind}\\*\\*|#+\\s+{kind}\\b)\", body, re.M)`; `heading_of` works per stripped line (`scripts/_task_cards.py:67-75`), so `heading_of(\"#\")` is None. Fix: `^[ \\t]*(?:\\*\\*{kind}\\*\\*|#+[ \\t]+{kind}\\b)` so the match stays on one line. (The second implementation is deliberate per plan.md; only the disagreement is flagged.)",
+      "file": "tests/skills/task-list/check.py",
+      "line": 157,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "c9d9d6690eb2f6ddb424b468f59ab78325d61799aa66400693573470997a0600",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "c9d9d6690eb2f6ddb424b468f59ab78325d61799aa66400693573470997a0600"
+        }
+      ]
+    },
+    "standards-8": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `skills/task-list/wiki-seed/task-list.md:30` - G16 - two adjacent parentheticals obscure the sentence: \"a card with more than 10 draws a warning (from `step add` and from `check`) (never a refusal) to cut the detail\". Fix: \"draws a warning, from `step add` and from `check` (never a refusal), to cut the detail\".",
+      "file": "skills/task-list/wiki-seed/task-list.md",
+      "line": 30,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "aa5afbfd3d63ec6e9788e414820e0a54d18294fb0d5a83aa573e1f3e6e0e2f23",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "aa5afbfd3d63ec6e9788e414820e0a54d18294fb0d5a83aa573e1f3e6e0e2f23"
+        }
+      ]
+    },
+    "spec-9": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/task-list/check.py:157` - rule 7's Markdown branch lets `\\s` cross a newline (same site as the Standards suggestion). Intent: plan.md step 8 and the round-1 ruling \"a heading read as the script reads it\" (checkpoints.md, Review round 1). Implemented: `scripts/_task_cards.py:55,75` matches one stripped line, so `heading_of(\"#\")` is None. Affected: only the eval grader, on an unusual body. Fix: `#+[ \\t]+{kind}\\b`.",
+      "file": "tests/skills/task-list/check.py",
+      "line": 157,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "c9d9d6690eb2f6ddb424b468f59ab78325d61799aa66400693573470997a0600",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "c9d9d6690eb2f6ddb424b468f59ab78325d61799aa66400693573470997a0600"
+        }
+      ]
+    },
+    "spec-10": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `skills/task-list/SKILL.md:53-56` and `skills/task-list/wiki-seed/task-list.md:30` - the docs list the refused heading forms but not that an indented heading line is refused too. Intent: plan.md step 1 and K1 (every heading form named). Implemented: `scripts/_task_cards.py:70` `s = line.strip()`, so `  ## Steps` in details is refused. Affected: a session writing an indented heading in details is refused without the docs saying so. Fix: add \"(also indented)\" to both, or leave the silence.",
+      "file": "skills/task-list/SKILL.md",
+      "line": 53,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "599f4f04a7c759b9a6356ff7718392d9e1991cc4dfa09eb364a8f19ac136d11b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "599f4f04a7c759b9a6356ff7718392d9e1991cc4dfa09eb364a8f19ac136d11b"
+        }
+      ]
+    },
+    "spec-11": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `skills/task-list/wiki-seed/task-list.md:30` and `skills/task-list/SKILL.md:66` - \"a card with more than 10 draws a warning (from `step add` and from `check`)\". Intent: plan.md step 6 (\"a `list: done` card of 20 steps is not listed\"). Implemented: `scripts/_task_cards.py:419` limits `check`'s warning to current and backlog cards; `scripts/wiki-tasks.py:238` warns `step add` on any card. Affected: a done card over 10 steps gets the `step add` warning but not the `check` one; the docs do not say so. Fix: \"a current or backlog card\", or leave as is (the plan allows the behaviour).",
+      "file": "skills/task-list/wiki-seed/task-list.md",
+      "line": 30,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "aa5afbfd3d63ec6e9788e414820e0a54d18294fb0d5a83aa573e1f3e6e0e2f23",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "aa5afbfd3d63ec6e9788e414820e0a54d18294fb0d5a83aa573e1f3e6e0e2f23"
         }
       ]
     }

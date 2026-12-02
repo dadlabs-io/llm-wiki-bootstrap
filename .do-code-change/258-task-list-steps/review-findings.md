@@ -1,127 +1,82 @@
-# Review report, round 1: 258-task-list-steps
+# Review report, round 2 (focused): 258-task-list-steps
 
-Fixed point b173e0f (resolves). Change under review: working tree against b173e0f, `.do-code-change/` left out; no untracked files; 14 commits b173e0f..HEAD. About 1,620 changed lines, one part per axis (under the 3,000 cap). Spec source: plan.md and requirements.md in the run folder (plus checkpoints.md and doubt-log.md given to the Spec lens; the install moved to task #269 was not raised). The prescan is clean; the Standards lens skipped what it covers. Both lenses ran in the foreground by flag, came back as launch notices, and were waited for. No lens was raised above the default tier.
+Fixed point b173e0f (resolves); round-1 commit 315e8ed. Scope from `review-ledger.py changed`: 7 files (about 110 changed lines, one part per axis). Both lenses ran in the foreground by flag, came back as launch notices, and were waited for; they ran although the diff is small, since no diff is small enough to skip them. No lens was raised above the default tier. Round-1 items left open on purpose (standards-5, -6, spec-4 to -8) were not re-raised. Files the fix did not move (tests/scripts/test_task_cards.py, cases.json, fixtures, other docs) are out of this round and nothing new was raised in them. Spec source: plan.md, requirements.md, checkpoints.md.
 
 ## Standards
 
-- [important] `tests/skills/task-list/check.py:153` - C2 - the eval's rule checker still describes and reports six rules, so the new step cases report a green "the six rules hold" for a card set the rules no longer cover.
-  Quote: `"""The six rules of the card design; returns the violations (empty when all hold)."""`, with `add("the six rules hold", not _card_rules(...))` at lines 224, 335, 423 and 578; `_card_rules` (lines 163-186) checks rules 1-6 only; the new baselines carry the same row name (`baseline-opus.json` lines 289, 320, 341).
-  Fix: add a rule-7 check (two `**Steps**` or two `**Log**` headings) to `_card_rules`, then rename the docstring and the row to "seven".
-  Note from the orchestrating review (not a lens finding): plan.md "Out of Scope" names `check.py`'s `_card_rules` and the row name as an independent oracle left on purpose (renaming churns 17 rows per baseline); the finding stands as a documented-intent question for a person.
-- [suggestion] `scripts/_task_cards.py`, `Card.steps` and `Card.add_step` - S2 - both locate the Steps section with the same two expressions: `start = next((i for i, ln in enumerate(lines) if heading_of(ln) == "Steps"), None)` and `end = next((i for i in range(start + 1, len(lines)) if heading_of(lines[i])), len(lines))`.
-  Fix: one `_steps_span(lines) -> (start, end) | None` helper used by both.
-- [suggestion] `scripts/_task_cards.py` `_now_step` and `scripts/wiki-tasks.py` `new_details` - S2 (and G25 for the unnamed 80 and 77) - the same clip rule written twice: `s.text if len(s.text) <= 80 else s.text[:77] + "..."` and `shown if len(shown) <= 80 else shown[:77] + "..."`.
-  Fix: one `clip(text, width=80)` helper in `_task_cards.py`, called from both.
-- [suggestion] `scripts/wiki-tasks.py` `run_step` - G16 - a `for kind, _ in c.duplicate_sections():` loop that raises on its first item reads as iteration.
-  Fix: `dups = c.duplicate_sections()`, then `if dups:` and raise on `dups[0]`.
-- [nit] `scripts/_task_cards.py` `Card.set_step` - R1 - mutates `self.body` and returns `tuple[str, bool]` under the name "set".
-  Fix: return nothing and read the line from `steps()`, or name the return in the docstring.
-- [nit] `tests/scripts/test_task_cards.py` `today()` - repo date convention - `return datetime.date.today().strftime("%Y-%m-%d")`; the repo's date-label helper is `today_label()` in `scripts/_wiki_config.py:57`.
-  Fix: import `today_label` and use it for the expected date.
+- [suggestion] `tests/skills/task-list/check.py:157` - S2/G5 (two recognisers disagree on one input) - the rule-7 regex lets `\s` cross a newline, so a body holding a line `#` followed by a line `Steps` counts as a Steps heading in the eval checker but not in the script.
+  Quote: `heads = re.findall(rf"^\s*(?:\*\*{kind}\*\*|#+\s+{kind}\b)", body, re.M)`; `heading_of` works per stripped line (`scripts/_task_cards.py:67-75`), so `heading_of("#")` is None.
+  Fix: `^[ \t]*(?:\*\*{kind}\*\*|#+[ \t]+{kind}\b)` so the match stays on one line. (The second implementation is deliberate per plan.md; only the disagreement is flagged.)
+- [nit] `skills/task-list/wiki-seed/task-list.md:30` - G16 - two adjacent parentheticals obscure the sentence: "a card with more than 10 draws a warning (from `step add` and from `check`) (never a refusal) to cut the detail".
+  Fix: "draws a warning, from `step add` and from `check` (never a refusal), to cut the detail".
 
 Unverified:
-- `skills/task-list/SKILL.md` still says `last_reviewed: 2026-10-12` after a behaviour change; the pasted conventions do not say a change must bump it. Settle by checking the skill-review convention.
-- `baseline-sonnet.json` was taken as identical to the opus diff (same blob hash e24df48, which I confirmed from the two diff headers); the lens did not re-read it.
-- The R26 check used the diff's own call sites, not a repo-wide Grep; every new function has a caller in the diff (`heading_of`, `label_of`, `next_label`, `Step`, `duplicate_sections`, `steps`, `add_step`, `set_step`, `size_warnings`, `run_step`, `_steps_cell`, `_now_step`, `STEP_LIMIT`, `SPLIT_ADVICE`).
+- `scripts/wiki-list-add.py:272` and `scripts/_entry_checks.py:558` repeat the clip shape with a different ellipsis glyph in other modules; not sibling sites of the named finding, not confirmed as the same rule.
+- `tests/skills/wrap-up/check.py:447` still counts the card design as six rules; outside the task-list eval; whether wrap-up should carry rule 7 is its owner's decision.
 
 Checks made:
-- `git rev-parse b173e0f` resolves; `git ls-files --others --exclude-standard` lists no untracked file outside `.do-code-change/`.
-- The two baseline diffs carry the same index hash (`e24df48`) and the same 74 added lines.
+- `duplicate_sections()` (`scripts/_task_cards.py:205-208`) returns kinds in `("Steps", "Log")` order, so `dups[0][0]` in `run_step` is the first item the old loop raised on.
+- Both baseline diffs against 315e8ed are only the key rename `"the six rules hold": true,` to `"the seven rules hold": true,` on the same 20 lines each (-U0 diff read for both).
+- Grep for "six rules" outside `.do-code-change/`: only CHANGELOG history lines and `tests/skills/wrap-up/check.py` remain.
 
-Read depth (Standards): every file `in full`, except `baseline-opus.json` `in part` (lines 270-358, the added block) and `baseline-sonnet.json` `not read` (identity with opus per the diff header).
-
-Coverage (the lens's table, rows folded):
+Read depth (Standards): `_task_cards.py` in full, `check.py` in full; `wiki-tasks.py`, `SKILL.md`, `task-list.md` and both baselines read at every changed line (hunks), not whole files; baseline-sonnet confirmed by Grep of its 20 lines plus the diff I read.
 
 | Row | Verdict | Search |
 |---|---|---|
-| S1 Mysterious Name | clear | new names read in context |
-| S2 Duplicated Code | found | the two findings above |
-| S3-S12 (Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest) | clear | diff read; no subclasses; rule-7 wording only in the expected files |
-| G25 Magic numbers | found | 80 and 77, folded into the S2 clip finding |
-| F3 Flag Argument | clear | no boolean mode parameter |
-| R1 Answers and mutates | found | `set_step` (nit) |
-| N7 Hidden Side Effect | clear | `add_step`, `set_step` names say the write |
-| C5 Commented-out Code | clear | diff |
-| R26 New code nothing uses | clear | diff call sites (see Unverified) |
-| C1 / C2 / C3 / R2 | C2 found; rest clear | `check.py:153`; C1: "task #258" is an issue reference; no TODO |
-| N2 / N3 / N5 / N6 / R3 | clear | diff |
-| S13 / S14 / G19 / G28 / G29 / R4 / G31 / G34 | clear | `run_step`, `new_details` read in full |
-| G16 | found | `run_step` loop |
-| S15 Dead Code | clear | `SECTION_MARKS` deleted; found only in `.do-code-change` notes |
-| S16 / S17 / G8 / G35 and other Classes rows | clear | diff |
-| R7-R11, G4 Error handling | clear | refusals carry context |
-| G3 / G33 / G26 / G2 Boundaries | clear | `next_label` with empty, one-label, non-numeric lists read |
-| T1 / T3 / T5 / T6 / R12-R15 / T4 | clear | each new branch has a named test; no skips |
-| PY1-PY11 | clear | PY9 expected values are literals; PY10 plain functions |
-| Markdown and JSON | reviewed on every-diff rules | no pasted section exists |
-| Refactoring and scope, Concurrency | n/a | not a refactor; no concurrency |
+| S1-S12, G25, F3, R1, N7, C5 | clear | new names `_steps_span`, `clip`, `span`, `dups` read in scope; both helpers pure |
+| S2 Duplicated Code | found (regex edge, above); fix's own dedupe clear | Grep `== "Steps"` and `[:77]`, `<= 80` in scripts/: only the helpers and `wiki-tasks.py:98,110` calls remain |
+| R26 New code nothing uses | clear | `_steps_span` at `_task_cards.py:214,239`; `clip` at `:502` and `wiki-tasks.py:98,110` |
+| Comments C1-C3, R2 | clear | `check.py:156` comment matches its regex; docstring "seven" matches |
+| Names N2-N6, R3 | clear | `clip` public concept, `_steps_span` private mechanism |
+| Functions, Classes, Error handling R7-R11, G4 | clear | `run_step` raises on the same condition with the same kind |
+| Boundaries G3, G33, G26, G2 | clear | `clip` traced at 80, 81 and the `width - 3` cut |
+| Tests T1, T3-T6, R12-R15, T4 | clear | production change pinned by `tests/scripts/test_task_cards.py:1026-1028` (77/80 characters) |
+| Refactoring R21-R25 | clear | each replaced site traced, same output |
+| PY1-PY11 | clear | PY2, PY4-PY6 n/a; no async, no dict shape |
+| Markdown, JSON | reviewed on every-diff rules | no pasted section exists |
 
-Well built: the step parser is one recogniser (`heading_of`) reused by the cut, the log, the rule-7 check and the details guard, and the new behaviour has tests that fail without it.
+Well built: `_steps_span` and `clip` are small, pure, and carry the behaviour of the copies they replace; the rule-7 check matches `heading_of` on every input but the bare `#` edge.
 
 ## Spec
 
-- [suggestion] `skills/task-list/SKILL.md:65` - the doc says `add` warns past 10 steps, but only `step add` does.
-  Intent: plan.md step 4 "the 11th and each later step prints `warning:`"; requirements Decision 5 (`step add` past 10).
-  Implemented: quote "`add` and `check` warn past 10 steps; they never refuse."; the warning prints only in `run_step` (`scripts/wiki-tasks.py:239-240`); a new card from `add` holds no steps.
-  Affected: a session reading the skill expects `add` to warn.
-  Fix: "`step add` and `check` warn past 10 steps".
-- [suggestion] `skills/task-list/SKILL.md:64` and `skills/task-list/wiki-seed/task-list.md:529` - Mark's size words lose "at most".
-  Intent: plan.md step 7 "at most about 8-10 steps; more means too much detail or the task should be split into smaller cards".
-  Implemented: SKILL.md:64 "about 8-10 steps. More means too much detail, or the task should be split"; task-list.md:529 "about 8-10 steps; a card with more than 10 draws a warning".
-  Affected: the size rule "in Mark's words" becomes an approximation, not a ceiling.
-  Fix: restore "at most about 8-10 steps" and Mark's wording in both files.
-- [suggestion] `skills/task-list/SKILL.md:52-53` - the refusal is described for bold headings only.
-  Intent: plan.md step 1 and K1 (Markdown and noted headings count).
-  Implemented: quote "`--details` text holding a `**Steps**` or `**Log**` line is refused"; the guard uses `heading_of` (`scripts/_task_cards.py`, `scripts/wiki-tasks.py` `new_details`), which also refuses `**Steps** (note)` and `## Steps`.
-  Affected: a session that puts `## Steps` or `**Log** (2026)` in details is refused without the skill saying so.
-  Fix: name all forms, for example "a `**Steps**`, `**Log**`, `## Steps` or `## Log` line (noted headings too)".
-- [suggestion] `tests/skills/task-list/cases.json` (new entries after line 198) and `tests/skills/task-list/check.py` (`check()` dispatch) - the eval set differs from plan step 8.
-  Intent: plan.md step 8 "three cases ... (new kind `card-step`) ... (existing `card-show`, `shown` holds `2/4`-style cells)".
-  Implemented: four cases (`step-tick-by-command`, `step-tick-note-in-log`, `step-add-by-command`, `step-show-current-step`), three kinds (`card-step-tick`, `card-step-add`, `card-step-show`), the show case not using `card-show`.
-  Affected: the planned eval set and the baselines (four rows where the plan names three; plan step 8 plus K3 name two further rows, so four may be the intended count, which no checkpoint states).
-  Fix: record the change by ruling in checkpoints.md, or cut to the planned set.
-- [nit] `skills/task-list/SKILL.md:3` (description) and `skills/task-list/wiki-seed/task-list.md:517` - trigger phrases are "tick step A2 on 12", "add a step to 12", "how many steps are done", not the plan's "tick a step", "add a step", "steps done/total". Intent met; wording differs.
-  Fix: optional; add the plan's phrases.
-- [nit] `scripts/_task_cards.py:242-245` (`add_step`) - a Steps heading, a blank line, then `**Log**` gets the new step with no blank before the Log ("**Steps**\n\n**Log**" becomes "**Steps**\n\n- [ ] 1. New\n**Log**").
-  Affected: cosmetic; no plan line requires the blank.
-  Fix: insert a blank after the new line when the next line is a heading.
-- [nit] `tests/scripts/test_task_cards.py` `a_card_of_93_steps_never_makes_a_write_or_check_refuse` asserts exit codes only, and no added test combines 12+ steps with indented sub-steps.
-  Intent: plan.md Invariants "A card over 10 steps ... is untouched by every command except the one named" and step 4 "keeps every other line byte-for-byte".
-  Fix: add the byte check and the combined case.
-- [nit] `skills/task-list/SKILL.md` (the `show` sentence) says the NOW line "ends with the current step"; with every step ticked it ends "- all N steps ticked" (`_task_cards.py:491`).
-  Fix: "ends with the current step, or says all are ticked".
+- [nit] `tests/skills/task-list/check.py:157` - rule 7's Markdown branch lets `\s` cross a newline (same site as the Standards suggestion).
+  Intent: plan.md step 8 and the round-1 ruling "a heading read as the script reads it" (checkpoints.md, Review round 1).
+  Implemented: `scripts/_task_cards.py:55,75` matches one stripped line, so `heading_of("#")` is None.
+  Affected: only the eval grader, on an unusual body.
+  Fix: `#+[ \t]+{kind}\b`.
+- [nit] `skills/task-list/SKILL.md:53-56` and `skills/task-list/wiki-seed/task-list.md:30` - the docs list the refused heading forms but not that an indented heading line is refused too.
+  Intent: plan.md step 1 and K1 (every heading form named).
+  Implemented: `scripts/_task_cards.py:70` `s = line.strip()`, so `  ## Steps` in details is refused.
+  Affected: a session writing an indented heading in details is refused without the docs saying so.
+  Fix: add "(also indented)" to both, or leave the silence.
+- [nit] `skills/task-list/wiki-seed/task-list.md:30` and `skills/task-list/SKILL.md:66` - "a card with more than 10 draws a warning (from `step add` and from `check`)".
+  Intent: plan.md step 6 ("a `list: done` card of 20 steps is not listed").
+  Implemented: `scripts/_task_cards.py:419` limits `check`'s warning to current and backlog cards; `scripts/wiki-tasks.py:238` warns `step add` on any card.
+  Affected: a done card over 10 steps gets the `step add` warning but not the `check` one; the docs do not say so.
+  Fix: "a current or backlog card", or leave as is (the plan allows the behaviour).
 
 Unverified:
-- The test suite passes (the 117/117 claim is the implementer's account in implement-log.md); not run.
-- Eval red and green on both models (plan step 8); not run; the baseline rows are the producer's record.
-- `step-show-current-step` may already pass on the old tree (a session could read the card body and answer); only the red run settles it.
-- `tcm` and `run_lint` resolve at module level in test_task_cards.py (`run_lint` is defined in the `with` block); not run.
-- `baseline-sonnet.json` was not read by the lens (same blob as opus).
+- The baselines' only change is the key rename: confirmed by me from the diffs (see Checks made), not by the lens.
+- `run_step` `dups[0][0]` equals the old loop's first item: confirmed by me (see Standards, Checks made), not by the lens.
+- The old clip expression at the `#101` site and the steps site (`[:77]`) is known from the run's mutation record (`hand-mutation-result.json:13,293`) and the round-1 diff, not from HEAD.
+- `CHANGELOG.md:16`, `INSTALL-INVENTORY.md:47,117` matched a size search but were not read; not moved this round.
 
-Coverage:
+Checks made:
+- plan.md Scope lists all seven moved files (lines 65-75); the plan's Out of Scope no longer holds the eval checker's six-rules exception (Grep "six" in plan.md: lines 61 and 91 name only other oracles and the script's own six rules).
+- The two baseline diffs carry the same index hashes (e24df48 to 40d3318) and the same 20 renamed keys.
 
-| Row | Verdict | Search |
+Read depth (Spec): all seven files `in full`; plan, requirements, checkpoints in full.
+
+| Claim | Verdict | Search |
 |---|---|---|
-| Step 1 (recogniser, details guard) | clear | `_task_cards.py`, `wiki-tasks.py` `new_details` read; Grep `heading_of\|SECTION_MARKS` in scripts/ (none left) |
-| Step 2 (rule 7, "seven" texts) | clear | `check()`, lint hunk, rule-7 tests |
-| Step 3 (tick/untick, unchanged early return) | clear | `set_step`; `run_step` returns before touch and save |
-| Step 4 (add, placement, labels) | found (nit) | `add_step`; box-less Log |
-| Step 5 (show column, NOW tail) | clear | `render`; Grep `NOW: ` in scripts/ |
-| Step 6 (size warning outside check) | clear | Grep `size_warnings`: two hits |
-| Step 7 (docs) | found (suggestion x3, nit x2) | SKILL.md, task-list.md |
-| Step 8 (eval) | found (suggestion) | cases.json, check.py; not run |
-| Invariants (#101 order, save refuses new breaches only, `NOW: #<id> `, lint clean line, one box per tick, phase line never counted) | clear | code and named tests |
-| Invariant add changes one line; card over 10 untouched | found (nit) | `add_step`; the 93-step test |
-| Exclusions and Out of Scope (no parts, format, migration, remove/rename/move/set, done check, loose-checkbox refusal, unlabelled tick, show `<N>`, log, wrap-up, hook, triage, pane) | clear | diff read; subparser choices add/tick/untick |
-| Scope list vs changed files | clear | every changed file is in plan.md Scope |
-| Decisions 1-4, 6-10; K1, K2, K7; add-refusal ruling | clear | file:line reads in the lens table |
-| Decision 5 | found (suggestion) | SKILL.md:65 |
-| Decision 11, K3 | found (suggestion) | cases.json, check.py; `_hand_edits` row present |
-| Install moved to #269 | n/a | excluded by the brief |
+| C1 warn placement (spec-1) | found (nit) | Grep `10 steps`, `past 10`, `8-10` repo-wide outside .do-code-change; SKILL.md:65-66, task-list.md:30, `wiki-tasks.py:238`, `_task_cards.py:417-419` |
+| C2 size wording (spec-2) | clear | `8-10` in scripts/, skills/, tests/; "at most about 8-10 steps" in both docs; `SPLIT_ADVICE` equals plan text |
+| C3 heading forms (spec-3) | found (nit, indent) | `heading_of`, `new_details` guard, both docs |
+| C4 eval rule 7 and rename | found (nit) | `the seven rules hold` at check.py:228,339,427,582 and 20 rows in each baseline; old key count 0 |
+| C5 refactors keep behaviour | clear | Grep `[:77]`, `== "Steps"`; `clip` and `_steps_span` call sites |
+| C6 scope and plan consistency | clear | Scope list; Grep "six" in plan.md |
 
-Read depth (Spec): every file `in full`; `baseline-opus.json` lines 270-358; `baseline-sonnet.json` `not read`.
-
-Well built: one recogniser feeds `_split`, `add_log`, the guard, rule 7 and `steps()`; one step parser feeds show, the warning and add; the warning stays out of `check()`, so no write is refused for size.
+Well built: one recogniser (`heading_of`) and one step parser (`steps()` via `_steps_span`) remain, and the size text is one constant the docs do not copy.
 
 ## Change risk
 
@@ -129,21 +84,17 @@ No high-risk file; the change-risk lens was not run.
 
 | File | Risk | Part | Standards | Spec | Change risk |
 |---|---|---|---|---|---|
-| `scripts/_task_cards.py` | MEDIUM (business logic, state, shared by every write via `Stack.save`) | 1 | in full | in full | n/a |
-| `scripts/wiki-tasks.py` | MEDIUM (new `step` command, details guard) | 1 | in full | in full | n/a |
-| `scripts/wiki-lint-mechanical.py` | LOW (one string) | 1 | in full | in full | n/a |
-| `skills/task-list/SKILL.md`, `skills/task-list/wiki-seed/task-list.md`, `skills/wiki-lint/SKILL.md`, `skills/wiki-lint/wiki-seed/wiki-lint.md` | LOW (docs) | 1 | in full | in full | n/a |
-| `wiki-seed/commands.md`, `wiki-seed/llm-wiki.md`, `wiki-seed/user-guide.md`, `INSTALL-INVENTORY.md`, `CHANGELOG.md` | LOW (docs) | 1 | in full | in full | n/a |
-| `tests/scripts/test_task_cards.py` | LOW (tests) | 1 | in full | in full | n/a |
-| `tests/skills/task-list/cases.json`, `check.py`, four fixtures | LOW (tests) | 1 | in full | in full | n/a |
-| `tests/skills/task-list/baseline-opus.json` | LOW (tests) | 1 | in part (270-358) | in full (270-358) | n/a |
-| `tests/skills/task-list/baseline-sonnet.json` | LOW (tests) | 1 | not read (same blob as opus) | not read | n/a |
+| `scripts/_task_cards.py` | MEDIUM (business logic, shared by every write) | 1 | in full | in full | n/a |
+| `scripts/wiki-tasks.py` | MEDIUM (step command, details guard) | 1 | changed lines | in full | n/a |
+| `skills/task-list/SKILL.md`, `skills/task-list/wiki-seed/task-list.md` | LOW (docs) | 1 | changed lines | in full | n/a |
+| `tests/skills/task-list/check.py` | LOW (tests) | 1 | in full | in full | n/a |
+| `tests/skills/task-list/baseline-opus.json`, `baseline-sonnet.json` | LOW (tests) | 1 | changed lines (20 each) | in full | n/a |
 
-Triage found no auth, session or token, crypto, payment, external call, data migration or removed validation, so no file is HIGH. Nothing in this change is in the `needs-a-human` bucket.
+Not in this round (earlier round reviewed them, the fix did not move them): all other files of the change. No auth, session, crypto, payment, external call, migration or removed validation, so no file is HIGH.
 
 ## Summary
 
-Standards: 6 findings (worst: important, `check.py:153` still checks and names six rules). Spec: 8 findings (worst: suggestion; four suggestion, four nit, mostly documentation drift from the code and plan step 8's eval set differing from the plan). Change risk: not run. The axes touch the same place once: the six-rules wording in the eval's `check.py` (Standards) and the plan's step 8 eval-set shape (Spec). Both axes' findings are worth acting on before the change moves on. Not read in full by either lens: `baseline-sonnet.json` (same blob as opus, hash confirmed by the diff header) and `baseline-opus.json` outside the added block.
+Standards: 2 findings (worst: suggestion, the rule-7 regex in `check.py:157` can disagree with `heading_of` on a bare `#` line followed by `Steps`). Spec: 3 findings, all nit (the same regex edge; docs silent on indented heading lines; docs say `check` warns for any card over 10 but it skips done cards). Change risk: not run. The axes agree on one site, `check.py:157`; worth fixing there. The round-1 items addressed by the fix (standards-1 to -4, spec-1 to -3) were each found fixed, with no behaviour change in the refactors and no regression in the sibling sites searched. Every file the lenses read at changed lines only is named in the file table.
 
 needs-a-human: none.
 
