@@ -75,6 +75,19 @@ def heading_of(line: str) -> str | None:
     return m.group(1) if m else None
 
 
+def _steps_span(lines: list[str]) -> tuple[int, int] | None:
+    """The first Steps heading's line index and the index of the next Steps or Log heading (else the end)."""
+    start = next((i for i, ln in enumerate(lines) if heading_of(ln) == "Steps"), None)
+    if start is None:
+        return None
+    return start, next((i for i in range(start + 1, len(lines)) if heading_of(lines[i])), len(lines))
+
+
+def clip(text: str, width: int = 80) -> str:
+    """The text cut to `width` characters, the last three being `...` when it was cut."""
+    return text if len(text) <= width else text[:width - 3] + "..."
+
+
 class Step(NamedTuple):
     idx: int  # the line's index in the card's `body.split("\n")`
     label: str
@@ -198,10 +211,10 @@ class Card:
         """The steps: single-box lines of the first Steps section (to the next Steps or Log heading, else the end).
         A line holding two or more boxes is a phase line and is skipped."""
         lines = self.body.split("\n")
-        start = next((i for i, ln in enumerate(lines) if heading_of(ln) == "Steps"), None)
-        if start is None:
+        span = _steps_span(lines)
+        if span is None:
             return []
-        end = next((i for i in range(start + 1, len(lines)) if heading_of(lines[i])), len(lines))
+        start, end = span
         out = []
         for i in range(start + 1, end):
             m = STEP_RE.match(lines[i])
@@ -223,15 +236,15 @@ class Card:
             raise UserError(f"a step labelled {label!r} is already on the card; labels there: {', '.join(have)}")
         line = f"- [ ] {label}. {title}"
         lines = self.body.split("\n") if self.body else []
-        start = next((i for i, ln in enumerate(lines) if heading_of(ln) == "Steps"), None)
-        if start is None:
+        span = _steps_span(lines)
+        if span is None:
             details, rest = self._split()
             while details and not details[-1].strip():
                 details.pop()
             self.body = "\n".join(details + ([""] if details else []) + ["**Steps**", "", line]
                                   + ([""] + rest if rest else [])).strip("\n")
             return line
-        end = next((i for i in range(start + 1, len(lines)) if heading_of(lines[i])), len(lines))
+        start, end = span
         boxes = [i for i in range(start + 1, end) if STEP_RE.match(lines[i])]
         if boxes:
             indent = len(lines[boxes[-1]]) - len(lines[boxes[-1]].lstrip())
@@ -486,8 +499,7 @@ def _now_step(c: Card) -> str:
         return ""
     for k, s in enumerate(steps, 1):
         if not s.done:
-            text = s.text if len(s.text) <= 80 else s.text[:77] + "..."
-            return f" - step {k} of {len(steps)}: {text}"
+            return f" - step {k} of {len(steps)}: {clip(s.text)}"
     return f" - all {len(steps)} steps ticked"
 
 

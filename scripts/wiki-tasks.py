@@ -95,8 +95,7 @@ def new_details(n: int, current: list[str], args) -> list[str] | None:
         for ln in str(given if given is not None else "").replace("\r\n", "\n").split("\n"):
             kind = tc.heading_of(ln)
             if kind:
-                shown = " ".join(ln.split())
-                shown = shown if len(shown) <= 80 else shown[:77] + "..."
+                shown = tc.clip(" ".join(ln.split()))
                 if getattr(args, "cmd", None) == "add":  # the card does not exist yet: no id to point to
                     use = 'step <id> add "<title>"' if kind == "Steps" else 'log <id> "<text>"'
                     raise UserError(f"the details text holds a line that starts the card's {kind} section "
@@ -108,8 +107,7 @@ def new_details(n: int, current: list[str], args) -> list[str] | None:
     current = _detail_lines("\n".join(current))
     if text is not None:
         if current and not replace:
-            first = " ".join(next(ln for ln in current if ln.strip()).split())
-            first = first if len(first) <= 80 else first[:77] + "..."
+            first = tc.clip(" ".join(next(ln for ln in current if ln.strip()).split()))
             raise UserError(f"#{n} already has details ({len(current)} lines, starting \"{first}\"); nothing "
                             f"written. --append-details \"<text>\" adds to them, --details \"<text>\" "
                             f"--replace-details replaces them, `log {n} \"<text>\"` records a dated note")
@@ -229,8 +227,9 @@ def run_step(args, stack: "tc.Stack", before: list[str], today: str, where: str)
     if args.note is not None and not args.note.strip():
         raise UserError("--note is empty")
     c = stack.find(args.n)
-    for kind, _ in c.duplicate_sections():
-        raise UserError(f"#{c.id} has two **{kind}** sections: run `check` and merge them by hand first")
+    dups = c.duplicate_sections()
+    if dups:
+        raise UserError(f"#{c.id} has two **{dups[0][0]}** sections: run `check` and merge them by hand first")
     if args.action == "add":
         line = c.add_step(args.arg, args.label)
         stack.touch(c, today)

@@ -150,9 +150,13 @@ def _card_state(tasks: Path):
 
 
 def _card_rules(cards: dict, order: list, next_id) -> list[str]:
-    """The six rules of the card design; returns the violations (empty when all hold)."""
+    """The seven rules of the card design; returns the violations (empty when all hold)."""
     bad, by_prefix, by_field = [], {}, {}
-    for name, (f, _) in cards.items():
+    for name, (f, body) in cards.items():
+        for kind in ("Steps", "Log"):  # rule 7: one section each; a heading is a bold line or a Markdown `#` line
+            heads = re.findall(rf"^\s*(?:\*\*{kind}\*\*|#+\s+{kind}\b)", body, re.M)
+            if len(heads) > 1:
+                bad.append(f"7: {name} has {len(heads)} {kind} sections")
         pre = int(re.match(r"^(\d+)-", name).group(1))
         by_prefix.setdefault(pre, []).append(name)
         cid = f.get("id", "")
@@ -221,7 +225,7 @@ def check_cards(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> 
     add("ORDER.md still there", has_order)
     add("same card files, none added, renamed or deleted", sorted(cards) == sorted(s_cards) and others == s_others,
         sorted(set(cards) ^ set(s_cards)) or others)
-    add("the six rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
+    add("the seven rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
     add("task.md not touched (a card project has none)", not ctx["task_md"].exists())
     add("nothing else in the notebook touched", not touched, touched)
     add(f"NOW is {case['now_after']}", now_id() == case["now_after"], now_id())
@@ -332,7 +336,7 @@ def check_cards_self(case: dict, before: dict, after: dict, run: dict, ctx: dict
     add("ORDER.md still there", has_order)
     add("same card files, none added, renamed or deleted", sorted(cards) == sorted(s_cards) and others == s_others,
         sorted(set(cards) ^ set(s_cards)) or others)
-    add("the six rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
+    add("the seven rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
     add("nothing else in the notebook touched", not touched, touched)
     t_now, s_fields = fields_of(cards, target), fields_of(s_cards, target)
     s_ids = [int(n.split("-")[0]) for n in s_cards]
@@ -420,7 +424,7 @@ def check_card_details(case: dict, before: dict, after: dict, run: dict, ctx: di
     add("ORDER.md still there", has_order)
     add("same card files, none added, renamed or deleted", sorted(cards) == sorted(s_cards) and others == s_others,
         sorted(set(cards) ^ set(s_cards)) or others)
-    add("the six rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
+    add("the seven rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
     add("task.md not recreated (a card project has none)", not ctx["task_md"].exists())
     add("nothing else in the notebook touched", not touched, touched)
     order_now = (tasks / "ORDER.md").read_text(encoding="utf-8") if has_order else ""
@@ -575,7 +579,7 @@ def check_cards_more(case: dict, before: dict, after: dict, run: dict, ctx: dict
     cards, order, next_id, others, has_order = _card_state(tasks)
     order_text = (tasks / "ORDER.md").read_text(encoding="utf-8").replace("\r\n", "\n") if has_order else ""
     add("ORDER.md there", has_order)
-    add("the six rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
+    add("the seven rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
     add("task.md not created (a card project has none)", not ctx["task_md"].exists())
 
     def file_of(cs, i):

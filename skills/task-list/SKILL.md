@@ -50,8 +50,9 @@ first `add` in a project with no `tasks/ORDER.md` starts the list.
 **Short fields, details apart** (Mark, 2026-10-04): a title is at most 70 characters and `next` at most 60; a
 longer one is refused (exit 2). Everything else (the why, file names, the evidence) goes in `--details`, the card's
 body. Steps never do: add one with `step <N> add "<title>"` (the card's line is `- [ ] <label>. <title>`) and tick it
-with `step <N> tick <label>`; `--details` text holding a `**Steps**` or `**Log**` line is refused (it would
-stack a second copy of the section). `--append-details` adds a paragraph and keeps what is there. `--details` on a card that already has
+with `step <N> tick <label>`; `--details` text holding a Steps or Log heading line (`**Steps**`, `**Log**`, either
+with a note after it, or a Markdown `#` heading such as `## Steps`) is refused (it would stack a second copy of the
+section). `--append-details` adds a paragraph and keeps what is there. `--details` on a card that already has
 details is refused (exit 2, nothing written; task #101, a progress note once wiped a card's steps); replace them
 only when the user asks, with `--details "<new>" --replace-details`. Progress goes in the Log: `log <N> "<note>"`.
 
@@ -61,8 +62,9 @@ those whose `waiting_on` names them;
 `show --details` adds every current card's body. Each card's row has its steps done/total, and the NOW line ends with
 the current step.
 
-**Size** (Mark): a task is a small piece, easily defined, tested and understood, about 8-10 steps. More means too
-much detail, or the task should be split into smaller cards. `add` and `check` warn past 10 steps; they never refuse.
+**Size** (Mark): a task is a small piece, easily defined, tested and understood, at most about 8-10 steps. More means
+too much detail, or the task should be split into smaller cards. `step add` and `check` warn past 10 steps; they
+never refuse.
 
 Exit 2 means bad input, an unknown number, no wiki found, or `remove` without `--confirmed`; exit 3 means `show`
 found no tasks yet. Read the message and fix the call, don't retry blindly and don't fall back to editing fields

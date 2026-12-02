@@ -11,3 +11,5 @@ Cycle 1: labels on phase lines, in details above the heading or in a later secti
 STOP: trivial findings
 
 Steps 5 and 6 (show's Steps column and NOW tail; `Stack.size_warnings` and its print in `check`): no non-trivial decision needed a doubt cycle beyond what the tests pin (a count, a string, a filter; the "warnings never in check()" property by M33 and the two frozen green guards).
+
+Fix round 1: no non-trivial decision. Rule 7 in tests/skills/task-list/check.py is the script's existing recogniser (bold start or Markdown `#+ Steps|Log`) written as one regex per section in the eval's own independent oracle; `_steps_span` and `clip` are the same expressions moved into one place; the `run_step` loop became an `if`. No doubt cycle; the behaviour is pinned by the red probe (4 seeded two-section cards flagged, 2 clean cards not) and the unchanged 264/264 script suite.
