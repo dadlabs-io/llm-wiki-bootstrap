@@ -47,3 +47,29 @@ the planner without a question. Choices, decided by the run under Mark's 2026-12
 - `--part-of` value not stripped (unlike `--priority`): kept, digits only, refused loudly.
 - A >4300-digit `--part-of` raising ValueError: not handled (Mark's flag-loudly rule; it fails loudly already).
 Next: planner revises plan.md in place, red-team round 2.
+
+## Plan confirmation, round 2 + ponytail — 2026-12-02
+
+Read-only guard, round 2: `check` exit 1 naming one file, `plan-ponytail-review.md` [added]. Orchestrator ruling: the
+orchestrator wrote that file itself (the ponytail hand-back, saved while round 2 was still running); neither reviewer
+wrote anything. Nothing reverted; the run goes on. Lesson: save a parallel reviewer's report only after the window's
+`check`. (Mark not present; listed in morning-review.md.)
+
+Red-team round 2 (`plan-red-team-2.md`): one plan error (helper names in two forms). Ponytail (`plan-ponytail-review.md`):
+three plan errors, two questions for the requester, three simplifications. Decided by the run under Mark's 2026-12-02
+instruction (each in morning-review.md):
+- Plan errors applied: one name and signature per helper (RT2 + P2); the eval rule 8 oracle lives only in the three new
+  kinds, `_card_rules`, its docstring, the "the seven rules hold" row and both baselines' 20 rows untouched (P1,
+  README:21 "an existing kind is never changed"; reverses round 1's rename plan for the eval files only).
+- P4 (drop rule 8, refuse only in `_apply`): NOT taken. Rule 8 stays (Decision 3): a hand-typed bad link must be
+  listed by `check` (Mark's flag-loudly rule; 258's "a hand edit is caught by check").
+- P5 taken: rule 8 is one branch, "has a `part_of` key but is not an effective part", one message with file and value;
+  tests: dangling, self, chain both directions, one hand-written non-number.
+- P6 taken: `--part-of` is stripped like `--priority`, digits-only fullmatch kept; one refusal test (`#3`).
+- P7 taken: `parts_of` inlined (`index.get(n, [])`); the index-lifetime test dropped (no cache exists to go stale).
+- P8a taken (revises Decision 4's fallback): with no not-done part in ORDER.md, NOW shows `parts d/t` plus the bigger
+  card's own step tail (the all-done path); a backlogged part is never named as current work. requirements.md rewritten.
+- P8b taken (reverses Decision 7): no warning on `done`; `done` and `set --status done` on a bigger card behave exactly
+  as today. Step 6 goes. requirements.md rewritten. (Mark never asked for it; nothing is lost without it.)
+- RT2 implementation note passed on: the linked-stack test helper writes ORDER.md with the real titles.
+Next: planner revises plan.md in place, red-team round 3 (the last planned).

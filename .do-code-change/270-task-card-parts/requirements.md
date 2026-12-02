@@ -78,7 +78,7 @@ All decided by the run under Mark's 2026-12-02 instruction; each is written to b
 
 4. **The NOW line shows both levels.**
    Recommendation: `NOW: #269 <title> (<status>, owner <owner>) - parts 2/11 -> #260 <part title> (<status>, owner <owner>)` followed by the part's own step tail from 258 unchanged (` - step 2 of 4: <text>`, or ` - all 4 steps ticked`, or nothing with no steps). Mark's `step 2/4` is the illustration; the 258 wording stays so one wording is used everywhere. Rules:
-   - NOW card is a bigger card (some card names it): the current part is the first not-done part in ORDER.md order; if none of its not-done parts is in ORDER.md, the lowest-numbered not-done part (any list), so the line always names the work.
+   - NOW card is a bigger card (some card names it): the current part is the first not-done part in ORDER.md order; if none of its not-done parts is in ORDER.md, there is no current part: the line shows `parts d/t` and the bigger card's own step tail, as when all parts are done (revised 2026-12-02 after the ponytail review: a backlogged part is set-aside work and is never named as NOW's work).
    - NOW card is itself a part: the line opens with its bigger card (found by number, whatever that card's list or status) and the NOW card is the current part. By the definition of `now()` it is the first not-done part in ORDER.md order, so both cases give the same shape.
    - All parts done (`parts 11/11`): no arrow; the bigger card's own step tail follows.
    - The current part has no steps: no step tail.
@@ -95,8 +95,8 @@ All decided by the run under Mark's 2026-12-02 instruction; each is written to b
    Alternative: leave `show <N>` verbatim and add `show <N> --parts`; or no listing in `show <N>` at all (Mark: "how show lists them" is then answered by the table only).
 
 7. **What marking a bigger card done does with parts left open, and what counts as a part's done.**
-   Recommendation: `done <P>` and `set <P> --status done` still succeed, exit 0, and print `warning: #269 is marked done but 9 of 11 parts are not done` after the changed line (a refusal would change an existing command's behaviour on a plain card; 258 likewise left `done` unchecked for unticked steps and made size a warning, never a refusal). Parts done/total counts every card naming the bigger card in any list; done is status done or list done (Facts).
-   Alternative: refuse `done` until the parts are done (enforces the order, but a user's word "it is done" is then argued with by the script), or no warning.
+   Decided (revised 2026-12-02 after the ponytail review, was a warning): `done <P>` and `set <P> --status done` behave exactly as today: no refusal and no warning. The requester never asked for a warning, nothing is lost without it (the parts stay, and NOW moves to them), and `wrap-up` never reads `done`'s output. Parts done/total counts every card naming the bigger card in any list; done is status done or list done (Facts).
+   Alternatives: a `warning:` line after the changed line (the first recommendation), or refuse `done` until the parts are done (a user's word "it is done" is then argued with by the script).
 
 ## Size
 Proposed: **full**, against the workflow's six criteria. It fails four, so there is no small path:

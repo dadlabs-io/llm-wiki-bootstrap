@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "step": "red-team",
- "captured_at": "2026-12-02T05:49:26Z",
+ "captured_at": "2026-12-02T06:05:05Z",
  "repo_root": "C:/github.com/llm-wiki-bootstrap",
- "head": "1ecbac95229bc6d4f7cdeb38615c55d1e55f2696",
+ "head": "1bd5387a24c694eeca5a28f5debe80ab5ee14ecd",
  "files": {
   ".claude/do-code-change.json": "sha256:fb76e2342b68d8f614df3ab65cd2020412a1c189b3c36e3b73a99e31a3d115c3",
   ".claude/hooks/enforce_uv.py": "sha256:fc843a1ced65d6c785ad1fec03a933157bd0d6932cb7a51d8d4b26559b46b579",
@@ -11,7 +11,7 @@
   ".claude/wiki-config.json": "sha256:2b36d6b14a12e3e8f1376f51e98ed26e176747288565a3b30184dc753f66e710",
   ".do-code-change/270-task-card-parts/budget.json": "sha256:9682a20f97949f6ebeb54207e6637b6283ed3aea2054313bf4e824d3160323e3",
   ".do-code-change/270-task-card-parts/morning-review.md": "sha256:14678d934f9e48ca1b8f6e5b29d9878330aa798632c02a923443243f2f392730",
-  ".do-code-change/270-task-card-parts/plan.md": "sha256:bd391c0f6fcaab5a96e3d71867d30e8a4c81a629f75dd77fd4f036897f9541de",
+  ".do-code-change/270-task-card-parts/plan.md": "sha256:fc2c8cb21baee66a1ebcd3897ad2ef1982fdb393c9fb75cd95e1b438486e8837",
   ".do-code-change/270-task-card-parts/requirements.md": "sha256:dee300404e17ee37575944c4687cfb13d268e1e7ec595bfdfd5d25a3dde24931",
   ".do-code-change/archive/2026-11-12-241-pre-commit-dcc-check/budget.json": "sha256:ab7918689969d433a7b72c15db08dbdaf370dd630e2176eab64ef2cb1b7c8529",
   ".do-code-change/archive/2026-11-12-241-pre-commit-dcc-check/checkpoints.md": "sha256:8c5958c1d594536d44eef2f246feca997d1e04eb067e36c5d98fbbd61293cdf7",
