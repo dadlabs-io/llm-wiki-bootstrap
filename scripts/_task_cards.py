@@ -545,8 +545,24 @@ def _now_step(c: Card) -> str:
 
 
 def _card_head(c: Card) -> str:
-    """`#<id> <title> (<status>, owner <owner>)`, the title raw (never through `_cell`), as the NOW line always wrote it."""
+    """`#<id> <title> (<status>, owner <owner>)`, the title raw (never through `_cell`)."""
     return f"#{c.id} {c.get('title')} ({c.get('status')}, owner {c.get('owner')})"
+
+
+def _now_line(stack: Stack, now: Card, cards: dict[int, Card], index: dict[int, list[Card]]) -> str:
+    """The NOW line: a part opens with its bigger card; a bigger card adds its parts and the first open part in ORDER.md."""
+    bigger_id = parent_of(now, cards)
+    if bigger_id is not None:
+        bigger = cards[bigger_id]
+        done, total = parts_progress(index[bigger_id])
+        return f"NOW: {_card_head(bigger)} - parts {done}/{total} -> {_card_head(now)}{_now_step(now)}"
+    if now.id in index:
+        done, total = parts_progress(index[now.id])
+        ordered = set(stack.order)
+        current = next((p for p in index[now.id] if not is_part_done(p) and p.id in ordered), None)
+        return (f"NOW: {_card_head(now)} - parts {done}/{total}"
+                + (f" -> {_card_head(current)}{_now_step(current)}" if current else _now_step(now)))
+    return f"NOW: {_card_head(now)}{_now_step(now)}"
 
 
 def part_lines(stack: Stack, c: Card) -> list[str]:
@@ -582,18 +598,8 @@ def render(stack: Stack, tag: str | None = None) -> list[str]:
         out.append(f"Done, waiting for the user's word to remove: #{c.id} {c.get('title')}")
     if now is None:
         out.append("NOW: nothing open in ORDER.md (ask the user what to work on)")
-    elif parent_of(now, cards) is not None:
-        bigger = cards[parent_of(now, cards)]
-        done, total = parts_progress(index[bigger.id])
-        out.append(f"NOW: {_card_head(bigger)} - parts {done}/{total} -> {_card_head(now)}{_now_step(now)}")
-    elif now.id in index:
-        done, total = parts_progress(index[now.id])
-        ordered = set(stack.order)
-        current = next((p for p in index[now.id] if not is_part_done(p) and p.id in ordered), None)
-        out.append(f"NOW: {_card_head(now)} - parts {done}/{total}"
-                   + (f" -> {_card_head(current)}{_now_step(current)}" if current else _now_step(now)))
     else:
-        out.append(f"NOW: {_card_head(now)}{_now_step(now)}")
+        out.append(_now_line(stack, now, cards, index))
     out += ["", "### Order", "", "| # | Task | Owner | Status | Steps | Parts | P | Next / waiting on |",
             "|---|---|---|---|---|---|---|---|"]
     for n in stack.order:

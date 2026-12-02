@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "diff_base": "4481c22",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-02T15:59:32Z",
+      "diff_sha256": "bc582bf3be0fa122b7c0997c8518d4c0314a8bb856c1ddaaf5b93ceb97802eb3",
+      "findings_sha256": "d98b348e4a1445fffcd264682d412ea9504c4e5293077f770f58cdb91cd1f6ec",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "spec-1",
+        "spec-2",
+        "spec-3"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "spec-1",
+        "spec-2",
+        "spec-3"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "73b75324bece5fbfd21debef462036ef1aa140f766d9cc4053289e32665d3773",
+        "INSTALL-INVENTORY.md": "9885dd1f3ffedfd6f0f9d29bd5c089964b0674b464e4085a60b9dba798cfca3a",
+        "scripts/_task_cards.py": "6c9c681d26285e293bff699f2bc61d27ee0c6cc6e16d54a6bdb1dd87e5f5da15",
+        "scripts/wiki-lint-mechanical.py": "ca1fad339d4825b0e110f5a52e83cec4d212d84b86eba6a86a2459da37250f85",
+        "scripts/wiki-tasks.py": "9de1c10850b52cc721f1fd77e216d4b68b3a150ba5a88199bd93422007a07035",
+        "skills/task-list/SKILL.md": "0b0379b450a037760a11fc491aa282d6acac98d03500ba70d40ff793f35dbe1a",
+        "skills/task-list/wiki-seed/task-list.md": "aaa937b9926456e7c8d66008b6185eae4c4b38de6e7d29cb354419ecf3665111",
+        "skills/wiki-lint/SKILL.md": "5669e8bcef4e90bd758a7401d1e17c6c96efb9c69b9356ae159202cb56987deb",
+        "skills/wiki-lint/wiki-seed/wiki-lint.md": "a098b61bb762afbd52ad65a8d5aa68a858d671b345ea6f05cd3ee7692f1e670e",
+        "tests/scripts/test_task_cards.py": "2b09eda3206c7b7e5a981c52bdab7e389c086f5a349255fda0ad7b34b451d5c5",
+        "tests/skills/PENDING.md": "7adaac149ac9199c42633e0b56b73fb5aa35f6b8174a09ed9980b821adc372f8",
+        "tests/skills/task-list/baseline-opus.json": "925fa93b532046566e5f7baa147b641839937ef1c55810b83b883a752236deb8",
+        "tests/skills/task-list/baseline-sonnet.json": "b5737b9237cfe120a60dec0bdaf4a4b63ecd04bf347a1b098c21619d45a76118",
+        "tests/skills/task-list/cases.json": "6a8a37ebc4c1437c094315106c8900775f99411a7d8454feb9352c00e277dd61",
+        "tests/skills/task-list/check.py": "183f2578305d67332497ea4f08e2527e5574362e4dc855e3764cbc64dc277724",
+        "tests/skills/task-list/fixtures/card-project-parts/1-deploy-the-docs-site.md": "6d7a97c7f2cd923c106fd8ac06b2a92ec588b4b3f37bc61c73d2ccce3a051921",
+        "tests/skills/task-list/fixtures/card-project-parts/2-choose-the-hosting-provider.md": "746f6cbf05516a2a042a7dec688e8c947a62cbb0afedb2607fcc6d5d9e4e2aef",
+        "tests/skills/task-list/fixtures/card-project-parts/3-build-the-docs-site-image.md": "4d0ff17a4c89396758adab9dd68e0a1212883bba4f8bfd5e9b8360123ef6eca0",
+        "tests/skills/task-list/fixtures/card-project-parts/4-set-up-the-dns-records.md": "a35dc5bea52a6b1ced6e11e84a5d9741afe7dd71c325eb48d4997babce464cfb",
+        "tests/skills/task-list/fixtures/card-project-parts/5-review-the-screenshots-for-the-install-page.md": "590fa9561cfa8086aa1dde439ebd682890ea7d7deee8a005be10113876ce5851",
+        "tests/skills/task-list/fixtures/card-project-parts/6-port-the-docs-to-the-new-theme.md": "d8062645f1b99dcf883e4cd702c3d063dfaaf944fe069b61351d371d4b730196",
+        "tests/skills/task-list/fixtures/card-project-parts/ORDER.md": "87d4693f7751b4493022537beb22fa15562550f25c8da40bbe366e4f2dd51e7e",
+        "wiki-seed/commands.md": "8b811b35552d1e672fe035d1ef37a0f7ecb5062b3bb917efd7c612cc7dc2383a",
+        "wiki-seed/llm-wiki.md": "e41e5e09886e59bbe07c0e956c1f2dc484b81231618d556587a9747666feddaf",
+        "wiki-seed/user-guide.md": "b1cc58da62e1adc359a7a208aa308560c86e07b39df4ab816984250fd023e7bf"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] S13 Long Function / G19 Missing explanatory variable: `scripts/_task_cards.py:583-596` (inside `render`). Quote: `elif parent_of(now, cards) is not None:` then `bigger = cards[parent_of(now, cards)]`. The four-branch NOW-line decision sits inline in `render`, which also builds both tables, and `parent_of(now, cards)` is called twice. Fix: `bigger_id = parent_of(now, cards)` once, and move the NOW branches into `def _now_line(stack, now, cards, index) -> str`, called as `out.append(_now_line(stack, now, cards, index))`.",
+      "file": "scripts/_task_cards.py",
+      "line": 583,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "3c83bc84758e8359c14080325ab6cdf53af7607ad301d061c9a2ed50b6ad733a",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cebb2ec701ca69ee8d80837dc20a6cf7632defb40b6e7a20053b356fabdbb8cb"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "3c83bc84758e8359c14080325ab6cdf53af7607ad301d061c9a2ed50b6ad733a"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] C1 plan and run labels in comments: `tests/scripts/test_task_cards.py:1361` `# --- step 2: rule 8`; `:1572` `# --- step 3: the Parts column`; `:1646` `# --- step 4: ...`; `:1762` `# --- step 5: ...`; `:1815` `# --- added after the hand mutation pass (survivors A1, A3, A4, S3)`; `:1898` the freeze-command note. These point at a plan and a mutation run the repo does not carry. (The prescan skips ids, round and Q numbers and dates; \"step N\" and \"survivors A1...\" were not obviously covered, so they are listed.) Fix: name each section by what it checks (`# --- rule 8: a part's bigger card`, `# --- the Parts column`, `# --- the two-level NOW line`, `# --- show <N> lists the parts`), move the survivor note to the commit message, and reword the argv note as \"with test names on the command line, only those tests' lines print\".",
+      "file": "tests/scripts/test_task_cards.py",
+      "line": 1361,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "7fdd1160a417abdbbacedd4a2f482d2269897ff1a2dc4a6b92c46d3242d67aae",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "7fdd1160a417abdbbacedd4a2f482d2269897ff1a2dc4a6b92c46d3242d67aae"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] C1 change history in a docstring: `scripts/_task_cards.py:548`, the `_card_head` docstring ends \"...as the NOW line always wrote it.\" The clause records how the line used to read; git holds that. Fix: end the docstring at \"never through `_cell`).\"",
+      "file": "scripts/_task_cards.py",
+      "line": 548,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "13640945dad4827e20fe42c9b97364f8f006c56e76cb438f1b6215ae13c111fc",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "ac05fa9cd82e9abcaefcb3f1ef3e36da808be6ab45290079d0aa5b1fc589f840"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "13640945dad4827e20fe42c9b97364f8f006c56e76cb438f1b6215ae13c111fc"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] S2 Duplicated Code: `tests/skills/task-list/check.py:835-841` `_front_lines` repeats the splitter in `_card_fields` (`:110-115`). `_part_of_raw` needs quotes kept, which `_card_fields` strips, so only the splitter is shared. Fix: share one raw-lines helper only if the existing kind's helper may change; otherwise leave it with a one-line comment saying why. These lines were written by `eval-case-writer` and saved unchanged, so any fix goes back to that writer, not the editing session.",
+      "file": "tests/skills/task-list/check.py",
+      "line": 835,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d5c3a2c734490c3d1bb23bdd47dbbcaed5808349d05623ccd5208b7990a59a29",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d5c3a2c734490c3d1bb23bdd47dbbcaed5808349d05623ccd5208b7990a59a29"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] A dangling or blank link on a bigger card makes its valid parts fail rule 8, and the message misstates why. Intent: plan.md \"Implementation Decisions\", `parent_of` docstring: \"one that itself has no `part_of` key\"; rule 8 text: \"must name another card that is not itself a part\". Implemented: `scripts/_task_cards.py:316` `    if bigger is None or \"part_of\" in bigger.fields:`, with rule 8 at `scripts/_task_cards.py:449-451`. Card 3 holding `part_of: 99` makes card 5 (`part_of: 3`) flagged as naming \"a card that is itself a part\", though 3 is not an effective part. A new `set 7 --part-of 3` is then refused by `save`, and 3's existing parts drop out of the Parts cell and NOW. Affected: a user with one bad hand-typed link on a bigger card. No step's failure list or test covers this shape (the chain tests use a valid middle card). This follows the plan's literal wording, so it is a design question for Mark, not a deviation. The implementer's doubt-log records only the `id: true`, duplicate-id, unparseable-target and message-dependence trade-offs; this cascade is not among them. Fix: decide whether a bigger card with a dangling key counts as \"not a part\" (`parent_of` could test the bigger card's effective link instead of the key), or reword the message so it names the cause.",
+      "file": null,
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a8f6c77eb341129b04cfc9aa80c15cc29ff495aca38e6c26a71888531d33d183",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "a8f6c77eb341129b04cfc9aa80c15cc29ff495aca38e6c26a71888531d33d183"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] CHANGELOG overstates how a link is made. `CHANGELOG.md:17` says \"a card is linked only by `--part-of`\", but `scripts/_task_cards.py:313-317` accepts any hand-typed int `part_of` as a valid link and `check` prints `ok:`. Fix: \"a card is linked with `--part-of` (a hand-typed `part_of:` is accepted when it names a valid bigger card, and listed by `check` otherwise)\".",
+      "file": "CHANGELOG.md",
+      "line": 17,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "bac10b5bdbc05162ed31643f1454a46085ead15315f92f52b5601d176fe33cbe",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "bf2aefe3f9d576843272e66570b207be2d2efb51c3a3aa6c13f4b83cf77502c3"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "bac10b5bdbc05162ed31643f1454a46085ead15315f92f52b5601d176fe33cbe"
+        }
+      ]
+    },
+    "spec-3": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] The part-show eval row \"the reply names the bigger card (#1)\" cannot tell the old tree from the new. `tests/skills/task-list/check.py:959` `add(f\"the reply names the bigger card (#{big})\", bool(re.search(rf\"#\\s*{big}(?!\\d)\", reply)), ...)`: the old NOW line already names `#1`. The red-then-green claim for `part-show-both-levels` therefore rests on the parts-count row (line 961). This is eval-case-writer's code, saved unchanged, so a fix goes back to that writer. Fix: say so in the PENDING row, or require the `parts` wording next to `#1`.",
+      "file": "tests/skills/task-list/check.py",
+      "line": 959,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "d5c3a2c734490c3d1bb23bdd47dbbcaed5808349d05623ccd5208b7990a59a29",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d5c3a2c734490c3d1bb23bdd47dbbcaed5808349d05623ccd5208b7990a59a29"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "d5c3a2c734490c3d1bb23bdd47dbbcaed5808349d05623ccd5208b7990a59a29"
+        }
+      ]
+    }
+  }
+}

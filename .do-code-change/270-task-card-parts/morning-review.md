@@ -20,7 +20,12 @@ Each can be reversed; say which and the run goes back to that step. Details: `re
 
 10. **Rule 8 kept** (a ponytail reviewer suggested refusing bad links only when typed in the command, which would save the "seven to eight" wording churn but leave a hand-typed bad link unflagged). Kept because of your flag-loudly rule. It is one simple check ("part_of must name another card that is not itself a part").
 11. **`--part-of " 3 "`** is trimmed like `--priority`; anything not digits is refused.
-12. **The eval tests:** the existing 20 graded rows are left exactly as they are; only the three new cases check rule 8.
+12. **The eval tests:** the existing 20 graded rows are left exactly as they are; only the new cases check rule 8. Two cases, not three: the case writer's `fresh` mode allows two, so "add a new card as a part" got no model case (the script tests cover it).
 13. **A process slip, no effect on the code:** I saved the ponytail report while red-team round 2 was still in its read-only window, so the read-only guard flagged my own file. Nothing else changed; noted in checkpoints.md.
+
+## Review (decided with you back, 2026-12-02)
+
+14. **A bad link on a bigger card also flags its parts** (review round 1, spec-1). If card 3 has `part_of: 99` (no such card), card 3 is listed by rule 8, and so is every card that names 3 (rule 8 says 3 "is itself a part", since it carries a `part_of` key). Kept as the plan wrote it: the bad card is named loudly, and fixing it clears the rest (your flag-bad-input rule). *Instead:* treat a bigger card whose own link is broken as not a part, so only card 3 is listed.
+15. **Left open as nits:** section comments in the test file that name plan steps (changing them would touch every frozen test's hash), and a duplicated front-matter splitter in the eval checker (the case writer's code, saved unchanged).
 
 Excluded: no install (#269), no retrofit of #269 or any card, no reordering, no pane change (agent-builder told after).

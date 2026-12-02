@@ -14,7 +14,7 @@
 ### Task cards: a card's parts are other cards, NOW shows both levels, an eighth rule (task #270)
 - **Why**: a bigger job made of other cards (#269 deploy, with #258-#268 as its parts) had no link: nobody could say "5 is part of 3", `show` could not tell the two apart, and NOW named one card with no sign of the bigger job. Mark (2026-12-01): a card's steps are small pieces inside one task, its parts are other cards; existing cards are not migrated.
 - **What**: `add` and `set` take `--part-of <N>` (digits only; `""` clears); the part card holds `part_of: <N>`, written only when set, and the bigger card keeps no list. `check` has an eighth rule (a part's bigger card exists, is not the card itself and is not itself a part; its ok line says eight), which every write enforces and `wiki-lint` reports. `show` gains a Parts column (done/total on a bigger card, `of #N` on a part), the NOW line names the bigger card with parts done/total, then the current part and its step, and `show <N>` lists a bigger card's parts or a part's bigger card. `done` on a bigger card is unchanged: no refusal, no warning. `/task-list` says to use `--part-of`, to put the part being worked on top, and that steps are small pieces inside one task while parts are other cards.
-- **Migration**: re-run the refresh. No card is rewritten; a card is linked only by `--part-of`.
+- **Migration**: re-run the refresh. No card is rewritten; a card is linked with `--part-of` (a hand-typed `part_of:` is read too when it names a valid bigger card, and `check` lists it otherwise).
 
 ## 2026-12-01
 
