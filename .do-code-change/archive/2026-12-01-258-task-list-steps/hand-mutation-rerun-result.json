@@ -1,0 +1,90 @@
+[
+ {
+  "id": "M27",
+  "file": "scripts/_task_cards.py",
+  "change": "BOX_RE.sub(\"[x]\" if done else \"[ ]\", lines[step.idx], count=1)  ->  BOX_RE.sub(\"[x]\" if done else \"[ ]\", lines[step.idx])",
+  "killed_by": null,
+  "last_line": "264/264 passed",
+  "killed": false
+ },
+ {
+  "id": "W6",
+  "file": "scripts/wiki-tasks.py",
+  "change": "shown = shown if len(shown) <= 80 else shown[:77] + \"...\"  ->  shown = shown if len(shown) < 80 else shown[:77] + \"...\"",
+  "killed_by": "task_cards",
+  "last_line": "263/264 passed",
+  "killed": true
+ },
+ {
+  "id": "W14",
+  "file": "scripts/wiki-tasks.py",
+  "change": "label = tc.label_of(tc.STEP_RE.match(line).group(2))  ->  label = args.arg",
+  "killed_by": "task_cards",
+  "last_line": "263/264 passed",
+  "killed": true
+ },
+ {
+  "id": "E1",
+  "file": "scripts/_task_cards.py",
+  "change": "if s.startswith(f\"**{name}**\"):  ->  if f\"**{name}**\" in s:",
+  "killed_by": "task_cards",
+  "last_line": "261/264 passed",
+  "killed": true
+ },
+ {
+  "id": "E2",
+  "file": "scripts/_task_cards.py",
+  "change": "if s.startswith(f\"**{name}**\"):  ->  if s.startswith(f\"**{name}\"):",
+  "killed_by": "task_cards",
+  "last_line": "261/264 passed",
+  "killed": true
+ },
+ {
+  "id": "E3",
+  "file": "scripts/_task_cards.py",
+  "change": "m = MARKDOWN_HEADING_RE.match(s)  ->  m = MARKDOWN_HEADING_RE.search(s)",
+  "killed_by": "task_cards",
+  "last_line": "263/264 passed",
+  "killed": true
+ },
+ {
+  "id": "E4",
+  "file": "scripts/_task_cards.py",
+  "change": "title = title.strip()  ->  title = title",
+  "killed_by": "task_cards",
+  "last_line": "255/264 passed",
+  "killed": true
+ },
+ {
+  "id": "E5",
+  "file": "scripts/_task_cards.py",
+  "change": "while details and not details[-1].strip():\n                details.pop()  ->  while False:\n                details.pop()",
+  "killed_by": "task_cards",
+  "last_line": "263/264 passed",
+  "killed": true
+ },
+ {
+  "id": "E6",
+  "file": "scripts/_task_cards.py",
+  "change": "STEP_RE = re.compile(r\"^\\s*[-*]\\s+\\[([ xX])\\]\\s*(.*)$\")  ->  STEP_RE = re.compile(r\"^\\s*[-]\\s+\\[([ xX])\\]\\s*(.*)$\")",
+  "killed_by": "task_cards",
+  "last_line": "261/264 passed",
+  "killed": true
+ },
+ {
+  "id": "E7",
+  "file": "scripts/_task_cards.py",
+  "change": "c.get(\"list\") in (\"current\", \"backlog\") and len(c.steps()) > STEP_LIMIT]  ->  c.get(\"list\") in (\"current\", \"backlog\") and len(c.steps()) > STEP_LIMIT + 1]",
+  "killed_by": "task_cards",
+  "last_line": "263/264 passed",
+  "killed": true
+ },
+ {
+  "id": "E8",
+  "file": "scripts/_task_cards.py",
+  "change": "return f\" - step {k} of {len(steps)}: {text}\"  ->  return f\" - step {k} of {len(steps)}: {s.label}\"",
+  "killed_by": "task_cards",
+  "last_line": "257/264 passed",
+  "killed": true
+ }
+]

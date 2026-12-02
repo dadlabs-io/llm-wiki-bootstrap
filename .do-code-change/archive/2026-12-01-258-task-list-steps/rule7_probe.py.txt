@@ -1,0 +1,31 @@
+"""Fix round 1, standards-1: the witness for rule 7 in tests/skills/task-list/check.py `_card_rules`.
+Run from the repo root: uv run python .do-code-change/258-task-list-steps/rule7_probe.py"""
+import importlib.util
+import sys
+
+spec = importlib.util.spec_from_file_location("tlcheck", "tests/skills/task-list/check.py")
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+F = {"id": "1", "title": "t", "owner": "main", "list": "current", "status": "ready", "created": "2026-01-01", "updated": "2026-01-01"}
+
+
+def rules(body):
+    return m._card_rules({"1-t.md": (F, body)}, [1], 2)
+
+
+cases = {
+    "two bold Steps": ("**Steps**\n- [ ] 1. a\n\n**Steps** (note)\n- [ ] 2. b", True),
+    "two Log": ("**Log**\n- x\n**Log**\n- y", True),
+    "bold + markdown Steps": ("**Steps**\n- [ ] 1. a\n## Steps\n- [ ] 2. b", True),
+    "two markdown Log": ("# Log\n- x\n### Log\n- y", True),
+    "one each": ("details\n\n**Steps**\n- [ ] 1. a\n\n**Log**\n- 2026-01-01: x", False),
+    "mid-line mention": ("see **Steps** here\n**Steps**\n- [ ] 1. a", False),
+}
+bad = 0
+for name, (body, expect) in cases.items():
+    got = any(r.startswith("7:") for r in rules(body))
+    ok = got == expect
+    bad += not ok
+    print("ok  " if ok else "FAIL", name, rules(body))
+sys.exit(1 if bad else 0)

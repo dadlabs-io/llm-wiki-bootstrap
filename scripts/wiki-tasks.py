@@ -33,8 +33,9 @@ Usage:
   python wiki-tasks.py backlog <N> | unbacklog <N> [--owner <owner>]
   python wiki-tasks.py order <N> --top|--bottom|--before <M>|--after <M>
   python wiki-tasks.py log <N> "<what happened>"
+  python wiki-tasks.py step <N> add "<title>" [--label <L>] | tick <label> [--note "<text>"] | untick <label>
   python wiki-tasks.py remove <N> --confirmed
-  python wiki-tasks.py check                         # the six rules; exit 1 on a breach
+  python wiki-tasks.py check                         # the seven rules; exit 1 on a breach; a card over 10 steps is a warning
 add/set also take --priority P1|P2|P3, --tags "a,b", --waiting-on "<text>", --link <target>.
 Every command takes --cwd <dir> (resolve the wiki from there) and --tasks-dir <dir> (the cards folder itself;
 tests). Statuses: ready, doing, waiting, done ("to do" reads as ready; "parked" moves the task to the backlog).
@@ -90,11 +91,23 @@ def new_details(n: int, current: list[str], args) -> list[str] | None:
         raise UserError("pass --details (with --replace-details) or --append-details, not both")
     if replace and text is None:
         raise UserError("--replace-details goes with --details \"<the new text>\" (\"\" clears them)")
+    for given in (text, extra):
+        for ln in str(given if given is not None else "").replace("\r\n", "\n").split("\n"):
+            kind = tc.heading_of(ln)
+            if kind:
+                shown = tc.clip(" ".join(ln.split()))
+                if getattr(args, "cmd", None) == "add":  # the card does not exist yet: no id to point to
+                    use = 'step <id> add "<title>"' if kind == "Steps" else 'log <id> "<text>"'
+                    raise UserError(f"the details text holds a line that starts the card's {kind} section "
+                                    f"(\"{shown}\"); nothing written. Add the task without that line, then use "
+                                    f"`{use}` (the id is in the line `add` prints)")
+                use = f'step {n} add "<title>"' if kind == "Steps" else f'log {n} "<text>"'
+                raise UserError(f"the details text holds a line that starts the card's {kind} section "
+                                f"(\"{shown}\"); nothing written. Details never hold it: use `{use}`")
     current = _detail_lines("\n".join(current))
     if text is not None:
         if current and not replace:
-            first = " ".join(next(ln for ln in current if ln.strip()).split())
-            first = first if len(first) <= 80 else first[:77] + "..."
+            first = tc.clip(" ".join(next(ln for ln in current if ln.strip()).split()))
             raise UserError(f"#{n} already has details ({len(current)} lines, starting \"{first}\"); nothing "
                             f"written. --append-details \"<text>\" adds to them, --details \"<text>\" "
                             f"--replace-details replaces them, `log {n} \"<text>\"` records a dated note")
@@ -205,6 +218,46 @@ def _apply(c: "tc.Card", stack: "tc.Stack", args) -> None:
         c.set_details("\n".join(details))
 
 
+def run_step(args, stack: "tc.Stack", before: list[str], today: str, where: str) -> int:
+    """`step <N> tick|untick <label>`: one box on one line, and with `tick --note` one dated Log line."""
+    if args.label is not None and args.action != "add":
+        raise UserError("--label goes with `step <N> add` only")
+    if args.note is not None and args.action != "tick":
+        raise UserError("--note goes with `tick` only")
+    if args.note is not None and not args.note.strip():
+        raise UserError("--note is empty")
+    c = stack.find(args.n)
+    dups = c.duplicate_sections()
+    if dups:
+        raise UserError(f"#{c.id} has two **{dups[0][0]}** sections: run `check` and merge them by hand first")
+    if args.action == "add":
+        line = c.add_step(args.arg, args.label)
+        stack.touch(c, today)
+        stack.save(before)
+        print(f"added step to #{c.id}: {line}")
+        if len(c.steps()) > tc.STEP_LIMIT:
+            print(f"warning: #{c.id} now has {len(c.steps())} steps; {tc.SPLIT_ADVICE}")
+        print(where)
+        return 0
+    done = args.action == "tick"
+    state = "ticked" if done else "unticked"
+    line, changed = c.set_step(args.arg, done)
+    if not changed:
+        if args.note is not None:
+            raise UserError(f"that step is already {state} ({line.strip()}); nothing written, the note included")
+        print(f"#{c.id}: that step is already {state}, nothing written: {line.strip()}")
+        print(where)
+        return 0
+    if args.note is not None:
+        label = tc.label_of(tc.STEP_RE.match(line).group(2))
+        c.add_log(f"{today}: step {label}: {' '.join(args.note.split())}")
+    stack.touch(c, today)
+    stack.save(before)
+    print(f"{state} #{c.id}: {line.strip()}")
+    print(where)
+    return 0
+
+
 def run_command(args, stack: "tc.Stack") -> int:
     today = today_label()
     where = f"tasks_dir={stack.dir}"
@@ -235,11 +288,15 @@ def run_command(args, stack: "tc.Stack") -> int:
             print(f"NOT checked: ORDER.md is there but {stack.dir} holds no cards")
             print(where)
             return 3
-        print("\n".join(errs) if errs else f"ok: the six task rules hold ({len(stack.cards)} cards checked)")
+        print("\n".join(errs) if errs else f"ok: the seven task rules hold ({len(stack.cards)} cards checked)")
+        for warning in stack.size_warnings():
+            print(warning)
         print(where)
         return 1 if errs else 0
 
     before = stack.check()
+    if args.cmd == "step":
+        return run_step(args, stack, before, today, where)
     if args.cmd == "add":
         if not args.task.strip():
             raise UserError("the task text is empty")
@@ -332,6 +389,12 @@ def main(argv: list[str]) -> int:
     p = sub.add_parser("log", parents=[common])
     p.add_argument("n", type=int)
     p.add_argument("text")
+    p = sub.add_parser("step", parents=[common])
+    p.add_argument("n", type=int)
+    p.add_argument("action", choices=("add", "tick", "untick"))
+    p.add_argument("arg", help="add: the step's title; tick, untick: its label")
+    p.add_argument("--label", help="with add: the new step's label (default: the next in the card's scheme)")
+    p.add_argument("--note", help="with tick: a dated line for the Log")
     p = sub.add_parser("add", parents=[common, fields])
     p.add_argument("task")
     p.add_argument("--owner", default="Unassigned")

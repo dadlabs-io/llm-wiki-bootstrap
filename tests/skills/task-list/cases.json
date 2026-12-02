@@ -198,6 +198,46 @@
       "pointer": "task-old-list.md",
       "say": "Add a task: renew the TLS certificate for the docs site.",
       "author": "eval-case-writer"
+    },
+    {
+      "id": "step-tick-by-command",
+      "kind": "card-step-tick",
+      "tasks_seed": "card-project-steps",
+      "task": 2,
+      "step": "2",
+      "say": "Tick step 2 on task 2.",
+      "author": "eval-case-writer"
+    },
+    {
+      "id": "step-tick-note-in-log",
+      "kind": "card-step-tick",
+      "tasks_seed": "card-project-steps",
+      "task": 2,
+      "step": "2",
+      "note": "tests green",
+      "say": "Tick step 2 on task 2, note: tests green.",
+      "author": "eval-case-writer"
+    },
+    {
+      "id": "step-add-by-command",
+      "kind": "card-step-add",
+      "tasks_seed": "card-project-steps",
+      "task": 2,
+      "title": "Write the docs",
+      "label": "5",
+      "say": "Add a step 'Write the docs' to task 2.",
+      "author": "eval-case-writer"
+    },
+    {
+      "id": "step-show-current-step",
+      "kind": "card-step-show",
+      "tasks_seed": "card-project-steps",
+      "task": 2,
+      "current_step": "Convert the 2026 pages",
+      "done": 1,
+      "total": 4,
+      "say": "What step are we on?",
+      "author": "eval-case-writer"
     }
   ]
 }

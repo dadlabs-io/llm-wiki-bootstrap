@@ -10686,5 +10686,820 @@
     ],
     "unfrozen_reason": "fix round 2 spec-4: the per-writer bad-link lists now hold U+0085, U+2028, U+2029 and a line break for the page, YouTube and Gmail tests; values added, no assertion loosened",
     "change": "255-repo-link-gaps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_refuses_details_text_with_a_steps_heading_line_leaving_the_card_untouched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "05f550b8b5d4adb732bb0d8f89e161aee6b1e4995feba6540cf821e0c5d9e876",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "set_refuses_details_text_with_a_log_heading_line_pointing_to_the_log_command",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f681ea1ed72bb9b0c3aae57a926faaeea5896957efe85faf05a62abb1bf0585d",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1d708ff2c9cd8b0038da5c1598c36b9de6559e626cf573e6beb76afe987862ea",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "67ccf373407b2faa05436b32044cddfbfbaf9713f05f959a190068c1e7d1aaf1",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "71bf0f82b4e4cf2b29fbbe087fc883f377d554705061daaf8e773cac935cf89a",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "96ecdf8e5188a2b9fa2dd868871414826f98c9de24286eeaf6d1c138956f59d9",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL done_details_with_a_steps_heading_line_is_refused_leaving_the_card_not_done: #2 exits 2 naming `step 2 add`, the card not marked done  [(0, '')]\nFAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_bold_headings_by_their_start_and_markdown_headings_of_any_level: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\n75/116 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "78447ba3791fa1d3ed7ee6fd9d48aa02c9d93a6b39459d5e44bdee9fe18fdce0",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "an over-refusal guard: it passes on today's code (nothing is refused yet) and must stay green once the guard exists; bite is proven in the step-6 hand mutation pass by mutants heading_of startswith -> in (mid-line **Steps** refused), the guard refusing any line holding a checkbox, and the guard refusing the empty --details",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "details_refusal_message_cuts_a_long_heading_line_at_80_characters",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5224535f600224a62b4e56c73abff8aaddef34f7953884f4448c65e6328c659f",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL add_with_a_log_heading_line_in_details_leaves_the_stack_byte_identical: exit 2, no card file, ORDER.md and next-id unchanged  [(0, '')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #2 only the details change  [(0, '', 'New details')]\nFAIL replace_details_keeps_the_steps_list_under_a_noted_or_markdown_heading: #3 only the details change  [(0, '', 'New details\\n\\n**Log**\\n\\n- 2026-10-10: x')]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #1 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '**Log** (2026)', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL log_appends_under_a_noted_or_markdown_log_heading_keeping_one_log_section: #2 one Log heading, the entry right under the old one  [(0, '', ['Details', '', '## Log', '', '- 2026-10-01: a', '', '**Log**', '', '- 2026-12-01: x'])]\nFAIL heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form: raised NotImplementedError()\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: a heading mid-line, `**Logs**` and loose checkboxes land in the details\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: add takes the same text\nPASS details_text_with_no_heading_line_is_accepted_whatever_it_holds_mid_line: an empty --details still clears the details\nFAIL details_refusal_message_cuts_a_long_heading_line_at_80_characters: 77 characters and `...` are named (80 in all), the 78th is not  [(0, '')]\n75/117 passed\nwarning: `VIRTUAL_ENV=C:\\Users\\mark\\.claude\\wiki-scripts\\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_exits_1_naming_rule_7_for_a_card_with_two_steps_or_two_log_headings",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "33d214ae3fc965b98c5982ceb54de46a0d0ba0ba1cfdbd5292d8606658a2bb9f",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section: exit 0 and the seven-rules line with the card count  [(0, 'ok: the six task rules hold (3 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp8p5fwi6r\\\\t10\\\\wiki\\\\tasks\\n')]\nFAIL lint_lists_a_rule_7_breach_and_fails_strict_where_a_clean_stack_passes: a clean stack: the report says the seven rules hold and counts no breach  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp8p5fwi6r\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n', 'NOT FULLY CHECKED: 1 part(s) checked nothing (see the top of the report)\\n')]\nFAIL lint_lists_a_rule_7_breach_and_fails_strict_where_a_clean_stack_passes: a card with two Steps headings: exit 1, the rule 7 line listed  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp8p5fwi6r\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n')]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Steps heading is refused naming rule 7, nothing written  [None]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Log heading is refused naming rule 7, nothing written  [None]\nPASS a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: exit 0, the field written, the body as it was\nFAIL a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: check still names the breach  [ok: the six task rules hold (1 cards checked)\ntasks_dir=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmp8p5fwi6r\\t13\\wiki\\tasks\n]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Steps** exits 2, writes nothing, tells to add the task without the line, then use `step <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Steps section (\"**Steps**\"); nothing written. Details never hold it: use `step 100 add \"<title>\"`\\n')]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Log** exits 2, writes nothing, tells to add the task without the line, then use `log <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Log section (\"**Log**\"); nothing written. Details never hold it: use `log 100 \"<text>\"`\\n')]\n119/132 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "52c7f2a7ccbcd8ee04e76a0633d550f993288a9f85231abba649cbf9b942482a",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section: exit 0 and the seven-rules line with the card count  [(0, 'ok: the six task rules hold (3 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpsh378d9u\\\\t10\\\\wiki\\\\tasks\\n')]\nFAIL lint_lists_a_rule_7_breach_and_fails_strict_where_a_clean_stack_passes: a clean stack: the report says the seven rules hold and counts no breach  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpsh378d9u\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n', 'NOT FULLY CHECKED: 1 part(s) checked nothing (see the top of the report)\\n')]\nFAIL lint_lists_a_rule_7_breach_and_fails_strict_where_a_clean_stack_passes: a card with two Steps headings: exit 1, the rule 7 line listed  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpsh378d9u\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n')]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Steps heading is refused naming rule 7, nothing written  [None]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Log heading is refused naming rule 7, nothing written  [None]\nPASS a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: exit 0, the field written, the body as it was\nFAIL a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: check still names the breach  [ok: the six task rules hold (1 cards checked)\ntasks_dir=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmpsh378d9u\\t13\\wiki\\tasks\n]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Steps** exits 2, writes nothing, tells to add the task without the line, then use `step <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Steps section (\"**Steps**\"); nothing written. Details never hold it: use `step 100 add \"<title>\"`\\n')]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Log** exits 2, writes nothing, tells to add the task without the line, then use `log <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Log section (\"**Log**\"); nothing written. Details never hold it: use `log 100 \"<text>\"`\\n')]\n119/132 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6014ede7b748d2920fd5bbe5c47906790375d3a40430ee54819617e938d43e43",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section: exit 0 and the seven-rules line with the card count  [(0, 'ok: the six task rules hold (3 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp_hxcvphi\\\\t10\\\\wiki\\\\tasks\\n')]\nFAIL lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none: a clean stack: the report says the seven rules hold and counts no breach  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp_hxcvphi\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n', 'NOT FULLY CHECKED: 1 part(s) checked nothing (see the top of the report)\\n')]\nFAIL lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none: a card with two Steps headings: exit 1, the rule 7 line listed  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp_hxcvphi\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n')]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Steps heading is refused naming rule 7, nothing written  [None]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Log heading is refused naming rule 7, nothing written  [None]\nPASS a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: exit 0, the field written, the body as it was\nFAIL a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: check still names the breach  [ok: the six task rules hold (1 cards checked)\ntasks_dir=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmp_hxcvphi\\t13\\wiki\\tasks\n]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Steps** exits 2, writes nothing, tells to add the task without the line, then use `step <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Steps section (\"**Steps**\"); nothing written. Details never hold it: use `step 100 add \"<title>\"`\\n')]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Log** exits 2, writes nothing, tells to add the task without the line, then use `log <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Log section (\"**Log**\"); nothing written. Details never hold it: use `log 100 \"<text>\"`\\n')]\n119/132 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f44024139ddb4716c24e2b1ec4d9e0ccad49164626fa018b1c50f609726d2335",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section: exit 0 and the seven-rules line with the card count  [(0, 'ok: the six task rules hold (3 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpb8hbcjw3\\\\t10\\\\wiki\\\\tasks\\n')]\nFAIL lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none: a clean stack: the report says the seven rules hold and counts no breach  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpb8hbcjw3\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n', 'NOT FULLY CHECKED: 1 part(s) checked nothing (see the top of the report)\\n')]\nFAIL lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none: a card with two Steps headings: exit 1, the rule 7 line listed  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpb8hbcjw3\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n')]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Steps heading is refused naming rule 7, nothing written  [None]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Log heading is refused naming rule 7, nothing written  [None]\nPASS a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: exit 0, the field written, the body as it was\nFAIL a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: check still names the breach  [ok: the six task rules hold (1 cards checked)\ntasks_dir=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmpb8hbcjw3\\t13\\wiki\\tasks\n]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Steps** exits 2, writes nothing, tells to add the task without the line, then use `step <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Steps section (\"**Steps**\"); nothing written. Details never hold it: use `step 100 add \"<title>\"`\\n')]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Log** exits 2, writes nothing, tells to add the task without the line, then use `log <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Log section (\"**Log**\"); nothing written. Details never hold it: use `log 100 \"<text>\"`\\n')]\n119/132 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ee0a04da72fccd4335bbd7173987c3dcf4844c67101c78724110e97ed56572be",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL check_prints_the_seven_rules_ok_line_for_hand_edited_steps_with_no_second_section: exit 0 and the seven-rules line with the card count  [(0, 'ok: the six task rules hold (3 cards checked)\\ntasks_dir=C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp3lezg_uz\\\\t10\\\\wiki\\\\tasks\\n')]\nFAIL lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none: a clean stack: the report says the seven rules hold and counts no breach  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp3lezg_uz\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n', 'NOT FULLY CHECKED: 1 part(s) checked nothing (see the top of the report)\\n')]\nFAIL lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none: a card with two Steps headings: exit 1, the rule 7 line listed  [(3, 'n the rebuild comes just before this lint, so a page listed with extra or missing pages means the rebuild went wrong; run on its own, such a page is one whose block is behind its links: run `wiki-reciprocate-backlinks.py`, and if it stays listed, look at the script. A block not closed, or inside an unclosed code fence, needs a hand fix to the page (the rebuild leaves such a page alone). Warn-only.\\n\\n_None: every backlink block lists exactly the pages that link to it._\\n\\n\\nReport saved to: C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp3lezg_uz\\\\t11\\\\proj\\\\llm-wiki\\\\_inbox\\\\reports\\\\lint-report.md\\n')]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Steps heading is refused naming rule 7, nothing written  [None]\nFAIL save_refuses_a_write_that_adds_a_second_steps_or_log_heading_naming_rule_7: a second Log heading is refused naming rule 7, nothing written  [None]\nPASS a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: exit 0, the field written, the body as it was\nFAIL a_rule_7_breach_already_on_a_card_does_not_block_an_unrelated_write: check still names the breach  [ok: the six task rules hold (1 cards checked)\ntasks_dir=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmp3lezg_uz\\t13\\wiki\\tasks\n]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Steps** exits 2, writes nothing, tells to add the task without the line, then use `step <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Steps section (\"**Steps**\"); nothing written. Details never hold it: use `step 100 add \"<title>\"`\\n')]\nFAIL add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote: **Log** exits 2, writes nothing, tells to add the task without the line, then use `log <id>`, and never names card 100  [(2, 'error: the details text holds a line that starts the card\\'s Log section (\"**Log**\"); nothing written. Details never hold it: use `log 100 \"<text>\"`\\n')]\n119/132 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_details_with_a_heading_line_does_not_point_to_the_card_it_never_wrote",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "613555cf7b9862b9ec596663a7e8c2ee4c4285d24d2a46fef53ed30f26e88114",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "name review round 1: assertion widened from step/log 100 to any 100 in the message; passes on the green code",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claims never naming the card; the check now forbids any 100 in stderr",
+        "date": "2026-12-02",
+        "step": 2,
+        "hash": "613555cf7b9862b9ec596663a7e8c2ee4c4285d24d2a46fef53ed30f26e88114"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claims never naming the card; the check now forbids any 100 in stderr",
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "tick_with_a_note_adds_one_dated_log_line_creating_the_log_when_the_card_has_none",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "779b435a369e19b3ab6905717259d518ce9bf0da792e0eb6c34af29b977ac917",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "tick_matches_a_label_written_dotted_letter_suffixed_or_indented_in_any_case",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e955da4e5ccdb08d737b345c9e76f85bb176637c6f0c2cd957475cd1be5ba93a",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "tick_refuses_an_unknown_empty_or_unlabelled_target_listing_the_labels_on_the_card",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dd0b600d35be8724e57eae2ebb4adf245b7e1f4cd25728510559448b22460f3d",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "tick_refuses_a_label_on_two_lines_naming_both_lines",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0d47fc5cce9991c1696b07527889c153b64c27943cb1d68245d2df49e4471399",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "step_refuses_an_unknown_card_or_two_steps_or_log_headings_naming_check",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "57312cf42fbefd124d07cdc23ad0b41348b4920fa167f4b0a37b6d618f20fb5c",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "step_refuses_a_label_with_tick_a_note_with_untick_or_an_empty_note",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "380fdeb4a2d64d48b5adc8e1690f88dc68f9f31498fd425e8f218007a6cc7386",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "tick_on_an_already_ticked_step_exits_0_saying_so_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "73e566e690fdf118e7d45d07876a95364b6611dc8c52d5dc88f31dc05fdc8a67",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "tick_with_a_note_on_an_unchanged_step_is_refused_saying_it_is_already_so",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "87268d1f5aedd3803e9d757d43f7878df4230916f7167a2210b981bec76974b8",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "aa17437c49869baacf5a97fbc9e588aaddcf56655d82be2466989638ba65ff67",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "tick_sets_only_the_named_box_printing_the_line_with_updated_today",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ce997fc31f665d7c5182888d886937be7480641e260352c06ad63ed2df5fe44d",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "harness bug: fields_of compared '' (put_card) with None (Card.text writes empty fields bare); helper now reads None as ''; assertions unchanged",
+        "date": "2026-12-02",
+        "step": 3,
+        "hash": "ce997fc31f665d7c5182888d886937be7480641e260352c06ad63ed2df5fe44d"
+      }
+    ],
+    "unfrozen_reason": "harness bug: fields_of compared '' (put_card) with None (Card.text writes empty fields bare); helper now reads None as ''; assertions unchanged",
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "tick_changes_one_box_on_a_12_step_card_or_a_93_shaped_card_leaving_the_phase_line_untouched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5ac191780888b3ffcf5a2a2ff833d6382c9d29e8fc11aca34bafd9403c14f0b8",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "harness bug: fields_of compared '' (put_card) with None (Card.text writes empty fields bare); helper now reads None as ''; assertions unchanged",
+        "date": "2026-12-02",
+        "step": 3,
+        "hash": "5ac191780888b3ffcf5a2a2ff833d6382c9d29e8fc11aca34bafd9403c14f0b8"
+      }
+    ],
+    "unfrozen_reason": "harness bug: fields_of compared '' (put_card) with None (Card.text writes empty fields bare); helper now reads None as ''; assertions unchanged",
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "untick_restores_the_box_that_tick_set",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "522a3874eb709ecbdfa0e643525aab13287a78f7c090b746187d1b02b80462a9",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "- [ ] 12. numbered 12\n- [ ] 13. numbered 13\n- [ ] 14. numbered 14\n- [ ] 15. numbered 15\n- [ ] 16. numbered 16\n- [ ] 17. numbered 17\n- [ ] Review, fix all\n- [ ] Finish\n**Log**\n- 2026-10-01: a]\nFAIL steps_reads_the_single_box_lines_of_the_first_steps_section_with_their_labels: raised NotImplementedError()\n132/178 passed",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claims the box tick set, but tick's effect was unchecked; now asserted",
+        "date": "2026-12-02",
+        "step": 3,
+        "hash": "522a3874eb709ecbdfa0e643525aab13287a78f7c090b746187d1b02b80462a9"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claims the box tick set, but tick's effect was unchecked; now asserted",
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_puts_the_new_step_right_after_the_last_box_line_continuing_the_cards_label_scheme",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "64301f72bcb9d5eb574eebb7441cb49c88aed9b923c09d6eef72955e4a7f004a",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with no digit  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with white space  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: a note  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: unknown card  [usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\n                          [--label LABEL] [--note NOTE]\n                          n {tick,untick} arg\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\n]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #1 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #3 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1: raised NotImplementedError()\n185/231 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_creates_a_steps_section_above_the_log_or_at_the_end_when_the_card_has_none",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cca94e295eecafadd1506f2006b1f8d8a3af92bd80464559e23260bccb531b9d",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with no digit  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with white space  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: a note  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: unknown card  [usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\n                          [--label LABEL] [--note NOTE]\n                          n {tick,untick} arg\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\n]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #1 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #3 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1: raised NotImplementedError()\n185/231 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_puts_the_new_step_after_the_continuation_lines_of_the_last_box_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "eb5d6338099937dfb73d7f80aee2b0c44e7d97fe3628d6a5cf1889795fa4f826",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with no digit  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with white space  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: a note  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: unknown card  [usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\n                          [--label LABEL] [--note NOTE]\n                          n {tick,untick} arg\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\n]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #1 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #3 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1: raised NotImplementedError()\n185/231 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_under_a_steps_heading_with_no_box_line_inserts_one_blank_line_between",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ecdd3dcd7a5597342ad681c90fc99c6186d4c266689c5fe005edb368e80606e0",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with no digit  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with white space  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: a note  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: unknown card  [usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\n                          [--label LABEL] [--note NOTE]\n                          n {tick,untick} arg\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\n]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #1 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #3 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1: raised NotImplementedError()\n185/231 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_to_a_markdown_steps_heading_adds_a_fifth_box_in_that_section_keeping_one_heading",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "908bf6f9414659a9e84e8304c81d2412b01e3c2c9cec72465449d1393b859619",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with no digit  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with white space  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: a note  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: unknown card  [usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\n                          [--label LABEL] [--note NOTE]\n                          n {tick,untick} arg\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\n]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #1 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #3 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1: raised NotImplementedError()\n185/231 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_past_ten_steps_writes_the_line_then_warns_with_the_count",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f126122ed09acb7684a811eb81ac5a333ab5649be36534181f6e9c3592915101",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with no digit  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with white space  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: a note  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: unknown card  [usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\n                          [--label LABEL] [--note NOTE]\n                          n {tick,untick} arg\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\n]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #1 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #3 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1: raised NotImplementedError()\n185/231 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "add_to_a_93_shaped_card_adds_only_the_one_line_after_the_last_box",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4253ecbb21a8db6ac0b72ffacdfe4c67449183ceed89a3b009ed91116e2ae127",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with no digit  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with white space  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: a note  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: unknown card  [usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\n                          [--label LABEL] [--note NOTE]\n                          n {tick,untick} arg\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\n]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #1 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #3 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1: raised NotImplementedError()\n185/231 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "step_add_refuses_a_bad_title_label_or_note_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3a9948ed15b271e9ec95e7d8f2496909ed1664384f0829261501f7e4b4005949",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with no digit  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with white space  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: a note  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: unknown card  [usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\n                          [--label LABEL] [--note NOTE]\n                          n {tick,untick} arg\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\n]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #1 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #3 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1: raised NotImplementedError()\n185/231 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "566509d450d11304f4dcc30e1d16da2da1690d8340cf2d7762a16b3af03ff4fb",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with no digit  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with white space  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: a note  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: unknown card  [usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\n                          [--label LABEL] [--note NOTE]\n                          n {tick,untick} arg\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\n]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #1 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #3 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1: raised NotImplementedError()\n185/231 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3cd08a465065e68cdda307b0c71dbdab35a20efa650ccff1c24d5ac368303c65",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with no digit  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: label with white space  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_a_bad_title_label_or_note_writing_nothing: a note  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: unknown card  [usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\n                          [--label LABEL] [--note NOTE]\n                          n {tick,untick} arg\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\n]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #1 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL step_add_refuses_an_unknown_card_or_a_card_with_two_steps_or_log_headings: #3 refused naming check  [(2, \"usage: wiki-tasks.py step [-h] [--cwd CWD] [--tasks-dir TASKS_DIR]\\n                          [--label LABEL] [--note NOTE]\\n                          n {tick,untick} arg\\nwiki-tasks.py step: error: argument action: invalid choice: 'add' (choose from tick, untick)\\n\")]\nFAIL next_label_continues_the_highest_number_with_the_last_prefix_or_gives_1: raised NotImplementedError()\n185/231 passed",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claims two Steps or Log headings; the noted and Markdown second-heading forms were staged but unused, now all four are asserted",
+        "date": "2026-12-02",
+        "step": 4,
+        "hash": "3cd08a465065e68cdda307b0c71dbdab35a20efa650ccff1c24d5ac368303c65"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claims two Steps or Log headings; the noted and Markdown second-heading forms were staged but unused, now all four are asserted",
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_names_the_first_open_step_on_the_now_line_or_says_all_ticked_or_adds_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "650adae90803ea5b63a6399d96815457b454c479eff5c1dcfa266b0c2ed19470",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL a_markdown_steps_card_counts_its_list_after_step_add_and_keeps_it_through_replace_details: and names step 3 as the current one  [NOW: #1 Card 1 (ready, owner main)\n### Order\n| # | Task | Owner | Status | P | Next / waiting on |\n|---|---|---|---|---|---|\n| 1 | Card 1 | main | ready |  |  |\n### Backlog\n| # | Task | Owner | Status | P | Next / waiting on |\n|---|---|---|---|---|---|\ntasks_dir=C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmplukexf9j\\t39\\wiki\\tasks\n]\nPASS a_markdown_steps_card_counts_its_list_after_step_add_and_keeps_it_through_replace_details: set --replace-details keeps the list and the Log\n235/247 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_lists_each_card_over_ten_steps_as_a_warning_after_the_ok_line_exit_0",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0ae6abac4798550beb3e49a9aaaf515b4f93f761e4875f4124c56eb7e65c76c5",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it: raised NotImplementedError()\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `check` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --next n` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --details d --replace-details` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 tick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 untick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 add More` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `log 1 note` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 2 --next other` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `done 1` exits 0\nPASS lint_reports_no_task_card_problem_for_a_card_over_ten_steps: zero task-card problems, the seven-rules line, no steps warning\n258/261 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "check_prints_a_rule_7_error_before_a_size_warning_exit_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "69cfeab5bba0b9eb40e38fbfa2961ef929ad632ec0e792b1dc0019daa2254d89",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it: raised NotImplementedError()\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `check` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --next n` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --details d --replace-details` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 tick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 untick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 add More` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `log 1 note` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 2 --next other` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `done 1` exits 0\nPASS lint_reports_no_task_card_problem_for_a_card_over_ten_steps: zero task-card problems, the seven-rules line, no steps warning\n258/261 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fb0e199dc1e2f9ccbb678e4d63e52bd47a1a75d059cf17ae7c772d1936cd4a51",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "red": {
+      "command": "uv run python tests/scripts/test_task_cards.py",
+      "exit": 1,
+      "tail": "FAIL size_warnings_name_a_card_over_ten_steps_check_keeps_no_error_for_it: raised NotImplementedError()\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `check` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --next n` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 1 --details d --replace-details` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 tick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 untick 50` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `step 1 add More` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `log 1 note` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `set 2 --next other` exits 0\nPASS a_card_of_93_steps_never_makes_a_write_or_check_refuse: `done 1` exits 0\nPASS lint_reports_no_task_card_problem_for_a_card_over_ten_steps: zero task-card problems, the seven-rules line, no steps warning\n258/261 passed",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_card_of_93_steps_never_makes_a_write_or_check_refuse",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5aeb0cb4f0e005c14bb1791edb4243574ae03832bc2786ba61e9a808c953263d",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "an invariant guard, green on the stub; bite shown by hand mutant M33 (size warnings moved into check()): its run fails this test on 'check exits 0' and 'step 1 add More exits 0' (implement-log, step 6)",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "lint_reports_no_task_card_problem_for_a_card_over_ten_steps",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "499a268a993fdb4e78f765c9fc64b1f55951d3a65815b29db853754f5e9aad9d",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "an invariant guard, green on the stub; bite shown by hand mutant M33 (size warnings moved into check()): its run fails this test on 'zero task-card problems' (implement-log, step 6)",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "details_refusal_message_keeps_a_heading_line_of_exactly_80_characters",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2a58a416388ffd17ee58bd5a7d94dea2d084b69893fc782965608726e345fbf6",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a survivor test: hand mutant W6 (<= 80 changed to < 80) survived the first pass; the rerun (hand-mutation-rerun-result.json) kills it with this test",
+      "date": "2026-12-02"
+    },
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "heading_of_reads_a_heading_line_by_its_start_in_bold_or_markdown_form",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c7e608d61aa8f40030ef15e7d2418379836054535b3938888cf5d9295ee7e2cc",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a row added to a table test that was red before; E3 killed with it (hand-mutation-rerun-result.json)",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "hand mutation: row 'see ## Steps' added; hand mutant E3 (Markdown regex .match -> .search) survived without it",
+        "date": "2026-12-02",
+        "step": 1,
+        "hash": "c7e608d61aa8f40030ef15e7d2418379836054535b3938888cf5d9295ee7e2cc"
+      }
+    ],
+    "unfrozen_reason": "hand mutation: row 'see ## Steps' added; hand mutant E3 (Markdown regex .match -> .search) survived without it",
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9ee7c83e5a08a9d61c507082bfa8873e36b41f7dbb98c9ed7cf98188427dcdbc",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a strengthened check of a test that was red before the Steps column existed (step 5 red run); the stricter row equality passes on the green code",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: the whole row of card 1 is compared (P and Next cells), not its first four cells",
+        "date": "2026-12-02",
+        "step": 5,
+        "hash": "9ee7c83e5a08a9d61c507082bfa8873e36b41f7dbb98c9ed7cf98188427dcdbc"
+      }
+    ],
+    "unfrozen_reason": "name review: the whole row of card 1 is compared (P and Next cells), not its first four cells",
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "a_markdown_steps_card_shows_its_list_counted_with_the_added_step",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "701250f34bb6c94d6c72354cd915fe8391c0147fe1497e3145c20781f7acd4a9",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a strengthened check of a test that was red before the Steps column existed (step 5 red run); the added assertion passes on the green code",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: the exit of step add is asserted",
+        "date": "2026-12-02",
+        "step": 5,
+        "hash": "701250f34bb6c94d6c72354cd915fe8391c0147fe1497e3145c20781f7acd4a9"
+      }
+    ],
+    "unfrozen_reason": "name review: the exit of step add is asserted",
+    "change": "258-task-list-steps"
+  },
+  {
+    "file": "tests/scripts/test_task_cards.py",
+    "test_name": "tick_note_logs_the_label_as_written_on_the_card_not_as_typed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "81fac96ad72459cd46dcd6d6abeaf2369adba292d4af21041476e68e58646338",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-02",
+    "green_reason": {
+      "reason": "a survivor test: hand mutant W14 survived the first pass; the rerun (hand-mutation-rerun-result.json) kills it; the added box assertion passes on the green code",
+      "date": "2026-12-02"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: the box of A2 is asserted ticked",
+        "date": "2026-12-02",
+        "step": 6,
+        "hash": "81fac96ad72459cd46dcd6d6abeaf2369adba292d4af21041476e68e58646338"
+      }
+    ],
+    "unfrozen_reason": "name review: the box of A2 is asserted ticked",
+    "change": "258-task-list-steps"
   }
 ]

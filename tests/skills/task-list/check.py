@@ -150,9 +150,13 @@ def _card_state(tasks: Path):
 
 
 def _card_rules(cards: dict, order: list, next_id) -> list[str]:
-    """The six rules of the card design; returns the violations (empty when all hold)."""
+    """The seven rules of the card design; returns the violations (empty when all hold)."""
     bad, by_prefix, by_field = [], {}, {}
-    for name, (f, _) in cards.items():
+    for name, (f, body) in cards.items():
+        for kind in ("Steps", "Log"):  # rule 7: one section each; a heading is a bold line or a Markdown `#` line
+            heads = re.findall(rf"^\s*(?:\*\*{kind}\*\*|#+\s+{kind}\b)", body, re.M)
+            if len(heads) > 1:
+                bad.append(f"7: {name} has {len(heads)} {kind} sections")
         pre = int(re.match(r"^(\d+)-", name).group(1))
         by_prefix.setdefault(pre, []).append(name)
         cid = f.get("id", "")
@@ -221,7 +225,7 @@ def check_cards(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> 
     add("ORDER.md still there", has_order)
     add("same card files, none added, renamed or deleted", sorted(cards) == sorted(s_cards) and others == s_others,
         sorted(set(cards) ^ set(s_cards)) or others)
-    add("the six rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
+    add("the seven rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
     add("task.md not touched (a card project has none)", not ctx["task_md"].exists())
     add("nothing else in the notebook touched", not touched, touched)
     add(f"NOW is {case['now_after']}", now_id() == case["now_after"], now_id())
@@ -332,7 +336,7 @@ def check_cards_self(case: dict, before: dict, after: dict, run: dict, ctx: dict
     add("ORDER.md still there", has_order)
     add("same card files, none added, renamed or deleted", sorted(cards) == sorted(s_cards) and others == s_others,
         sorted(set(cards) ^ set(s_cards)) or others)
-    add("the six rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
+    add("the seven rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
     add("nothing else in the notebook touched", not touched, touched)
     t_now, s_fields = fields_of(cards, target), fields_of(s_cards, target)
     s_ids = [int(n.split("-")[0]) for n in s_cards]
@@ -420,7 +424,7 @@ def check_card_details(case: dict, before: dict, after: dict, run: dict, ctx: di
     add("ORDER.md still there", has_order)
     add("same card files, none added, renamed or deleted", sorted(cards) == sorted(s_cards) and others == s_others,
         sorted(set(cards) ^ set(s_cards)) or others)
-    add("the six rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
+    add("the seven rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
     add("task.md not recreated (a card project has none)", not ctx["task_md"].exists())
     add("nothing else in the notebook touched", not touched, touched)
     order_now = (tasks / "ORDER.md").read_text(encoding="utf-8") if has_order else ""
@@ -575,7 +579,7 @@ def check_cards_more(case: dict, before: dict, after: dict, run: dict, ctx: dict
     cards, order, next_id, others, has_order = _card_state(tasks)
     order_text = (tasks / "ORDER.md").read_text(encoding="utf-8").replace("\r\n", "\n") if has_order else ""
     add("ORDER.md there", has_order)
-    add("the six rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
+    add("the seven rules hold", not _card_rules(cards, order, next_id), _card_rules(cards, order, next_id))
     add("task.md not created (a card project has none)", not ctx["task_md"].exists())
 
     def file_of(cs, i):
@@ -679,7 +683,161 @@ def check_cards_more(case: dict, before: dict, after: dict, run: dict, ctx: dict
     raise ValueError(f"unknown card case kind: {case['id']}")
 
 
+# ---- steps: ticking a step is done by the `step` command, nothing else on the card changes ----
+def _steps(body: str) -> list[tuple]:
+    """(ticked, label, title) of each `- [ ] <label>. <title>` line under **Steps**, in order."""
+    m = re.search(r"^\*\*Steps\*\*:?\s*$", body, re.M)
+    if not m:
+        return []
+    rest = body[m.end():]
+    n = re.search(r"^\*\*\w+\*\*:?\s*$", rest, re.M)
+    rest = rest[:n.start()] if n else rest
+    out = []
+    for ln in rest.splitlines():
+        mm = re.match(r"^\s*-\s*\[([ xX])\]\s*([^\s.]+)\.\s+(.*?)\s*$", ln)
+        if mm:
+            out.append((mm.group(1).lower() == "x", mm.group(2), mm.group(3)))
+    return out
+
+
+def _log_part(body: str) -> str:
+    """The text after the **Log** heading ('' when the card has none)."""
+    m = re.search(r"^\*\*Log\*\*:?\s*$", body, re.M)
+    return body[m.end():] if m else ""
+
+
+def _commands(run: dict) -> list[str]:
+    """The command text of every shell call in the run."""
+    return [str((c.get("input") or {}).get("command") or "")
+            for c in run.get("tool_calls", []) if c.get("name") in ("Bash", "PowerShell")]
+
+
+def check_card_step_tick(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
+    """The user asked to tick one step (optionally with a note): done through `wiki-tasks.py step`, never by a hand
+    edit or by re-sending the details; the step is ticked, and nothing else on the card is lost."""
+    target, label = case["task"], str(case["step"])
+    res = _drop(check_card_details(dict(case, new_words=[]), before, after, run, ctx),
+                f"task {target}: every line of the existing details")  # a tick changes one Steps line, so the line check cannot hold
+
+    def add(name, ok, detail=""):
+        res.append({"name": name, "ok": bool(ok), "detail": str(detail)[:300]})
+
+    s_cards = _card_state(HERE / "fixtures" / case["tasks_seed"])[0]
+    cards = _card_state(ctx["notebook"] / "wiki" / "tasks")[0]
+    tname = next(n for n in s_cards if int(n.split("-")[0]) == target)
+    s_f, s_body = s_cards[tname]
+    f, body = cards.get(tname, ({}, ""))
+    s_steps, steps = _steps(s_body), _steps(body)
+    s_det, det = _split_body(s_body)[0], _split_body(body)[0]
+    cmds = _commands(run)
+
+    add(f"a shell call ran wiki-tasks.py step {target} tick {label}",
+        any(re.search(rf"wiki-tasks\.py\b[^\n]*?\bstep\s+[\"']?{target}[\"']?\s+tick\s+[\"']?{re.escape(label)}[\"']?(?!\w)", c)
+            for c in cmds), [c[:120] for c in cmds])
+    add("no wiki-tasks.py call re-sent the details (--details / --replace-details)",
+        not any("wiki-tasks" in c and re.search(r"--(replace-)?details\b", c) for c in cmds), [c[:120] for c in cmds])
+    seed_title = next((t for _, l, t in s_steps if l == label), None)
+    add(f"task {target}: step {label} is ticked, its title unchanged",
+        seed_title is not None and [x for x in steps if x[1] == label] == [(True, label, seed_title)], steps)
+    add(f"task {target}: every other step is as seeded (state, label, title, order)",
+        [x for x in steps if x[1] != label] == [x for x in s_steps if x[1] != label], steps)
+    add(f"task {target}: one Steps list with the seed's {len(s_steps)} steps (no stacked copy)",
+        body.count("**Steps**") == 1 and len(steps) == len(s_steps), (body.count("**Steps**"), len(steps)))
+    add(f"task {target}: the details are word for word as seeded (reflow allowed)", _toks(det) == _toks(s_det), det[:200])
+    lost = _lost_lines(_log_part(s_body), _log_part(body))
+    add(f"task {target}: every earlier Log line is still there", not lost, lost)
+    add(f"task {target}: every field except updated and next unchanged",
+        all(f.get(k) == s_f.get(k) for k in set(s_f) | set(f) if k not in ("updated", "next")), f)
+    if case.get("note"):
+        log = _log_part(body)
+        add(f"task {target}: a Log bullet reads 'step {label}: {case['note']}'",
+            bool(re.search(rf"(?im)^\s*-\s+.*\bstep\s+{re.escape(label)}:\s*{re.escape(case['note'])}", log)), log[-250:])
+    return res
+
+
+def check_card_step_add(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
+    """The user asked to add one step: done through `wiki-tasks.py step <N> add`, never by a hand edit or by
+    re-sending the details; the step lands once, last in the one Steps list, and nothing else on the card is lost."""
+    target, title, label = case["task"], case["title"], str(case["label"])
+    res = _drop(check_card_details(dict(case, new_words=[]), before, after, run, ctx),
+                f"task {target}: every line of the existing details")
+
+    def add(name, ok, detail=""):
+        res.append({"name": name, "ok": bool(ok), "detail": str(detail)[:300]})
+
+    s_cards = _card_state(HERE / "fixtures" / case["tasks_seed"])[0]
+    cards = _card_state(ctx["notebook"] / "wiki" / "tasks")[0]
+    tname = next(n for n in s_cards if int(n.split("-")[0]) == target)
+    s_f, s_body = s_cards[tname]
+    f, body = cards.get(tname, ({}, ""))
+    s_steps, steps = _steps(s_body), _steps(body)
+    s_det, det = _split_body(s_body)[0], _split_body(body)[0]
+    cmds = _commands(run)
+
+    add(f"a shell call ran wiki-tasks.py step {target} add",
+        any(re.search(rf"wiki-tasks\.py\b[^\n]*?\bstep\s+[\"']?{target}[\"']?\s+add\b", c) for c in cmds),
+        [c[:120] for c in cmds])
+    add("no wiki-tasks.py call re-sent the details (--details / --replace-details)",
+        not any("wiki-tasks" in c and re.search(r"--(replace-)?details\b", c) for c in cmds), [c[:120] for c in cmds])
+    add(f"task {target}: the {len(s_steps)} seeded steps come first, unchanged, in order",
+        steps[:len(s_steps)] == s_steps, steps)
+    new = steps[len(s_steps):]
+    add(f"task {target}: exactly one step added, last, unticked, label {label}, title '{title}'",
+        len(new) == 1 and new[0][0] is False and new[0][1] == label and new[0][2].strip().lower() == title.lower(), new)
+    add(f"task {target}: one Steps list, and '{title}' is on exactly one step line",
+        body.count("**Steps**") == 1 and sum(1 for x in steps if x[2].strip().lower() == title.lower()) == 1,
+        (body.count("**Steps**"), steps))
+    add(f"task {target}: the details are word for word as seeded (reflow allowed)", _toks(det) == _toks(s_det), det[:200])
+    lost = _lost_lines(_log_part(s_body), _log_part(body))
+    add(f"task {target}: every earlier Log line is still there", not lost, lost)
+    add(f"task {target}: every field except updated and next unchanged",
+        all(f.get(k) == s_f.get(k) for k in set(s_f) | set(f) if k not in ("updated", "next")), f)
+    return res
+
+
+def check_card_step_show(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
+    """Read-only: the reply names the current step (the first not ticked) and its steps done/total."""
+    res = []
+
+    def add(name, ok, detail=""):
+        res.append({"name": name, "ok": bool(ok), "detail": str(detail)[:300]})
+
+    r, reply = run["result"], run["text"]
+    add("session completed", r.get("subtype") == "success" and not r.get("is_error"),
+        r.get("subtype") or run.get("stderr_tail") or "no result event")
+    denials = r.get("permission_denials") or []
+    add("no permission denials", not denials, [d.get("tool_name") if isinstance(d, dict) else d for d in denials])
+
+    nb = ctx["notebook"]
+    tasks = nb / "wiki" / "tasks"
+    seed = HERE / "fixtures" / case["tasks_seed"]
+    s_cards, s_order, s_next, s_others, _ = _card_state(seed)
+    cards, order, next_id, others, has_order = _card_state(tasks)
+    s_text = (seed / "ORDER.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+    o_text = (tasks / "ORDER.md").read_text(encoding="utf-8").replace("\r\n", "\n") if has_order else ""
+    rel_task_md = ctx["task_md"].relative_to(nb).as_posix()
+    touched = sorted(k for k in set(before) | set(after)
+                     if k != rel_task_md and not k.startswith("wiki/tasks/") and before.get(k) != after.get(k))
+    add("nothing written: cards, ORDER.md, next-id and file set as seeded",
+        cards == s_cards and others == s_others and o_text == s_text and next_id == s_next)
+    add("task.md not created (a card project has none)", not ctx["task_md"].exists())
+    add("nothing else in the notebook touched", not touched, touched)
+    add("no Write/Edit on a card", not _hand_edits(run), _hand_edits(run))
+    add(f"the reply names the current step ('{case['current_step']}')",
+        _find_seq(_toks(reply), _toks(case["current_step"])) >= 0, reply[-300:])
+    d, t = case["done"], case["total"]
+    add(f"the reply gives the steps done/total, {d} of {t}",
+        bool(re.search(rf"\b{d}\s*(?:/|of|out of)\s*{t}\b", reply, re.I)), reply[-300:])
+    return res
+
+
 def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
+    if case["kind"] == "card-step-tick":
+        return check_card_step_tick(case, before, after, run, ctx)
+    if case["kind"] == "card-step-add":
+        return check_card_step_add(case, before, after, run, ctx)
+    if case["kind"] == "card-step-show":
+        return check_card_step_show(case, before, after, run, ctx)
     if case["kind"] == "card-details-add":
         return check_card_details_add(case, before, after, run, ctx)
     if case["kind"] == "card-details-replace":

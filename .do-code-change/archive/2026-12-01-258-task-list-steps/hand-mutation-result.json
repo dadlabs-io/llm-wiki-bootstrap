@@ -1,0 +1,498 @@
+[
+ {
+  "id": "M0",
+  "file": "scripts/_task_cards.py",
+  "change": "if s.startswith(f\"**{name}**\"):  ->  if s == f\"**{name}**\":",
+  "killed_by": "task_cards",
+  "last_line": "229/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M1",
+  "file": "scripts/_task_cards.py",
+  "change": "return m.group(1) if m else None  ->  return None",
+  "killed_by": "task_cards",
+  "last_line": "240/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M2",
+  "file": "scripts/_task_cards.py",
+  "change": "r\"#+\\s+(Steps|Log)\\b\"  ->  r\"#+\\s+(Steps|Log)\"",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M3",
+  "file": "scripts/_task_cards.py",
+  "change": "r\"#+\\s+(Steps|Log)\\b\"  ->  r\"#\\s+(Steps|Log)\\b\"",
+  "killed_by": "task_cards",
+  "last_line": "240/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M4",
+  "file": "scripts/_task_cards.py",
+  "change": "s = line.strip()  ->  s = line",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M5",
+  "file": "scripts/_task_cards.py",
+  "change": "if heading_of(ln)), len(lines))\n        return lines[:cut]  ->  if ln.strip() in (\"**Steps**\", \"**Log**\")), len(lines))\n        return lines[:cut]",
+  "killed_by": "task_cards",
+  "last_line": "258/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M6",
+  "file": "scripts/_task_cards.py",
+  "change": "if heads.count(kind) > 1]  ->  if heads.count(kind) > 2]",
+  "killed_by": "task_cards",
+  "last_line": "243/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M7",
+  "file": "scripts/_task_cards.py",
+  "change": "if heads.count(kind) > 1]  ->  if heads.count(kind) >= 1]",
+  "killed_by": "task_cards",
+  "last_line": "170/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M8",
+  "file": "scripts/_task_cards.py",
+  "change": "for kind in (\"Steps\", \"Log\") if heads.count  ->  for kind in (\"Log\",) if heads.count",
+  "killed_by": "task_cards",
+  "last_line": "246/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M9",
+  "file": "scripts/_task_cards.py",
+  "change": "for kind in (\"Steps\", \"Log\") if heads.count  ->  for kind in (\"Steps\",) if heads.count",
+  "killed_by": "task_cards",
+  "last_line": "255/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M10",
+  "file": "scripts/_task_cards.py",
+  "change": "if m and len(BOX_RE.findall(lines[i])) == 1:  ->  if m:",
+  "killed_by": "task_cards",
+  "last_line": "257/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M11",
+  "file": "scripts/_task_cards.py",
+  "change": "if heading_of(lines[i])), len(lines))\n        out = []  ->  if False), len(lines))\n        out = []",
+  "killed_by": "task_cards",
+  "last_line": "258/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M12",
+  "file": "scripts/_task_cards.py",
+  "change": "m.group(1) in \"xX\"  ->  m.group(1) == \"x\"",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M13",
+  "file": "scripts/_task_cards.py",
+  "change": "return word if any(ch.isdigit() for ch in word) else \"\"  ->  return word",
+  "killed_by": "task_cards",
+  "last_line": "258/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M14",
+  "file": "scripts/_task_cards.py",
+  "change": "words[0].rstrip(\".:)\")  ->  words[0].rstrip(\".\")",
+  "killed_by": "task_cards",
+  "last_line": "256/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M15",
+  "file": "scripts/_task_cards.py",
+  "change": "str(max(int(m.group(2)) for m in found) + 1)  ->  str(len(found) + 1)",
+  "killed_by": "task_cards",
+  "last_line": "257/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M16",
+  "file": "scripts/_task_cards.py",
+  "change": "found[-1].group(1) + str(max(int(m.group(2)) for m in found) + 1)  ->  found[0].group(1) + str(max(int(m.group(2)) for m in found) + 1)",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M17",
+  "file": "scripts/_task_cards.py",
+  "change": "max(int(m.group(2)) for m in found)  ->  int(found[-1].group(2))",
+  "killed_by": "task_cards",
+  "last_line": "258/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M18",
+  "file": "scripts/_task_cards.py",
+  "change": "at = boxes[-1] + 1  ->  at = start + 2",
+  "killed_by": "task_cards",
+  "last_line": "253/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M19",
+  "file": "scripts/_task_cards.py",
+  "change": "len(lines[at]) - len(lines[at].lstrip()) > indent:  ->  len(lines[at]) - len(lines[at].lstrip()) > 999:",
+  "killed_by": "task_cards",
+  "last_line": "258/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M20",
+  "file": "scripts/_task_cards.py",
+  "change": "if not (start + 1 < end and not lines[start + 1].strip()):  ->  if False:",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M21",
+  "file": "scripts/_task_cards.py",
+  "change": "elif label.lower() in (h.lower() for h in have):  ->  elif label in have:",
+  "killed_by": "task_cards",
+  "last_line": "257/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M22",
+  "file": "scripts/_task_cards.py",
+  "change": "elif not any(ch.isdigit() for ch in label) or any(ch.isspace() for ch in label):  ->  elif any(ch.isspace() for ch in label):",
+  "killed_by": "task_cards",
+  "last_line": "258/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M23",
+  "file": "scripts/_task_cards.py",
+  "change": "elif not any(ch.isdigit() for ch in label) or any(ch.isspace() for ch in label):  ->  elif not any(ch.isdigit() for ch in label):",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M24",
+  "file": "scripts/_task_cards.py",
+  "change": "if not title or \"\\n\" in title:  ->  if not title:",
+  "killed_by": "task_cards",
+  "last_line": "255/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M25",
+  "file": "scripts/_task_cards.py",
+  "change": "s.label.lower() == label.strip().lower()  ->  s.label == label.strip()",
+  "killed_by": "task_cards",
+  "last_line": "245/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M26",
+  "file": "scripts/_task_cards.py",
+  "change": "if len(hits) > 1:  ->  if False:",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M27",
+  "file": "scripts/_task_cards.py",
+  "change": "BOX_RE.sub(\"[x]\" if done else \"[ ]\", lines[step.idx], count=1)  ->  BOX_RE.sub(\"[x]\" if done else \"[ ]\", lines[step.idx])",
+  "killed_by": null,
+  "last_line": "261/261 passed",
+  "killed": false
+ },
+ {
+  "id": "M28",
+  "file": "scripts/_task_cards.py",
+  "change": "if step.done == done:  ->  if False:",
+  "killed_by": "task_cards",
+  "last_line": "258/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M29",
+  "file": "scripts/_task_cards.py",
+  "change": "if heading_of(ln) == \"Log\"), None)  ->  if ln.strip() == \"**Log**\"), None)",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M30",
+  "file": "scripts/_task_cards.py",
+  "change": "> STEP_LIMIT]  ->  >= STEP_LIMIT]",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M31",
+  "file": "scripts/_task_cards.py",
+  "change": "c.get(\"list\") in (\"current\", \"backlog\")  ->  c.get(\"list\") in (\"current\", \"backlog\", \"done\")",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M32",
+  "file": "scripts/_task_cards.py",
+  "change": "c.get(\"list\") in (\"current\", \"backlog\")  ->  c.get(\"list\") in (\"current\",)",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M33",
+  "file": "scripts/_task_cards.py",
+  "change": "errs.append(f\"rule 1: {self.order_path} does not exist\")\n        return errs  ->  errs.append(f\"rule 1: {self.order_path} does not exist\")\n        errs += self.size_warnings()\n        return errs",
+  "killed_by": "task_cards",
+  "last_line": "252/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M34",
+  "file": "scripts/_task_cards.py",
+  "change": "for k, s in enumerate(steps, 1):  ->  for k, s in enumerate(steps):",
+  "killed_by": "task_cards",
+  "last_line": "254/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M35",
+  "file": "scripts/_task_cards.py",
+  "change": "return f\" - step {k} of {len(steps)}: {text}\"  ->  return f\" - step {k} of {len(steps)}: {s.text}\"",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M36",
+  "file": "scripts/_task_cards.py",
+  "change": "text = s.text if len(s.text) <= 80 else s.text[:77] + \"...\"  ->  text = s.text if len(s.text) < 80 else s.text[:77] + \"...\"",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M37",
+  "file": "scripts/_task_cards.py",
+  "change": "s.text[:77] + \"...\"  ->  s.text[:78] + \"...\"",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M38",
+  "file": "scripts/_task_cards.py",
+  "change": "return f\" - all {len(steps)} steps ticked\"  ->  return \"\"",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M39",
+  "file": "scripts/_task_cards.py",
+  "change": "return f\"{sum(s.done for s in steps)}/{len(steps)}\" if steps else \"\"  ->  return f\"{sum(s.done for s in steps)}/{len(steps)}\"",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M40",
+  "file": "scripts/_task_cards.py",
+  "change": "return f\"{sum(s.done for s in steps)}/{len(steps)}\" if steps else \"\"  ->  return f\"{len(steps)}/{len(steps)}\" if steps else \"\"",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M41",
+  "file": "scripts/_task_cards.py",
+  "change": "return f\" - step {k} of {len(steps)}: {text}\"  ->  return f\" - step {k + 1} of {len(steps)}: {text}\"",
+  "killed_by": "task_cards",
+  "last_line": "254/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M42",
+  "file": "scripts/_task_cards.py",
+  "change": "[\"**Steps**\", \"\", line]\n                                  + ([\"\"] + rest if rest else [])  ->  [\"**Steps**\", \"\", line]\n                                  + (rest if rest else [])",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "M43",
+  "file": "scripts/_task_cards.py",
+  "change": "self.body = \"\\n\".join(details + ([\"\"] if details else [])  ->  self.body = \"\\n\".join(details",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W0",
+  "file": "scripts/wiki-tasks.py",
+  "change": "if not changed:  ->  if False:",
+  "killed_by": "task_cards",
+  "last_line": "258/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W1",
+  "file": "scripts/wiki-tasks.py",
+  "change": "if args.note is not None:\n            raise UserError(f\"that step is already  ->  if False:\n            raise UserError(f\"that step is already",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W2",
+  "file": "scripts/wiki-tasks.py",
+  "change": "for given in (text, extra):  ->  for given in (extra,):",
+  "killed_by": "task_cards",
+  "last_line": "231/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W3",
+  "file": "scripts/wiki-tasks.py",
+  "change": "for given in (text, extra):  ->  for given in (text,):",
+  "killed_by": "task_cards",
+  "last_line": "252/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W4",
+  "file": "scripts/wiki-tasks.py",
+  "change": "kind = tc.heading_of(ln)  ->  kind = None if getattr(args, \"cmd\", None) == \"done\" else tc.heading_of(ln)",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W5",
+  "file": "scripts/wiki-tasks.py",
+  "change": "if getattr(args, \"cmd\", None) == \"add\":  # the card does not exist yet  ->  if False:  # the card does not exist yet",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W6",
+  "file": "scripts/wiki-tasks.py",
+  "change": "shown = shown if len(shown) <= 80 else shown[:77] + \"...\"  ->  shown = shown if len(shown) < 80 else shown[:77] + \"...\"",
+  "killed_by": null,
+  "last_line": "261/261 passed",
+  "killed": false
+ },
+ {
+  "id": "W7",
+  "file": "scripts/wiki-tasks.py",
+  "change": "if len(c.steps()) > tc.STEP_LIMIT:  ->  if len(c.steps()) >= tc.STEP_LIMIT:",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W8",
+  "file": "scripts/wiki-tasks.py",
+  "change": "print(warning)  ->  pass",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W9",
+  "file": "scripts/wiki-tasks.py",
+  "change": "for kind, _ in c.duplicate_sections():  ->  for kind, _ in []:",
+  "killed_by": "task_cards",
+  "last_line": "253/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W10",
+  "file": "scripts/wiki-tasks.py",
+  "change": "if args.label is not None and args.action != \"add\":  ->  if False:",
+  "killed_by": "task_cards",
+  "last_line": "257/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W11",
+  "file": "scripts/wiki-tasks.py",
+  "change": "if args.note is not None and args.action != \"tick\":  ->  if False:",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W12",
+  "file": "scripts/wiki-tasks.py",
+  "change": "if args.note is not None and not args.note.strip():  ->  if False:",
+  "killed_by": "task_cards",
+  "last_line": "260/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W13",
+  "file": "scripts/wiki-tasks.py",
+  "change": "{' '.join(args.note.split())}\")\n    stack.touch  ->  {args.note}\")\n    stack.touch",
+  "killed_by": "task_cards",
+  "last_line": "258/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W14",
+  "file": "scripts/wiki-tasks.py",
+  "change": "label = tc.label_of(tc.STEP_RE.match(line).group(2))  ->  label = args.arg",
+  "killed_by": null,
+  "last_line": "261/261 passed",
+  "killed": false
+ },
+ {
+  "id": "W15",
+  "file": "scripts/wiki-tasks.py",
+  "change": "done = args.action == \"tick\"  ->  done = args.action != \"tick\"",
+  "killed_by": "task_cards",
+  "last_line": "229/261 passed",
+  "killed": true
+ },
+ {
+  "id": "W16",
+  "file": "scripts/wiki-tasks.py",
+  "change": "print(f\"warning: #{c.id} now has {len(c.steps())} steps; {tc.SPLIT_ADVICE}\")  ->  print(f\"warning: #{c.id} now has {len(c.steps())} steps\")",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ },
+ {
+  "id": "L0",
+  "file": "scripts/wiki-lint-mechanical.py",
+  "change": "_None \u2014 the seven task rules hold._  ->  _None \u2014 the six task rules hold._",
+  "killed_by": "task_cards",
+  "last_line": "259/261 passed",
+  "killed": true
+ }
+]

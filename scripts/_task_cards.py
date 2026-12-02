@@ -19,7 +19,7 @@ A project has a list when its wiki has `tasks/ORDER.md` (detection, never a sett
 NOW is the first card in ORDER.md whose status is not done. A card is never deleted, so a
 number is never reused: `list: done` is the user's word that it is finished with.
 
-The six rules (`check`; every write is refused if it adds a breach, a hand edit is caught by
+The seven rules (`check`; every write is refused if it adds a breach, a hand edit is caught by
 `check`):
   1. every `list: current` card is in ORDER.md exactly once, and no other card is
   2. every id in ORDER.md has a card
@@ -27,6 +27,7 @@ The six rules (`check`; every write is refused if it adds a breach, a hand edit 
   4. the required fields are present, and list and status use their fixed words
   5. `waiting_on` is filled exactly when status is waiting
   6. next-id is above every card's id
+  7. no card has two **Steps** or two **Log** sections
 """
 
 from __future__ import annotations
@@ -34,6 +35,7 @@ from __future__ import annotations
 import datetime as _dt
 import re
 from pathlib import Path
+from typing import NamedTuple
 
 import yaml
 
@@ -50,11 +52,60 @@ BACKLOG = "Backlog"
 NEXT_ID_RE = re.compile(r"<!--\s*next-id:\s*(\d+)\s*-->")
 ORDER_LINE_RE = re.compile(r"^\s*-\s+(\d+)\b")
 CARD_ID_RE = re.compile(r"^(\d+)-")
-SECTION_MARKS = ("**Steps**", "**Log**")
+MARKDOWN_HEADING_RE = re.compile(r"#+\s+(Steps|Log)\b")
+STEP_RE = re.compile(r"^\s*[-*]\s+\[([ xX])\]\s*(.*)$")
+BOX_RE = re.compile(r"\[[ xX]\]")
+LABEL_RE = re.compile(r"^([A-Za-z]*)(\d+)")
+STEP_LIMIT = 10
+SPLIT_ADVICE = "a task is a small piece with about 8-10 steps: split it into smaller cards"
 
 
 class UserError(Exception):
     pass
+
+
+def heading_of(line: str) -> str | None:
+    """`Steps` or `Log` when the line heads that section, else None: the bold form by its start (`**Steps**`,
+    `**Steps** (plan: x)`), or a Markdown heading of any level (`## Steps`)."""
+    s = line.strip()
+    for name in ("Steps", "Log"):
+        if s.startswith(f"**{name}**"):
+            return name
+    m = MARKDOWN_HEADING_RE.match(s)
+    return m.group(1) if m else None
+
+
+def _steps_span(lines: list[str]) -> tuple[int, int] | None:
+    """The first Steps heading's line index and the index of the next Steps or Log heading (else the end)."""
+    start = next((i for i, ln in enumerate(lines) if heading_of(ln) == "Steps"), None)
+    if start is None:
+        return None
+    return start, next((i for i in range(start + 1, len(lines)) if heading_of(lines[i])), len(lines))
+
+
+def clip(text: str, width: int = 80) -> str:
+    """The text cut to `width` characters, the last three being `...` when it was cut."""
+    return text if len(text) <= width else text[:width - 3] + "..."
+
+
+class Step(NamedTuple):
+    idx: int  # the line's index in the card's `body.split("\n")`
+    label: str
+    done: bool
+    text: str
+
+
+def label_of(text: str) -> str:
+    """A step's label: its first word without a trailing `.`, `:` or `)`, kept only when it holds a digit."""
+    words = text.split()
+    word = words[0].rstrip(".:)") if words else ""
+    return word if any(ch.isdigit() for ch in word) else ""
+
+
+def next_label(labels: list[str]) -> str:
+    """The label for a new step: the last labelled step's letter prefix and the highest number plus one, else `1`."""
+    found = [m for m in (LABEL_RE.match(x) for x in labels) if m]
+    return "1" if not found else found[-1].group(1) + str(max(int(m.group(2)) for m in found) + 1)
 
 
 def tasks_dir_of(wiki: Path) -> Path:
@@ -148,8 +199,83 @@ class Card:
     # --- the body: details first, then the **Steps** / **Log** sections, kept as written
     def _split(self) -> tuple[list[str], list[str]]:
         lines = self.body.split("\n") if self.body else []
-        cut = next((i for i, ln in enumerate(lines) if ln.strip() in SECTION_MARKS), len(lines))
+        cut = next((i for i, ln in enumerate(lines) if heading_of(ln)), len(lines))
         return lines[:cut], lines[cut:]
+
+    def duplicate_sections(self) -> list[tuple[str, int]]:
+        """The sections (`Steps`, `Log`) the body heads more than once, with how many times: rule 7."""
+        heads = [heading_of(ln) for ln in self.body.split("\n")]
+        return [(kind, heads.count(kind)) for kind in ("Steps", "Log") if heads.count(kind) > 1]
+
+    def steps(self) -> list[Step]:
+        """The steps: single-box lines of the first Steps section (to the next Steps or Log heading, else the end).
+        A line holding two or more boxes is a phase line and is skipped."""
+        lines = self.body.split("\n")
+        span = _steps_span(lines)
+        if span is None:
+            return []
+        start, end = span
+        out = []
+        for i in range(start + 1, end):
+            m = STEP_RE.match(lines[i])
+            if m and len(BOX_RE.findall(lines[i])) == 1:
+                out.append(Step(i, label_of(m.group(2)), m.group(1) in "xX", m.group(2)))
+        return out
+
+    def add_step(self, title: str, label: str | None) -> str:
+        """Write `- [ ] <label>. <title>` into the Steps section (made when the card has none); returns the line."""
+        title = title.strip()
+        if not title or "\n" in title:
+            raise UserError("the step's title must be one non-empty line")
+        have = [s.label for s in self.steps() if s.label]
+        if label is None:
+            label = next_label(have)
+        elif not any(ch.isdigit() for ch in label) or any(ch.isspace() for ch in label):
+            raise UserError(f"the label {label!r} must hold a digit and no white space")
+        elif label.lower() in (h.lower() for h in have):
+            raise UserError(f"a step labelled {label!r} is already on the card; labels there: {', '.join(have)}")
+        line = f"- [ ] {label}. {title}"
+        lines = self.body.split("\n") if self.body else []
+        span = _steps_span(lines)
+        if span is None:
+            details, rest = self._split()
+            while details and not details[-1].strip():
+                details.pop()
+            self.body = "\n".join(details + ([""] if details else []) + ["**Steps**", "", line]
+                                  + ([""] + rest if rest else [])).strip("\n")
+            return line
+        start, end = span
+        boxes = [i for i in range(start + 1, end) if STEP_RE.match(lines[i])]
+        if boxes:
+            indent = len(lines[boxes[-1]]) - len(lines[boxes[-1]].lstrip())
+            at = boxes[-1] + 1
+            while at < end and lines[at].strip() and len(lines[at]) - len(lines[at].lstrip()) > indent:
+                at += 1
+        else:
+            if not (start + 1 < end and not lines[start + 1].strip()):
+                lines.insert(start + 1, "")
+            at = start + 2
+        lines.insert(at, line)
+        self.body = "\n".join(lines)
+        return line
+
+    def set_step(self, label: str, done: bool) -> tuple[str, bool]:
+        """Set the box of the one step labelled `label` (any case); returns its line and whether it changed."""
+        steps = self.steps()
+        labels = ", ".join(s.label for s in steps if s.label) or "none"
+        lines = self.body.split("\n")
+        hits = [s for s in steps if s.label and s.label.lower() == label.strip().lower()]
+        if not hits:
+            raise UserError(f"no step labelled {label!r} on the card; its labels: {labels}")
+        if len(hits) > 1:
+            raise UserError(f"{label!r} is on {len(hits)} lines, so none is changed: "
+                            + "; ".join(lines[s.idx].strip() for s in hits))
+        step = hits[0]
+        if step.done == done:
+            return lines[step.idx], False
+        lines[step.idx] = BOX_RE.sub("[x]" if done else "[ ]", lines[step.idx], count=1)
+        self.body = "\n".join(lines)
+        return lines[step.idx], True
 
     def details_lines(self) -> list[str]:
         """The body's details: everything above **Steps** / **Log**."""
@@ -163,7 +289,7 @@ class Card:
     def add_log(self, line: str) -> None:
         lines = self.body.split("\n") if self.body else []
         entry = f"- {line}"
-        i = next((k for k, ln in enumerate(lines) if ln.strip() == "**Log**"), None)
+        i = next((k for k, ln in enumerate(lines) if heading_of(ln) == "Log"), None)
         if i is None:
             self.body = "\n".join(lines + ([""] if lines else []) + ["**Log**", "", entry]).strip("\n")
             return
@@ -231,7 +357,7 @@ class Stack:
         cards = self.by_id()
         return [cards[n] for n in self.order if n in cards and cards[n].get("status") == "done"]
 
-    # --- the six rules
+    # --- the seven rules
     def check(self) -> list[str]:
         errs: list[str] = []
         seen: dict[int, Path] = {}
@@ -263,6 +389,8 @@ class Stack:
                 errs.append(f"rule 5: {name}: status is waiting but `waiting_on` is empty")
             if filled and not waiting:
                 errs.append(f"rule 5: {name}: `waiting_on` is filled but status is {c.fields.get('status')!r}")
+            for kind, k in c.duplicate_sections():
+                errs.append(f"rule 7: {name}: {k} **{kind}** sections (one is allowed; merge them by hand)")
         cards = self.by_id()
         counts: dict[int, int] = {}
         for n in self.order:
@@ -284,6 +412,12 @@ class Stack:
             errs.append(f"rule 1: {self.order_path} does not exist")
         return errs
 
+    def size_warnings(self) -> list[str]:
+        """One line per current or backlog card over STEP_LIMIT steps. Never in `check()`: a size is no breach."""
+        return [f"warning: {c.path.name}: {len(c.steps())} steps (more than {STEP_LIMIT}): {SPLIT_ADVICE}"
+                for c in self.cards
+                if c.get("list") in ("current", "backlog") and len(c.steps()) > STEP_LIMIT]
+
     # --- writing
     def order_text(self) -> str:
         cards = self.by_id()
@@ -299,7 +433,7 @@ class Stack:
             self.dirty.add(c.id)
 
     def save(self, before: list[str]) -> None:
-        """Write the touched cards and ORDER.md, refusing a state that adds a breach of the six rules."""
+        """Write the touched cards and ORDER.md, refusing a state that adds a breach of the seven rules."""
         new = [e for e in self.check() if e not in before]
         if new:
             raise UserError("refused: the change would break the task rules:\n  " + "\n  ".join(new))
@@ -353,6 +487,22 @@ def _next_cell(c: Card) -> str:
     return str(c.get("next"))
 
 
+def _steps_cell(c: Card) -> str:
+    steps = c.steps()
+    return f"{sum(s.done for s in steps)}/{len(steps)}" if steps else ""
+
+
+def _now_step(c: Card) -> str:
+    """The NOW line's tail: the first open step by its position, or that all are ticked, or nothing with no steps."""
+    steps = c.steps()
+    if not steps:
+        return ""
+    for k, s in enumerate(steps, 1):
+        if not s.done:
+            return f" - step {k} of {len(steps)}: {clip(s.text)}"
+    return f" - all {len(steps)} steps ticked"
+
+
 def render(stack: Stack, tag: str | None = None) -> list[str]:
     def keep(c: Card) -> bool:
         return tag is None or tag.lower() in [str(t).lower() for t in (c.get("tags") or [])]
@@ -362,21 +512,22 @@ def render(stack: Stack, tag: str | None = None) -> list[str]:
     now = stack.now()
     for c in stack.done_above_now():
         out.append(f"Done, waiting for the user's word to remove: #{c.id} {c.get('title')}")
-    out.append(f"NOW: #{now.id} {now.get('title')} ({now.get('status')}, owner {now.get('owner')})"
+    out.append(f"NOW: #{now.id} {now.get('title')} ({now.get('status')}, owner {now.get('owner')}){_now_step(now)}"
                if now else "NOW: nothing open in ORDER.md (ask the user what to work on)")
-    out += ["", "### Order", "", "| # | Task | Owner | Status | P | Next / waiting on |", "|---|---|---|---|---|---|"]
+    out += ["", "### Order", "", "| # | Task | Owner | Status | Steps | P | Next / waiting on |",
+            "|---|---|---|---|---|---|---|"]
     for n in stack.order:
         c = cards.get(n)
         if c is None or not keep(c):
             continue
         out.append(f"| {n} | {_cell(c.get('title'))} | {_cell(c.get('owner'))} | {c.get('status')} | "
-                   f"{_cell(c.get('priority'))} | {_cell(_next_cell(c))} |")
+                   f"{_steps_cell(c)} | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |")
     # each owner's cards doing, ready, then waiting: the backlog has no ORDER.md, so `order` cannot place them
     rank = {"doing": 0, "ready": 1, "waiting": 2}
     backlog = sorted((c for c in stack.cards if c.get("list") == "backlog" and c.id is not None and keep(c)),
                      key=lambda c: (str(c.get("owner")).lower(), rank.get(c.get("status"), 3), c.id))
-    out += ["", f"### {BACKLOG}", "", "| # | Task | Owner | Status | P | Next / waiting on |",
-            "|---|---|---|---|---|---|"]
+    out += ["", f"### {BACKLOG}", "", "| # | Task | Owner | Status | Steps | P | Next / waiting on |",
+            "|---|---|---|---|---|---|---|"]
     out += [f"| {c.id} | {_cell(c.get('title'))} | {_cell(c.get('owner'))} | {c.get('status')} | "
-            f"{_cell(c.get('priority'))} | {_cell(_next_cell(c))} |" for c in backlog]
+            f"{_steps_cell(c)} | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |" for c in backlog]
     return out

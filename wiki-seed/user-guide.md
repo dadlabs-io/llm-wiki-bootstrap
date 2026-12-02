@@ -30,7 +30,7 @@ It is plain Markdown under git. Every entry carries the same frontmatter (tier, 
 | `/wiki-cycle` | The research cycle: gather, triage, ingest, check, lint, report. `--full` adds the deeper passes. |
 | `/wiki-search "<query>"` | Hybrid search (keyword + meaning + reranking) across the wiki. |
 | `/wrap-up` | End of a session: the journal, the resume files, and the session's durable entries, staged and offered for promotion; any skill suggestions in the box are put to you. |
-| `/task-list` | The project's task list: one card per task, worked in a set order (NOW is the first not done), and a Backlog for tasks set aside (each keeps its owner); a card holds the task's details, steps and a dated log, shown on request ("details on 25"); plain speech works too ("add a task …", "mark 3 done", "put 5 first", "move 5 to the backlog"). |
+| `/task-list` | The project's task list: one card per task, worked in a set order (NOW is the first not done), and a Backlog for tasks set aside (each keeps its owner); a card holds the task's details, steps and a dated log, shown on request ("details on 25"), with each card's steps done/total in the list; "tick step A2 on 12" and "add a step to 12: …" change the steps; plain speech works too ("add a task …", "mark 3 done", "put 5 first", "move 5 to the backlog"). |
 | `/wiki-promote` | Review staged entries and move the ones you approve into `wiki/`. |
 | `/wiki-verify` | Mark an entry verified. Entries never certify themselves. |
 | `/wiki-rollback` | Walk an entry back to its last verified version. |
