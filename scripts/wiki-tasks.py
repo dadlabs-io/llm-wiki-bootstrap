@@ -278,7 +278,8 @@ def run_command(args, stack: "tc.Stack") -> int:
         stack.next_id = max(stack.next_id, 1)
     if args.cmd == "show":
         if args.n is not None:
-            print(stack.find(args.n).path.read_text(encoding="utf-8").rstrip())
+            c = stack.find(args.n)
+            print("\n".join([c.path.read_text(encoding="utf-8").rstrip(), *tc.part_lines(stack, c)]))
         elif args.waiting is not None:
             print("\n".join(render_waiting(stack, args.waiting.strip())))
         else:

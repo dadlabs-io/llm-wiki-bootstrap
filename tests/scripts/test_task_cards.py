@@ -1002,8 +1002,8 @@ def show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_p
                           5: ("**Steps**\n- [x] A1. one\n- [ ] A2. two", {"list": "backlog"}),
                           6: ("no steps here", {"list": "backlog"})})
     p = run(tasks, "show")
-    head = "| # | Task | Owner | Status | Steps | P | Next / waiting on |"
-    sep = "|---|---|---|---|---|---|---|"
+    head = "| # | Task | Owner | Status | Steps | Parts | P | Next / waiting on |"
+    sep = "|---|---|---|---|---|---|---|---|"
     check(f"{name}: both tables carry the Steps column after Status",
           p.returncode == 0 and p.stdout.count(head) == 2 and p.stdout.count(sep) == 2, (p.returncode, p.stdout, p.stderr))
     rows = {int(cs[0]): cs for ln in p.stdout.splitlines() if ln.startswith("| ") and (cs := cells(ln))[0].isdigit()}
@@ -1011,7 +1011,7 @@ def show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_p
     check(f"{name}: done/total per card, empty with no steps, the phase line not counted",
           got == {1: "2/4", 2: "7/7", 3: "", 4: "5/19", 5: "1/2", 6: ""}, got)
     check(f"{name}: the cells around Steps are where they were",
-          rows[1] == ["1", "Card 1", "main", "ready", "2/4", "", ""], rows[1])
+          rows[1] == ["1", "Card 1", "main", "ready", "2/4", "", "", ""], rows[1])
 
 
 def show_names_the_first_open_step_on_the_now_line_or_says_all_ticked_or_adds_nothing(td: Path):
@@ -1046,7 +1046,7 @@ def a_markdown_steps_card_shows_its_list_counted_with_the_added_step(td: Path):
     check(f"{name}: the step is added", p.returncode == 0, (p.returncode, p.stderr))
     p = run(tasks, "show")
     row = next((cells(ln) for ln in p.stdout.splitlines() if ln.startswith("| 1 |")), [])
-    check(f"{name}: show counts n/5", len(row) == 7 and row[4] == "2/5", (row, p.stdout))
+    check(f"{name}: show counts n/5", len(row) == 8 and row[4] == "2/5", (row, p.stdout))
     check(f"{name}: and names step 3 as the current one", "NOW: #1 Card 1 (ready, owner main) - step 3 of 5: 3. c" in p.stdout,
           p.stdout)
     p = run(tasks, "set", "1", "--details", "Fresh intro", "--replace-details")
@@ -1569,6 +1569,278 @@ def parent_of_names_the_bigger_card_only_for_an_effective_link(td: Path):
           "True and a blank bigger card", got == want, got)
 
 
+# --- step 3: the Parts column
+def parts_cells(stdout: str) -> dict:
+    """{card number: its row's cells} over both tables of `show`."""
+    return {int(cs[0]): cs for ln in stdout.splitlines() if ln.startswith("| ") and (cs := cells(ln))[0].isdigit()}
+
+
+def show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part(td: Path):
+    name = "show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part"
+    tasks = linked_stack(td, {3: {"title": "Deploy"}, 5: {"part_line": "part_of: 3", "status": "done"},
+                              6: {"part_line": "part_of: 3"}, 7: {"part_line": "part_of: 3", "list_": "backlog"},
+                              12: {"title": "Other work"}})
+    p = run(tasks, "show")
+    head = "| # | Task | Owner | Status | Steps | Parts | P | Next / waiting on |"
+    sep = "|---|---|---|---|---|---|---|---|"
+    check(f"{name}: both tables carry `Parts` after `Steps` with eight separator cells",
+          p.returncode == 0 and p.stdout.count(head) == 2 and p.stdout.count(sep) == 2, (p.returncode, p.stdout, p.stderr))
+    rows = parts_cells(p.stdout)
+    got = {n: rows[n][5] for n in rows}
+    check(f"{name}: 1/3 on the bigger card, `of #3` on each part (the backlog one too), empty on an unlinked card",
+          got == {3: "1/3", 5: "of #3", 6: "of #3", 7: "of #3", 12: ""}, got)
+    check(f"{name}: the cells around Parts are where they were",
+          rows[6] == ["6", "Card 6", "main", "ready", "", "of #3", "", ""], rows[6])
+
+
+def a_part_counts_as_done_by_its_status_or_its_list_in_any_list(td: Path):
+    name = "a_part_counts_as_done_by_its_status_or_its_list_in_any_list"
+    tasks = linked_stack(td, {3: {"title": "Deploy"}, 4: {"part_line": "part_of: 3", "status": "done"},
+                              5: {"part_line": "part_of: 3", "list_": "done"},
+                              6: {"part_line": "part_of: 3", "list_": "backlog", "status": "done"},
+                              7: {"part_line": "part_of: 3", "list_": "backlog"}, 8: {"part_line": "part_of: 3"}})
+    p = run(tasks, "show")
+    rows = parts_cells(p.stdout)
+    check(f"{name}: status done, list done and a done backlog card count, two open ones do not: 3/5",
+          p.returncode == 0 and rows[3][5] == "3/5", (p.returncode, rows.get(3), p.stderr))
+
+
+def show_tag_filters_the_rows_but_never_the_parts_counts(td: Path):
+    name = "show_tag_filters_the_rows_but_never_the_parts_counts"
+    tasks = linked_stack(td, {3: {"title": "Deploy"}, 5: {"part_line": "part_of: 3"}, 6: {"part_line": "part_of: 3"}})
+    for args in (("3", "--tags", "pilot"), ("5", "--tags", "pilot"), ("5", "--status", "done")):
+        run(tasks, "set", *args)
+    p = run(tasks, "show", "--tag", "pilot")
+    rows = parts_cells(p.stdout)
+    check(f"{name}: only the tagged rows show, the bigger card still counts the untagged part: 1/2 and `of #3`",
+          p.returncode == 0 and sorted(rows) == [3, 5] and rows[3][5] == "1/2" and rows[5][5] == "of #3",
+          (p.returncode, p.stdout, p.stderr))
+
+
+def a_dangling_blank_or_flagged_link_leaves_the_parts_cell_empty_the_valid_middle_card_keeps_its_link(td: Path):
+    name = "a_dangling_blank_or_flagged_link_leaves_the_parts_cell_empty_the_valid_middle_card_keeps_its_link"
+    tasks = linked_stack(td, {2: {"title": "Top"}, 3: {"part_line": "part_of: 2"}, 5: {"part_line": "part_of: 3"},
+                              6: {"part_line": "part_of: 99"}, 7: {"part_line": "part_of:"}})
+    p = run(tasks, "show")
+    rows = parts_cells(p.stdout)
+    check(f"{name}: show exits 0 and the dangling, blank and flagged cards have an empty Parts cell",
+          p.returncode == 0 and [rows[n][5] for n in (5, 6, 7)] == ["", "", ""], (p.returncode, p.stdout, p.stderr))
+    check(f"{name}: the valid middle card shows `of #2` and card 2 counts it: 0/1",
+          rows[3][5] == "of #2" and rows[2][5] == "0/1", (rows[3], rows[2]))
+
+
+def part_index_lists_the_order_md_parts_in_order_then_the_rest_by_number_with_their_progress(td: Path):
+    name = "part_index_lists_the_order_md_parts_in_order_then_the_rest_by_number_with_their_progress"
+    tasks = linked_stack(td, {3: {"title": "Deploy"}, 7: {"part_line": "part_of: 3"},
+                              5: {"part_line": "part_of: 3", "status": "done"}, 9: {"part_line": "part_of: 3"},
+                              4: {"part_line": "part_of: 3", "list_": "backlog"},
+                              6: {"part_line": "part_of: 3", "list_": "done"}, 12: {"part_line": "part_of: 99"}})
+    index = tcm.Stack(tasks).part_index()
+    got = {k: [c.id for c in v] for k, v in index.items()}
+    check(f"{name}: one entry, the ORDER.md parts in ORDER.md order, then the backlog and removed ones by number",
+          got == {3: [7, 5, 9, 4, 6]}, got)
+    check(f"{name}: two of the five are done (a status done and a list done)", tcm.parts_progress(index[3]) == (2, 5),
+          tcm.parts_progress(index[3]))
+
+
+# --- step 4: the NOW line, two levels
+STEPS_4 = "**Steps**\n- [x] A1. one\n- [x] A2. two\n- [ ] A3. three\n- [ ] A4. four"
+
+
+def now_line(stdout: str):
+    return next((ln for ln in stdout.splitlines() if ln.startswith("NOW: ")), None)
+
+
+def now_names_the_bigger_card_with_parts_done_over_total_then_the_current_part_with_its_step(td: Path):
+    name = "now_names_the_bigger_card_with_parts_done_over_total_then_the_current_part_with_its_step"
+    tasks = linked_stack(td, {9: {"title": "Deploy", "status": "doing"},
+                              5: {"title": "Part five", "part_line": "part_of: 9", "status": "done"},
+                              6: {"title": "Part six", "part_line": "part_of: 9", "body": STEPS_4},
+                              7: {"title": "Part seven", "part_line": "part_of: 9"}})
+    p = run(tasks, "show")
+    want = ("NOW: #9 Deploy (doing, owner main) - parts 1/3 -> #6 Part six (ready, owner main) - step 3 of 4: A3. three")
+    check(f"{name}: the bigger card, parts 1/3, then the first open part with its step tail",
+          p.returncode == 0 and now_line(p.stdout) == want, (p.returncode, now_line(p.stdout), p.stderr))
+
+
+def now_names_the_first_open_part_in_order_md_order_not_the_lowest_or_the_last_number(td: Path):
+    name = "now_names_the_first_open_part_in_order_md_order_not_the_lowest_or_the_last_number"
+    tasks = linked_stack(td, {9: {"title": "Deploy", "status": "doing"},
+                              8: {"title": "Part eight", "part_line": "part_of: 9", "status": "done"},
+                              7: {"title": "Part seven", "part_line": "part_of: 9"},
+                              5: {"title": "Part five", "part_line": "part_of: 9"},
+                              6: {"title": "Part six", "part_line": "part_of: 9"}})
+    p = run(tasks, "show")
+    want = "NOW: #9 Deploy (doing, owner main) - parts 1/4 -> #7 Part seven (ready, owner main)"
+    check(f"{name}: ORDER.md has 8 (done), 7, 5, 6: the arrow names #7, with no step tail for a part with no steps",
+          p.returncode == 0 and now_line(p.stdout) == want, (p.returncode, now_line(p.stdout), p.stderr))
+
+
+def now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status(td: Path):
+    name = "now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status"
+    for what, bigger in (("a backlog bigger card", {"list_": "backlog"}),
+                         ("a removed done bigger card", {"list_": "done", "status": "done"}),
+                         ("a waiting bigger card", {"status": "waiting"}), ("a doing bigger card", {"status": "doing"})):
+        tasks = linked_stack(td / what.replace(" ", "-"), {6: {"title": "Part six", "part_line": "part_of: 9", "body": STEPS_4},
+                                                           9: {"title": "Deploy", **bigger}, 7: {"part_line": "part_of: 9"}})
+        p = run(tasks, "show")
+        status = bigger.get("status", "ready")
+        want = (f"NOW: #9 Deploy ({status}, owner main) - parts 0/2 -> "
+                "#6 Part six (ready, owner main) - step 3 of 4: A3. three")
+        check(f"{name}: {what}: the two-level line with the part as the current part",
+              p.returncode == 0 and now_line(p.stdout) == want, (p.returncode, now_line(p.stdout), p.stderr))
+
+
+def now_with_every_part_done_says_parts_total_over_total_then_the_bigger_cards_own_step_with_no_arrow(td: Path):
+    name = "now_with_every_part_done_says_parts_total_over_total_then_the_bigger_cards_own_step_with_no_arrow"
+    tasks = linked_stack(td, {9: {"title": "Deploy", "status": "doing", "body": STEPS_4},
+                              5: {"part_line": "part_of: 9", "status": "done"},
+                              6: {"part_line": "part_of: 9", "list_": "done"}})
+    p = run(tasks, "show")
+    want = "NOW: #9 Deploy (doing, owner main) - parts 2/2 - step 3 of 4: A3. three"
+    check(f"{name}: parts 2/2, the bigger card's step tail, no arrow",
+          p.returncode == 0 and now_line(p.stdout) == want, (p.returncode, now_line(p.stdout), p.stderr))
+
+
+def now_with_its_only_open_part_in_the_backlog_has_no_arrow_naming_no_backlog_part(td: Path):
+    name = "now_with_its_only_open_part_in_the_backlog_has_no_arrow_naming_no_backlog_part"
+    tasks = linked_stack(td, {9: {"title": "Deploy", "status": "doing", "body": STEPS_4},
+                              5: {"title": "Part five", "part_line": "part_of: 9", "status": "done"},
+                              6: {"title": "Part six", "part_line": "part_of: 9", "list_": "backlog"}})
+    p = run(tasks, "show")
+    want = "NOW: #9 Deploy (doing, owner main) - parts 1/2 - step 3 of 4: A3. three"
+    check(f"{name}: parts 1/2, the bigger card's step tail, no arrow, #6 not on the line",
+          p.returncode == 0 and now_line(p.stdout) == want, (p.returncode, now_line(p.stdout), p.stderr))
+
+
+def now_on_a_card_with_no_link_either_way_is_todays_line_byte_for_byte_for_a_title_with_a_pipe_plus_doubled_spaces(td: Path):
+    name = "now_on_a_card_with_no_link_either_way_is_todays_line_byte_for_byte_for_a_title_with_a_pipe_plus_doubled_spaces"
+    tasks = linked_stack(td, {1: {"title": "A | B  C", "body": "**Steps**\n- [x] A1. one\n- [ ] A2. two"},
+                              9: {"title": "Deploy"}, 5: {"title": "Part five", "part_line": "part_of: 9"}})
+    p = run(tasks, "show")
+    check(f"{name}: the unlinked NOW card prints its title raw with the 258 step tail",
+          p.returncode == 0 and now_line(p.stdout) == "NOW: #1 A | B  C (ready, owner main) - step 2 of 2: A2. two",
+          (p.returncode, now_line(p.stdout), p.stderr))
+
+
+def now_on_a_dangling_blank_or_flagged_link_is_todays_line_a_valid_middle_card_still_opens_with_its_top(td: Path):
+    name = "now_on_a_dangling_blank_or_flagged_link_is_todays_line_a_valid_middle_card_still_opens_with_its_top"
+    for what, specs, want in (
+            ("a dangling link", {6: {"part_line": "part_of: 99"}, 9: {}}, "NOW: #6 Card 6 (ready, owner main)"),
+            ("a blank link", {6: {"part_line": "part_of:"}, 9: {}}, "NOW: #6 Card 6 (ready, owner main)"),
+            ("the flagged card of a chain", {5: {"part_line": "part_of: 3"}, 3: {"part_line": "part_of: 2"}, 2: {"title": "Top"}},
+             "NOW: #5 Card 5 (ready, owner main)"),
+            ("the valid middle card of that chain", {3: {"part_line": "part_of: 2"}, 5: {"part_line": "part_of: 3"},
+                                                    2: {"title": "Top"}},
+             "NOW: #2 Top (ready, owner main) - parts 0/1 -> #3 Card 3 (ready, owner main)")):
+        tasks = linked_stack(td / what.replace(" ", "-"), specs)
+        p = run(tasks, "show")
+        check(f"{name}: {what}", p.returncode == 0 and now_line(p.stdout) == want, (p.returncode, now_line(p.stdout), p.stderr))
+
+
+def the_tag_filter_changes_neither_the_now_line_nor_a_count(td: Path):
+    name = "the_tag_filter_changes_neither_the_now_line_nor_a_count"
+    tasks = linked_stack(td, {9: {"title": "Deploy", "status": "doing"},
+                              5: {"title": "Part five", "part_line": "part_of: 9", "status": "done"},
+                              6: {"title": "Part six", "part_line": "part_of: 9"}})
+    run(tasks, "set", "6", "--tags", "pilot")
+    p = run(tasks, "show", "--tag", "pilot")
+    want = "NOW: #9 Deploy (doing, owner main) - parts 1/2 -> #6 Part six (ready, owner main)"
+    check(f"{name}: with only card 6 tagged the line still opens with #9 and counts 1/2",
+          p.returncode == 0 and now_line(p.stdout) == want and sorted(parts_cells(p.stdout)) == [6],
+          (p.returncode, p.stdout, p.stderr))
+
+
+def now_returns_the_card_listed_first_whether_it_is_the_bigger_card_or_the_part(td: Path):
+    name = "now_returns_the_card_listed_first_whether_it_is_the_bigger_card_or_the_part"
+    above = tcm.Stack(linked_stack(td / "above", {9: {"title": "Deploy"}, 6: {"part_line": "part_of: 9"}})).now()
+    below = tcm.Stack(linked_stack(td / "below", {6: {"part_line": "part_of: 9"}, 9: {"title": "Deploy"}})).now()
+    check(f"{name}: ORDER.md 9, 6 gives card 9 and ORDER.md 6, 9 gives card 6",
+          above is not None and above.id == 9 and below is not None and below.id == 6, (above and above.id, below and below.id))
+
+
+# --- step 5: `show <N>` lists the parts of a bigger card or the bigger card of a part
+def file_lines(tasks: Path, n: int) -> list[str]:
+    return card(tasks, n)[2].read_text(encoding="utf-8").rstrip().splitlines()
+
+
+def show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file(td: Path):
+    name = "show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file"
+    tasks = linked_stack(td, {9: {"title": "Deploy", "status": "doing"}, 7: {"title": "Part seven", "part_line": "part_of: 9"},
+                              6: {"title": "Part six", "part_line": "part_of: 9", "status": "done"},
+                              5: {"title": "Part five", "part_line": "part_of: 9", "list_": "backlog"},
+                              4: {"title": "Part four", "part_line": "part_of: 9", "list_": "done"},
+                              12: {"title": "Other work"}})
+    before = snapshot(tasks)
+    p = run(tasks, "show", "9")
+    lines = p.stdout.splitlines()
+    want = file_lines(tasks, 9) + ["", "Parts 2/4:", "- #7 Part seven (ready)", "- #6 Part six (done)",
+                                   "- #4 Part four (ready)", "- #5 Part five (ready)"]
+    check(f"{name}: the card file, a blank line, `Parts 2/4:` and the four parts, then tasks_dir=",
+          p.returncode == 0 and lines[:-1] == want and lines[-1].startswith("tasks_dir="), (p.returncode, p.stdout, p.stderr))
+    check(f"{name}: nothing is written", snapshot(tasks) == before)
+
+
+def show_n_on_a_part_prints_a_part_of_line_with_its_bigger_cards_status_after_the_card_file(td: Path):
+    name = "show_n_on_a_part_prints_a_part_of_line_with_its_bigger_cards_status_after_the_card_file"
+    tasks = linked_stack(td, {9: {"title": "Deploy", "status": "doing"}, 7: {"title": "Part seven", "part_line": "part_of: 9"}})
+    before = snapshot(tasks)
+    p = run(tasks, "show", "7")
+    lines = p.stdout.splitlines()
+    check(f"{name}: the card file, a blank line, `Part of: #9 Deploy (doing)`, then tasks_dir=",
+          p.returncode == 0 and lines[:-1] == file_lines(tasks, 7) + ["", "Part of: #9 Deploy (doing)"]
+          and lines[-1].startswith("tasks_dir="), (p.returncode, p.stdout, p.stderr))
+    check(f"{name}: nothing is written", snapshot(tasks) == before)
+
+
+def show_n_on_a_card_with_no_link_or_a_dangling_link_prints_the_card_file_only(td: Path):
+    name = "show_n_on_a_card_with_no_link_or_a_dangling_link_prints_the_card_file_only"
+    tasks = linked_stack(td, {9: {"title": "Deploy"}, 7: {"part_line": "part_of: 9"}, 12: {"title": "Other work"},
+                              5: {"part_line": "part_of: 99"}, 6: {"part_line": "part_of:"}})
+    for n in (12, 5, 6):
+        p = run(tasks, "show", str(n))
+        lines = p.stdout.splitlines()
+        check(f"{name}: #{n} prints exactly its card file then tasks_dir=",
+              p.returncode == 0 and lines[:-1] == file_lines(tasks, n) and lines[-1].startswith("tasks_dir=")
+              and p.stderr == "", (p.returncode, p.stdout, p.stderr))
+
+
+def show_n_on_an_unknown_card_still_exits_2_saying_no_card(td: Path):
+    name = "show_n_on_an_unknown_card_still_exits_2_saying_no_card"
+    tasks = linked_stack(td, {9: {"title": "Deploy"}, 7: {"part_line": "part_of: 9"}})
+    p = run(tasks, "show", "99")
+    check(f"{name}: exit 2 and `no card #99`", refused(p) and "no card #99" in p.stderr, (p.returncode, p.stderr))
+
+
+# --- added after the hand mutation pass (survivors A1, A3, A4, S3)
+def set_part_of_with_spaces_around_the_number_stores_the_number(td: Path):
+    name = "set_part_of_with_spaces_around_the_number_stores_the_number"
+    tasks = linked_stack(td, UNLINKED)
+    p = run(tasks, "set", "5", "--part-of", " 3 ")
+    check(f"{name}: exit 0 and the int 3 is stored", p.returncode == 0 and card(tasks, 5)[0].get("part_of") == 3,
+          (p.returncode, p.stderr, card(tasks, 5)[0].get("part_of")))
+
+
+def set_part_of_with_a_non_ascii_digit_or_trailing_text_is_refused_naming_digits_only(td: Path):
+    name = "set_part_of_with_a_non_ascii_digit_or_trailing_text_is_refused_naming_digits_only"
+    tasks = linked_stack(td, UNLINKED)
+    before = snapshot(tasks)
+    for value in ("٣", "3x"):
+        p = run(tasks, "set", "5", "--part-of", value)
+        check(f"{name}: {ascii(value)} is the script's own refusal (exit 2, `digits only`, no traceback), nothing written",
+              refused(p) and "digits only" in p.stderr and "Traceback" not in p.stderr and snapshot(tasks) == before,
+              (p.returncode, p.stderr))
+
+
+def show_n_on_a_bigger_card_with_exactly_one_part_lists_it(td: Path):
+    name = "show_n_on_a_bigger_card_with_exactly_one_part_lists_it"
+    tasks = linked_stack(td, {9: {"title": "Deploy"}, 7: {"title": "Part seven", "part_line": "part_of: 9"}})
+    p = run(tasks, "show", "9")
+    check(f"{name}: `Parts 0/1:` and the one part follow the card file",
+          p.returncode == 0 and p.stdout.splitlines()[-3:-1] == ["Parts 0/1:", "- #7 Part seven (ready)"],
+          (p.returncode, p.stdout, p.stderr))
+
+
 PARTS_TESTS = [
     the_raw_card_helper_writes_a_part_of_line_the_script_reads_as_an_int,
     set_part_of_writes_an_int_link_after_links_printing_the_updated_line,
@@ -1600,6 +1872,27 @@ PARTS_TESTS = [
     check_returns_the_same_strings_across_an_unrelated_field_edit,
     save_refuses_a_field_change_adding_a_bad_link_naming_rule_8,
     parent_of_names_the_bigger_card_only_for_an_effective_link,
+    show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part,
+    a_part_counts_as_done_by_its_status_or_its_list_in_any_list,
+    show_tag_filters_the_rows_but_never_the_parts_counts,
+    a_dangling_blank_or_flagged_link_leaves_the_parts_cell_empty_the_valid_middle_card_keeps_its_link,
+    part_index_lists_the_order_md_parts_in_order_then_the_rest_by_number_with_their_progress,
+    now_names_the_bigger_card_with_parts_done_over_total_then_the_current_part_with_its_step,
+    now_names_the_first_open_part_in_order_md_order_not_the_lowest_or_the_last_number,
+    now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status,
+    now_with_every_part_done_says_parts_total_over_total_then_the_bigger_cards_own_step_with_no_arrow,
+    now_with_its_only_open_part_in_the_backlog_has_no_arrow_naming_no_backlog_part,
+    now_on_a_card_with_no_link_either_way_is_todays_line_byte_for_byte_for_a_title_with_a_pipe_plus_doubled_spaces,
+    now_on_a_dangling_blank_or_flagged_link_is_todays_line_a_valid_middle_card_still_opens_with_its_top,
+    the_tag_filter_changes_neither_the_now_line_nor_a_count,
+    now_returns_the_card_listed_first_whether_it_is_the_bigger_card_or_the_part,
+    show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file,
+    show_n_on_a_part_prints_a_part_of_line_with_its_bigger_cards_status_after_the_card_file,
+    show_n_on_a_card_with_no_link_or_a_dangling_link_prints_the_card_file_only,
+    show_n_on_an_unknown_card_still_exits_2_saying_no_card,
+    set_part_of_with_spaces_around_the_number_stores_the_number,
+    set_part_of_with_a_non_ascii_digit_or_trailing_text_is_refused_naming_digits_only,
+    show_n_on_a_bigger_card_with_exactly_one_part_lists_it,
 ]
 
 # test names on the command line keep only their lines (the freeze's red command names one test, so its witness is

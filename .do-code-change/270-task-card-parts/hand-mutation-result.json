@@ -1,0 +1,347 @@
+[
+ {
+  "id": "A0",
+  "file": "scripts/wiki-tasks.py",
+  "change": "if getattr(args, \"part_of\", None) is not None:  ->  if getattr(args, \"part_of\", None):",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL set_part_of_empty_removes_the_part_of_line_from_the_card_file: exit 0, the file text holds no `part_of` a",
+  "killed": true
+ },
+ {
+  "id": "A1",
+  "file": "scripts/wiki-tasks.py",
+  "change": "v = args.part_of.strip()  ->  v = args.part_of",
+  "killed_by": "test_task_cards (rerun after the test set_part_of_with_spaces_around_the_number_stores_the_number was added; first pass survived)",
+  "last_line": "FAIL set_part_of_with_spaces_around_the_number_stores_the_number",
+  "killed": true
+ },
+ {
+  "id": "A2",
+  "file": "scripts/wiki-tasks.py",
+  "change": "c.fields.pop(\"part_of\", None)  ->  c.fields[\"part_of\"] = \"\"",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL set_part_of_empty_removes_the_part_of_line_from_the_card_file: exit 0, the file text holds no `part_of` a",
+  "killed": true
+ },
+ {
+  "id": "A3",
+  "file": "scripts/wiki-tasks.py",
+  "change": "re.fullmatch(r\"[0-9]+\", v)  ->  re.fullmatch(r\"\\d+\", v)",
+  "killed_by": "test_task_cards (rerun after the test set_part_of_with_a_non_ascii_digit_or_trailing_text_is_refused_naming_digits_only was added; first pass survived)",
+  "last_line": "FAIL set_part_of_with_a_non_ascii_digit_or_trailing_text_is_refused_naming_digits_only",
+  "killed": true
+ },
+ {
+  "id": "A4",
+  "file": "scripts/wiki-tasks.py",
+  "change": "re.fullmatch(r\"[0-9]+\", v)  ->  re.match(r\"[0-9]+\", v)",
+  "killed_by": "test_task_cards (rerun after the same new test; first pass survived)",
+  "last_line": "FAIL set_part_of_with_a_non_ascii_digit_or_trailing_text_is_refused_naming_digits_only",
+  "killed": true
+ },
+ {
+  "id": "A5",
+  "file": "scripts/wiki-tasks.py",
+  "change": "c.fields[\"part_of\"] = int(v)  ->  c.fields[\"part_of\"] = v",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL set_part_of_writes_an_int_link_after_links_printing_the_updated_line: exit 0, the updated line first, the",
+  "killed": true
+ },
+ {
+  "id": "A6",
+  "file": "scripts/wiki-tasks.py",
+  "change": "raise UserError(\"--part-of takes a card number, digits only (3, not #3), or \\\"\\\" to clear the link\")  ->  pass",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL set_part_of_with_a_hash_form_is_refused_naming_digits_only_leaving_the_stack_unchanged: the script's own ",
+  "killed": true
+ },
+ {
+  "id": "P1",
+  "file": "scripts/_task_cards.py",
+  "change": "if type(v) is not int or v == c.id:  ->  if not isinstance(v, int) or v == c.id:",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL parent_of_names_the_bigger_card_only_for_an_effective_link: no key, a plain bigger card, a part as bigger",
+  "killed": true
+ },
+ {
+  "id": "P2",
+  "file": "scripts/_task_cards.py",
+  "change": "if type(v) is not int or v == c.id:  ->  if type(v) is not int:",
+  "killed_by": null,
+  "last_line": "346/346 passed (rerun too)",
+  "killed": false,
+  "equivalent": "a card holding `part_of` has that key itself, so a self-link hits the next test (`part_of` in bigger.fields, bigger being the card itself) and returns None either way"
+ },
+ {
+  "id": "P3",
+  "file": "scripts/_task_cards.py",
+  "change": "if bigger is None or \"part_of\" in bigger.fields:  ->  if bigger is not None and \"part_of\" in bigger.fields:",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL set_part_of_naming_no_card_is_refused_by_rule_8_leaving_the_stack_unchanged: refused naming rule 8 on 5's",
+  "killed": true
+ },
+ {
+  "id": "P4",
+  "file": "scripts/_task_cards.py",
+  "change": "if bigger is None or \"part_of\" in bigger.fields:  ->  if bigger is None:",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL set_part_of_on_a_card_whose_bigger_card_is_a_part_is_refused_naming_the_card_being_linked: refused naming",
+  "killed": true
+ },
+ {
+  "id": "P5",
+  "file": "scripts/_task_cards.py",
+  "change": "if not c.error and \"part_of\" in c.fields and parent_of(c, cards) is None:  ->  if not c.error and parent_of(c, cards) is None:",
+  "killed_by": "test_task_cards",
+  "last_line": "",
+  "killed": true
+ },
+ {
+  "id": "P6",
+  "file": "scripts/_task_cards.py",
+  "change": "if not c.error and \"part_of\" in c.fields and parent_of(c, cards) is None:  ->  if False:",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL set_part_of_naming_no_card_is_refused_by_rule_8_leaving_the_stack_unchanged: refused naming rule 8 on 5's",
+  "killed": true
+ },
+ {
+  "id": "P7",
+  "file": "scripts/_task_cards.py",
+  "change": "part_of {c.fields['part_of']!r} \"  ->  part_of {c.fields['part_of']} \"",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL check_exits_1_naming_rule_8_for_a_hand_written_non_number_link: exit 1, each card named by file with its ",
+  "killed": true
+ },
+ {
+  "id": "P8",
+  "file": "scripts/_task_cards.py",
+  "change": "errs.append(f\"rule 8: {c.path.name}:  ->  errs.append(f\"rule 8: {c.id}:",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL set_part_of_naming_no_card_is_refused_by_rule_8_leaving_the_stack_unchanged: refused naming rule 8 on 5's",
+  "killed": true
+ },
+ {
+  "id": "D0",
+  "file": "scripts/_task_cards.py",
+  "change": "return c.get(\"status\") == \"done\" or c.get(\"list\") == \"done\"  ->  return c.get(\"status\") == \"done\"",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL a_part_counts_as_done_by_its_status_or_its_list_in_any_list: status done, list done and a done backlog ca",
+  "killed": true
+ },
+ {
+  "id": "D1",
+  "file": "scripts/_task_cards.py",
+  "change": "return c.get(\"status\") == \"done\" or c.get(\"list\") == \"done\"  ->  return c.get(\"list\") == \"done\"",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part: 1/3 on the",
+  "killed": true
+ },
+ {
+  "id": "D2",
+  "file": "scripts/_task_cards.py",
+  "change": "return sum(is_part_done(p) for p in parts), len(parts)  ->  return len(parts), sum(is_part_done(p) for p in parts)",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part: 1/3 on the",
+  "killed": true
+ },
+ {
+  "id": "I0",
+  "file": "scripts/_task_cards.py",
+  "change": "first = [n for n in dict.fromkeys(self.order) if n in cards]  ->  first = []",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL part_index_lists_the_order_md_parts_in_order_then_the_rest_by_number_with_their_progress: one entry, the ",
+  "killed": true
+ },
+ {
+  "id": "I1",
+  "file": "scripts/_task_cards.py",
+  "change": "for n in first + sorted(n for n in cards if n not in listed):  ->  for n in sorted(cards):",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL part_index_lists_the_order_md_parts_in_order_then_the_rest_by_number_with_their_progress: one entry, the ",
+  "killed": true
+ },
+ {
+  "id": "I2",
+  "file": "scripts/_task_cards.py",
+  "change": "for n in first + sorted(n for n in cards if n not in listed):  ->  for n in first:",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part: 1/3 on the",
+  "killed": true
+ },
+ {
+  "id": "C0",
+  "file": "scripts/_task_cards.py",
+  "change": "return f\"{done}/{total}\"\n        bigger = parent_of(c, cards)  ->  return f\"{total}/{done}\"\n        bigger = parent_of(c, cards)",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part: 1/3 on the",
+  "killed": true
+ },
+ {
+  "id": "C1",
+  "file": "scripts/_task_cards.py",
+  "change": "return f\"of #{bigger}\" if bigger is not None else \"\"  ->  return \"\"",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part: 1/3 on the",
+  "killed": true
+ },
+ {
+  "id": "C2",
+  "file": "scripts/_task_cards.py",
+  "change": "return f\"of #{bigger}\" if bigger is not None else \"\"  ->  return f\"of #{c.get('part_of')}\" if \"part_of\" in c.fields else \"\"",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL a_dangling_blank_or_flagged_link_leaves_the_parts_cell_empty_the_valid_middle_card_keeps_its_link: show e",
+  "killed": true
+ },
+ {
+  "id": "C3",
+  "file": "scripts/_task_cards.py",
+  "change": "{_steps_cell(c)} | {parts_cell(c)} | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |\" for c in backlog]  ->  {_steps_cell(c)} |  | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |\" for c in backlog]",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part: 1/3 on the",
+  "killed": true
+ },
+ {
+  "id": "N0",
+  "file": "scripts/_task_cards.py",
+  "change": "elif parent_of(now, cards) is not None:  ->  elif False:",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status: a backlog bigger card: the t",
+  "killed": true
+ },
+ {
+  "id": "N1",
+  "file": "scripts/_task_cards.py",
+  "change": "(f\" -> {_card_head(current)}{_now_step(current)}\" if current else _now_step(now))  ->  (f\" -> {_card_head(current)}{_now_step(current)}\" if current else \"\")",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL now_with_every_part_done_says_parts_total_over_total_then_the_bigger_cards_own_step_with_no_arrow: parts ",
+  "killed": true
+ },
+ {
+  "id": "N2",
+  "file": "scripts/_task_cards.py",
+  "change": "current = next((p for p in index[now.id] if not is_part_done(p) and p.id in ordered), None)  ->  current = next((p for p in reversed(index[now.id]) if not is_part_done(p) and p.id in ordered), None)",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL now_names_the_bigger_card_with_parts_done_over_total_then_the_current_part_with_its_step: the bigger card",
+  "killed": true
+ },
+ {
+  "id": "N3",
+  "file": "scripts/_task_cards.py",
+  "change": "if not is_part_done(p) and p.id in ordered), None)  ->  if not is_part_done(p)), None)",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL now_with_its_only_open_part_in_the_backlog_has_no_arrow_naming_no_backlog_part: parts 1/2, the bigger car",
+  "killed": true
+ },
+ {
+  "id": "N4",
+  "file": "scripts/_task_cards.py",
+  "change": "if not is_part_done(p) and p.id in ordered), None)  ->  if p.id in ordered), None)",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL now_names_the_bigger_card_with_parts_done_over_total_then_the_current_part_with_its_step: the bigger card",
+  "killed": true
+ },
+ {
+  "id": "N5",
+  "file": "scripts/_task_cards.py",
+  "change": "- parts {done}/{total} -> {_card_head(now)}{_now_step(now)}  ->  - parts {total}/{done} -> {_card_head(now)}{_now_step(now)}",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status: a backlog bigger card: the t",
+  "killed": true
+ },
+ {
+  "id": "N6",
+  "file": "scripts/_task_cards.py",
+  "change": "{_card_head(now)} - parts {done}/{total}\"  ->  {_card_head(now)} - parts {total}/{done}\"",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL now_names_the_bigger_card_with_parts_done_over_total_then_the_current_part_with_its_step: the bigger card",
+  "killed": true
+ },
+ {
+  "id": "N7",
+  "file": "scripts/_task_cards.py",
+  "change": "done, total = parts_progress(index[bigger.id])  ->  done, total = parts_progress(index[bigger.id][:1])",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status: a backlog bigger card: the t",
+  "killed": true
+ },
+ {
+  "id": "N8",
+  "file": "scripts/_task_cards.py",
+  "change": "return f\"#{c.id} {c.get('title')} ({c.get('status')}, owner {c.get('owner')})\"  ->  return f\"#{c.id} {_cell(c.get('title'))} ({c.get('status')}, owner {c.get('owner')})\"",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL now_on_a_card_with_no_link_either_way_is_todays_line_byte_for_byte_for_a_title_with_a_pipe_plus_doubled_s",
+  "killed": true
+ },
+ {
+  "id": "N9",
+  "file": "scripts/_task_cards.py",
+  "change": "if c is not None and c.get(\"status\") != \"done\":  ->  if c is not None and c.get(\"status\") != \"done\" and \"part_of\" not in c.fields:",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status: a backlog bigger card: the t",
+  "killed": true
+ },
+ {
+  "id": "N10",
+  "file": "scripts/_task_cards.py",
+  "change": "else:\n        out.append(f\"NOW: {_card_head(now)}{_now_step(now)}\")  ->  else:\n        out.append(f\"NOW: {_card_head(now)}\")",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_names_the_first_open_step_on_the_now_line_or_says_all_ticked_or_adds_nothing: a labelled step  [(0, ",
+  "killed": true
+ },
+ {
+  "id": "S0",
+  "file": "scripts/_task_cards.py",
+  "change": "for p in parts]  ->  for p in sorted(parts, key=lambda p: p.id)]",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file: the card fi",
+  "killed": true
+ },
+ {
+  "id": "S1",
+  "file": "scripts/_task_cards.py",
+  "change": "if bigger is not None:\n        return [\"\", f\"Part of:  ->  if False:\n        return [\"\", f\"Part of:",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_n_on_a_part_prints_a_part_of_line_with_its_bigger_cards_status_after_the_card_file: the card file, a",
+  "killed": true
+ },
+ {
+  "id": "S2",
+  "file": "scripts/_task_cards.py",
+  "change": "return [\"\", f\"Parts {done}/{total}:\"]  ->  return [\"\", f\"Parts {total}/{done}:\"]",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file: the card fi",
+  "killed": true
+ },
+ {
+  "id": "S3",
+  "file": "scripts/_task_cards.py",
+  "change": "parts = stack.part_index().get(c.id)\n    if parts:  ->  parts = stack.part_index().get(c.id)\n    if parts is not None and len(parts) > 1:",
+  "killed_by": "test_task_cards (rerun after the test show_n_on_a_bigger_card_with_exactly_one_part_lists_it was added; first pass survived)",
+  "last_line": "FAIL show_n_on_a_bigger_card_with_exactly_one_part_lists_it",
+  "killed": true
+ },
+ {
+  "id": "S4",
+  "file": "scripts/_task_cards.py",
+  "change": "return [\"\", f\"Part of: #{bigger} {cards[bigger].get('title')} ({cards[bigger].get('status')})\"]  ->  return [\"\", f\"Part of: #{bigger} {cards[bigger].get('title')} ({c.get('status')})\"]",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_n_on_a_part_prints_a_part_of_line_with_its_bigger_cards_status_after_the_card_file: the card file, a",
+  "killed": true
+ },
+ {
+  "id": "S5",
+  "file": "scripts/wiki-tasks.py",
+  "change": ", *tc.part_lines(stack, c)]  ->  ]",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file: the card fi",
+  "killed": true
+ },
+ {
+  "id": "L0",
+  "file": "scripts/wiki-lint-mechanical.py",
+  "change": "_None \u2014 the eight task rules hold._  ->  _None \u2014 the seven task rules hold._",
+  "killed_by": "test_task_cards",
+  "last_line": "FAIL lint_fails_strict_on_a_rule_7_breach_where_a_clean_stack_reports_none: a clean stack: the report says the",
+  "killed": true
+ }
+]

@@ -25,3 +25,42 @@ on the old tree through other tests). No shared helper and no frozen test was ed
 - Red run (21 names incl. the four edited): `9/28 passed` before the code (4 edited tests FAIL on the old `seven` text).
 - Green: `parent_of`, rule 8 loop in `Stack.check()`, the texts (`_task_cards.py` docstring, comment, `save` docstring; `wiki-tasks.py` docstring and `ok:` line; the lint's `_None — the eight task rules hold._`). Filtered run of the same 21 names: `28/28 passed`.
 - New function, searched for: part_of|parent_of|parent|bigger across scripts/, found none (only Path.parent hits).
+
+## Step 3: the Parts column
+
+- Stubs first: `is_part_done`, `parts_progress`, `Stack.part_index` raised NotImplementedError before the red run.
+- Tests added (5): show_has_a_parts_column_in_both_tables_with_a_count_on_the_bigger_card_of_number_on_each_part, a_part_counts_as_done_by_its_status_or_its_list_in_any_list, show_tag_filters_the_rows_but_never_the_parts_counts, a_dangling_blank_or_flagged_link_leaves_the_parts_cell_empty_the_valid_middle_card_keeps_its_link, part_index_lists_the_order_md_parts_in_order_then_the_rest_by_number_with_their_progress. All frozen red (each `FAIL <name>` in its witness).
+- Re-frozen, step 3 (plan Testing Decisions, agreed at plan confirmation, names kept): show_puts_steps_done_over_total_after_status_in_both_tables_not_counting_a_phase_line (header, eight separator cells, `rows[1]` gains an empty cell) and a_markdown_steps_card_shows_its_list_counted_with_the_added_step (`len(row) == 8`).
+- Red run (7 names): `5/15 passed`. Green: `parts_cell` closure in `render`, `Stack.part_index`, `is_part_done`, `parts_progress`; full file `319/319 passed` at that point.
+- Name review: `name-review.md` (3 over-claims classed noise).
+- New function, searched for: part_of|parent|bigger|is_done|parts|link across scripts/ (done in the plan, step 3's line; this run made no second search call), found none outside this change.
+
+## Step 4: the NOW line, two levels
+
+- Tests added (9): now_names_the_bigger_card_with_parts_done_over_total_then_the_current_part_with_its_step (first named `..._and_its_step`, refused by the freeze for `and`, renamed before any freeze), now_names_the_first_open_part_in_order_md_order_not_the_lowest_or_the_last_number, now_on_a_part_opens_with_its_bigger_card_whatever_that_cards_list_or_status, now_with_every_part_done_says_parts_total_over_total_then_the_bigger_cards_own_step_with_no_arrow, now_with_its_only_open_part_in_the_backlog_has_no_arrow_naming_no_backlog_part, now_on_a_dangling_blank_or_flagged_link_is_todays_line_a_valid_middle_card_still_opens_with_its_top, the_tag_filter_changes_neither_the_now_line_nor_a_count (7 frozen red); now_on_a_card_with_no_link_either_way_is_todays_line_byte_for_byte_for_a_title_with_a_pipe_plus_doubled_spaces and now_returns_the_card_listed_first_whether_it_is_the_bigger_card_or_the_part (green_reason; both green on 4481c22 by design).
+- Red run (9 names): `5/14 passed`. Green: `_card_head` and the three-shape NOW branch in `render`; filtered run `14/14 passed`; full file `341/341 passed`.
+- `Stack.now()` and `scripts/wiki-session-start.py` untouched (`git diff 4481c22 -- scripts/wiki-session-start.py` is empty).
+- New function `_card_head`, searched for: the plan's search (`owner {`, `NOW:`) found only the one f-string it replaces.
+
+## Step 5: `show <N>` lists parts
+
+- Tests added (4): show_n_on_a_bigger_card_lists_its_parts_in_order_md_order_then_by_number_after_the_card_file and show_n_on_a_part_prints_a_part_of_line_with_its_bigger_cards_status_after_the_card_file (frozen red); show_n_on_a_card_with_no_link_or_a_dangling_link_prints_the_card_file_only and show_n_on_an_unknown_card_still_exits_2_saying_no_card (green_reason, green on 4481c22 by design). Red run (4 names): `6/8 passed`. Green: `part_lines` in the cards module, the CLI's show branch prints it after the card file.
+- New function, searched for: `Parts`, `Part of` (the plan's search), found none.
+- Name review for steps 4 and 5 in one spawn: two over-claims fixed and re-frozen (a `doing` bigger card added to the loop; stderr empty asserted), the rest noise; see name-review.md.
+
+## Hand mutation pass (`hand-mutation.py.txt`, `hand-mutation-result.json`)
+
+43 mutants over the plan's list plus the step 1-2 lines (the `_apply` strip, the pop, the fullmatch, the self test; rule 8's key test). Copy of the scripts in a scratch folder, one mutant at a time, each against the whole test file (about 65 s each). First pass: 38 killed, 5 survived. After the survivors' fates below: 42 killed, 1 survived (equivalent). The script only prints one result file per run, so the four re-runs wrote `hand-mutation-rerun.json` and `hand-mutation-result.json` was edited by hand for A1, A3, A4, S3 (killed_by names the new test) and P2 (`equivalent`).
+
+- A1 (`.strip()` dropped): a real difference, `--part-of " 3 "` would be refused. The plan says it is stripped like --priority. Test added: set_part_of_with_spaces_around_the_number_stores_the_number (green on the code, red on the mutant); re-run: killed.
+- A3 (`\d` for `[0-9]`): a real difference, a non-ASCII digit would be stored as int. Test added: set_part_of_with_a_non_ascii_digit_or_trailing_text_is_refused_naming_digits_only; re-run: killed.
+- A4 (`re.match` for `fullmatch`): a real difference, `3x` gave a traceback (int('3x')). Same test; re-run: killed.
+- S3 (`len(parts) > 1`): a real difference, a bigger card with one part listed nothing. Test added: show_n_on_a_bigger_card_with_exactly_one_part_lists_it; re-run: killed.
+- P2 (`v == c.id` dropped from `parent_of`): equivalent. A self-link means the card holds `part_of`, so it is its own bigger card and the next test (`"part_of" in bigger.fields`) returns None as before. The self test is a clearer guard but changes no output. Re-run: survived, no test added.
+- The three new tests were frozen with green_reasons naming their mutants. One of them first crashed the console print (the check label held U+0663 under cp1252): label changed to `ascii(value)`, re-frozen with that reason, no assertion changed.
+- The hand-mutation script prints with the console's encoding; run it with PYTHONIOENCODING=utf-8 (the re-runs did).
+
+## Checks
+- Full file: `346/346 passed`. `check-freeze.py` over test-freeze.json: `check-freeze: exit 0 - PASS: every frozen test matches, or changed with a reason`.
+- No `.pre-commit-config.yaml` in the repo, so no commit hooks to run (`uv run pre-commit` is not installed either).
+- Departures from the rules: one `cd` and `sed -i` (a rename of two test names, early in step 3) and two shell pipes (`| tail`) in test runs; the plan's files were not affected by them.

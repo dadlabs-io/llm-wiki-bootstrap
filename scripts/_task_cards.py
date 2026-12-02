@@ -318,6 +318,16 @@ def parent_of(c: Card, cards: dict[int, Card]) -> int | None:
     return v
 
 
+def is_part_done(c: Card) -> bool:
+    """A part is finished when its status is done or it was removed (`list: done`, which leaves the status as it was)."""
+    return c.get("status") == "done" or c.get("list") == "done"
+
+
+def parts_progress(parts: list[Card]) -> tuple[int, int]:
+    """(how many parts are done, how many parts)."""
+    return sum(is_part_done(p) for p in parts), len(parts)
+
+
 class Stack:
     """wiki/tasks/: the cards and ORDER.md."""
 
@@ -365,6 +375,19 @@ class Stack:
             if c is not None and c.get("status") != "done":
                 return c
         return None
+
+    def part_index(self) -> dict[int, list[Card]]:
+        """Each bigger card's id mapped to its effective parts: the ones in ORDER.md in its order, then the rest by number.
+        Built from the stack's cards on every call; nothing is cached."""
+        cards = self.by_id()
+        first = [n for n in dict.fromkeys(self.order) if n in cards]
+        listed = set(first)
+        out: dict[int, list[Card]] = {}
+        for n in first + sorted(n for n in cards if n not in listed):
+            bigger = parent_of(cards[n], cards)
+            if bigger is not None:
+                out.setdefault(bigger, []).append(cards[n])
+        return out
 
     def done_above_now(self) -> list[Card]:
         """Cards marked done but still in ORDER.md: finished, waiting for the user's word."""
@@ -521,31 +544,70 @@ def _now_step(c: Card) -> str:
     return f" - all {len(steps)} steps ticked"
 
 
+def _card_head(c: Card) -> str:
+    """`#<id> <title> (<status>, owner <owner>)`, the title raw (never through `_cell`), as the NOW line always wrote it."""
+    return f"#{c.id} {c.get('title')} ({c.get('status')}, owner {c.get('owner')})"
+
+
+def part_lines(stack: Stack, c: Card) -> list[str]:
+    """What `show <N>` adds after the card file: a bigger card's parts, or a part's bigger card; nothing for any other card."""
+    parts = stack.part_index().get(c.id)
+    if parts:
+        done, total = parts_progress(parts)
+        return ["", f"Parts {done}/{total}:"] + [f"- #{p.id} {p.get('title')} ({p.get('status')})" for p in parts]
+    cards = stack.by_id()
+    bigger = parent_of(c, cards)
+    if bigger is not None:
+        return ["", f"Part of: #{bigger} {cards[bigger].get('title')} ({cards[bigger].get('status')})"]
+    return []
+
+
 def render(stack: Stack, tag: str | None = None) -> list[str]:
     def keep(c: Card) -> bool:
         return tag is None or tag.lower() in [str(t).lower() for t in (c.get("tags") or [])]
 
     cards = stack.by_id()
+    index = stack.part_index()
+
+    def parts_cell(c: Card) -> str:
+        if c.id in index:
+            done, total = parts_progress(index[c.id])
+            return f"{done}/{total}"
+        bigger = parent_of(c, cards)
+        return f"of #{bigger}" if bigger is not None else ""
+
     out: list[str] = []
     now = stack.now()
     for c in stack.done_above_now():
         out.append(f"Done, waiting for the user's word to remove: #{c.id} {c.get('title')}")
-    out.append(f"NOW: #{now.id} {now.get('title')} ({now.get('status')}, owner {now.get('owner')}){_now_step(now)}"
-               if now else "NOW: nothing open in ORDER.md (ask the user what to work on)")
-    out += ["", "### Order", "", "| # | Task | Owner | Status | Steps | P | Next / waiting on |",
-            "|---|---|---|---|---|---|---|"]
+    if now is None:
+        out.append("NOW: nothing open in ORDER.md (ask the user what to work on)")
+    elif parent_of(now, cards) is not None:
+        bigger = cards[parent_of(now, cards)]
+        done, total = parts_progress(index[bigger.id])
+        out.append(f"NOW: {_card_head(bigger)} - parts {done}/{total} -> {_card_head(now)}{_now_step(now)}")
+    elif now.id in index:
+        done, total = parts_progress(index[now.id])
+        ordered = set(stack.order)
+        current = next((p for p in index[now.id] if not is_part_done(p) and p.id in ordered), None)
+        out.append(f"NOW: {_card_head(now)} - parts {done}/{total}"
+                   + (f" -> {_card_head(current)}{_now_step(current)}" if current else _now_step(now)))
+    else:
+        out.append(f"NOW: {_card_head(now)}{_now_step(now)}")
+    out += ["", "### Order", "", "| # | Task | Owner | Status | Steps | Parts | P | Next / waiting on |",
+            "|---|---|---|---|---|---|---|---|"]
     for n in stack.order:
         c = cards.get(n)
         if c is None or not keep(c):
             continue
         out.append(f"| {n} | {_cell(c.get('title'))} | {_cell(c.get('owner'))} | {c.get('status')} | "
-                   f"{_steps_cell(c)} | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |")
+                   f"{_steps_cell(c)} | {parts_cell(c)} | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |")
     # each owner's cards doing, ready, then waiting: the backlog has no ORDER.md, so `order` cannot place them
     rank = {"doing": 0, "ready": 1, "waiting": 2}
     backlog = sorted((c for c in stack.cards if c.get("list") == "backlog" and c.id is not None and keep(c)),
                      key=lambda c: (str(c.get("owner")).lower(), rank.get(c.get("status"), 3), c.id))
-    out += ["", f"### {BACKLOG}", "", "| # | Task | Owner | Status | Steps | P | Next / waiting on |",
-            "|---|---|---|---|---|---|---|"]
+    out += ["", f"### {BACKLOG}", "", "| # | Task | Owner | Status | Steps | Parts | P | Next / waiting on |",
+            "|---|---|---|---|---|---|---|---|"]
     out += [f"| {c.id} | {_cell(c.get('title'))} | {_cell(c.get('owner'))} | {c.get('status')} | "
-            f"{_steps_cell(c)} | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |" for c in backlog]
+            f"{_steps_cell(c)} | {parts_cell(c)} | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |" for c in backlog]
     return out

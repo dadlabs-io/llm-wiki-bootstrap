@@ -1,0 +1,138 @@
+"""Hand mutation pass for change 270 (mutation is on demand here; prove_tests_bite.py cannot see scripts/).
+
+Usage: uv run python hand-mutation.py <scratch-root> <result.json> [ids|-]      (DRY=1: only check every old text is found once)
+<scratch-root> is filled with a copy of the repo's scripts/ and tests/scripts/test_task_cards.py (the test finds the repo from its
+own __file__, ROOT = parents[2]). One bug is planted at a time, in the copy only, never in the repo. A mutant is killed when the
+test file exits non-zero or its last line is not 'N/N passed'.
+Pattern: .do-code-change/archive/2026-12-01-258-task-list-steps/hand-mutation.py.txt."""
+import json, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+REPO = Path(r"C:\github.com\llm-wiki-bootstrap")
+SCRATCH = Path(sys.argv[1])
+OUT = Path(sys.argv[2])
+PY = sys.executable
+M = []  # (id, relative path under the repo, function text -> text)
+
+
+def sub(old, new):
+    def f(text):
+        assert text.count(old) == 1, f"{text.count(old)} occurrences of {old!r}"
+        return text.replace(old, new)
+    f.desc = f"{old.strip()}  ->  {new.strip()}"
+    return f
+
+
+def m(i, path, fn):
+    M.append((i, path, fn))
+
+
+TC, WT, WL = "scripts/_task_cards.py", "scripts/wiki-tasks.py", "scripts/wiki-lint-mechanical.py"
+# step 1: the --part-of branch of _apply
+m("A0", WT, sub('if getattr(args, "part_of", None) is not None:', 'if getattr(args, "part_of", None):'))        # "" no longer clears
+m("A1", WT, sub("v = args.part_of.strip()", "v = args.part_of"))                                                  # no strip
+m("A2", WT, sub('c.fields.pop("part_of", None)', 'c.fields["part_of"] = ""'))                                     # clear stores "" instead of popping
+m("A3", WT, sub('re.fullmatch(r"[0-9]+", v)', 're.fullmatch(r"\\d+", v)'))                                        # \d takes non-ASCII digits
+m("A4", WT, sub('re.fullmatch(r"[0-9]+", v)', 're.match(r"[0-9]+", v)'))                                           # prefix match, not fullmatch
+m("A5", WT, sub('c.fields["part_of"] = int(v)', 'c.fields["part_of"] = v'))                                       # stores a string
+m("A6", WT, sub("            raise UserError(\"--part-of takes a card number, digits only (3, not #3), or \\\"\\\" to clear the link\")",
+                "            pass"))                                                                               # a bad form is accepted silently
+# step 2: parent_of and rule 8
+m("P1", TC, sub("if type(v) is not int or v == c.id:", "if not isinstance(v, int) or v == c.id:"))               # bool accepted
+m("P2", TC, sub("if type(v) is not int or v == c.id:", "if type(v) is not int:"))                                 # self allowed
+m("P3", TC, sub('if bigger is None or "part_of" in bigger.fields:', 'if bigger is not None and "part_of" in bigger.fields:'))   # missing card allowed
+m("P4", TC, sub('if bigger is None or "part_of" in bigger.fields:', "if bigger is None:"))                         # chain allowed (both directions: one test)
+m("P5", TC, sub('if not c.error and "part_of" in c.fields and parent_of(c, cards) is None:', "if not c.error and parent_of(c, cards) is None:"))   # rule 8 flags every unlinked card
+m("P6", TC, sub('if not c.error and "part_of" in c.fields and parent_of(c, cards) is None:', "if False:"))          # rule 8 off
+m("P7", TC, sub("part_of {c.fields['part_of']!r} \"", "part_of {c.fields['part_of']} \""))                        # message value not repr'd
+m("P8", TC, sub("errs.append(f\"rule 8: {c.path.name}:", "errs.append(f\"rule 8: {c.id}:"))                        # message names the id, not the file
+# step 3: done, progress, the index, the column
+m("D0", TC, sub('return c.get("status") == "done" or c.get("list") == "done"', 'return c.get("status") == "done"'))           # status only
+m("D1", TC, sub('return c.get("status") == "done" or c.get("list") == "done"', 'return c.get("list") == "done"'))             # list only
+m("D2", TC, sub("return sum(is_part_done(p) for p in parts), len(parts)", "return len(parts), sum(is_part_done(p) for p in parts)"))   # swapped
+m("I0", TC, sub("first = [n for n in dict.fromkeys(self.order) if n in cards]", "first = []"))                     # no ORDER.md-first rule
+m("I1", TC, sub("for n in first + sorted(n for n in cards if n not in listed):", "for n in sorted(cards):"))        # number order only
+m("I2", TC, sub("for n in first + sorted(n for n in cards if n not in listed):", "for n in first:"))               # the rest dropped
+m("C0", TC, sub('            return f"{done}/{total}"\n        bigger = parent_of(c, cards)', '            return f"{total}/{done}"\n        bigger = parent_of(c, cards)'))   # d/t swapped in the cell
+m("C1", TC, sub('return f"of #{bigger}" if bigger is not None else ""', 'return ""'))                              # of # branch dropped
+m("C2", TC, sub('return f"of #{bigger}" if bigger is not None else ""', 'return f"of #{c.get(\'part_of\')}" if "part_of" in c.fields else ""'))   # raw link, not the effective one
+m("C3", TC, sub("{_steps_cell(c)} | {parts_cell(c)} | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |\" for c in backlog]",
+                "{_steps_cell(c)} |  | {_cell(c.get('priority'))} | {_cell(_next_cell(c))} |\" for c in backlog]"))   # backlog table has an empty Parts cell
+# step 4: the NOW line
+m("N0", TC, sub("elif parent_of(now, cards) is not None:", "elif False:"))                                           # the NOW-is-a-part branch dropped
+m("N1", TC, sub("(f\" -> {_card_head(current)}{_now_step(current)}\" if current else _now_step(now))", "(f\" -> {_card_head(current)}{_now_step(current)}\" if current else \"\")"))   # no-arrow branch loses the bigger card's step
+m("N2", TC, sub("current = next((p for p in index[now.id] if not is_part_done(p) and p.id in ordered), None)",
+                "current = next((p for p in reversed(index[now.id]) if not is_part_done(p) and p.id in ordered), None)"))   # last open part
+m("N3", TC, sub("if not is_part_done(p) and p.id in ordered), None)", "if not is_part_done(p)), None)"))              # backlog part can be named
+m("N4", TC, sub("if not is_part_done(p) and p.id in ordered), None)", "if p.id in ordered), None)"))                # a done part can be named
+m("N5", TC, sub("- parts {done}/{total} -> {_card_head(now)}{_now_step(now)}", "- parts {total}/{done} -> {_card_head(now)}{_now_step(now)}"))   # d/t swapped (part branch)
+m("N6", TC, sub("{_card_head(now)} - parts {done}/{total}\"", "{_card_head(now)} - parts {total}/{done}\""))           # d/t swapped (bigger-card branch)
+m("N7", TC, sub("done, total = parts_progress(index[bigger.id])", "done, total = parts_progress(index[bigger.id][:1])"))   # part branch counts one part
+m("N8", TC, sub("return f\"#{c.id} {c.get('title')} ({c.get('status')}, owner {c.get('owner')})\"", "return f\"#{c.id} {_cell(c.get('title'))} ({c.get('status')}, owner {c.get('owner')})\""))   # title through _cell
+m("N9", TC, sub('if c is not None and c.get("status") != "done":', 'if c is not None and c.get("status") != "done" and "part_of" not in c.fields:'))   # now() skips parts
+m("N10", TC, sub("    else:\n        out.append(f\"NOW: {_card_head(now)}{_now_step(now)}\")", "    else:\n        out.append(f\"NOW: {_card_head(now)}\")"))   # unlinked line loses the step tail
+# step 5: show <N>
+m("S0", TC, sub("for p in parts]", "for p in sorted(parts, key=lambda p: p.id)]"))                                   # part_lines: number order
+m("S1", TC, sub("    if bigger is not None:\n        return [\"\", f\"Part of:", "    if False:\n        return [\"\", f\"Part of:"))   # Part of branch dropped
+m("S2", TC, sub('return ["", f"Parts {done}/{total}:"]', 'return ["", f"Parts {total}/{done}:"]'))                   # d/t swapped
+m("S3", TC, sub("    parts = stack.part_index().get(c.id)\n    if parts:", "    parts = stack.part_index().get(c.id)\n    if parts is not None and len(parts) > 1:"))   # a single part not listed
+m("S4", TC, sub('return ["", f"Part of: #{bigger} {cards[bigger].get(\'title\')} ({cards[bigger].get(\'status\')})"]',
+                'return ["", f"Part of: #{bigger} {cards[bigger].get(\'title\')} ({c.get(\'status\')})"]'))              # the part's status, not the bigger card's
+m("S5", WT, sub(", *tc.part_lines(stack, c)]", "]"))                                                                 # the CLI prints no part lines
+m("L0", WL, sub("_None — the eight task rules hold._", "_None — the seven task rules hold._"))                        # lint text
+
+EXTRA = Path(sys.argv[4]) if len(sys.argv) > 4 else None
+if EXTRA:
+    exec(EXTRA.read_text(encoding="utf-8"))
+
+
+def setup():
+    (SCRATCH / "tests" / "scripts").mkdir(parents=True, exist_ok=True)
+    if (SCRATCH / "scripts").exists():
+        shutil.rmtree(SCRATCH / "scripts")
+    shutil.copytree(REPO / "scripts", SCRATCH / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copyfile(REPO / "tests/scripts/test_task_cards.py", SCRATCH / "tests/scripts/test_task_cards.py")
+
+
+def run_file():
+    p = subprocess.run([PY, "tests/scripts/test_task_cards.py"], cwd=SCRATCH, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=900, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    lines = [ln for ln in p.stdout.strip().splitlines() if ln.strip()] or [""]
+    fails = [ln for ln in lines if ln.startswith("FAIL ")]
+    tail = lines[-1]
+    ok = p.returncode == 0 and re.match(r"^(\d+)/\1 passed", tail) is not None
+    return ok, (fails[0][:110] if fails else tail)
+
+
+only = set(sys.argv[3].split(",")) if len(sys.argv) > 3 and sys.argv[3] != "-" else None
+if os.environ.get("DRY"):
+    for mid, rel, fn in M:
+        fn((REPO / rel).read_text(encoding="utf-8"))
+    print(f"dry: {len(M)} mutants apply once each")
+    sys.exit(0)
+setup()
+ok, tail = run_file()
+print(f"baseline: {tail}", flush=True)
+assert ok, f"unmutated copy is not green: {tail}"
+results = []
+for mid, rel, fn in M:
+    if only and mid not in only:
+        continue
+    target, orig_path = SCRATCH / rel, REPO / rel
+    orig = orig_path.read_text(encoding="utf-8")
+    target.write_text(fn(orig), encoding="utf-8", newline="\n")
+    killed_by, tail, t0 = None, "", time.time()
+    try:
+        ok, tail = run_file()
+        if not ok:
+            killed_by = "test_task_cards"
+    except subprocess.TimeoutExpired:
+        killed_by, tail = "test_task_cards", "timeout"
+    finally:
+        shutil.copyfile(orig_path, target)
+    r = {"id": mid, "file": rel, "change": fn.desc, "killed_by": killed_by, "last_line": tail, "killed": killed_by is not None}
+    results.append(r)
+    print(f"{mid} {rel}: {'killed (' + tail[:90] + ')' if killed_by else 'SURVIVED'}  [{time.time() - t0:.0f}s]", flush=True)
+    OUT.write_text(json.dumps(results, indent=1), encoding="utf-8")
+s = sum(not r["killed"] for r in results)
+print(f"total {len(results)}, killed {len(results) - s}, survived {s}")
