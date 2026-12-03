@@ -16,11 +16,14 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+import pypdf.errors
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
@@ -278,7 +281,7 @@ test_medium_pdf_attaches_by_its_page_one_title()
 test_split_title_medium_pdf_attaches_by_its_page_one_title()
 test_dry_run_reports_the_text_match_without_writing()
 
-# Step 2: the tags on page 1 are not the title. A ticket that shares only an article's tags with the PDF must not take it.
+# The tags on page 1 are not the title. A ticket that shares only an article's tags with the PDF must not take it.
 WRONG_TAGS_TICKET = ("https://example.org/blog/claude-code-software-engineering-tips", "Claude Code Software Engineering Tips")
 WRONG_MCP_TICKET = ("https://example.org/notes/mcp-server-agent-notes", "Mcp Server Agent Notes")
 
@@ -333,7 +336,7 @@ test_a_wrong_ticket_sharing_the_tags_does_not_take_the_pdf()
 test_tag_only_overlap_leaves_the_pdf_unmatched()
 test_tag_only_overlap_leaves_the_split_title_pdf_unmatched()
 
-# Step 3: the fallback keeps the rule. It offers only tickets the name pass left, never reopens a name-ambiguous PDF, and
+# The fallback keeps the rule. It offers only tickets the name pass left, never reopens a name-ambiguous PDF, and
 # a tie in the text is ambiguous too.
 ALPHA_TICKET = ("https://example.org/a-1", "Alpha Bravo Charlie Delta")
 ECHO_TICKET = ("https://example.org/b-1", "Alpha Bravo Charlie Echo")
@@ -395,7 +398,7 @@ test_a_ticket_taken_by_name_leaves_a_text_match_unmatched()
 test_a_name_ambiguous_pdf_stays_ambiguous_though_its_text_names_one_ticket()
 test_a_text_tie_between_two_tickets_is_listed_ambiguous()
 
-# Step 4: a PDF that still misses says why: whether its text was read, how many waiting tickets it was compared with,
+# A PDF that still misses says why: whether its text was read, how many waiting tickets it was compared with,
 # and the closest one (the cause of an earlier "4 unmatched" was never visible).
 
 
@@ -477,8 +480,8 @@ test_a_tag_only_miss_names_the_closest_ticket_with_its_shared_words()
 test_an_unreadable_pdf_is_listed_with_that_reason()
 test_no_waiting_tickets_reads_no_closest_ticket()
 
-# Written after the hand mutation pass of this change: behaviours the checks above left unpinned (the pass is in
-# implement-log.md of the run).
+# Behaviours the checks above leave unpinned: which of two text matches wins, one PDF per ticket, the 40-line and
+# page-30 cuts, the pypdf path, and the error type in the line.
 
 
 def run_triage_without_pdftotext(vault: Path):
@@ -542,10 +545,38 @@ def test_a_medium_pdf_attaches_without_pdftotext():
               code == 0 and "attached: Medium.pdf -> intake/llm-wiki/techlead.md" in out, (code, out[-500:]))
 
 
+def test_an_unreadable_pdf_line_names_the_error_type():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "Medium.pdf").write_bytes(b"this is not a pdf at all")
+        code, out = run_triage(vault)
+        line = output_line(out, "unmatched: Medium.pdf")
+        named = re.search(r"PDF text could not be read \((\w+)\); compared", line)
+        check("test_an_unreadable_pdf_line_names_the_error_type: the line gives the type name of a pypdf error after the reason",
+              code == 0 and named is not None and issubclass(getattr(pypdf.errors, named.group(1), type), Exception), (code, line))
+
+
+def test_the_later_pages_stop_at_thirty():
+    for page, want in ((30, "unmatched"), (31, "attached")):
+        with tempfile.TemporaryDirectory() as td:
+            vault, nb = setup(Path(td))
+            saved = nb / "_inbox" / "intake" / "llm-wiki"
+            (saved / "echo.md").write_text(ticket(*ECHO_TICKET), encoding="utf-8")
+            body = [[f"Body text of page {n}"] for n in range(2, 32)]
+            body[page - 2].append("Charlie Echo")
+            (saved / "Medium.pdf").write_bytes(lines_pdf([["Alpha Bravo", "Charlie Echo"], *body]))
+            code, out = run_triage(vault)
+            check(f"test_the_later_pages_stop_at_thirty: a page-1 line that comes back on page {page} is {want}",
+                  code == 0 and f"{want}: Medium.pdf" in out, (code, out[-400:]))
+
+
 test_the_better_of_two_text_matches_takes_the_pdf()
 test_a_ticket_takes_one_pdf_when_two_texts_match_it()
 test_the_opening_lines_stop_at_forty()
+test_the_later_pages_stop_at_thirty()
 test_a_medium_pdf_attaches_without_pdftotext()
+test_an_unreadable_pdf_line_names_the_error_type()
 
 failed = [n for ok, n in results if not ok]
 for ok, n in results:

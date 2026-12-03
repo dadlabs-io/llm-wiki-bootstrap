@@ -1,4 +1,5 @@
-"""Tiny test-written files a converter can read: a one-page PDF, a one-slide PowerPoint deck, a 1x1 PNG.
+"""Tiny test-written files a converter can read: a one-page PDF, a multi-page PDF of text lines, a one-slide
+PowerPoint deck, a 1x1 PNG.
 Shared by tests/scripts/test_drive_files.py and the wiki-cycle suite's Drive case. Never shipped."""
 from __future__ import annotations
 
@@ -26,13 +27,15 @@ def tiny_pdf(text: str) -> bytes:
 def lines_pdf(pages: list[list[str]]) -> bytes:
     """A PDF with one page per item of `pages`, one text line per item of a page (each at its own height, in a small
     font whose size changes from one line to the next, so pdftotext keeps each line apart; 50 fit), for a page that must read like a saved web page: furniture, tags, a title."""
+    # objects 1 to 3: the catalog, the page tree, the font; then a page object and its stream object for each page
+    first_page = 4
     objs: list[str | None] = ["<< /Type /Catalog /Pages 2 0 R >>",
-                              f"<< /Type /Pages /Kids [{' '.join(f'{4 + 2 * i} 0 R' for i in range(len(pages)))}]"
+                              f"<< /Type /Pages /Kids [{' '.join(f'{first_page + 2 * i} 0 R' for i in range(len(pages)))}]"
                               f" /Count {len(pages)} >>",
                               "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
     streams: list[bytes] = []
     for i, lines in enumerate(pages):
-        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {5 + 2 * i} 0 R"
+        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {first_page + 1 + 2 * i} 0 R"
                     f" /Resources << /Font << /F1 3 0 R >> >> >>")
         objs.append(None)
         shown = "".join("BT /F1 {} Tf {} {} Td ({}) Tj ET\n".format(
@@ -42,7 +45,7 @@ def lines_pdf(pages: list[list[str]]) -> bytes:
     for i, o in enumerate(objs, 1):
         offs.append(len(out))
         if o is None:
-            stream = streams[(i - 5) // 2]
+            stream = streams[(i - first_page - 1) // 2]
             body = f"<< /Length {len(stream)} >>\nstream\n".encode() + stream + b"endstream"
         else:
             body = o.encode()

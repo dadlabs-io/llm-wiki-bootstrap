@@ -330,5 +330,42 @@
       }
     ],
     "unfrozen_reason": "review prescan: a date removed from the docstring of the split_title_pdf helper (module code it hashes); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_the_later_pages_stop_at_thirty",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0ea9918c05453f34124f16c10af6f34bd7325aa115855242e4dd9163630d5ed0",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "boundary test over existing code, no red possible; bite shown in a scratch copy: LATER_PAGES = 31 fails the page-31 case, LATER_PAGES = 29 fails the page-30 case",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_an_unreadable_pdf_line_names_the_error_type",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "68d4cee360f39236f3d385fa5fa58a364d8d1600d951843da654efb8deec5130",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_attach_pdfs.py",
+      "exit": 1,
+      "tail": "PASS test_unmatched_line_reports_the_tickets_compared_with_the_closest: the summary line keeps its form\nPASS test_a_tag_only_miss_names_the_closest_ticket_with_its_shared_words: 6 tickets were compared and the closest shares the two title words, not the tag words\nPASS test_an_unreadable_pdf_is_listed_with_that_reason: the run exits 0 and the line says the text could not be read, with one ticket compared\nPASS test_an_unreadable_pdf_is_listed_with_that_reason: the file stays, no raw is written, the ticket has no raw_path\nPASS test_no_waiting_tickets_reads_no_closest_ticket: the line says the text was read, 0 tickets were compared and there is no closest\nPASS test_the_better_of_two_text_matches_takes_the_pdf: the PDF goes to the ticket sharing four words, not the earlier one sharing three\nPASS test_a_ticket_takes_one_pdf_when_two_texts_match_it: one PDF is attached, the other is listed unmatched, one raw exists\nPASS test_the_opening_lines_stop_at_forty: a title after 40 lines is unmatched\nPASS test_the_opening_lines_stop_at_forty: a title after 39 lines is attached\nPASS test_a_medium_pdf_attaches_without_pdftotext: pypdf reads page 1 and the PDF is attached\nFAIL test_an_unreadable_pdf_line_names_the_error_type: the line gives the exception's type name after the reason  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title (PDF text could not be read; compared with 4 waiting tickets; no closest ticket)')]\n53/54 passed",
+      "date": "2026-12-03"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1: the first assertion named PdfReadError, a guess; pypdf raises PdfStreamError for this file and the name differs by version, so the assertion now takes any pypdf.errors class name; the red (no type name in the line) was the right one",
+        "date": "2026-12-03",
+        "step": "fix-1",
+        "hash": "68d4cee360f39236f3d385fa5fa58a364d8d1600d951843da654efb8deec5130"
+      }
+    ],
+    "unfrozen_reason": "fix round 1: the first assertion named PdfReadError, a guess; pypdf raises PdfStreamError for this file and the name differs by version, so the assertion now takes any pypdf.errors class name; the red (no type name in the line) was the right one"
   }
 ]

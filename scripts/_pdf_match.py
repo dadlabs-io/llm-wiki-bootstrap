@@ -20,6 +20,7 @@ import importlib.util
 import re
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 from urllib.parse import urlsplit
 
 from _entry_checks import split_frontmatter
@@ -75,6 +76,11 @@ def _handle_parts(url: str) -> set[str]:
     return set(first.split("_")) - {""} if host in SOCIAL_HOSTS and "_" in first else set()
 
 
+def _doc_freq(tickets: list[dict]) -> Counter:
+    """How many tickets each word is in."""
+    return Counter(w for t in tickets for w in t["words"])
+
+
 def _rank(mine: set[str], tickets: list[dict], df: Counter) -> list[tuple[int, dict]]:
     """The tickets a PDF's words reach by the shared-word rule, best first, each with its score."""
     scored = []
@@ -88,23 +94,23 @@ def _rank(mine: set[str], tickets: list[dict], df: Counter) -> list[tuple[int, d
 
 def _assign(pdfs: list[Path], ranked: dict, taken: set):
     """Each PDF to its best ticket not yet taken, the surest pairs first; (matched, unmatched, ambiguous)."""
-    matched, unmatched, ambiguous, taken = [], [], [], set(taken)
+    matched, unmatched, ambiguous, claimed = [], [], [], set(taken)
     for pdf in sorted(pdfs, key=lambda p: -(ranked[p][0][0] if ranked[p] else 0)):
-        left = [(s, t) for s, t in ranked[pdf] if t["path"] not in taken]
+        left = [(s, t) for s, t in ranked[pdf] if t["path"] not in claimed]
         if not left:
             unmatched.append(pdf)
         elif len(left) > 1 and left[0][0] == left[1][0]:
             ambiguous.append((pdf, [t for s, t in left if s == left[0][0]]))
         else:
             matched.append((pdf, left[0][1]))
-            taken.add(left[0][1]["path"])
+            claimed.add(left[0][1]["path"])
     return matched, unmatched, ambiguous
 
 
 def match(pdfs: list[Path], tickets: list[dict]):
     """(matched [(pdf, ticket)], unmatched [pdf], ambiguous [(pdf, [tickets])]); the surest pairs first,
     each ticket taken once."""
-    df = Counter(w for t in tickets for w in t["words"])
+    df = _doc_freq(tickets)
     return _assign(pdfs, {pdf: _rank(words(pdf.stem), tickets, df) for pdf in pdfs}, set())
 
 
@@ -121,40 +127,58 @@ def _fetcher():
     return mod
 
 
-def opening_text(pdf: Path) -> str | None:
+class Opening(NamedTuple):
+    text: str | None  # None when nothing is left to read
+    error: str | None  # the exception's type name when the file could not be read, else None
+
+
+def opening_text(pdf: Path) -> Opening:
     """Page 1's first non-empty lines, read locally (pdftotext, else pypdf: the fetcher's own extractors, no OCR),
     less any line that recurs word for word on pages 2 to LATER_PAGES: a saved article prints its tag list at the top
-    and again at the end, and tags are not the title. None when the file cannot be read or nothing is left.
-    Writes nothing."""
+    and again at the end, and tags are not the title. A file that cannot be read comes back with its error's type
+    name, never raised; a missing pypdf or an unloadable fetcher script (a broken install) does raise. Writes no
+    file, but loading the fetcher reconfigures this process's stdout."""
     from pypdf import PdfReader  # here, so the Drive caller that imports this module needs no pypdf to match a name
     fetch = _fetcher()
-    has_command, by_pdftotext, by_pypdf = fetch.has_command, fetch.extract_page_pdftotext, fetch.extract_page_pypdf
     try:
         reader = PdfReader(str(pdf))
-        page, text = (lambda n: by_pdftotext(str(pdf), n)), ""
-        if has_command("pdftotext"):
-            text = page(1)
-        if not text:
-            page = lambda n: by_pypdf(reader, n)  # noqa: E731 - the one method for every page of this file
-            text = page(1)
-        first = [ln.strip() for ln in text.splitlines() if ln.strip()]
+
+        def by_pdftotext(n: int) -> str:
+            return fetch.extract_page_pdftotext(str(pdf), n)
+
+        def by_pypdf(n: int) -> str:
+            return fetch.extract_page_pypdf(reader, n)
+
+        text = by_pdftotext(1) if fetch.has_command("pdftotext") else ""
+        page = by_pdftotext if text else by_pypdf
+        first = [ln.strip() for ln in (text or page(1)).splitlines() if ln.strip()]
         later = {ln.strip() for n in range(2, min(len(reader.pages), LATER_PAGES) + 1) for ln in page(n).splitlines()}
-    except Exception:  # noqa: BLE001 - any file that cannot be read is one the caller lists as unreadable
-        return None
-    return "\n".join(ln for ln in first[:OPENING_LINES] if ln not in later) or None
+    except Exception as exc:  # noqa: BLE001 - a file that cannot be read is listed by the caller with this type name
+        return Opening(None, type(exc).__name__)
+    return Opening("\n".join(ln for ln in first[:OPENING_LINES] if ln not in later) or None, None)
 
 
-def match_by_text(pdfs: list[Path], tickets: list[dict], taken: set, read=opening_text):
+class Why(NamedTuple):
+    """What a fallback read found for one PDF: whether its text was read, how many tickets it was compared with,
+    the closest ticket and its shared words, and the error type name when the file could not be read."""
+    read: bool
+    seen: int
+    closest: dict | None
+    shared: int
+    error: str | None
+
+
+def match_by_text(pdfs: list[Path], tickets: list[dict], taken: set):
     """The fallback for PDFs the name pass left unmatched: their page-1 words against the tickets the name pass
-    did not take, by the same rule. (matched, unmatched, ambiguous, why)."""
-    df = Counter(w for t in tickets for w in t["words"])
+    did not take, by the same rule. (matched, unmatched, ambiguous, why {pdf: Why})."""
+    df = _doc_freq(tickets)
     ranked, why = {}, {}
     for pdf in pdfs:
-        text = read(pdf)
-        mine = words(text) if text else words(pdf.stem)
-        ranked[pdf] = _rank(mine, tickets, df) if text else []
+        opening = opening_text(pdf)
+        mine = words(opening.text) if opening.text else words(pdf.stem)
+        ranked[pdf] = _rank(mine, tickets, df) if opening.text else []
         closest, shared = _closest(mine, tickets)
-        why[pdf] = {"read": bool(text), "seen": len(tickets), "closest": closest, "shared": shared}
+        why[pdf] = Why(bool(opening.text), len(tickets), closest, shared, opening.error)
     return (*_assign(pdfs, ranked, taken), why)
 
 

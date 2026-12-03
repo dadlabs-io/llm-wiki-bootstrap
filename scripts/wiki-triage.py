@@ -352,6 +352,10 @@ def cmd_retry_list(nb: Path, args) -> int:
     return 0
 
 
+def plural(n: int, word: str) -> str:
+    return f"{n} {word}{'s' * (n != 1)}"
+
+
 def cmd_attach_pdfs(nb: Path, args) -> int:
     """PDFs the user saved into an intake folder (or --from <folder>): each converted and attached to the
     ticket waiting for it as its raw_path, the source URL kept (task #81 P7)."""
@@ -395,11 +399,11 @@ def cmd_attach_pdfs(nb: Path, args) -> int:
               f"(convert with wiki-fetch-pdf.py, then set the right ticket's raw_path)")
     for pdf in unmatched:
         w = why[pdf]
-        closest = (f"closest: {where(w['closest']['path'])} shares {w['shared']} word{'s' * (w['shared'] != 1)}"
-                   if w["closest"] else "no closest ticket")
+        closest = (f"closest: {where(w.closest['path'])} shares {plural(w.shared, 'word')}"
+                   if w.closest else "no closest ticket")
+        read = "PDF text read" if w.read else "PDF text could not be read" + (f" ({w.error})" if w.error else "")
         print(f"unmatched: {pdf.name}: no waiting ticket shares its title ("
-              f"{'PDF text read' if w['read'] else 'PDF text could not be read'}; "
-              f"compared with {w['seen']} waiting ticket{'s' * (w['seen'] != 1)}; {closest})")
+              f"{read}; compared with {plural(w.seen, 'waiting ticket')}; {closest})")
     print(f"attached: {attached}, ambiguous: {len(ambiguous)}, unmatched: {len(unmatched)}"
           + (f", failed: {failed}" if failed else "") + (" (dry run: nothing changed)" if args.dry_run else ""))
     return 1 if failed else 0
