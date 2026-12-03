@@ -153,7 +153,7 @@ def opening_text(pdf: Path) -> Opening:
         page = by_pdftotext if text else by_pypdf
         first = [ln.strip() for ln in (text or page(1)).splitlines() if ln.strip()]
         later = {ln.strip() for n in range(2, min(len(reader.pages), LATER_PAGES) + 1) for ln in page(n).splitlines()}
-    except Exception as exc:  # noqa: BLE001 - a file that cannot be read is listed by the caller with this type name
+    except Exception as exc:  # any file that cannot be read: the caller lists it with this type name
         return Opening(None, type(exc).__name__)
     return Opening("\n".join(ln for ln in first[:OPENING_LINES] if ln not in later) or None, None)
 

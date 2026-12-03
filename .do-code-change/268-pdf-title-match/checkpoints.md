@@ -71,3 +71,19 @@ fixed after the finish as a docs-only commit (WORKFLOW Scope: a docs-only change
 CHANGELOG and usage page say the type name is on every unreadable line; the code gives it only for a damaged file),
 spec-7 (the CHANGELOG's case count), spec-4 (plan.md's Reader signature). The test-only suggestions (standards-18/19,
 spec-5) and the nits stay open, non-blocking.
+
+## Verify 1 and fix round 2 — 2026-12-03
+
+Verify (architect, fresh): VERDICT: FAIL — bar-unmoved. `floor-guard.py --base 08120a2` exit 1, two `silenced-checker`
+moves: the new `# noqa: BLE001` on `_pdf_match.py`'s per-file `except`, and the widened `from _samples import lines_pdf,
+tiny_pdf  # noqa: E402`. Every other layer PASS (tests-bite off by the project setting). floor-guard has no approval route
+for a silenced checker (`--approvals` is for deleted tests only). Routed to implement as fix round 2 by the orchestrator;
+the repo runs no linter (no ruff config), so both markers silenced nothing: the `except` keeps a plain comment, the
+original `tiny_pdf` import line is restored unchanged and `lines_pdf` imported on its own line. floor-guard re-run: exit 0
+clean.
+Size: full — second fix round (the small path allows one; the rounds already spent count toward the full ceiling of 3).
+The same round fixes the true wording slips round 2 found, so no docs-only commit is needed after the finish: spec-6
+(CHANGELOG and usage page: the type name only when the file itself failed to open), spec-7 (CHANGELOG: 19 test
+functions, 38 checks), spec-4 (plan.md's Reader signature returns `Opening(text, error)`). Suite 56/56; check-freeze PASS.
+spec-4's verdict stays `open` in the ledger although plan.md was corrected: plan.md lives in `.do-code-change/`, which
+`review-ledger.py fixed` leaves out of the diff, so it refused "addressed" ("did not move"). Non-blocking.

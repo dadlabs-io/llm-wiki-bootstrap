@@ -28,7 +28,8 @@ import pypdf.errors
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _samples import lines_pdf, tiny_pdf  # noqa: E402
+from _samples import tiny_pdf  # noqa: E402
+from _samples import lines_pdf
 
 results: list[tuple[bool, str]] = []
 
