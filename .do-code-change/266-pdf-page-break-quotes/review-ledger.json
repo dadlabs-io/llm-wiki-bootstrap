@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "diff_base": "7a52a7d",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-03T07:43:12Z",
+      "diff_sha256": "35cf63918415d3626f53f9aaf3fde03e06aec39942a2f0691012c564812f1563",
+      "findings_sha256": "a006ddfd717271efa2745fafcc8461cb871c9351f0408793a60a116c3bf1fcad",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "standards-3"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "standards-3"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "bf1846b77b66491bc9786ffc6a3951cee568d85cdbe58ad6402be58c00f7dac6",
+        "framework-docs/wiki-frontmatter-best-practices.md": "3ca3f162f7dcf52423c8c3485305c018fcd7b42478ce96d85c70b6076d4eb336",
+        "scripts/_entry_checks.py": "4007a5345fc14b5694aa5192bbd0e6d55341b9cf75dab8dd9761624c362c85df",
+        "skills/wiki-update/wiki-seed/wiki-update.md": "c85b7b9f2c05866ba9011a182f5600f24e5ee9a4c12cd1770d83a68a162cb0b3",
+        "tests/scripts/test_quote_page_breaks.py": "8bc68fc85acacf6f304b519229a0e32e37d31b5fb24a8925a2c8d33fceac8a97"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] `tests/scripts/test_quote_page_breaks.py:355` \u2014 PY9 \u2014 the test `read_raw_text_returns_a_pdf_raw_with_its_page_headings_unchanged` calls `check_entry_body('## TL;DR\\nx\\n\\n> \"Page two text here\"\\n', tags=[\"a\", \"b\", \"c\"], raw_text=text)` and throws the result away; its only assertions are the text equality and the file hash, so it would pass if the body check began warning on that quote, although its second check's label says the file is the same \"after the read and the body check\". Fix: assign the result and assert the quote warnings are empty (or count 0) for that call.",
+      "file": "tests/scripts/test_quote_page_breaks.py",
+      "line": 355,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "8bc68fc85acacf6f304b519229a0e32e37d31b5fb24a8925a2c8d33fceac8a97",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "8bc68fc85acacf6f304b519229a0e32e37d31b5fb24a8925a2c8d33fceac8a97"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/_entry_checks.py:528` \u2014 N2 \u2014 `_PAGE_NUMBER_RE = re.compile(r\"[0-9]+\")` is named for a page number but matches any ASCII digit run (the docstring says \"whatever its value\"; printed book numbers are neither N-1 nor N). Fix: rename to something like `_BARE_DIGITS_RE`.",
+      "file": "scripts/_entry_checks.py",
+      "line": 528,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "dc66ec2c70736fca8e83ecd45d970bb588953ab57238a44ab52bedaf17572590",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "dc66ec2c70736fca8e83ecd45d970bb588953ab57238a44ab52bedaf17572590"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_entry_checks.py:543` \u2014 R4 \u2014 `drop_page_breaks` nests three levels (`for i`, `for step in (-1, 1)`, `while`) and does two jobs (find headings, find the nearest non-blank neighbour). Fix: move the neighbour search into a small helper that returns the index of the nearest non-blank line or None.",
+      "file": "scripts/_entry_checks.py",
+      "line": 543,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "dc66ec2c70736fca8e83ecd45d970bb588953ab57238a44ab52bedaf17572590",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "dc66ec2c70736fca8e83ecd45d970bb588953ab57238a44ab52bedaf17572590"
+        }
+      ]
+    }
+  }
+}
