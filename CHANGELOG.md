@@ -9,6 +9,14 @@
 
 ---
 
+## 2026-12-03
+
+### The quote check no longer reports a correct quote that spans a PDF page break (task #266)
+- **Why**: the PDF fetcher writes `## Page N (method)` between pages, often with the printed page number on a line beside it, and the words "Page", the number and the method became tokens inside the raw's key. A correct quote of a sentence across a break was reported as "worded differently", and the author split it in two to get past the warning (improver pass `2026-12-01-mixed` P8: the Yoon et al. ART entry in agentic-design).
+- **What**: new `drop_page_breaks` in `_entry_checks.py`; `check_quotes` runs it on the source's own text after `split_transcriptions` and before `raw_key`, so it drops each fetcher heading (`## Page N (pdftotext|pypdf|ocr)`, exactly that form) and the nearest non-blank line on each side of it when that line is only digits, whatever the number (the survey of the notebooks found printed book numbers that are neither N-1 nor N). Nothing else changes: the quote side, the warning texts, the severity (a warning), the raw file on disk and `read_raw_text` are as before; a heading still ends a `## Transcribed from` section; `raw_key` and the repo-raw trim are untouched. The gate, `--regate` and the lint backlog all call `check_quotes`, so all three see it. Any other page marker (`## Page 3 (draft)`, "Page 3 of 40", roman numerals, "- 12 -", `12a`) still warns. `wiki-frontmatter-best-practices.md` (framework-version 23) and the `wiki-update` usage page add the clause to the list of what the comparison ignores.
+- **Tests**: new `tests/scripts/test_quote_page_breaks.py` (the two-page raw red first; the number before, after and on both sides of the heading, blank lines, CRLF, first and last line, the narrow cases that must still warn, the transcription split and an untouched raw file); `test_quote_check.py`, `test_quote_pieces.py` and `test_fetch_pdf_columns.py` stay green. Checked once on a real PDF raw (agentic-design, the sentence across the page 2 to 3 break): one "worded differently" warning before, none after, and the same sentence with one word changed still warns.
+- **Migration**: none to run now; nothing was installed, the install is deferred to task #269, which runs `-RefreshOnly` and deploys the improver-pass changes together. Entries already filed are not re-checked.
+
 ## 2026-12-02
 
 ### wrap-up revises every flagged living page, with helpers for the ones the session did not touch (task #259)

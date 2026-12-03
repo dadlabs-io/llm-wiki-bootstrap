@@ -6,7 +6,7 @@ ingested_by: claude-code
 tier: self
 confidence: high
 framework-contract: true
-framework-version: 22
+framework-version: 23
 last_reviewed: 2026-10-23
 review_after: 2027-01-20
 tags: [best-practices, frontmatter, wiki, authoring, self-authored, canonical, spec, icarus-schema]
@@ -288,7 +288,7 @@ The same check runs over the installed `~/.claude/skills/*/SKILL.md` and `~/.cla
 - `tags` ≥ 3 — warning
 - fewer than 30 non-blank body lines AND fewer than 300 words, with no `stub` tag — warning
 - numeric claims in prose outside a `>` blockquote — warning (numbers are quoted and attributed, never paraphrased). Not on a `kind: living` page: its figures describe our own system, not an outside source (2026-10-22)
-- each quote on a `>` line is compared with the text of `raw_path` (2026-09-23), with any piece under four words skipped. A double-quoted span is checked on its own, and a `>` line with none is checked whole, minus a trailing ` — attribution`. The comparison ignores case, punctuation, line breaks, HTML entities, transcript timestamps and speech fillers. `...`, `…` and a `[bracketed insertion]` split a quote into pieces that must appear in the raw in that order. A piece gets a warning when it is **worded differently** (one end matches, the rest does not), **not found** (a wrong quote, or a raw that lacks the passage), or **out of order**. Callouts (`> [!note]`), a forward pointer (a `>` line opening with a bold label and a link to a wiki page, such as `> **Current design:** [60 Members](../architecture/60-members.md)`; 2026-10-22), fenced code and raws with no text (PDF, image) are not checked. The fix is the source's exact words, or the line moved out of `>` as paraphrase.
+- each quote on a `>` line is compared with the text of `raw_path` (2026-09-23), with any piece under four words skipped. A double-quoted span is checked on its own, and a `>` line with none is checked whole, minus a trailing ` — attribution`. The comparison ignores case, punctuation, line breaks, HTML entities, transcript timestamps, speech fillers, and a PDF page's `## Page N (...)` heading with the bare page number beside it (so a quote across a page break is not reported). `...`, `…` and a `[bracketed insertion]` split a quote into pieces that must appear in the raw in that order. A piece gets a warning when it is **worded differently** (one end matches, the rest does not), **not found** (a wrong quote, or a raw that lacks the passage), or **out of order**. Callouts (`> [!note]`), a forward pointer (a `>` line opening with a bold label and a link to a wiki page, such as `> **Current design:** [60 Members](../architecture/60-members.md)`; 2026-10-22), fenced code and raws with no text (PDF, image) are not checked. The fix is the source's exact words, or the line moved out of `>` as paraphrase.
 Exempt: wiki-root hub pages, `_`-prefixed system files, `framework-contract: true` docs, `type: rollback|review` entries.
 
 **Icarus schema checks** (default WARN; `--strict` flips to error / non-zero exit):

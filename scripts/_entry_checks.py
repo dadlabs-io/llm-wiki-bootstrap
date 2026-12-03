@@ -37,7 +37,9 @@ Checks (rubric dimension → rule → severity):
                that block, nothing after the block (2026-09-14)
   fidelity   → every quoted span on a `>` line is in the raw source,   → WARNING
                its `...` pieces in the source's order (2026-09-23; only
-               when the caller passes the raw text — see check_quotes)
+               when the caller passes the raw text — see check_quotes; a PDF
+               page's `## Page N (...)` heading and the bare page number
+               beside it are ignored — see drop_page_breaks, 2026-12-03)
 
 Retired entries (`superseded_by` / `status: superseded`, frontmatter spec) are
 exempt, and `is_superseded()` is how the INDEX, MAP, search and the orphan list
@@ -522,6 +524,33 @@ def quote_pieces(body: str) -> list[list[tuple[str, str]]]:
     return spans_out
 
 
+_PAGE_HEADING_RE = re.compile(r"## Page [0-9]+ \((?:pdftotext|pypdf|ocr)\)")
+_PAGE_NUMBER_RE = re.compile(r"[0-9]+")
+
+
+def drop_page_breaks(text: str) -> str:
+    """The source's own text without the PDF fetcher's page breaks, so a quote across one is found (task #266). A line is
+    a page heading when its stripped text is exactly `## Page <digits> (pdftotext|pypdf|ocr)`; it is dropped, and so is the
+    nearest non-blank line above it and the nearest below it when that line is only ASCII digits (`12`, `  213`), whatever
+    its value. Any other form (`## Page 3 (draft)`, `Page 3 of 40`, `iv`, `12a`, `- 12 -`) is kept, as is a number not
+    beside a heading. Text with no heading is returned as given. Only the text compared is changed, never the raw file."""
+    lines = text.splitlines()
+    drop = set()
+    for i, line in enumerate(lines):
+        if not _PAGE_HEADING_RE.fullmatch(line.strip()):
+            continue
+        drop.add(i)
+        for step in (-1, 1):
+            j = i + step
+            while 0 <= j < len(lines) and not lines[j].strip():
+                j += step
+            if 0 <= j < len(lines) and _PAGE_NUMBER_RE.fullmatch(lines[j].strip()):
+                drop.add(j)
+    if not drop:
+        return text
+    return "\n".join(line for i, line in enumerate(lines) if i not in drop)
+
+
 def check_quotes(body: str, raw_text: str | None) -> list[str]:
     """Every double-quoted span on a `>` line must be in the raw: each piece
     between ellipses a substring of it, the pieces in the raw's order. A `>`
@@ -532,6 +561,7 @@ def check_quotes(body: str, raw_text: str | None) -> list[str]:
     if not raw_text:
         return []
     own_text, transcribed_text = split_transcriptions(raw_text)
+    own_text = drop_page_breaks(own_text)
     raw = raw_key(own_text)
     raw_rev = raw[::-1]
     transcribed = raw_key(transcribed_text)

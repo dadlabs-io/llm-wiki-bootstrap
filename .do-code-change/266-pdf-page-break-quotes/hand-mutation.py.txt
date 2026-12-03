@@ -1,0 +1,94 @@
+"""Hand-rolled mutation pass for change 266 (the project's mutation setting is on-demand and prove_tests_bite.py cannot see
+scripts/; Mark 2026-11-20: a change that edits scripts/ gets a hand pass on its changed lines, recorded in implement-log.md).
+
+Usage: uv run python hand-mutation.py <scratch-root> <result.json>
+Copies scripts/ and tests/scripts/ of the repo into <scratch-root>, plants one bug at a time in the COPY of
+scripts/_entry_checks.py, and runs the test files from the copy (each test finds its scripts/ from its own __file__).
+A mutant is killed when a test file exits non-zero; test_quote_page_breaks.py runs first, then the three invariant suites."""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(r"C:\github.com\llm-wiki-bootstrap")
+SCRATCH = Path(sys.argv[1])
+OUT = Path(sys.argv[2])
+FILES = ["test_quote_page_breaks.py", "test_quote_check.py", "test_quote_pieces.py", "test_fetch_pdf_columns.py"]
+
+if SCRATCH.exists():
+    shutil.rmtree(SCRATCH)
+(SCRATCH / "tests").mkdir(parents=True)
+shutil.copytree(REPO / "scripts", SCRATCH / "scripts")
+shutil.copytree(REPO / "tests" / "scripts", SCRATCH / "tests" / "scripts")
+TARGET = SCRATCH / "scripts" / "_entry_checks.py"
+ORIG = (REPO / "scripts" / "_entry_checks.py").read_text(encoding="utf-8")
+
+M = []
+
+
+def m(i, old, new):
+    M.append((i, old, new))
+
+
+m("M0-canary", "    if not raw_text:\n        return []\n    own_text", "    if not raw_text:\n        return [1]\n    own_text")
+m("M1", 'r"## Page [0-9]+ \\((?:pdftotext|pypdf|ocr)\\)"', 'r"## Page [0-9]* \\((?:pdftotext|pypdf|ocr)\\)"')
+m("M2", "(?:pdftotext|pypdf|ocr)", "(?:pdftotext|pypdf)")
+m("M3", "(?:pdftotext|pypdf|ocr)", "(?:pdftotext|ocr)")
+m("M4", "(?:pdftotext|pypdf|ocr)", "(?:pypdf|ocr)")
+m("M5", "_PAGE_NUMBER_RE = re.compile(r\"[0-9]+\")", "_PAGE_NUMBER_RE = re.compile(r\"[0-9]*\")")
+m("M6", "for step in (-1, 1):", "for step in (-1,):")
+m("M7", "for step in (-1, 1):", "for step in (1,):")
+m("M8", "while 0 <= j < len(lines) and not lines[j].strip():", "while j >= 0 and j < len(lines) and not lines[j].strip():")
+m("M9", "if 0 <= j < len(lines) and _PAGE_NUMBER_RE.fullmatch(lines[j].strip()):", "if j < len(lines) and _PAGE_NUMBER_RE.fullmatch(lines[j].strip()):")
+m("M10", "if 0 <= j < len(lines) and _PAGE_NUMBER_RE.fullmatch(lines[j].strip()):", "if 0 <= j and _PAGE_NUMBER_RE.fullmatch(lines[j].strip()):")
+m("M11", "while 0 <= j < len(lines) and not lines[j].strip():", "while 0 <= j < len(lines) and False:")
+m("M12", "while 0 <= j < len(lines) and not lines[j].strip():\n                j += step", "while 0 <= j < len(lines) and not lines[j].strip():\n                j += 1")
+m("M13", "if not _PAGE_HEADING_RE.fullmatch(line.strip()):", "if not _PAGE_HEADING_RE.fullmatch(line):")
+m("M14", "if not _PAGE_HEADING_RE.fullmatch(line.strip()):", "if not _PAGE_HEADING_RE.match(line.strip()):")
+m("M15", "if not _PAGE_HEADING_RE.fullmatch(line.strip()):", "if not _PAGE_HEADING_RE.search(line.strip()):")
+m("M16", "        drop.add(i)\n        for step", "        for step")
+m("M17", "                drop.add(j)\n    if not drop:", "                pass\n    if not drop:")
+m("M18", "    if not drop:\n        return text\n", "")
+m("M19", "_PAGE_NUMBER_RE.fullmatch(lines[j].strip())", "_PAGE_NUMBER_RE.fullmatch(lines[j])")
+m("M20", "_PAGE_NUMBER_RE.fullmatch(lines[j].strip())", "_PAGE_NUMBER_RE.match(lines[j].strip())")
+m("M21", "_PAGE_NUMBER_RE.fullmatch(lines[j].strip())", "_PAGE_NUMBER_RE.search(lines[j].strip())")
+m("M22", "    own_text = drop_page_breaks(own_text)\n", "")
+m("M23", "    own_text = drop_page_breaks(own_text)\n    raw = raw_key(own_text)", "    raw = raw_key(own_text)\n    own_text = drop_page_breaks(own_text)")
+m("M24", "    own_text = drop_page_breaks(own_text)\n    raw = raw_key(own_text)\n    raw_rev = raw[::-1]\n    transcribed = raw_key(transcribed_text)",
+  "    own_text = drop_page_breaks(own_text)\n    raw = raw_key(own_text)\n    raw_rev = raw[::-1]\n    transcribed = raw_key(drop_page_breaks(transcribed_text))")
+m("M25", 'return "\\n".join(line for i, line in enumerate(lines) if i not in drop)', 'return "\\n".join(line for i, line in enumerate(lines) if i in drop)')
+m("M26", "    lines = text.splitlines()\n    drop = set()", "    lines = text.split(\"\\n\")\n    drop = set()")
+def run(f):
+    p = subprocess.run(["uv", "run", "python", f"tests/scripts/{f}"], cwd=SCRATCH, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=300)
+    lines = p.stdout.strip().splitlines() or [""]
+    return p.returncode == 0, lines[-1]
+
+
+for f in FILES:
+    ok, tail = run(f)
+    print(f"baseline {f}: {tail}", flush=True)
+    assert ok, f"unmutated {f} is not green"
+
+results = []
+for mid, old, new in M:
+    assert ORIG.count(old) == 1, f"{mid}: old text occurs {ORIG.count(old)} times: {old!r}"
+    TARGET.write_text(ORIG.replace(old, new), encoding="utf-8", newline="\n")
+    killed_by = None
+    try:
+        for f in FILES:
+            ok, tail = run(f)
+            if not ok:
+                killed_by = f
+                break
+    finally:
+        TARGET.write_text(ORIG, encoding="utf-8", newline="\n")
+    line = ORIG[: ORIG.index(old)].count("\n") + 1
+    results.append({"id": mid, "line": line, "change": f"{old.strip()}  ->  {new.strip()}", "killed_by": killed_by,
+                    "killed": killed_by is not None})
+    print(f"{mid} _entry_checks.py:{line} {'killed by ' + killed_by if killed_by else 'SURVIVED'}", flush=True)
+    OUT.write_text(json.dumps(results, indent=1), encoding="utf-8")
+
+s = sum(not r["killed"] for r in results)
+print(f"total {len(results)}, killed {len(results) - s}, survived {s}")

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-03T07:24:44Z",
+  "repo_root": "C:/github.com/llm-wiki-bootstrap",
+  "baseline_sha": "c41bcb7ba6dfdc218383c793a1a944203c5bc2c5",
+  "head_at_capture": "012ffb6aac4886a745070f0cf603cebf2e7bb5a1",
+  "tree_was_clean": false,
+  "untracked_at_baseline": {},
+  "untracked_capped": false,
+  "artifact_dir": ".do-code-change/266-pdf-page-break-quotes"
+}

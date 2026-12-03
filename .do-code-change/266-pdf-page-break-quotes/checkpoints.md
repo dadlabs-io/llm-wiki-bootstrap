@@ -24,4 +24,24 @@ verbatim from the dialog:
 `follows from` Facts: shown in requirements.md; none objected to. Branch: stays on main (small path; none asked for).
 Seams A-C in plan.md's Testing Decisions confirmed with the plan.
 
+## Standing instruction from the requester — 2026-12-03
+
+Mark, terminal, verbatim: "I'm headed to bed. Can you proceed with the assigned task(s) and can you create a web page with any assumptions and or questions you have and I can review in the morning (leave place for notes to be added, and include your recommendations). I trust your judgement in deciding so you can move forward. Be sure to include your project name in the title so I know whose questions are who's. Can you then do a /wrap-up so we dont worry about lost context overnight when it clears things out? Any questions before I go?"
+
+How the run reads it: later checkpoints (a fix round, a Pre-finish named FAIL) are decided by the run on its recommendation and listed on the morning page for Mark to reverse; the Finishing decision on main with verify PASS is `keep` (no question, per the workflow); nothing is installed (#269); /wrap-up runs at the end.
+
+## Implement — 2026-12-03
+
+- Step 5 live proof (developer's run, full commands in implement-log.md "Step 5"): agentic-design
+  `raw/2026-10-05-22573675ada52a8ca8a97a1a4b4326b2f208a071.md`, the sentence "This work demonstrates that AI systems can
+  notice anomalies in primary biological data and surface them as a human expert would, easing the curation bottleneck in
+  genome mining at a large scale." (raw lines 94-102, the number `2` at line 96, `## Page 3 (pdftotext)` at line 99).
+  Before (7a52a7d code): 1 "worded differently" warning. After: 0. With "easing" changed to "hindering": 1 warning after the
+  change. The raw's sha256 unchanged.
+- Orchestrator re-ran the suites fresh: test_quote_page_breaks.py 55/55, test_quote_check.py 40/40.
+- Ruling, decided by the run under Mark's 2026-12-03 instruction (on the morning page): the hand-mutation survivor M24 (a
+  level-1 `# Transcribed from` section is not ended by a `## Page` heading, so fetcher headings inside it would stay) gets no
+  handling and no test. The documented form is `## Transcribed from` (skills/wiki-update/fetchers.md), and Mark's #255 rule
+  is "flag bad input, don't chase every form". Survivors M5, M8, M9, M26 are equivalent (implement-log.md).
+
 Load-bearing (non-binding opinion): lightly — a warn-only check that gets fewer false warnings; the raw and the quote side are untouched.

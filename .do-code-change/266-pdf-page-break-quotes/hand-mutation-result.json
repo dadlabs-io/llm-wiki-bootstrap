@@ -1,0 +1,191 @@
+[
+ {
+  "id": "M0-canary",
+  "line": 561,
+  "change": "if not raw_text:\n        return []\n    own_text  ->  if not raw_text:\n        return [1]\n    own_text",
+  "killed_by": "test_quote_check.py",
+  "killed": true
+ },
+ {
+  "id": "M1",
+  "line": 527,
+  "change": "r\"## Page [0-9]+ \\((?:pdftotext|pypdf|ocr)\\)\"  ->  r\"## Page [0-9]* \\((?:pdftotext|pypdf|ocr)\\)\"",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M2",
+  "line": 527,
+  "change": "(?:pdftotext|pypdf|ocr)  ->  (?:pdftotext|pypdf)",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M3",
+  "line": 527,
+  "change": "(?:pdftotext|pypdf|ocr)  ->  (?:pdftotext|ocr)",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M4",
+  "line": 527,
+  "change": "(?:pdftotext|pypdf|ocr)  ->  (?:pypdf|ocr)",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M5",
+  "line": 528,
+  "change": "_PAGE_NUMBER_RE = re.compile(r\"[0-9]+\")  ->  _PAGE_NUMBER_RE = re.compile(r\"[0-9]*\")",
+  "killed_by": null,
+  "killed": false
+ },
+ {
+  "id": "M6",
+  "line": 543,
+  "change": "for step in (-1, 1):  ->  for step in (-1,):",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M7",
+  "line": 543,
+  "change": "for step in (-1, 1):  ->  for step in (1,):",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M8",
+  "line": 545,
+  "change": "while 0 <= j < len(lines) and not lines[j].strip():  ->  while j >= 0 and j < len(lines) and not lines[j].strip():",
+  "killed_by": null,
+  "killed": false
+ },
+ {
+  "id": "M9",
+  "line": 547,
+  "change": "if 0 <= j < len(lines) and _PAGE_NUMBER_RE.fullmatch(lines[j].strip()):  ->  if j < len(lines) and _PAGE_NUMBER_RE.fullmatch(lines[j].strip()):",
+  "killed_by": null,
+  "killed": false
+ },
+ {
+  "id": "M10",
+  "line": 547,
+  "change": "if 0 <= j < len(lines) and _PAGE_NUMBER_RE.fullmatch(lines[j].strip()):  ->  if 0 <= j and _PAGE_NUMBER_RE.fullmatch(lines[j].strip()):",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M11",
+  "line": 545,
+  "change": "while 0 <= j < len(lines) and not lines[j].strip():  ->  while 0 <= j < len(lines) and False:",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M12",
+  "line": 545,
+  "change": "while 0 <= j < len(lines) and not lines[j].strip():\n                j += step  ->  while 0 <= j < len(lines) and not lines[j].strip():\n                j += 1",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M13",
+  "line": 540,
+  "change": "if not _PAGE_HEADING_RE.fullmatch(line.strip()):  ->  if not _PAGE_HEADING_RE.fullmatch(line):",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M14",
+  "line": 540,
+  "change": "if not _PAGE_HEADING_RE.fullmatch(line.strip()):  ->  if not _PAGE_HEADING_RE.match(line.strip()):",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M15",
+  "line": 540,
+  "change": "if not _PAGE_HEADING_RE.fullmatch(line.strip()):  ->  if not _PAGE_HEADING_RE.search(line.strip()):",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M16",
+  "line": 542,
+  "change": "drop.add(i)\n        for step  ->  for step",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M17",
+  "line": 548,
+  "change": "drop.add(j)\n    if not drop:  ->  pass\n    if not drop:",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M18",
+  "line": 549,
+  "change": "if not drop:\n        return text  ->  ",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M19",
+  "line": 547,
+  "change": "_PAGE_NUMBER_RE.fullmatch(lines[j].strip())  ->  _PAGE_NUMBER_RE.fullmatch(lines[j])",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M20",
+  "line": 547,
+  "change": "_PAGE_NUMBER_RE.fullmatch(lines[j].strip())  ->  _PAGE_NUMBER_RE.match(lines[j].strip())",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M21",
+  "line": 547,
+  "change": "_PAGE_NUMBER_RE.fullmatch(lines[j].strip())  ->  _PAGE_NUMBER_RE.search(lines[j].strip())",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M22",
+  "line": 564,
+  "change": "own_text = drop_page_breaks(own_text)  ->  ",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M23",
+  "line": 564,
+  "change": "own_text = drop_page_breaks(own_text)\n    raw = raw_key(own_text)  ->  raw = raw_key(own_text)\n    own_text = drop_page_breaks(own_text)",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M24",
+  "line": 564,
+  "change": "own_text = drop_page_breaks(own_text)\n    raw = raw_key(own_text)\n    raw_rev = raw[::-1]\n    transcribed = raw_key(transcribed_text)  ->  own_text = drop_page_breaks(own_text)\n    raw = raw_key(own_text)\n    raw_rev = raw[::-1]\n    transcribed = raw_key(drop_page_breaks(transcribed_text))",
+  "killed_by": null,
+  "killed": false
+ },
+ {
+  "id": "M25",
+  "line": 551,
+  "change": "return \"\\n\".join(line for i, line in enumerate(lines) if i not in drop)  ->  return \"\\n\".join(line for i, line in enumerate(lines) if i in drop)",
+  "killed_by": "test_quote_page_breaks.py",
+  "killed": true
+ },
+ {
+  "id": "M26",
+  "line": 537,
+  "change": "lines = text.splitlines()\n    drop = set()  ->  lines = text.split(\"\\n\")\n    drop = set()",
+  "killed_by": null,
+  "killed": false
+ }
+]

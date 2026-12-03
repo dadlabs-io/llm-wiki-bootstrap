@@ -1,0 +1,327 @@
+[
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_is_clean_for_a_quote_across_a_page_break_with_the_number_before_the_heading",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9e62c4511922497bc6ed2bf8af76e71bc9a9be51b1494f09a688e6e35afff255",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_quote_page_breaks.py",
+      "exit": 1,
+      "tail": "FAIL check_quotes_is_clean_for_a_quote_across_a_page_break_with_the_number_before_the_heading: the whole sentence across the break is not reported  [['1 quoted fragment(s) on `>` lines worded differently from the raw source (e.g. \"the committee agreed that the budget should rise sharply over the next three yea\ufffd\") \ufffd quote the source word for word, or take the line out of `>` and write it as paraphrase (rubric: extraction fidelity)']]\n0/1 passed",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_still_warns_for_a_wrong_word_across_a_page_break",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2c8294ce7490a69f0b81d64a50e3cafcefa8927137d6f90ea031ab8cb9ca51c0",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (a misquote already warned); bite proven by planting check_quotes returning [] in a scratch copy: it failed (scratchpad bite.py noop_check)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_entry_body_keeps_a_page_break_misquote_a_warning",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2e51b7458d9b62201a35f1bc16b206d9a1d560b519f57ffed2c44eaca9ac56ed",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (a misquote already warned, never an error); bite proven by planting check_quotes returning [] in a scratch copy: it failed (scratchpad bite.py noop_check)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_is_clean_for_a_quote_across_a_page_break_with_the_number_after_the_heading",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1ae0fb18190e9479592ffd1483d40073bc45bb81e0792378bd9af967899af047",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_quote_page_breaks.py",
+      "exit": 1,
+      "tail": "PASS check_quotes_is_clean_for_a_quote_across_a_page_break_with_the_number_before_the_heading: the whole sentence across the break is not reported\nFAIL check_quotes_is_clean_for_a_quote_across_a_page_break_with_the_number_after_the_heading: the whole sentence across the break is not reported  [['1 quoted fragment(s) on `>` lines worded differently from the raw source (e.g. \"the committee agreed that the budget should rise sharply over the next three yea\ufffd\") \ufffd quote the source word for word, or take the line out of `>` and write it as paraphrase (rubric: extraction fidelity)']]\nPASS check_quotes_still_warns_for_a_wrong_word_across_a_page_break: one word changed after the break is still one `worded differently` warning\nPASS check_entry_body_keeps_a_page_break_misquote_a_warning: the misquote is a warning and never an error\n3/4 passed",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_is_clean_for_a_quote_across_a_page_break_with_a_number_on_both_sides",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9af2da5dd44b1c903cf26df23c66199aebca0e945f49f1c3afe3e185c9b11662",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_quote_page_breaks.py",
+      "exit": 1,
+      "tail": "PASS check_quotes_is_clean_for_a_quote_across_a_page_break_with_the_number_before_the_heading: the whole sentence across the break is not reported\nFAIL check_quotes_is_clean_for_a_quote_across_a_page_break_with_the_number_after_the_heading: the whole sentence across the break is not reported  [['1 quoted fragment(s) on `>` lines worded differently from the raw source (e.g. \"the committee agreed that the budget should rise sharply over the next three yea\ufffd\") \ufffd quote the source word for word, or take the line out of `>` and write it as paraphrase (rubric: extraction fidelity)']]\nFAIL check_quotes_is_clean_for_a_quote_across_a_page_break_with_a_number_on_both_sides: the printed number before and the page number after both go  [['1 quoted fragment(s) on `>` lines worded differently from the raw source (e.g. \"the committee agreed that the budget should rise sharply over the next three yea\ufffd\") \ufffd quote the source word for word, or take the line out of `>` and write it as paraphrase (rubric: extraction fidelity)']]\nFAIL drop_page_breaks_drops_the_number_after_the_heading_with_none_one_or_three_blank_lines: 0 blank line(s) between the heading and its number  [['first', 'half', '12', 'second', 'half']]\nFAIL drop_page_breaks_drops_the_number_after_the_heading_with_none_one_or_three_blank_lines: 1 blank line(s) between the heading and its number  [['first', 'half', '12', 'second', 'half']]\nFAIL drop_page_breaks_drops_the_number_after_the_heading_with_none_one_or_three_blank_lines: 3 blank line(s) between the heading and its number  [['first', 'half', '12', 'second', 'half']]\nPASS check_quotes_still_warns_for_a_wrong_word_across_a_page_break: one word changed after the break is still one `worded differently` warning\nPASS check_entry_body_keeps_a_page_break_misquote_a_warning: the misquote is a warning and never an error\n3/8 passed",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "drop_page_breaks_drops_the_number_after_the_heading_with_none_one_or_three_blank_lines",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "acb2fd4fc9a369ec16d32509052c773fb563ac5151b9f6804d6562857050da7b",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_quote_page_breaks.py",
+      "exit": 1,
+      "tail": "PASS check_quotes_is_clean_for_a_quote_across_a_page_break_with_the_number_before_the_heading: the whole sentence across the break is not reported\nFAIL check_quotes_is_clean_for_a_quote_across_a_page_break_with_the_number_after_the_heading: the whole sentence across the break is not reported  [['1 quoted fragment(s) on `>` lines worded differently from the raw source (e.g. \"the committee agreed that the budget should rise sharply over the next three yea\ufffd\") \ufffd quote the source word for word, or take the line out of `>` and write it as paraphrase (rubric: extraction fidelity)']]\nFAIL check_quotes_is_clean_for_a_quote_across_a_page_break_with_a_number_on_both_sides: the printed number before and the page number after both go  [['1 quoted fragment(s) on `>` lines worded differently from the raw source (e.g. \"the committee agreed that the budget should rise sharply over the next three yea\ufffd\") \ufffd quote the source word for word, or take the line out of `>` and write it as paraphrase (rubric: extraction fidelity)']]\nFAIL drop_page_breaks_drops_the_number_after_the_heading_with_none_one_or_three_blank_lines: 0 blank line(s) between the heading and its number  [['first', 'half', '12', 'second', 'half']]\nFAIL drop_page_breaks_drops_the_number_after_the_heading_with_none_one_or_three_blank_lines: 1 blank line(s) between the heading and its number  [['first', 'half', '12', 'second', 'half']]\nFAIL drop_page_breaks_drops_the_number_after_the_heading_with_none_one_or_three_blank_lines: 3 blank line(s) between the heading and its number  [['first', 'half', '12', 'second', 'half']]\nPASS check_quotes_still_warns_for_a_wrong_word_across_a_page_break: one word changed after the break is still one `worded differently` warning\nPASS check_entry_body_keeps_a_page_break_misquote_a_warning: the misquote is a warning and never an error\n3/8 passed",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_is_clean_for_a_quote_across_a_page_break_with_no_number_beside_the_heading",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "db4d748172d08282712f44c3a4734a60c4aff4a6b0dc036b8b6e3d6c73266024",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (the step-1 code already drops the heading alone); bite proven: scratch copy with drop_page_breaks returning its text unchanged failed it (bite.py no_drop)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "drop_page_breaks_drops_the_number_before_the_heading_with_none_one_or_three_blank_lines",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ecd15890e2529de65a5312635359e0c48163e1abce0f14e91812532112c5dd26",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (step 1's rule skips blank lines already); bite proven: a scratch copy that looks only at the line just above the heading failed the 1 and 3 blank-line cases (bite.py before_only_blank)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "drop_page_breaks_keeps_the_text_when_the_heading_is_the_first_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b8be6bd1f0efeb489068157d2c0510cbbf56696aa1c7ad65e3e1d6d492c4d6ed",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (no wrap-around); bite proven: a scratch copy whose upward walk wraps to the last line dropped the trailing 7 and failed it (bite.py wrap_index)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "drop_page_breaks_keeps_the_text_when_the_heading_is_the_last_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2317de64bd03edc2b8351a56d9dd1c63b25caf6a5f587f77718af2e1c2afafc7",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (the downward walk is bounded); bite proven: a scratch copy with no upper bound raised IndexError and failed it (bite.py unbounded)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_is_clean_for_a_quote_across_a_page_break_with_crlf_line_ends",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dc8d7804c95f0c19582806bf577b37589e7dbb0928c0a62aca35f0b55080fbbd",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (splitlines and strip handle CRLF; check_quotes also normalises line ends in split_transcriptions first, so the test also calls drop_page_breaks directly); bite proven: a scratch copy that splits on LF and matches the heading unstripped failed the direct assertion (bite.py no_strip)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_still_warns_when_the_lone_number_is_not_beside_a_heading",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d64466e9725ad25c27b402c9b0daa4a208c4b3f9a79ed0fd1043c9be5407117c",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (a lone number is kept today); bite proven: a scratch copy that drops every digits-only line and the heading failed both its checks (bite.py lone_numbers)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_still_warns_across_a_draft_page_heading",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1198148c7fa8c17edd1f4a64dad97e89ca882de20b99b0cfbe28231633145d54",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written; bite proven: a scratch copy whose heading pattern also accepts (draft) failed it (bite.py draft_heading)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_still_warns_when_the_page_number_has_other_characters",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "553e97ee64df3b227fee8e8fc07edbe4dd755ecee0ecbde3687f64dbeadc46f4",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written; bite proven: a scratch copy whose number pattern also accepts 12a, - 12 -, iv, 12 percent and 3.5 failed all ten cases (bite.py other_chars_number)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_still_warns_for_a_quote_that_carries_the_heading_words",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9dd37142e170b8a609157418e25ed693e5c642e8c0a647f70d0ea0c3cfcb1cbe",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (the quote side is untouched); bite proven: a scratch copy of quote_pieces that removes the heading words from the quote failed it (bite.py strip_quote_side)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "drop_page_breaks_returns_a_text_with_no_heading_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8413d54a87e3276c53b5bb654dc819c4118171a89695871ffdad8ade5caf7ee4",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (no heading returns the argument); bite proven: a scratch copy that always re-splits and rejoins failed the trailing-newline and CRLF cases (bite.py rejoin)",
+      "date": "2026-12-03"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claims any headingless text; the inputs were only lone-number shapes, so five more headingless inputs (empty, prose, bare 12, draft heading, near-miss headings) were added; no assertion removed",
+        "date": "2026-12-03",
+        "step": 3,
+        "hash": "8413d54a87e3276c53b5bb654dc819c4118171a89695871ffdad8ade5caf7ee4"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claims any headingless text; the inputs were only lone-number shapes, so five more headingless inputs (empty, prose, bare 12, draft heading, near-miss headings) were added; no assertion removed"
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_is_clean_for_a_quote_in_the_text_after_a_page_heading_that_ends_a_transcription",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c29f1aaefba83d806dece4ada844be1c6f8448ea4893e16bf30716317faa2b83",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (the drop runs after the split); bite proven: a scratch copy that drops page breaks before split_transcriptions failed it (bite.py drop_before_split)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "check_quotes_still_ends_a_transcription_at_a_page_heading",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "263e29e0751c8c6684a5ce23d13b7ed946c39e5d1b083463fd29128e2566ef6f",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (the drop runs after the split); bite proven: a scratch copy that drops page breaks before split_transcriptions failed the new assertion (bite.py drop_before_split), and one that finds no transcription failed the first (bite.py no_transcription_split)",
+      "date": "2026-12-03"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claims the transcription ends at the page heading but the one assertion only showed the slide quote inside it; a second assertion (the text after the heading is own text) added, none removed",
+        "date": "2026-12-03",
+        "step": 4,
+        "hash": "263e29e0751c8c6684a5ce23d13b7ed946c39e5d1b083463fd29128e2566ef6f"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claims the transcription ends at the page heading but the one assertion only showed the slide quote inside it; a second assertion (the text after the heading is own text) added, none removed"
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "read_raw_text_returns_a_pdf_raw_with_its_page_headings_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d90623a90d376154d8928483caf2a9dd5b0cff88d7f47dc164f7e4b48e4d8607",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard, green when written (read_raw_text is untouched); bite proven twice: a scratch read_raw_text that drops page breaks failed the text check (bite.py read_drops), one that writes the dropped text back to the file failed the byte-hash check (bite.py read_rewrites)",
+      "date": "2026-12-03"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1 note: the quote handed to check_entry_body was not in the raw; changed it to words the raw holds (\"Page two text here\"); no assertion removed",
+        "date": "2026-12-03",
+        "step": 4,
+        "hash": "d90623a90d376154d8928483caf2a9dd5b0cff88d7f47dc164f7e4b48e4d8607"
+      }
+    ],
+    "unfrozen_reason": "name review round 1 note: the quote handed to check_entry_body was not in the raw; changed it to words the raw holds (\"Page two text here\"); no assertion removed"
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "drop_page_breaks_keeps_a_line_that_is_not_the_fetchers_exact_heading",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4819fb1a359d8031800b46b55dd75a7f3a2cdf05df1a19bcaa6193992a4889a2",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "added after the hand mutation pass, green when written (the rule was already exact); bite proven by the pass: it killed M1 (digits optional), M14 (match for fullmatch) and M15 (search for fullmatch), which survived before this test (hand-mutation-result.json)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "drop_page_breaks_drops_a_heading_of_each_method_whatever_its_padding",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "295f71bf621588de155f54e483d3ed13ff0bd16a572ba255f43f240f21e6d892",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "added after the hand mutation pass, green when written; bite proven by the pass: it killed M2 (ocr missing), M3 (pypdf missing) and M13 (no strip on the heading), which survived before this test (hand-mutation-result.json)",
+      "date": "2026-12-03"
+    },
+    "retired": {
+      "reason": "renamed to drop_page_breaks_drops_a_heading_of_each_method_padded_with_spaces_or_a_tab after name review round 1 (the old name claimed any padding, five shapes are asserted); the developer's own test of this run, plan did not fix its name; assertions unchanged",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "drop_page_breaks_drops_a_heading_of_each_method_padded_with_spaces_or_a_tab",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "04e0add054cb6f41fd94b61648da2fcf84c534e6fa41ab8324565923ee4d0428",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "renamed from ..._whatever_its_padding (name review round 1), assertions unchanged, green when written; bite proven by the hand mutation pass: it killed M2 (ocr missing), M3 (pypdf missing) and M13 (no strip on the heading), which survived before the test existed (hand-mutation-result.json)",
+      "date": "2026-12-03"
+    }
+  }
+]
