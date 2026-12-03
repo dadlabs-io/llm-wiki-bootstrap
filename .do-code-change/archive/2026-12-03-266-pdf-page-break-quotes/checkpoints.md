@@ -77,3 +77,9 @@ How the run reads it: later checkpoints (a fix round, a Pre-finish named FAIL) a
   The ambiguity goes to agent-builder as a skill suggestion.
 
 Load-bearing (non-binding opinion): lightly — a warn-only check that gets fewer false warnings; the raw and the quote side are untouched.
+
+## Finishing decision — 2026-12-03
+
+keep — verify VERDICT: PASS (verification-result.md), on the branch the run started on (main). No question asked; Mark's
+standing instruction of 2026-12-03 (recorded above) applies. Nothing installed (deployment is task #269). Record tags:
+`code-change`, group skills, specific tag `wiki-update`; it revises no earlier recorded change.
