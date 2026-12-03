@@ -59,7 +59,9 @@ How the run reads it: later checkpoints (a fix round, a Pre-finish named FAIL) a
     and 5 others failed (50/56); restored, 56/56. Search for the pattern: the only other `check_entry_body` call in the
     file (`check_entry_body_keeps_a_page_break_misquote_a_warning`) already asserts its result.
   - standards-2: `_PAGE_NUMBER_RE` renamed `_BARE_DIGITS_RE` (both uses; no other file names it, Grep of scripts/ and tests/).
-  - standards-3: not taken. Non-blocking; the 15-line function reads plainly, and extracting a helper is a refactor
-    outside the plan. Left open in the ledger as a suggestion (on the morning page).
+  - standards-3: first left open, but `review-ledger.py fixed` refused an item with no verdict and a wontfix needs an
+    fp-check FALSE POSITIVE line, which a true suggestion cannot get. Taken instead: the nearest-non-blank search moved to
+    a private `_nearest_non_blank(lines, i, step)` beside `drop_page_breaks` (not a shared helper: no look-alike in
+    scripts/, the transcription split walks lines differently). Behaviour unchanged: test_quote_page_breaks.py 56/56.
 
 Load-bearing (non-binding opinion): lightly — a warn-only check that gets fewer false warnings; the raw and the quote side are untouched.

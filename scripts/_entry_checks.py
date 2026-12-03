@@ -528,6 +528,14 @@ _PAGE_HEADING_RE = re.compile(r"## Page [0-9]+ \((?:pdftotext|pypdf|ocr)\)")
 _BARE_DIGITS_RE = re.compile(r"[0-9]+")
 
 
+def _nearest_non_blank(lines: list[str], i: int, step: int) -> int | None:
+    """Index of the first line from i + step, moving by step, that is not blank; None past either end."""
+    j = i + step
+    while 0 <= j < len(lines) and not lines[j].strip():
+        j += step
+    return j if 0 <= j < len(lines) else None
+
+
 def drop_page_breaks(text: str) -> str:
     """The source's own text without the PDF fetcher's page breaks, so a quote across one is found (task #266). A line is
     a page heading when its stripped text is exactly `## Page <digits> (pdftotext|pypdf|ocr)`; it is dropped, and so is the
@@ -541,10 +549,8 @@ def drop_page_breaks(text: str) -> str:
             continue
         drop.add(i)
         for step in (-1, 1):
-            j = i + step
-            while 0 <= j < len(lines) and not lines[j].strip():
-                j += step
-            if 0 <= j < len(lines) and _BARE_DIGITS_RE.fullmatch(lines[j].strip()):
+            j = _nearest_non_blank(lines, i, step)
+            if j is not None and _BARE_DIGITS_RE.fullmatch(lines[j].strip()):
                 drop.add(j)
     if not drop:
         return text
