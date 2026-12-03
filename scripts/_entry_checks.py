@@ -39,7 +39,7 @@ Checks (rubric dimension → rule → severity):
                its `...` pieces in the source's order (2026-09-23; only
                when the caller passes the raw text — see check_quotes; a PDF
                page's `## Page N (...)` heading and the bare page number
-               beside it are ignored — see drop_page_breaks, 2026-12-03)
+               beside it are ignored — see drop_page_breaks)
 
 Retired entries (`superseded_by` / `status: superseded`, frontmatter spec) are
 exempt, and `is_superseded()` is how the INDEX, MAP, search and the orphan list
