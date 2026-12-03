@@ -105,6 +105,38 @@
         "tests/scripts/_samples.py": "5e50f10197bd3271208c79d4388b8b2717efd6853826c0f43e4703e2a09b4332",
         "tests/scripts/test_attach_pdfs.py": "e2f53360fd79aba0b3d6ba98e53d1b1623a7008c25693266752243af95a64689"
       }
+    },
+    {
+      "round": 3,
+      "at": "2026-12-03T22:22:59Z",
+      "diff_sha256": "95490e6d815c2f70dc7d741280822d4b821c8b81175dceab61eac9e3b6b65187",
+      "findings_sha256": "708cefbb5a3c0bc0b7f0c9aac09f24d59e0df330e0ee1e9f83cdbedd6f92a683",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-24",
+        "standards-25",
+        "standards-26",
+        "spec-8",
+        "spec-9"
+      ],
+      "new": [
+        "standards-24",
+        "standards-25",
+        "standards-26",
+        "spec-8",
+        "spec-9"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "2a02695d427a78c600d9deca6c5190fdc082511b82033d478017944d8982c536",
+        "scripts/_pdf_match.py": "db69f645f3adc036adc24393ee33624c5a6159b70fd62c8c206b32b238a93410",
+        "scripts/wiki-triage.py": "dde3f40b0be41e7f78414d0e1563b8df69393ebc92f13cc2d44a5ee7b39fb15d",
+        "skills/wiki-triage/wiki-seed/wiki-triage.md": "1bbc30045fc162cccb5d232b001cbf2c6b2d148b43fe99e2a7c7d30cadbed8c4",
+        "tests/scripts/_samples.py": "5e50f10197bd3271208c79d4388b8b2717efd6853826c0f43e4703e2a09b4332",
+        "tests/scripts/test_attach_pdfs.py": "85ba30e3b4a94e90b497d7c41853d9f7be20e750dd7f240a4b7e089e38805f95"
+      }
     }
   ],
   "items": {
@@ -117,8 +149,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "addressed",
-      "verdict_round": 1,
-      "fingerprint": "eec5ecc4538dc9908b318a627b9a566207bfc389d1811fe803326889d7127014",
+      "verdict_round": 3,
+      "fingerprint": "da348ce2b169dc567a8e95533535e135a4735926169e9e8e1745af4cc16830f2",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -131,6 +163,11 @@
           "round": 1,
           "verdict": "addressed",
           "fingerprint": "eec5ecc4538dc9908b318a627b9a566207bfc389d1811fe803326889d7127014"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "da348ce2b169dc567a8e95533535e135a4735926169e9e8e1745af4cc16830f2"
         }
       ]
     },
@@ -890,6 +927,111 @@
           "round": 2,
           "verdict": "addressed",
           "fingerprint": "29375469a3d88e1cefc3fffe6b72d2cd9052794f53b62fe1e1dea75c889e0c42"
+        }
+      ]
+    },
+    "standards-24": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `skills/wiki-triage/wiki-seed/wiki-triage.md:39` and `CHANGELOG.md:16` (C2) \u2014 both say the error type appears \"when the file itself failed to open\", but the code's own wording is \"when the file could not be read\" (`scripts/_pdf_match.py:132`, `:163`), and the `try` at `:143-157` also covers `len(reader.pages)` and the extractor calls after the file opened. Fix: write \"when the file could not be read\" in both docs so docs and code agree.",
+      "file": "skills/wiki-triage/wiki-seed/wiki-triage.md",
+      "line": 39,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "7122d924337684767ef29f5cff38ab87ba745c80de520a0d94550b57728a59ad",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "7122d924337684767ef29f5cff38ab87ba745c80de520a0d94550b57728a59ad"
+        }
+      ]
+    },
+    "standards-25": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/_pdf_match.py:156` (C2 / G4) \u2014 `except Exception as exc:  # any file that cannot be read: the caller lists it with this type name`: the `try` also wraps the fetcher calls at `:147-155`, so a fetcher bug would be listed as an unreadable PDF; the comment says only \"file\", and says nothing of why the catch is broad (the docstring at `:136-140` does). Fix: \"any exception while reading the file, the fetcher's extractors included: the caller lists it with this type name\".",
+      "file": "scripts/_pdf_match.py",
+      "line": 156,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "da348ce2b169dc567a8e95533535e135a4735926169e9e8e1745af4cc16830f2",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "da348ce2b169dc567a8e95533535e135a4735926169e9e8e1745af4cc16830f2"
+        }
+      ]
+    },
+    "standards-26": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_attach_pdfs.py:31-32` (G4) \u2014 `from _samples import tiny_pdf  # noqa: E402` is followed by `from _samples import lines_pdf` with no marker, though both sit after the `sys.path.insert` at line 30 and the file marks each such import (line 134: `import _pdf_match as pm  # noqa: E402`). The repo sets no ruff or flake8 table (the lens found none in the root `pyproject.toml`; no `ruff.toml` at the root), so nothing enforces E402 here, and the fix round removed the new marker because floor-guard refuses a new silenced checker. Fix: either accept the unmarked line (no linter runs; record the trade-off), or merge both names back into the one marked original line if the gate allows a changed import line.",
+      "file": "tests/scripts/test_attach_pdfs.py",
+      "line": 31,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "85ba30e3b4a94e90b497d7c41853d9f7be20e750dd7f240a4b7e089e38805f95",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "85ba30e3b4a94e90b497d7c41853d9f7be20e750dd7f240a4b7e089e38805f95"
+        }
+      ]
+    },
+    "spec-8": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `CHANGELOG.md:16` and `skills/wiki-triage/wiki-seed/wiki-triage.md:39` \u2014 the fix for the old \"type name on every line\" wording overshoots to \"when the file itself failed to open\", which is narrower than the code. Intent: the ruling, `checkpoints.md` round 1: \"`why` records the exception's type name and the line reads `PDF text could not be read (<TypeName>)`\"; plan.md:21 \"(followed by `(<error type name>)` for a damaged file)\". Implemented: `scripts/_pdf_match.py:143-157` sets the name from any exception in `PdfReader(...)`, the page-1 extractor, and `len(reader.pages)` (`:155`), which runs after page 1's text is read and then discards it; a pdftotext launch `OSError` (`scripts/wiki-fetch-pdf.py:128`, unguarded `subprocess.run`) also lands there. A page-by-page extraction failure inside pypdf is swallowed at `wiki-fetch-pdf.py:137-138` and gives `Opening(None, None)`, no name. Affected: a reader of the docs who expects a name exactly when the file failed to open. Fix: \"when the file cannot be read\" in both docs (the Standards lens raises the same wording).",
+      "file": "CHANGELOG.md",
+      "line": 16,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "29375469a3d88e1cefc3fffe6b72d2cd9052794f53b62fe1e1dea75c889e0c42",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "29375469a3d88e1cefc3fffe6b72d2cd9052794f53b62fe1e1dea75c889e0c42"
+        }
+      ]
+    },
+    "spec-9": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `.do-code-change/268-pdf-title-match/plan.md:19` and `:21` \u2014 \"a damaged file comes back with its error's type name\" is not true for a file that opens but whose pages fail to extract. Intent: plan.md:19 as quoted. Implemented: `wiki-fetch-pdf.py:137-138` returns `\"\"` on a pypdf extraction error, so `_pdf_match.py:158` returns `Opening(None, None)` and the line prints no type name. The round-1 ruling fits the code; the plan's \"damaged file\" is wider. Affected: readers of the plan; no runtime effect. Fix: reword plan.md to \"when the file cannot be opened or read by the reader's own calls\", or make the code keep the failure.",
+      "file": ".do-code-change/268-pdf-title-match/plan.md",
+      "line": 19,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "212aefcfdc9cbbb8dd8b130b9e1271fe4d892e3185292a3d2b4cbbfb14daedf9",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "212aefcfdc9cbbb8dd8b130b9e1271fe4d892e3185292a3d2b4cbbfb14daedf9"
         }
       ]
     }

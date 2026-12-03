@@ -87,3 +87,14 @@ The same round fixes the true wording slips round 2 found, so no docs-only commi
 functions, 38 checks), spec-4 (plan.md's Reader signature returns `Opening(text, error)`). Suite 56/56; check-freeze PASS.
 spec-4's verdict stays `open` in the ledger although plan.md was corrected: plan.md lives in `.do-code-change/`, which
 `review-ledger.py fixed` leaves out of the diff, so it refused "addressed" ("did not move"). Non-blocking.
+
+## Review round 3 and Pre-verify 2 — 2026-12-03
+
+Round 3 (focused on fix round 2): spec-6, spec-7, spec-4 confirmed fixed; 5 new non-blocking (Standards 3 nit, Spec 2
+suggestion), all on wording: the docs' "when the file itself failed to open" is narrower than the code (the type name is
+set for any exception while reading, opening or extracting; a page that fails to extract inside the fetcher gives none).
+Read-only guard PASS. Pre-verify first printed standards-1 STALE (fix round 2 changed its line's comment only); the
+orchestrator re-read `_pdf_match.py:141-158`, the fix holds, verdict re-set addressed. Query then: `met - no open
+blocking item, every verdict current (1 closed, 34 non-blocking), 3 round(s)`.
+Ruling (orchestrator): the full path's round ceiling (3) is reached; the wording findings (standards-24, spec-8, spec-9)
+are fixed after the finish as a docs-only commit ("when the file could not be read"), the rest stay open non-blocking.

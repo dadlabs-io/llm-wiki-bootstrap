@@ -1,124 +1,84 @@
-# Review report, round 2 (focused): 268-pdf-title-match
+# Review report, round 3 (focused): 268-pdf-title-match
 
-Fixed point 08120a2 (resolves). Round 1 was reviewed; fix round 1 is commit 80e0adb. This round's change under review: `git diff addd0d2 80e0adb -- . ':!.do-code-change'` (6 files, 133 lines added or removed; no untracked files) plus the sibling sites of each addressed finding. Both lenses ran as `code-reviewer-lens`, unnamed, with `run_in_background: false`; the harness ran them in the background anyway, and the review waited for both completion notifications. Review-prescan ran clean (review ids, dates, round numbers in Python comments, line width): none raised. Left open by ruling and not re-raised: standards-3, -7, -13, and the two Spec Unverified items. Line numbers are the working-tree lines the lenses cited.
+Fixed point 08120a2 (resolves). Rounds 1 and 2 were reviewed; fix round 2 is commit 4ecad61. This round's change under review: `git diff d03fac5 4ecad61 -- . ':!.do-code-change'` (4 files, 10 changed lines by `--numstat`: CHANGELOG.md 2/2, scripts/_pdf_match.py 1/1, skills/wiki-triage/wiki-seed/wiki-triage.md 1/1, tests/scripts/test_attach_pdfs.py 2/1; no untracked files) plus the sites of the findings it addressed. Both lenses ran as `code-reviewer-lens`, unnamed, with `run_in_background: false`; the harness ran them in the background anyway, and the review waited for both completion notifications. The prescan ran clean (review ids, dates, round numbers in Python comments, line width): none raised. Left open by ruling and not re-raised: the round-2 test-only suggestions and nits, the comment at test_attach_pdfs.py:484, and the earlier Unverified items. Line numbers are the working-tree lines the lenses cited.
 
 ## Standards
 
-- [suggestion] `tests/scripts/test_attach_pdfs.py:557` (R15 / PY9) — `issubclass(getattr(pypdf.errors, named.group(1), type), Exception)` passes for any pypdf error class name, so a line that always printed another pypdf class would still pass. Fix: after one run, pin the name the garbage bytes produce, or compute `type(exc).__name__` from `PdfReader` on the same bytes in the test and assert equality.
-- [suggestion] `tests/scripts/test_attach_pdfs.py:552` (S2 / G5) — `(saved / "Medium.pdf").write_bytes(b"this is not a pdf at all")` repeats the setup and run of `test_an_unreadable_pdf_is_listed_with_that_reason` (line ~451). Fix: put the regex check in that existing test so one triage run serves both.
-- [nit] `tests/scripts/test_attach_pdfs.py:483` (C2) — "# Behaviours the checks above leave unpinned: ..." still describes the block by the coverage pass that produced it. Fix: "# Tests for: which of two text matches wins, one PDF per ticket, the 40-line and page-30 cuts, the pypdf path, the error type in the line."
-- [nit] `scripts/_pdf_match.py:161` (N3 / R3) — `class Why(NamedTuple)` names a fallback read's result by the question it answers. Fix: a domain name such as `FallbackResult`.
-- [nit] `scripts/wiki-triage.py:404` (N1) — local `read` is a status string beside the boolean field `w.read`. Fix: `status`.
-- [nit] `scripts/_pdf_match.py:181` (S4) — `Why(bool(opening.text), len(tickets), closest, shared, opening.error)`: `seen` and `shared` are both int, so a swap compiles silently. Fix: keyword arguments at this call.
+- [nit] `skills/wiki-triage/wiki-seed/wiki-triage.md:39` and `CHANGELOG.md:16` (C2) — both say the error type appears "when the file itself failed to open", but the code's own wording is "when the file could not be read" (`scripts/_pdf_match.py:132`, `:163`), and the `try` at `:143-157` also covers `len(reader.pages)` and the extractor calls after the file opened. Fix: write "when the file could not be read" in both docs so docs and code agree.
+- [nit] `scripts/_pdf_match.py:156` (C2 / G4) — `except Exception as exc:  # any file that cannot be read: the caller lists it with this type name`: the `try` also wraps the fetcher calls at `:147-155`, so a fetcher bug would be listed as an unreadable PDF; the comment says only "file", and says nothing of why the catch is broad (the docstring at `:136-140` does). Fix: "any exception while reading the file, the fetcher's extractors included: the caller lists it with this type name".
+- [nit] `tests/scripts/test_attach_pdfs.py:31-32` (G4) — `from _samples import tiny_pdf  # noqa: E402` is followed by `from _samples import lines_pdf` with no marker, though both sit after the `sys.path.insert` at line 30 and the file marks each such import (line 134: `import _pdf_match as pm  # noqa: E402`). The repo sets no ruff or flake8 table (the lens found none in the root `pyproject.toml`; no `ruff.toml` at the root), so nothing enforces E402 here, and the fix round removed the new marker because floor-guard refuses a new silenced checker. Fix: either accept the unmarked line (no linter runs; record the trade-off), or merge both names back into the one marked original line if the gate allows a changed import line.
 
 Unverified:
-- The class name pypdf raises for `b"this is not a pdf at all"` (implement-log says `PdfStreamError`); settled by one run printing it. Not run (review runs no test).
-- CHANGELOG.md:17 "the 18 earlier checks stay green unedited": the lens could not count; see Checks made for the git comparison.
-- A readable PDF whose pages extract no text gives `Opening(None, None)`, so its line reads "PDF text could not be read" with no type name; whether that is intended is not confirmed (the plan's line bullet reserves the parentheses for "a damaged file").
+- Whether `extract_page_pdftotext` can raise past its own handler: the lens read only to line 129. I read `scripts/wiki-fetch-pdf.py:123-131`: `subprocess.run(cmd, check=False, ...)` is not guarded, so an `OSError` on launch propagates to the `except` in `opening_text`. Not run.
 
 Checks made:
-- Each addressed round-1 finding (standards-1, -2, -4, -5, -6, -8, -9, -10, -11, -12, -14, -15, -16, -17, and the usage-page wording) was confirmed fixed with a search; the lens's table: S1 `_pdf_match.py:156-157` keeps `type(exc).__name__`, pypdf import and `_fetcher()` at 141-142 stay outside the `try`; S2 two named readers at 146-154, Grep `E731` finds no rebound name in the change; S4 `Why` NamedTuple at 161-168, no string-keyed read left in `scripts/`; S5 `match_by_text(pdfs, tickets, taken)` at 171, both callers pass three arguments; S6 docstring at 139-140; S8 `first_page = 4` at `_samples.py:31`, lines 33/38/48 agree; S9 no `Step [0-9]` left in `test_attach_pdfs.py`; S10 Grep `'s' \*` in `scripts/`: only `plural` at `wiki-triage.py:355-356`; S11 Grep "13 cases": none, the file has 19 `^def test_`; S12 `_samples.py:1-3`; S14 one `Counter(w for t in ...)` site at 79-81; S15 `claimed` at `_assign` 97-106; S16 CHANGELOG heading matches the entry below it; S17 `test_the_later_pages_stop_at_thirty` tests page 30 (unmatched) and page 31 (attached); usage page "pages 2 to 30" matches `range(2, min(len(reader.pages), LATER_PAGES) + 1)`.
-- The Standards lens also raised, under S9, other test files that carry the same "hand mutation pass" header (`test_fetch_repo_code.py:369`, `test_quote_pieces.py:94`, `test_repo_raw.py:369`, `test_repo_trim_wiring.py:220`, `test_repo_url_stop.py:208`, `test_unsure_hold.py:407`, `test_cycle_scope.py:1981`, `test_task_cards.py:1815`). They are not in this change and not in a file round 1 reviewed, so they are not findings of this round; recorded here, not counted.
+- The new except comment is accurate about the outcome (`Opening(None, type(exc).__name__)`, no raise) and carries no date, id or round number (C1 clear).
+- No `noqa: BLE001` remains on the changed line; `from pypdf import PdfReader` and `_fetcher()` (`:141-142`) stay outside the `try`, so a broken install still raises (R11 clear).
+- CHANGELOG.md:16-17 and wiki-triage.md:39 agree with each other and read as plain prose; the only leftover is the "failed to open" wording above.
+- `noqa: BLE001 - reason` is a convention in 20 other repo `.py` files (Grep count), so the plain comment departs from the repo's usual marker; the departure is forced by floor-guard and not raised as a finding.
 
 | Rule | Verdict | Search |
 |---|---|---|
-| 1 S1/N1 | found (nit, `read`) | new identifiers read in context |
-| 2 S2/G5 | found (suggestion, duplicated test) | test setups compared |
-| 3 S3/G14 | clear | new functions read |
-| 4 S4 | found (nit, `Why(...)` call) | `Why` is the one grouping |
-| 5 S5 | clear | `Opening` and `Why` name the values |
-| 6 S6/G23 | clear | branches read |
-| 7 S7 | clear | diff is one feature |
-| 8 S8 | clear | no new responsibility |
-| 9 S9 | clear | each helper has a caller |
-| 10 S10/G36 | clear | `w.closest['path']` is one level |
-| 11 S11 | clear | none |
-| 12 S12 | n/a | no subclass |
-| 13 G25 | clear | `LATER_PAGES`, `first_page` named |
-| 14 F3/G15 | clear | none added |
-| 15 R1 | clear | `_assign` copies `taken` |
-| 16 N7/G20 | clear | docstring states the stdout change |
-| 17 C5 | clear | diff read |
-| 18 R26 | clear | Grep: `Opening`, `Why`, `_doc_freq`, `plural` each used; new tests called at module level |
-| Comments and docstrings | found (C2, line 483) | added comments read |
-| Names | found (N3, N1) | grep `why` in `wiki-triage.py` |
-| Functions and control flow | clear | added functions read; nested defs depth 2 |
-| Classes, modules and boundaries | clear | new module-level names read |
-| Error handling | clear | R9: type name kept; R11: the pypdf import and `_fetcher()` were already outside the `try` before the fix |
-| Boundary conditions and precision | clear | page-30 boundary read, range checked |
-| Tests | found (R15, S2 above) | grep skips: none |
-| Refactoring and scope | clear | `opening_text` keeps the pdftotext-then-pypdf order |
-| Python PY1-PY11 | found (PY9 via R15) | PY4-PY6 n/a, no async |
+| 1-18 every-diff rules | clear | diff adds no function, name, parameter group, switch or class; Grep of added lines for commented-out code: none (R26 clear: no new code) |
+| Comments and docstrings (C1-C3, R2) | found (C2 twice) | changed comment and doc lines read against the code |
+| Error handling (R7-R11, G4) | found (G4, nit) | `except` at `_pdf_match.py:156` read with its `try` |
+| Tests (T1, T4, R12-R15) | n/a | import-line change only; no body or skip changed |
+| Python PY1-PY11 | found (PY via G4 import line above); PY4-PY6 n/a (no async), PY9 n/a (no test body changed) | `_samples` imports Grep |
 
-Read depth (Standards): `scripts/_pdf_match.py` in full; `scripts/wiki-triage.py` in part (lines 340-425, every changed line read); `tests/scripts/_samples.py` in full; `tests/scripts/test_attach_pdfs.py` in full; `CHANGELOG.md` in part (lines 10-20, the changed lines); the usage page in part (line 39, the changed line).
+Read depth (Standards): `scripts/_pdf_match.py` in part (lines 100-195, every changed line read); `tests/scripts/test_attach_pdfs.py` in part (lines 1-60, 126-145 and Greps; the changed lines 31-32 read); `CHANGELOG.md` in part (lines 10-20, the changed lines); the usage page in part (line 39, the changed line). Every changed line of the part was read, so no retry was owed.
 
-Well built: `Opening` and `Why` replace a `None` sentinel and a string-keyed dict with named fields, and `test_the_later_pages_stop_at_thirty` checks both sides of the page-30 cut.
+Well built: the handler returns the error as data instead of raising, and its docstring states that contract.
 
 ## Spec
 
-- [suggestion] `.do-code-change/268-pdf-title-match/plan.md:19` — the Reader bullet still gives the old return type.
-    Intent: plan.md, Implementation Decisions, "**Reader** `opening_text(pdf) -> str | None`, in the matcher module."
-    Implemented: `scripts/_pdf_match.py:135` `def opening_text(pdf: Path) -> Opening:`, returning `Opening(text, error)` at `:157-158`.
-    Affected: a reader of the plan's interface expects `str | None`; no runtime effect. The implement-log says the Reader line was updated in place; its signature was not.
-    Fix: change it to `opening_text(pdf) -> Opening` and name `Opening(text, error)`.
-- [suggestion] `tests/scripts/test_attach_pdfs.py:555-557` — the error-type test does not pin the name the run produces.
-    Intent: checkpoints.md, standards-1 ruling: "the cause is kept: `why` records the exception's type name and the line reads `PDF text could not be read (<TypeName>)`."
-    Implemented: `named = re.search(r"PDF text could not be read \((\w+)\); compared", line)` then `issubclass(getattr(pypdf.errors, named.group(1), type), Exception)`, which passes for any pypdf error class name.
-    Affected: a mutant that always prints `PdfReadError` passes; the ruled behaviour (the exception's own type) is only half pinned. Same site as the Standards R15 finding.
-    Fix: compute the expected name from `PdfReader` on the same bytes in the test and assert `named.group(1) == expected`.
-- [nit] `CHANGELOG.md:16` and `skills/wiki-triage/wiki-seed/wiki-triage.md:39` — both docs put the error type on every "could not be read" line.
-    Intent: plan.md line bullet: "`PDF text could not be read` (followed by `(<error type name>)` for a damaged file)".
-    Implemented: `scripts/wiki-triage.py:404` adds the parentheses only `if w.error`; a readable PDF with no text left (`Opening(None, None)`) prints none.
-    Affected: a reader of the docs expects a type name on every such line. The code matches the plan; the docs are the outliers.
-    Fix: CHANGELOG "(<error type> for a damaged file)"; usage page "(and its error type, for a damaged file)".
-- [nit] `CHANGELOG.md:17` — "gains 19 cases" mixes units with "the 18 earlier checks".
-    Implemented: 19 is the count of new `def test_` functions (none before line 192); the `check(` calls went from 18 to 56 (implement-log 56/56), so 38 are new. The Tests line also names none of the six behaviours added after the first draft (better of two text matches, one PDF per ticket, the 40-line cut, the page-30 cut, the pypdf path, the error type in the line).
-    Affected: a reader counting checks gets 38, not 19.
-    Fix: "gains 19 test functions (38 checks)", and name or summarise the six.
+- [suggestion] `CHANGELOG.md:16` and `skills/wiki-triage/wiki-seed/wiki-triage.md:39` — the fix for the old "type name on every line" wording overshoots to "when the file itself failed to open", which is narrower than the code.
+    Intent: the ruling, `checkpoints.md` round 1: "`why` records the exception's type name and the line reads `PDF text could not be read (<TypeName>)`"; plan.md:21 "(followed by `(<error type name>)` for a damaged file)".
+    Implemented: `scripts/_pdf_match.py:143-157` sets the name from any exception in `PdfReader(...)`, the page-1 extractor, and `len(reader.pages)` (`:155`), which runs after page 1's text is read and then discards it; a pdftotext launch `OSError` (`scripts/wiki-fetch-pdf.py:128`, unguarded `subprocess.run`) also lands there. A page-by-page extraction failure inside pypdf is swallowed at `wiki-fetch-pdf.py:137-138` and gives `Opening(None, None)`, no name.
+    Affected: a reader of the docs who expects a name exactly when the file failed to open.
+    Fix: "when the file cannot be read" in both docs (the Standards lens raises the same wording).
+- [suggestion] `.do-code-change/268-pdf-title-match/plan.md:19` and `:21` — "a damaged file comes back with its error's type name" is not true for a file that opens but whose pages fail to extract.
+    Intent: plan.md:19 as quoted.
+    Implemented: `wiki-fetch-pdf.py:137-138` returns `""` on a pypdf extraction error, so `_pdf_match.py:158` returns `Opening(None, None)` and the line prints no type name. The round-1 ruling fits the code; the plan's "damaged file" is wider.
+    Affected: readers of the plan; no runtime effect.
+    Fix: reword plan.md to "when the file cannot be opened or read by the reader's own calls", or make the code keep the failure.
 
 Unverified:
-- A file pypdf opens but whose pages extract no text gets `Opening(None, None)` with no type name (`_pdf_match.py:152-155`; the fetcher's extractors return ""); whether the plan's "a damaged file comes back with its error's type name" covers it needs a run on such a PDF.
-- The name `PdfStreamError` for the garbage-bytes test (implement-log) was not run.
+- Whether a real PDF with a valid xref but broken `/Pages` raises at `_pdf_match.py:155`, and what a readable-but-damaged PDF returns with and without pdftotext on PATH. Needs a run of `opening_text` on such files; a review runs no test.
+- Not raised, out of round: the lens saw that `has_command`, `extract_page_pdftotext` and `extract_page_pypdf` are looked up inside the `try` (`_pdf_match.py:152-155`), so an `AttributeError` from a fetcher lacking one would be reported as a file error. Those lines were not changed by this fix and the file was reviewed in rounds 1 and 2; recorded here, not counted.
 
 Checks made:
-- spec-1 (a broken install raises, the per-file failure is caught): confirmed; the pypdf import and `_fetcher()` sit before the `try` at `_pdf_match.py:141-143`, the plan's Reader text says "a broken install (pypdf missing, the fetcher script not loadable) raises", the docstring says the same.
-- spec-2 (count): confirmed that 19 equals the new `def test_` functions (Grep `^def test_`: 19, the first at `test_attach_pdfs.py:220`, below the section header at 192); the unit wording is the nit above.
-- spec-3 (pages 2 to 30): confirmed against `LATER_PAGES = 30` (`_pdf_match.py:118`) and the `range(2, min(len(reader.pages), LATER_PAGES) + 1)` at `:155`.
-- Files the plan says stay untouched: `git diff --numstat 08120a2` over `scripts/wiki-fetch-pdf.py`, `scripts/wiki-fetch-drive-folder.py` and `skills/wiki-triage/SKILL.md` returned nothing for any of them; `tests/scripts/test_attach_pdfs.py` shows 394 added and 1 removed lines against the fixed point, so the 18 earlier checks are unedited apart from one changed line (the import block).
-- `match()` for the Drive caller: Grep `match\(` found `wiki-fetch-drive-folder.py:904` (3-tuple unpack, unchanged), `wiki-triage.py:367`, the test's three calls; `_pdf_match.py:110-114` keeps the signature and result.
-- The `Why` shape `(read, seen, closest, shared, error)` matches plan.md's signature block (line 16).
-- The page-30/31 test hits the boundary: a 31-page PDF, `body[page - 2]` puts the line on page `page`; `{alpha, bravo}` is 2 shared words, under `MIN_SHARED = 3`, while page 31 keeps all four words.
+- spec-6 (the doc wording against the code): the false claim is gone. Both docs no longer say every unreadable line carries the type name. For (a) garbage bytes, `Opening(None, <TypeName>)` gives the parentheses at `wiki-triage.py:404`; for (b) a readable PDF with no text left, `Opening(None, None)` gives none; both match the docs. The remaining gap is the "itself failed to open" narrowness above, a wording suggestion, not the old defect.
+- spec-7 (the count): confirmed. Grep `^def test_`: 19. `check(` call sites: 18 in lines 102-190 and 36 from line 193 on; two of those 36 (lines 534 and 571) sit in two-iteration loops, so 38 new results, 56 in all, which agrees with the checkpoints' 56/56. "The 18 earlier checks stay green unedited" holds for the check bodies; the only edit in the older part of the file is the import line.
+- spec-4 (plan Reader signature): plan.md:19 now reads `opening_text(pdf) -> Opening(text, error)`, matching `_pdf_match.py:135` `def opening_text(pdf: Path) -> Opening:`.
+- The `unmatched:` line against the code: `scripts/wiki-triage.py:404` `"PDF text read" if w.read else "PDF text could not be read" + (f" ({w.error})" if w.error else "")` matches the CHANGELOG line's shape `(PDF text read | PDF text could not be read, with the error's type name ...; compared with N waiting tickets; closest: ... | no closest ticket)` and the usage page.
+- `opening_text`'s docstring: a broken install raises (imports at `:141-142` before the `try`) and a file that cannot be read returns its type name; matches the new except comment.
+- Files the plan says stay untouched: `git diff --numstat 08120a2` over `scripts/wiki-fetch-pdf.py`, `scripts/wiki-fetch-drive-folder.py`, `skills/wiki-triage/SKILL.md` returned nothing; this round's diff names only the four files above.
+- `lines_pdf` is defined in `tests/scripts/_samples.py` and imported at `test_attach_pdfs.py:32`; `tiny_pdf` is still imported at `:31`; splitting the import changes no behaviour.
 
 | Spec item | Verdict | Search |
 |---|---|---|
-| spec-1 broken install raises | clear | `_pdf_match.py:141-143` |
-| spec-2 count | found (nit, unit) | Grep `^def test_`; implement-log 56/56 |
-| spec-3 pages 2 to 30 | clear | `LATER_PAGES`, the `range(...)` |
-| Plan Reader vs code | found | plan.md:19 against `_pdf_match.py:135` |
-| Plan line bullet vs code and docs | found (nit) | `wiki-triage.py:404` against CHANGELOG:16 and the usage page |
-| `Why` shape | clear | plan.md:16 against `_pdf_match.py:161-168` |
-| Invariant: `match()` for every caller | clear | Grep `match\(` |
-| Invariant: reading writes nothing | clear | no write in `opening_text`; module-level `reconfigure` only at fetcher :50-53 |
-| Exclusions: no fetcher, SKILL.md or Drive edit | clear | git numstat above |
-| Error-type test pins the ruling | found | `test_attach_pdfs.py:555-557` |
-| Page-30/31 boundary test | clear | read against `ECHO_TICKET` and the words rule |
+| S-6 docs vs code wording | found (suggestion) | `_pdf_match.py:143-158`, `wiki-fetch-pdf.py:128-138`, `wiki-triage.py:404` |
+| Plan vs code, damaged file | found (suggestion) | plan.md:19, :21 against `wiki-fetch-pdf.py:137-138` |
+| S-7 counts | clear | Grep `^def test_` and `check(` call sites, loops read |
+| S-8 except comment, broken install raises | clear | `_pdf_match.py:141-143` |
+| S-9 imports | clear | `_samples.py` definitions, both uses |
+| S-10 plan Reader signature | clear | plan.md:19 against `_pdf_match.py:135` |
+| S-11 untouched files | clear | `git diff --numstat` over the three files: empty |
 
-Read depth (Spec): `scripts/_pdf_match.py` in full; `scripts/wiki-triage.py` in part (350-420, the changed lines 355-406); `tests/scripts/_samples.py` and `test_attach_pdfs.py` in full; the usage page in full; `CHANGELOG.md` in part (12-20); the Drive caller 898-907 and fetcher 36-56, 90-94, 123-158 for context; plan, requirements, checkpoints and implement-log in full.
+Read depth (Spec): `scripts/_pdf_match.py` in full; `tests/scripts/test_attach_pdfs.py` in full; `tests/scripts/_samples.py` in full; `CHANGELOG.md` in part (12-19); the usage page in part (36-41); `scripts/wiki-triage.py` 358-408 and `scripts/wiki-fetch-pdf.py` 90-91, 123-138 for context; plan, requirements and checkpoints in full.
 
-Well built: the page-30/31 pin tests the exact boundary, the Drive caller's `match()` contract is unchanged, and the reader's broken-install imports sit outside the `try`, as the ruling asked.
+Well built: the `match()` split keeps its signature, and the 40-line and page-30 cuts are pinned at their boundaries by tests.
 
 ## Change risk
 
 | File | Risk | Part | Standards | Spec | Change risk |
 |---|---|---|---|---|---|
-| `scripts/_pdf_match.py` | MEDIUM (business logic: matching rule, new return types) | 1 | in full | in full | — |
-| `scripts/wiki-triage.py` | MEDIUM (command output) | 1 | changed lines in full | changed lines in full | — |
-| `tests/scripts/test_attach_pdfs.py` | LOW (tests) | 1 | in full | in full | — |
-| `tests/scripts/_samples.py` | LOW (tests) | 1 | in full | in full | — |
-| `skills/wiki-triage/wiki-seed/wiki-triage.md` | LOW (docs) | 1 | changed line in full | changed line in full | — |
+| `scripts/_pdf_match.py` | MEDIUM (business logic; one comment changed) | 1 | changed line in full | in full | — |
+| `tests/scripts/test_attach_pdfs.py` | LOW (tests, import lines) | 1 | changed lines in full | in full | — |
 | `CHANGELOG.md` | LOW (docs) | 1 | changed lines in full | changed lines in full | — |
+| `skills/wiki-triage/wiki-seed/wiki-triage.md` | LOW (docs) | 1 | changed line in full | changed line in full | — |
 
-No high-risk file (a local `pdftotext` subprocess and a sibling-script load are not external calls; no removed validation); the change-risk lens was not run. Files the fix round did not move: none of the round's six files was left out; the round's scope is the fix diff plus siblings, and nothing new was raised outside it.
+No high-risk file; the change-risk lens was not run. Files the earlier rounds reviewed and this fix did not move (`scripts/wiki-triage.py`, `tests/scripts/_samples.py`): out of round, nothing raised in them.
 
 ## needs-a-human
 
@@ -126,6 +86,6 @@ None.
 
 ## Summary
 
-Standards: 6 findings (2 suggestion, 4 nit); worst: the error-type test accepts any pypdf class name (`test_attach_pdfs.py:557`). Spec: 4 findings (2 suggestion, 2 nit); worst: plan.md:19 still gives `opening_text` the old `str | None` return type, and the same error-type test pins only half the ruled behaviour. The axes agree on the error-type test. Every addressed round-1 finding was confirmed fixed (listed under Standards `Checks made:`). The findings are worth acting on.
+Standards: 3 findings (3 nit); worst: the docs' "when the file itself failed to open" is narrower than the code (`wiki-triage.md:39`, `CHANGELOG.md:16`). Spec: 2 findings (2 suggestion); worst: the same docs wording against `_pdf_match.py:143-157`, and plan.md:19 promising a name for a damaged file the code returns none for. The axes agree on the docs wording. Spec-6 and spec-7 are fixed in substance (the false "every line" claim is gone; 19 functions and 38 checks verified); the doc wording matches `opening_text` and the `unmatched:` line in the two cases tested, with the one narrowness above. The findings are worth acting on.
 
 VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk NOT RUN · needs-a-human 0
