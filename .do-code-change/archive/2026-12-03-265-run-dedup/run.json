@@ -1,0 +1,13 @@
+{
+  "slug": "265-run-dedup",
+  "task": 265,
+  "fixed_point": "8d70487",
+  "outcome": "manual",
+  "outcome_reason": "Requester ended the run at Requirements confirmation: handle second copies as an exception (tell Mark loudly), build nothing.",
+  "size": "full proposed, then small proposed; never confirmed",
+  "steps": [
+    {"step": "clarify", "date": "2026-12-03", "result": "requirements.md drafted three times as scope narrowed"},
+    {"step": "Requirements confirmation", "date": "2026-12-03", "result": "ended by the requester"}
+  ],
+  "code_changed": false
+}
