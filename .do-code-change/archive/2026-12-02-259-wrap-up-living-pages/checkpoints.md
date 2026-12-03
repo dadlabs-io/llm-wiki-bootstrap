@@ -61,3 +61,7 @@ Finish (2026-12-02):
 - He answered "go". That is the go for finish with the bar-unmoved exception accepted: a PR, left unmerged, and no install (#269).
 
 Load-bearing opinion: this one mattered. Choice A removed a test that could only have passed on both copies, and B settled a clash between two standing rules.
+
+## Finishing decision — 2026-12-02
+
+On the run's `features/259-wrap-up-living-pages` branch: **open a PR against main, left unmerged for Mark's merge.** Mark's word, 2026-12-02: "go" (finish), with the PR as the completion option and the bar-unmoved FAIL accepted as a named exception (floor-guard's `approve-deletion` cannot record a case inside a JSON case file; a suggestion is filed). Evidence: verification-result.md, re-check section: tests, findings-addressed and in-scope PASS, frozen PASS, coverage PASS, tests-bite off by project setting, bar-unmoved FAIL (named, approved). No install: task #269 deploys the improver-pass changes together. parked.md: none. Record tags: `code-change`, group skills, `wrap-up` (a new row in the README's tag table, named in the summary). Revises an earlier recorded change: none (it reverses #188's Step 7 line, a decision page, not a code-change record).
