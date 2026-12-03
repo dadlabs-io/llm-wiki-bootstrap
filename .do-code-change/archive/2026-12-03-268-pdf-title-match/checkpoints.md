@@ -98,3 +98,9 @@ orchestrator re-read `_pdf_match.py:141-158`, the fix holds, verdict re-set addr
 blocking item, every verdict current (1 closed, 34 non-blocking), 3 round(s)`.
 Ruling (orchestrator): the full path's round ceiling (3) is reached; the wording findings (standards-24, spec-8, spec-9)
 are fixed after the finish as a docs-only commit ("when the file could not be read"), the rest stay open non-blocking.
+
+## Finishing decision — 2026-12-03
+
+keep — verify VERDICT: PASS (verification-result.md), on the branch the run started on
+
+Evidence: verification-result.md (re-verify at HEAD e079715) shows PASS on every layer, tests-bite off by the project's on-demand setting. Record tags: `code-change`, group skills, `wiki-triage` (new row). Revises an earlier recorded change: none. parked.md: none. Not pushed, not installed (task #269 deploys). The orchestrator commits round 3's docs-only wording fix (standards-24, spec-8, spec-9: CHANGELOG.md and the wiki-triage usage page) after this finish.
