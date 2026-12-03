@@ -188,7 +188,7 @@ with tempfile.TemporaryDirectory() as td:
 
 # ── task #268: a PDF whose name gives no words (Chrome's "Medium.pdf") is read: its page-1 title is matched. Page 1 of
 # a saved Medium article starts with a page header (about 22 lines) and the article's tags, then the title; both real
-# samples (agentic-design raws of 2026-11-09 and 2026-11-26) also print the tags again on a later page. ──
+# samples (two saved Medium articles in agentic-design) also print the tags again on a later page. ──
 FURNITURE = ["CodeToDeploy", "Search", "Open in app", "Play Games", "Write", "Notifications", "Member-only story",
              "Sign up", "Sign in", "Home", "Following", "Library"]
 TECH_LEAD_TAGS = ["Claude Code", "AI", "Software Engineering", "Programming", "Developer Tools"]
@@ -210,7 +210,7 @@ def tech_lead_pdf() -> bytes:
 
 
 def split_title_pdf() -> bytes:
-    """The 2026-11-09 sample: the title in two lines with a tag between them, the tags again on a later page."""
+    """The split-title sample: the title in two lines with a tag between them, the tags again on a later page."""
     return medium_pdf(MCP_TAGS, ["MCP Is Dead", "Agentic Ai", "Dropping MCP"], [*MCP_TAGS, "Agentic Ai"])
 
 
@@ -396,7 +396,7 @@ test_a_name_ambiguous_pdf_stays_ambiguous_though_its_text_names_one_ticket()
 test_a_text_tie_between_two_tickets_is_listed_ambiguous()
 
 # Step 4: a PDF that still misses says why: whether its text was read, how many waiting tickets it was compared with,
-# and the closest one (the cause of the 2026-11-26 "4 unmatched" was never visible).
+# and the closest one (the cause of an earlier "4 unmatched" was never visible).
 
 
 def output_line(out: str, prefix: str) -> str:
