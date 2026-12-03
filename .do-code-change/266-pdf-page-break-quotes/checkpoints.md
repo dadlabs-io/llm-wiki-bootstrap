@@ -64,4 +64,16 @@ How the run reads it: later checkpoints (a fix round, a Pre-finish named FAIL) a
     a private `_nearest_non_blank(lines, i, step)` beside `drop_page_breaks` (not a shared helper: no look-alike in
     scripts/, the transcription split walks lines differently). Behaviour unchanged: test_quote_page_breaks.py 56/56.
 
+## Review round 2 and Pre-verify — 2026-12-03
+
+- Round 2 (focused): Standards CLEAR, Spec CLEAR, Change risk not run; 0 findings. The reviewer first wrote its three
+  "resolved" confirmations as unlabelled bullets; the ledger refused them and the reviewer moved them under `Checks made:`.
+  Spec lens Unverified (carried from round 1, unchanged line): `splitlines()` splits at a form feed U+000C, which plan.md
+  called "kept"; the fetcher writes `-nopgbrk`, so no raw holds one. On the morning page.
+- Pre-verify ruling (orchestrator): `review-ledger.py query --cap 1` (the small path's one fix round) halted with "round 2 is
+  past the cap of 1", counting the confirming review round, not fix rounds. WORKFLOW.md's Pre-verify command is written
+  `--cap 3`; run as written it prints `met - no open blocking item, every verdict current (1 closed, 2 non-blocking), 2
+  round(s)`. One fix round was used, the small path's allowance, and no second one is needed, so the run goes to verify.
+  The ambiguity goes to agent-builder as a skill suggestion.
+
 Load-bearing (non-binding opinion): lightly — a warn-only check that gets fewer false warnings; the raw and the quote side are untouched.

@@ -28,6 +28,25 @@
         "skills/wiki-update/wiki-seed/wiki-update.md": "c85b7b9f2c05866ba9011a182f5600f24e5ee9a4c12cd1770d83a68a162cb0b3",
         "tests/scripts/test_quote_page_breaks.py": "8bc68fc85acacf6f304b519229a0e32e37d31b5fb24a8925a2c8d33fceac8a97"
       }
+    },
+    {
+      "round": 2,
+      "at": "2026-12-03T07:51:41Z",
+      "diff_sha256": "9070e6cbb03f2b69a0634eb29ece577381f620f3a43f910173b646bf951ae196",
+      "findings_sha256": "3163e3250a09a432bd742457f4adc49f8aa3b1242febeb7a2064a3e7d69ef6be",
+      "review_only": false,
+      "confirming": false,
+      "seen": [],
+      "new": [],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "bf1846b77b66491bc9786ffc6a3951cee568d85cdbe58ad6402be58c00f7dac6",
+        "framework-docs/wiki-frontmatter-best-practices.md": "3ca3f162f7dcf52423c8c3485305c018fcd7b42478ce96d85c70b6076d4eb336",
+        "scripts/_entry_checks.py": "065dde02e83c28454477b02fad77a9afdf13b34c010abbc7c357dc4ddad3a05f",
+        "skills/wiki-update/wiki-seed/wiki-update.md": "c85b7b9f2c05866ba9011a182f5600f24e5ee9a4c12cd1770d83a68a162cb0b3",
+        "tests/scripts/test_quote_page_breaks.py": "2c8bc2b408293a0f37c66e5a38110960930c11edc63d794a8a7c1db247100a2b"
+      }
     }
   ],
   "items": {
