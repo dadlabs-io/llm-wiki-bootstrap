@@ -235,9 +235,13 @@ def read_raw_text_returns_a_pdf_raw_with_its_page_headings_unchanged():
         path.write_bytes(content.encode("utf-8"))
         before = hashlib.sha256(path.read_bytes()).hexdigest()
         text = read_raw_text(path)
-        check_entry_body('## TL;DR\nx\n\n> "Page two text here"\n', tags=["a", "b", "c"], raw_text=text)
+        result = check_entry_body('## TL;DR\nx\n\n> "Page two text here. Page three text here."\n',
+                                  tags=["a", "b", "c"], raw_text=text)
         after = hashlib.sha256(path.read_bytes()).hexdigest()
+    quote_warnings = [w for w in result["warnings"] if "quoted fragment" in w]
     check(f"{name}: the text read back is the file's text, headings and numbers in place", text == content, text)
+    check(f"{name}: the body check over the text read back finds the quote across the page break",
+          quote_warnings == [], quote_warnings)
     check(f"{name}: the file's bytes are the same after the read and the body check", before == after, (before, after))
 
 

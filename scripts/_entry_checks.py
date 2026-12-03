@@ -525,7 +525,7 @@ def quote_pieces(body: str) -> list[list[tuple[str, str]]]:
 
 
 _PAGE_HEADING_RE = re.compile(r"## Page [0-9]+ \((?:pdftotext|pypdf|ocr)\)")
-_PAGE_NUMBER_RE = re.compile(r"[0-9]+")
+_BARE_DIGITS_RE = re.compile(r"[0-9]+")
 
 
 def drop_page_breaks(text: str) -> str:
@@ -544,7 +544,7 @@ def drop_page_breaks(text: str) -> str:
             j = i + step
             while 0 <= j < len(lines) and not lines[j].strip():
                 j += step
-            if 0 <= j < len(lines) and _PAGE_NUMBER_RE.fullmatch(lines[j].strip()):
+            if 0 <= j < len(lines) and _BARE_DIGITS_RE.fullmatch(lines[j].strip()):
                 drop.add(j)
     if not drop:
         return text

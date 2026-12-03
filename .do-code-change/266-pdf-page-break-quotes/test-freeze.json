@@ -261,28 +261,6 @@
   },
   {
     "file": "tests/scripts/test_quote_page_breaks.py",
-    "test_name": "read_raw_text_returns_a_pdf_raw_with_its_page_headings_unchanged",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "d90623a90d376154d8928483caf2a9dd5b0cff88d7f47dc164f7e4b48e4d8607",
-    "frozen_at_step": 4,
-    "frozen_at": "2026-12-03",
-    "green_reason": {
-      "reason": "guard, green when written (read_raw_text is untouched); bite proven twice: a scratch read_raw_text that drops page breaks failed the text check (bite.py read_drops), one that writes the dropped text back to the file failed the byte-hash check (bite.py read_rewrites)",
-      "date": "2026-12-03"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1 note: the quote handed to check_entry_body was not in the raw; changed it to words the raw holds (\"Page two text here\"); no assertion removed",
-        "date": "2026-12-03",
-        "step": 4,
-        "hash": "d90623a90d376154d8928483caf2a9dd5b0cff88d7f47dc164f7e4b48e4d8607"
-      }
-    ],
-    "unfrozen_reason": "name review round 1 note: the quote handed to check_entry_body was not in the raw; changed it to words the raw holds (\"Page two text here\"); no assertion removed"
-  },
-  {
-    "file": "tests/scripts/test_quote_page_breaks.py",
     "test_name": "drop_page_breaks_keeps_a_line_that_is_not_the_fetchers_exact_heading",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -323,5 +301,33 @@
       "reason": "renamed from ..._whatever_its_padding (name review round 1), assertions unchanged, green when written; bite proven by the hand mutation pass: it killed M2 (ocr missing), M3 (pypdf missing) and M13 (no strip on the heading), which survived before the test existed (hand-mutation-result.json)",
       "date": "2026-12-03"
     }
+  },
+  {
+    "file": "tests/scripts/test_quote_page_breaks.py",
+    "test_name": "read_raw_text_returns_a_pdf_raw_with_its_page_headings_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6a1f9e0f26e049dfc962af0ba84f8f4ec1774a5648bd52aba59ad61e10499b70",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "guard over code already green; the new assertion's bite proven in fix round 1: with the drop removed from check_quotes it failed (1 'worded differently' warning on the quote across the page 2-3 break)",
+      "date": "2026-12-03"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1 note: the quote handed to check_entry_body was not in the raw; changed it to words the raw holds (\"Page two text here\"); no assertion removed",
+        "date": "2026-12-03",
+        "step": 4,
+        "hash": "d90623a90d376154d8928483caf2a9dd5b0cff88d7f47dc164f7e4b48e4d8607"
+      },
+      {
+        "reason": "fix round 1, review finding standards-1 (PY9): the body check's result is now kept and asserted (no quote warning for a quote across the page break in the file raw); quote changed to span the break; no assertion removed",
+        "date": "2026-12-03",
+        "step": "fix-1",
+        "hash": "6a1f9e0f26e049dfc962af0ba84f8f4ec1774a5648bd52aba59ad61e10499b70"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, review finding standards-1 (PY9): the body check's result is now kept and asserted (no quote warning for a quote across the page break in the file raw); quote changed to span the break; no assertion removed"
   }
 ]

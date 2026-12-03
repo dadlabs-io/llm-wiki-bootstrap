@@ -44,4 +44,22 @@ How the run reads it: later checkpoints (a fix round, a Pre-finish named FAIL) a
   handling and no test. The documented form is `## Transcribed from` (skills/wiki-update/fetchers.md), and Mark's #255 rule
   is "flag bad input, don't chase every form". Survivors M5, M8, M9, M26 are equivalent (implement-log.md).
 
+## Review round 1 and fix round 1 — 2026-12-03
+
+- Round 1: Standards FINDINGS (standards-1 important PY9, the read_raw_text test discarded check_entry_body's result;
+  standards-2 nit N2, `_PAGE_NUMBER_RE` name; standards-3 suggestion R4, nesting in drop_page_breaks), Spec CLEAR, Change
+  risk not run (no HIGH file). Per-file blocking list: 1 of 1 in tests/scripts/test_quote_page_breaks.py. The reviewer's
+  first report used "minor" (the orchestrator's brief named that label wrongly); the ledger refused it and the reviewer
+  relabelled the two as nit and suggestion.
+- Fix round 1 (inline by the orchestrator; the small path's one fix round). Decided by the run under Mark's 2026-12-03
+  instruction (the frozen-test change the TDD skill asks to confirm):
+  - standards-1: the frozen test `read_raw_text_returns_a_pdf_raw_with_its_page_headings_unchanged` now keeps the body
+    check's result and asserts no quote warning, its quote spanning the page 2-3 break of the file raw; re-frozen with
+    `--unfrozen-reason` (strengthened, no assertion removed). Bite: with the drop removed from check_quotes, that check
+    and 5 others failed (50/56); restored, 56/56. Search for the pattern: the only other `check_entry_body` call in the
+    file (`check_entry_body_keeps_a_page_break_misquote_a_warning`) already asserts its result.
+  - standards-2: `_PAGE_NUMBER_RE` renamed `_BARE_DIGITS_RE` (both uses; no other file names it, Grep of scripts/ and tests/).
+  - standards-3: not taken. Non-blocking; the 15-line function reads plainly, and extracting a helper is a refactor
+    outside the plan. Left open in the ledger as a suggestion (on the morning page).
+
 Load-bearing (non-binding opinion): lightly — a warn-only check that gets fewer false warnings; the raw and the quote side are untouched.
