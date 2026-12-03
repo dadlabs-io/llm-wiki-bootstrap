@@ -63,6 +63,48 @@
         "tests/scripts/_samples.py": "6e4a3e5cfe5d499370c675a5a92f8472741c4baa87bc100f9b34590914297046",
         "tests/scripts/test_attach_pdfs.py": "1524e05cb4b40e0030e900204b507259f170cb6bb1484ffb222facdbd0549f10"
       }
+    },
+    {
+      "round": 2,
+      "at": "2026-12-03T22:09:52Z",
+      "diff_sha256": "d74ba617d230ea3317be027d25ad889a23c7bc7dd83c72f4ab540ee5cc9acacd",
+      "findings_sha256": "47c1f70e0c4734c617916eb74b5e729a844660c07c2558713a74aa3b7a8c11d1",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-18",
+        "standards-19",
+        "standards-20",
+        "standards-21",
+        "standards-22",
+        "standards-23",
+        "spec-4",
+        "spec-5",
+        "spec-6",
+        "spec-7"
+      ],
+      "new": [
+        "standards-18",
+        "standards-19",
+        "standards-20",
+        "standards-21",
+        "standards-22",
+        "standards-23",
+        "spec-4",
+        "spec-5",
+        "spec-6",
+        "spec-7"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "eade82637d9750f1772f9ca827b79e43718045754fb85ccb91e2cccd37abfa88",
+        "scripts/_pdf_match.py": "49d2a6a0c8bd6ace49ad90e45aa970d3f809f6731e5ed3b8b09eac5bb1513b0c",
+        "scripts/wiki-triage.py": "dde3f40b0be41e7f78414d0e1563b8df69393ebc92f13cc2d44a5ee7b39fb15d",
+        "skills/wiki-triage/wiki-seed/wiki-triage.md": "6aeaf06245d90fcacc7ebd15a4b6572ab4d45a8e58f6655daac380b8ceaa841d",
+        "tests/scripts/_samples.py": "5e50f10197bd3271208c79d4388b8b2717efd6853826c0f43e4703e2a09b4332",
+        "tests/scripts/test_attach_pdfs.py": "e2f53360fd79aba0b3d6ba98e53d1b1623a7008c25693266752243af95a64689"
+      }
     }
   ],
   "items": {
@@ -583,6 +625,216 @@
           "round": 1,
           "verdict": "addressed",
           "fingerprint": "6aeaf06245d90fcacc7ebd15a4b6572ab4d45a8e58f6655daac380b8ceaa841d"
+        }
+      ]
+    },
+    "standards-18": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_attach_pdfs.py:557` (R15 / PY9) \u2014 `issubclass(getattr(pypdf.errors, named.group(1), type), Exception)` passes for any pypdf error class name, so a line that always printed another pypdf class would still pass. Fix: after one run, pin the name the garbage bytes produce, or compute `type(exc).__name__` from `PdfReader` on the same bytes in the test and assert equality.",
+      "file": "tests/scripts/test_attach_pdfs.py",
+      "line": 557,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a43e8fbf00c5852f7beef148cb4ddfdbd9eb41180ce0b0c8e08f160ad2a61f06",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "a43e8fbf00c5852f7beef148cb4ddfdbd9eb41180ce0b0c8e08f160ad2a61f06"
+        }
+      ]
+    },
+    "standards-19": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_attach_pdfs.py:552` (S2 / G5) \u2014 `(saved / \"Medium.pdf\").write_bytes(b\"this is not a pdf at all\")` repeats the setup and run of `test_an_unreadable_pdf_is_listed_with_that_reason` (line ~451). Fix: put the regex check in that existing test so one triage run serves both.",
+      "file": "tests/scripts/test_attach_pdfs.py",
+      "line": 552,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a43e8fbf00c5852f7beef148cb4ddfdbd9eb41180ce0b0c8e08f160ad2a61f06",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "a43e8fbf00c5852f7beef148cb4ddfdbd9eb41180ce0b0c8e08f160ad2a61f06"
+        }
+      ]
+    },
+    "standards-20": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_attach_pdfs.py:483` (C2) \u2014 \"# Behaviours the checks above leave unpinned: ...\" still describes the block by the coverage pass that produced it. Fix: \"# Tests for: which of two text matches wins, one PDF per ticket, the 40-line and page-30 cuts, the pypdf path, the error type in the line.\"",
+      "file": "tests/scripts/test_attach_pdfs.py",
+      "line": 483,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a43e8fbf00c5852f7beef148cb4ddfdbd9eb41180ce0b0c8e08f160ad2a61f06",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "a43e8fbf00c5852f7beef148cb4ddfdbd9eb41180ce0b0c8e08f160ad2a61f06"
+        }
+      ]
+    },
+    "standards-21": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/_pdf_match.py:161` (N3 / R3) \u2014 `class Why(NamedTuple)` names a fallback read's result by the question it answers. Fix: a domain name such as `FallbackResult`.",
+      "file": "scripts/_pdf_match.py",
+      "line": 161,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "eec5ecc4538dc9908b318a627b9a566207bfc389d1811fe803326889d7127014",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "eec5ecc4538dc9908b318a627b9a566207bfc389d1811fe803326889d7127014"
+        }
+      ]
+    },
+    "standards-22": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/wiki-triage.py:404` (N1) \u2014 local `read` is a status string beside the boolean field `w.read`. Fix: `status`.",
+      "file": "scripts/wiki-triage.py",
+      "line": 404,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "432a046a07d4042b61eb6630530e4cb05c01020092c6d79321a32c2fd608cbe8",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "432a046a07d4042b61eb6630530e4cb05c01020092c6d79321a32c2fd608cbe8"
+        }
+      ]
+    },
+    "standards-23": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/_pdf_match.py:181` (S4) \u2014 `Why(bool(opening.text), len(tickets), closest, shared, opening.error)`: `seen` and `shared` are both int, so a swap compiles silently. Fix: keyword arguments at this call.",
+      "file": "scripts/_pdf_match.py",
+      "line": 181,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "eec5ecc4538dc9908b318a627b9a566207bfc389d1811fe803326889d7127014",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "eec5ecc4538dc9908b318a627b9a566207bfc389d1811fe803326889d7127014"
+        }
+      ]
+    },
+    "spec-4": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `.do-code-change/268-pdf-title-match/plan.md:19` \u2014 the Reader bullet still gives the old return type. Intent: plan.md, Implementation Decisions, \"**Reader** `opening_text(pdf) -> str | None`, in the matcher module.\" Implemented: `scripts/_pdf_match.py:135` `def opening_text(pdf: Path) -> Opening:`, returning `Opening(text, error)` at `:157-158`. Affected: a reader of the plan's interface expects `str | None`; no runtime effect. The implement-log says the Reader line was updated in place; its signature was not. Fix: change it to `opening_text(pdf) -> Opening` and name `Opening(text, error)`.",
+      "file": ".do-code-change/268-pdf-title-match/plan.md",
+      "line": 19,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "3dc0ce988a5547b849fb76f47f6b82d88e7b36a4fe9a9b5abc7b4b635d31248f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "3dc0ce988a5547b849fb76f47f6b82d88e7b36a4fe9a9b5abc7b4b635d31248f"
+        }
+      ]
+    },
+    "spec-5": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_attach_pdfs.py:555-557` \u2014 the error-type test does not pin the name the run produces. Intent: checkpoints.md, standards-1 ruling: \"the cause is kept: `why` records the exception's type name and the line reads `PDF text could not be read (<TypeName>)`.\" Implemented: `named = re.search(r\"PDF text could not be read \\((\\w+)\\); compared\", line)` then `issubclass(getattr(pypdf.errors, named.group(1), type), Exception)`, which passes for any pypdf error class name. Affected: a mutant that always prints `PdfReadError` passes; the ruled behaviour (the exception's own type) is only half pinned. Same site as the Standards R15 finding. Fix: compute the expected name from `PdfReader` on the same bytes in the test and assert `named.group(1) == expected`.",
+      "file": "tests/scripts/test_attach_pdfs.py",
+      "line": 555,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a43e8fbf00c5852f7beef148cb4ddfdbd9eb41180ce0b0c8e08f160ad2a61f06",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "a43e8fbf00c5852f7beef148cb4ddfdbd9eb41180ce0b0c8e08f160ad2a61f06"
+        }
+      ]
+    },
+    "spec-6": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `CHANGELOG.md:16` and `skills/wiki-triage/wiki-seed/wiki-triage.md:39` \u2014 both docs put the error type on every \"could not be read\" line. Intent: plan.md line bullet: \"`PDF text could not be read` (followed by `(<error type name>)` for a damaged file)\". Implemented: `scripts/wiki-triage.py:404` adds the parentheses only `if w.error`; a readable PDF with no text left (`Opening(None, None)`) prints none. Affected: a reader of the docs expects a type name on every such line. The code matches the plan; the docs are the outliers. Fix: CHANGELOG \"(<error type> for a damaged file)\"; usage page \"(and its error type, for a damaged file)\".",
+      "file": "CHANGELOG.md",
+      "line": 16,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "f3dba7fdcf20152074163f0748bb0873f4460ccc8d6e8d10a3fae5dc65bf376d",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "f3dba7fdcf20152074163f0748bb0873f4460ccc8d6e8d10a3fae5dc65bf376d"
+        }
+      ]
+    },
+    "spec-7": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `CHANGELOG.md:17` \u2014 \"gains 19 cases\" mixes units with \"the 18 earlier checks\". Implemented: 19 is the count of new `def test_` functions (none before line 192); the `check(` calls went from 18 to 56 (implement-log 56/56), so 38 are new. The Tests line also names none of the six behaviours added after the first draft (better of two text matches, one PDF per ticket, the 40-line cut, the page-30 cut, the pypdf path, the error type in the line). Affected: a reader counting checks gets 38, not 19. Fix: \"gains 19 test functions (38 checks)\", and name or summarise the six.",
+      "file": "CHANGELOG.md",
+      "line": 17,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "f3dba7fdcf20152074163f0748bb0873f4460ccc8d6e8d10a3fae5dc65bf376d",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "f3dba7fdcf20152074163f0748bb0873f4460ccc8d6e8d10a3fae5dc65bf376d"
         }
       ]
     }

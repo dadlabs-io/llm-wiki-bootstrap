@@ -59,3 +59,15 @@ rule, #255 and today's #265 answers):
   (two near-duplicate tests read clearer apart).
 - Spec Unverified (closest may name a taken ticket; name-ambiguous candidates not reserved): no change; requirements
   hold literally, recorded here.
+
+## Review round 2 and Pre-verify — 2026-12-03
+
+Fix round 1 committed (80e0adb); `review-ledger.py fixed` exit 0; prescan clean; check-freeze PASS; suites 56/56 and
+Drive 21/21. Round 2 (focused): every addressed round-1 finding confirmed fixed; 10 new non-blocking (Standards 2
+suggestion 4 nit, Spec 2 suggestion 2 nit); read-only guard PASS. Pre-verify: `review-ledger.py query --cap 3` printed
+`met - no open blocking item, every verdict current (1 closed, 29 non-blocking), 2 round(s)`.
+Ruling (orchestrator): no second fix round (it would move the run to full for wording only). The true wording slips are
+fixed after the finish as a docs-only commit (WORKFLOW Scope: a docs-only change goes straight to finishing): spec-6 (the
+CHANGELOG and usage page say the type name is on every unreadable line; the code gives it only for a damaged file),
+spec-7 (the CHANGELOG's case count), spec-4 (plan.md's Reader signature). The test-only suggestions (standards-18/19,
+spec-5) and the nits stay open, non-blocking.
