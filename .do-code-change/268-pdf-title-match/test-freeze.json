@@ -1,0 +1,319 @@
+[
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_medium_pdf_attaches_by_its_page_one_title",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1837681139b28ec301796958d465c15554599f9e3290829ebefcfea53390460e",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_attach_pdfs.py",
+      "exit": 1,
+      "tail": "PASS Drive: an unrelated PDF is queued as its own ticket, not attached to the link the same run queued\nPASS Drive: the file is archived as handled\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the output says Medium.pdf is attached to the ticket and the summary counts one  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the ticket's raw_path names a raw that exists, its source URL kept  [({'source': 'https://medium.com/@jerrypm/how-to-run-claude-like-a-tech-lead-not-a-senior-engineer-5d1f', 'title': 'How To Run Claude Like a Tech Lead, Not a Senior Engineer', 'added_by': 'drive-fetch', 'priority': '3'}, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the raw holds the title text\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the PDF leaves the bucket  [['Medium.pdf', 'harness.md', 'techlead.md']]\nFAIL test_split_title_medium_pdf_attaches_by_its_page_one_title: the output says Medium.pdf is attached to the ticket and the summary counts one  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_split_title_medium_pdf_attaches_by_its_page_one_title: the ticket's raw_path names a raw that exists, its source URL kept  [({'source': 'https://medium.com/the-leading-indicator/mcp-is-dead-dropping-mcp-8c3a', 'title': 'MCP Is Dead. Dropping MCP', 'added_by': 'drive-fetch', 'priority': '3'}, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_split_title_medium_pdf_attaches_by_its_page_one_title: the PDF leaves the bucket  [['Medium.pdf', 'harness.md', 'mcp.md']]\nFAIL test_dry_run_names_the_text_match_and_changes_nothing: the output says it would attach Medium.pdf to the ticket  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1 (dry run: nothing changed)\\n')]\nPASS test_dry_run_names_the_text_match_and_changes_nothing: no raw is written, no raw_path is set, the PDF stays\n19/27 passed",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_tag_only_overlap_leaves_the_pdf_unmatched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0fd717991f5da73732c5e0c9b3a7bc588e96cf7f7aa42ed579acc4e0b8f9f7e5",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_attach_pdfs.py",
+      "exit": 1,
+      "tail": "PASS test_split_title_medium_pdf_attaches_by_its_page_one_title: the output says Medium.pdf is attached to the ticket and the summary counts one\nPASS test_split_title_medium_pdf_attaches_by_its_page_one_title: the ticket's raw_path names a raw that exists, its source URL kept\nPASS test_split_title_medium_pdf_attaches_by_its_page_one_title: the PDF leaves the bucket\nPASS test_dry_run_reports_the_text_match_without_writing: the output says it would attach Medium.pdf to the ticket\nPASS test_dry_run_reports_the_text_match_without_writing: no raw is written, no raw_path is set, the PDF stays\nPASS test_a_wrong_ticket_sharing_the_tags_does_not_take_the_pdf: the PDF goes to the ticket its title names\nPASS test_a_wrong_ticket_sharing_the_tags_does_not_take_the_pdf: the ticket that shares only the tags gets no raw_path\nFAIL test_tag_only_overlap_leaves_the_pdf_unmatched: the PDF is listed unmatched and the summary counts it  [(0, 'attached: Medium.pdf -> intake/llm-wiki/wrong.md (raw/2026-12-03-medium.md)\\nattached: 1, ambiguous: 0, unmatched: 0\\n')]\nFAIL test_tag_only_overlap_leaves_the_pdf_unmatched: the PDF stays, no raw is written, the ticket has no raw_path  [['harness.md', 'wrong.md']]\nFAIL test_tag_only_overlap_leaves_the_split_title_pdf_unmatched: the PDF is listed unmatched and the summary counts it  [(0, 'attached: Medium.pdf -> intake/llm-wiki/wrong.md (raw/2026-12-03-medium.md)\\nattached: 1, ambiguous: 0, unmatched: 0\\n')]\nFAIL test_tag_only_overlap_leaves_the_split_title_pdf_unmatched: the PDF stays, no raw is written, the ticket has no raw_path  [['harness.md', 'wrong.md']]\n29/33 passed",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_tag_only_overlap_leaves_the_split_title_pdf_unmatched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2b1b3dd3a40a244578080937b4b3d2357c6f11e075c515e02114cd78b36b6219",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_attach_pdfs.py",
+      "exit": 1,
+      "tail": "PASS test_split_title_medium_pdf_attaches_by_its_page_one_title: the output says Medium.pdf is attached to the ticket and the summary counts one\nPASS test_split_title_medium_pdf_attaches_by_its_page_one_title: the ticket's raw_path names a raw that exists, its source URL kept\nPASS test_split_title_medium_pdf_attaches_by_its_page_one_title: the PDF leaves the bucket\nPASS test_dry_run_reports_the_text_match_without_writing: the output says it would attach Medium.pdf to the ticket\nPASS test_dry_run_reports_the_text_match_without_writing: no raw is written, no raw_path is set, the PDF stays\nPASS test_a_wrong_ticket_sharing_the_tags_does_not_take_the_pdf: the PDF goes to the ticket its title names\nPASS test_a_wrong_ticket_sharing_the_tags_does_not_take_the_pdf: the ticket that shares only the tags gets no raw_path\nFAIL test_tag_only_overlap_leaves_the_pdf_unmatched: the PDF is listed unmatched and the summary counts it  [(0, 'attached: Medium.pdf -> intake/llm-wiki/wrong.md (raw/2026-12-03-medium.md)\\nattached: 1, ambiguous: 0, unmatched: 0\\n')]\nFAIL test_tag_only_overlap_leaves_the_pdf_unmatched: the PDF stays, no raw is written, the ticket has no raw_path  [['harness.md', 'wrong.md']]\nFAIL test_tag_only_overlap_leaves_the_split_title_pdf_unmatched: the PDF is listed unmatched and the summary counts it  [(0, 'attached: Medium.pdf -> intake/llm-wiki/wrong.md (raw/2026-12-03-medium.md)\\nattached: 1, ambiguous: 0, unmatched: 0\\n')]\nFAIL test_tag_only_overlap_leaves_the_split_title_pdf_unmatched: the PDF stays, no raw is written, the ticket has no raw_path  [['harness.md', 'wrong.md']]\n29/33 passed",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_a_ticket_taken_by_name_is_not_offered_to_the_text_fallback",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1c2c6d13d3247c0c7d5543515a42e6178f4e8c91613e1bcd0f494498fe9d5b57",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "passes first run: _assign's taken seed, written in step 1 as the plan's interface, already refuses a ticket the name pass took; bite shown by the hand mutation pass (taken seed dropped)",
+      "date": "2026-12-03"
+    },
+    "retired": {
+      "reason": "renamed to test_a_ticket_taken_by_name_leaves_a_text_match_unmatched after name review round 1 (the old name claimed a mechanism the assertions do not see); run's own decision under tdd-implementation 5b",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_a_name_ambiguous_pdf_stays_ambiguous_whatever_its_text_says",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "eecc6baa933fc8ed931692409799a37fb878c3a2dd19a495497dd0dd38503fd3",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "passes first run: cmd_attach_pdfs passes the fallback only the name pass's unmatched list, written in step 1; bite shown by the hand mutation pass (name-ambiguous PDFs passed to the fallback)",
+      "date": "2026-12-03"
+    },
+    "retired": {
+      "reason": "renamed to test_a_name_ambiguous_pdf_stays_ambiguous_though_its_text_names_one_ticket after name review round 1 (the old name claimed every text); run's own decision under tdd-implementation 5b",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_a_text_tie_between_two_tickets_is_listed_ambiguous",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4048e817493f6308a911591ae86b50c3a4f9e5a4ded9a08684935e766f9c2650",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "passes first run: the tie rule of _assign, shared with the name pass and written in step 1; bite shown by the hand mutation pass (tie rule removed)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_a_tag_only_miss_names_the_ticket_sharing_the_most_words",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "579bbee17e63240b307ab51cb02253053cb39ed8d35d75270f8e501af85dd223",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_attach_pdfs.py",
+      "exit": 1,
+      "tail": "PASS test_a_name_ambiguous_pdf_stays_ambiguous_whatever_its_text_says: the PDF is listed ambiguous and the summary counts it\nPASS test_a_name_ambiguous_pdf_stays_ambiguous_whatever_its_text_says: neither ticket is touched, no raw is written, the PDF stays\nPASS test_a_text_tie_between_two_tickets_is_listed_ambiguous: the PDF is listed ambiguous between both tickets and the summary counts it\nPASS test_a_text_tie_between_two_tickets_is_listed_ambiguous: neither ticket is touched, no raw is written, the PDF stays\nFAIL test_unmatched_line_names_the_tickets_compared_and_the_closest: the line keeps its opening and says the text was read and 4 tickets were compared  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_unmatched_line_names_the_tickets_compared_and_the_closest: the line names the closest ticket and the one word it shares  [unmatched: Medium.pdf: no waiting ticket shares its title]\nPASS test_unmatched_line_names_the_tickets_compared_and_the_closest: the summary line keeps its form\nFAIL test_a_tag_only_miss_names_the_ticket_sharing_the_most_words: 6 tickets were compared and the closest shares the two title words, not the tag words  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title')]\nFAIL test_an_unreadable_pdf_is_listed_with_that_reason: the run exits 0 and the line says the text could not be read, with one ticket compared  [(0, \"unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\ninvalid pdf header: b'this '\\nEOF marker not found\\n\")]\nPASS test_an_unreadable_pdf_is_listed_with_that_reason: the file stays, no raw is written, the ticket has no raw_path\nFAIL test_no_waiting_tickets_reads_no_closest_ticket: the line says the text was read, 0 tickets were compared and there is no closest  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\n41/46 passed",
+      "date": "2026-12-03"
+    },
+    "retired": {
+      "reason": "renamed to test_a_tag_only_miss_names_the_closest_ticket_with_its_shared_words after name review round 1 (the old name claimed a maximum the assertions do not check); run's own decision under tdd-implementation 5b",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_an_unreadable_pdf_is_listed_with_that_reason",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "141112670116d41ca9d3f979a51946792e2c5d35460afd9dff9dea602b4f3055",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_attach_pdfs.py",
+      "exit": 1,
+      "tail": "PASS test_a_name_ambiguous_pdf_stays_ambiguous_whatever_its_text_says: the PDF is listed ambiguous and the summary counts it\nPASS test_a_name_ambiguous_pdf_stays_ambiguous_whatever_its_text_says: neither ticket is touched, no raw is written, the PDF stays\nPASS test_a_text_tie_between_two_tickets_is_listed_ambiguous: the PDF is listed ambiguous between both tickets and the summary counts it\nPASS test_a_text_tie_between_two_tickets_is_listed_ambiguous: neither ticket is touched, no raw is written, the PDF stays\nFAIL test_unmatched_line_names_the_tickets_compared_and_the_closest: the line keeps its opening and says the text was read and 4 tickets were compared  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_unmatched_line_names_the_tickets_compared_and_the_closest: the line names the closest ticket and the one word it shares  [unmatched: Medium.pdf: no waiting ticket shares its title]\nPASS test_unmatched_line_names_the_tickets_compared_and_the_closest: the summary line keeps its form\nFAIL test_a_tag_only_miss_names_the_ticket_sharing_the_most_words: 6 tickets were compared and the closest shares the two title words, not the tag words  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title')]\nFAIL test_an_unreadable_pdf_is_listed_with_that_reason: the run exits 0 and the line says the text could not be read, with one ticket compared  [(0, \"unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\ninvalid pdf header: b'this '\\nEOF marker not found\\n\")]\nPASS test_an_unreadable_pdf_is_listed_with_that_reason: the file stays, no raw is written, the ticket has no raw_path\nFAIL test_no_waiting_tickets_reads_no_closest_ticket: the line says the text was read, 0 tickets were compared and there is no closest  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\n41/46 passed",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_no_waiting_tickets_reads_no_closest_ticket",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "beb95decd8c3cf3c63397b88c5b9ece866358c2f9dfbea20d9c8980d5e832c28",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_attach_pdfs.py",
+      "exit": 1,
+      "tail": "PASS test_a_name_ambiguous_pdf_stays_ambiguous_whatever_its_text_says: the PDF is listed ambiguous and the summary counts it\nPASS test_a_name_ambiguous_pdf_stays_ambiguous_whatever_its_text_says: neither ticket is touched, no raw is written, the PDF stays\nPASS test_a_text_tie_between_two_tickets_is_listed_ambiguous: the PDF is listed ambiguous between both tickets and the summary counts it\nPASS test_a_text_tie_between_two_tickets_is_listed_ambiguous: neither ticket is touched, no raw is written, the PDF stays\nFAIL test_unmatched_line_names_the_tickets_compared_and_the_closest: the line keeps its opening and says the text was read and 4 tickets were compared  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_unmatched_line_names_the_tickets_compared_and_the_closest: the line names the closest ticket and the one word it shares  [unmatched: Medium.pdf: no waiting ticket shares its title]\nPASS test_unmatched_line_names_the_tickets_compared_and_the_closest: the summary line keeps its form\nFAIL test_a_tag_only_miss_names_the_ticket_sharing_the_most_words: 6 tickets were compared and the closest shares the two title words, not the tag words  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title')]\nFAIL test_an_unreadable_pdf_is_listed_with_that_reason: the run exits 0 and the line says the text could not be read, with one ticket compared  [(0, \"unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\ninvalid pdf header: b'this '\\nEOF marker not found\\n\")]\nPASS test_an_unreadable_pdf_is_listed_with_that_reason: the file stays, no raw is written, the ticket has no raw_path\nFAIL test_no_waiting_tickets_reads_no_closest_ticket: the line says the text was read, 0 tickets were compared and there is no closest  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\n41/46 passed",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_split_title_medium_pdf_attaches_by_its_page_one_title",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6e48477e28276a5c1c9388c431db8794c4a89e24d91ff5bbf11c24e06609a0c0",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_attach_pdfs.py",
+      "exit": 1,
+      "tail": "PASS Drive: an unrelated PDF is queued as its own ticket, not attached to the link the same run queued\nPASS Drive: the file is archived as handled\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the output says Medium.pdf is attached to the ticket and the summary counts one  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the ticket's raw_path names a raw that exists, its source URL kept  [({'source': 'https://medium.com/@jerrypm/how-to-run-claude-like-a-tech-lead-not-a-senior-engineer-5d1f', 'title': 'How To Run Claude Like a Tech Lead, Not a Senior Engineer', 'added_by': 'drive-fetch', 'priority': '3'}, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the raw holds the title text\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the PDF leaves the bucket  [['Medium.pdf', 'harness.md', 'techlead.md']]\nFAIL test_split_title_medium_pdf_attaches_by_its_page_one_title: the output says Medium.pdf is attached to the ticket and the summary counts one  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_split_title_medium_pdf_attaches_by_its_page_one_title: the ticket's raw_path names a raw that exists, its source URL kept  [({'source': 'https://medium.com/the-leading-indicator/mcp-is-dead-dropping-mcp-8c3a', 'title': 'MCP Is Dead. Dropping MCP', 'added_by': 'drive-fetch', 'priority': '3'}, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_split_title_medium_pdf_attaches_by_its_page_one_title: the PDF leaves the bucket  [['Medium.pdf', 'harness.md', 'mcp.md']]\nFAIL test_dry_run_names_the_text_match_and_changes_nothing: the output says it would attach Medium.pdf to the ticket  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1 (dry run: nothing changed)\\n')]\nPASS test_dry_run_names_the_text_match_and_changes_nothing: no raw is written, no raw_path is set, the PDF stays\n19/27 passed",
+      "date": "2026-12-03"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claims the split title was read; added a check that the raw holds both halves of the title",
+        "date": "2026-12-03",
+        "step": 1,
+        "hash": "6e48477e28276a5c1c9388c431db8794c4a89e24d91ff5bbf11c24e06609a0c0"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claims the split title was read; added a check that the raw holds both halves of the title"
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_dry_run_reports_the_text_match_without_writing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b99c127dd308d763135b7741e567dfd6b9afb3f3872ae584dcdb2b1198c18fbb",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_attach_pdfs.py",
+      "exit": 1,
+      "tail": "PASS Drive: an unrelated PDF is queued as its own ticket, not attached to the link the same run queued\nPASS Drive: the file is archived as handled\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the output says Medium.pdf is attached to the ticket and the summary counts one  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the ticket's raw_path names a raw that exists, its source URL kept  [({'source': 'https://medium.com/@jerrypm/how-to-run-claude-like-a-tech-lead-not-a-senior-engineer-5d1f', 'title': 'How To Run Claude Like a Tech Lead, Not a Senior Engineer', 'added_by': 'drive-fetch', 'priority': '3'}, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the raw holds the title text\nFAIL test_medium_pdf_attaches_by_its_page_one_title: the PDF leaves the bucket  [['Medium.pdf', 'harness.md', 'techlead.md']]\nFAIL test_split_title_medium_pdf_attaches_by_its_page_one_title: the output says Medium.pdf is attached to the ticket and the summary counts one  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_split_title_medium_pdf_attaches_by_its_page_one_title: the ticket's raw_path names a raw that exists, its source URL kept  [({'source': 'https://medium.com/the-leading-indicator/mcp-is-dead-dropping-mcp-8c3a', 'title': 'MCP Is Dead. Dropping MCP', 'added_by': 'drive-fetch', 'priority': '3'}, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_split_title_medium_pdf_attaches_by_its_page_one_title: the PDF leaves the bucket  [['Medium.pdf', 'harness.md', 'mcp.md']]\nFAIL test_dry_run_reports_the_text_match_without_writing: the output says it would attach Medium.pdf to the ticket  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1 (dry run: nothing changed)\\n')]\nPASS test_dry_run_reports_the_text_match_without_writing: no raw is written, no raw_path is set, the PDF stays\n19/27 passed",
+      "date": "2026-12-03"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claims nothing was written; added a check that every notebook file is byte for byte unchanged",
+        "date": "2026-12-03",
+        "step": 1,
+        "hash": "b99c127dd308d763135b7741e567dfd6b9afb3f3872ae584dcdb2b1198c18fbb"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claims nothing was written; added a check that every notebook file is byte for byte unchanged"
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_a_ticket_taken_by_name_leaves_a_text_match_unmatched",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4e26274dbee2d94de4385eed1a79e91d8726e2ca7c617e1c54e87e80db2fe52c",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "rename of a step 3 test after name review (same assertions); first written green because _assign's taken seed from step 1 already refuses a taken ticket; bite shown by the hand mutation pass (taken seed dropped, M24)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_a_name_ambiguous_pdf_stays_ambiguous_though_its_text_names_one_ticket",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2578089268874bd7800df293bbdc5f402f8ec5a41b1e0bf6805c84985a359fcd",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "rename of a step 3 test after name review (same assertions); first written green because cmd_attach_pdfs passes the fallback only the name pass's unmatched list; bite shown by the hand mutation pass (M27)",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_a_tag_only_miss_names_the_closest_ticket_with_its_shared_words",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6db537e8f39917df0e55c7e0360c6e1aec4a223ee03a3305048ddc0090b66766",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "rename of a step 4 test after name review (same assertions); the original was frozen red under its old name (6 tickets compared, closest senior.md shares 2 words) before the why line existed, retired in this file",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_the_better_of_two_text_matches_takes_the_pdf",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "aa5d5001bcc6eee7af1691a69a665d13de40ed920e091994e506d1c0b73d6a5e",
+    "frozen_at_step": "mutation",
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "written after the hand mutation pass: the ranking order of _rank was unpinned (M0, M1 survived); passes on the unmutated code, the rerun of M0 and M1 is in implement-log.md",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_a_ticket_takes_one_pdf_when_two_texts_match_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b19e5119d4684fcc2b03b2a64a83ee1c4dd837ddff83baa2d1a4bf2c766d6705",
+    "frozen_at_step": "mutation",
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "written after the hand mutation pass: taken.add in _assign was unpinned (M5 survived); passes on the unmutated code, the rerun of M5 is in implement-log.md",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_the_opening_lines_stop_at_forty",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ee736d64829fc629c7a0c960a5eb1d948a90e17d477fe9460884588a3245184f",
+    "frozen_at_step": "mutation",
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "written after the hand mutation pass: OPENING_LINES and the first[:OPENING_LINES] cut were unpinned (M11, M12 survived); passes on the unmutated code, the rerun is in implement-log.md",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_a_medium_pdf_attaches_without_pdftotext",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b29a2bac1f684fb60cc2b0da976b7b108ecff2ac5b27b7e016f0a1445c96115f",
+    "frozen_at_step": "mutation",
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "written after the hand mutation pass: the pypdf fallback of opening_text was unpinned (M15 survived); passes on the unmutated code, the rerun of M15 is in implement-log.md",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_a_wrong_ticket_sharing_the_tags_does_not_take_the_pdf",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5317e510fee2c32178f8c7e37685de93dda21eb78a4bb0e7021162108e30da8d",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-03",
+    "green_reason": {
+      "reason": "passes first run, correction of the first reason: the tag guard already keeps the wrong ticket under the 3-word floor, so this Expected case has no bite of its own (the hand mutation pass shows no mutant only it kills); its bite is carried by the two Failures tests of step 2",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "file": "tests/scripts/test_attach_pdfs.py",
+    "test_name": "test_unmatched_line_reports_the_tickets_compared_with_the_closest",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a9da0c615226b95ed90bb219087f3c4dba57cbc88d4bddfb2ea7e0b39f24ddc1",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-03",
+    "red": {
+      "command": "uv run python tests/scripts/test_attach_pdfs.py",
+      "exit": 1,
+      "tail": "PASS test_a_name_ambiguous_pdf_stays_ambiguous_whatever_its_text_says: the PDF is listed ambiguous and the summary counts it\nPASS test_a_name_ambiguous_pdf_stays_ambiguous_whatever_its_text_says: neither ticket is touched, no raw is written, the PDF stays\nPASS test_a_text_tie_between_two_tickets_is_listed_ambiguous: the PDF is listed ambiguous between both tickets and the summary counts it\nPASS test_a_text_tie_between_two_tickets_is_listed_ambiguous: neither ticket is touched, no raw is written, the PDF stays\nFAIL test_unmatched_line_reports_the_tickets_compared_with_the_closest: the line keeps its opening and says the text was read and 4 tickets were compared  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\nFAIL test_unmatched_line_reports_the_tickets_compared_with_the_closest: the line names the closest ticket and the one word it shares  [unmatched: Medium.pdf: no waiting ticket shares its title]\nPASS test_unmatched_line_reports_the_tickets_compared_with_the_closest: the summary line keeps its form\nFAIL test_a_tag_only_miss_names_the_ticket_sharing_the_most_words: 6 tickets were compared and the closest shares the two title words, not the tag words  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title')]\nFAIL test_an_unreadable_pdf_is_listed_with_that_reason: the run exits 0 and the line says the text could not be read, with one ticket compared  [(0, \"unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\ninvalid pdf header: b'this '\\nEOF marker not found\\n\")]\nPASS test_an_unreadable_pdf_is_listed_with_that_reason: the file stays, no raw is written, the ticket has no raw_path\nFAIL test_no_waiting_tickets_reads_no_closest_ticket: the line says the text was read, 0 tickets were compared and there is no closest  [(0, 'unmatched: Medium.pdf: no waiting ticket shares its title\\nattached: 0, ambiguous: 0, unmatched: 1\\n')]\n41/46 passed",
+      "date": "2026-12-03"
+    },
+    "unfreezes": [
+      {
+        "reason": "hand mutation pass: the plural mutant M29 survived because 'shares 1 word' is a prefix of 'shares 1 words'; the assertion now ends with the closing parenthesis",
+        "date": "2026-12-03",
+        "step": 4,
+        "hash": "a9da0c615226b95ed90bb219087f3c4dba57cbc88d4bddfb2ea7e0b39f24ddc1"
+      }
+    ],
+    "unfrozen_reason": "hand mutation pass: the plural mutant M29 survived because 'shares 1 word' is a prefix of 'shares 1 words'; the assertion now ends with the closing parenthesis"
+  }
+]

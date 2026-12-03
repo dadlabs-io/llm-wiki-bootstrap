@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-03T21:05:03Z",
+  "repo_root": "C:/github.com/llm-wiki-bootstrap",
+  "baseline_sha": "8ea14ded36c19335e09f16e465ef32294728f7ca",
+  "head_at_capture": "8ea14ded36c19335e09f16e465ef32294728f7ca",
+  "tree_was_clean": true,
+  "untracked_at_baseline": {},
+  "untracked_capped": false,
+  "artifact_dir": ".do-code-change/268-pdf-title-match"
+}

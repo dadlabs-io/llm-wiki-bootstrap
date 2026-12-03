@@ -16,6 +16,7 @@ attached "Agent memory survey.pdf" to "Handoff files between agent sessions" on 
 """
 from __future__ import annotations
 
+import importlib.util
 import re
 from collections import Counter
 from pathlib import Path
@@ -74,21 +75,20 @@ def _handle_parts(url: str) -> set[str]:
     return set(first.split("_")) - {""} if host in SOCIAL_HOSTS and "_" in first else set()
 
 
-def match(pdfs: list[Path], tickets: list[dict]):
-    """(matched [(pdf, ticket)], unmatched [pdf], ambiguous [(pdf, [tickets])]); the surest pairs first,
-    each ticket taken once."""
-    df = Counter(w for t in tickets for w in t["words"])
-    ranked = {}
-    for pdf in pdfs:
-        mine = words(pdf.stem)
-        scored = []
-        for t in tickets:
-            shared = mine & t["words"]
-            unique = any(df[w] == 1 and len(w) >= 5 and w in t["segments"] for w in shared)
-            if len(shared) >= MIN_SHARED or (unique and shared):
-                scored.append((len(shared) + (1 if unique else 0), t))
-        ranked[pdf] = sorted(scored, key=lambda s: -s[0])
-    matched, unmatched, ambiguous, taken = [], [], [], set()
+def _rank(mine: set[str], tickets: list[dict], df: Counter) -> list[tuple[int, dict]]:
+    """The tickets a PDF's words reach by the shared-word rule, best first, each with its score."""
+    scored = []
+    for t in tickets:
+        shared = mine & t["words"]
+        unique = any(df[w] == 1 and len(w) >= 5 and w in t["segments"] for w in shared)
+        if len(shared) >= MIN_SHARED or (unique and shared):
+            scored.append((len(shared) + (1 if unique else 0), t))
+    return sorted(scored, key=lambda s: -s[0])
+
+
+def _assign(pdfs: list[Path], ranked: dict, taken: set):
+    """Each PDF to its best ticket not yet taken, the surest pairs first; (matched, unmatched, ambiguous)."""
+    matched, unmatched, ambiguous, taken = [], [], [], set(taken)
     for pdf in sorted(pdfs, key=lambda p: -(ranked[p][0][0] if ranked[p] else 0)):
         left = [(s, t) for s, t in ranked[pdf] if t["path"] not in taken]
         if not left:
@@ -99,6 +99,72 @@ def match(pdfs: list[Path], tickets: list[dict]):
             matched.append((pdf, left[0][1]))
             taken.add(left[0][1]["path"])
     return matched, unmatched, ambiguous
+
+
+def match(pdfs: list[Path], tickets: list[dict]):
+    """(matched [(pdf, ticket)], unmatched [pdf], ambiguous [(pdf, [tickets])]); the surest pairs first,
+    each ticket taken once."""
+    df = Counter(w for t in tickets for w in t["words"])
+    return _assign(pdfs, {pdf: _rank(words(pdf.stem), tickets, df) for pdf in pdfs}, set())
+
+
+OPENING_LINES = 40
+LATER_PAGES = 30
+
+
+def _fetcher():
+    """The PDF fetcher script, loaded by path when a PDF is read and never at import: it reconfigures stdout and
+    resolves the default vault as it loads, and the Drive caller imports this module."""
+    spec = importlib.util.spec_from_file_location("wiki_fetch_pdf", Path(__file__).with_name("wiki-fetch-pdf.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def opening_text(pdf: Path) -> str | None:
+    """Page 1's first non-empty lines, read locally (pdftotext, else pypdf: the fetcher's own extractors, no OCR),
+    less any line that recurs word for word on pages 2 to LATER_PAGES: a saved article prints its tag list at the top
+    and again at the end, and tags are not the title. None when the file cannot be read or nothing is left.
+    Writes nothing."""
+    from pypdf import PdfReader  # here, so the Drive caller that imports this module needs no pypdf to match a name
+    fetch = _fetcher()
+    has_command, by_pdftotext, by_pypdf = fetch.has_command, fetch.extract_page_pdftotext, fetch.extract_page_pypdf
+    try:
+        reader = PdfReader(str(pdf))
+        page, text = (lambda n: by_pdftotext(str(pdf), n)), ""
+        if has_command("pdftotext"):
+            text = page(1)
+        if not text:
+            page = lambda n: by_pypdf(reader, n)  # noqa: E731 - the one method for every page of this file
+            text = page(1)
+        first = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        later = {ln.strip() for n in range(2, min(len(reader.pages), LATER_PAGES) + 1) for ln in page(n).splitlines()}
+    except Exception:  # noqa: BLE001 - any file that cannot be read is one the caller lists as unreadable
+        return None
+    return "\n".join(ln for ln in first[:OPENING_LINES] if ln not in later) or None
+
+
+def match_by_text(pdfs: list[Path], tickets: list[dict], taken: set, read=opening_text):
+    """The fallback for PDFs the name pass left unmatched: their page-1 words against the tickets the name pass
+    did not take, by the same rule. (matched, unmatched, ambiguous, why)."""
+    df = Counter(w for t in tickets for w in t["words"])
+    ranked, why = {}, {}
+    for pdf in pdfs:
+        text = read(pdf)
+        mine = words(text) if text else words(pdf.stem)
+        ranked[pdf] = _rank(mine, tickets, df) if text else []
+        closest, shared = _closest(mine, tickets)
+        why[pdf] = {"read": bool(text), "seen": len(tickets), "closest": closest, "shared": shared}
+    return (*_assign(pdfs, ranked, taken), why)
+
+
+def _closest(mine: set[str], tickets: list[dict]) -> tuple[dict | None, int]:
+    """The ticket sharing the most words with a PDF, even below the matching rule, and how many; the first of a tie."""
+    best, most = None, 0
+    for t in tickets:
+        if len(mine & t["words"]) > most:
+            best, most = t, len(mine & t["words"])
+    return best, most
 
 
 def set_raw_path(ticket: Path, raw_rel: str) -> None:

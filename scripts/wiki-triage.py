@@ -355,11 +355,15 @@ def cmd_retry_list(nb: Path, args) -> int:
 def cmd_attach_pdfs(nb: Path, args) -> int:
     """PDFs the user saved into an intake folder (or --from <folder>): each converted and attached to the
     ticket waiting for it as its raw_path, the source URL kept (task #81 P7)."""
-    from _pdf_match import match, set_raw_path, waiting_tickets
+    from _pdf_match import match, match_by_text, set_raw_path, waiting_tickets
     folders = [Path(args.from_dir)] if args.from_dir else \
         sorted(d for d in (nb / "_inbox" / "intake").iterdir() if d.is_dir()) if (nb / "_inbox" / "intake").is_dir() else []
     pdfs = [p for d in folders for p in sorted(d.glob("*.pdf"))]
-    matched, unmatched, ambiguous = match(pdfs, waiting_tickets(nb))
+    tickets = waiting_tickets(nb)
+    matched, unmatched, ambiguous = match(pdfs, tickets)
+    by_text, unmatched, by_text_ambiguous, why = match_by_text(unmatched, tickets, {t["path"] for _, t in matched})
+    matched += by_text
+    ambiguous += by_text_ambiguous
 
     def where(t: Path) -> str:
         return t.relative_to(nb / "_inbox").as_posix()
@@ -390,7 +394,12 @@ def cmd_attach_pdfs(nb: Path, args) -> int:
         print(f"ambiguous: {pdf.name}: equally close to {', '.join(where(t['path']) for t in ts)}; attach it by hand "
               f"(convert with wiki-fetch-pdf.py, then set the right ticket's raw_path)")
     for pdf in unmatched:
-        print(f"unmatched: {pdf.name}: no waiting ticket shares its title")
+        w = why[pdf]
+        closest = (f"closest: {where(w['closest']['path'])} shares {w['shared']} word{'s' * (w['shared'] != 1)}"
+                   if w["closest"] else "no closest ticket")
+        print(f"unmatched: {pdf.name}: no waiting ticket shares its title ("
+              f"{'PDF text read' if w['read'] else 'PDF text could not be read'}; "
+              f"compared with {w['seen']} waiting ticket{'s' * (w['seen'] != 1)}; {closest})")
     print(f"attached: {attached}, ambiguous: {len(ambiguous)}, unmatched: {len(unmatched)}"
           + (f", failed: {failed}" if failed else "") + (" (dry run: nothing changed)" if args.dry_run else ""))
     return 1 if failed else 0

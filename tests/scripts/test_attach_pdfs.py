@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _samples import tiny_pdf  # noqa: E402
+from _samples import lines_pdf, tiny_pdf  # noqa: E402
 
 results: list[tuple[bool, str]] = []
 
@@ -184,6 +185,367 @@ with tempfile.TemporaryDirectory() as td:
           [t.name for t in new])
     check("Drive: the file is archived as handled", (scan / "_completed" / "c1").is_dir()
           and any((scan / "_completed" / "c1").iterdir()), sorted(x.name for x in scan.iterdir()))
+
+# ── task #268: a PDF whose name gives no words (Chrome's "Medium.pdf") is read: its page-1 title is matched. Page 1 of
+# a saved Medium article starts with a page header (about 22 lines) and the article's tags, then the title; both real
+# samples (agentic-design raws of 2026-11-09 and 2026-11-26) also print the tags again on a later page. ──
+FURNITURE = ["CodeToDeploy", "Search", "Open in app", "Play Games", "Write", "Notifications", "Member-only story",
+             "Sign up", "Sign in", "Home", "Following", "Library"]
+TECH_LEAD_TAGS = ["Claude Code", "AI", "Software Engineering", "Programming", "Developer Tools"]
+TECH_LEAD_TITLE = "How To Run Claude Like a Tech Lead, Not a Senior Engineer"
+TECH_LEAD_URL = "https://medium.com/@jerrypm/how-to-run-claude-like-a-tech-lead-not-a-senior-engineer-5d1f"
+MCP_TAGS = ["Mcp Server", "AI Agent", "AI"]
+MCP_TITLE = "MCP Is Dead. Dropping MCP"
+MCP_URL = "https://medium.com/the-leading-indicator/mcp-is-dead-dropping-mcp-8c3a"
+
+
+def medium_pdf(top_tags: list[str], title_lines: list[str], end_tags: list[str]) -> bytes:
+    """Three pages shaped like a saved Medium article: page header, tags, title, byline; a body page; the tags again."""
+    first = [*FURNITURE, *top_tags, *title_lines, "Jerry PM Follow 12 min read", "A standfirst that opens the article."]
+    return lines_pdf([first, ["Body text of the article, one paragraph."], list(end_tags)])
+
+
+def tech_lead_pdf() -> bytes:
+    return medium_pdf(TECH_LEAD_TAGS, [TECH_LEAD_TITLE], TECH_LEAD_TAGS)
+
+
+def split_title_pdf() -> bytes:
+    """The 2026-11-09 sample: the title in two lines with a tag between them, the tags again on a later page."""
+    return medium_pdf(MCP_TAGS, ["MCP Is Dead", "Agentic Ai", "Dropping MCP"], [*MCP_TAGS, "Agentic Ai"])
+
+
+def test_medium_pdf_attaches_by_its_page_one_title():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "techlead.md").write_text(ticket(TECH_LEAD_URL, TECH_LEAD_TITLE), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(tech_lead_pdf())
+        code, out = run_triage(vault)
+        t = front(saved / "techlead.md")
+        label = "test_medium_pdf_attaches_by_its_page_one_title: "
+        check(label + "the output says Medium.pdf is attached to the ticket and the summary counts one",
+              code == 0 and "attached: Medium.pdf -> intake/llm-wiki/techlead.md" in out
+              and "attached: 1, ambiguous: 0, unmatched: 0" in out, (code, out[-500:]))
+        check(label + "the ticket's raw_path names a raw that exists, its source URL kept",
+              t.get("raw_path", "").startswith("raw/") and (nb / t.get("raw_path", "x")).is_file()
+              and t.get("source") == TECH_LEAD_URL, (t, out[-300:]))
+        check(label + "the raw holds the title text",
+              "run claude like a tech lead" in (nb / t["raw_path"]).read_text(encoding="utf-8").lower()
+              if t.get("raw_path") else False)
+        check(label + "the PDF leaves the bucket", not (saved / "Medium.pdf").exists(), sorted(p.name for p in saved.iterdir()))
+
+
+def test_split_title_medium_pdf_attaches_by_its_page_one_title():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "mcp.md").write_text(ticket(MCP_URL, MCP_TITLE), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(split_title_pdf())
+        code, out = run_triage(vault)
+        t = front(saved / "mcp.md")
+        label = "test_split_title_medium_pdf_attaches_by_its_page_one_title: "
+        check(label + "the output says Medium.pdf is attached to the ticket and the summary counts one",
+              code == 0 and "attached: Medium.pdf -> intake/llm-wiki/mcp.md" in out
+              and "attached: 1, ambiguous: 0, unmatched: 0" in out, (code, out[-500:]))
+        check(label + "the ticket's raw_path names a raw that exists, its source URL kept",
+              t.get("raw_path", "").startswith("raw/") and (nb / t.get("raw_path", "x")).is_file()
+              and t.get("source") == MCP_URL, (t, out[-300:]))
+        check(label + "the raw holds the title text, split over its lines",
+              "mcp is dead" in (nb / t["raw_path"]).read_text(encoding="utf-8").lower()
+              and "dropping mcp" in (nb / t["raw_path"]).read_text(encoding="utf-8").lower() if t.get("raw_path") else False)
+        check(label + "the PDF leaves the bucket", not (saved / "Medium.pdf").exists(), sorted(p.name for p in saved.iterdir()))
+
+
+def test_dry_run_reports_the_text_match_without_writing():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "techlead.md").write_text(ticket(TECH_LEAD_URL, TECH_LEAD_TITLE), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(tech_lead_pdf())
+        before = {p.name: p.read_bytes() for p in nb.rglob("*") if p.is_file()}
+        code, out = run_triage(vault, "--dry-run")
+        label = "test_dry_run_reports_the_text_match_without_writing: "
+        check(label + "every file of the notebook is byte for byte as it was",
+              {p.name: p.read_bytes() for p in nb.rglob("*") if p.is_file()} == before, out[-300:])
+        check(label + "the output says it would attach Medium.pdf to the ticket",
+              code == 0 and "would attach: Medium.pdf -> intake/llm-wiki/techlead.md" in out, (code, out[-500:]))
+        check(label + "no raw is written, no raw_path is set, the PDF stays",
+              not list((nb / "raw").glob("*")) and "raw_path" not in (saved / "techlead.md").read_text(encoding="utf-8")
+              and (saved / "Medium.pdf").is_file(), sorted(p.name for p in saved.iterdir()))
+
+
+test_medium_pdf_attaches_by_its_page_one_title()
+test_split_title_medium_pdf_attaches_by_its_page_one_title()
+test_dry_run_reports_the_text_match_without_writing()
+
+# Step 2: the tags on page 1 are not the title. A ticket that shares only an article's tags with the PDF must not take it.
+WRONG_TAGS_TICKET = ("https://example.org/blog/claude-code-software-engineering-tips", "Claude Code Software Engineering Tips")
+WRONG_MCP_TICKET = ("https://example.org/notes/mcp-server-agent-notes", "Mcp Server Agent Notes")
+
+
+def test_a_wrong_ticket_sharing_the_tags_does_not_take_the_pdf():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "techlead.md").write_text(ticket(TECH_LEAD_URL, TECH_LEAD_TITLE), encoding="utf-8")
+        (saved / "wrong.md").write_text(ticket(*WRONG_TAGS_TICKET), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(tech_lead_pdf())
+        code, out = run_triage(vault)
+        label = "test_a_wrong_ticket_sharing_the_tags_does_not_take_the_pdf: "
+        check(label + "the PDF goes to the ticket its title names",
+              code == 0 and "attached: Medium.pdf -> intake/llm-wiki/techlead.md" in out
+              and front(saved / "techlead.md").get("raw_path", "").startswith("raw/"), (code, out[-500:]))
+        check(label + "the ticket that shares only the tags gets no raw_path",
+              "raw_path" not in (saved / "wrong.md").read_text(encoding="utf-8"), out[-300:])
+
+
+def test_tag_only_overlap_leaves_the_pdf_unmatched():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "wrong.md").write_text(ticket(*WRONG_TAGS_TICKET), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(tech_lead_pdf())
+        code, out = run_triage(vault)
+        label = "test_tag_only_overlap_leaves_the_pdf_unmatched: "
+        check(label + "the PDF is listed unmatched and the summary counts it",
+              code == 0 and "unmatched: Medium.pdf" in out and "attached: 0, ambiguous: 0, unmatched: 1" in out, (code, out[-500:]))
+        check(label + "the PDF stays, no raw is written, the ticket has no raw_path",
+              (saved / "Medium.pdf").is_file() and not list((nb / "raw").glob("*"))
+              and "raw_path" not in (saved / "wrong.md").read_text(encoding="utf-8"), sorted(p.name for p in saved.iterdir()))
+
+
+def test_tag_only_overlap_leaves_the_split_title_pdf_unmatched():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "wrong.md").write_text(ticket(*WRONG_MCP_TICKET), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(split_title_pdf())
+        code, out = run_triage(vault)
+        label = "test_tag_only_overlap_leaves_the_split_title_pdf_unmatched: "
+        check(label + "the PDF is listed unmatched and the summary counts it",
+              code == 0 and "unmatched: Medium.pdf" in out and "attached: 0, ambiguous: 0, unmatched: 1" in out, (code, out[-500:]))
+        check(label + "the PDF stays, no raw is written, the ticket has no raw_path",
+              (saved / "Medium.pdf").is_file() and not list((nb / "raw").glob("*"))
+              and "raw_path" not in (saved / "wrong.md").read_text(encoding="utf-8"), sorted(p.name for p in saved.iterdir()))
+
+
+test_a_wrong_ticket_sharing_the_tags_does_not_take_the_pdf()
+test_tag_only_overlap_leaves_the_pdf_unmatched()
+test_tag_only_overlap_leaves_the_split_title_pdf_unmatched()
+
+# Step 3: the fallback keeps the rule. It offers only tickets the name pass left, never reopens a name-ambiguous PDF, and
+# a tie in the text is ambiguous too.
+ALPHA_TICKET = ("https://example.org/a-1", "Alpha Bravo Charlie Delta")
+ECHO_TICKET = ("https://example.org/b-1", "Alpha Bravo Charlie Echo")
+
+
+def test_a_ticket_taken_by_name_leaves_a_text_match_unmatched():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "techlead.md").write_text(ticket(TECH_LEAD_URL, TECH_LEAD_TITLE), encoding="utf-8")
+        named = saved / f"{TECH_LEAD_TITLE}.pdf"
+        named.write_bytes(tiny_pdf("The title, as Chrome names it."))
+        (saved / "Medium.pdf").write_bytes(tech_lead_pdf())
+        code, out = run_triage(vault)
+        label = "test_a_ticket_taken_by_name_leaves_a_text_match_unmatched: "
+        check(label + "the PDF named by the title is attached, Medium.pdf is listed unmatched",
+              code == 0 and f"attached: {named.name} -> intake/llm-wiki/techlead.md" in out
+              and "unmatched: Medium.pdf" in out and "attached: 1, ambiguous: 0, unmatched: 1" in out, (code, out[-500:]))
+        check(label + "Medium.pdf stays in the bucket and only the one raw exists",
+              (saved / "Medium.pdf").is_file() and len(list((nb / "raw").glob("*.md"))) == 1, sorted(p.name for p in saved.iterdir()))
+
+
+def test_a_name_ambiguous_pdf_stays_ambiguous_though_its_text_names_one_ticket():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "alpha.md").write_text(ticket(*ALPHA_TICKET), encoding="utf-8")
+        (saved / "echo.md").write_text(ticket(*ECHO_TICKET), encoding="utf-8")
+        (saved / "Alpha Bravo Charlie.pdf").write_bytes(lines_pdf([["Alpha Bravo Charlie Delta Delta"]]))
+        code, out = run_triage(vault)
+        label = "test_a_name_ambiguous_pdf_stays_ambiguous_though_its_text_names_one_ticket: "
+        check(label + "the PDF is listed ambiguous and the summary counts it",
+              code == 0 and "ambiguous: Alpha Bravo Charlie.pdf" in out and "attached: 0, ambiguous: 1, unmatched: 0" in out,
+              (code, out[-500:]))
+        check(label + "neither ticket is touched, no raw is written, the PDF stays",
+              all("raw_path" not in (saved / n).read_text(encoding="utf-8") for n in ("alpha.md", "echo.md"))
+              and not list((nb / "raw").glob("*")) and (saved / "Alpha Bravo Charlie.pdf").is_file(),
+              sorted(p.name for p in saved.iterdir()))
+
+
+def test_a_text_tie_between_two_tickets_is_listed_ambiguous():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "alpha.md").write_text(ticket(*ALPHA_TICKET), encoding="utf-8")
+        (saved / "echo.md").write_text(ticket(*ECHO_TICKET), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(lines_pdf([["Alpha Bravo Charlie"]]))
+        code, out = run_triage(vault)
+        label = "test_a_text_tie_between_two_tickets_is_listed_ambiguous: "
+        check(label + "the PDF is listed ambiguous between both tickets and the summary counts it",
+              code == 0 and "ambiguous: Medium.pdf" in out and "intake/llm-wiki/alpha.md" in out
+              and "intake/llm-wiki/echo.md" in out and "attached: 0, ambiguous: 1, unmatched: 0" in out, (code, out[-500:]))
+        check(label + "neither ticket is touched, no raw is written, the PDF stays",
+              all("raw_path" not in (saved / n).read_text(encoding="utf-8") for n in ("alpha.md", "echo.md"))
+              and not list((nb / "raw").glob("*")) and (saved / "Medium.pdf").is_file(), sorted(p.name for p in saved.iterdir()))
+
+
+test_a_ticket_taken_by_name_leaves_a_text_match_unmatched()
+test_a_name_ambiguous_pdf_stays_ambiguous_though_its_text_names_one_ticket()
+test_a_text_tie_between_two_tickets_is_listed_ambiguous()
+
+# Step 4: a PDF that still misses says why: whether its text was read, how many waiting tickets it was compared with,
+# and the closest one (the cause of the 2026-11-26 "4 unmatched" was never visible).
+
+
+def output_line(out: str, prefix: str) -> str:
+    return next((ln for ln in out.splitlines() if ln.startswith(prefix)), "")
+
+
+def clear_tickets(nb: Path) -> None:
+    for t in (nb / "_inbox" / "intake").glob("*/*.md"):
+        t.unlink()
+
+
+def test_unmatched_line_reports_the_tickets_compared_with_the_closest():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "Medium.pdf").write_bytes(lines_pdf([["Notes on the harness"]]))
+        code, out = run_triage(vault)
+        line = output_line(out, "unmatched: Medium.pdf")
+        label = "test_unmatched_line_reports_the_tickets_compared_with_the_closest: "
+        check(label + "the line keeps its opening and says the text was read and 4 tickets were compared",
+              line.startswith("unmatched: Medium.pdf: no waiting ticket shares its title")
+              and "PDF text read" in line and "compared with 4 waiting tickets" in line, (code, out[-500:]))
+        check(label + "the line names the closest ticket and the one word it shares",
+              "closest: intake/llm-wiki/harness.md shares 1 word)" in line, line)
+        check(label + "the summary line keeps its form", "attached: 0, ambiguous: 0, unmatched: 1" in out, out[-300:])
+
+
+def test_a_tag_only_miss_names_the_closest_ticket_with_its_shared_words():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "wrong.md").write_text(ticket(*WRONG_TAGS_TICKET), encoding="utf-8")
+        (saved / "senior.md").write_text(ticket("https://example.org/notes/senior-engineer-notes", "Senior Engineer Notes"),
+                                         encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(tech_lead_pdf())
+        code, out = run_triage(vault)
+        line = output_line(out, "unmatched: Medium.pdf")
+        label = "test_a_tag_only_miss_names_the_closest_ticket_with_its_shared_words: "
+        check(label + "6 tickets were compared and the closest shares the two title words, not the tag words",
+              "compared with 6 waiting tickets" in line and "closest: intake/llm-wiki/senior.md shares 2 words" in line,
+              (code, line))
+
+
+def test_an_unreadable_pdf_is_listed_with_that_reason():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        clear_tickets(nb)
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "one.md").write_text(ticket(*ALPHA_TICKET), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(b"this is not a pdf at all")
+        code, out = run_triage(vault)
+        line = output_line(out, "unmatched: Medium.pdf")
+        label = "test_an_unreadable_pdf_is_listed_with_that_reason: "
+        check(label + "the run exits 0 and the line says the text could not be read, with one ticket compared",
+              code == 0 and "PDF text could not be read" in line and "compared with 1 waiting ticket;" in line
+              and "no closest ticket" in line, (code, out[-500:]))
+        check(label + "the file stays, no raw is written, the ticket has no raw_path",
+              (saved / "Medium.pdf").is_file() and not list((nb / "raw").glob("*"))
+              and "raw_path" not in (saved / "one.md").read_text(encoding="utf-8"), sorted(p.name for p in saved.iterdir()))
+
+
+def test_no_waiting_tickets_reads_no_closest_ticket():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        clear_tickets(nb)
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "Medium.pdf").write_bytes(lines_pdf([["Alpha Bravo Charlie"]]))
+        code, out = run_triage(vault)
+        line = output_line(out, "unmatched: Medium.pdf")
+        label = "test_no_waiting_tickets_reads_no_closest_ticket: "
+        check(label + "the line says the text was read, 0 tickets were compared and there is no closest",
+              code == 0 and "PDF text read" in line and "compared with 0 waiting tickets" in line
+              and "no closest ticket" in line, (code, out[-500:]))
+
+
+test_unmatched_line_reports_the_tickets_compared_with_the_closest()
+test_a_tag_only_miss_names_the_closest_ticket_with_its_shared_words()
+test_an_unreadable_pdf_is_listed_with_that_reason()
+test_no_waiting_tickets_reads_no_closest_ticket()
+
+# Written after the hand mutation pass of this change: behaviours the checks above left unpinned (the pass is in
+# implement-log.md of the run).
+
+
+def run_triage_without_pdftotext(vault: Path):
+    keep = [d for d in os.environ["PATH"].split(os.pathsep) if d and not shutil.which("pdftotext", path=d)]
+    p = subprocess.run([sys.executable, str(SCRIPTS / "wiki-triage.py"), "--topic", "nb", "attach-pdfs"],
+                       cwd=vault.parent / "project", capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       timeout=300, env={**os.environ, "PYTHONIOENCODING": "utf-8", "PATH": os.pathsep.join(keep)})
+    return p.returncode, p.stdout + p.stderr
+
+
+def test_the_better_of_two_text_matches_takes_the_pdf():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "alpha.md").write_text(ticket(*ALPHA_TICKET), encoding="utf-8")
+        (saved / "echo.md").write_text(ticket(*ECHO_TICKET), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(lines_pdf([["Alpha Bravo Charlie Echo"]]))
+        code, out = run_triage(vault)
+        label = "test_the_better_of_two_text_matches_takes_the_pdf: "
+        check(label + "the PDF goes to the ticket sharing four words, not the earlier one sharing three",
+              code == 0 and "attached: Medium.pdf -> intake/llm-wiki/echo.md" in out
+              and front(saved / "echo.md").get("raw_path", "").startswith("raw/")
+              and "raw_path" not in (saved / "alpha.md").read_text(encoding="utf-8"), (code, out[-500:]))
+
+
+def test_a_ticket_takes_one_pdf_when_two_texts_match_it():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "alpha.md").write_text(ticket(*ALPHA_TICKET), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(lines_pdf([["Alpha Bravo Charlie Delta"]]))
+        (saved / "Medium (1).pdf").write_bytes(lines_pdf([["Alpha Bravo Charlie Delta again"]]))
+        code, out = run_triage(vault)
+        label = "test_a_ticket_takes_one_pdf_when_two_texts_match_it: "
+        check(label + "one PDF is attached, the other is listed unmatched, one raw exists",
+              code == 0 and "attached: 1, ambiguous: 0, unmatched: 1" in out and len(list((nb / "raw").glob("*.md"))) == 1,
+              (code, out[-500:]))
+
+
+def test_the_opening_lines_stop_at_forty():
+    fillers = [f"Filler line {n}" for n in range(40)]
+    for before, want in ((40, "unmatched"), (39, "attached")):
+        with tempfile.TemporaryDirectory() as td:
+            vault, nb = setup(Path(td))
+            saved = nb / "_inbox" / "intake" / "llm-wiki"
+            (saved / "echo.md").write_text(ticket(*ECHO_TICKET), encoding="utf-8")
+            (saved / "Medium.pdf").write_bytes(lines_pdf([[*fillers[:before], "Alpha Bravo Charlie Echo"]]))
+            code, out = run_triage(vault)
+            check(f"test_the_opening_lines_stop_at_forty: a title after {before} lines is {want}",
+                  code == 0 and f"{want}: Medium.pdf" in out, (code, out[-400:]))
+
+
+def test_a_medium_pdf_attaches_without_pdftotext():
+    with tempfile.TemporaryDirectory() as td:
+        vault, nb = setup(Path(td))
+        saved = nb / "_inbox" / "intake" / "llm-wiki"
+        (saved / "techlead.md").write_text(ticket(TECH_LEAD_URL, TECH_LEAD_TITLE), encoding="utf-8")
+        (saved / "Medium.pdf").write_bytes(tech_lead_pdf())
+        code, out = run_triage_without_pdftotext(vault)
+        check("test_a_medium_pdf_attaches_without_pdftotext: pypdf reads page 1 and the PDF is attached",
+              code == 0 and "attached: Medium.pdf -> intake/llm-wiki/techlead.md" in out, (code, out[-500:]))
+
+
+test_the_better_of_two_text_matches_takes_the_pdf()
+test_a_ticket_takes_one_pdf_when_two_texts_match_it()
+test_the_opening_lines_stop_at_forty()
+test_a_medium_pdf_attaches_without_pdftotext()
 
 failed = [n for ok, n in results if not ok]
 for ok, n in results:

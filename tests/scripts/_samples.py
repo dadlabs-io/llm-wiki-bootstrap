@@ -23,6 +23,37 @@ def tiny_pdf(text: str) -> bytes:
     return bytes(out)
 
 
+def lines_pdf(pages: list[list[str]]) -> bytes:
+    """A PDF with one page per item of `pages`, one text line per item of a page (each at its own height, in a small
+    font whose size changes from one line to the next, so pdftotext keeps each line apart; 50 fit), for a page that must read like a saved web page: furniture, tags, a title."""
+    objs: list[str | None] = ["<< /Type /Catalog /Pages 2 0 R >>",
+                              f"<< /Type /Pages /Kids [{' '.join(f'{4 + 2 * i} 0 R' for i in range(len(pages)))}]"
+                              f" /Count {len(pages)} >>",
+                              "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    streams: list[bytes] = []
+    for i, lines in enumerate(pages):
+        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {5 + 2 * i} 0 R"
+                    f" /Resources << /Font << /F1 3 0 R >> >> >>")
+        objs.append(None)
+        shown = "".join("BT /F1 {} Tf {} {} Td ({}) Tj ET\n".format(
+            8 + (n * 5) % 7, 72, 760 - 15 * n, ln.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")) for n, ln in enumerate(lines))
+        streams.append(shown.encode("latin-1"))
+    out, offs = bytearray(b"%PDF-1.4\n"), []
+    for i, o in enumerate(objs, 1):
+        offs.append(len(out))
+        if o is None:
+            stream = streams[(i - 5) // 2]
+            body = f"<< /Length {len(stream)} >>\nstream\n".encode() + stream + b"endstream"
+        else:
+            body = o.encode()
+        out += f"{i} 0 obj\n".encode() + body + b"\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode()
+    out += b"".join(f"{o:010d} 00000 n \n".encode() for o in offs)
+    out += f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    return bytes(out)
+
+
 def tiny_pptx(text: str) -> bytes:
     from pptx import Presentation
     from pptx.util import Inches
