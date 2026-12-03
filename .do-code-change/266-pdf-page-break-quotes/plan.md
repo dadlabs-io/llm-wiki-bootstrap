@@ -12,7 +12,7 @@ Before `check_quotes` turns the source's own text into its key, it drops, from t
 
 ## Implementation Decisions
 
-Requirements Decisions 1-4 are not yet confirmed by the requester. This plan is written on their recommendations: (1) any bare digits-only number on the nearest non-blank line beside the heading, whatever its value; (2) both sides of the heading; (3) docs updated; (4) every text raw gets the drop. A different answer at confirmation rewrites the step it touches: D1 "only N-1 or N" rewrites the matching rule below and steps 1 and 2; D2 "before only" removes step 2's after-heading cases; D3 "code only" removes step 6; D4 "fetcher raws only" adds a frontmatter test to the rule in step 1 and a Failure to it.
+Requirements Decisions 1-4 were confirmed by Mark on 2026-12-03, each as recommended: (1) any bare digits-only number on the nearest non-blank line beside the heading, whatever its value; (2) both sides of the heading; (3) docs updated; (4) every text raw gets the drop. A different answer at confirmation rewrites the step it touches: D1 "only N-1 or N" rewrites the matching rule below and steps 1 and 2; D2 "before only" removes step 2's after-heading cases; D3 "code only" removes step 6; D4 "fetcher raws only" adds a frontmatter test to the rule in step 1 and a Failure to it.
 
 **Where the drop sits: inside `check_quotes`, on the source's own text, after `split_transcriptions` and before `raw_key`.** Why this site and not the others:
 - `_squash` is shared with the quote side (`quote_pieces`), so a drop there changes the quote, which the card rules out.
@@ -79,9 +79,9 @@ manual: step 6 — the three docs read against step 1's matching rule, and `git 
 
 ## Decisions needed
 
-1. **Raise `framework-docs/wiki-frontmatter-best-practices.md` `framework-version` from 22 to 23?** Recommended: yes. The repo's own record raises the number whenever such a doc's text changes (`CHANGELOG.md` entries for versions 4 to 5, 11 to 12, 15, 21; `3eefe7e` is the latest on this file), and the install's drift check reads it. Alternative: leave 22 (less to explain, but the installed copy and the gold would then differ in text under one version, which the refresh cannot tell apart). Risk of the alternative: a notebook's copy is not refreshed by number. Yes / no: [ ]
+1. **Raise `framework-docs/wiki-frontmatter-best-practices.md` `framework-version` from 22 to 23?** Recommended: yes. The repo's own record raises the number whenever such a doc's text changes (`CHANGELOG.md` entries for versions 4 to 5, 11 to 12, 15, 21; `3eefe7e` is the latest on this file), and the install's drift check reads it. Alternative: leave 22 (less to explain, but the installed copy and the gold would then differ in text under one version, which the refresh cannot tell apart). Risk of the alternative: a notebook's copy is not refreshed by number. Yes / no: [x] yes (Mark, 2026-12-03)
 
-The four requirements Decisions are confirmed at the same stop; the plan stands on their recommendations (see Implementation Decisions).
+The four requirements Decisions were confirmed at the same stop, each as recommended (checkpoints.md, Change confirmation).
 
 ## Steps
 
