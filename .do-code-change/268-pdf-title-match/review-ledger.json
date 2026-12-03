@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "diff_base": "08120a2",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-03T21:46:20Z",
+      "diff_sha256": "950fdfe0b1eff407b96c2003acc38b46ebc190141632cc03eadf7daa3a98a4b9",
+      "findings_sha256": "e4babec57f55cc05b5f4e09fc78d6b71f0f953e4f5070b0a27cdb4fce0b0fe9e",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "standards-12",
+        "standards-13",
+        "standards-14",
+        "standards-15",
+        "standards-16",
+        "standards-17",
+        "spec-1",
+        "spec-2",
+        "spec-3"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "standards-12",
+        "standards-13",
+        "standards-14",
+        "standards-15",
+        "standards-16",
+        "standards-17",
+        "spec-1",
+        "spec-2",
+        "spec-3"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "c74e9ea12b3a1582604b51393458f365cda4d9746554826481e2e5065c0a57a5",
+        "scripts/_pdf_match.py": "381e1c1dcedb0a1d3a868034d7c83d0f68f6a04ff68ce8edd73e5d5cfc5b1c98",
+        "scripts/wiki-triage.py": "be9f865587514a1a36e9d7c653c5a243a56a0dad548e1b9f3437ee791cc4cf75",
+        "skills/wiki-triage/wiki-seed/wiki-triage.md": "efc9de8885a2bea12cc3b499e17e04ce84aa6ebd18e7119c06fd32e1c28eafd3",
+        "tests/scripts/_samples.py": "6e4a3e5cfe5d499370c675a5a92f8472741c4baa87bc100f9b34590914297046",
+        "tests/scripts/test_attach_pdfs.py": "1524e05cb4b40e0030e900204b507259f170cb6bb1484ffb222facdbd0549f10"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] `scripts/_pdf_match.py:142` (R9/G4) \u2014 the catch-all `except Exception:  # noqa: BLE001 - any file that cannot be read ...` wraps a `try` (line 132) holding `has_command(\"pdftotext\")`, `by_pdftotext(...)` and `by_pypdf(...)`, so a renamed or broken extractor makes every PDF read as \"PDF text could not be read\" (`wiki-triage.py:398-402`) with no cause shown. Fix: narrow the `except` to the reader and extraction errors, or record `type(exc).__name__` in the `why` record so the line can say why.",
+      "file": "scripts/_pdf_match.py",
+      "line": 142,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_pdf_match.py:134` and `:138` (G16/G31) \u2014 `page, text = (lambda n: by_pdftotext(str(pdf), n)), \"\"` then `page = lambda n: by_pypdf(reader, n)  # noqa: E731`: one name is rebound between two backends and `later` (line 141) uses whichever was bound last. Fix: two named functions chosen by one `if`, no lint suppression.",
+      "file": "scripts/_pdf_match.py",
+      "line": 134,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_pdf_match.py:154` (G2) \u2014 `mine = words(text) if text else words(pdf.stem)`: for an unreadable PDF `_closest` reports a ticket from the file name while `read: False`, so the line can read \"PDF text could not be read; ...; closest: ... shares K words\". Fix: compute `closest` from text only, and print \"no closest ticket\" when the text is missing.",
+      "file": "scripts/_pdf_match.py",
+      "line": 154,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_pdf_match.py:157` (PY2/S5) \u2014 `why[pdf] = {\"read\": bool(text), \"seen\": ..., \"closest\": ..., \"shared\": ...}` is a fixed-shape dict read back by string keys at `wiki-triage.py:398` and `:402`. Fix: a `NamedTuple` as the fourth return element.",
+      "file": "scripts/_pdf_match.py",
+      "line": 157,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410"
+        }
+      ]
+    },
+    "standards-5": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_pdf_match.py:147` (S9) \u2014 `read=opening_text` on `match_by_text`: no caller passes it (`wiki-triage.py:364` omits it; no test calls `match_by_text`). Fix: drop the parameter, or say in the docstring that it is a test seam. Judgement call.",
+      "file": "scripts/_pdf_match.py",
+      "line": 147,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410"
+        }
+      ]
+    },
+    "standards-6": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_pdf_match.py:128` (G20) \u2014 `opening_text`'s docstring says \"Writes nothing\", but `_fetcher()` (line 130) re-executes `wiki-fetch-pdf.py`, whose body calls `sys.stdout.reconfigure(...)` (`wiki-fetch-pdf.py:50-51`), a global change on every PDF read that only `_fetcher`'s docstring announces. Fix: say so in `opening_text`'s docstring, or load only the three extractors.",
+      "file": "scripts/_pdf_match.py",
+      "line": 128,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410"
+        }
+      ]
+    },
+    "standards-7": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/_samples.py:19-23` and `:50-54` (S2) \u2014 the xref/trailer writer is in `tiny_pdf` and again in `lines_pdf`. Fix: one shared `_pdf_bytes(objs, streams)` helper.",
+      "file": "tests/scripts/_samples.py",
+      "line": 19,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "6e4a3e5cfe5d499370c675a5a92f8472741c4baa87bc100f9b34590914297046",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "6e4a3e5cfe5d499370c675a5a92f8472741c4baa87bc100f9b34590914297046"
+        }
+      ]
+    },
+    "standards-8": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/_samples.py:30`, `:35`, `:45` (G25/G33) \u2014 `4 + 2 * i`, `5 + 2 * i` and `streams[(i - 5) // 2]` repeat the object-number layout in three places, the inverse unexplained. Fix: name the first page object number once and derive both.",
+      "file": "tests/scripts/_samples.py",
+      "line": 30,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "41aab4b783208553d9eafad7d15d0fe1dc605378b9cb4fc3ed3463e1dad50290",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "41aab4b783208553d9eafad7d15d0fe1dc605378b9cb4fc3ed3463e1dad50290"
+        }
+      ]
+    },
+    "standards-9": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_attach_pdfs.py` (added hunk, diff line 546) (C1) \u2014 \"# Written after the hand mutation pass of this change ... (the pass is in implement-log.md of the run)\" is process history pointing at a run file not in the repo; the `# Step 2:` / `# Step 3:` / `# Step 4:` labels in the same file are plan-step history too. Fix: delete them.",
+      "file": "tests/scripts/test_attach_pdfs.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "1524e05cb4b40e0030e900204b507259f170cb6bb1484ffb222facdbd0549f10",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1524e05cb4b40e0030e900204b507259f170cb6bb1484ffb222facdbd0549f10"
+        }
+      ]
+    },
+    "standards-10": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/wiki-triage.py:398` and `:402` (G19/S2) \u2014 the inline pluralisation `'s' * (w['shared'] != 1)` appears twice. Fix: a small `plural(n, word)` helper.",
+      "file": "scripts/wiki-triage.py",
+      "line": 398,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "1b1f22cf05acd92807dbe1457b519b8ebe4c0ba7ef7e4f2b631276c9ac4b7fff",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1b1f22cf05acd92807dbe1457b519b8ebe4c0ba7ef7e4f2b631276c9ac4b7fff"
+        }
+      ]
+    },
+    "standards-11": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `CHANGELOG.md:17` (C2) \u2014 \"gains 13 cases\": the file has 17 new `test_` calls. Fix: state the real count or drop the number. (The Spec lens found the same.)",
+      "file": "CHANGELOG.md",
+      "line": 17,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "333aaa0261a688c7bdd86722d33c0fa44b71abb66e376abf328424b0cfae7707",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "333aaa0261a688c7bdd86722d33c0fa44b71abb66e376abf328424b0cfae7707"
+        }
+      ]
+    },
+    "standards-12": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/_samples.py:1` (C2) \u2014 the module docstring still says \"a one-page PDF\" and does not list the multi-page `lines_pdf`. Fix: add it.",
+      "file": "tests/scripts/_samples.py",
+      "line": 1,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "6e4a3e5cfe5d499370c675a5a92f8472741c4baa87bc100f9b34590914297046",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "6e4a3e5cfe5d499370c675a5a92f8472741c4baa87bc100f9b34590914297046"
+        }
+      ]
+    },
+    "standards-13": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_attach_pdfs.py` (`test_tag_only_overlap_leaves_the_pdf_unmatched` and `..._split_title_pdf_unmatched`) (S2) \u2014 near-duplicate blocks. Fix: loop them as `test_the_opening_lines_stop_at_forty` does.",
+      "file": "tests/scripts/test_attach_pdfs.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "1524e05cb4b40e0030e900204b507259f170cb6bb1484ffb222facdbd0549f10",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1524e05cb4b40e0030e900204b507259f170cb6bb1484ffb222facdbd0549f10"
+        }
+      ]
+    },
+    "standards-14": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/_pdf_match.py:107` and `:150` (S2) \u2014 `df = Counter(w for t in tickets for w in t[\"words\"])` in both `match` and `match_by_text`. Fix: one helper.",
+      "file": "scripts/_pdf_match.py",
+      "line": 107,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410"
+        }
+      ]
+    },
+    "standards-15": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/_pdf_match.py:91` (G16) \u2014 `matched, unmatched, ambiguous, taken = [], [], [], set(taken)` rebinds the parameter. Fix: a new local name.",
+      "file": "scripts/_pdf_match.py",
+      "line": 91,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "5e2b492336aed75d2f8c35ecb835833cd9fa68864f209be18824361610d5e2b7",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "5e2b492336aed75d2f8c35ecb835833cd9fa68864f209be18824361610d5e2b7"
+        }
+      ]
+    },
+    "standards-16": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `CHANGELOG.md:14` (C2) \u2014 heading `### Changed (saved PDFs): ...` breaks the form of the entries above (`### <Title> (task #N)`). Fix: match the form.",
+      "file": "CHANGELOG.md",
+      "line": 14,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "333aaa0261a688c7bdd86722d33c0fa44b71abb66e376abf328424b0cfae7707",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "333aaa0261a688c7bdd86722d33c0fa44b71abb66e376abf328424b0cfae7707"
+        }
+      ]
+    },
+    "standards-17": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_attach_pdfs.py` (T5) \u2014 `LATER_PAGES = 30` is a boundary with no case (a line recurring only on page 31). Fix: one case.",
+      "file": "tests/scripts/test_attach_pdfs.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "1524e05cb4b40e0030e900204b507259f170cb6bb1484ffb222facdbd0549f10",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1524e05cb4b40e0030e900204b507259f170cb6bb1484ffb222facdbd0549f10"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_pdf_match.py:129` \u2014 the plan's \"any failure returns `None`\" is not what happens for a missing pypdf or an unloadable fetcher: `from pypdf import PdfReader` (129) and `fetch = _fetcher()` (130) sit before the `try` at 132, so the error leaves `cmd_attach_pdfs` (`wiki-triage.py:364`) and no attach runs. Intent: plan.md, Implementation Decisions, \"Reader\": \"Any failure (damaged file, no text on page 1) returns `None`.\" Implemented: `_pdf_match.py:129-132`. Affected: a run with an unmatched PDF and a broken install; pypdf is declared (`pyproject.toml:11`), so unlikely. The doubt log's \"raise loudly\" choice is not in the plan or CHANGELOG. Fix: move both inside the `try`, or write the loud-failure choice into the plan/CHANGELOG. (Note the Standards finding at `:142` pulls the other way: the two should be settled together.)",
+      "file": "scripts/_pdf_match.py",
+      "line": 129,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d52226000e5e026f104a0e852c920cb63e18d7f432dd4bf171e72f9f0ce24410"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `CHANGELOG.md:17` \u2014 \"`tests/scripts/test_attach_pdfs.py` gains 13 cases\" is wrong. Implemented: 17 new `def test_` functions (`test_attach_pdfs.py:217, 238, 259, 286, 302, 317, 342, 359, 377, 411, 427, 443, 461, 492, 507, 521, 534`) with 34 new `check(` call sites; the \"18 earlier checks stay unedited\" claim is accurate (the diff touches none of them). Fix: state 17 cases / 34 checks, or drop the number.",
+      "file": "CHANGELOG.md",
+      "line": 17,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "333aaa0261a688c7bdd86722d33c0fa44b71abb66e376abf328424b0cfae7707",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "333aaa0261a688c7bdd86722d33c0fa44b71abb66e376abf328424b0cfae7707"
+        }
+      ]
+    },
+    "spec-3": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `skills/wiki-triage/wiki-seed/wiki-triage.md`, the \"PDFs you saved\" paragraph \u2014 \"leaving out any line that comes back on a later page\" is broader than the code, which checks pages 2 to `min(pages, LATER_PAGES = 30)` (`_pdf_match.py:112`, `:141`). Fix: \"leaving out any line that comes back on pages 2 to 30\".",
+      "file": "skills/wiki-triage/wiki-seed/wiki-triage.md",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "efc9de8885a2bea12cc3b499e17e04ce84aa6ebd18e7119c06fd32e1c28eafd3",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "efc9de8885a2bea12cc3b499e17e04ce84aa6ebd18e7119c06fd32e1c28eafd3"
+        }
+      ]
+    }
+  }
+}

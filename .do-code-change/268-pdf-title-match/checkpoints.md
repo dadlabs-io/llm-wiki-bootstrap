@@ -36,3 +36,26 @@ Branch: stays on main (small path; none asked for). Seam and step 5's trivial st
 Post-plan (small): the six criteria re-checked against plan.md and its caller searches (plan.md "Size check"); none
 fails. Load-bearing (non-binding opinion): lightly — a read-only fallback inside one command; the Drive caller's
 `match()` is unchanged and pinned.
+
+## Review round 1 and fix-round rulings — 2026-12-03
+
+Prescan (before the round): 4 dates in test comments, fixed by the orchestrator; two frozen tests re-frozen with
+`--unfrozen-reason` (docstring of the `split_title_pdf` helper only); check-freeze PASS. Read-only guard PASS.
+Round 1: Standards FINDINGS (1 important, 10 suggestion, 6 nit), Spec FINDINGS (2 suggestion, 1 nit), Change risk not run
+(no HIGH file). Blocking: 1 of 1 in scripts/_pdf_match.py.
+
+Rulings (orchestrator; standards-1 and spec-1 pull opposite ways, settled together on Mark's standing "fail loudly"
+rule, #255 and today's #265 answers):
+- standards-1 + spec-1: a broken install (pypdf missing, fetcher not loadable) keeps raising loudly; plan.md's Reader
+  line is rewritten to say so ("any failure of reading the file returns None; a broken install raises"). The per-file
+  catch stays, but the cause is kept: `why` records the exception's type name and the line reads `PDF text could not be
+  read (<TypeName>)`. Both addressed.
+- Do: standards-2 (two named readers, one `if`, no E731), -4 (NamedTuple for why), -5 (drop the unused `read=`
+  parameter), -6 (docstring names the stdout reconfigure), -8 (name the first page object number), -9 (delete the
+  process-history comment and the `# Step N:` labels), -10 (one plural helper), -11/spec-2 (the real count), nits -12,
+  -14, -15, -16, -17 (a line recurring only on page 31 stays), spec-3 (pages 2 to 30).
+- Left open, non-blocking: standards-3 (plan.md decided an unreadable PDF's closest is counted on its name words; the
+  line still helps), standards-7 (tiny_pdf's shared writer: plan.md Out of Scope, callers outside Scope), standards-13
+  (two near-duplicate tests read clearer apart).
+- Spec Unverified (closest may name a taken ticket; name-ambiguous candidates not reserved): no change; requirements
+  hold literally, recorded here.
