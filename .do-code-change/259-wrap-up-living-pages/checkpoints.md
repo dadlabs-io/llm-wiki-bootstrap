@@ -56,4 +56,8 @@ Verify (`verification-result.md`) gave three named FAILs: tests (`pinned-page-mo
 
 Scope widened on these answers: `tests/skills/README.md`, plus the fixture-commit lines of `tests/skills/wrap-up/check.py`, which the writer edits.
 
+Finish (2026-12-02):
+- After the re-check (tests, findings-addressed and scope all PASS; bar-unmoved FAIL as a named exception, because floor-guard's `approve-deletion` cannot take a case inside a JSON case file), Mark asked why his choice could not be recorded. He was told that the guard only clears deleted files or Python test functions, and that a suggestion is filed with agent-builder.
+- He answered "go". That is the go for finish with the bar-unmoved exception accepted: a PR, left unmerged, and no install (#269).
+
 Load-bearing opinion: this one mattered. Choice A removed a test that could only have passed on both copies, and B settled a clash between two standing rules.
