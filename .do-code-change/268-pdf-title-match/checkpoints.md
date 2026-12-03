@@ -24,3 +24,15 @@ saw, and the closest one, so the next miss shows its cause."
 
 This settles clarify's Decision (which text): the opening text of page 1, where the title sits after the page header
 (the two real Medium PDFs read by clarify have ~22 lines of furniture before the title).
+
+## Change confirmation — 2026-12-03
+
+Shown: requirements (no open Decisions), plan.md (steps 1-5, seam: new checks in `tests/scripts/test_attach_pdfs.py`
+with a `lines_pdf` Medium-shaped fixture; step 5 `Trivial stakes: yes`, steps 1-4 no), size criterion by criterion
+(all six hold; 2 production files). Put as one choice (build as planned on the small path / full path). Mark: "Build as
+planned (Recommended)".
+Size: small
+Branch: stays on main (small path; none asked for). Seam and step 5's trivial stakes accepted with the plan.
+Post-plan (small): the six criteria re-checked against plan.md and its caller searches (plan.md "Size check"); none
+fails. Load-bearing (non-binding opinion): lightly — a read-only fallback inside one command; the Drive caller's
+`match()` is unchanged and pinned.
