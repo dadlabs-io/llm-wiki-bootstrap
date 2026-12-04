@@ -84,3 +84,7 @@ Verify: FAIL on two named exceptions (tests: no proving run; in scope: not check
 the orchestrator's miss; `git diff a8043d9 --stat` shows only the three Scope files). Put to Mark (terminal and Discord):
 "OK to finish with those two exceptions?" Mark, verbatim (terminal): "all sound good. please compelte remove from task
 list and /wrap-up". Both exceptions accepted; the tests waiver is now his explicit word. Finish: keep on main, push.
+
+## Finishing decision — 2026-12-04
+
+keep — verify VERDICT: FAIL on two named exceptions (tests: no proving run, waived; in scope: not checked, no baseline captured), both approved by Mark (see Pre-finish gate above), on the branch the run started on (main, no features/ branch was made). Mark's choice: keep on main, no branch, no PR. Pushing is the orchestrator's, not the finish's. Not installed: -RefreshOnly and --mode status are task #269. parked.md: exit 75 for workers (never seen in 7,743 logged searches) and any other line in it, listed in the record for Mark to put on his own list. Record tags: code-change, skills, wiki-update. Revises: none.

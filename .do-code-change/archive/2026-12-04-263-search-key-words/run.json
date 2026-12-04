@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "slug": "263-search-key-words",
+  "branch": "main",
+  "fixed_point": "a8043d9",
+  "head_at_finish": "13f80a3",
+  "outcome": "success",
+  "outcome_note": "success with two named exceptions approved by Mark (terminal, 2026-12-04: \"all sound good\"): tests FAIL (no proving run; the paid red-then-green was waived by Mark) and in-scope not checked (no scope baseline captured at implement; git diff a8043d9 --stat shows only the three Scope files). Not installed: -RefreshOnly and --mode status are task #269.",
+  "size": "full",
+  "size_moved_to_full": "criterion 6 failed at clarify (an existing stop rule, wiki-update/SKILL.md:41, changes for workers); proposed full from the start, never moved",
+  "finishing_decision": {
+    "option": "keep on main, no question (starting branch; Mark's choice: no branch, no PR)",
+    "recorded_in": "checkpoints.md, 'Finishing decision - 2026-12-04'",
+    "tags": ["code-change", "skills", "wiki-update"],
+    "revises": "none"
+  },
+  "stages": [
+    {"step": "clarify", "end": "2026-12-03T18:46:14-05:00", "commit": "d65c0cb"},
+    {"step": "requirements confirmation", "end": "2026-12-04T00:14:25-05:00", "commit": "bcdd0b9"},
+    {"step": "plan", "end": "2026-12-04T00:19:42-05:00", "commit": "0d91e87"},
+    {"step": "red-team and plan revision", "end": "2026-12-04T00:27:18-05:00", "commit": "c70843f"},
+    {"step": "plan confirmation", "end": "2026-12-04T01:56:07-05:00", "commit": "dc30f6e"},
+    {"step": "implement", "end": "2026-12-04T02:14:34-05:00", "commits": ["a370b99", "12a7dd2"]},
+    {"step": "review", "rounds": 1, "ends": {"1": "6a0fce8 (2026-12-04T02:23:03-05:00)"}},
+    {"step": "fix rounds", "count": 0, "note": "round 1's rulings were records-only fixes made with the review commit 4c6cc2b"},
+    {"step": "verify", "passes": 1, "ends": {"1": "FAIL on tests and in-scope, both named exceptions (HEAD 6a0fce8, commit 73dd1ac)"}},
+    {"step": "pre-finish gate", "end": "2026-12-04T02:53:53-05:00", "commit": "13f80a3"}
+  ],
+  "retries": {
+    "review_rounds": 1,
+    "ceiling": 3,
+    "ceiling_exhausted": false,
+    "fix_rounds": 0,
+    "verify_passes": 1,
+    "verify_fail_causes": {"tests": 1, "in-scope": 1}
+  },
+  "gates": {
+    "post_plan": "PASS (plan confirmed as revised at c70843f)",
+    "pre_verify": "met (review-ledger.py query --cap 3 exit 0, 1 round)",
+    "pre_finish": "two named exceptions accepted by Mark (tests, in-scope); every other layer PASS or off (tests-bite off by the project's on-demand setting)"
+  },
+  "run_budget_status": [
+    "minutes: 60 of 720 active minutes used, 660 left (497 on the wall clock; a gap over 10 minutes is a wait, not counted)",
+    "turns: 227 of 2200 used (main session 104, sub-agents 123), 1973 left",
+    "cost: $15.22 of $120.00 used, $104.78 left (estimated at API list prices as of 2026-10-06)",
+    "run-budget: exit 0 - every cap that stops the run has room left"
+  ],
+  "parked": "parked.md, 7 lines (task #264, worker-substitution enforcement, wiki-discover retry, query-length measurement, whisper scheduling, living pages, exit 75 for workers); the living-page line is handled at this finish",
+  "carried": "task #269 (the install); 8 non-blocking ledger items open"
+}
