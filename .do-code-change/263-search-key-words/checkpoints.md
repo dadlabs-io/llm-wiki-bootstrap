@@ -40,3 +40,13 @@ Red-team VERDICT: KILL-ASSUMPTIONS FOUND (7). Read-only guard PASS. Rulings, bef
 - KA1 (paid run): the plan's wording is corrected: red-then-green is the standing default, skipping it is a waiver only
   Mark gives. Put to Mark at Plan confirmation.
 - Named deferral: `-RefreshOnly` and the install are left to #269 (shown to Mark at Plan confirmation).
+
+## Plan confirmation — 2026-12-04
+
+Put to Mark (terminal; Discord DM same text): run the standing paid red-then-green (about $8, half an hour, new test
+plumbing to fake a timeout; it may not go red on the old copy) or waive it (my pick). Mark, verbatim (terminal): "run
+it". Decision 1 is answered: step 4 goes ahead, which is also his explicit go for the paid run (about $8.3 plus the
+hung-search minutes; a rerun or a third case is a new ask). The named deferral stood with the plan as shown: the
+install, `-RefreshOnly` and `--mode status` are left to task #269. Plan confirmed as revised at c70843f.
+Next: `eval-case-writer` (mode `fresh`, scenarios 1 and 2) for the two cases, the `WIKI_QMD_BIN` seed wrapper and the
+`setup()` env line; steps 1-3 by the developer; then step 4 `--red-green a8043d9`.
