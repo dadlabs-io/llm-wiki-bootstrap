@@ -50,3 +50,13 @@ hung-search minutes; a rerun or a third case is a new ask). The named deferral s
 install, `-RefreshOnly` and `--mode status` are left to task #269. Plan confirmed as revised at c70843f.
 Next: `eval-case-writer` (mode `fresh`, scenarios 1 and 2) for the two cases, the `WIKI_QMD_BIN` seed wrapper and the
 `setup()` env line; steps 1-3 by the developer; then step 4 `--red-green a8043d9`.
+
+## Plan confirmation amended: the paid run waived — 2026-12-04
+
+The writer's cases, checks and a fake `qmd` (hangs on purpose) were saved and the fake smoke-tested free (logged the
+call, exit 124). Its question (`sleep` is not pre-approved in test sessions) went to Mark. Mark (terminal): "you casnnot
+wait 1 minute and then rerun it?", then "ah test... how do we test that it fails to load thoughj? I think it might not
+be something we can validly test, but we can moniutor it to see how it works", then (Discord): "thats just testing if
+we can wait. it doesnt really do what we want". Read as the waiver: no paid run (nothing was spent). The test files
+were reverted and deleted unrun; step 4 is dropped; step 3's PENDING.md row and the CHANGELOG Tests line say the next
+real cycles are the check.
