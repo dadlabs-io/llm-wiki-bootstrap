@@ -1,6 +1,6 @@
 # Requirements: ingest workers search with key words; one retry on a 124 (task #263)
 
-Run `263-search-key-words`, fixed point a8043d9. Clarify step, written 2026-12-03. Nothing here is confirmed by the requester yet: every `## Decisions` entry is open until put to Mark.
+Run `263-search-key-words`, fixed point a8043d9. Clarify step, written 2026-12-03. Decisions settled with Mark 2026-12-04 (see `## Decisions`); the card's key-words part was dropped by Decision 2.
 
 ## Facts
 
@@ -91,14 +91,12 @@ Source B, cycle reports in `agentic-design/_inbox/reports/` (every report whose 
 
 ## Decisions
 
-Most important first. 1 is the one that changes what is built; 2 depends on 1; 3 and 4 depend on 1 and 2.
+All settled 2026-12-04 (checkpoints.md, "Requirements confirmation").
 
-1. **(Matters most. A reversal.) May a worker retry once after a 124?** It reverses the 2026-09-13 decision ("The interactive session and workers alike: a failed full search is stop-and-report (exit 75 after retries, 124 on timeout)") and relaxes `wiki-update/SKILL.md:41` for workers; `AGENT.md:144` already does it in practice. I recommend yes: one retry, still the full search, then stop and report as `failed: full search unavailable`; the interactive session unchanged. Alternative: keep stop and report everywhere, which means deleting the retry from `AGENT.md:144-147` too (the batch then loses an item on any 124; the reports show 15 of 15 counted timeouts recovered on one retry).
-2. **(Follows from 1.) What does the retry change: the words, or nothing?** The card says retry with the key words (about 4-6). The evidence is thin and mixed: for it, one logged rewording ran in 27.8 s after three timeouts of the same 9-word query, and one worker says the same for items 7 to 9; against it, 33 of 72 timed-out queries had 6 words or fewer, same-words retries timed out again 5 times and succeeded 15 of 15 in the counted reports, and slow ok searches (60 to 119 s) include 4 and 5-word queries, with timeouts clustered in time, the slot usually free (`waited_s` 0.0 in 51 of 72), and GPU transcription sharing the slots in the 2026-10-30 cycle. I recommend shipping the key-words retry as the card says, worded as "shorter queries have run faster; a 124 is retried once with the 4 to 6 key words", with no claim about the cause (nothing says slot wait, query expansion or contention is it). Alternative: keep AGENT.md's same-words retry after a minute and add nothing about words (the least change; a retry of the same words has failed 5 times in the log), or measure run time against query length over the log first (a script; not done).
-3. **(Follows from 1 and 2.) Is `agents/wiki-ingester/AGENT.md:144-147` in this change?** It is not in the card's file list, but it holds the worker's current retry rule ("wait a minute and try once more") beside the new one. I recommend yes: one wording in `wiki-update` step 3 for a `--caller wiki-ingester` worker, and AGENT.md's lines changed to match (keep the minute's wait and the failed-item outcome). Alternative: leave AGENT.md as is, which leaves a worker two retry rules that differ.
-4. **(Follows from 1 and 2.) Does the helper's own 124 message change?** It prints "stop and report" at each timeout, which a worker will see beside a skill that tells it to retry once. I recommend leaving the script unchanged apart from its docstring, as the card names it, and letting the skill text govern for workers; the message stays true for a session. Alternative: reword the message to name the worker retry (a script change, a test, and a wider review, since every caller of the helper reads it).
-
-Assumptions I am making until told otherwise (not asked): the new cases are two `fresh` ones from `eval-case-writer` run red then green on sonnet and opus, about $8.3 (above); how the sandbox produces a 124 is for the plan, and a seam may be needed in `tests/skills/wiki-update/check.py`.
+1. **A worker retries once after a 124.** Mark, put the choice (one retry for a parallel ingest worker, then stop and report as failed; the interactive session unchanged) against deleting AGENT.md's retry: "yes thats a perfect fix". This narrows the 2026-09-13 decision and `wiki-update/SKILL.md:41` for `--caller wiki-ingester` workers only, on Mark's word.
+2. **The retry runs the same search again; no rewording into key words.** Put as same words (recommended: 33 of 72 timed-out queries were already 6 words or fewer, 51 of 72 timed out with the slot free, same-words retries recovered 15 of 15 counted) against the card's key-words retry. Mark: "yeah first time it times out we retry, then we report if it happens again" — a plain retry, nothing about words. So no "search with key words" text is added to wiki-update step 3, wiki-search or the helper's docstring.
+3. **`agents/wiki-ingester/AGENT.md:144-147` is the rule the other text aligns to** (it already says: wait a minute, try once more, then `failed: full search unavailable` and the fewer-workers note). It follows from 1 and 2; AGENT.md changes only if its wording must, to match the skill.
+4. **The helper's 124 message and code stay unchanged.** Stated to Mark as the orchestrator's call unless he objected; he did not. The message stays true for a session; the skill text governs for workers.
 
 ## Size (proposed; Mark may always choose full)
 
