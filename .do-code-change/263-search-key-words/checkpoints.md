@@ -60,3 +60,20 @@ be something we can validly test, but we can moniutor it to see how it works", t
 we can wait. it doesnt really do what we want". Read as the waiver: no paid run (nothing was spent). The test files
 were reverted and deleted unrun; step 4 is dropped; step 3's PENDING.md row and the CHANGELOG Tests line say the next
 real cycles are the check.
+
+## Review round 1 rulings (orchestrator) — 2026-12-04
+
+Report `review-report-round-1.md`: Standards FINDINGS, Spec FINDINGS, change risk not run (no HIGH file), needs-a-human 0.
+Fixed (records only; SKILL.md untouched): PENDING Skill cell is `wiki-update`, the source note moved to Change; "aligns
+on 124, adding the Notes clause; exit 75 unmatched (parked)"; the fake was smoke-tested, the cases deleted unrun.
+CHANGELOG heading says "delegated"; its Tests line quotes Mark's words.
+Not changed, with reason:
+- T1 (no red-then-green): Mark's waiver. He answered "monitor instead, or run it?" with "thats just testing if we can
+  wait. it doesnt really do what we want", after "we can moniutor it". Recorded as his waiver, quoted in both records;
+  told him on Discord so he can correct it.
+- Sub-bullet / "On a full machine" scoping (suggestion, nit): the sentence is Mark-confirmed pinned text; it already
+  sits in the full-machine rule. Left as is.
+- wiki-search:36: its "If it fails on a full machine, stop and report" is the GPU/CUDA check (the sentence goes on to
+  the CUDA fix); its "workers alike" sentence is about search mode (no keyword fallback), which this change keeps. No
+  contradiction for a 124; the plan's claim stands. wiki-search stays out of Scope (Decision 2).
+- Exit 75 for workers: already parked (parked.md).
