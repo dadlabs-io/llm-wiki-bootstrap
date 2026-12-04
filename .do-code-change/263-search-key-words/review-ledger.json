@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "diff_base": "a8043d9",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-04T07:22:12Z",
+      "diff_sha256": "9b3312163b4778e4e8665064b536cd2078127c11fde8fe3b392411c24fe13010",
+      "findings_sha256": "4e64cfdf6e84a4c05d9cc6bcdabffa9bafe3a4ba94278803e56ef5d014d4ad5c",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "spec-1",
+        "spec-2",
+        "spec-3",
+        "spec-4"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "spec-1",
+        "spec-2",
+        "spec-3",
+        "spec-4"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "2e7b6d9b8a7bfa8faa4e833f5386e493bf191d177f6704813b69cd24d19b3e71",
+        "skills/wiki-update/SKILL.md": "f4e8d9f93a0babe7120082c65625756472f52525208d3229dec33ab689f091ce",
+        "tests/skills/PENDING.md": "5ade349531ef78a9d0e8e5ed7bbd19cc10cf8d31faef6c95efbe90adf49b5fd1"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] `tests/skills/PENDING.md:28` and `CHANGELOG.md:17` (T1, documented standard `tests/skills/README.md:3`, \"Red then green always; anything more is asked first\", and README:20 \"two `fresh` cases\"): a behavioural change (a worker's exit-124 rule, `skills/wiki-update/SKILL.md:41`) ships with no red-then-green case and no proof of any kind in the diff, unlike PENDING rows 31 and 32, which kept red-first script tests. The record is truthful: PENDING says \"no model case, on Mark's waiver (2026-12-04...)\". The breach lands when #269 installs it. Fix: run the new cases red then green, or add a named waiver clause to `tests/skills/README.md` and keep the record. Whether to waive is Mark's call.",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "263e2abdf966bb119c57e401e15bf200ddb4fa1d891d4816a6d1043b3beac3e3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "263e2abdf966bb119c57e401e15bf200ddb4fa1d891d4816a6d1043b3beac3e3"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "263e2abdf966bb119c57e401e15bf200ddb4fa1d891d4816a6d1043b3beac3e3"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `CHANGELOG.md:18` (\"nothing was installed, the install is deferred to task #269\"): `CLAUDE.md` Conventions says that after a change to a skill the standing procedure is one refresh. The deferral is recorded. Fix: none beyond keeping the gate; cite it with the finding above.",
+      "file": "CHANGELOG.md",
+      "line": 18,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d5665f5754d332d3c17695f184515dab4f1eaae2b1d06a9db72d8e725dae8b6f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d5665f5754d332d3c17695f184515dab4f1eaae2b1d06a9db72d8e725dae8b6f"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/PENDING.md:28` (\"Aligns the skill to `agents/wiki-ingester/AGENT.md:144-147`\"): overstates the match. The skill adds \"names the retry in the item's Notes\", which AGENT.md:144-147 lacks, and AGENT.md also covers exit 75, which the skill does not. Fix: say \"aligns, except the Notes clause and the exit-75 split\".",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "263e2abdf966bb119c57e401e15bf200ddb4fa1d891d4816a6d1043b3beac3e3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "263e2abdf966bb119c57e401e15bf200ddb4fa1d891d4816a6d1043b3beac3e3"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `skills/wiki-update/SKILL.md:41`: a separate procedure sits inside the one \"no fallback\" hard-rule bullet, and \"(a delegated ingest worker's 124 is the one exception, below)\" points into the same bullet. Fix: make the worker exception its own sub-bullet under the hard rule.",
+      "file": "skills/wiki-update/SKILL.md",
+      "line": 41,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "be86d589d9dedf88b782c11864f79508612d70b2ae79220adf710f74cccdd95f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "be86d589d9dedf88b782c11864f79508612d70b2ae79220adf710f74cccdd95f"
+        }
+      ]
+    },
+    "standards-5": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `skills/wiki-update/SKILL.md:41`: the bullet opens \"On a full machine, if ... 124\", but the new sentence \"retries once on 124\" carries no scope, and `scripts/wiki-qmd-query.py:933-936` gives a keyword-mode timeout the same exit 124. Fix: start the sentence \"On a full machine, a delegated ingest worker...\".",
+      "file": "skills/wiki-update/SKILL.md",
+      "line": 41,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "be86d589d9dedf88b782c11864f79508612d70b2ae79220adf710f74cccdd95f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "be86d589d9dedf88b782c11864f79508612d70b2ae79220adf710f74cccdd95f"
+        }
+      ]
+    },
+    "standards-6": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `CHANGELOG.md:14`, R3: the heading says \"A parallel ingest worker\"; SKILL.md:41 and CHANGELOG.md:16 say \"delegated ingest worker\". Fix: use \"delegated ingest worker\" in the heading.",
+      "file": "CHANGELOG.md",
+      "line": 14,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d5665f5754d332d3c17695f184515dab4f1eaae2b1d06a9db72d8e725dae8b6f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d5665f5754d332d3c17695f184515dab4f1eaae2b1d06a9db72d8e725dae8b6f"
+        }
+      ]
+    },
+    "standards-7": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/PENDING.md:28`: the Skill cell reads \"wiki-update (the rule's source, unedited: the wiki-ingester agent)\", a description, not a skill name. Fix: `wiki-update`, with the source note moved to the Change cell.",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "263e2abdf966bb119c57e401e15bf200ddb4fa1d891d4816a6d1043b3beac3e3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "263e2abdf966bb119c57e401e15bf200ddb4fa1d891d4816a6d1043b3beac3e3"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `skills/wiki-search/SKILL.md:36`: the plan says wiki-search \"contradicts nothing for workers\", but line 36 tells workers to stop on any failure (\"Everyone \u2014 the session and parallel ingest workers alike \u2014 uses the full search ... If it fails on a full machine, **stop and report it**\"). Intent: plan.md \"`wiki-search`'s text ... contradicts nothing for workers\" and \"that file's only candidate line, 36, says nothing about 124 for workers\". Implemented: line 36 names parallel ingest workers; the change does not touch it. Affected: a worker that reads this skill gets the old stop rule (whether workers read it is unverified). Fix: add one clause pointing to the wiki-update exception, or correct the plan's claim and record the conflict in its Out of Scope. Orchestrator note (Checks made below): the \"fails on a full machine\" sentence follows the line's GPU preflight discussion, so its reach to a search timeout is arguable.",
+      "file": "skills/wiki-search/SKILL.md",
+      "line": 36,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "wontfix",
+      "verdict_round": 1,
+      "fingerprint": "0d98fed47a842ce78a8fe9063a42ac09142095cddaca3145b9385e5d7a9ca257",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": "VERDICT: spec-1 FALSE POSITIVE \u2014 gate 2 (Reachability) FAIL: skills/wiki-search/SKILL.md:36's 'If it fails on a full machine, stop and report it' refers to the GPU check at lines 30-34 (it continues with the CUDA fix); no worker path reads wiki-search (Grep of agents/wiki-ingester/AGENT.md and skills/wiki-update/SKILL.md for wiki-search: no match)",
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "0d98fed47a842ce78a8fe9063a42ac09142095cddaca3145b9385e5d7a9ca257"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "0d98fed47a842ce78a8fe9063a42ac09142095cddaca3145b9385e5d7a9ca257",
+          "note": "wontfix refused: no FALSE POSITIVE verdict line from fp-check for this id"
+        },
+        {
+          "round": 1,
+          "verdict": "wontfix",
+          "fingerprint": "0d98fed47a842ce78a8fe9063a42ac09142095cddaca3145b9385e5d7a9ca257"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `CHANGELOG.md:17` and `tests/skills/PENDING.md:28`: both call the paid-run skip \"Mark's waiver\", while checkpoints.md says \"Read as the waiver: no paid run (nothing was spent)\" and Mark's last plan answer was \"run it\". Intent: plan Decisions needed, \"Skipping it is a waiver only Mark gives.\" Implemented: the waiver is the orchestrator's reading of Mark's messages about test plumbing, not a stated waiver. Affected: the record that gates a behavioural skill change reads as settled when it is inferred. Fix: say \"read by the orchestrator from Mark's 2026-12-04 messages\" in both lines, and get Mark's explicit yes or no.",
+      "file": "CHANGELOG.md",
+      "line": 17,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "d5665f5754d332d3c17695f184515dab4f1eaae2b1d06a9db72d8e725dae8b6f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "d5665f5754d332d3c17695f184515dab4f1eaae2b1d06a9db72d8e725dae8b6f"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "d5665f5754d332d3c17695f184515dab4f1eaae2b1d06a9db72d8e725dae8b6f"
+        }
+      ]
+    },
+    "spec-3": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/PENDING.md:28`: \"a fake `qmd` that hangs on purpose were drafted and then deleted unrun\"; checkpoints.md says the fake was \"smoke-tested free (logged the call, exit 124)\", so the fake was run. Fix: \"the cases were deleted unrun; the fake was smoke-tested (exit 124)\".",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "263e2abdf966bb119c57e401e15bf200ddb4fa1d891d4816a6d1043b3beac3e3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "263e2abdf966bb119c57e401e15bf200ddb4fa1d891d4816a6d1043b3beac3e3"
+        }
+      ]
+    },
+    "spec-4": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `skills/wiki-update/SKILL.md:41` keeps exit 75 as stop and report for workers while `agents/wiki-ingester/AGENT.md:144` says wait a minute and try once more on 75 or 124; Decision 3 calls AGENT.md the rule the text aligns to. The plan (Out of Scope) and the CHANGELOG disclose and park this. Fix: none in this change; record a follow-up decision on 75 for workers.",
+      "file": "skills/wiki-update/SKILL.md",
+      "line": 41,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "be86d589d9dedf88b782c11864f79508612d70b2ae79220adf710f74cccdd95f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "be86d589d9dedf88b782c11864f79508612d70b2ae79220adf710f74cccdd95f"
+        }
+      ]
+    }
+  }
+}
