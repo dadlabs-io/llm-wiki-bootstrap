@@ -77,3 +77,10 @@ Not changed, with reason:
   the CUDA fix); its "workers alike" sentence is about search mode (no keyword fallback), which this change keeps. No
   contradiction for a 124; the plan's claim stands. wiki-search stays out of Scope (Decision 2).
 - Exit 75 for workers: already parked (parked.md).
+
+## Pre-finish gate — 2026-12-04
+
+Verify: FAIL on two named exceptions (tests: no proving run; in scope: not checked, no baseline captured at implement,
+the orchestrator's miss; `git diff a8043d9 --stat` shows only the three Scope files). Put to Mark (terminal and Discord):
+"OK to finish with those two exceptions?" Mark, verbatim (terminal): "all sound good. please compelte remove from task
+list and /wrap-up". Both exceptions accepted; the tests waiver is now his explicit word. Finish: keep on main, push.
