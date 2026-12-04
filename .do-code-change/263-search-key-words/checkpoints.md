@@ -22,3 +22,21 @@ Size: full — criterion 6 fails (an existing stop rule, `wiki-update/SKILL.md:4
 is small (prose aligning the skill to AGENT.md). Production files: about 2 (skill text; AGENT.md only if its wording must).
 Branch: stays on main (Mark's standing pattern on this repo; no feature branch asked for).
 Load-bearing (non-binding): lightly — a docs rule every ingest worker follows, no code.
+
+## Red-team rulings (orchestrator) — 2026-12-04
+
+Red-team VERDICT: KILL-ASSUMPTIONS FOUND (7). Read-only guard PASS. Rulings, before Plan confirmation:
+- KA2 (exit 75): counted first. `~/.cache/wiki-qmd/searches.jsonl`: 0 rows with rc 75 or a gpu-busy outcome in 7,743
+  logged searches (7 `error` rows, none a slot failure). It has never happened, so it is parked, not asked (Mark's
+  "how many times has this happened" rule, 2026-12-03).
+- KA3 (helper message): the skill sentence says a worker retries once even though the helper's message says stop;
+  no script change (Decision 4).
+- KA4: the clause is aligned word for word with `AGENT.md:146` ("never filed without its cross-links"); no drift test
+  (extra work Mark did not ask for).
+- KA5: the sentence names who a worker is ("a delegated ingest worker, which searches with `--caller wiki-ingester`").
+- KA6: a retry is named in the item's Notes, under the existing fallback-reporting rule (#240 Decision 5, Mark
+  2026-11-15); no new mechanism.
+- KA7: the two Invariant checks are scoped to added lines.
+- KA1 (paid run): the plan's wording is corrected: red-then-green is the standing default, skipping it is a waiver only
+  Mark gives. Put to Mark at Plan confirmation.
+- Named deferral: `-RefreshOnly` and the install are left to #269 (shown to Mark at Plan confirmation).
