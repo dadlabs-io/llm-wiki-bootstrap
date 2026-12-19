@@ -41,9 +41,11 @@ the user's copy as `<file>.bak` first.
   `failed` like any file.
 - Hashes reuse `_install_tooling._sha256`, applied after normalising CRLF to LF, as `toolset_status` already compares
   (git converts line endings on checkout).
-- **A seeded file that is present with no hash in the record**: if it equals the gold copy, its hash is recorded (it is
-  untouched). Otherwise it counts as edited: kept and never overwritten. This is the one catch-all, so a cloned
-  notebook, a lost record, or a record from another machine never costs the user a file.
+- **A seeded file that equals the gold copy** is in step, whatever the record says: its hash is recorded and nothing is
+  written. This covers a lost record, and our own loop (Mark, 2026-12-19): we tweak our local copy, the tweak is copied
+  into the gold, and on the next refresh our copy matches it and is untouched again, so later gold changes reach it.
+- **A seeded file that is present with no hash in the record** and differs from the gold counts as edited: kept and
+  never overwritten. This is the one catch-all, so a cloned notebook, a lost record, or a record from another machine never costs the user a file.
 - `toolset_status()` gains two lists: `seed` (missing, or untouched and the gold differs: written on refresh) and
   `kept` (edited and the gold differs: a notice). A non-empty `seed` makes the state `stale`, like `add`; `kept` never
   does. `new-wiki.py --phase docs` (with and without `--check`) prints both lists beside `add`, `replace` and `remove`.
@@ -118,7 +120,9 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
    - Expected: edit `colours.md` after seeding, refresh with the gold unchanged → the file is untouched, `kept` is
      empty (nothing newer to offer), status `current`. A user file `my-notes.md` in `local/` is untouched too.
    - Failures: a seeded file present with no hash in the record → if it equals the gold, its hash is recorded and
-     it is untouched; otherwise it is treated as edited: untouched, never overwritten.
+     it is untouched; otherwise it is treated as edited: untouched, never overwritten. An edited copy that the gold
+     has since caught up with (the file equals the new gold) → its hash is recorded, nothing is written, and the next
+     gold change replaces it as an untouched file.
    - Trivial stakes: no
 3. **A newer gold copy: untouched files follow it, edited ones are named** — done when the tests pass:
    - Expected: change the gold `review-page.html` → on refresh an untouched local copy is replaced, and its new hash
