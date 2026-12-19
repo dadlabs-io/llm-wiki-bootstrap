@@ -1,0 +1,129 @@
+# Plan — #280: seed the review-page template and colours page once into the toolset's local/
+
+Draft, written against the **recommended** answers to requirements Decisions 1-4 (not confirmed yet). If an answer
+changes, the step it names is rewritten in place.
+
+Classification: **vertical slice** (one feature: three user-owned files that the install creates and then respects).
+Size proposed: **full**. Open Decisions 1-4 fail small-path criterion 1. The other five criteria hold: callers sit
+inside Scope; no schema; no live data write in tests; no HIGH file; no existing refusal changed. Production files in
+Scope: 3 code + 3 seed + docs.
+
+## Problem Statement
+
+The ingest review and overnight pages exist only as hand-made drafts in a session folder. The install can only ship
+toolset files it replaces on every refresh, so it has no way to give a user a template and a colours page that their
+edits survive.
+
+## Solution
+
+Three gold files in `seed/best-practices-local/`: `colours.md`, `review-page.html` and `review-pages.md`. A second,
+separate list of "seeded" toolset files sits beside `toolset_files()`. These are created when missing and updated only
+while the user has not touched them. The install records each seeded file's hash when it writes it. A later refresh
+compares against that record: untouched files follow our gold copy; edited files are kept and named as a notice, with
+status still `current`. `new-wiki.py --phase docs --overwrite-local <file>` takes the gold over an edited copy, saving
+the user's copy as `<file>.bak` first.
+
+## Implementation Decisions
+
+- The seeded files are their own list, never added to `toolset_files()`. `toolset_status()` and `seed_toolset()` read
+  that list through one new function, so `replace` and `stale` keep their meaning for every other file:
+  ```python
+  def toolset_seeded_files(pkg: Path) -> dict:  # {path in toolset: gold source}, created once, user-owned after
+  ```
+- The hash record lives beside the install manifest, `~/.claude/wiki-scripts/toolset-seeded.json`:
+  `{"<path in toolset>": "<sha256>"}`. It sits outside the notebook, so nothing of ours lands in the user's
+  `local/` folder or their git. It is written with `_atomic_io.atomic_write_text`.
+- Hashes are taken after normalising CRLF to LF, as `toolset_status` already compares (git converts line endings on
+  checkout).
+- **A seeded file that is present but has no hash in the record counts as edited**: it is kept and never overwritten.
+  This is the one catch-all, so a cloned notebook, a lost record, or a record from another machine never costs the
+  user a file.
+- `toolset_status()` gains two lists: `seed` (missing, or untouched and the gold differs: written on refresh) and
+  `kept` (edited and the gold differs: a notice). `kept` never makes the state `stale`.
+- `--overwrite-local <name>` takes a file name from the seeded list (`colours.md`), never a path.
+
+## Testing Decisions
+
+- Seam: `toolset_status(pkg, root)` and `seed_toolset(pkg, config_path=…)` on a temporary toolset root, with the
+  record path pointed at a temporary file, the way `tests/scripts/test_global_toolset.py` already sets up a toolset.
+- Seam: `new-wiki.py --phase docs --overwrite-local <name>` run as a subprocess against a temporary toolset (as the
+  existing `--phase docs` tests do).
+- Seam: the gold files themselves, read by a test: no hex colour in the template, every colour placeholder is a role
+  in `colours.md`.
+- manual: step 6 — each doc line read against steps 1-5's behaviour; listed in the run notes.
+
+## Out of Scope
+
+- #290 (the ingest page built by `/wiki-cycle`, answers saved with the artifact `db` capability and read back).
+- An interactive prompt in `install-wiki.ps1` (Decision 3's alternative).
+- Per-wiki copies in a project's own `local/`; per-project colours.
+- Installing: no `-RefreshOnly`, no merge.
+
+## Scope
+
+- scripts/_install_tooling.py
+- scripts/new-wiki.py
+- seed/best-practices-local/**
+- seed/how-to/_FRAMEWORK_MANAGED.md
+- seed/global-toolset-README.md
+- wiki-seed/**
+- INSTALL-INVENTORY.md
+- CHANGELOG.md
+- tests/scripts/**
+- .do-code-change/280-review-page-templates/**
+
+## Invariants
+
+- `local/README.md` is still replaced when it differs, and counts toward stale. Pinned by the existing "local README"
+  checks in `tests/scripts/test_global_toolset.py`.
+- A user's own file in `local/` that is not one of the three seeded names is never added, changed or removed. Pinned by
+  the existing test for a user file in `local/`, plus step 2's test using one.
+- A dry run writes nothing, including the hash record. Pinned by the existing dry-run checks, plus step 1's dry-run
+  bullet.
+- An OSError on one file is recorded in `failed` and the rest of the refresh runs. Pinned by the existing held-file
+  tests, plus step 1's Failures bullet.
+
+## Decisions needed
+
+The four Decisions in `requirements.md` (edit detection, edited-and-newer, who asks, which files) are still open. The
+plan assumes each recommendation. Nothing else is open.
+
+## Steps
+
+1. **A new toolset gets the three files** — done when the `test_global_toolset.py` checks pass:
+   - Expected: `seed_toolset` on a toolset with no `local/` files creates `colours.md`, `review-page.html` and
+     `review-pages.md`, each byte-identical to its gold copy (line endings aside), and records all three hashes.
+     `toolset_status` then says `current`.
+   - Failures: the copy of one file raises OSError → that file is in `failed`, the other two are written, and no hash
+     is recorded for the failed one. A dry run → `seed` lists all three, and no file and no record are written.
+   - uses: `_guarded`, `toolset_location` (`_install_tooling.py`); new function `toolset_seeded_files`, searched for:
+     "seeded", "seed_if_missing", "never replaced": found none.
+   - Trivial stakes: no
+2. **A file you edited is kept** — done when the tests pass:
+   - Expected: edit `colours.md` after seeding, refresh with the gold unchanged → the file is untouched, `kept` is
+     empty (nothing newer to offer), status `current`. A user file `my-notes.md` in `local/` is untouched too.
+   - Failures: a seeded file present with no hash in the record → treated as edited: untouched, never overwritten.
+   - Trivial stakes: no
+3. **A newer gold copy: untouched files follow it, edited ones are named** — done when the tests pass:
+   - Expected: change the gold `review-page.html` → on refresh an untouched local copy is replaced, and its new hash
+     is recorded. An edited copy is left as it is, listed in `kept`, and status stays `current`. The install summary
+     and `--mode status` show `newer template available: review-page.html; yours kept`.
+   - Trivial stakes: no
+4. **`--overwrite-local <name>` takes the gold over an edited copy** — done when the `new-wiki.py` subprocess tests
+   pass:
+   - Expected: the user's copy is saved as `<name>.bak`, the gold is written, the hash is recorded, and exit 0.
+   - Failures: a name not in the seeded list (`README.md`, `../x`, an empty value) → exit 2 naming the three valid
+     names, and nothing is written or renamed.
+   - Trivial stakes: no
+5. **The three gold files** — done when the gold-file test passes:
+   - Expected: `review-page.html` is the v1 template with every hex colour replaced by a named placeholder
+     (`%C:bg%` and so on) and no hex value left. Every placeholder names a role in `colours.md`. `colours.md` has each
+     role with its light and dark value, taken from v1. `review-pages.md` gives the ingest review's and the overnight
+     page's fills (title, columns, answer options, extra sections) and the build steps. Both `.md` files carry
+     frontmatter that passes the entry checks.
+   - Trivial stakes: no (the placeholder check is logic a test pins)
+6. **Docs say what the install now puts in `local/`** — done when each named line is revised. These are the local
+   README; `_FRAMEWORK_MANAGED.md:36`; `global-toolset-README.md:24,40`; `user-guide.md:144,166,205`, with "Building a
+   review page" pointing to `review-pages.md`; `install.md:63`; `INSTALL-INVENTORY.md:76,189,210`; `--overwrite-local`
+   in `commands.md`; and a CHANGELOG entry. Each states the rule once and points to the code, never copying it.
+   - Trivial stakes: yes — wording only; no behaviour changes
