@@ -149,5 +149,7 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
 6. **Docs say what the install now puts in `local/`** — done when each named line is revised. These are the local
    README; `_FRAMEWORK_MANAGED.md:36`; `global-toolset-README.md:24,40`; `user-guide.md:144,166,205`, with "Building a
    review page" pointing to the two page templates; `install.md:63`; `INSTALL-INVENTORY.md:76,189,210`; `--overwrite-local`
-   in `commands.md`; and a CHANGELOG entry. Each states the rule once and points to the code, never copying it.
+   in `commands.md`; and a CHANGELOG entry. The user guide names our own loop (Mark, 2026-12-19: "We will always roll
+   the changes back into the main process"): a tweak goes into the repo's gold, and the refresh ships it; for other
+   users an edit is theirs, warned about and never copied over. Each states the rule once and points to the code, never copying it.
    - Trivial stakes: yes — wording only; no behaviour changes
