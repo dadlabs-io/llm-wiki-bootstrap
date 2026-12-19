@@ -12,3 +12,18 @@ Plan review: ponytail only, on Mark's word ("do the design/arch portion and then
 - Decision 4 refined: Mark, 20:04Z: "Even if we one template and the second template just includes it for now so it's built for2, but we only have 1 for not" → four files: `colours.md`, `review-page.html` (the one layout), `ingest-review.md` and `overnight-review.md`, each naming `layout: review-page.html` (a page cannot load another file, so the page template names its layout). plan.md steps 1, 4, 5, 6 rewritten in place.
 
 All four Decisions answered; the follows-from list was in requirements.md, shown in the 19:3x write-up, no objection. Red-team: offered as optional (~$2-4), not asked for yet. Build waits for Mark's go.
+
+## Plan confirmation — 2026-12-19 (in progress, on Discord)
+
+Red-team run (plan-red-team.md): 5 kill-assumptions, all plan errors, applied and reported as fixed. One choice put
+to Mark (a present file with no record that differs from the gold: warn or not).
+
+- Mark, 20:39Z: "Don't we need to create a fingerprint files?" and 20:40Z: "We only fingerprint our files on install.
+  If it's every different then we know not to overwrite or do we keep our fingerprints and allow them through". Put
+  to him as A (confirmed per-machine record) vs B (the repo ships the fingerprint of every version we shipped; a file
+  matching one is untouched and follows the gold; matching none is edited and kept; notice `edited, kept: <file>` on
+  every refresh). Mark, 20:45Z: "B".
+- Effect: requirements Decisions 1 and 2 rewritten (B replaces A; the notice wording changes). The no-record choice no
+  longer exists. The red-team's item 4 (record location) is moot, and items 2 and 3 change shape. plan.md is revised
+  for B and the changed claims are red-teamed again (plan-red-team-2.md) before the remaining question (step 6
+  Trivial stakes: yes) is put.
