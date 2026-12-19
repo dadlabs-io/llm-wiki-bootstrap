@@ -1,6 +1,6 @@
 # Requirements — #280: the review-page template and colours page, seeded once into the toolset's local/
 
-Draft for Mark's confirmation (2026-12-19). Decisions below carry my recommendation; none is confirmed yet.
+Confirmed by Mark on Discord, 2026-12-19: each Decision below was answered as recommended (A), and the answers are recorded in `checkpoints.md`.
 
 ## Facts
 

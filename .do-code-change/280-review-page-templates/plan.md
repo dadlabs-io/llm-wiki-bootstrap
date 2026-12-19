@@ -1,7 +1,7 @@
 # Plan — #280: seed the review-page template and colours page once into the toolset's local/
 
-Draft, written against the **recommended** answers to requirements Decisions 1-4 (not confirmed yet). If an answer
-changes, the step it names is rewritten in place.
+Written against the recommended answers to requirements Decisions 1-4, all confirmed by Mark on 2026-12-19. Corrected
+in place for the 11 plan errors in `plan-review.md`. Not yet confirmed as a plan.
 
 Classification: **vertical slice** (one feature: three user-owned files that the install creates and then respects).
 Size proposed: **full**. Open Decisions 1-4 fail small-path criterion 1. The other five criteria hold: callers sit
@@ -96,8 +96,7 @@ the user's copy as `<file>.bak` first.
 
 ## Decisions needed
 
-The four Decisions in `requirements.md` (edit detection, edited-and-newer, who asks, which files) are still open. The
-plan assumes each recommendation. Nothing else is open.
+none. The four requirements Decisions were answered as recommended (Mark, 2026-12-19; `checkpoints.md`).
 
 ## Steps
 
