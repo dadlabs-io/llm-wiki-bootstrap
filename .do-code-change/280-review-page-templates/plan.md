@@ -3,7 +3,7 @@
 Written against the recommended answers to requirements Decisions 1-4, all confirmed by Mark on 2026-12-19. Corrected
 in place for the 11 plan errors in `plan-review.md`. Not yet confirmed as a plan.
 
-Classification: **vertical slice** (one feature: three user-owned files that the install creates and then respects).
+Classification: **vertical slice** (one feature: four user-owned files that the install creates and then respects).
 Size proposed: **full**. Open Decisions 1-4 fail small-path criterion 1. The other five criteria hold: callers sit
 inside Scope; no schema; no live data write in tests; no HIGH file; no existing refusal changed. Production files in
 Scope: 3 code + 3 seed + docs.
@@ -16,7 +16,9 @@ edits survive.
 
 ## Solution
 
-Three gold files in `seed/best-practices-local/`: `colours.md`, `review-page.html` and `review-pages.md`. A second,
+Four gold files in `seed/best-practices-local/`: `colours.md`, `review-page.html` (the one shared layout), and one
+template per page, `ingest-review.md` and `overnight-review.md`, each opening with `layout: review-page.html` (Mark,
+2026-12-19: "built for 2, but we only have 1 for now"). A second,
 separate list of "seeded" toolset files sits beside `toolset_files()`. These are created when missing and updated only
 while the user has not touched them. The install records each seeded file's hash when it writes it. A later refresh
 compares against that record: untouched files follow our gold copy; edited files are kept and named as a notice, with
@@ -87,7 +89,7 @@ the user's copy as `<file>.bak` first.
 
 - `local/README.md` is still replaced when it differs, and counts toward stale. Pinned by the existing "local README"
   checks in `tests/scripts/test_global_toolset.py`.
-- A user's own file in `local/` that is not one of the three seeded names is never added, changed or removed. Pinned by
+- A user's own file in `local/` that is not one of the four seeded names is never added, changed or removed. Pinned by
   the existing test for a user file in `local/`, plus step 2's test using one.
 - A dry run writes nothing, including the hash record. Pinned by the existing dry-run checks, plus step 1's dry-run
   bullet.
@@ -100,14 +102,15 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
 
 ## Steps
 
-1. **A new toolset gets the three files** — done when the `test_global_toolset.py` checks pass:
-   - Expected: `seed_toolset` on a toolset with no `local/` files creates `colours.md`, `review-page.html` and
-     `review-pages.md`, each byte-identical to its gold copy (line endings aside), and records all three hashes.
-     `toolset_status` then says `current`. Before the seed, a toolset without the three files is `stale`, and
+1. **A new toolset gets the four files** — done when the `test_global_toolset.py` checks pass:
+   - Expected: `seed_toolset` on a toolset with no `local/` files creates `colours.md`, `review-page.html`,
+     `ingest-review.md` and `overnight-review.md`, each byte-identical to its gold copy (line endings aside), and
+     records all four hashes.
+     `toolset_status` then says `current`. Before the seed, a toolset without the four files is `stale`, and
      `--phase docs --check` lists them and exits 1.
-   - Failures: the copy of one file raises OSError → that file is in `failed`, the other two are written, and no hash
+   - Failures: the copy of one file raises OSError → that file is in `failed`, the other three are written, and no hash
      is recorded for the failed one. The record write raises OSError → it is in `failed`, and the refresh still ends
-     with its summary (no traceback). A dry run → `seed` lists all three, and no file and no record are written.
+     with its summary (no traceback). A dry run → `seed` lists all four, and no file and no record are written.
    - uses: `_guarded`, `toolset_location` (`_install_tooling.py`); new function `toolset_seeded_files`, searched for:
      "seeded", "seed_if_missing", "never replaced": found none.
    - Trivial stakes: no
@@ -125,21 +128,22 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
 4. **`--overwrite-local <name>` takes the gold over an edited copy** — done when the `new-wiki.py` subprocess tests
    pass:
    - Expected: the user's copy is saved as `<name>.bak`, the gold is written, the hash is recorded, and exit 0.
-   - Failures: a name not in the seeded list (`README.md`, `../x`, an empty value) → exit 2 naming the three valid
+   - Failures: a name not in the seeded list (`README.md`, `../x`, an empty value) → exit 2 naming the four valid
      names, and nothing is written or renamed. `<name>.bak` already exists → exit 2 naming it (move it aside first),
      and nothing is written or renamed, so an earlier saved copy is never lost. With `--dry-run` → it prints what it
      would do, and nothing is renamed or written.
    - Trivial stakes: no
-5. **The three gold files** — done when the gold-file test passes:
+5. **The four gold files** — done when the gold-file test passes:
    - Expected: `review-page.html` is the v1 template with every colour replaced by a named placeholder (`%C:bg%` and
      so on). No hex, `rgb(`, `hsl(` or named colour is left. Every placeholder names a role in `colours.md`.
      `colours.md` has each role with its light and dark value from v1, or one value marked "both themes" where v1 uses
-     one. `review-pages.md` gives the ingest review's and the overnight
-     page's fills (title, columns, answer options, extra sections) and the build steps. Both `.md` files carry
-     frontmatter that passes the entry checks.
+     one. `ingest-review.md` and `overnight-review.md` each open with `layout: review-page.html`, a one-line build
+     rule (copy the named layout, fill its `%…%` blanks from this file and its colours from `colours.md`), then that
+     page's fills from the v1 samples (title, columns, answer options, extra sections). The test checks each page's
+     `layout:` names a file that ships. The three `.md` files carry frontmatter that passes the entry checks.
    - Trivial stakes: no (the placeholder check is logic a test pins)
 6. **Docs say what the install now puts in `local/`** — done when each named line is revised. These are the local
    README; `_FRAMEWORK_MANAGED.md:36`; `global-toolset-README.md:24,40`; `user-guide.md:144,166,205`, with "Building a
-   review page" pointing to `review-pages.md`; `install.md:63`; `INSTALL-INVENTORY.md:76,189,210`; `--overwrite-local`
+   review page" pointing to the two page templates; `install.md:63`; `INSTALL-INVENTORY.md:76,189,210`; `--overwrite-local`
    in `commands.md`; and a CHANGELOG entry. Each states the rule once and points to the code, never copying it.
    - Trivial stakes: yes — wording only; no behaviour changes
