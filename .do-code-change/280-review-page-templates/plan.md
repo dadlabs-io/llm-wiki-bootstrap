@@ -122,8 +122,8 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
    - Failures: the copy of one file raises OSError → that file is in `failed`, the other three are written, and the
      refresh ends with its summary (no traceback). A dry run → `seed` lists all four, and nothing is written.
    - Existing tests that count `failed` file operations now see the four seeded files too, and are updated to expect
-     them: `test_global_toolset.py:243-248`, `:443-459`, `:562-570` (they check the old behaviour; Mark told before
-     they are edited).
+     them: `test_global_toolset.py:243-248`, `:443-459`, `:562-570` (they check the old behaviour, and an earlier change
+     froze them in `.do-code-change/test-freeze.json`: agreed with Mark at Plan confirmation before they are edited).
    - uses: `_guarded`, `toolset_location` (`_install_tooling.py`); new function `toolset_seeded_files`, searched for:
      "seeded", "seed_if_missing", "never replaced": found none.
    - Trivial stakes: no
