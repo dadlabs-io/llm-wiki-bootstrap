@@ -27,3 +27,7 @@ to Mark (a present file with no record that differs from the gold: warn or not).
   longer exists. The red-team's item 4 (record location) is moot, and items 2 and 3 change shape. plan.md is revised
   for B and the changed claims are red-teamed again (plan-red-team-2.md) before the remaining question (step 6
   Trivial stakes: yes) is put.
+- Mark, 20:47Z: "Proceed" → go for the build. Step 6 runs with Trivial stakes: yes, as recommended (told him so).
+- Second red-team (plan-red-team-2.md): 4 plan errors, applied; trade-offs of B listed; no choice. Three existing tests
+  that count `failed` (test_global_toolset.py:243-248, 443-459, 562-570) must expect the four seeded files; Mark told
+  in one line before they are edited (code change means test change).

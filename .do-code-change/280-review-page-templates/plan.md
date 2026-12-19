@@ -2,7 +2,8 @@
 
 Written against requirements Decisions 1-4 as confirmed by Mark on 2026-12-19, Decision 1 as his design B (20:45Z,
 after the red-team: the repo ships every version's fingerprint; no record on the machine). Corrected in place for the
-11 plan errors in `plan-review.md` and the red-team's plan errors (`plan-red-team.md`); revised for B. Not yet
+11 plan errors in `plan-review.md` and the red-teams' plan errors (`plan-red-team.md`, `plan-red-team-2.md`); revised
+for B. Not yet
 confirmed as a plan.
 
 Classification: **vertical slice** (one feature: four user-owned files that the install creates and then respects).
@@ -39,18 +40,20 @@ the user's copy as `<file>.bak` first.
 - The fingerprint list is `seed/best-practices-local/shipped-versions.json`, `{"<file name>": ["<sha256>", ...]}`, oldest
   first, the current gold's fingerprint always included. It is package data: never copied into the toolset (it is not
   in the seeded list), and nothing is written on the user's machine besides the seeded files themselves. A missing or
-  unreadable list → every present seeded file that differs from the gold counts as edited (kept; nothing is ever
-  overwritten on a guess), and the refresh names the list's problem in `failed`.
-- A fingerprint is `_install_tooling._sha256` of the content after normalising CRLF to LF, as `toolset_status` already
-  compares (git converts line endings on checkout).
+  unreadable list is a broken checkout, reported loudly: `toolset_status` gains a `problems` list naming it (printed by
+  `--check`, `--mode status` and the summary); every present seeded file that differs from the gold counts as kept
+  (nothing is overwritten on a guess); a real refresh also puts it in `failed`, so it exits 1 until the list is fixed.
+- A fingerprint is a new `_text_fingerprint(path)`: sha256 of the bytes with CRLF replaced by LF, as `toolset_status`
+  already compares (git converts line endings on checkout; the repo has no `.gitattributes`). `_sha256` hashes raw
+  bytes and is not used for it. The runtime and the gold-file test call the same function.
 - Per seeded file, on status and refresh: missing → `seed` (written); equals the gold → nothing; matches an older
   shipped fingerprint → `seed` (replaced by the gold); matches none → `kept`. A non-empty `seed` makes the state
   `stale`, like `add`; `kept` never does. Our own loop (Mark, 2026-12-19: "We will always roll the changes back into the
   main process"): a tweak to our copy shows `edited, kept` until it is copied into the gold and its fingerprint
   appended; then our copy equals the gold and is in step again.
-- Where the lists print: `new-wiki.py --phase docs` (with and without `--check`) prints `seed` and `kept` beside `add`,
-  `replace` and `remove`. `print_summary` (`_install_tooling.py:1393`) prints `seed` and `kept`. `global_tooling_status`
-  passes `kept` through, and `format_tooling_status` prints each as `edited, kept: <file>` whatever the state: its
+- Where the lists print: `new-wiki.py --phase docs` (with and without `--check`) prints `seed`, `kept` and `problems`
+  beside `add`, `replace` and `remove` (the `--check` loop at `new-wiki.py:797` and the closing count at `:816-818`). `print_summary` (`_install_tooling.py:1393`) prints `seed` and `kept`. `global_tooling_status`
+  passes `kept` through, and `format_tooling_status` reads it with `.get` (older summary dicts lack it) and prints each as `edited, kept: <file>` whatever the state: its
   toolset block today prints only when the state is not `current` (`:1278`).
 - `--overwrite-local <name>` takes a file name from the seeded list (`colours.md`), never a path. It is valid only with
   `--phase docs`, refused with `--check`, and acts on the named file alone: it returns before `seed_toolset`, so no
@@ -118,6 +121,9 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
      `--phase docs --check` lists them and exits 1.
    - Failures: the copy of one file raises OSError → that file is in `failed`, the other three are written, and the
      refresh ends with its summary (no traceback). A dry run → `seed` lists all four, and nothing is written.
+   - Existing tests that count `failed` file operations now see the four seeded files too, and are updated to expect
+     them: `test_global_toolset.py:243-248`, `:443-459`, `:562-570` (they check the old behaviour; Mark told before
+     they are edited).
    - uses: `_guarded`, `toolset_location` (`_install_tooling.py`); new function `toolset_seeded_files`, searched for:
      "seeded", "seed_if_missing", "never replaced": found none.
    - Trivial stakes: no
@@ -125,8 +131,9 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
    - Expected: edit `colours.md` after seeding, refresh → the file is untouched, listed in `kept`, `seed` is empty,
      status `current`; `print_summary` and `format_tooling_status` (state `current`) each print
      `edited, kept: colours.md`. A user file `my-notes.md` in `local/` is untouched and in no list.
-   - Failures: `shipped-versions.json` missing or not valid JSON → no seeded file that differs from the gold is
-     written (all `kept`), the list's problem is in `failed`, and missing files are still created. An edited copy that
+   - Failures: `shipped-versions.json` missing or not valid JSON → `toolset_status` names it in `problems` (and
+     `--check` prints it); a real refresh writes no seeded file that differs from the gold (all `kept`), puts the list
+     in `failed`, exits 1, and still creates missing files. An edited copy that
      the gold has since caught up with (the file equals the new gold) → in no list, and nothing is written.
    - Trivial stakes: no
 3. **A newer gold copy: untouched files follow it** — done when the tests pass:
@@ -156,6 +163,7 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
      `_entry_checks.check_frontmatter_loadable` (the toolset's `local/` is outside lint and search).
    - Expected: `shipped-versions.json` lists exactly the four seeded names, and each gold file's current fingerprint
      is in its list. Change a gold file without appending → the test fails and its message prints the fingerprint to add.
+     `_text_fingerprint` gives the same value for one file written with CRLF and with LF.
    - Trivial stakes: no (the placeholder and fingerprint checks are logic a test pins)
 6. **Docs say what the install now puts in `local/`** — done when each named line is revised. These are the local
    README; `_FRAMEWORK_MANAGED.md:36`; `global-toolset-README.md:24,40`; `user-guide.md:144,166,205`, with "Building a
