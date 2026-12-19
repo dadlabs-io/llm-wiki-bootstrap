@@ -28,24 +28,35 @@ the user's copy as `<file>.bak` first.
 - The seeded files are their own list, never added to `toolset_files()`. `toolset_status()` and `seed_toolset()` read
   that list through one new function, so `replace` and `stale` keep their meaning for every other file:
   ```python
-  def toolset_seeded_files(pkg: Path) -> dict:  # {path in toolset: gold source}, created once, user-owned after
+  def toolset_seeded_files(pkg: Path) -> dict:  # {path in toolset: gold source}; created when missing, updated only while untouched
   ```
-- The hash record lives beside the install manifest, `~/.claude/wiki-scripts/toolset-seeded.json`:
-  `{"<path in toolset>": "<sha256>"}`. It sits outside the notebook, so nothing of ours lands in the user's
-  `local/` folder or their git. It is written with `_atomic_io.atomic_write_text`.
-- Hashes are taken after normalising CRLF to LF, as `toolset_status` already compares (git converts line endings on
-  checkout).
-- **A seeded file that is present but has no hash in the record counts as edited**: it is kept and never overwritten.
-  This is the one catch-all, so a cloned notebook, a lost record, or a record from another machine never costs the
-  user a file.
+- The hash record is `wiki-toolset-seeded.json` beside the machine config (`_wiki_config.global_config_path().parent`,
+  so `~/.claude/` on a real machine): `{"<path in toolset>": "<sha256>"}`. Tests already redirect that config through
+  `$WIKI_GLOBAL_CONFIG`, so they never touch the real record. The record sits outside the notebook, so nothing of ours
+  lands in the user's `local/` folder or their git. This moves requirements Decision 1's "a `seeded` list in the install
+  manifest": the manifest lists only `~/.claude` files and is written only by the full install, while `--phase docs`
+  also seeds. The record is written with `_atomic_io.atomic_write_text` inside `_guarded`, so a failed write lands in
+  `failed` like any file.
+- Hashes reuse `_install_tooling._sha256`, applied after normalising CRLF to LF, as `toolset_status` already compares
+  (git converts line endings on checkout).
+- **A seeded file that is present with no hash in the record**: if it equals the gold copy, its hash is recorded (it is
+  untouched). Otherwise it counts as edited: kept and never overwritten. This is the one catch-all, so a cloned
+  notebook, a lost record, or a record from another machine never costs the user a file.
 - `toolset_status()` gains two lists: `seed` (missing, or untouched and the gold differs: written on refresh) and
-  `kept` (edited and the gold differs: a notice). `kept` never makes the state `stale`.
-- `--overwrite-local <name>` takes a file name from the seeded list (`colours.md`), never a path.
+  `kept` (edited and the gold differs: a notice). A non-empty `seed` makes the state `stale`, like `add`; `kept` never
+  does. `new-wiki.py --phase docs` (with and without `--check`) prints both lists beside `add`, `replace` and `remove`.
+  `global_tooling_status` passes `kept` through, and `format_tooling_status` prints each as
+  `newer template available: <file>; yours kept`.
+- `--overwrite-local <name>` takes a file name from the seeded list (`colours.md`), never a path. With `--dry-run` it
+  says what it would do and renames or writes nothing.
+- Colours: every colour in the v1 template, `rgb(...)` values included, becomes a named placeholder. Roles that v1
+  colours the same in both themes (the header band `#1a1f36`, the text on it `#e9ecf1` `#c9cfdb` `#9aa4b2`, the cyan
+  on it `#61dafb`) are listed in `colours.md` with one value, marked "both themes". No colour is invented.
 
 ## Testing Decisions
 
-- Seam: `toolset_status(pkg, root)` and `seed_toolset(pkg, config_path=…)` on a temporary toolset root, with the
-  record path pointed at a temporary file, the way `tests/scripts/test_global_toolset.py` already sets up a toolset.
+- Seam: `toolset_status(pkg, root)` and `seed_toolset(pkg)` on a temporary toolset, with `$WIKI_GLOBAL_CONFIG`
+  pointing at a temporary config (and so a temporary record), as `tests/scripts/test_global_toolset.py` already does.
 - Seam: `new-wiki.py --phase docs --overwrite-local <name>` run as a subprocess against a temporary toolset (as the
   existing `--phase docs` tests do).
 - Seam: the gold files themselves, read by a test: no hex colour in the template, every colour placeholder is a role
@@ -93,16 +104,19 @@ plan assumes each recommendation. Nothing else is open.
 1. **A new toolset gets the three files** — done when the `test_global_toolset.py` checks pass:
    - Expected: `seed_toolset` on a toolset with no `local/` files creates `colours.md`, `review-page.html` and
      `review-pages.md`, each byte-identical to its gold copy (line endings aside), and records all three hashes.
-     `toolset_status` then says `current`.
+     `toolset_status` then says `current`. Before the seed, a toolset without the three files is `stale`, and
+     `--phase docs --check` lists them and exits 1.
    - Failures: the copy of one file raises OSError → that file is in `failed`, the other two are written, and no hash
-     is recorded for the failed one. A dry run → `seed` lists all three, and no file and no record are written.
+     is recorded for the failed one. The record write raises OSError → it is in `failed`, and the refresh still ends
+     with its summary (no traceback). A dry run → `seed` lists all three, and no file and no record are written.
    - uses: `_guarded`, `toolset_location` (`_install_tooling.py`); new function `toolset_seeded_files`, searched for:
      "seeded", "seed_if_missing", "never replaced": found none.
    - Trivial stakes: no
 2. **A file you edited is kept** — done when the tests pass:
    - Expected: edit `colours.md` after seeding, refresh with the gold unchanged → the file is untouched, `kept` is
      empty (nothing newer to offer), status `current`. A user file `my-notes.md` in `local/` is untouched too.
-   - Failures: a seeded file present with no hash in the record → treated as edited: untouched, never overwritten.
+   - Failures: a seeded file present with no hash in the record → if it equals the gold, its hash is recorded and
+     it is untouched; otherwise it is treated as edited: untouched, never overwritten.
    - Trivial stakes: no
 3. **A newer gold copy: untouched files follow it, edited ones are named** — done when the tests pass:
    - Expected: change the gold `review-page.html` → on refresh an untouched local copy is replaced, and its new hash
@@ -113,12 +127,15 @@ plan assumes each recommendation. Nothing else is open.
    pass:
    - Expected: the user's copy is saved as `<name>.bak`, the gold is written, the hash is recorded, and exit 0.
    - Failures: a name not in the seeded list (`README.md`, `../x`, an empty value) → exit 2 naming the three valid
-     names, and nothing is written or renamed.
+     names, and nothing is written or renamed. `<name>.bak` already exists → exit 2 naming it (move it aside first),
+     and nothing is written or renamed, so an earlier saved copy is never lost. With `--dry-run` → it prints what it
+     would do, and nothing is renamed or written.
    - Trivial stakes: no
 5. **The three gold files** — done when the gold-file test passes:
-   - Expected: `review-page.html` is the v1 template with every hex colour replaced by a named placeholder
-     (`%C:bg%` and so on) and no hex value left. Every placeholder names a role in `colours.md`. `colours.md` has each
-     role with its light and dark value, taken from v1. `review-pages.md` gives the ingest review's and the overnight
+   - Expected: `review-page.html` is the v1 template with every colour replaced by a named placeholder (`%C:bg%` and
+     so on). No hex, `rgb(`, `hsl(` or named colour is left. Every placeholder names a role in `colours.md`.
+     `colours.md` has each role with its light and dark value from v1, or one value marked "both themes" where v1 uses
+     one. `review-pages.md` gives the ingest review's and the overnight
      page's fills (title, columns, answer options, extra sections) and the build steps. Both `.md` files carry
      frontmatter that passes the entry checks.
    - Trivial stakes: no (the placeholder check is logic a test pins)
