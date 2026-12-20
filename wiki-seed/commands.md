@@ -66,7 +66,11 @@ These are listed for completeness. `/wiki-cycle` invokes them in order; you can 
 - [`task-list`](./skills/task-list.md) — `/task-list`: the cards, the order and NOW, the backlog, the two rules, what it runs for each phrase
 - [`wiki-search`](./skills/wiki-search.md) — `/wiki-search` ranking model
 - [`drive-setup`](./drive-setup.md) — Google Drive OAuth one-time setup
-- [`install`](./install.md) — installing the framework on a fresh machine, and `new-wiki.py --phase docs --overwrite-local <file>`, which takes the shipped copy of a review-page file over one you edited
+- [`install`](./install.md) — installing the framework on a fresh machine
+
+## Review-page files
+
+- `new-wiki.py --phase docs --overwrite-local <file>` — take the shipped copy of one review-page file over one you edited; [`install`](./install.md) says how it works.
 
 ## Where to ask the agent for help
 

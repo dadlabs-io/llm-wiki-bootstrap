@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for the gold copies of the toolset's seeded files (step 5 of the review-page templates change). Never shipped.
+"""Checks for the gold copies of the toolset's seeded files. Never shipped.
 
     uv run python tests/scripts/test_seeded_gold_files.py [test_name ...]    # exit 0 = every check passed
 

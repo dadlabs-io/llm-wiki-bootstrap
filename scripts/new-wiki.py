@@ -803,7 +803,7 @@ def phase_docs(args):
     """--phase docs: refresh ONLY the global toolset's docs (task #25, 2026-10-04) -- the llm-wiki pack's
     usage pages (how-to/llm-wiki/), the how-to root marker, the six framework-contract docs
     (wiki/best-practices/framework/), the README of wiki/best-practices/local/ and the four review-page files seeded
-    there (created when missing, never replaced once edited), kept once in the
+    there (created when missing, or replaced while still an older shipped version; an edited one is kept), kept once in the
     global-toolset notebook. No project wiki carries a copy any more, so nothing else is touched.
     A global install (`--mode tooling`,
     `install-wiki.ps1 -RefreshOnly`) does the same as one of its steps; this is the narrow path after a
@@ -863,6 +863,9 @@ def phase_docs(args):
     if failed:
         _warn(f"{summary}; {len(failed)} file operation(s) FAILED, so the refresh is incomplete")
         return 1
+    if status["problems"]:  # only a dry run gets here: a real refresh puts the list in `failed`
+        _warn(f"{summary}; the shipped-versions.json list has a problem (see above)")
+        return 0
     _ok(summary)
     return 0
 
@@ -1528,7 +1531,8 @@ def main():
                         help="Print actions without writing")
     parser.add_argument("--check", action="store_true",
                         help="With --phase docs only: list what a refresh of the global toolset would add, "
-                             "replace, remove or seed, and write nothing. Exit 1 when anything would change.")
+                             "replace, remove or seed, and write nothing. Exit 1 when anything would change or the "
+                             "shipped-versions.json list has a problem.")
     parser.add_argument("--overwrite-local", metavar="NAME", default=None,
                         help="With --phase docs only: take the gold copy of one seeded file of the toolset's local/ "
                              "folder (colours.md, review-page.html, ingest-review.md, overnight-review.md) over your "

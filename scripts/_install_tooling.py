@@ -221,7 +221,8 @@ def undocumented_artifacts(pkg: Path) -> list:
 
 def toolset_status(pkg: Path, root: Path) -> dict:
     """What a refresh of the toolset at ``root`` would do: files to add, to replace (content differs),
-    and pages of this pack's skills or agents that no longer ship (to remove). Beside them, for the seeded files
+    and pages that no longer ship (to remove: this pack's skill, agent and top-level pages, and the old framework
+    docs' folder). Beside them, for the seeded files
     of local/: ``seed`` (to create, or to replace while still an older shipped version), ``kept`` (the user's edited
     copies, left as they are and only named) and ``problems`` (a broken shipped-versions.json). Read-only."""
     root = Path(root)
@@ -1343,7 +1344,8 @@ def format_tooling_status(status: dict) -> str:
     ts = status.get("toolset")
     if ts and ts["state"] != "current":
         lines.append(f"  global toolset docs: {ts['state']} at {ts['root']} ({len(ts['add'])} to add, "
-                     f"{len(ts['replace'])} to replace, {len(ts['remove'])} to remove)")
+                     f"{len(ts['replace'])} to replace, {len(ts['remove'])} to remove, "
+                     f"{len(ts.get('seed') or [])} to seed)")
     for rel in (ts or {}).get("kept") or []:  # the user's edit is named whatever the state
         lines.append(f"  edited, kept: {Path(rel).name}")
     for problem in (ts or {}).get("problems") or []:  # a broken package is named whatever the state

@@ -95,3 +95,9 @@ changed lines only). The sample rows were not copied into the page templates (th
 spec-11 (`scripts/_wiki_config.py:524` comment, outside `## Scope`; parked). standards-1 / spec-5 (I/O handling in
 `--overwrite-local`) is new code, put to Mark as a design question on Discord 17:57Z, unanswered so far; open until he
 answers. The orchestrator replaced one round-labelled test comment (prescan hit) itself.
+
+## Design question, standards-1 / spec-5 — 2026-12-20
+
+- Mark, terminal: "yes remove it", answering "add handling to `--overwrite-local` so a locked file is named, it
+  exits 1 and the half-made `.bak` is removed (recommended), or leave it out of #280?" Read as yes, add the handling
+  (told him so). Goes in fix round 3, after a wrap-up at his request ("should we /wrap-up when the next chance arises").

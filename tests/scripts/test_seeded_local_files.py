@@ -568,7 +568,7 @@ def test_print_summary_prints_the_seed_count():
     check("the toolset line says `2 seeded`", "2 seeded" in line, line)
 
 
-# Written after the hand mutation pass of step 5's dispatch (hand-mutation.py.txt): each pins a mutant that survived.
+# Each of these pins one rule of the list's shape, of the seeding or of --overwrite-local's output.
 def _toolset_with_a_listing_entry(t: str, entry: object):
     root = _toolset_in(Path(t))
     pkg = _package_with_versions(Path(t))
@@ -737,7 +737,7 @@ def test_overwrite_local_dry_run_with_no_local_copy_claims_no_saved_copy():
         check("nothing was written", _snapshot(Path(t)) == before)
 
 
-# Written after this round's hand mutation pass: it pins F12 (the destination dropped from the dry-run line).
+# Pins the destination in the dry-run line.
 def test_overwrite_local_dry_run_with_no_local_copy_names_where_it_would_write():
     with tempfile.TemporaryDirectory() as t:
         root = _toolset_in(Path(t))
@@ -745,6 +745,30 @@ def test_overwrite_local_dry_run_with_no_local_copy_names_where_it_would_write()
         p = _docs_phase_from(pkg, "--overwrite-local", "colours.md", "--dry-run")
         check("the line names the file it would write, in the toolset's local/ folder",
               (root / LOCAL_DIR / "colours.md").as_posix() in p.stdout, p.stdout[-300:])
+
+
+def test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line():
+    for label in BROKEN_LISTS:
+        with tempfile.TemporaryDirectory() as t:
+            _root, pkg = _broken_toolset(t, label)
+            p = _docs_phase_from(pkg, "--dry-run")
+            last = [ln for ln in p.stderr.splitlines() if ln.strip()][-1:]
+            said = " ".join(last)
+            check(f"{label}: exit 0 and the last line says the toolset has a problem, as a warning",
+                  p.returncode == 0 and "has a problem (see above)" in said and "!" in said and "\u2713" not in said,
+                  (p.returncode, said))
+
+
+def test_the_status_line_counts_the_files_to_seed():
+    def status_with(toolset: dict) -> dict:
+        return {"state": "installed", "skills_expected": 1, "missing_skills": [], "scripts_expected": 1,
+                "missing_scripts": [], "agents_expected": 1, "missing_agents": [], "skills_dest": "k",
+                "stale_skills": [], "stale_scripts": [], "stale_agents": [], "toolset": toolset}
+    base = {"state": "stale", "root": "r", "add": [], "replace": [], "remove": []}
+    text = it.format_tooling_status(status_with({**base, "seed": [f"{LOCAL_DIR}/colours.md", f"{LOCAL_DIR}/review-page.html"]}))
+    check("a toolset stale only through seeded files says `2 to seed`", "2 to seed" in text, text)
+    text = it.format_tooling_status(status_with(base))
+    check("an older status dict without `seed` still prints, counting 0", "0 to seed" in text, text)
 
 
 TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_four_missing_files_as_seed,
@@ -779,7 +803,9 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_fou
          test_the_problem_line_has_one_label_in_every_output, test_a_deeply_nested_list_is_a_named_problem_not_a_crash,
          test_a_list_that_is_not_json_names_the_parsers_error,
          test_overwrite_local_dry_run_with_no_local_copy_claims_no_saved_copy,
-         test_overwrite_local_dry_run_with_no_local_copy_names_where_it_would_write)
+         test_overwrite_local_dry_run_with_no_local_copy_names_where_it_would_write,
+         test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line,
+         test_the_status_line_counts_the_files_to_seed)
 
 
 def _run(fn):

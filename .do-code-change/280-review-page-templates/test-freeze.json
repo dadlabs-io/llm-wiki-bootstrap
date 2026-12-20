@@ -933,5 +933,35 @@
       "reason": "written after this round's hand mutation pass; passes on the unmutated code; kills F12 (the destination path dropped from the dry-run line when no local copy exists)",
       "date": "2026-12-20"
     }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "37d30d7ec48d8e61a3682c9c24966d187a2a538761a3254644ea6c49228e3126",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line",
+      "exit": 1,
+      "tail": "FAIL test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line: missing: exit 0 and the last line says the toolset has a problem, as a warning  [(0, '[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpm0ulifam/vault/notebooks/global-toolset: 0 would be added, 0 would be replaced, 0 would be removed, 1 would be seeded, 2 kept; registry: already')]\nFAIL test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line: not JSON: exit 0 and the last line says the toolset has a problem, as a warning  [(0, '[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpbw2pd1qq/vault/notebooks/global-toolset: 0 would be added, 0 would be replaced, 0 would be removed, 1 would be seeded, 2 kept; registry: already')]\nFAIL test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line: a list, not an object: exit 0 and the last line says the toolset has a problem, as a warning  [(0, '[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmphjwaqjb6/vault/notebooks/global-toolset: 0 would be added, 0 would be replaced, 0 would be removed, 1 would be seeded, 2 kept; registry: already')]\nFAIL test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line: a name maps to a string, not a list: exit 0 and the last line says the toolset has a problem, as a warning  [(0, '[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpsvtfsm0r/vault/notebooks/global-toolset: 0 would be added, 0 would be replaced, 0 would be removed, 1 would be seeded, 2 kept; registry: already')]\nFAIL test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line: an entry that is not 64 hex: exit 0 and the last line says the toolset has a problem, as a warning  [(0, '[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp4l84og7f/vault/notebooks/global-toolset: 0 would be added, 0 would be replaced, 0 would be removed, 1 would be seeded, 2 kept; registry: already')]\nFAIL test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line: an entry that is not a string: exit 0 and the last line says the toolset has a problem, as a warning  [(0, '[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpkbor9xah/vault/notebooks/global-toolset: 0 would be added, 0 would be replaced, 0 would be removed, 1 would be seeded, 2 kept; registry: already')]\n0/6 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_the_status_line_counts_the_files_to_seed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "214a5fe020e1e4c3f8614138dd4d03fb3c395b247a79490dc8cc21751e13f662",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_the_status_line_counts_the_files_to_seed",
+      "exit": 1,
+      "tail": "FAIL test_the_status_line_counts_the_files_to_seed: a toolset stale only through seeded files says `2 to seed`  [Global tooling: installed - 1/1 skills, 1/1 scripts, 1/1 agents at k\n  global toolset docs: stale at r (0 to add, 0 to replace, 0 to remove)]\nFAIL test_the_status_line_counts_the_files_to_seed: an older status dict without `seed` still prints, counting 0  [Global tooling: installed - 1/1 skills, 1/1 scripts, 1/1 agents at k\n  global toolset docs: stale at r (0 to add, 0 to replace, 0 to remove)]\n0/2 passed",
+      "date": "2026-12-20"
+    }
   }
 ]
