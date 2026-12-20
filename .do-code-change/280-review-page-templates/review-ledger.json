@@ -1,0 +1,547 @@
+{
+  "schema": 1,
+  "diff_base": "858a93736c7c40068b7d54236c097f270b4a1b1c",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-20T17:57:20Z",
+      "diff_sha256": "ab41a0dc5d7f897d9cf1ae95d9ca47bbb3c601ef6978ef35c426b1e534cf3c94",
+      "findings_sha256": "1d7d8015a38995b74cf0f8f96d69e7ae88fbe7562db54a4ede25cbdcac84919b",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "spec-1",
+        "spec-2",
+        "spec-3",
+        "spec-4",
+        "spec-5",
+        "spec-6",
+        "spec-7",
+        "spec-8",
+        "spec-9",
+        "spec-10",
+        "spec-11"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "spec-1",
+        "spec-2",
+        "spec-3",
+        "spec-4",
+        "spec-5",
+        "spec-6",
+        "spec-7",
+        "spec-8",
+        "spec-9",
+        "spec-10",
+        "spec-11"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "353dd72e2ad2cf7852099939ca30c6f241ea0472d7ff60eca895af3e4bbbfedc",
+        "INSTALL-INVENTORY.md": "bad738fb93d79db91e2cbbe0446d0764e83d8aeeb7bf04c89512d34d006a409f",
+        "scripts/_install_tooling.py": "f71048a73c611f97b353da62621f70c4ef1387a964148cdef431ce752fa0997f",
+        "scripts/new-wiki.py": "d1488553d74827088a5197f231bd253e8fcbe717c5a39c4daa46818fb644cade",
+        "seed/best-practices-local/README.md": "334dac7d564825c2169a49231afdb5cc029d95e581d1a04137df5d7468ad64ff",
+        "seed/best-practices-local/colours.md": "34df7857302864d09325cff6ababc1ff0adb7079a5f32d10252ffe01e7bc5e4d",
+        "seed/best-practices-local/ingest-review.md": "4a9af229031c6eb4404920382d7e3a99e067c91897120c34f728df18f495acda",
+        "seed/best-practices-local/overnight-review.md": "82c05ebcb7275361c75fe30e3508c2136aeec878ccd0625be99e968ec1a55140",
+        "seed/best-practices-local/review-page.html": "f8492c65ef56218789b06b472100314ad689be5398c5c18d3092d3418d8a941d",
+        "seed/best-practices-local/shipped-versions.json": "2b4ab27c3d4378102593644810c987b1c9091ff541aeaaab48b60029572ef318",
+        "seed/global-toolset-README.md": "aa47e20ce60ecceaa016476e270e38c8daa7d4c3683c89430a92ca8febb0e975",
+        "seed/how-to/_FRAMEWORK_MANAGED.md": "d4e2314325594a258505562143438496127d01482489e67fcaab9f6902505d5b",
+        "tests/scripts/test_global_toolset.py": "3e36fc0cabf41b9b1206aeaeece34b3e5597d8e46b2e418da02fd560cd23c6f4",
+        "tests/scripts/test_seeded_gold_files.py": "361b61212cace1131e4613b9dd83dd1cff972fa802598aadf2b9040d5d863b14",
+        "tests/scripts/test_seeded_local_files.py": "b9c1221ddc242417885ac0c0607b7423b1a7a11479d53af8a1cf491ac43b78a1",
+        "wiki-seed/install.md": "d8199c4233fa34ce5c7729dfccdd3f66d1c7ef13b34587ba8a8aa7e18199f66e",
+        "wiki-seed/user-guide.md": "e4f8bee57f54e1148648ac7618310402eaf9c70a6d4151275b7c3597806345f8"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] R10 `scripts/new-wiki.py:792-796` (`_overwrite_local`): the `.bak` copy and then the gold write have no `try`; an OSError (an editor holding the file open, common on Windows) is a traceback, and a failure after the `.bak` copy leaves `.bak` behind so the retry refuses at `if bak.exists():` (line 786). Fix: wrap both copies, return 2 through `_err`, remove `bak` if the gold write fails after it was made; `seed_toolset` routes its writes through `_guarded`.",
+      "file": "scripts/new-wiki.py",
+      "line": 792,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "8d6d448558117eb70b3069d711351369a9c320c4584add0f440f3d86c78a7e14",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "8d6d448558117eb70b3069d711351369a9c320c4584add0f440f3d86c78a7e14"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] S2 `scripts/_install_tooling.py:232` vs `:242`: the \"equal ignoring CRLF\" rule is decided two ways in `toolset_status` (`dst.read_bytes().replace(b\"\\r\\n\", b\"\\n\") != ...` and `mine == _text_fingerprint(src)`). Fix: one helper used at both.",
+      "file": "scripts/_install_tooling.py",
+      "line": 232,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "f71048a73c611f97b353da62621f70c4ef1387a964148cdef431ce752fa0997f",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f71048a73c611f97b353da62621f70c4ef1387a964148cdef431ce752fa0997f"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] S2 `scripts/new-wiki.py:829,846` and `scripts/_install_tooling.py:1344,1462`: the \"edited, kept\" and PROBLEM lines are rendered in four places, and the PROBLEM label differs (`PROBLEM  {problem}` at new-wiki.py:831, `PROBLEM: {problem}` at _install_tooling.py:1346,1464). Fix: one formatter used by all four.",
+      "file": "scripts/new-wiki.py",
+      "line": 829,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "896fe26a3d1653752a589059c7e35887f6cfe69c6775d8faacb7fdd79d3bc252",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "896fe26a3d1653752a589059c7e35887f6cfe69c6775d8faacb7fdd79d3bc252"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] PY2 `scripts/new-wiki.py:829` reads `status[\"kept\"]` while `scripts/_install_tooling.py:1343` reads `(ts or {}).get(\"kept\") or []`; `toolset_status` is `-> dict`. Fix: a TypedDict for the status shape, one access style.",
+      "file": "scripts/new-wiki.py",
+      "line": 829,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "896fe26a3d1653752a589059c7e35887f6cfe69c6775d8faacb7fdd79d3bc252",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "896fe26a3d1653752a589059c7e35887f6cfe69c6775d8faacb7fdd79d3bc252"
+        }
+      ]
+    },
+    "standards-5": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] C2 three docstrings beside changed code no longer describe it: `_install_tooling.py:223-224` (toolset_status omits seed/kept/problems), `:293-294` (`failed` is \"every file operation that raised OSError\" but `:318-319` appends a non-OSError entry), `new-wiki.py:803-804` (phase_docs docstring omits the four seeded files). Fix: update each.",
+      "file": "_install_tooling.py",
+      "line": 223,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "fa13baca4703b4f129f92cb345d8c7cb233ac872cd37e86c796430ba6b5c61a1",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "fa13baca4703b4f129f92cb345d8c7cb233ac872cd37e86c796430ba6b5c61a1"
+        }
+      ]
+    },
+    "standards-6": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] R3 `_install_tooling.py:244-245`: replacing an older shipped copy goes into the `seed` bucket, which the summary (`:1460`) prints as \"seeded\". Fix: a separate bucket or a name covering create and replace.",
+      "file": "_install_tooling.py",
+      "line": 244,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "462e98cf589b4868184b3c0568d803bbb6776a928bae5efeaf3f09aec8f86ed3",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "462e98cf589b4868184b3c0568d803bbb6776a928bae5efeaf3f09aec8f86ed3"
+        }
+      ]
+    },
+    "standards-7": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] PY3 `_install_tooling.py:194`: `def _shipped_versions(pkg: Path) -> tuple:` returns `(versions, problem)` and callers branch on `problem`. Fix: annotate `tuple[dict[str, list[str]], str | None]`.",
+      "file": "_install_tooling.py",
+      "line": 194,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "ece143d812fe458aaefb600b8370cd7603ca10f0546a4964a89bee812b8c09aa",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "ece143d812fe458aaefb600b8370cd7603ca10f0546a4964a89bee812b8c09aa"
+        }
+      ]
+    },
+    "standards-8": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] S2 `new-wiki.py:784` rebuilds `TOOLSET_LOCAL_DIR` (`toolset_location()[0] / \"wiki\" / \"best-practices\" / \"local\" / name`), and the four names are typed out again in the help text at `new-wiki.py:1525`. Fix: take `dst` from the `toolset_seeded_files` key and build the help text from `SEEDED_FILE_NAMES`.",
+      "file": "new-wiki.py",
+      "line": 784,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "935ccf64984f9219a5a8ac16784aa076ff04ea95a09e1968d9172cf507779fb4",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "935ccf64984f9219a5a8ac16784aa076ff04ea95a09e1968d9172cf507779fb4"
+        }
+      ]
+    },
+    "standards-9": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] R9 `_install_tooling.py:204`: `f\"{where}: is not valid JSON\"` drops the parser's position; `scripts/wiki-promote.py:378` includes it. Fix: append `({e})`.",
+      "file": "_install_tooling.py",
+      "line": 204,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "8f710e7f7db0a1347c8af5790937a13f0a260609881871f94964feb60fff753e",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "8f710e7f7db0a1347c8af5790937a13f0a260609881871f94964feb60fff753e"
+        }
+      ]
+    },
+    "standards-10": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] C1 `_install_tooling.py:154`: `# \u2026 and then respects (task #280)`, a task number in a comment (the prescan does not cover task numbers). Fix: drop it if the repo does not want that habit.",
+      "file": "_install_tooling.py",
+      "line": 154,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "af406bdfa438cf9fe43b7b739b01133dc3b2306cfc2d34ca0444ecee815875d6",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "af406bdfa438cf9fe43b7b739b01133dc3b2306cfc2d34ca0444ecee815875d6"
+        }
+      ]
+    },
+    "standards-11": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] S2 and R14 in tests: `tests/scripts/test_seeded_gold_files.py:224-233` repeats the temp toolset setup of `test_seeded_local_files.py:42-51`, and both set `os.environ[\"WIKI_GLOBAL_CONFIG\"]` (`test_seeded_local_files.py:50`, `test_seeded_gold_files.py:232`) without restoring it. Fix: import `_toolset_in`; restore the variable in a `finally`.",
+      "file": "tests/scripts/test_seeded_gold_files.py",
+      "line": 224,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "022bec01dd5695fae65dab26779667054d203a3d684a2ef563cc0f6e51a48002",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "022bec01dd5695fae65dab26779667054d203a3d684a2ef563cc0f6e51a48002"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `INSTALL-INVENTORY.md:140`: the template row still says a refresh never adds a file to the toolset's `local/`, which the change now does. Intent: requirements.md Fact 22, \"Each needs a line for the new files\"; plan.md step 6, \"Docs say what the install now puts in `local/`\". Implemented: line 140 reads \"Every other file in a `local/` folder is the user's and is never added, changed or removed by a refresh\" (confirmed by my own Grep of the file); `seed_toolset` adds the four files (`scripts/_install_tooling.py:308-312`). Affected: readers of the inventory; the claim is false for the toolset's `local/`. Fix: append \"(the toolset's `local/` also gets the four review-page files, created when missing; see section G)\".",
+      "file": "INSTALL-INVENTORY.md",
+      "line": 140,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "bad738fb93d79db91e2cbbe0446d0764e83d8aeeb7bf04c89512d34d006a409f",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "bad738fb93d79db91e2cbbe0446d0764e83d8aeeb7bf04c89512d34d006a409f"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `wiki-seed/commands.md`: plan step 6's done criterion is unmet, `--overwrite-local` is not documented there. Intent: plan.md step 6, \"`--overwrite-local` in `commands.md`\". Implemented: my Grep of commands.md for `overwrite-local|--phase docs` returns no match; the flag appears only in `install.md:112,114` and `user-guide.md:209,211`. Affected: a user looking in the command reference will not find the flag (the implementer reported choosing install.md instead of the plan's file). Fix: add the flag beside the docs refresh in commands.md, or amend the plan's step 6 with the reason.",
+      "file": "wiki-seed/commands.md",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "4c37994cf7a7be4b2441393d9eb134ca16553501e6a0b730209a4858aa7ff6d2",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "4c37994cf7a7be4b2441393d9eb134ca16553501e6a0b730209a4858aa7ff6d2"
+        }
+      ]
+    },
+    "spec-3": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/new-wiki.py:834-838`: `--check` with a broken list ends on \"is current\". Intent: plan.md:45-46, \"`--check` exits 1 while it is non-empty\". Implemented: with state `current` and `problems` non-empty, the last line is `_warn(... is {state} -- nothing written (--check); run the same command without --check to refresh it)`; a refresh also exits 1 for the list (`_install_tooling.py:318-319`), so that advice does not fix it. Affected: the operator reads \"is current\" beside a PROBLEM line. Fix: when `problems` is non-empty say \"has a problem (see above)\" and drop the refresh advice.",
+      "file": "scripts/new-wiki.py",
+      "line": 834,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "6cabf59b0cd0f08ab61cf4c0b7c275e5f3de2e62289221aa3151a3c23a1b2232",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "6cabf59b0cd0f08ab61cf4c0b7c275e5f3de2e62289221aa3151a3c23a1b2232"
+        }
+      ]
+    },
+    "spec-4": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_install_tooling.py:300-301` and `new-wiki.py:840-858`: `--phase docs --dry-run` is silent about a broken list and exits 0. Intent: plan.md:44-45, \"reported loudly: `toolset_status` gains a `problems` list naming it (printed by `--check`, `--mode status` and the summary\"; the plan names a real refresh for `failed`, not a dry run, so this is a judgement. Implemented: `seed_toolset` returns at `if dry_run: return status` (line 301) before problems reach `failed` (lines 318-319); the non-check path of `phase_docs` prints no PROBLEM line. Affected: a dry run shows nothing wrong with the package. Fix: print `status[\"problems\"]` in the non-check path of `phase_docs`, dry run included.",
+      "file": "scripts/_install_tooling.py",
+      "line": 300,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "f71048a73c611f97b353da62621f70c4ef1387a964148cdef431ce752fa0997f",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f71048a73c611f97b353da62621f70c4ef1387a964148cdef431ce752fa0997f"
+        }
+      ]
+    },
+    "spec-5": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/new-wiki.py:794-796`: `_overwrite_local` does not catch I/O errors (agrees with Standards R10). Intent: plan.md:151-153 names no I/O failure for step 4; the invariant at plan.md:109-110 covers a refresh only, so this is a plan gap the implementer reported. Implemented: `shutil.copyfile(dst, bak)` and `shutil.copyfile(seeded[name], dst)` are unguarded; an OSError is a traceback and can leave a partial `.bak` or a truncated edited file. Affected: the next run refuses on the existing `.bak`. Fix: catch OSError, print `FAILED <path>: <reason>`, exit 1; write the gold to a temp file and replace.",
+      "file": "scripts/new-wiki.py",
+      "line": 794,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "8d6d448558117eb70b3069d711351369a9c320c4584add0f440f3d86c78a7e14",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "8d6d448558117eb70b3069d711351369a9c320c4584add0f440f3d86c78a7e14"
+        }
+      ]
+    },
+    "spec-6": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/_install_tooling.py:200-203`: a deeply nested `shipped-versions.json` raises out of `toolset_status` instead of being reported as a problem. Intent: CHANGELOG.md:16 and INSTALL-INVENTORY.md:76 both say \"deep nesting ... reads as a broken list (reported in `problems`, nothing overwritten)\"; plan.md:43-44 \"reported loudly\". Implemented: `_shipped_versions` catches only `OSError` and `ValueError`; `json.loads` on deep nesting raises `RecursionError`, not a `ValueError` (reasoned from Python's json behaviour, not run). The doubt log (cycle 1, claim 3) called this \"noise\" and the docs then asserted the opposite. Affected: a refresh or `--check` crashes instead of naming the list; hand-made input only. Fix: catch `RecursionError` with `ValueError`, or drop the deep-nesting claim from both docs.",
+      "file": "scripts/_install_tooling.py",
+      "line": 200,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "4dc3d63f758571946c580b553c219ae34a8278c8b944b25c8b53fc054c841510",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "4dc3d63f758571946c580b553c219ae34a8278c8b944b25c8b53fc054c841510"
+        }
+      ]
+    },
+    "spec-7": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `seed/best-practices-local/README.md:23-25`: the new section says the install creates four files \"here\", but this README is also copied into every project wiki. Intent: requirements.md Exclusions, no copy of these files in a project wiki's own `local/`. Implemented: \"The install also creates four files here when they are missing\" under a heading \"(the global toolset only)\"; `new-wiki.py:1000` copies the README into new wikis. Affected: project-wiki readers are told files will appear there; the heading partly mitigates. Fix: word it \"In the global toolset's copy of this folder, the install also creates ...\".",
+      "file": "seed/best-practices-local/README.md",
+      "line": 23,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "0453bc3b477591fe9ea5f4f7f666bd0fba258168e43b67aa82c6bb12c93369b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "0453bc3b477591fe9ea5f4f7f666bd0fba258168e43b67aa82c6bb12c93369b3"
+        }
+      ]
+    },
+    "spec-8": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] stale lines the plan's step 6 did not list: `INSTALL-INVENTORY.md:74` (\"lists what a refresh would add, replace or remove\") and `:191` (\"with the files to add, replace and remove\") omit `seed`, `kept`, `problems`; `wiki-seed/install.md:145` (\"Close or move the file it names\") is wrong when the failed file is the package's `shipped-versions.json`. Fix: add them to those sentences; for install.md:145 add \"or a broken `shipped-versions.json` in your bootstrap clone (the FAILED line names it)\".",
+      "file": "INSTALL-INVENTORY.md",
+      "line": 74,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "bad738fb93d79db91e2cbbe0446d0764e83d8aeeb7bf04c89512d34d006a409f",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "bad738fb93d79db91e2cbbe0446d0764e83d8aeeb7bf04c89512d34d006a409f"
+        }
+      ]
+    },
+    "spec-9": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `scripts/_install_tooling.py:1286`: `not_checked` counts only `toolset_files(pkg)`, not the seeded gold as plan.md:38-39 says; practically a no-op because `toolset_files` always includes the README and framework docs, so it is never zero for a real package.",
+      "file": "scripts/_install_tooling.py",
+      "line": 1286,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "f71048a73c611f97b353da62621f70c4ef1387a964148cdef431ce752fa0997f",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f71048a73c611f97b353da62621f70c4ef1387a964148cdef431ce752fa0997f"
+        }
+      ]
+    },
+    "spec-10": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `scripts/new-wiki.py:790`: the `--dry-run` line says \"would save ... as <file>.bak\" even when no local copy exists; the real run was fixed for that case, the dry run was not.",
+      "file": "scripts/new-wiki.py",
+      "line": 790,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "8d6d448558117eb70b3069d711351369a9c320c4584add0f440f3d86c78a7e14",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "8d6d448558117eb70b3069d711351369a9c320c4584add0f440f3d86c78a7e14"
+        }
+      ]
+    },
+    "spec-11": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `scripts/_wiki_config.py:524` (outside the diff): the comment \"only its README.md is the install's, every other file is the user's\" is false for the four seeded files. Fix: update the comment.",
+      "file": "scripts/_wiki_config.py",
+      "line": 524,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "742a17f07051bdeb3b42d568a5876cc3665d1e87349b43f9e1798738d0d9343c",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "742a17f07051bdeb3b42d568a5876cc3665d1e87349b43f9e1798738d0d9343c"
+        }
+      ]
+    }
+  }
+}
