@@ -101,3 +101,15 @@ answers. The orchestrator replaced one round-labelled test comment (prescan hit)
 - Mark, terminal: "yes remove it", answering "add handling to `--overwrite-local` so a locked file is named, it
   exits 1 and the half-made `.bak` is removed (recommended), or leave it out of #280?" Read as yes, add the handling
   (told him so). Goes in fix round 3, after a wrap-up at his request ("should we /wrap-up when the next chance arises").
+
+## Review round 3 — 2026-12-20
+
+Focused round, report `review-report-round-3.md`, readonly-guard PASS. Every round-2 fix and standards-1/spec-5
+confirmed at their sites. 3 new blocking items, all in `_overwrite_local` (scripts/new-wiki.py), the area that
+keeps drawing findings: standards-18 / spec-15 (no prior copy: a failed gold write can leave a truncated file yet says
+"nothing was written"), standards-19 (a failed `.bak` cleanup is swallowed; the leftover blocks the retry), spec-16 /
+the T1 suggestion (both untested). spec-2 went stale (commands.md moved in fix round 2); re-checked, commands.md:73
+still documents the flag; verdict re-set addressed. Fix rounds used: 3 of 3, so this is the Retry-ceiling
+exhaustion checkpoint, put to Mark as a design question: redesign the write as gold → temp file → os.replace (dst
+never truncated, the put-back branch goes away) and name a leftover `.bak`, versus patch the two branches, versus
+leave them as known gaps.
