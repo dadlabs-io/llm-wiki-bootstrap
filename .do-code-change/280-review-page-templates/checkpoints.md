@@ -45,3 +45,12 @@ to a fresh dispatch. Plan corrections from its report (plan errors, applied in p
 recorded for review: the frozen-test updates move to step 5 (when real gold lands); `not_checked` counting of seeded
 gold is proposed as no-op (the local README already counts) — review to judge. `uv run pytest tests/scripts` does not
 collect this repo's script-style tests (pre-existing); the per-file runner is the suite.
+
+## Implement — dispatch 2 hand-back (2026-12-19)
+
+Steps 2 (Expected), 3 and 4 built and frozen; 50/50 on test_seeded_local_files.py (re-run fresh by the orchestrator),
+whole suite 80 files, 0 non-zero (developer's run). Not built: step 2's broken-list Failures bullet (the `problems`
+key) — the step-1 tests' shared `_package` helper writes no `shipped-versions.json`, so adding the rule turns those
+five frozen tests red; fix: `_package` writes a valid list and the five are re-frozen (asked of Mark). Plan error
+fixed: `--check` exits 1 while `problems` is non-empty. Owed to the next dispatch: name reviews for steps 2-4,
+`print_summary` printing the `seed` count, then steps 5-6.

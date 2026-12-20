@@ -42,7 +42,7 @@ the user's copy as `<file>.bak` first.
   in the seeded list), and nothing is written on the user's machine besides the seeded files themselves. A missing or
   unreadable list, or one of the wrong shape (not an object of file name → list of 64-hex strings), is a broken
   checkout when the package ships seeded gold (a package with no seeded gold needs no list), reported loudly: `toolset_status` gains a `problems` list naming it (printed by
-  `--check`, `--mode status` and the summary); every present seeded file that differs from the gold counts as kept
+  `--check`, `--mode status` and the summary; `--check` exits 1 while it is non-empty, as for `stale`); every present seeded file that differs from the gold counts as kept
   (nothing is overwritten on a guess); a real refresh also puts it in `failed`, so it exits 1 until the list is fixed.
 - A fingerprint is a new `_text_fingerprint(path)`: sha256 of the bytes with CRLF replaced by LF, as `toolset_status`
   already compares (git converts line endings on checkout; the repo has no `.gitattributes`). `_sha256` hashes raw

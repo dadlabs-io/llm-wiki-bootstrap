@@ -15,6 +15,7 @@ install stays in new-wiki.py (_phase_tooling_cursor) but reuses these manifests.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -179,6 +180,23 @@ def toolset_seeded_files(pkg: Path) -> dict:
     return {TOOLSET_LOCAL_DIR / name: gold / name for name in SEEDED_FILE_NAMES if (gold / name).is_file()}
 
 
+def _text_fingerprint(path: Path) -> str:
+    """sha256 of the file's bytes with CRLF replaced by LF: git converts line endings on checkout in either repo,
+    so the same text must give one value on either (the raw-bytes ``_sha256`` cannot)."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _shipped_versions(pkg: Path) -> dict:
+    """{file name: [fingerprints of every version shipped]} from seed/best-practices-local/shipped-versions.json;
+    {} when the list is missing or unreadable, so nothing matches and every differing copy is kept."""
+    try:
+        data = json.loads((Path(pkg) / "seed" / "best-practices-local" / "shipped-versions.json")
+                          .read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {k: v for k, v in data.items() if isinstance(v, list)} if isinstance(data, dict) else {}
+
+
 def undocumented_artifacts(pkg: Path) -> list:
     """Every shipped skill or agent with no wiki-seed page: it would be installed undocumented."""
     out = []
@@ -202,7 +220,19 @@ def toolset_status(pkg: Path, root: Path) -> dict:
             add.append(rel.as_posix())
         elif dst.read_bytes().replace(b"\r\n", b"\n") != src.read_bytes().replace(b"\r\n", b"\n"):
             replace.append(rel.as_posix())  # line endings ignored: git converts them on checkout in either repo
-    seed = [rel.as_posix() for rel in toolset_seeded_files(pkg) if not (root / rel).is_file()]
+    seed, kept = [], []
+    shipped = _shipped_versions(pkg)
+    for rel, src in toolset_seeded_files(pkg).items():
+        if not (root / rel).is_file():
+            seed.append(rel.as_posix())
+            continue
+        mine = _text_fingerprint(root / rel)
+        if mine == _text_fingerprint(src):
+            continue
+        if mine in shipped.get(rel.name, []):
+            seed.append(rel.as_posix())  # an older version we shipped, untouched: the gold replaces it
+        else:
+            kept.append(rel.as_posix())  # the user's own version: never written, only named
     remove = []
     for sub in ("", "skills", "agents"):  # "": the pack's own top-level pages (task #180, 2026-10-22)
         folder = root / TOOLSET_PACK / sub
@@ -215,7 +245,7 @@ def toolset_status(pkg: Path, root: Path) -> dict:
     if not files:  # nothing to compare against is not "current" (task #133)
         state = "not-checked"
     return {"root": root.as_posix(), "state": state, "add": add, "replace": replace, "remove": remove,
-            "seed": seed}
+            "seed": seed, "kept": kept}
 
 
 def _register_toolset(reg_path: Path, root: Path, dry_run: bool) -> str:
@@ -1296,6 +1326,8 @@ def format_tooling_status(status: dict) -> str:
     if ts and ts["state"] != "current":
         lines.append(f"  global toolset docs: {ts['state']} at {ts['root']} ({len(ts['add'])} to add, "
                      f"{len(ts['replace'])} to replace, {len(ts['remove'])} to remove)")
+    for rel in (ts or {}).get("kept") or []:  # the user's edit is named whatever the state
+        lines.append(f"  edited, kept: {Path(rel).name}")
     if status.get("not_checked"):
         lines.append(f"  NOT checked: the package at {status['bootstrap']} has no {', '.join(status['not_checked'])}")
     if status.get("runs") not in (None, "ok"):
@@ -1410,6 +1442,8 @@ def print_summary(summary: dict):
         verb_t = "would write" if dry else "wrote"
         print(f"  global toolset:   {verb_t} {len(ts['add'])} new, {len(ts['replace'])} changed, removed "
               f"{len(ts['remove'])}; registry: {ts['registered']}  → {ts['root']}")
+        for rel in ts.get("kept") or []:
+            print(f"  edited, kept: {Path(rel).name}")
         if ts.get("failed"):
             print(f"  global toolset:   INCOMPLETE, {len(ts['failed'])} file operation(s) failed:")
             for entry in ts["failed"]:

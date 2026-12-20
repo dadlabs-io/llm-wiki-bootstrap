@@ -11,6 +11,9 @@ test names as arguments only those tests run.
 """
 from __future__ import annotations
 
+import contextlib
+import hashlib
+import io
 import json
 import os
 import subprocess
@@ -154,10 +157,270 @@ def test_dry_run_lists_the_four_files_writing_nothing():
               _snapshot(Path(t)) == before)
 
 
+def _fp(text: str) -> str:
+    """The fingerprint of a text as the package's list records it, worked out here and not by the code under test."""
+    return hashlib.sha256(text.replace("\r\n", "\n").encode("utf-8")).hexdigest()
+
+
+def _package_with_versions(tmp: Path) -> Path:
+    """_package plus the list of shipped fingerprints: for each seeded file, the one version it has."""
+    pkg = _package(tmp)
+    versions = {n: [_fp(_gold(pkg, n).read_text(encoding="utf-8"))] for n in SEEDED}
+    (pkg / "seed" / "best-practices-local" / "shipped-versions.json").write_text(json.dumps(versions), encoding="utf-8")
+    return pkg
+
+
+def _move_gold(pkg: Path, name: str, text: str) -> None:
+    """A new version of one gold file, its fingerprint appended to the list as the repo's own rule requires."""
+    _gold(pkg, name).write_text(text, encoding="utf-8")
+    listing = pkg / "seed" / "best-practices-local" / "shipped-versions.json"
+    versions = json.loads(listing.read_text(encoding="utf-8"))
+    versions[name].append(_fp(text))
+    listing.write_text(json.dumps(versions), encoding="utf-8")
+
+
+KEPT_REL = f"{LOCAL_DIR}/colours.md"
+
+
+def test_an_edited_file_is_kept_untouched():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        it.seed_toolset(pkg)
+        mine = root / LOCAL_DIR / "colours.md"
+        mine.write_text("my own navy\n", encoding="utf-8")
+        st = it.seed_toolset(pkg)
+        check("the edited file is as the user left it", mine.read_text(encoding="utf-8") == "my own navy\n")
+        check("it is in kept, alone", st.get("kept") == [KEPT_REL], st.get("kept"))
+        check("seed is empty and the state is current", st["seed"] == [] and st["state"] == "current", st)
+        again = it.toolset_status(pkg, root)
+        check("the status read again says the same", again.get("kept") == [KEPT_REL] and again["state"] == "current", again)
+
+
+def test_a_user_file_in_local_is_in_no_list():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        it.seed_toolset(pkg)
+        notes = root / LOCAL_DIR / "my-notes.md"
+        notes.write_text("my notes\n", encoding="utf-8")
+        st = it.seed_toolset(pkg)
+        check("the user's file is untouched", notes.read_text(encoding="utf-8") == "my notes\n")
+        lists = [st.get(k) for k in ("add", "replace", "remove", "seed", "kept")]
+        check("every list exists and none names the user's file",
+              all(isinstance(x, list) for x in lists) and not any("my-notes.md" in str(x) for x in lists), lists)
+
+
+def test_a_copy_equal_to_a_caught_up_gold_is_in_no_list():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        it.seed_toolset(pkg)
+        mine = root / LOCAL_DIR / "colours.md"
+        mine.write_text("a tweak we rolled into the gold\n", encoding="utf-8")
+        _move_gold(pkg, "colours.md", "a tweak we rolled into the gold\n")
+        before = _snapshot(Path(t))
+        st = it.seed_toolset(pkg)
+        check("in no list: seed and kept are both empty", st["seed"] == [] and st.get("kept") == [], st)
+        check("nothing is written", _snapshot(Path(t)) == before)
+
+
+def test_print_summary_prints_edited_kept():
+    summary = {"scripts_copied": 0, "helpers_copied": 0, "skills_installed": 0, "scripts_dest": "s",
+               "skills_dest": "k", "scripts_dest_value": "s",
+               "toolset": {"add": [], "replace": [], "remove": [], "seed": [], "kept": [KEPT_REL],
+                           "registered": "already", "root": "r", "failed": []}}
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        it.print_summary(summary)
+    check("the install summary names the edited file", "edited, kept: colours.md" in out.getvalue(), out.getvalue()[-500:])
+
+
+def test_format_tooling_status_prints_edited_kept_when_current():
+    status = {"state": "installed", "skills_expected": 1, "missing_skills": [], "scripts_expected": 1,
+              "missing_scripts": [], "agents_expected": 1, "missing_agents": [], "skills_dest": "k",
+              "stale_skills": [], "stale_scripts": [], "stale_agents": [],
+              "toolset": {"state": "current", "root": "r", "add": [], "replace": [], "remove": [], "seed": [],
+                          "kept": [KEPT_REL]}}
+    text = it.format_tooling_status(status)
+    check("the status says `edited, kept: colours.md` although the toolset is current",
+          "edited, kept: colours.md" in text, text)
+
+
+def test_phase_docs_prints_edited_kept():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        it.seed_toolset(pkg)
+        (root / LOCAL_DIR / "colours.md").write_text("my own navy\n", encoding="utf-8")
+        checked = _docs_phase_from(pkg, "--check")
+        check("--check: exit 0 and the notice", checked.returncode == 0 and "edited, kept: colours.md" in checked.stdout,
+              (checked.returncode, checked.stdout[-400:]))
+        refreshed = _docs_phase_from(pkg)
+        check("a refresh: exit 0, the notice, and the count", refreshed.returncode == 0
+              and "edited, kept: colours.md" in refreshed.stdout and "1 kept" in refreshed.stderr,
+              (refreshed.returncode, refreshed.stdout[-300:], refreshed.stderr[-300:]))
+
+
+def test_text_fingerprint_ignores_the_line_ending():
+    with tempfile.TemporaryDirectory() as t:
+        crlf, lf = Path(t) / "a.md", Path(t) / "b.md"
+        crlf.write_bytes(b"one\r\ntwo\r\n")
+        lf.write_bytes(b"one\ntwo\n")
+        check("a file written with CRLF and with LF has one fingerprint, the one worked out here",
+              it._text_fingerprint(crlf) == it._text_fingerprint(lf) == _fp("one\ntwo\n"))
+
+
+PAGE_REL = f"{LOCAL_DIR}/review-page.html"
+
+
+def test_an_untouched_copy_follows_a_newer_gold():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        it.seed_toolset(pkg)
+        _move_gold(pkg, "review-page.html", "gold review-page.html, second version\n")
+        before = it.toolset_status(pkg, root)
+        check("the untouched copy is listed in seed, and the toolset is stale",
+              before["seed"] == [PAGE_REL] and before["state"] == "stale", before)
+        st = it.seed_toolset(pkg)
+        check("the refresh replaced it with the new gold",
+              (root / PAGE_REL).read_text(encoding="utf-8") == "gold review-page.html, second version\n")
+        check("it is not named as kept", st.get("kept") == [], st.get("kept"))
+        after = it.toolset_status(pkg, root)
+        check("the status afterwards is current, with nothing to seed", after["state"] == "current" and after["seed"] == [], after)
+
+
+def test_an_edited_copy_is_kept_when_the_gold_moves():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        it.seed_toolset(pkg)
+        (root / PAGE_REL).write_text("my own layout\n", encoding="utf-8")
+        _move_gold(pkg, "review-page.html", "gold review-page.html, second version\n")
+        st = it.seed_toolset(pkg)
+        check("the edited copy is as the user left it", (root / PAGE_REL).read_text(encoding="utf-8") == "my own layout\n")
+        check("it is listed in kept, and seed is empty", st.get("kept") == [PAGE_REL] and st["seed"] == [], st)
+        check("the status afterwards is current", it.toolset_status(pkg, root)["state"] == "current")
+
+
+EDIT = "my own navy\n"
+
+
+def _stale_toolset_with_an_edit(t: str):
+    """A seeded toolset whose colours.md the user edited, and which is otherwise stale (one seeded file gone, its README
+    changed): a command that touched anything but the named file would show in a snapshot."""
+    root = _toolset_in(Path(t))
+    pkg = _package_with_versions(Path(t))
+    it.seed_toolset(pkg)
+    (root / LOCAL_DIR / "colours.md").write_text(EDIT, encoding="utf-8")
+    (root / LOCAL_DIR / "overnight-review.md").unlink()
+    (root / LOCAL_DIR / "README.md").write_text("an old readme\n", encoding="utf-8")
+    return root, pkg
+
+
+def _new_wiki(*args: str) -> subprocess.CompletedProcess:
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    return subprocess.run([sys.executable, str(ROOT / "scripts" / "new-wiki.py"), *args], capture_output=True,
+                          text=True, encoding="utf-8", env=env)
+
+
+def test_overwrite_local_replaces_the_edit_with_the_gold_keeping_a_bak():
+    with tempfile.TemporaryDirectory() as t:
+        root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        p = _docs_phase_from(pkg, "--overwrite-local", "colours.md")
+        want = dict(before)
+        base = root.relative_to(Path(t)).as_posix() + "/" + LOCAL_DIR
+        want[f"{base}/colours.md"] = _gold(pkg, "colours.md").read_bytes()
+        want[f"{base}/colours.md.bak"] = before[f"{base}/colours.md"]  # the user's bytes, as they were on disk
+        check("exit 0", p.returncode == 0, (p.returncode, p.stdout[-300:], p.stderr[-300:]))
+        check("the gold is written, the edit saved as colours.md.bak, and no other file changed or appeared",
+              _snapshot(Path(t)) == want, sorted(set(_snapshot(Path(t))) ^ set(want)))
+
+
+def test_overwrite_local_of_a_missing_copy_claims_no_saved_copy():
+    with tempfile.TemporaryDirectory() as t:
+        root, pkg = _stale_toolset_with_an_edit(t)
+        (root / LOCAL_DIR / "colours.md").unlink()
+        p = _docs_phase_from(pkg, "--overwrite-local", "colours.md")
+        said = p.stdout + p.stderr
+        check("exit 0, the gold written, no .bak made", p.returncode == 0 and (root / LOCAL_DIR / "colours.md").is_file()
+              and not (root / LOCAL_DIR / "colours.md.bak").exists(), (p.returncode, said[-300:]))
+        check("the message does not say a copy was saved", "saved" not in said, said[-300:])
+
+
+def test_overwrite_local_refuses_a_name_outside_the_seeded_list():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        for name in ("README.md", "../x", ""):
+            p = _docs_phase_from(pkg, "--overwrite-local", name)
+            said = p.stdout + p.stderr
+            check(f"{name!r}: exit 2 naming the four valid names",
+                  p.returncode == 2 and all(n in said for n in SEEDED), (p.returncode, said[-300:]))
+        check("nothing was written or renamed", _snapshot(Path(t)) == before)
+
+
+def test_overwrite_local_refuses_when_the_bak_exists():
+    with tempfile.TemporaryDirectory() as t:
+        root, pkg = _stale_toolset_with_an_edit(t)
+        (root / LOCAL_DIR / "colours.md.bak").write_text("an earlier saved copy\n", encoding="utf-8")
+        before = _snapshot(Path(t))
+        p = _docs_phase_from(pkg, "--overwrite-local", "colours.md")
+        said = p.stdout + p.stderr
+        check("exit 2 naming colours.md.bak", p.returncode == 2 and "colours.md.bak" in said, (p.returncode, said[-300:]))
+        check("nothing was written or renamed, so the earlier copy is kept", _snapshot(Path(t)) == before)
+
+
+def test_overwrite_local_dry_run_changes_nothing():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        p = _docs_phase_from(pkg, "--overwrite-local", "colours.md", "--dry-run")
+        check("exit 0 and a line saying what it would do", p.returncode == 0 and "would" in p.stdout and "colours.md" in p.stdout,
+              (p.returncode, p.stdout[-300:], p.stderr[-300:]))
+        check("nothing was written or renamed", _snapshot(Path(t)) == before)
+
+
+def test_overwrite_local_with_check_is_refused():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        p = _docs_phase_from(pkg, "--overwrite-local", "colours.md", "--check")
+        said = p.stdout + p.stderr
+        check("exit 2 from a refusal of its own, not from an unknown option",
+              p.returncode == 2 and "--overwrite-local" in said and "unrecognized" not in said, (p.returncode, said[-300:]))
+        check("nothing was written or renamed", _snapshot(Path(t)) == before)
+
+
+def test_overwrite_local_outside_phase_docs_is_refused():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        for label, extra in (("--mode status", ["--mode", "status"]), ("no phase or mode", [])):
+            p = _new_wiki(*extra, "--bootstrap-source", str(pkg), "--overwrite-local", "colours.md")
+            said = p.stdout + p.stderr
+            check(f"{label}: exit 2 from a refusal of its own, not from an unknown option",
+                  p.returncode == 2 and "--overwrite-local" in said and "unrecognized" not in said,
+                  (p.returncode, said[-300:]))
+        check("nothing was written or renamed", _snapshot(Path(t)) == before)
+
+
 TESTS = (test_seed_writes_the_four_files_from_the_gold, test_status_lists_the_four_missing_files_as_seed,
          test_phase_docs_check_lists_the_four_missing_files,
          test_one_failed_copy_is_listed_failed_the_other_three_are_written,
-         test_dry_run_lists_the_four_files_writing_nothing)
+         test_dry_run_lists_the_four_files_writing_nothing,
+         test_an_edited_file_is_kept_untouched, test_a_user_file_in_local_is_in_no_list,
+         test_a_copy_equal_to_a_caught_up_gold_is_in_no_list, test_print_summary_prints_edited_kept,
+         test_format_tooling_status_prints_edited_kept_when_current, test_phase_docs_prints_edited_kept,
+         test_text_fingerprint_ignores_the_line_ending, test_an_untouched_copy_follows_a_newer_gold,
+         test_an_edited_copy_is_kept_when_the_gold_moves,
+         test_overwrite_local_replaces_the_edit_with_the_gold_keeping_a_bak,
+         test_overwrite_local_refuses_a_name_outside_the_seeded_list,
+         test_overwrite_local_of_a_missing_copy_claims_no_saved_copy,
+         test_overwrite_local_refuses_when_the_bak_exists, test_overwrite_local_dry_run_changes_nothing,
+         test_overwrite_local_with_check_is_refused, test_overwrite_local_outside_phase_docs_is_refused)
 
 
 def _run(fn):

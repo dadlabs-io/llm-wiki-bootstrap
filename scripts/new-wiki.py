@@ -45,7 +45,7 @@ from _install_tooling import (  # noqa: E402
     global_tooling_status, format_tooling_status, is_bootstrap_source,
     InstallIncomplete, report_incomplete, uninstall_tooling,
     build_tooling_env, find_uv,
-    seed_toolset, toolset_status, undocumented_artifacts, load_install_skill_fn,
+    seed_toolset, toolset_status, toolset_seeded_files, undocumented_artifacts, load_install_skill_fn,
     git_hooks_status, install_git_hooks, remove_git_hooks,
 )
 from _wiki_config import toolset_location  # noqa: E402
@@ -772,6 +772,32 @@ def _drive_oauth_walkthrough(scripts_dir: Path):
 #     └── wiki/                     (project's research/dev wiki — was vault)
 #   <target>/CLAUDE.md, README.md, .gitignore (rendered from templates)
 
+def _overwrite_local(args, bootstrap) -> int:
+    """--overwrite-local <name>: take the gold copy of one seeded file over the user's edited one, saving the edit as
+    <name>.bak first. Acts on that one file alone (it returns before seed_toolset, so nothing else in the toolset
+    changes). Exit 2 for a name outside the seeded list or when <name>.bak exists."""
+    seeded = {rel.name: src for rel, src in toolset_seeded_files(bootstrap).items()}
+    name = args.overwrite_local
+    if name not in seeded:
+        _err(f"--overwrite-local takes the name of one seeded file ({', '.join(seeded)}), not a path; got {name!r}")
+        return 2
+    dst = toolset_location()[0] / "wiki" / "best-practices" / "local" / name
+    bak = dst.with_name(name + ".bak")
+    if bak.exists():
+        _err(f"--overwrite-local: {bak.as_posix()} already exists; move it aside first, so an earlier saved copy is never lost")
+        return 2
+    if args.dry_run:
+        print(f"  would save {dst.as_posix()} as {bak.name} and write the gold {name}")
+        return 0
+    had_copy = dst.is_file()
+    if had_copy:
+        shutil.copyfile(dst, bak)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(seeded[name], dst)
+    _ok(f"--overwrite-local: wrote the gold {name}" + (f"; your copy is saved as {bak.as_posix()}" if had_copy else ""))
+    return 0
+
+
 def phase_docs(args):
     """--phase docs: refresh ONLY the global toolset's docs (task #25, 2026-10-04) -- the llm-wiki pack's
     usage pages (how-to/llm-wiki/), the how-to root marker, the six framework-contract docs
@@ -787,6 +813,8 @@ def phase_docs(args):
     if not bootstrap:
         _err("could not find bootstrap source. Pass --bootstrap-source <path> or run Phase A first.")
         return 1
+    if args.overwrite_local is not None:
+        return _overwrite_local(args, bootstrap)
     undocumented = undocumented_artifacts(bootstrap)
     if undocumented:
         _warn("shipped without a usage page (add <artifact>/wiki-seed/<name>.md -- every skill and "
@@ -797,6 +825,8 @@ def phase_docs(args):
         for key in ("add", "replace", "remove", "seed"):
             for rel in status[key]:
                 print(f"  {key.upper():<8} {rel}")
+        for rel in status["kept"]:
+            print(f"  edited, kept: {Path(rel).name}")
         if not registered:
             print(f"  not registered: a refresh would create and register {root.as_posix()}")
         if status["state"] == "current" and registered:
@@ -810,12 +840,14 @@ def phase_docs(args):
     for key, label in (("add", "added"), ("replace", "replaced"), ("remove", "removed"), ("seed", "seeded")):
         for rel in status[key]:
             print(f"  {verb}{label}: {rel}")
+    for rel in status["kept"]:
+        print(f"  edited, kept: {Path(rel).name}")
     failed = status.get("failed") or []
     for entry in failed:
         print(f"FAILED {entry['path']}: {entry['reason']}")
     summary = (f"global toolset docs at {status['root']}: {len(status['add'])} {verb}added, "
                f"{len(status['replace'])} {verb}replaced, {len(status['remove'])} {verb}removed, "
-               f"{len(status['seed'])} {verb}seeded; "
+               f"{len(status['seed'])} {verb}seeded, {len(status['kept'])} kept; "
                f"registry: {status['registered']}")
     if failed:
         _warn(f"{summary}; {len(failed)} file operation(s) FAILED, so the refresh is incomplete")
@@ -1486,8 +1518,15 @@ def main():
     parser.add_argument("--check", action="store_true",
                         help="With --phase docs only: list what a refresh of the global toolset would add, "
                              "replace or remove, and write nothing. Exit 1 when anything would change.")
+    parser.add_argument("--overwrite-local", metavar="NAME", default=None,
+                        help="With --phase docs only: take the gold copy of one seeded file of the toolset's local/ "
+                             "folder (colours.md, review-page.html, ingest-review.md, overnight-review.md) over your "
+                             "edited one, saving yours as NAME.bak first. Touches no other file.")
     args = parser.parse_args()
 
+    if args.overwrite_local is not None and (args.phase != "docs" or args.check):
+        _err("--overwrite-local is only meaningful with --phase docs, and not with --check")
+        return 2
     if args.mode and args.phase:
         _err("pass exactly one of --mode or --phase, not both")
         return 1
