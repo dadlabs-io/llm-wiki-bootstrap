@@ -28,3 +28,23 @@ Baseline before any edit (`run_all.py`, every tests/scripts/test_*.py as a stand
 - Known gaps (not built, not in the plan): `--dry-run` with a broken list prints nothing about it and exits 0 (a dry run returns before `failed`); `--check` ends "is current -- nothing written" beside the PROBLEM line.
 
 - Search before new functions: `_text_fingerprint`, `_shipped_versions`, `_overwrite_local`, `toolset_seeded_files` checked with Grep for `_text_fingerprint|"kept"|problems`: found none that do this job.
+
+## Dispatch 4 — step 5 (gold files), step 6 (docs), hand mutation pass
+- Step 5 red: new file `tests/scripts/test_seeded_gold_files.py` (10 tests). v1's template.html was copied in as review-page.html first, so `test_the_layout_holds_no_literal_colour` failed because hex values were found (#ffffff, #0f1221, ...); the rest failed for missing files. Nine frozen with `--red-command` (step 5); `test_the_colour_scan_names_every_kind_of_literal` tests a helper in the test file itself, frozen green with a reason, bite shown by six mutants of the helper (all killed).
+- Step 5 green: no production code. `review-page.html` = v1 with 18 roles: the 13 `:root` variables plus `band-ink`, `band-ink2`, `band-mut`, `band-acc`, `prim-ink` for the colours v1 wrote outside `:root`; `colours.md` (two tables: light and dark, both themes); `ingest-review.md`, `overnight-review.md` (frontmatter `layout: review-page.html`, one build-rule line, a table of blanks, the `%DATA%` shape); `shipped-versions.json` made by `_text_fingerprint`. The sample rows are not copied (Medium URLs, commit hash, session details). Substituting the values back reproduces v1 byte for byte (one-off script, scratchpad).
+- Name review step 5: 3 over-claims, all strengthened and re-frozen (name-review.md).
+- Frozen tests of test_global_toolset.py: exactly three failed once the gold shipped (88/91); each now expects the four seeded names (new constant `SEEDED_NAMES`, nothing loosened), re-frozen in the project record `.do-code-change/test-freeze.json`. Both freeze files check PASS.
+- Step 6 docs: README of local/, _FRAMEWORK_MANAGED.md, global-toolset-README.md (tree and "How it is kept"), user-guide.md (tree, the toolset bullet, the contracts paragraph, new section "Building a review page"), install.md (`--overwrite-local`, the project-wiki line), INSTALL-INVENTORY.md (3 spots; the trade-offs), CHANGELOG.md. `--overwrite-local` went into install.md beside `--phase docs`, not commands.md (that page lists slash commands only and has no `--phase docs`).
+- Hand mutation pass: see below.
+
+## Hand mutation pass (dispatch 4)
+Script: `hand-mutation.py.txt` (scratch copy of the repo; 86 mutants on the lines of `git diff main...HEAD -- scripts/`: `_install_tooling.py` M0-M55, `new-wiki.py` M56-M85; M0 is the canary on an unchanged line). Files run in order: seeded_local_files, seeded_gold_files, global_toolset, refresh_prunes, not_checked, local_folder, install_incomplete, install_manifest, tooling_state_seam, search_mode, standalone (all green unmutated).
+- First run: `total 86, killed 78, survived 8`. Survivors and the test that now kills each (written after the pass, frozen green with the mutant named):
+  - M11 (`[0-9a-fA-F]`, uppercase accepted), M12 (`[0-9a-f]+`, any length), M20 (`match` for `fullmatch`): `test_an_entry_that_is_not_exactly_64_lowercase_hex_is_a_broken_list`
+  - M18 (the `isinstance(v, list)` check dropped; `""` and `{}` pass): `test_a_name_mapped_to_an_empty_string_or_object_is_a_broken_list`
+  - M44 (seed copy's `mkdir` guard replaced by `if True:`): `test_a_package_with_no_local_readme_still_seeds_a_fresh_toolset` (not equivalent: with the local README in the package the README copy had made the folder first)
+  - M68 (`--overwrite-local`'s `mkdir` dropped): `test_overwrite_local_writes_the_gold_into_a_toolset_with_no_local_folder`
+  - M71 (the "your copy is saved as" text dropped): `test_overwrite_local_says_where_it_saved_the_edit`
+  - M83 (`args.overwrite_local is not None` -> truthiness; an empty name slips past the refusal): `test_an_empty_overwrite_local_name_is_refused_with_check_or_without_phase_docs`
+- Rerun of the 8 on the scratch copy with the new tests: `total 8, killed 8, survived 0` (each killed by seeded_local_files). No equivalent mutant argued. The other 78 were all killed by seeded_local_files (the first file run).
+- `git status --short scripts` is empty: no mutant left in the repo (mutants only ever lived in the scratch copy).

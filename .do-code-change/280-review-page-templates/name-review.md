@@ -23,3 +23,11 @@
 ## Step 4 (dispatch 3; one foreground doubt-reviewer)
 - test_overwrite_local_refuses_a_name_outside_the_seeded_list, test_overwrite_local_refuses_when_the_bak_exists, test_overwrite_local_dry_run_changes_nothing, test_overwrite_local_with_check_is_refused, test_overwrite_local_outside_phase_docs_is_refused, test_overwrite_local_replaces_the_edit_with_the_gold_keeping_a_bak: OK (the two refusal tests' cause is pinned only by "flag named, not 'unrecognized'"; the names claim no cause)
 - test_overwrite_local_of_a_missing_copy_claims_no_saved_copy: OVER-CLAIMS (only the literal lowercase "saved" checked). Fixed: lower-cased output must hold none of "saved", "backup", "backed up", ".bak"; re-frozen (step 4).
+
+## Step 5 (dispatch 4; one foreground doubt-reviewer, names output read from a file; tests in tests/scripts/test_seeded_gold_files.py)
+- test_the_layout_placeholders_are_exactly_the_colour_roles, test_the_colours_page_gives_each_role_its_v1_value, test_each_page_template_names_a_layout_that_ships, test_the_three_markdown_files_have_loadable_frontmatter, test_every_gold_file_fingerprint_is_in_the_list, test_a_gold_change_without_its_fingerprint_prints_the_one_to_add, test_a_fresh_toolset_is_seeded_cleanly_from_the_shipped_gold: OK
+- test_the_layout_holds_no_literal_colour: OVER-CLAIMS (only the `<style>` block scanned). Fixed: added a check that the one `<style>` block is the page's only CSS (no `style=` attribute, no second block); re-frozen.
+- test_shipped_versions_lists_the_four_seeded_names_with_valid_fingerprints: OVER-CLAIMS ("valid" = format only). Fixed: added a check that each list ends with its gold file's current fingerprint; re-frozen.
+- test_the_colour_scan_names_every_kind_of_literal: OVER-CLAIMS (few functions and 2 keywords tried). Fixed: every colour function and every keyword in the list is tried; re-frozen green with its reason. 
+- Reviewer's side note, not a name finding: the last test sets `$WIKI_GLOBAL_CONFIG` and never restores it (same as the older seeded tests; the file ends there).
+- Strengthened tests not re-reviewed (assertions only added).

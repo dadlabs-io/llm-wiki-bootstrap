@@ -9,6 +9,14 @@
 
 ---
 
+## 2026-12-20
+
+### The toolset's `local/` gets the review-page template and colours page, kept once edited (task #280)
+- **Why**: the ingest review and overnight pages (Mark, 2026-12-16) need a layout and a colours page the user may tweak; the install could only ship toolset files it replaces on every refresh.
+- **What**: four gold files in `seed/best-practices-local/` (`colours.md`, `review-page.html` with a `%C:<role>%` placeholder for every colour, `ingest-review.md`, `overnight-review.md`) and `shipped-versions.json`, the fingerprint of every version shipped. A refresh creates a missing file, replaces a copy that matches an older shipped version, and keeps any other as `edited, kept: <file>` (status stays `current`). `new-wiki.py --phase docs --overwrite-local <file>` takes the gold over an edited copy, saving it as `<file>.bak`. A broken list is reported in `problems` and makes `--check` and a refresh exit 1. Code: `toolset_seeded_files`, `_text_fingerprint`, `_shipped_versions` in `_install_tooling.py`; `_overwrite_local` in `new-wiki.py`. Trade-offs: an uppercase-hex entry, a BOM or deep nesting in the list reads as broken; a list with no entry for a seeded name keeps that file's older copies.
+- **Tests**: `test_seeded_local_files.py`, `test_seeded_gold_files.py`; three `test_global_toolset.py` tests now expect the four seeded files among the failed operations when `local/` cannot be written (agreed with Mark at plan confirmation).
+- **Migration**: none to run now; prepared on `features/280-review-page-templates`, not merged, not installed.
+
 ## 2026-12-04
 
 ### Installed 2026-12-04: Release 1 (task #269)

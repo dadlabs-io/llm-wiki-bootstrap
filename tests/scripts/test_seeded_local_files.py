@@ -568,6 +568,79 @@ def test_print_summary_prints_the_seed_count():
     check("the toolset line says `2 seeded`", "2 seeded" in line, line)
 
 
+# Written after the hand mutation pass of step 5's dispatch (hand-mutation.py.txt): each pins a mutant that survived.
+def _toolset_with_a_listing_entry(t: str, entry: object):
+    root = _toolset_in(Path(t))
+    pkg = _package_with_versions(Path(t))
+    it.seed_toolset(pkg)
+    _edit_listing(pkg, lambda v: v["review-page.html"].append(entry))
+    return root, pkg
+
+
+def test_an_entry_that_is_not_exactly_64_lowercase_hex_is_a_broken_list():
+    good = _fp("gold review-page.html\n")
+    for label, entry in (("uppercase", good.upper()), ("65 characters", good + "0"), ("63 characters", good[:-1])):
+        with tempfile.TemporaryDirectory() as t:
+            root, pkg = _toolset_with_a_listing_entry(t, entry)
+            problems = it.toolset_status(pkg, root)["problems"]
+            check(f"{label}: one problem, naming shipped-versions.json", len(problems) == 1 and "shipped-versions.json" in problems[0],
+                  problems)
+
+
+def test_a_name_mapped_to_an_empty_string_or_object_is_a_broken_list():
+    for label, value in (("an empty string", ""), ("an empty object", {})):
+        with tempfile.TemporaryDirectory() as t:
+            root = _toolset_in(Path(t))
+            pkg = _package_with_versions(Path(t))
+            it.seed_toolset(pkg)
+            _edit_listing(pkg, lambda v: v.update({"ingest-review.md": value}))
+            problems = it.toolset_status(pkg, root)["problems"]
+            check(f"{label}: one problem, naming shipped-versions.json", len(problems) == 1 and "shipped-versions.json" in problems[0],
+                  problems)
+
+
+def test_a_package_with_no_local_readme_still_seeds_a_fresh_toolset():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        (_gold(pkg, "README.md")).unlink()
+        st = it.seed_toolset(pkg)
+        check("the four are written from the gold, nothing failed",
+              st["failed"] == [] and all((root / LOCAL_DIR / n).read_bytes() == _gold(pkg, n).read_bytes() for n in SEEDED),
+              st["failed"])
+
+
+def test_overwrite_local_writes_the_gold_into_a_toolset_with_no_local_folder():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        p = _docs_phase_from(pkg, "--overwrite-local", "colours.md")
+        check("exit 0, the gold written, no .bak", p.returncode == 0
+              and (root / LOCAL_DIR / "colours.md").read_bytes() == _gold(pkg, "colours.md").read_bytes()
+              and not (root / LOCAL_DIR / "colours.md.bak").exists(), (p.returncode, p.stdout[-300:], p.stderr[-300:]))
+
+
+def test_overwrite_local_says_where_it_saved_the_edit():
+    with tempfile.TemporaryDirectory() as t:
+        root, pkg = _stale_toolset_with_an_edit(t)
+        p = _docs_phase_from(pkg, "--overwrite-local", "colours.md")
+        said = p.stdout + p.stderr
+        check("exit 0 and a line naming colours.md.bak as the saved copy",
+              p.returncode == 0 and "saved as" in said and (root / LOCAL_DIR / "colours.md.bak").as_posix() in said, said[-300:])
+
+
+def test_an_empty_overwrite_local_name_is_refused_with_check_or_without_phase_docs():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        for label, extra in (("--phase docs --check", ["--phase", "docs", "--check"]), ("--mode status", ["--mode", "status"])):
+            p = _new_wiki(*extra, "--bootstrap-source", str(pkg), "--overwrite-local", "")
+            said = p.stdout + p.stderr
+            check(f"{label}: exit 2 from a refusal naming --overwrite-local", p.returncode == 2 and "--overwrite-local" in said,
+                  (p.returncode, said[-300:]))
+        check("nothing was written or renamed", _snapshot(Path(t)) == before)
+
+
 TESTS = (test_seed_writes_the_four_files_from_the_gold, test_status_lists_the_four_missing_files_as_seed,
          test_phase_docs_check_lists_the_four_missing_files,
          test_one_failed_copy_is_listed_failed_the_other_three_are_written,
@@ -588,7 +661,13 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold, test_status_lists_the_fo
          test_phase_docs_check_exits_1_for_a_broken_list_naming_it,
          test_phase_docs_refresh_exits_1_for_a_broken_list_naming_it,
          test_format_tooling_status_prints_problems_when_current, test_print_summary_prints_problems,
-         test_print_summary_prints_the_seed_count)
+         test_print_summary_prints_the_seed_count,
+         test_an_entry_that_is_not_exactly_64_lowercase_hex_is_a_broken_list,
+         test_a_name_mapped_to_an_empty_string_or_object_is_a_broken_list,
+         test_a_package_with_no_local_readme_still_seeds_a_fresh_toolset,
+         test_overwrite_local_writes_the_gold_into_a_toolset_with_no_local_folder,
+         test_overwrite_local_says_where_it_saved_the_edit,
+         test_an_empty_overwrite_local_name_is_refused_with_check_or_without_phase_docs)
 
 
 def _run(fn):

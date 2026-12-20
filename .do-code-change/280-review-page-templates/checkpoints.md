@@ -72,3 +72,17 @@ shared `_package` helper (which moved the freeze hash of 18 tests), the same fiv
 `_package_with_versions`; exactly those five re-frozen citing his yes. Not planned, for review: a `--dry-run` on a broken
 list is silent; `--check` prints the problem then "is current"; `state` ignores `problems`. Trade-offs for step 6 docs:
 uppercase hex / BOM / deep nesting read as a broken list; a list without a seeded name's entry keeps its older copies.
+
+## Implement — dispatch 4 hand-back (2026-12-20)
+
+Steps 5-6 and the hand mutation pass done; no scripts/ change. Fresh orchestrator runs: test_seeded_local_files 132/132,
+test_seeded_gold_files 38/38, test_global_toolset 91/91. Whole suite (developer): 81 files, 1 non-zero,
+test_dedup_content.py; the orchestrator's re-runs alone gave 14/15, 14/15, 15/15, 15/15 with the one failure
+"partial overlap: exit 0 with a warning naming the entry" (got exit 0 with no warning). The file names none of this
+change's code (grep: no _install_tooling / new-wiki / seed), so it is read as a flake that predates this change, for review to note.
+Mutation: 86 mutants on the scripts/ diff, 78 killed first run, 8 survivors killed by 6 new tests (frozen green, mutant
+named); 0 survived. The three agreed frozen tests in test_global_toolset.py re-frozen in the project record citing Plan
+confirmation. Deviations: `--overwrite-local` documented in install.md, not commands.md (commands.md lists slash
+commands only); user pages carry no repo paths. Partial reads by the developer, for review to read whole: CHANGELOG.md,
+INSTALL-INVENTORY.md, seed/how-to/_FRAMEWORK_MANAGED.md, wiki-seed/install.md, wiki-seed/user-guide.md (edited at the
+changed lines only). The sample rows were not copied into the page templates (they hold session details).

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%TITLE%</title>
+<meta name="claude:search" content="%SEARCH%">
+<style>
+:root{color-scheme:light dark;--bg:%C:bg%;--ink:%C:ink%;--ink2:%C:ink2%;--mut:%C:mut%;--line:%C:line%;--card:%C:card%;--band:%C:band%;--prim:%C:prim%;--acc:%C:acc%;--acc-ink:%C:acc-ink%;--acc-soft:%C:acc-soft%;--acc-txt:%C:acc-txt%;--pill:%C:pill%}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;overflow-x:clip}
+header{background:var(--band);color:%C:band-ink%;padding:32px max(5vw,16px) 26px}
+.proj{font-size:20px;font-weight:800;color:%C:band-acc%;margin:0 0 8px}.proj span{font-weight:400;color:%C:band-mut%;font-size:16px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;max-width:72ch;color:%C:band-ink2%}
+.figs{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:20px}
+.figs b{display:block;font-size:32px;line-height:1}
+.figs span{font-size:14px;color:%C:band-mut%}
+.figs .hot b{color:%C:band-acc%}
+main{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+.note{font-size:14px;color:var(--mut);margin:0 0 14px}
+h2{font-size:24px;line-height:1.2;margin:28px 0 10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;border-radius:9px;background:var(--prim);color:%C:prim-ink%;font-weight:700;text-decoration:none}
+td.t a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px dashed var(--mut)}
+td.t a:hover{color:var(--acc-txt);border-color:var(--acc)}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--pill);white-space:nowrap}
+.st.w{background:var(--acc-soft);color:var(--acc-txt)}
+.pk{font-size:14px;color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 inherit;cursor:pointer}
+.seg button.mine{box-shadow:inset 0 0 0 2px var(--mut)}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);box-shadow:none}
+input.nt,textarea{width:100%;font:16px/1.4 inherit;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input.nt{min-height:40px}
+textarea{min-height:72px;resize:vertical;margin-top:10px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section.d{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;scroll-margin-top:16px}
+section.d:target{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dh h3{font-size:19px;line-height:1.3;margin:0;flex:1 1 280px}
+.dh .num{font-weight:800;color:var(--acc-txt)}
+section.d p{margin:10px 0 0;max-width:75ch;color:var(--ink2)}
+section.d ul{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+.lbl{font-size:13px;font-weight:600;color:var(--mut);margin-top:14px}
+.top{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--acc-txt);font-weight:600;text-decoration:none}
+.prog{position:sticky;bottom:0;background:var(--band);color:%C:band-ink%;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:15px}
+.prog a{color:%C:band-acc%;font-weight:600;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.list{margin:6px 0 0;padding-left:20px}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header id="top"><div class="proj">%PROJECT%</div><h1>%H1%</h1><p>%INTRO%</p><div class="figs" id="figs"></div></header>
+<main>
+<p class="note">%HOW% Sample content, to try the layout; on the real page your answers save and I read them back.</p>
+<h2>%TABLEHEAD%</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>%COLT%</th><th>Status</th><th>My pick</th><th>Your answer</th><th>Note</th></tr></thead><tbody id="tb"></tbody></table></div>
+%EXTRA%
+<h2>Details</h2>
+<div id="dets"></div>
+</main>
+<div class="prog"><span id="cnt"></span><a href="#top">Back to the table</a></div>
+<script>
+{
+const D=%DATA%;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=r=>'i'+r.n;
+const seg=(r,w)=>`<div class="seg" role="group" aria-label="Answer for ${esc(r.n)}">${r.opts.map(o=>`<button type="button" data-r="${esc(r.n)}" data-o="${esc(o)}" id="${w}${esc(r.n)}-${esc(o).replace(/\W/g,'')}" aria-pressed="false" class="${o===r.pick?'mine':''}">${esc(o)}</button>`).join('')}</div>`;
+document.getElementById('figs').innerHTML=D.figs.map(f=>`<div class="${f.hot?'hot':''}"><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join('');
+document.getElementById('tb').innerHTML=D.rows.map(r=>`<tr><td class="n">${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.n)}</a>`:`<b>${esc(r.n)}</b>`}</td><td class="t"><a href="#${id(r)}">${esc(r.t)}</a></td><td><span class="st${r.w?' w':''}">${esc(r.st)}</span></td><td class="pk">${esc(r.pick)}</td><td>${seg(r,'t')}</td><td><input class="nt" id="tn${esc(r.n)}" data-r="${esc(r.n)}" aria-label="Note for ${esc(r.n)}" placeholder="Note"></td></tr>`).join('');
+document.getElementById('dets').innerHTML=D.rows.map(r=>`<section class="d" id="${id(r)}"><div class="dh"><h3><span class="num">${esc(r.n)}</span> ${esc(r.t)}</h3><span class="st${r.w?' w':''}">${esc(r.st)}</span></div>${r.body.map(p=>Array.isArray(p)?`<ul>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(p)}</p>`).join('')}<div class="lbl">My pick: ${esc(r.pick)}${r.why?' — '+esc(r.why):''}</div><div class="lbl">Your answer</div>${seg(r,'d')}<textarea id="dn${esc(r.n)}" data-r="${esc(r.n)}" aria-label="Note for ${esc(r.n)}" placeholder="Note"></textarea><a class="top" href="#top">Back to the table</a></section>`).join('');
+const ans={};
+const count=()=>{const k=Object.values(ans).filter(Boolean).length;document.getElementById('cnt').textContent=`${k} of ${D.rows.length} answered`};
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const r=b.dataset.r,o=b.dataset.o;ans[r]=ans[r]===o?'':o;for(const x of document.querySelectorAll(`.seg button[data-r="${CSS.escape(r)}"]`))x.setAttribute('aria-pressed',x.dataset.o===ans[r]?'true':'false');count()});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.r)return;for(const x of document.querySelectorAll(`[data-r="${CSS.escape(t.dataset.r)}"].nt,textarea[data-r="${CSS.escape(t.dataset.r)}"]`))if(x!==t)x.value=t.value});
+count();
+}
+</script>
+</body></html>

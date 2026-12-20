@@ -141,7 +141,7 @@ A notebook (in a notebooks vault, or `<project>/llm-wiki/` for a wiki kept insid
 └── wiki/
     ├── HOME.md                   the landing page
     ├── _MAP.md                   generated: the compressed map the agent always loads
-    ├── best-practices/local/     your own changes to the framework docs; its README says how it works
+    ├── best-practices/local/     your own changes to the framework docs; its README says how it works (the global toolset's also holds the four review-page files)
     ├── project/                  what you build: decisions, patterns, bugs, architecture, …
     ├── research/<folder>/        what you read, one folder per subject
     ├── tasks/                    task cards, one per task, and ORDER.md   (from the first task added)
@@ -163,7 +163,7 @@ The usage docs (this page and the others in `how-to/`) and the framework-contrac
 - **A source waits in `pending/`, is triaged into an `intake/` bucket, and moves to `done/` once ingested.** `done/` is what stops a source being ingested twice.
 - **A page nothing links to** is an orphan, unless its frontmatter declares `standalone: "<reason>"` (the landing page does).
 - **`sessions/` is working memory, not curated content.** `/wrap-up` writes it; the lint and the indexes skip it, and search still finds it. Task cards (`tasks/`) are skipped too, search included; the lint checks them against their own rules instead.
-- **The global toolset is framework-managed:** its `how-to/` pages and `wiki/best-practices/framework/` docs are refreshed from the framework, and a local edit is overwritten. Ask for the change in the framework instead, or put your own change in a `best-practices/local/` folder (see [The framework contracts](#the-framework-contracts)).
+- **The global toolset is framework-managed:** its `how-to/` pages and `wiki/best-practices/framework/` docs are refreshed from the framework, and a local edit is overwritten. Ask for the change in the framework instead, or put your own change in a `best-practices/local/` folder (see [The framework contracts](#the-framework-contracts)). The four review-page files in the toolset's `local/` are the exception: they are yours once created (see [Building a review page](#building-a-review-page)).
 
 ## The ideas it is built on
 
@@ -202,7 +202,13 @@ In the global toolset's `wiki/best-practices/framework/`, refreshed with the fra
 - [Memory signals: sidecar vs frontmatter](../../wiki/best-practices/framework/memory-signals-sidecar-vs-frontmatter-pattern.md): where truth-status lives.
 - [Search bucket rerank](../../wiki/best-practices/framework/wiki-search-bucket-rerank-spec.md): how search orders results by truth-status.
 
-These docs are replaced on every refresh, so your own changes to them go in a `wiki/best-practices/local/` folder instead: the wiki's own, for that wiki, and the toolset's, for every wiki on the machine. A new wiki starts with that folder and a README in it saying how to use it; each doc opens with a "Local changes" line saying where its local files are read from.
+These docs are replaced on every refresh, so your own changes to them go in a `wiki/best-practices/local/` folder instead: the wiki's own, for that wiki, and the toolset's, for every wiki on the machine. A new wiki starts with that folder and a README in it saying how to use it (the toolset's folder also gets the review-page files); each doc opens with a "Local changes" line saying where its local files are read from.
+
+## Building a review page
+
+The ingest review and the overnight questions page are HTML pages in one layout. The toolset's `wiki/best-practices/local/` holds what builds them, created by the install when missing: `colours.md` (every colour by role, light and dark: the only place the values exist), `review-page.html` (the layout, with a `%C:<role>%` placeholder for each colour), and one template per page, `ingest-review.md` and `overnight-review.md`, each naming the layout and listing what that page fills in. To build a page, copy the layout, fill its blanks from the page's template and its colours from `colours.md`.
+
+These four files are yours. A refresh replaces a copy only while it is a version the framework shipped; one you changed is kept and named in the summary as `edited, kept: <file>`, and `new-wiki.py --phase docs --overwrite-local <file>` takes the framework's copy over it, saving yours as `<file>.bak`. If you work on the framework itself, a tweak to your copy shows as `edited, kept` until it is copied into the repo's `seed/best-practices-local/` copy with its fingerprint appended to `shipped-versions.json`; the next refresh then ships it.
 
 ## Further reading
 

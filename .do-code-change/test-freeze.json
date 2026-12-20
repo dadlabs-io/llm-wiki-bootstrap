@@ -3597,22 +3597,6 @@
   },
   {
     "file": "tests/scripts/test_global_toolset.py",
-    "test_name": "test_plain_file_where_local_belongs_lists_readme_in_failed",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "f07a64b3b7272edefafa6d58e74d7f59620b78ad058d0f96a7efaa2e90497b19",
-    "frozen_at_step": 2,
-    "frozen_at": "2026-11-19",
-    "red": {
-      "command": "uv run python tests/scripts/test_global_toolset.py",
-      "exit": 1,
-      "tail": "FAIL test_dry_run_reports_local_readme_writes_nothing: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpywqje497\\\\vault\\\\notebooks\\\\global-toolset\\\\wiki\\\\best-practices\\\\local\\\\README.md'\nFAIL test_shipped_local_readme_names_both_places: shipped README: the global toolset's wiki/best-practices/local/ is named for every wiki on the machine\nFAIL test_shipped_local_readme_names_both_places: shipped README: this wiki's own wiki/best-practices/local/ is named for this wiki only\nFAIL test_shipped_local_readme_tells_the_reader_to_ask_when_unsure: shipped README: says to ask the user which when unsure\nFAIL test_shipped_local_readme_says_do_not_edit_it: shipped README: it is a framework file replaced on update, do not edit it, name a file after the doc\nFAIL test_shipped_local_readme_has_the_lint_frontmatter: shipped README: frontmatter has title, date, tags and tier  [{}]\nFAIL test_shipped_local_readme_has_the_lint_frontmatter: shipped README: framework-contract true, framework-version 1  [{}]\nFAIL test_shipped_local_readme_has_no_template_placeholder: shipped README: not empty and no {{ placeholder, so rendering equals copying\nFAIL test_plain_file_where_local_belongs_lists_readme_in_failed: raised FileNotFoundError: [WinError 2] The system cannot find the file specified: 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpfn5sggr0\\\\vault\\\\notebooks\\\\global-toolset\\\\wiki\\\\best-practices\\\\local'\nFAIL test_unwritable_readme_replacement_is_listed_failed_rest_done: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp624xs_q7\\\\vault\\\\notebooks\\\\global-toolset\\\\wiki\\\\best-practices\\\\local\\\\README.md'\nFAIL test_missing_readme_source_is_skipped_by_status: README source missing from the package: listed, but not in add, replace or remove, no error  [([WindowsPath('README.md'), WindowsPath('how-to/_FRAMEWORK_MANAGED.md')], {'root': 'C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp8tszchxi/vault/notebooks/global-toolset', 'state': 'missing', 'add': ['README.md'], 'replace': [], 'remove': []})]\n51/68 passed",
-      "date": "2026-11-19"
-    },
-    "change": "243-framework-docs-master"
-  },
-  {
-    "file": "tests/scripts/test_global_toolset.py",
     "test_name": "test_missing_readme_source_is_skipped_by_status",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -3725,29 +3709,6 @@
       }
     ],
     "unfrozen_reason": "name review round 1: the lint's own parser and loadability check now run on the README",
-    "change": "243-framework-docs-master"
-  },
-  {
-    "file": "tests/scripts/test_global_toolset.py",
-    "test_name": "test_write_failure_is_listed_failed_rest_refreshed",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "6d83121ae49f7db624dc011d480f792496fdd2d31357b47255fe4c82ccb38be2",
-    "frozen_at_step": 1,
-    "frozen_at": "2026-11-19",
-    "green_reason": {
-      "reason": "expectation updated for step 2 (README under the same parent); the old assertions failed 2 checks at 78/80 against step 2's code, the new ones pass 80/80",
-      "date": "2026-11-19"
-    },
-    "unfreezes": [
-      {
-        "reason": "step 2 adds local/README.md under the same parent; Mark approved 2026-11-19 ('yes')",
-        "date": "2026-11-19",
-        "step": 1,
-        "hash": "6d83121ae49f7db624dc011d480f792496fdd2d31357b47255fe4c82ccb38be2"
-      }
-    ],
-    "unfrozen_reason": "step 2 adds local/README.md under the same parent; Mark approved 2026-11-19 ('yes')",
     "change": "243-framework-docs-master"
   },
   {
@@ -4713,35 +4674,6 @@
       }
     ],
     "unfrozen_reason": "mutation pass: frozen a moment earlier while an edit had dropped the space in the module-level 'ROOT = Path(...)' the test loads; restored, test body unchanged",
-    "change": "243-framework-docs-master"
-  },
-  {
-    "file": "tests/scripts/test_global_toolset.py",
-    "test_name": "test_phase_docs_failure_line_is_a_warning_with_the_count",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "49b461ac8728d93f8508c177aa5bd5e422042df468fa987405581952ff7e26cc",
-    "frozen_at_step": "mutation",
-    "frozen_at": "2026-11-20",
-    "green_reason": {
-      "reason": "written after the code during the hand mutation pass; kills M64 and M65 (83/84 each); boundary shown by regex on 7 vs 17 (True, False)",
-      "date": "2026-11-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "mutation pass: frozen a moment earlier while an edit had dropped the space in the module-level 'ROOT = Path(...)' the test loads; restored, test body unchanged",
-        "date": "2026-11-20",
-        "step": "mutation",
-        "hash": "cfb743750c9f7e08be5630399ec8a694a9b311d9b0c240e29a1c3bab1e7659d3"
-      },
-      {
-        "reason": "name review (mutation): the count needed a left boundary (7 matched inside 17); now a regex with (?<!\\d); the check text computes the count; the name's under-claim (exit 1 unnamed) accepted, the check text names it",
-        "date": "2026-11-20",
-        "step": "mutation",
-        "hash": "49b461ac8728d93f8508c177aa5bd5e422042df468fa987405581952ff7e26cc"
-      }
-    ],
-    "unfrozen_reason": "name review (mutation): the count needed a left boundary (7 matched inside 17); now a regex with (?<!\\d); the check text computes the count; the name's under-claim (exit 1 unnamed) accepted, the check text names it",
     "change": "243-framework-docs-master"
   },
   {
@@ -13262,5 +13194,91 @@
     ],
     "unfrozen_reason": "fix round 1: the first assertion named PdfReadError, a guess; pypdf raises PdfStreamError for this file and the name differs by version, so the assertion now takes any pypdf.errors class name; the red (no type name in the line) was the right one",
     "change": "268-pdf-title-match"
+  },
+  {
+    "file": "tests/scripts/test_global_toolset.py",
+    "test_name": "test_write_failure_is_listed_failed_rest_refreshed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3187a41d427fef0787e28e6566aa903b8bf30599606251c88de011c358185840",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "expectation updated for step 2 (README under the same parent); the old assertions failed 2 checks at 78/80 against step 2's code, the new ones pass 80/80",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 2 adds local/README.md under the same parent; Mark approved 2026-11-19 ('yes')",
+        "date": "2026-11-19",
+        "step": 1,
+        "hash": "6d83121ae49f7db624dc011d480f792496fdd2d31357b47255fe4c82ccb38be2"
+      },
+      {
+        "reason": "step 5 of 280-review-page-templates: the real gold files now ship, so the install seeds four more files and this test's count of failed file operations expects them (the four seeded names added to the expected set, nothing loosened); agreed with Mark at Plan confirmation 2026-12-19 (checkpoints.md, 'Plan confirmation')",
+        "date": "2026-12-20",
+        "step": 5,
+        "hash": "3187a41d427fef0787e28e6566aa903b8bf30599606251c88de011c358185840"
+      }
+    ],
+    "unfrozen_reason": "step 5 of 280-review-page-templates: the real gold files now ship, so the install seeds four more files and this test's count of failed file operations expects them (the four seeded names added to the expected set, nothing loosened); agreed with Mark at Plan confirmation 2026-12-19 (checkpoints.md, 'Plan confirmation')"
+  },
+  {
+    "file": "tests/scripts/test_global_toolset.py",
+    "test_name": "test_plain_file_where_local_belongs_lists_readme_in_failed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0490f08b368e7660b226e479762730961ea98cc092c7405a179aec1bdc62445b",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_global_toolset.py",
+      "exit": 1,
+      "tail": "FAIL test_dry_run_reports_local_readme_writes_nothing: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpywqje497\\\\vault\\\\notebooks\\\\global-toolset\\\\wiki\\\\best-practices\\\\local\\\\README.md'\nFAIL test_shipped_local_readme_names_both_places: shipped README: the global toolset's wiki/best-practices/local/ is named for every wiki on the machine\nFAIL test_shipped_local_readme_names_both_places: shipped README: this wiki's own wiki/best-practices/local/ is named for this wiki only\nFAIL test_shipped_local_readme_tells_the_reader_to_ask_when_unsure: shipped README: says to ask the user which when unsure\nFAIL test_shipped_local_readme_says_do_not_edit_it: shipped README: it is a framework file replaced on update, do not edit it, name a file after the doc\nFAIL test_shipped_local_readme_has_the_lint_frontmatter: shipped README: frontmatter has title, date, tags and tier  [{}]\nFAIL test_shipped_local_readme_has_the_lint_frontmatter: shipped README: framework-contract true, framework-version 1  [{}]\nFAIL test_shipped_local_readme_has_no_template_placeholder: shipped README: not empty and no {{ placeholder, so rendering equals copying\nFAIL test_plain_file_where_local_belongs_lists_readme_in_failed: raised FileNotFoundError: [WinError 2] The system cannot find the file specified: 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpfn5sggr0\\\\vault\\\\notebooks\\\\global-toolset\\\\wiki\\\\best-practices\\\\local'\nFAIL test_unwritable_readme_replacement_is_listed_failed_rest_done: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp624xs_q7\\\\vault\\\\notebooks\\\\global-toolset\\\\wiki\\\\best-practices\\\\local\\\\README.md'\nFAIL test_missing_readme_source_is_skipped_by_status: README source missing from the package: listed, but not in add, replace or remove, no error  [([WindowsPath('README.md'), WindowsPath('how-to/_FRAMEWORK_MANAGED.md')], {'root': 'C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp8tszchxi/vault/notebooks/global-toolset', 'state': 'missing', 'add': ['README.md'], 'replace': [], 'remove': []})]\n51/68 passed",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 5 of 280-review-page-templates: the real gold files now ship, so the install seeds four more files and this test's count of failed file operations expects them (the four seeded names added to the expected set, nothing loosened); agreed with Mark at Plan confirmation 2026-12-19 (checkpoints.md, 'Plan confirmation')",
+        "date": "2026-12-20",
+        "step": 5,
+        "hash": "0490f08b368e7660b226e479762730961ea98cc092c7405a179aec1bdc62445b"
+      }
+    ],
+    "unfrozen_reason": "step 5 of 280-review-page-templates: the real gold files now ship, so the install seeds four more files and this test's count of failed file operations expects them (the four seeded names added to the expected set, nothing loosened); agreed with Mark at Plan confirmation 2026-12-19 (checkpoints.md, 'Plan confirmation')"
+  },
+  {
+    "file": "tests/scripts/test_global_toolset.py",
+    "test_name": "test_phase_docs_failure_line_is_a_warning_with_the_count",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bd7cda349fd67c44be2b26adc5beae577d8343d048397767473ee908243679a8",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "written after the code during the hand mutation pass; kills M64 and M65 (83/84 each); boundary shown by regex on 7 vs 17 (True, False)",
+      "date": "2026-11-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "mutation pass: frozen a moment earlier while an edit had dropped the space in the module-level 'ROOT = Path(...)' the test loads; restored, test body unchanged",
+        "date": "2026-11-20",
+        "step": "mutation",
+        "hash": "cfb743750c9f7e08be5630399ec8a694a9b311d9b0c240e29a1c3bab1e7659d3"
+      },
+      {
+        "reason": "name review (mutation): the count needed a left boundary (7 matched inside 17); now a regex with (?<!\\d); the check text computes the count; the name's under-claim (exit 1 unnamed) accepted, the check text names it",
+        "date": "2026-11-20",
+        "step": "mutation",
+        "hash": "49b461ac8728d93f8508c177aa5bd5e422042df468fa987405581952ff7e26cc"
+      },
+      {
+        "reason": "step 5 of 280-review-page-templates: the real gold files now ship, so the install seeds four more files and this test's count of failed file operations expects them (the four seeded names added to the expected set, nothing loosened); agreed with Mark at Plan confirmation 2026-12-19 (checkpoints.md, 'Plan confirmation')",
+        "date": "2026-12-20",
+        "step": 5,
+        "hash": "bd7cda349fd67c44be2b26adc5beae577d8343d048397767473ee908243679a8"
+      }
+    ],
+    "unfrozen_reason": "step 5 of 280-review-page-templates: the real gold files now ship, so the install seeds four more files and this test's count of failed file operations expects them (the four seeded names added to the expected set, nothing loosened); agreed with Mark at Plan confirmation 2026-12-19 (checkpoints.md, 'Plan confirmation')"
   }
 ]

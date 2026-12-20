@@ -577,5 +577,258 @@
       }
     ],
     "unfrozen_reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened"
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_the_layout_placeholders_are_exactly_the_colour_roles",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f9555a2a1d75771c35a53c52ba035707c1f61d6ee3cd84b981af2c49d9c51df1",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_the_layout_placeholders_are_exactly_the_colour_roles",
+      "exit": 1,
+      "tail": "FAIL test_the_layout_placeholders_are_exactly_the_colour_roles: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\github.com\\\\llm-wiki-bootstrap\\\\seed\\\\best-practices-local\\\\colours.md'\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_the_colours_page_gives_each_role_its_v1_value",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7013c16683f1d527f74a1b7215464ba4726babf81e7fe4175d8575c3ef225db5",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_the_colours_page_gives_each_role_its_v1_value",
+      "exit": 1,
+      "tail": "FAIL test_the_colours_page_gives_each_role_its_v1_value: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\github.com\\\\llm-wiki-bootstrap\\\\seed\\\\best-practices-local\\\\colours.md'\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_each_page_template_names_a_layout_that_ships",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "77bbe84f2d676acfda8d284142e8e8ec921b88cb246b668deaa50e1de2f038d0",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_each_page_template_names_a_layout_that_ships",
+      "exit": 1,
+      "tail": "FAIL test_each_page_template_names_a_layout_that_ships: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\github.com\\\\llm-wiki-bootstrap\\\\seed\\\\best-practices-local\\\\ingest-review.md'\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_the_three_markdown_files_have_loadable_frontmatter",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "685134d5a1bb60bc957a0236cf78134403ba7fec1336664fddee37bb478998bb",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_the_three_markdown_files_have_loadable_frontmatter",
+      "exit": 1,
+      "tail": "FAIL test_the_three_markdown_files_have_loadable_frontmatter: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\github.com\\\\llm-wiki-bootstrap\\\\seed\\\\best-practices-local\\\\colours.md'\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_every_gold_file_fingerprint_is_in_the_list",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4473b7e8b49f06340320045fc16cc61f18eb2d3d229d6d366dcc1e5b3ecd8877",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_every_gold_file_fingerprint_is_in_the_list",
+      "exit": 1,
+      "tail": "FAIL test_every_gold_file_fingerprint_is_in_the_list: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\github.com\\\\llm-wiki-bootstrap\\\\seed\\\\best-practices-local\\\\shipped-versions.json'\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_a_gold_change_without_its_fingerprint_prints_the_one_to_add",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "06ac2a19ca45b3c2e05949865e5c9759607d82220a26a677bd3b38dca21817fd",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_a_gold_change_without_its_fingerprint_prints_the_one_to_add",
+      "exit": 1,
+      "tail": "FAIL test_a_gold_change_without_its_fingerprint_prints_the_one_to_add: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpulz6shhy\\\\pkg\\\\seed\\\\best-practices-local\\\\shipped-versions.json'\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_a_fresh_toolset_is_seeded_cleanly_from_the_shipped_gold",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "32e821ddbb84309b2ef993b674af7a83aab5602fb98cfed79ebe15f197d45de3",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_a_fresh_toolset_is_seeded_cleanly_from_the_shipped_gold",
+      "exit": 1,
+      "tail": "FAIL test_a_fresh_toolset_is_seeded_cleanly_from_the_shipped_gold: the real package reports no problem with its list and wants all four files seeded  [{'root': 'C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpa9twpd7l/vault/notebooks/global-toolset', 'state': 'missing', 'add': ['README.md', 'how-to/_FRAMEWORK_MANAGED.md', 'how-to/llm-wiki/commands.md', 'how-to/llm-wiki/drive-setup.md', 'how-to/llm-wiki/getting-started.md', 'how-to/llm-wiki/install.md', 'how-to/llm-wiki/llm-wiki.md', 'how-to/llm-wiki/migrating-from-claude-to-cursor.md', 'how-to/llm-wiki/obsidian.md', 'how-to/llm-wiki/skill-suggestions.md', 'how-to/llm-wiki/user-guide.md', 'how-to/llm-wiki/skills/dream.md', 'how-to/llm-wiki/skills/improving-skills-from-suggestions.md', 'how-to/llm-wiki/skills/new-wiki.md', 'how-to/llm-wiki/skills/task-list.md', 'how-to/llm-wiki/skills/wiki.md', 'how-to/llm-wiki/skills/wiki-claims.md', 'how-to/llm-wiki/skills/wiki-cycle.md', 'how-to/llm-wiki/skills/wiki-discover.md', 'how-to/llm-wiki/skills/wiki-lint.md', 'how-to/llm-wiki/skills/wiki-list.md', 'how-to/llm-wiki/skills/wiki-promote.md', 'how-to/llm-wiki/skills/wiki-refresh.md', 'how-to/llm-wiki/skills/wiki-report.md', 'how-to/llm-wiki/skills/wiki-rollback.md', 'how-to/llm-wiki/skills/wiki-search.md', 'how-to/llm-wiki/skills/wiki-triage.md', 'how-to/llm-wiki/skills/wiki-update.md', 'how-to/llm-wiki/skills/wiki-verify.md', 'how-to/llm-wiki/skills/wrap-up.md', 'how-to/llm-wiki/skills/writing-skill-suggestions.md', 'how-to/llm-wiki/agents/wiki-checker.md', 'how-to/llm-wiki/agents/wiki-ingester.md', 'wiki/best-practices/framework/cycle-step-return-format.md', 'wiki/best-practices/framework/memory-signals-sidecar-vs-frontmatter-pattern.md', 'wiki/best-practices/framework/tiered-context-loading.md', 'wiki/best-practices/framework/wiki-authoring-best-practices.md', 'wiki/best-practices/framework/wiki-frontmatter-best-practices.md', 'wiki/best-practices/framework/wiki-search-bucket-rerank-spec.md', 'wiki/best-practices/local/README.md'], 'replace': [], 'remove': [], 'seed': ['wiki/best-practices/local/review-page.html'], 'kept': [], 'problems': ['seed/best-practices-local/shipped-versions.json: cannot be read (FileNotFoundError)']}]\nFAIL test_a_fresh_toolset_is_seeded_cleanly_from_the_shipped_gold: the refresh fails nowhere and writes each of the four as the gold copy  [[{'path': 'C:/github.com/llm-wiki-bootstrap/seed/best-practices-local/shipped-versions.json', 'reason': 'seed/best-practices-local/shipped-versions.json: cannot be read (FileNotFoundError)'}]]\nFAIL test_a_fresh_toolset_is_seeded_cleanly_from_the_shipped_gold: afterwards the toolset is current with nothing seeded, kept or wrong  [{'root': 'C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpa9twpd7l/vault/notebooks/global-toolset', 'state': 'current', 'add': [], 'replace': [], 'remove': [], 'seed': [], 'kept': [], 'problems': ['seed/best-practices-local/shipped-versions.json: cannot be read (FileNotFoundError)']}]\n0/3 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_the_layout_holds_no_literal_colour",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "949829c1e2262f475fbcac0b0e9dc74531b6a9f2daef24f3922bed97c5a21dc0",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_the_layout_holds_no_literal_colour",
+      "exit": 1,
+      "tail": "FAIL test_the_layout_holds_no_literal_colour: review-page.html: no hex, colour function or colour keyword in its CSS  [['#ffffff', '#0f1221', '#1a1f36', '#e9ecf1', '#3b4260', '#c9cfdb', '#5a6179', '#9aa4b2']]\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claimed more than the assertions checked; assertions added (CSS only in the one style block / each list ends with the gold's current fingerprint), none removed",
+        "date": "2026-12-20",
+        "step": 5,
+        "hash": "949829c1e2262f475fbcac0b0e9dc74531b6a9f2daef24f3922bed97c5a21dc0"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claimed more than the assertions checked; assertions added (CSS only in the one style block / each list ends with the gold's current fingerprint), none removed"
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_shipped_versions_lists_the_four_seeded_names_with_valid_fingerprints",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6916be99146278223dc5f4e0e198a9a9ecd00724d6724a24829b9a6760aed032",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_shipped_versions_lists_the_four_seeded_names_with_valid_fingerprints",
+      "exit": 1,
+      "tail": "FAIL test_shipped_versions_lists_the_four_seeded_names_with_valid_fingerprints: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\github.com\\\\llm-wiki-bootstrap\\\\seed\\\\best-practices-local\\\\shipped-versions.json'\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claimed more than the assertions checked; assertions added (CSS only in the one style block / each list ends with the gold's current fingerprint), none removed",
+        "date": "2026-12-20",
+        "step": 5,
+        "hash": "6916be99146278223dc5f4e0e198a9a9ecd00724d6724a24829b9a6760aed032"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claimed more than the assertions checked; assertions added (CSS only in the one style block / each list ends with the gold's current fingerprint), none removed"
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_the_colour_scan_names_every_kind_of_literal",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b3c6c8b25877038e82f5aeeb89be2c3acb5b6403563b25d8af5d3f68604ff398",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "tests the scan helper that lives in the test file itself, so no red is possible; bite shown by six mutants of the helper, each failing this test",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: only some functions and 2 keywords were exercised; now every colour function and every keyword in the list is tried, none removed",
+        "date": "2026-12-20",
+        "step": 5,
+        "hash": "b3c6c8b25877038e82f5aeeb89be2c3acb5b6403563b25d8af5d3f68604ff398"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: only some functions and 2 keywords were exercised; now every colour function and every keyword in the list is tried, none removed"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_an_entry_that_is_not_exactly_64_lowercase_hex_is_a_broken_list",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d50099b6df9435fba4660e2cc8ffdff055524582eed4eda7ce48c30f06f9dcfb",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "written after the hand mutation pass; passes on the unmutated code; kills M11 (uppercase accepted), M12 (any length accepted), M20 (match for fullmatch)",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_name_mapped_to_an_empty_string_or_object_is_a_broken_list",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "85b1081e66b42282bf3e4877e9201fab03c29d4703e7f193dcaad65e9de3469d",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "written after the hand mutation pass; passes on the unmutated code; kills M18 (the list check dropped)",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_package_with_no_local_readme_still_seeds_a_fresh_toolset",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "593570274193941089e136e454e834628a340c33f5fe0c30c9ed5024e6c29982",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "written after the hand mutation pass; passes on the unmutated code; kills M44 (the seed copy's folder creation dropped)",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_overwrite_local_writes_the_gold_into_a_toolset_with_no_local_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "51f1fb9f56ba41638ac4d06ab524c2410271baa2d5e04e3b5e4d27f775949cf4",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "written after the hand mutation pass; passes on the unmutated code; kills M68 (the folder creation in --overwrite-local dropped)",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_overwrite_local_says_where_it_saved_the_edit",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "28d52abaa55adc75593d853bd22cf32f1ba2b11895d7278a3d7e2be02b40fe47",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "written after the hand mutation pass; passes on the unmutated code; kills M71 (the saved-copy message dropped)",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_an_empty_overwrite_local_name_is_refused_with_check_or_without_phase_docs",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d674b1585b78f55a82f894eb9700b0a8b1a2eac095b3fb86139c9c0005b2b07c",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "written after the hand mutation pass; passes on the unmutated code; kills M83 (an empty name treated as no option)",
+      "date": "2026-12-20"
+    }
   }
 ]
