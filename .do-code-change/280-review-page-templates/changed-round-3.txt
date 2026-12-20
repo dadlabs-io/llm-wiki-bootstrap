@@ -1,0 +1,8 @@
+review-ledger: 6 file(s) changed since round 2 (the focused round's scope; add the sibling sites of each finding the fix round addressed):
+  changed scripts/_install_tooling.py
+  changed scripts/new-wiki.py
+  changed tests/scripts/test_seeded_gold_files.py
+  changed tests/scripts/test_seeded_local_files.py
+  changed wiki-seed/commands.md
+  changed wiki-seed/install.md
+review-ledger: exit 0 - the files above are the focused round's scope
