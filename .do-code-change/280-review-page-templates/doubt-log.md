@@ -1,0 +1,1 @@
+no non-trivial decision doubted yet (step 1 only: a missing seeded file is created through the existing `_guarded` path; no new classification branching). Steps 2-5 add that branching (missing / equals gold / older shipped / edited) and `--overwrite-local`; their doubt cycles are still to run.

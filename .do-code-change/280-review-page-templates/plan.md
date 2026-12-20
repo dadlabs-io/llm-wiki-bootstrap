@@ -40,7 +40,8 @@ the user's copy as `<file>.bak` first.
 - The fingerprint list is `seed/best-practices-local/shipped-versions.json`, `{"<file name>": ["<sha256>", ...]}`, oldest
   first, the current gold's fingerprint always included. It is package data: never copied into the toolset (it is not
   in the seeded list), and nothing is written on the user's machine besides the seeded files themselves. A missing or
-  unreadable list is a broken checkout, reported loudly: `toolset_status` gains a `problems` list naming it (printed by
+  unreadable list, or one of the wrong shape (not an object of file name → list of 64-hex strings), is a broken
+  checkout when the package ships seeded gold (a package with no seeded gold needs no list), reported loudly: `toolset_status` gains a `problems` list naming it (printed by
   `--check`, `--mode status` and the summary); every present seeded file that differs from the gold counts as kept
   (nothing is overwritten on a guess); a real refresh also puts it in `failed`, so it exits 1 until the list is fixed.
 - A fingerprint is a new `_text_fingerprint(path)`: sha256 of the bytes with CRLF replaced by LF, as `toolset_status`
@@ -131,7 +132,8 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
    - Expected: edit `colours.md` after seeding, refresh → the file is untouched, listed in `kept`, `seed` is empty,
      status `current`; `print_summary` and `format_tooling_status` (state `current`) each print
      `edited, kept: colours.md`. A user file `my-notes.md` in `local/` is untouched and in no list.
-   - Failures: `shipped-versions.json` missing or not valid JSON → `toolset_status` names it in `problems` (and
+   - Failures: `shipped-versions.json` missing, not valid JSON, or the wrong shape, in a package that ships seeded
+     gold → `toolset_status` names it in `problems` (and
      `--check` prints it); a real refresh writes no seeded file that differs from the gold (all `kept`), puts the list
      in `failed`, exits 1, and still creates missing files. An edited copy that
      the gold has since caught up with (the file equals the new gold) → in no list, and nothing is written.

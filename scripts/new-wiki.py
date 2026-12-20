@@ -794,7 +794,7 @@ def phase_docs(args):
     if getattr(args, "check", False):
         root, _reg, registered = toolset_location()
         status = toolset_status(bootstrap, root)
-        for key in ("add", "replace", "remove"):
+        for key in ("add", "replace", "remove", "seed"):
             for rel in status[key]:
                 print(f"  {key.upper():<8} {rel}")
         if not registered:
@@ -807,14 +807,15 @@ def phase_docs(args):
         return 1
     status = seed_toolset(bootstrap, dry_run=args.dry_run)
     verb = "would be " if args.dry_run else ""
-    for key, label in (("add", "added"), ("replace", "replaced"), ("remove", "removed")):
+    for key, label in (("add", "added"), ("replace", "replaced"), ("remove", "removed"), ("seed", "seeded")):
         for rel in status[key]:
             print(f"  {verb}{label}: {rel}")
     failed = status.get("failed") or []
     for entry in failed:
         print(f"FAILED {entry['path']}: {entry['reason']}")
     summary = (f"global toolset docs at {status['root']}: {len(status['add'])} {verb}added, "
-               f"{len(status['replace'])} {verb}replaced, {len(status['remove'])} {verb}removed; "
+               f"{len(status['replace'])} {verb}replaced, {len(status['remove'])} {verb}removed, "
+               f"{len(status['seed'])} {verb}seeded; "
                f"registry: {status['registered']}")
     if failed:
         _warn(f"{summary}; {len(failed)} file operation(s) FAILED, so the refresh is incomplete")

@@ -36,3 +36,12 @@ to Mark (a present file with no record that differs from the gold: warn or not).
   tests in test_global_toolset.py (243-248, 443-459, 562-570) are updated to expect the four seeded files; told him so.
 
 Plan confirmation complete. Build: implement dispatched to a `developer` instance (dispatch rule).
+
+## Implement — dispatch 1 hand-back (2026-12-19)
+
+Developer finished step 1 only (13/13 on test_seeded_local_files.py, re-run fresh by the orchestrator); steps 2-6 go
+to a fresh dispatch. Plan corrections from its report (plan errors, applied in plan.md): a wrong-shape
+`shipped-versions.json` is a problem too; the list is required only when the package ships seeded gold. Deviations
+recorded for review: the frozen-test updates move to step 5 (when real gold lands); `not_checked` counting of seeded
+gold is proposed as no-op (the local README already counts) — review to judge. `uv run pytest tests/scripts` does not
+collect this repo's script-style tests (pre-existing); the per-file runner is the suite.

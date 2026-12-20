@@ -149,6 +149,10 @@ from _wiki_config import (  # noqa: E402
 # A global install creates, registers and refreshes it; `new-wiki.py --phase docs` refreshes only it.
 TOOLSET_PACK = Path("how-to") / "llm-wiki"
 
+# The four files the install creates in the toolset's local/ folder and then respects (task #280): their gold copies
+# are in seed/best-practices-local/. They are not in toolset_files(), which the install replaces on every refresh.
+SEEDED_FILE_NAMES = ("colours.md", "review-page.html", "ingest-review.md", "overnight-review.md")
+
 
 def toolset_files(pkg: Path) -> dict:
     """{path inside the toolset: source file in the package} for every file this pack keeps there."""
@@ -166,6 +170,13 @@ def toolset_files(pkg: Path) -> dict:
         files[TOOLSET_FRAMEWORK_DOCS / doc.name] = doc
     files[TOOLSET_LOCAL_DIR / "README.md"] = pkg / "seed" / "best-practices-local" / "README.md"
     return files
+
+
+def toolset_seeded_files(pkg: Path) -> dict:
+    """{path in the toolset: gold source in the package} for each seeded file the package has. Created when
+    missing, never replaced like the files of toolset_files()."""
+    gold = Path(pkg) / "seed" / "best-practices-local"
+    return {TOOLSET_LOCAL_DIR / name: gold / name for name in SEEDED_FILE_NAMES if (gold / name).is_file()}
 
 
 def undocumented_artifacts(pkg: Path) -> list:
@@ -191,6 +202,7 @@ def toolset_status(pkg: Path, root: Path) -> dict:
             add.append(rel.as_posix())
         elif dst.read_bytes().replace(b"\r\n", b"\n") != src.read_bytes().replace(b"\r\n", b"\n"):
             replace.append(rel.as_posix())  # line endings ignored: git converts them on checkout in either repo
+    seed = [rel.as_posix() for rel in toolset_seeded_files(pkg) if not (root / rel).is_file()]
     remove = []
     for sub in ("", "skills", "agents"):  # "": the pack's own top-level pages (task #180, 2026-10-22)
         folder = root / TOOLSET_PACK / sub
@@ -199,10 +211,11 @@ def toolset_status(pkg: Path, root: Path) -> dict:
     old_docs = root / TOOLSET_OLD_FRAMEWORK_DOCS  # the docs' place before task 243: every .md left there goes
     if old_docs.is_dir():
         remove += [(TOOLSET_OLD_FRAMEWORK_DOCS / p.name).as_posix() for p in sorted(old_docs.glob("*.md"))]
-    state = "missing" if not root.is_dir() else ("stale" if add or replace or remove else "current")
+    state = "missing" if not root.is_dir() else ("stale" if add or replace or remove or seed else "current")
     if not files:  # nothing to compare against is not "current" (task #133)
         state = "not-checked"
-    return {"root": root.as_posix(), "state": state, "add": add, "replace": replace, "remove": remove}
+    return {"root": root.as_posix(), "state": state, "add": add, "replace": replace, "remove": remove,
+            "seed": seed}
 
 
 def _register_toolset(reg_path: Path, root: Path, dry_run: bool) -> str:
@@ -250,6 +263,11 @@ def seed_toolset(pkg: Path, dry_run: bool = False, config_path=None) -> dict:
         dst = root / rel
         if _guarded(partial(dst.parent.mkdir, parents=True, exist_ok=True), dst, failed):
             _guarded(partial(shutil.copyfile, files[Path(rel)], dst), dst, failed)
+    seeded = toolset_seeded_files(pkg)
+    for rel in status["seed"]:
+        dst = root / rel
+        if _guarded(partial(dst.parent.mkdir, parents=True, exist_ok=True), dst, failed):
+            _guarded(partial(shutil.copyfile, seeded[Path(rel)], dst), dst, failed)
     for rel in status["remove"]:
         _guarded((root / rel).unlink, root / rel, failed)
     old_docs = root / TOOLSET_OLD_FRAMEWORK_DOCS  # only an emptied folder goes, never a parent

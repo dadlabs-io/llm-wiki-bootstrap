@@ -1,0 +1,84 @@
+[
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_seed_writes_the_four_files_from_the_gold",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b79abaa7f4eb459049370c402d342b33654cebc13f97d3e763851f5d928a8870",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_seed_writes_the_four_files_from_the_gold",
+      "exit": 1,
+      "tail": "FAIL test_seed_writes_the_four_files_from_the_gold: each of the four is written, byte for byte as the gold copy  [{'colours.md': False, 'review-page.html': False, 'ingest-review.md': False, 'overnight-review.md': False}]\nPASS test_seed_writes_the_four_files_from_the_gold: status is current afterwards\n1/2 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_status_lists_the_four_missing_files_as_seed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e128581a424d3ae46d12e4d1a89e403c86c7f19bc2ed96f10fc4972c0fc3a2cc",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "the status code was written for test_seed_writes_the_four_files_from_the_gold, which needs the seed list; bite shown by a transient mutation (state ignores seed): this test failed with state 'current', then the line was restored",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_phase_docs_check_lists_the_four_missing_files",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "85e5f3d7bfef2fb58263f04d4013250dbe1983171fb56cb6ba26b343717ac204",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_phase_docs_check_lists_the_four_missing_files",
+      "exit": 1,
+      "tail": "FAIL test_phase_docs_check_lists_the_four_missing_files: --check: exit 1 and the four named on SEED lines  [(1, '')]\nPASS test_phase_docs_check_lists_the_four_missing_files: --check: nothing written\n1/2 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_one_failed_copy_is_listed_failed_the_other_three_are_written",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "70d03e87c35aaf1d04ea9688fb903231599badef121d81eae38b42066ea88d29",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_one_failed_copy_is_listed_failed_the_other_three_are_written",
+      "exit": 1,
+      "tail": "FAIL test_one_failed_copy_is_listed_failed_the_other_three_are_written: seed_toolset does not raise  [PermissionError(13, 'Permission denied')]\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_dry_run_lists_the_four_files_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "acad0064ca5e7d22d95d14e87bcc60a08d79d4fe3c5c65e42a67b1b6f3b09901",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_dry_run_lists_the_four_files_writing_nothing",
+      "exit": 1,
+      "tail": "PASS test_dry_run_lists_the_four_files_writing_nothing: seed_toolset(dry_run): seed lists the four\nFAIL test_dry_run_lists_the_four_files_writing_nothing: --dry-run: exit 0 and a `would be seeded: <file>` line for each of the four  [(0, '')]\nFAIL test_dry_run_lists_the_four_files_writing_nothing: --dry-run: the closing line counts the four  [[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp2c_wqr0q/vault/notebooks/global-toolset: 0 would be added, 0 would be replaced, 0 would be removed; registry: already\n]\nPASS test_dry_run_lists_the_four_files_writing_nothing: dry run: every file in the toolset has the same name and bytes as before\n2/4 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the write check covered only the toolset; it now snapshots the registry and config too. Assertion strengthened, none loosened",
+        "date": "2026-12-20",
+        "step": 1,
+        "hash": "acad0064ca5e7d22d95d14e87bcc60a08d79d4fe3c5c65e42a67b1b6f3b09901"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the write check covered only the toolset; it now snapshots the registry and config too. Assertion strengthened, none loosened"
+  }
+]
