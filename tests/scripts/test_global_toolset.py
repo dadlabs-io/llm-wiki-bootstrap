@@ -235,7 +235,7 @@ def test_non_md_items_in_old_folder_keep_the_folder():
               (root / OLD_DIR / "notes.txt").is_file() and (root / OLD_DIR / "sub" / "keep.txt").is_file())
 
 
-# Task #280: the install also seeds these four files into the toolset's local/ folder (seed/best-practices-local/), so a
+# The install also seeds these four files into the toolset's local/ folder (seed/best-practices-local/), so a
 # folder that cannot be written fails them beside the six docs and local/README.md.
 SEEDED_NAMES = ["colours.md", "review-page.html", "ingest-review.md", "overnight-review.md"]
 

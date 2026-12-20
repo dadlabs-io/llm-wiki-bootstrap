@@ -13,3 +13,5 @@ Cycle 1: json.loads RecursionError on a ~1000-deep nested list escapes toolset_s
 STOP: trivial findings
 
 no non-trivial decision doubted in step 5 (dispatch 4): the gold files are data, and every rule on them is pinned by a test (no literal colour, placeholders = roles, v1 values, fingerprints). The one format choice, that `%C:<role>%` stands for `light-dark(<light>,<dark>)` or the single both-themes value, was checked by substituting the values back into review-page.html: the result equals v1's template.html byte for byte. Step 6 is wording only.
+
+Fix round 1: no non-trivial decision (each fix is a message, a label, one added exception type, or a printed list whose rule the plan already set; every behaviour change has its test, red first). Not doubted, named in the hand-back: the `--check` "has a problem" branch ignores the toolset's state (a stale toolset with a broken list also gets it, with no refresh advice, since a refresh would still exit 1).

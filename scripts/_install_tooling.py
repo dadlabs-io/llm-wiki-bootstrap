@@ -151,7 +151,7 @@ from _wiki_config import (  # noqa: E402
 # A global install creates, registers and refreshes it; `new-wiki.py --phase docs` refreshes only it.
 TOOLSET_PACK = Path("how-to") / "llm-wiki"
 
-# The four files the install creates in the toolset's local/ folder and then respects (task #280): their gold copies
+# The four files the install creates in the toolset's local/ folder and then respects: their gold copies
 # are in seed/best-practices-local/. They are not in toolset_files(), which the install replaces on every refresh.
 SEEDED_FILE_NAMES = ("colours.md", "review-page.html", "ingest-review.md", "overnight-review.md")
 
@@ -200,8 +200,8 @@ def _shipped_versions(pkg: Path) -> tuple:
         data = json.loads((Path(pkg) / SHIPPED_VERSIONS_REL).read_text(encoding="utf-8"))
     except OSError as e:
         return {}, f"{where}: cannot be read ({type(e).__name__})"
-    except ValueError:
-        return {}, f"{where}: is not valid JSON"
+    except (ValueError, RecursionError) as e:  # RecursionError: a list nested thousands deep
+        return {}, f"{where}: is not valid JSON ({e})"
     if not (isinstance(data, dict) and all(isinstance(v, list) and all(isinstance(f, str) and _FINGERPRINT.fullmatch(f)
                                                                        for f in v) for v in data.values())):
         return {}, f"{where}: has the wrong shape (an object of file name -> list of 64-hex fingerprints)"
@@ -221,7 +221,9 @@ def undocumented_artifacts(pkg: Path) -> list:
 
 def toolset_status(pkg: Path, root: Path) -> dict:
     """What a refresh of the toolset at ``root`` would do: files to add, to replace (content differs),
-    and pages of this pack's skills or agents that no longer ship (to remove). Read-only."""
+    and pages of this pack's skills or agents that no longer ship (to remove). Beside them, for the seeded files
+    of local/: ``seed`` (to create, or to replace while still an older shipped version), ``kept`` (the user's edited
+    copies, left as they are and only named) and ``problems`` (a broken shipped-versions.json). Read-only."""
     root = Path(root)
     files = {rel: src for rel, src in toolset_files(pkg).items() if src.is_file()}  # what the package has
     add, replace = [], []
@@ -289,9 +291,11 @@ def _guarded(op, path, failed: list) -> bool:
 def seed_toolset(pkg: Path, dry_run: bool = False, config_path=None) -> dict:
     """Create (and register) the global toolset if it is not there yet, then make this pack's files in it
     match the package: add, replace, and remove the pages of skills or agents that no longer ship, and the
-    framework docs' old copy (its emptied folder too). Another pack's folder under how-to/ is never touched.
+    framework docs' old copy (its emptied folder too); create the seeded review-page files of local/ when missing
+    (or replace one that is still an older shipped version), leaving an edited one as it is. Another pack's folder under how-to/ is never touched.
     Returns the status it acted on, with ``registered`` and, on a real run, ``failed``: the {path, reason} of
-    every file operation that raised OSError (the rest of the refresh still ran; ``failed`` never feeds state)."""
+    every file operation that raised OSError, and the broken shipped-versions.json when the package's list has a
+    problem (the rest of the refresh still ran; ``failed`` never feeds state)."""
     root, reg_path, registered = toolset_location(config_path)
     status = toolset_status(pkg, root)
     status["registered"] = "already" if registered else "no registry"

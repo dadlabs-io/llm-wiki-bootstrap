@@ -786,10 +786,11 @@ def _overwrite_local(args, bootstrap) -> int:
     if bak.exists():
         _err(f"--overwrite-local: {bak.as_posix()} already exists; move it aside first, so an earlier saved copy is never lost")
         return 2
-    if args.dry_run:
-        print(f"  would save {dst.as_posix()} as {bak.name} and write the gold {name}")
-        return 0
     had_copy = dst.is_file()
+    if args.dry_run:
+        print((f"  would save {dst.as_posix()} as {bak.name} and write the gold {name}" if had_copy
+               else f"  would write the gold {name} to {dst.as_posix()}"))
+        return 0
     if had_copy:
         shutil.copyfile(dst, bak)
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -801,14 +802,16 @@ def _overwrite_local(args, bootstrap) -> int:
 def phase_docs(args):
     """--phase docs: refresh ONLY the global toolset's docs (task #25, 2026-10-04) -- the llm-wiki pack's
     usage pages (how-to/llm-wiki/), the how-to root marker, the six framework-contract docs
-    (wiki/best-practices/framework/) and the README of wiki/best-practices/local/, kept once in the
+    (wiki/best-practices/framework/), the README of wiki/best-practices/local/ and the four review-page files seeded
+    there (created when missing, never replaced once edited), kept once in the
     global-toolset notebook. No project wiki carries a copy any more, so nothing else is touched.
     A global install (`--mode tooling`,
     `install-wiki.ps1 -RefreshOnly`) does the same as one of its steps; this is the narrow path after a
     docs-only change. The toolset is created and registered when it is not there yet.
 
-    --check reports what a refresh would add, replace or remove and writes nothing: exit 1 when anything
-    would change, so a script can gate on it."""
+    --check reports what a refresh would add, replace, remove or seed (and the edited files it would keep, and any
+    problem with the package's shipped-versions.json) and writes nothing: exit 1 when anything would change or the
+    list has a problem, so a script can gate on it."""
     bootstrap = _derive_bootstrap_source(args)
     if not bootstrap:
         _err("could not find bootstrap source. Pass --bootstrap-source <path> or run Phase A first.")
@@ -828,12 +831,16 @@ def phase_docs(args):
         for rel in status["kept"]:
             print(f"  edited, kept: {Path(rel).name}")
         for problem in status["problems"]:
-            print(f"  PROBLEM  {problem}")
+            print(f"  PROBLEM: {problem}")
         if not registered:
             print(f"  not registered: a refresh would create and register {root.as_posix()}")
         if status["state"] == "current" and registered and not status["problems"]:
             _ok(f"docs check: the global toolset at {status['root']} matches the framework")
             return 0
+        if status["problems"]:  # a refresh exits 1 for the list too, so it is no advice
+            _warn(f"docs check: the global toolset at {status['root']} has a problem (see above) -- nothing written "
+                  "(--check)")
+            return 1
         _warn(f"docs check: the global toolset at {status['root']} is {status['state']} -- nothing written "
               "(--check); run the same command without --check to refresh it")
         return 1
@@ -844,6 +851,8 @@ def phase_docs(args):
             print(f"  {verb}{label}: {rel}")
     for rel in status["kept"]:
         print(f"  edited, kept: {Path(rel).name}")
+    for problem in status["problems"]:
+        print(f"  PROBLEM: {problem}")
     failed = status.get("failed") or []
     for entry in failed:
         print(f"FAILED {entry['path']}: {entry['reason']}")
@@ -1519,7 +1528,7 @@ def main():
                         help="Print actions without writing")
     parser.add_argument("--check", action="store_true",
                         help="With --phase docs only: list what a refresh of the global toolset would add, "
-                             "replace or remove, and write nothing. Exit 1 when anything would change.")
+                             "replace, remove or seed, and write nothing. Exit 1 when anything would change.")
     parser.add_argument("--overwrite-local", metavar="NAME", default=None,
                         help="With --phase docs only: take the gold copy of one seeded file of the toolset's local/ "
                              "folder (colours.md, review-page.html, ingest-review.md, overnight-review.md) over your "

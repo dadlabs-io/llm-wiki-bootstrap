@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for the seeded files of the global toolset's local/ folder (task #280). Never shipped.
+"""Checks for the seeded files of the global toolset's local/ folder. Never shipped.
 
     uv run python tests/scripts/test_seeded_local_files.py [test_name ...]    # exit 0 = every check passed
 
@@ -641,7 +641,113 @@ def test_an_empty_overwrite_local_name_is_refused_with_check_or_without_phase_do
         check("nothing was written or renamed", _snapshot(Path(t)) == before)
 
 
-TESTS = (test_seed_writes_the_four_files_from_the_gold, test_status_lists_the_four_missing_files_as_seed,
+# Fix round 1 (review findings spec-3, spec-4, spec-6, spec-10, standards-3, standards-9).
+def _current_toolset_with_a_broken_list(t: str, label: str):
+    """A toolset equal to the gold in every file, whose package list is then broken as `label` says."""
+    root = _toolset_in(Path(t))
+    pkg = _package_with_versions(Path(t))
+    it.seed_toolset(pkg)
+    BROKEN_LISTS[label](pkg)
+    return root, pkg
+
+
+def test_check_with_a_broken_list_does_not_end_on_is_current():
+    for label in BROKEN_LISTS:
+        with tempfile.TemporaryDirectory() as t:
+            _root, pkg = _current_toolset_with_a_broken_list(t, label)
+            p = _docs_phase_from(pkg, "--check")
+            last = [ln for ln in p.stderr.splitlines() if ln.strip()][-1:]
+            said = " ".join(last)
+            check(f"{label}: exit 1 and the last line says the toolset has a problem",
+                  p.returncode == 1 and "has a problem" in said, (p.returncode, said))
+            check(f"{label}: the last line neither says `is current` nor advises a refresh",
+                  "is current" not in said and "without --check" not in said, said)
+
+
+def test_a_broken_list_prints_a_problem_line_whatever_the_run_mode():
+    for label in BROKEN_LISTS:
+        with tempfile.TemporaryDirectory() as t:
+            _root, pkg = _broken_toolset(t, label)
+            before = _snapshot(Path(t))
+            p = _docs_phase_from(pkg, "--dry-run")
+            lines = [ln.strip() for ln in p.stdout.splitlines()]
+            check(f"{label}: --dry-run prints a PROBLEM line naming the list",
+                  any(ln.startswith("PROBLEM:") and "shipped-versions.json" in ln for ln in lines), p.stdout[-400:])
+            check(f"{label}: --dry-run still exits 0 and writes nothing", p.returncode == 0 and _snapshot(Path(t)) == before,
+                  (p.returncode, p.stderr[-200:]))
+            p = _docs_phase_from(pkg)
+            lines = [ln.strip() for ln in p.stdout.splitlines()]
+            check(f"{label}: a refresh prints a PROBLEM line naming the list",
+                  any(ln.startswith("PROBLEM:") and "shipped-versions.json" in ln for ln in lines), p.stdout[-400:])
+
+
+def test_the_problem_line_has_one_label_in_every_output():
+    with tempfile.TemporaryDirectory() as t:
+        root, pkg = _current_toolset_with_a_broken_list(t, "not JSON")
+        problem = it.toolset_status(pkg, root)["problems"][0]
+        status = {"state": "installed", "skills_expected": 1, "missing_skills": [], "scripts_expected": 1,
+                  "missing_scripts": [], "agents_expected": 1, "missing_agents": [], "skills_dest": "k",
+                  "stale_skills": [], "stale_scripts": [], "stale_agents": [],
+                  "toolset": {"state": "current", "root": "r", "add": [], "replace": [], "remove": [], "seed": [],
+                              "problems": [problem]}}
+        outputs = {"--check": _docs_phase_from(pkg, "--check").stdout, "format_tooling_status": it.format_tooling_status(status),
+                   "print_summary": _summary_with(seed=[], kept=[], problems=[problem])}
+        for where, text in outputs.items():
+            labels = [ln.split(problem)[0].strip() for ln in text.splitlines() if problem in ln]
+            check(f"{where}: the problem line is labelled `PROBLEM:`", "PROBLEM:" in labels, labels)
+
+
+def test_a_deeply_nested_list_is_a_named_problem_not_a_crash():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        _write_listing(pkg, "[" * 100000 + "]" * 100000)
+        try:
+            st = it.toolset_status(pkg, root)
+        except RecursionError as e:
+            check("toolset_status does not raise", False, repr(e))
+            return
+        check("one problem, naming shipped-versions.json", len(st["problems"]) == 1 and "shipped-versions.json" in st["problems"][0],
+              st["problems"])
+        check("every differing copy is kept and the refresh puts the list in failed",
+              [e["path"] for e in it.seed_toolset(pkg)["failed"]] == [_listing(pkg).as_posix()])
+
+
+def test_a_list_that_is_not_json_names_the_parsers_error():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        _write_listing(pkg, "{not json")
+        problem = it.toolset_status(pkg, root)["problems"][0]
+        check("the problem says what the parser said and where",
+              "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)" in problem, problem)
+
+
+def test_overwrite_local_dry_run_with_no_local_copy_claims_no_saved_copy():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        before = _snapshot(Path(t))
+        p = _docs_phase_from(pkg, "--overwrite-local", "colours.md", "--dry-run")
+        said = p.stdout + p.stderr
+        check("exit 0 and a line saying it would write the gold colours.md",
+              p.returncode == 0 and "would write" in said and "colours.md" in said, (p.returncode, said[-300:]))
+        check("the line names no saved, backed-up or .bak copy",
+              not any(w in said.lower() for w in ("save", "backup", "backed up", ".bak")), said[-300:])
+        check("nothing was written", _snapshot(Path(t)) == before)
+
+
+# Written after this round's hand mutation pass: it pins F12 (the destination dropped from the dry-run line).
+def test_overwrite_local_dry_run_with_no_local_copy_names_where_it_would_write():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        p = _docs_phase_from(pkg, "--overwrite-local", "colours.md", "--dry-run")
+        check("the line names the file it would write, in the toolset's local/ folder",
+              (root / LOCAL_DIR / "colours.md").as_posix() in p.stdout, p.stdout[-300:])
+
+
+TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_four_missing_files_as_seed,
          test_phase_docs_check_lists_the_four_missing_files,
          test_one_failed_copy_is_listed_failed_the_other_three_are_written,
          test_dry_run_lists_the_four_files_writing_nothing,
@@ -667,7 +773,13 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold, test_status_lists_the_fo
          test_a_package_with_no_local_readme_still_seeds_a_fresh_toolset,
          test_overwrite_local_writes_the_gold_into_a_toolset_with_no_local_folder,
          test_overwrite_local_says_where_it_saved_the_edit,
-         test_an_empty_overwrite_local_name_is_refused_with_check_or_without_phase_docs)
+         test_an_empty_overwrite_local_name_is_refused_with_check_or_without_phase_docs,
+         test_check_with_a_broken_list_does_not_end_on_is_current,
+         test_a_broken_list_prints_a_problem_line_whatever_the_run_mode,
+         test_the_problem_line_has_one_label_in_every_output, test_a_deeply_nested_list_is_a_named_problem_not_a_crash,
+         test_a_list_that_is_not_json_names_the_parsers_error,
+         test_overwrite_local_dry_run_with_no_local_copy_claims_no_saved_copy,
+         test_overwrite_local_dry_run_with_no_local_copy_names_where_it_would_write)
 
 
 def _run(fn):

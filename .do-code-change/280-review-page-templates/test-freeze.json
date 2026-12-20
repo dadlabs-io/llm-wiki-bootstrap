@@ -830,5 +830,108 @@
       "reason": "written after the hand mutation pass; passes on the unmutated code; kills M83 (an empty name treated as no option)",
       "date": "2026-12-20"
     }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_check_with_a_broken_list_does_not_end_on_is_current",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4c8e168bf0393256b57cc3a6aceb55e02065d52c18860bb927c9069ee6414fa3",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_check_with_a_broken_list_does_not_end_on_is_current",
+      "exit": 1,
+      "tail": "FAIL test_check_with_a_broken_list_does_not_end_on_is_current: missing: the last line neither says `is current` nor advises a refresh  [[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp63xf666q/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it]\nFAIL test_check_with_a_broken_list_does_not_end_on_is_current: not JSON: exit 1 and the last line says the toolset has a problem  [(1, '[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpdttzgqtv/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it')]\nFAIL test_check_with_a_broken_list_does_not_end_on_is_current: not JSON: the last line neither says `is current` nor advises a refresh  [[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpdttzgqtv/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it]\nFAIL test_check_with_a_broken_list_does_not_end_on_is_current: a list, not an object: exit 1 and the last line says the toolset has a problem  [(1, '[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp8v0escoy/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it')]\nFAIL test_check_with_a_broken_list_does_not_end_on_is_current: a list, not an object: the last line neither says `is current` nor advises a refresh  [[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp8v0escoy/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it]\nFAIL test_check_with_a_broken_list_does_not_end_on_is_current: a name maps to a string, not a list: exit 1 and the last line says the toolset has a problem  [(1, '[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmprhb0k3p1/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it')]\nFAIL test_check_with_a_broken_list_does_not_end_on_is_current: a name maps to a string, not a list: the last line neither says `is current` nor advises a refresh  [[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmprhb0k3p1/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it]\nFAIL test_check_with_a_broken_list_does_not_end_on_is_current: an entry that is not 64 hex: exit 1 and the last line says the toolset has a problem  [(1, '[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpife272kc/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it')]\nFAIL test_check_with_a_broken_list_does_not_end_on_is_current: an entry that is not 64 hex: the last line neither says `is current` nor advises a refresh  [[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpife272kc/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it]\nFAIL test_check_with_a_broken_list_does_not_end_on_is_current: an entry that is not a string: exit 1 and the last line says the toolset has a problem  [(1, '[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpsp3wkj7q/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it')]\nFAIL test_check_with_a_broken_list_does_not_end_on_is_current: an entry that is not a string: the last line neither says `is current` nor advises a refresh  [[new-wiki] ! docs check: the global toolset at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpsp3wkj7q/vault/notebooks/global-toolset is current -- nothing written (--check); run the same command without --check to refresh it]\n0/12 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_broken_list_prints_a_problem_line_whatever_the_run_mode",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "37a144c87a3dee2ea4590c4177007aa1b3abcd417bb37897e237f9dae01cd0ce",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_broken_list_prints_a_problem_line_whatever_the_run_mode",
+      "exit": 1,
+      "tail": "]\nFAIL test_a_broken_list_prints_a_problem_line_whatever_the_run_mode: an entry that is not a string: --dry-run prints a PROBLEM line naming the list  [  would be seeded: wiki/best-practices/local/overnight-review.md\n  edited, kept: colours.md\n  edited, kept: review-page.html\n]\nPASS test_a_broken_list_prints_a_problem_line_whatever_the_run_mode: an entry that is not a string: --dry-run still exits 0 and writes nothing\nFAIL test_a_broken_list_prints_a_problem_line_whatever_the_run_mode: an entry that is not a string: a refresh prints a PROBLEM line naming the list  [  seeded: wiki/best-practices/local/overnight-review.md\n  edited, kept: colours.md\n  edited, kept: review-page.html\nFAILED C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp3tz2t443/pkg/seed/best-practices-local/shipped-versions.json: seed/best-practices-local/shipped-versions.json: has the wrong shape (an object of file name -> list of 64-hex fingerprints)\n]\n6/18 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_the_problem_line_has_one_label_in_every_output",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a9f96c9a67d4d13903ce504629f922a0f813a451627f008fb905be52513ec15e",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_the_problem_line_has_one_label_in_every_output",
+      "exit": 1,
+      "tail": "FAIL test_the_problem_line_has_one_label_in_every_output: --check: the problem line is labelled `PROBLEM:`  [['PROBLEM']]\nPASS test_the_problem_line_has_one_label_in_every_output: format_tooling_status: the problem line is labelled `PROBLEM:`\nPASS test_the_problem_line_has_one_label_in_every_output: print_summary: the problem line is labelled `PROBLEM:`\n2/3 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_deeply_nested_list_is_a_named_problem_not_a_crash",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "df86fabbd3e42176192835e312f9b771de7f3a48d046ac198f2535703fa160f8",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_deeply_nested_list_is_a_named_problem_not_a_crash",
+      "exit": 1,
+      "tail": "FAIL test_a_deeply_nested_list_is_a_named_problem_not_a_crash: toolset_status does not raise  [RecursionError('maximum recursion depth exceeded while decoding a JSON array from a unicode string')]\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_list_that_is_not_json_names_the_parsers_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2059f3ece207741c68f55702ca80f004b01391871807ed1b388da5d662377a90",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_list_that_is_not_json_names_the_parsers_error",
+      "exit": 1,
+      "tail": "FAIL test_a_list_that_is_not_json_names_the_parsers_error: the problem says what the parser said and where  [seed/best-practices-local/shipped-versions.json: is not valid JSON]\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_overwrite_local_dry_run_with_no_local_copy_claims_no_saved_copy",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9a67e0e3feef3eab8318ca1c9f689eafb2e287f93caa73de7c813db65d6c50a9",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_overwrite_local_dry_run_with_no_local_copy_claims_no_saved_copy",
+      "exit": 1,
+      "tail": "FAIL test_overwrite_local_dry_run_with_no_local_copy_claims_no_saved_copy: exit 0 and a line saying it would write the gold colours.md  [(0, '  would save C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpupvo1tfe/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md as colours.md.bak and write the gold colours.md\\n')]\nFAIL test_overwrite_local_dry_run_with_no_local_copy_claims_no_saved_copy: the line names no saved, backed-up or .bak copy  [  would save C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpupvo1tfe/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md as colours.md.bak and write the gold colours.md\n]\nPASS test_overwrite_local_dry_run_with_no_local_copy_claims_no_saved_copy: nothing was written\n1/3 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_overwrite_local_dry_run_with_no_local_copy_names_where_it_would_write",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cb7d1746d8f884c11b5e6675d67c491ff3206816e8912d84cc14b248e837507f",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "written after this round's hand mutation pass; passes on the unmutated code; kills F12 (the destination path dropped from the dry-run line when no local copy exists)",
+      "date": "2026-12-20"
+    }
   }
 ]
