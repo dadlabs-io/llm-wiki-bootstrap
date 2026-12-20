@@ -111,7 +111,7 @@ uv run python scripts/new-wiki.py --phase docs --check   # preview, writes nothi
 uv run python scripts/new-wiki.py --phase docs           # refresh
 uv run python scripts/new-wiki.py --phase docs --overwrite-local colours.md   # take the framework's copy of one review-page file over yours (yours is saved as colours.md.bak first)
 ```
-The refresh also creates the four review-page files in the toolset's `wiki/best-practices/local/` when they are missing and keeps any you changed, naming it `edited, kept: <file>` (see the user guide's "Building a review page"). `--overwrite-local` takes one of those four names, works only with `--phase docs`, and refuses when `<file>.bak` already exists.
+The refresh also creates the four review-page files in the toolset's `wiki/best-practices/local/` when they are missing and keeps any you changed, naming it `edited, kept: <file>` (see the user guide's "Building a review page"). `--overwrite-local` takes one of those four names, works only with `--phase docs`, and refuses when `<file>.bak` already exists. When a file is locked (an editor holding it open on Windows), it names the file and the error, exits 1, and loses nothing: your copy is put back, or, if that fails too, left as `<file>.bak` with its path in the message.
 A bundled install (skills copied into the project) refreshes them by re-running the scaffold
 against the same folder with `--force`.
 

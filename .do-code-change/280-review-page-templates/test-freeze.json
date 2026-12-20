@@ -963,5 +963,258 @@
       "tail": "FAIL test_the_status_line_counts_the_files_to_seed: a toolset stale only through seeded files says `2 to seed`  [Global tooling: installed - 1/1 skills, 1/1 scripts, 1/1 agents at k\n  global toolset docs: stale at r (0 to add, 0 to replace, 0 to remove)]\nFAIL test_the_status_line_counts_the_files_to_seed: an older status dict without `seed` still prints, counting 0  [Global tooling: installed - 1/1 skills, 1/1 scripts, 1/1 agents at k\n  global toolset docs: stale at r (0 to add, 0 to replace, 0 to remove)]\n0/2 passed",
       "date": "2026-12-20"
     }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_bak_copy_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "67b75da7b16832504bd8a61696cdb701fb68d41fdedabb83685b666705362c5c",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_bak_copy_exits_1: exit 1, no traceback  [raised PermissionError: [Errno 13] the file is held open]\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "67b75da7b16832504bd8a61696cdb701fb68d41fdedabb83685b666705362c5c"
+      }
+    ],
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d35811954074203c3f84d0bfa10320e2800602162281fd1ffa0c41bc2d3f583f",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_bak_copy_message_names_the_file_with_the_os_error: one line names colours.md with the OS error\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "d35811954074203c3f84d0bfa10320e2800602162281fd1ffa0c41bc2d3f583f"
+      }
+    ],
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "79d2510ec0b134cdadfe76a29ad95493942cb53e5bc58f13eeb287b6102aa880",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: the half-made .bak is gone  [b'part']\nPASS test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: the user's file is as it was\n1/2 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "79d2510ec0b134cdadfe76a29ad95493942cb53e5bc58f13eeb287b6102aa880"
+      }
+    ],
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_gold_write_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "edc5fa49b501e980e01e43204db4d6bf0c93a67d3418c9c34a3bfab3764d40fd",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_gold_write_exits_1: exit 1, no traceback  [raised PermissionError: [Errno 13] the file is held open]\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "edc5fa49b501e980e01e43204db4d6bf0c93a67d3418c9c34a3bfab3764d40fd"
+      }
+    ],
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_gold_write_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1999f0553580d0e20a1a016542024b3386a79090380e6ef07ca01794b268d0b6",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_gold_write_message_names_the_file_with_the_os_error: one line names colours.md with the OS error\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "1999f0553580d0e20a1a016542024b3386a79090380e6ef07ca01794b268d0b6"
+      }
+    ],
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3610fec6c151b944d6e475f5558fdf901a71b3e753240177cbbc6886c419bfac",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak: the user's bytes are back in colours.md, though the write had truncated it  [(b'my own navy\\r\\n', b'')]\nFAIL test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak: the .bak is gone, since the copy it saved is back  [b'my own navy\\r\\n']\n0/2 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "3610fec6c151b944d6e475f5558fdf901a71b3e753240177cbbc6886c419bfac"
+      }
+    ],
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_put_back_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e3e143206628472bff3acaf1ba6eb96697ce9c03a6d66f2f3e0fbc045eedc2da",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_put_back_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_put_back_exits_1: exit 1, no traceback  [raised PermissionError: [Errno 13] the file is held open]\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "e3e143206628472bff3acaf1ba6eb96697ce9c03a6d66f2f3e0fbc045eedc2da"
+      }
+    ],
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_put_back_message_names_the_file_with_the_bak_path",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "506d31c66d124d6a89066a8504ea1f8e1dc3f9ed9f8b22ebe7592b3201279304",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_put_back_message_names_the_file_with_the_bak_path",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_put_back_message_names_the_file_with_the_bak_path: one line names colours.md and the path of the saved copy\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "506d31c66d124d6a89066a8504ea1f8e1dc3f9ed9f8b22ebe7592b3201279304"
+      }
+    ],
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_local_folder_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7ed0fb49ab846ebc46ad9c68693eead57d129fd24e83df0a5084c71305b460df",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_local_folder_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_local_folder_exits_1: exit 1, no traceback  [raised PermissionError: [Errno 13] the file is held open]\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "7ed0fb49ab846ebc46ad9c68693eead57d129fd24e83df0a5084c71305b460df"
+      }
+    ],
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_local_folder_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4881d90b1836404b6c7d8b4e5a68e3fcdc0b8baf636472ec934309fb89449cc5",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_local_folder_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_local_folder_message_names_the_file_with_the_os_error: one line names colours.md with the OS error\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "4881d90b1836404b6c7d8b4e5a68e3fcdc0b8baf636472ec934309fb89449cc5"
+      }
+    ],
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_put_back_keeps_the_bak_with_the_users_bytes",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d089028dcec9c0efcfa80bf96a06c095d62ed78fe8309a6142edec1ce151b52c",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "passes on the code from before this round too (the old code never removes the .bak); its bite is the mutant that deletes the .bak when putting the copy back fails (M6), which this test alone kills in the scratch-copy pass",
+      "date": "2026-12-20"
+    }
   }
 ]

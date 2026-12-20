@@ -13,13 +13,17 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import importlib.util
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
+import types
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -771,6 +775,136 @@ def test_the_status_line_counts_the_files_to_seed():
     check("an older status dict without `seed` still prints, counting 0", "0 to seed" in text, text)
 
 
+OS_ERROR_TEXT = "the file is held open"
+
+
+def _new_wiki_module():
+    """new-wiki.py loaded in this process, so its calls to shutil and os can be patched."""
+    spec = importlib.util.spec_from_file_location("new_wiki_under_test", ROOT / "scripts" / "new-wiki.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _overwrite_local_with_a_failing(case: str) -> dict:
+    """Run --overwrite-local colours.md in this process with one OS call made to fail, and report what came back and
+    what is on disk. case: `bak` (the copy to colours.md.bak fails after writing part of it), `gold` (the write of the
+    gold fails after truncating the user's file), `restore` (that, and putting the user's copy back fails too), `mkdir`
+    (the local/ folder cannot be made; the toolset has no local/ folder yet)."""
+    nw = _new_wiki_module()
+    real_copy, real_mkdir = shutil.copyfile, Path.mkdir
+
+    def fail():
+        return PermissionError(13, OS_ERROR_TEXT)
+
+    def fake_copy(src, dst, *a, **k):
+        is_bak = str(dst).endswith(".bak")
+        if case == "bak" and is_bak:
+            Path(dst).write_bytes(b"part")
+            raise fail()
+        if case in ("gold", "restore") and not is_bak:
+            Path(dst).write_bytes(b"")
+            raise fail()
+        return real_copy(src, dst, *a, **k)
+
+    def fake_mkdir(self, *a, **k):
+        if case == "mkdir" and self.as_posix().endswith(LOCAL_DIR):
+            raise fail()
+        return real_mkdir(self, *a, **k)
+
+    def fake_replace(src, dst):
+        raise PermissionError(13, "the user's copy cannot be put back")
+
+    with tempfile.TemporaryDirectory() as t:
+        if case == "mkdir":
+            root = _toolset_in(Path(t))
+            pkg = _package_with_versions(Path(t))
+        else:
+            root, pkg = _stale_toolset_with_an_edit(t)
+        dst = root / LOCAL_DIR / "colours.md"
+        bak = dst.with_name("colours.md.bak")
+        before = dst.read_bytes() if dst.is_file() else None
+        args = types.SimpleNamespace(overwrite_local="colours.md", dry_run=False)
+        err, out = io.StringIO(), io.StringIO()
+        patches = [mock.patch.object(shutil, "copyfile", fake_copy), mock.patch.object(Path, "mkdir", fake_mkdir)]
+        if case == "restore":
+            patches.append(mock.patch.object(os, "replace", fake_replace))
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out), contextlib.ExitStack() as stack:
+            for p in patches:
+                stack.enter_context(p)
+            try:
+                rc = nw._overwrite_local(args, pkg)
+            except Exception as e:  # a traceback escaping is a failed check below, not a crash of the test
+                rc = f"raised {type(e).__name__}: {e}"
+        return {"rc": rc, "said": err.getvalue() + out.getvalue(), "before": before,
+                "dst": dst.read_bytes() if dst.is_file() else None,
+                "bak": bak.read_bytes() if bak.is_file() else None, "bak_path": bak.as_posix(), "dst_path": dst.as_posix()}
+
+
+def test_a_failed_bak_copy_exits_1():
+    r = _overwrite_local_with_a_failing("bak")
+    check("exit 1, no traceback", r["rc"] == 1, r["rc"])
+
+
+def test_a_failed_bak_copy_message_names_the_file_with_the_os_error():
+    r = _overwrite_local_with_a_failing("bak")
+    check("one line names colours.md with the OS error", any("colours.md" in ln and OS_ERROR_TEXT in ln
+          for ln in r["said"].splitlines()), r["said"][-300:])
+
+
+def test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact():
+    r = _overwrite_local_with_a_failing("bak")
+    check("the half-made .bak is gone", r["bak"] is None, r["bak"])
+    check("the user's file is as it was", r["before"] is not None and b"my own navy" in r["before"] and r["dst"] == r["before"],
+          (r["before"], r["dst"]))
+
+
+def test_a_failed_gold_write_exits_1():
+    r = _overwrite_local_with_a_failing("gold")
+    check("exit 1, no traceback", r["rc"] == 1, r["rc"])
+
+
+def test_a_failed_gold_write_message_names_the_file_with_the_os_error():
+    r = _overwrite_local_with_a_failing("gold")
+    check("one line names colours.md with the OS error", any("colours.md" in ln and OS_ERROR_TEXT in ln
+          for ln in r["said"].splitlines()), r["said"][-300:])
+
+
+def test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak():
+    r = _overwrite_local_with_a_failing("gold")
+    check("the user's bytes are back in colours.md, though the write had truncated it",
+          r["before"] is not None and b"my own navy" in r["before"] and r["dst"] == r["before"], (r["before"], r["dst"]))
+    check("the .bak is gone, since the copy it saved is back", r["bak"] is None, r["bak"])
+
+
+def test_a_failed_put_back_exits_1():
+    r = _overwrite_local_with_a_failing("restore")
+    check("exit 1, no traceback", r["rc"] == 1, r["rc"])
+
+
+def test_a_failed_put_back_message_names_the_file_with_the_bak_path():
+    r = _overwrite_local_with_a_failing("restore")
+    check("one line names the path of colours.md and the path of the saved copy",
+          any(r["dst_path"] + ":" in ln and r["bak_path"] in ln for ln in r["said"].splitlines()), r["said"][-300:])
+
+
+def test_a_failed_put_back_keeps_the_bak_with_the_users_bytes():
+    r = _overwrite_local_with_a_failing("restore")
+    check("colours.md.bak still holds the user's edit",
+          r["before"] is not None and b"my own navy" in r["before"] and r["bak"] == r["before"], (r["before"], r["bak"]))
+
+
+def test_a_failed_local_folder_exits_1():
+    r = _overwrite_local_with_a_failing("mkdir")
+    check("exit 1, no traceback", r["rc"] == 1, r["rc"])
+
+
+def test_a_failed_local_folder_message_names_the_file_with_the_os_error():
+    r = _overwrite_local_with_a_failing("mkdir")
+    check("one line names colours.md with the OS error", any("colours.md" in ln and OS_ERROR_TEXT in ln
+          for ln in r["said"].splitlines()), r["said"][-300:])
+
+
 TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_four_missing_files_as_seed,
          test_phase_docs_check_lists_the_four_missing_files,
          test_one_failed_copy_is_listed_failed_the_other_three_are_written,
@@ -805,7 +939,14 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_fou
          test_overwrite_local_dry_run_with_no_local_copy_claims_no_saved_copy,
          test_overwrite_local_dry_run_with_no_local_copy_names_where_it_would_write,
          test_a_dry_run_with_a_broken_list_does_not_end_on_a_success_line,
-         test_the_status_line_counts_the_files_to_seed)
+         test_the_status_line_counts_the_files_to_seed,
+         test_a_failed_bak_copy_exits_1, test_a_failed_bak_copy_message_names_the_file_with_the_os_error,
+         test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact,
+         test_a_failed_gold_write_exits_1, test_a_failed_gold_write_message_names_the_file_with_the_os_error,
+         test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak,
+         test_a_failed_put_back_exits_1, test_a_failed_put_back_message_names_the_file_with_the_bak_path,
+         test_a_failed_put_back_keeps_the_bak_with_the_users_bytes,
+         test_a_failed_local_folder_exits_1, test_a_failed_local_folder_message_names_the_file_with_the_os_error)
 
 
 def _run(fn):

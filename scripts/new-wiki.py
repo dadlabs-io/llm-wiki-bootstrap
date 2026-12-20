@@ -775,7 +775,8 @@ def _drive_oauth_walkthrough(scripts_dir: Path):
 def _overwrite_local(args, bootstrap) -> int:
     """--overwrite-local <name>: take the gold copy of one seeded file over the user's edited one, saving the edit as
     <name>.bak first. Acts on that one file alone (it returns before seed_toolset, so nothing else in the toolset
-    changes). Exit 2 for a name outside the seeded list or when <name>.bak exists."""
+    changes). Exit 2 for a name outside the seeded list or when <name>.bak exists; exit 1, naming the file, when a copy
+    or the folder fails (a half-made .bak is removed, and the user's copy is put back, or kept as .bak when that fails)."""
     seeded = {rel.name: src for rel, src in toolset_seeded_files(bootstrap).items()}
     name = args.overwrite_local
     if name not in seeded:
@@ -792,9 +793,28 @@ def _overwrite_local(args, bootstrap) -> int:
                else f"  would write the gold {name} to {dst.as_posix()}"))
         return 0
     if had_copy:
-        shutil.copyfile(dst, bak)
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(seeded[name], dst)
+        try:
+            shutil.copyfile(dst, bak)
+        except OSError as e:
+            try:
+                bak.unlink(missing_ok=True)
+            except OSError:
+                pass
+            _err(f"--overwrite-local: could not save {dst.as_posix()} as {bak.name}: {e}; nothing was changed")
+            return 1
+    try:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(seeded[name], dst)
+    except OSError as e:
+        if had_copy:
+            try:
+                os.replace(bak, dst)
+            except OSError as e2:
+                _err(f"--overwrite-local: could not write {dst.as_posix()}: {e}; and putting your copy back failed ({e2}): "
+                     f"your copy is saved at {bak.as_posix()}")
+                return 1
+        _err(f"--overwrite-local: could not write {dst.as_posix()}: {e}; " + ("your copy is as it was" if had_copy else "nothing was written"))
+        return 1
     _ok(f"--overwrite-local: wrote the gold {name}" + (f"; your copy is saved as {bak.as_posix()}" if had_copy else ""))
     return 0
 
