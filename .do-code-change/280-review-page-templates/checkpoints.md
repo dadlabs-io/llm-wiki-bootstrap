@@ -54,3 +54,10 @@ key) — the step-1 tests' shared `_package` helper writes no `shipped-versions.
 five frozen tests red; fix: `_package` writes a valid list and the five are re-frozen (asked of Mark). Plan error
 fixed: `--check` exits 1 while `problems` is non-empty. Owed to the next dispatch: name reviews for steps 2-4,
 `print_summary` printing the `seed` count, then steps 5-6.
+
+## Implement — re-freeze agreed (2026-12-20)
+
+- Mark, terminal, 2026-12-20: "yes" to "OK to add a fingerprint list to that test setup and re-lock the 5 step-1
+  tests?" → `_package` in test_seeded_local_files.py writes a valid `shipped-versions.json`; the five step-1 tests it
+  breaks are re-frozen, reason citing this answer. Dispatch 3: the broken-list bullet, name reviews for steps 2-4,
+  `print_summary`'s `seed` count.
