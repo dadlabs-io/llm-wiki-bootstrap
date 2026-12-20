@@ -827,9 +827,11 @@ def phase_docs(args):
                 print(f"  {key.upper():<8} {rel}")
         for rel in status["kept"]:
             print(f"  edited, kept: {Path(rel).name}")
+        for problem in status["problems"]:
+            print(f"  PROBLEM  {problem}")
         if not registered:
             print(f"  not registered: a refresh would create and register {root.as_posix()}")
-        if status["state"] == "current" and registered:
+        if status["state"] == "current" and registered and not status["problems"]:
             _ok(f"docs check: the global toolset at {status['root']} matches the framework")
             return 0
         _warn(f"docs check: the global toolset at {status['root']} is {status['state']} -- nothing written "

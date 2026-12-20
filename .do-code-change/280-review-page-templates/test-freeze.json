@@ -1,88 +1,6 @@
 [
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_seed_writes_the_four_files_from_the_gold",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "b79abaa7f4eb459049370c402d342b33654cebc13f97d3e763851f5d928a8870",
-    "frozen_at_step": 1,
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_seed_writes_the_four_files_from_the_gold",
-      "exit": 1,
-      "tail": "FAIL test_seed_writes_the_four_files_from_the_gold: each of the four is written, byte for byte as the gold copy  [{'colours.md': False, 'review-page.html': False, 'ingest-review.md': False, 'overnight-review.md': False}]\nPASS test_seed_writes_the_four_files_from_the_gold: status is current afterwards\n1/2 passed",
-      "date": "2026-12-20"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_status_lists_the_four_missing_files_as_seed",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "e128581a424d3ae46d12e4d1a89e403c86c7f19bc2ed96f10fc4972c0fc3a2cc",
-    "frozen_at_step": 1,
-    "frozen_at": "2026-12-20",
-    "green_reason": {
-      "reason": "the status code was written for test_seed_writes_the_four_files_from_the_gold, which needs the seed list; bite shown by a transient mutation (state ignores seed): this test failed with state 'current', then the line was restored",
-      "date": "2026-12-20"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_phase_docs_check_lists_the_four_missing_files",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "85e5f3d7bfef2fb58263f04d4013250dbe1983171fb56cb6ba26b343717ac204",
-    "frozen_at_step": 1,
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_phase_docs_check_lists_the_four_missing_files",
-      "exit": 1,
-      "tail": "FAIL test_phase_docs_check_lists_the_four_missing_files: --check: exit 1 and the four named on SEED lines  [(1, '')]\nPASS test_phase_docs_check_lists_the_four_missing_files: --check: nothing written\n1/2 passed",
-      "date": "2026-12-20"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_one_failed_copy_is_listed_failed_the_other_three_are_written",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "70d03e87c35aaf1d04ea9688fb903231599badef121d81eae38b42066ea88d29",
-    "frozen_at_step": 1,
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_one_failed_copy_is_listed_failed_the_other_three_are_written",
-      "exit": 1,
-      "tail": "FAIL test_one_failed_copy_is_listed_failed_the_other_three_are_written: seed_toolset does not raise  [PermissionError(13, 'Permission denied')]\n0/1 passed",
-      "date": "2026-12-20"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_dry_run_lists_the_four_files_writing_nothing",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "acad0064ca5e7d22d95d14e87bcc60a08d79d4fe3c5c65e42a67b1b6f3b09901",
-    "frozen_at_step": 1,
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_dry_run_lists_the_four_files_writing_nothing",
-      "exit": 1,
-      "tail": "PASS test_dry_run_lists_the_four_files_writing_nothing: seed_toolset(dry_run): seed lists the four\nFAIL test_dry_run_lists_the_four_files_writing_nothing: --dry-run: exit 0 and a `would be seeded: <file>` line for each of the four  [(0, '')]\nFAIL test_dry_run_lists_the_four_files_writing_nothing: --dry-run: the closing line counts the four  [[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp2c_wqr0q/vault/notebooks/global-toolset: 0 would be added, 0 would be replaced, 0 would be removed; registry: already\n]\nPASS test_dry_run_lists_the_four_files_writing_nothing: dry run: every file in the toolset has the same name and bytes as before\n2/4 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: the write check covered only the toolset; it now snapshots the registry and config too. Assertion strengthened, none loosened",
-        "date": "2026-12-20",
-        "step": 1,
-        "hash": "acad0064ca5e7d22d95d14e87bcc60a08d79d4fe3c5c65e42a67b1b6f3b09901"
-      }
-    ],
-    "unfrozen_reason": "name review round 1: the write check covered only the toolset; it now snapshots the registry and config too. Assertion strengthened, none loosened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_an_edited_file_is_kept_untouched",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -93,36 +11,6 @@
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_an_edited_file_is_kept_untouched",
       "exit": 1,
       "tail": "PASS test_an_edited_file_is_kept_untouched: the edited file is as the user left it\nFAIL test_an_edited_file_is_kept_untouched: it is in kept, alone  [None]\nPASS test_an_edited_file_is_kept_untouched: seed is empty and the state is current\nFAIL test_an_edited_file_is_kept_untouched: the status read again says the same  [{'root': 'C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp8qphzfx0/vault/notebooks/global-toolset', 'state': 'current', 'add': [], 'replace': [], 'remove': [], 'seed': []}]\n2/4 passed",
-      "date": "2026-12-20"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_user_file_in_local_is_in_no_list",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "c560d2f59b94ed33d4fa24a69e5975ba54a80a4530e9665851e35fb2380b5c82",
-    "frozen_at_step": 2,
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_user_file_in_local_is_in_no_list",
-      "exit": 1,
-      "tail": "PASS test_a_user_file_in_local_is_in_no_list: the user's file is untouched\nFAIL test_a_user_file_in_local_is_in_no_list: every list exists and none names the user's file  [[[], [], [], [], None]]\n1/2 passed",
-      "date": "2026-12-20"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_copy_equal_to_a_caught_up_gold_is_in_no_list",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "6939422573a62a40b97dc4d31cdd7b8961e46bed75ac97b0bbc250bed75fb646",
-    "frozen_at_step": 2,
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_copy_equal_to_a_caught_up_gold_is_in_no_list",
-      "exit": 1,
-      "tail": "FAIL test_a_copy_equal_to_a_caught_up_gold_is_in_no_list: in no list: seed and kept are both empty  [{'root': 'C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpyjb8rf41/vault/notebooks/global-toolset', 'state': 'current', 'add': [], 'replace': [], 'remove': [], 'seed': [], 'registered': 'already', 'failed': []}]\nPASS test_a_copy_equal_to_a_caught_up_gold_is_in_no_list: nothing is written\n1/2 passed",
       "date": "2026-12-20"
     }
   },
@@ -315,10 +203,363 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_valid_list_has_no_problems",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "361e8a490a6360bb67a984444c600d459323612bd3d6f546fe7e92a4368ac793",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_valid_list_has_no_problems",
+      "exit": 1,
+      "tail": "FAIL test_a_valid_list_has_no_problems: problems exists and is empty\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_package_with_no_seeded_gold_needs_no_list",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "abfec963dd9a61611f90eb3e0495502da61ab8bcd87dcc0a9df6ed2b2afb0a11",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_package_with_no_seeded_gold_needs_no_list",
+      "exit": 1,
+      "tail": "FAIL test_a_package_with_no_seeded_gold_needs_no_list: no list, no gold: problems exists and is empty  [{'root': 'C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpq8y8keo5/vault/notebooks/global-toolset', 'state': 'missing', 'add': ['wiki/best-practices/local/README.md'], 'replace': [], 'remove': [], 'seed': [], 'kept': []}]\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_broken_list_is_named_in_problems",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "df7c6d91b478d5e1c0bbcd7b82523f2501a34ebbc918aca33bf5307e6100a85d",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_broken_list_is_named_in_problems",
+      "exit": 1,
+      "tail": "FAIL test_a_broken_list_is_named_in_problems: missing: one problem, naming shipped-versions.json  [None]\nFAIL test_a_broken_list_is_named_in_problems: not JSON: one problem, naming shipped-versions.json  [None]\nFAIL test_a_broken_list_is_named_in_problems: a list, not an object: one problem, naming shipped-versions.json  [None]\nFAIL test_a_broken_list_is_named_in_problems: a name maps to a string, not a list: one problem, naming shipped-versions.json  [None]\nFAIL test_a_broken_list_is_named_in_problems: an entry that is not 64 hex: one problem, naming shipped-versions.json  [None]\nFAIL test_a_broken_list_is_named_in_problems: an entry that is not a string: one problem, naming shipped-versions.json  [None]\n0/6 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_broken_list_keeps_every_copy_that_differs_from_the_gold",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4975eb7d953e1a00bf70f85f27687a34f2c30e4af9c821f0ffdbd7fd6d0f0998",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_broken_list_keeps_every_copy_that_differs_from_the_gold",
+      "exit": 1,
+      "tail": "PASS test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: a list, not an object: the older review-page.html is not replaced on a guess\nPASS test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: a list, not an object: both are named as kept\nPASS test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: a name maps to a string, not a list: the user's own colours.md is as they left it\nFAIL test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: a name maps to a string, not a list: the older review-page.html is not replaced on a guess\nFAIL test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: a name maps to a string, not a list: both are named as kept  [['wiki/best-practices/local/colours.md']]\nPASS test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: an entry that is not 64 hex: the user's own colours.md is as they left it\nFAIL test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: an entry that is not 64 hex: the older review-page.html is not replaced on a guess\nFAIL test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: an entry that is not 64 hex: both are named as kept  [['wiki/best-practices/local/colours.md']]\nPASS test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: an entry that is not a string: the user's own colours.md is as they left it\nFAIL test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: an entry that is not a string: the older review-page.html is not replaced on a guess\nFAIL test_a_broken_list_keeps_every_copy_that_differs_from_the_gold: an entry that is not a string: both are named as kept  [['wiki/best-practices/local/colours.md']]\n12/18 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_broken_list_is_listed_in_failed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fcce48641e4e867fae43a1c49d6f71f3bfa93b1234e15ca451e2c101eef0a502",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_broken_list_is_listed_in_failed",
+      "exit": 1,
+      "tail": "FAIL test_a_broken_list_is_listed_in_failed: missing: failed names the list, with a reason  [[]]\nFAIL test_a_broken_list_is_listed_in_failed: not JSON: failed names the list, with a reason  [[]]\nFAIL test_a_broken_list_is_listed_in_failed: a list, not an object: failed names the list, with a reason  [[]]\nFAIL test_a_broken_list_is_listed_in_failed: a name maps to a string, not a list: failed names the list, with a reason  [[]]\nFAIL test_a_broken_list_is_listed_in_failed: an entry that is not 64 hex: failed names the list, with a reason  [[]]\nFAIL test_a_broken_list_is_listed_in_failed: an entry that is not a string: failed names the list, with a reason  [[]]\n0/6 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_format_tooling_status_prints_problems_when_current",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "11768c4ff2fc105405ab07eb5b17c1bafb14e675fe209b206981881b26511a2c",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_format_tooling_status_prints_problems_when_current",
+      "exit": 1,
+      "tail": "FAIL test_format_tooling_status_prints_problems_when_current: the status names the broken list although the toolset is current  [Global tooling: installed - 1/1 skills, 1/1 scripts, 1/1 agents at k]\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_print_summary_prints_problems",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b0e123e61d0e99ef5d40bb992b5d0e0bfc5fc4598424747b259ed413cfca703e",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_problems",
+      "exit": 1,
+      "tail": "FAIL test_print_summary_prints_problems: the install summary names the broken list  [ude\\settings.json (PreToolUse, Bash|PowerShell)\n  search mode:        \u2192 C:\\Users\\mark\\.claude\\wiki-config.json\n  global toolset:   wrote 0 new, 0 changed, removed 0; registry: already  \u2192 r\n  retired:          removed 0 files of skills, scripts or agents that no longer ship\n  placeholder {{WIKI_SCRIPTS_DIR}} \u2192 s\n  placeholder {{TOOLSET_DIR}}      \u2192\n  Restart Claude Code if these dirs are new so it picks up the\n  new skills + scripts.\n============================================================\n]\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_print_summary_prints_the_seed_count",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cdd8e343d94ac1c7488eb927c757d216c35b2ac103deee5839f6ac12d6b7e521",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_the_seed_count",
+      "exit": 1,
+      "tail": "FAIL test_print_summary_prints_the_seed_count: the toolset line says `2 seeded`  [  global toolset:   wrote 0 new, 0 changed, removed 0; registry: already  \u2192 r]\n0/1 passed",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_seed_writes_the_four_files_from_the_gold",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0a23e6aa0ba4ed1c5653692f24f964eab18d55928a57613a9cfe02888060fc86",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_seed_writes_the_four_files_from_the_gold",
+      "exit": 1,
+      "tail": "FAIL test_seed_writes_the_four_files_from_the_gold: each of the four is written, byte for byte as the gold copy  [{'colours.md': False, 'review-page.html': False, 'ingest-review.md': False, 'overnight-review.md': False}]\nPASS test_seed_writes_the_four_files_from_the_gold: status is current afterwards\n1/2 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 2: a package that ships seeded gold needs a valid shipped-versions.json, so these step-1 tests build their package with _package_with_versions (a valid list) instead of _package; Mark agreed 2026-12-20 (terminal, 'yes' to 're-lock the 5 step-1 tests', checkpoints.md 'Implement - re-freeze agreed'). Assertions unchanged, only the fixture call. Only test_one_failed_copy_is_listed_failed_the_other_three_are_written failed on the old fixture",
+        "date": "2026-12-20",
+        "step": 1,
+        "hash": "0a23e6aa0ba4ed1c5653692f24f964eab18d55928a57613a9cfe02888060fc86"
+      }
+    ],
+    "unfrozen_reason": "step 2: a package that ships seeded gold needs a valid shipped-versions.json, so these step-1 tests build their package with _package_with_versions (a valid list) instead of _package; Mark agreed 2026-12-20 (terminal, 'yes' to 're-lock the 5 step-1 tests', checkpoints.md 'Implement - re-freeze agreed'). Assertions unchanged, only the fixture call. Only test_one_failed_copy_is_listed_failed_the_other_three_are_written failed on the old fixture"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_status_lists_the_four_missing_files_as_seed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a1c726a669da5c2ab4573d29ae0fb4ac45e76cba84ad7adc5482ac560d80852c",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "the status code was written for test_seed_writes_the_four_files_from_the_gold, which needs the seed list; bite shown by a transient mutation (state ignores seed): this test failed with state 'current', then the line was restored",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 2: a package that ships seeded gold needs a valid shipped-versions.json, so these step-1 tests build their package with _package_with_versions (a valid list) instead of _package; Mark agreed 2026-12-20 (terminal, 'yes' to 're-lock the 5 step-1 tests', checkpoints.md 'Implement - re-freeze agreed'). Assertions unchanged, only the fixture call. Only test_one_failed_copy_is_listed_failed_the_other_three_are_written failed on the old fixture",
+        "date": "2026-12-20",
+        "step": 1,
+        "hash": "a1c726a669da5c2ab4573d29ae0fb4ac45e76cba84ad7adc5482ac560d80852c"
+      }
+    ],
+    "unfrozen_reason": "step 2: a package that ships seeded gold needs a valid shipped-versions.json, so these step-1 tests build their package with _package_with_versions (a valid list) instead of _package; Mark agreed 2026-12-20 (terminal, 'yes' to 're-lock the 5 step-1 tests', checkpoints.md 'Implement - re-freeze agreed'). Assertions unchanged, only the fixture call. Only test_one_failed_copy_is_listed_failed_the_other_three_are_written failed on the old fixture"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_phase_docs_check_lists_the_four_missing_files",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "33fef9451f3bfec0bace40837b62df697850e4e1ffe3206779a643405f9d84ba",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_phase_docs_check_lists_the_four_missing_files",
+      "exit": 1,
+      "tail": "FAIL test_phase_docs_check_lists_the_four_missing_files: --check: exit 1 and the four named on SEED lines  [(1, '')]\nPASS test_phase_docs_check_lists_the_four_missing_files: --check: nothing written\n1/2 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 2: a package that ships seeded gold needs a valid shipped-versions.json, so these step-1 tests build their package with _package_with_versions (a valid list) instead of _package; Mark agreed 2026-12-20 (terminal, 'yes' to 're-lock the 5 step-1 tests', checkpoints.md 'Implement - re-freeze agreed'). Assertions unchanged, only the fixture call. Only test_one_failed_copy_is_listed_failed_the_other_three_are_written failed on the old fixture",
+        "date": "2026-12-20",
+        "step": 1,
+        "hash": "33fef9451f3bfec0bace40837b62df697850e4e1ffe3206779a643405f9d84ba"
+      }
+    ],
+    "unfrozen_reason": "step 2: a package that ships seeded gold needs a valid shipped-versions.json, so these step-1 tests build their package with _package_with_versions (a valid list) instead of _package; Mark agreed 2026-12-20 (terminal, 'yes' to 're-lock the 5 step-1 tests', checkpoints.md 'Implement - re-freeze agreed'). Assertions unchanged, only the fixture call. Only test_one_failed_copy_is_listed_failed_the_other_three_are_written failed on the old fixture"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_one_failed_copy_is_listed_failed_the_other_three_are_written",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d78cc92cedfc21b2cb9660b11166f0b9df259db4f3d3e061c27de6f48b33e1c7",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_one_failed_copy_is_listed_failed_the_other_three_are_written",
+      "exit": 1,
+      "tail": "FAIL test_one_failed_copy_is_listed_failed_the_other_three_are_written: seed_toolset does not raise  [PermissionError(13, 'Permission denied')]\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "step 2: a package that ships seeded gold needs a valid shipped-versions.json, so these step-1 tests build their package with _package_with_versions (a valid list) instead of _package; Mark agreed 2026-12-20 (terminal, 'yes' to 're-lock the 5 step-1 tests', checkpoints.md 'Implement - re-freeze agreed'). Assertions unchanged, only the fixture call. Only test_one_failed_copy_is_listed_failed_the_other_three_are_written failed on the old fixture",
+        "date": "2026-12-20",
+        "step": 1,
+        "hash": "d78cc92cedfc21b2cb9660b11166f0b9df259db4f3d3e061c27de6f48b33e1c7"
+      }
+    ],
+    "unfrozen_reason": "step 2: a package that ships seeded gold needs a valid shipped-versions.json, so these step-1 tests build their package with _package_with_versions (a valid list) instead of _package; Mark agreed 2026-12-20 (terminal, 'yes' to 're-lock the 5 step-1 tests', checkpoints.md 'Implement - re-freeze agreed'). Assertions unchanged, only the fixture call. Only test_one_failed_copy_is_listed_failed_the_other_three_are_written failed on the old fixture"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_dry_run_lists_the_four_files_writing_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5e465be29563ac1ccac289978dd7ddb74aa15f9283809720d30e98a161b4bf2d",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_dry_run_lists_the_four_files_writing_nothing",
+      "exit": 1,
+      "tail": "PASS test_dry_run_lists_the_four_files_writing_nothing: seed_toolset(dry_run): seed lists the four\nFAIL test_dry_run_lists_the_four_files_writing_nothing: --dry-run: exit 0 and a `would be seeded: <file>` line for each of the four  [(0, '')]\nFAIL test_dry_run_lists_the_four_files_writing_nothing: --dry-run: the closing line counts the four  [[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp2c_wqr0q/vault/notebooks/global-toolset: 0 would be added, 0 would be replaced, 0 would be removed; registry: already\n]\nPASS test_dry_run_lists_the_four_files_writing_nothing: dry run: every file in the toolset has the same name and bytes as before\n2/4 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the write check covered only the toolset; it now snapshots the registry and config too. Assertion strengthened, none loosened",
+        "date": "2026-12-20",
+        "step": 1,
+        "hash": "acad0064ca5e7d22d95d14e87bcc60a08d79d4fe3c5c65e42a67b1b6f3b09901"
+      },
+      {
+        "reason": "step 2: a package that ships seeded gold needs a valid shipped-versions.json, so these step-1 tests build their package with _package_with_versions (a valid list) instead of _package; Mark agreed 2026-12-20 (terminal, 'yes' to 're-lock the 5 step-1 tests', checkpoints.md 'Implement - re-freeze agreed'). Assertions unchanged, only the fixture call. Only test_one_failed_copy_is_listed_failed_the_other_three_are_written failed on the old fixture",
+        "date": "2026-12-20",
+        "step": 1,
+        "hash": "5e465be29563ac1ccac289978dd7ddb74aa15f9283809720d30e98a161b4bf2d"
+      }
+    ],
+    "unfrozen_reason": "step 2: a package that ships seeded gold needs a valid shipped-versions.json, so these step-1 tests build their package with _package_with_versions (a valid list) instead of _package; Mark agreed 2026-12-20 (terminal, 'yes' to 're-lock the 5 step-1 tests', checkpoints.md 'Implement - re-freeze agreed'). Assertions unchanged, only the fixture call. Only test_one_failed_copy_is_listed_failed_the_other_three_are_written failed on the old fixture"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_broken_list_does_not_stop_a_missing_file_being_created",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "77bd679157a1a0a2644baf0d698641e6c000dd3bced99e85bf35af9225f9b35e",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "green_reason": {
+      "reason": "passed at once: a missing file is already created by the step-1 seed loop; bite shown by skipping the seed loop when problems is non-empty (the test then failed with FileNotFoundError), line restored",
+      "date": "2026-12-20"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_user_file_in_local_is_in_no_list",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1e37234c41e338ba62f8da1cbd2ef8f1b7efd6371c7e17f63de9886dab7eb3ba",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_user_file_in_local_is_in_no_list",
+      "exit": 1,
+      "tail": "PASS test_a_user_file_in_local_is_in_no_list: the user's file is untouched\nFAIL test_a_user_file_in_local_is_in_no_list: every list exists and none names the user's file  [[[], [], [], [], None]]\n1/2 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened",
+        "date": "2026-12-20",
+        "step": 2,
+        "hash": "1e37234c41e338ba62f8da1cbd2ef8f1b7efd6371c7e17f63de9886dab7eb3ba"
+      }
+    ],
+    "unfrozen_reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_copy_equal_to_a_caught_up_gold_is_in_no_list",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "76b2c115108b26e6891fa7de93fc61a0f226deb78457191d210ded667e6e6f5f",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_copy_equal_to_a_caught_up_gold_is_in_no_list",
+      "exit": 1,
+      "tail": "FAIL test_a_copy_equal_to_a_caught_up_gold_is_in_no_list: in no list: seed and kept are both empty  [{'root': 'C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpyjb8rf41/vault/notebooks/global-toolset', 'state': 'current', 'add': [], 'replace': [], 'remove': [], 'seed': [], 'registered': 'already', 'failed': []}]\nPASS test_a_copy_equal_to_a_caught_up_gold_is_in_no_list: nothing is written\n1/2 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened",
+        "date": "2026-12-20",
+        "step": 2,
+        "hash": "76b2c115108b26e6891fa7de93fc61a0f226deb78457191d210ded667e6e6f5f"
+      }
+    ],
+    "unfrozen_reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_phase_docs_check_exits_1_for_a_broken_list_naming_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "42b563505acf7a86594a186826ce98b0cba1411a99d5aeccd7e278b04de83c5f",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_phase_docs_check_exits_1_for_a_broken_list_naming_it",
+      "exit": 1,
+      "tail": "FAIL test_phase_docs_check_exits_1_for_a_broken_list_naming_it: --check: exit 1 although every file equals the gold, and the list is named  [(0, '')]\nPASS test_phase_docs_check_exits_1_for_a_broken_list_naming_it: --check: nothing written\nPASS test_phase_docs_check_exits_1_for_a_broken_list_naming_it: the status of the toolset itself is still current\n2/3 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened",
+        "date": "2026-12-20",
+        "step": 2,
+        "hash": "42b563505acf7a86594a186826ce98b0cba1411a99d5aeccd7e278b04de83c5f"
+      }
+    ],
+    "unfrozen_reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_phase_docs_refresh_exits_1_for_a_broken_list_naming_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "886aece59602cbaf7d0db241e8d93304d79c8539ad7f466fa6ded592b83bee72",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-20",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_phase_docs_refresh_exits_1_for_a_broken_list_naming_it",
+      "exit": 1,
+      "tail": "FAIL test_phase_docs_refresh_exits_1_for_a_broken_list_naming_it: a refresh: exit 1, FAILED naming the list  [(0, '  seeded: wiki/best-practices/local/overnight-review.md\\n  edited, kept: colours.md\\n  edited, kept: review-page.html\\n', '[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpefe4_ise/vault/notebooks/global-toolset: 0 added, 0 replaced, 0 removed, 1 seeded, 2 kept; registry: already\\n')]\nPASS test_phase_docs_refresh_exits_1_for_a_broken_list_naming_it: the refresh still created the missing file\n1/2 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened",
+        "date": "2026-12-20",
+        "step": 2,
+        "hash": "886aece59602cbaf7d0db241e8d93304d79c8539ad7f466fa6ded592b83bee72"
+      }
+    ],
+    "unfrozen_reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_overwrite_local_of_a_missing_copy_claims_no_saved_copy",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "84d044fe39ad5eb34e618972b7eef867c9f0d00138a6bd4dc179f50d4b0936a8",
+    "hash": "91326c549bb601154d36375a7248af6d1023a059736131417768905e50f22272",
     "frozen_at_step": 4,
     "frozen_at": "2026-12-20",
     "red": {
@@ -326,6 +567,15 @@
       "exit": 1,
       "tail": "PASS test_overwrite_local_of_a_missing_copy_claims_no_saved_copy: exit 0, the gold written, no .bak made\nFAIL test_overwrite_local_of_a_missing_copy_claims_no_saved_copy: the message does not say a copy was saved  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpnxlzl_l4/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n1/2 passed",
       "date": "2026-12-20"
-    }
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened",
+        "date": "2026-12-20",
+        "step": 4,
+        "hash": "91326c549bb601154d36375a7248af6d1023a059736131417768905e50f22272"
+      }
+    ],
+    "unfrozen_reason": "name review round 1 (dispatch 3): the name claimed more than the assertions checked; assertions strengthened, none loosened"
   }
 ]

@@ -19,6 +19,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -186,15 +187,25 @@ def _text_fingerprint(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def _shipped_versions(pkg: Path) -> dict:
-    """{file name: [fingerprints of every version shipped]} from seed/best-practices-local/shipped-versions.json;
-    {} when the list is missing or unreadable, so nothing matches and every differing copy is kept."""
+SHIPPED_VERSIONS_REL = Path("seed") / "best-practices-local" / "shipped-versions.json"
+_FINGERPRINT = re.compile(r"[0-9a-f]{64}")
+
+
+def _shipped_versions(pkg: Path) -> tuple:
+    """(versions, problem) from seed/best-practices-local/shipped-versions.json: versions is {file name: [fingerprints
+    of every version shipped]}, problem is None. A missing, unreadable, invalid or wrong-shape list (not an object of
+    file name -> list of 64-hex strings) gives ({}, <what is wrong>): nothing matches, so every differing copy is kept."""
+    where = SHIPPED_VERSIONS_REL.as_posix()
     try:
-        data = json.loads((Path(pkg) / "seed" / "best-practices-local" / "shipped-versions.json")
-                          .read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return {k: v for k, v in data.items() if isinstance(v, list)} if isinstance(data, dict) else {}
+        data = json.loads((Path(pkg) / SHIPPED_VERSIONS_REL).read_text(encoding="utf-8"))
+    except OSError as e:
+        return {}, f"{where}: cannot be read ({type(e).__name__})"
+    except ValueError:
+        return {}, f"{where}: is not valid JSON"
+    if not (isinstance(data, dict) and all(isinstance(v, list) and all(isinstance(f, str) and _FINGERPRINT.fullmatch(f)
+                                                                       for f in v) for v in data.values())):
+        return {}, f"{where}: has the wrong shape (an object of file name -> list of 64-hex fingerprints)"
+    return data, None
 
 
 def undocumented_artifacts(pkg: Path) -> list:
@@ -221,8 +232,9 @@ def toolset_status(pkg: Path, root: Path) -> dict:
         elif dst.read_bytes().replace(b"\r\n", b"\n") != src.read_bytes().replace(b"\r\n", b"\n"):
             replace.append(rel.as_posix())  # line endings ignored: git converts them on checkout in either repo
     seed, kept = [], []
-    shipped = _shipped_versions(pkg)
-    for rel, src in toolset_seeded_files(pkg).items():
+    seeded = toolset_seeded_files(pkg)
+    shipped, problem = _shipped_versions(pkg) if seeded else ({}, None)  # no seeded gold, no list needed
+    for rel, src in seeded.items():
         if not (root / rel).is_file():
             seed.append(rel.as_posix())
             continue
@@ -245,7 +257,7 @@ def toolset_status(pkg: Path, root: Path) -> dict:
     if not files:  # nothing to compare against is not "current" (task #133)
         state = "not-checked"
     return {"root": root.as_posix(), "state": state, "add": add, "replace": replace, "remove": remove,
-            "seed": seed, "kept": kept}
+            "seed": seed, "kept": kept, "problems": [problem] if problem else []}
 
 
 def _register_toolset(reg_path: Path, root: Path, dry_run: bool) -> str:
@@ -303,6 +315,8 @@ def seed_toolset(pkg: Path, dry_run: bool = False, config_path=None) -> dict:
     old_docs = root / TOOLSET_OLD_FRAMEWORK_DOCS  # only an emptied folder goes, never a parent
     if old_docs.is_dir() and not any(old_docs.iterdir()):
         _guarded(old_docs.rmdir, old_docs, failed)
+    for problem in status["problems"]:  # a broken checkout is a failure of the refresh, though the rest of it ran
+        failed.append({"path": (Path(pkg) / SHIPPED_VERSIONS_REL).as_posix(), "reason": problem})
     status["failed"] = failed
     return status
 
@@ -1328,6 +1342,8 @@ def format_tooling_status(status: dict) -> str:
                      f"{len(ts['replace'])} to replace, {len(ts['remove'])} to remove)")
     for rel in (ts or {}).get("kept") or []:  # the user's edit is named whatever the state
         lines.append(f"  edited, kept: {Path(rel).name}")
+    for problem in (ts or {}).get("problems") or []:  # a broken package is named whatever the state
+        lines.append(f"  PROBLEM: {problem}")
     if status.get("not_checked"):
         lines.append(f"  NOT checked: the package at {status['bootstrap']} has no {', '.join(status['not_checked'])}")
     if status.get("runs") not in (None, "ok"):
@@ -1440,10 +1456,12 @@ def print_summary(summary: dict):
     ts = summary.get("toolset")
     if ts:
         verb_t = "would write" if dry else "wrote"
-        print(f"  global toolset:   {verb_t} {len(ts['add'])} new, {len(ts['replace'])} changed, removed "
-              f"{len(ts['remove'])}; registry: {ts['registered']}  → {ts['root']}")
+        print(f"  global toolset:   {verb_t} {len(ts['add'])} new, {len(ts['replace'])} changed, "
+              f"{len(ts.get('seed') or [])} seeded, removed {len(ts['remove'])}; registry: {ts['registered']}  → {ts['root']}")
         for rel in ts.get("kept") or []:
             print(f"  edited, kept: {Path(rel).name}")
+        for problem in ts.get("problems") or []:
+            print(f"  PROBLEM: {problem}")
         if ts.get("failed"):
             print(f"  global toolset:   INCOMPLETE, {len(ts['failed'])} file operation(s) failed:")
             for entry in ts["failed"]:

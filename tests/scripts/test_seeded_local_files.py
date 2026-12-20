@@ -68,7 +68,7 @@ def _gold(pkg: Path, name: str) -> Path:
 def test_seed_writes_the_four_files_from_the_gold():
     with tempfile.TemporaryDirectory() as t:
         root = _toolset_in(Path(t))
-        pkg = _package(Path(t))
+        pkg = _package_with_versions(Path(t))
         it.seed_toolset(pkg)
         written = {n: (root / LOCAL_DIR / n) for n in SEEDED}
         check("each of the four is written, byte for byte as the gold copy",
@@ -80,7 +80,7 @@ def test_seed_writes_the_four_files_from_the_gold():
 def test_status_lists_the_four_missing_files_as_seed():
     with tempfile.TemporaryDirectory() as t:
         root = _toolset_in(Path(t))
-        pkg = _package(Path(t))
+        pkg = _package_with_versions(Path(t))
         it.seed_toolset(pkg)
         for name in SEEDED:
             (root / LOCAL_DIR / name).unlink()
@@ -105,7 +105,7 @@ def _snapshot(root: Path) -> dict:
 def test_phase_docs_check_lists_the_four_missing_files():
     with tempfile.TemporaryDirectory() as t:
         root = _toolset_in(Path(t))
-        pkg = _package(Path(t))
+        pkg = _package_with_versions(Path(t))
         it.seed_toolset(pkg)
         for name in SEEDED:
             (root / LOCAL_DIR / name).unlink()
@@ -121,7 +121,7 @@ def test_phase_docs_check_lists_the_four_missing_files():
 def test_one_failed_copy_is_listed_failed_the_other_three_are_written():
     with tempfile.TemporaryDirectory() as t:
         root = _toolset_in(Path(t))
-        pkg = _package(Path(t))
+        pkg = _package_with_versions(Path(t))
         blocked = root / LOCAL_DIR / "review-page.html"
         blocked.mkdir(parents=True)  # a folder where the file belongs: the copy raises an OSError
         try:
@@ -140,7 +140,7 @@ def test_one_failed_copy_is_listed_failed_the_other_three_are_written():
 def test_dry_run_lists_the_four_files_writing_nothing():
     with tempfile.TemporaryDirectory() as t:
         root = _toolset_in(Path(t))
-        pkg = _package(Path(t))
+        pkg = _package_with_versions(Path(t))
         it.seed_toolset(pkg)
         for name in SEEDED:
             (root / LOCAL_DIR / name).unlink()
@@ -206,7 +206,7 @@ def test_a_user_file_in_local_is_in_no_list():
         notes.write_text("my notes\n", encoding="utf-8")
         st = it.seed_toolset(pkg)
         check("the user's file is untouched", notes.read_text(encoding="utf-8") == "my notes\n")
-        lists = [st.get(k) for k in ("add", "replace", "remove", "seed", "kept")]
+        lists = [st.get(k) for k in ("add", "replace", "remove", "seed", "kept", "failed")]
         check("every list exists and none names the user's file",
               all(isinstance(x, list) for x in lists) and not any("my-notes.md" in str(x) for x in lists), lists)
 
@@ -221,7 +221,8 @@ def test_a_copy_equal_to_a_caught_up_gold_is_in_no_list():
         _move_gold(pkg, "colours.md", "a tweak we rolled into the gold\n")
         before = _snapshot(Path(t))
         st = it.seed_toolset(pkg)
-        check("in no list: seed and kept are both empty", st["seed"] == [] and st.get("kept") == [], st)
+        check("in no list: every list is empty",
+              all(st.get(k) == [] for k in ("add", "replace", "remove", "seed", "kept", "failed")), st)
         check("nothing is written", _snapshot(Path(t)) == before)
 
 
@@ -347,7 +348,8 @@ def test_overwrite_local_of_a_missing_copy_claims_no_saved_copy():
         said = p.stdout + p.stderr
         check("exit 0, the gold written, no .bak made", p.returncode == 0 and (root / LOCAL_DIR / "colours.md").is_file()
               and not (root / LOCAL_DIR / "colours.md.bak").exists(), (p.returncode, said[-300:]))
-        check("the message does not say a copy was saved", "saved" not in said, said[-300:])
+        check("the message names no saved, backed-up or .bak copy",
+              not any(w in said.lower() for w in ("saved", "backup", "backed up", ".bak")), said[-300:])
 
 
 def test_overwrite_local_refuses_a_name_outside_the_seeded_list():
@@ -407,6 +409,165 @@ def test_overwrite_local_outside_phase_docs_is_refused():
         check("nothing was written or renamed", _snapshot(Path(t)) == before)
 
 
+def _listing(pkg: Path) -> Path:
+    return pkg / "seed" / "best-practices-local" / "shipped-versions.json"
+
+
+def _edit_listing(pkg: Path, edit) -> None:
+    versions = json.loads(_listing(pkg).read_text(encoding="utf-8"))
+    edit(versions)
+    _listing(pkg).write_text(json.dumps(versions), encoding="utf-8")
+
+
+def _write_listing(pkg: Path, text: str) -> None:
+    _listing(pkg).write_text(text, encoding="utf-8")
+
+
+# Every way the package's list can be broken: the label, and what turns a valid list into it. The bad entry is added
+# beside the good ones, so a reader that only skips what it cannot read would still match a real older fingerprint.
+BROKEN_LISTS = {
+    "missing": lambda pkg: _listing(pkg).unlink(),
+    "not JSON": lambda pkg: _write_listing(pkg, "{not json"),
+    "a list, not an object": lambda pkg: _write_listing(pkg, "[]"),
+    "a name maps to a string, not a list": lambda pkg: _edit_listing(pkg, lambda v: v.update({"ingest-review.md": _fp("x")})),
+    "an entry that is not 64 hex": lambda pkg: _edit_listing(pkg, lambda v: v["review-page.html"].append("oops")),
+    "an entry that is not a string": lambda pkg: _edit_listing(pkg, lambda v: v["review-page.html"].append(7)),
+}
+
+
+def _broken_toolset(t: str, label: str):
+    """A seeded toolset where colours.md is the user's own, review-page.html is an untouched older version of a gold that
+    has moved (its fingerprint listed), overnight-review.md is gone, and then the list is broken as `label` says."""
+    root = _toolset_in(Path(t))
+    pkg = _package_with_versions(Path(t))
+    it.seed_toolset(pkg)
+    (root / LOCAL_DIR / "colours.md").write_text(EDIT, encoding="utf-8")
+    _move_gold(pkg, "review-page.html", "gold review-page.html, second version\n")
+    (root / LOCAL_DIR / "overnight-review.md").unlink()
+    BROKEN_LISTS[label](pkg)
+    return root, pkg
+
+
+def test_a_valid_list_has_no_problems():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        check("problems exists and is empty", it.toolset_status(pkg, root).get("problems") == [])
+
+
+def test_a_package_with_no_seeded_gold_needs_no_list():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        gold = Path(t) / "pkg" / "seed" / "best-practices-local"
+        gold.mkdir(parents=True)
+        (gold / "README.md").write_text("readme\n", encoding="utf-8")
+        st = it.toolset_status(Path(t) / "pkg", root)
+        check("no list, no gold: problems exists and is empty", st.get("problems") == [], st)
+
+
+def test_a_broken_list_is_named_in_problems():
+    for label in BROKEN_LISTS:
+        with tempfile.TemporaryDirectory() as t:
+            root, pkg = _broken_toolset(t, label)
+            problems = it.toolset_status(pkg, root).get("problems")
+            check(f"{label}: one problem, naming shipped-versions.json",
+                  isinstance(problems, list) and len(problems) == 1 and "shipped-versions.json" in problems[0], problems)
+
+
+def test_a_broken_list_keeps_every_copy_that_differs_from_the_gold():
+    for label in BROKEN_LISTS:
+        with tempfile.TemporaryDirectory() as t:
+            root, pkg = _broken_toolset(t, label)
+            st = it.seed_toolset(pkg)
+            check(f"{label}: the user's own colours.md is as they left it",
+                  (root / KEPT_REL).read_text(encoding="utf-8") == EDIT)
+            check(f"{label}: the older review-page.html is not replaced on a guess",
+                  (root / PAGE_REL).read_text(encoding="utf-8") == "gold review-page.html\n")
+            check(f"{label}: both are named as kept", sorted(st.get("kept") or []) == sorted([KEPT_REL, PAGE_REL]),
+                  st.get("kept"))
+
+
+def test_a_broken_list_is_listed_in_failed():
+    for label in BROKEN_LISTS:
+        with tempfile.TemporaryDirectory() as t:
+            _root, pkg = _broken_toolset(t, label)
+            failed = it.seed_toolset(pkg)["failed"]
+            check(f"{label}: failed names the list, with a reason",
+                  [e["path"] for e in failed] == [_listing(pkg).as_posix()] and bool(failed[0]["reason"]), failed)
+
+
+def test_a_broken_list_does_not_stop_a_missing_file_being_created():
+    for label in BROKEN_LISTS:
+        with tempfile.TemporaryDirectory() as t:
+            root, pkg = _broken_toolset(t, label)
+            it.seed_toolset(pkg)
+            check(f"{label}: the missing overnight-review.md is written from the gold",
+                  (root / LOCAL_DIR / "overnight-review.md").read_bytes() == _gold(pkg, "overnight-review.md").read_bytes())
+
+
+def test_phase_docs_check_exits_1_for_a_broken_list_naming_it():
+    for label in BROKEN_LISTS:
+        with tempfile.TemporaryDirectory() as t:
+            root = _toolset_in(Path(t))
+            pkg = _package_with_versions(Path(t))
+            it.seed_toolset(pkg)
+            BROKEN_LISTS[label](pkg)
+            before = _snapshot(Path(t))
+            p = _docs_phase_from(pkg, "--check")
+            check(f"{label}: --check exit 1 although every file equals the gold, and the list is named",
+                  p.returncode == 1 and "shipped-versions.json" in p.stdout, (p.returncode, p.stdout[-400:]))
+            check(f"{label}: --check wrote nothing", _snapshot(Path(t)) == before)
+            check(f"{label}: the status of the toolset itself is still current",
+                  it.toolset_status(pkg, root)["state"] == "current")
+
+
+def test_phase_docs_refresh_exits_1_for_a_broken_list_naming_it():
+    for label in BROKEN_LISTS:
+        with tempfile.TemporaryDirectory() as t:
+            root, pkg = _broken_toolset(t, label)
+            p = _docs_phase_from(pkg)
+            check(f"{label}: a refresh exits 1, FAILED naming the list",
+                  p.returncode == 1 and "FAILED" in p.stdout and "shipped-versions.json" in p.stdout,
+                  (p.returncode, p.stdout[-400:], p.stderr[-300:]))
+            check(f"{label}: the refresh still created the missing file",
+                  (root / LOCAL_DIR / "overnight-review.md").is_file())
+
+
+PROBLEM = "seed/best-practices-local/shipped-versions.json: missing"
+
+
+def test_format_tooling_status_prints_problems_when_current():
+    status = {"state": "installed", "skills_expected": 1, "missing_skills": [], "scripts_expected": 1,
+              "missing_scripts": [], "agents_expected": 1, "missing_agents": [], "skills_dest": "k",
+              "stale_skills": [], "stale_scripts": [], "stale_agents": [],
+              "toolset": {"state": "current", "root": "r", "add": [], "replace": [], "remove": [], "seed": [],
+                          "problems": [PROBLEM]}}
+    text = it.format_tooling_status(status)
+    check("the status names the broken list although the toolset is current", PROBLEM in text, text)
+
+
+def _summary_with(**toolset_keys) -> str:
+    summary = {"scripts_copied": 0, "helpers_copied": 0, "skills_installed": 0, "scripts_dest": "s",
+               "skills_dest": "k", "scripts_dest_value": "s",
+               "toolset": {"add": [], "replace": [], "remove": [], "registered": "already", "root": "r", "failed": [],
+                           **toolset_keys}}
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        it.print_summary(summary)
+    return out.getvalue()
+
+
+def test_print_summary_prints_problems():
+    text = _summary_with(seed=[], kept=[], problems=[PROBLEM])
+    check("the install summary names the broken list", PROBLEM in text, text[-500:])
+
+
+def test_print_summary_prints_the_seed_count():
+    text = _summary_with(seed=[f"{LOCAL_DIR}/colours.md", f"{LOCAL_DIR}/review-page.html"], kept=[])
+    line = next((ln for ln in text.splitlines() if "global toolset:" in ln and "wrote" in ln), "")
+    check("the toolset line says `2 seeded`", "2 seeded" in line, line)
+
+
 TESTS = (test_seed_writes_the_four_files_from_the_gold, test_status_lists_the_four_missing_files_as_seed,
          test_phase_docs_check_lists_the_four_missing_files,
          test_one_failed_copy_is_listed_failed_the_other_three_are_written,
@@ -420,7 +581,14 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold, test_status_lists_the_fo
          test_overwrite_local_refuses_a_name_outside_the_seeded_list,
          test_overwrite_local_of_a_missing_copy_claims_no_saved_copy,
          test_overwrite_local_refuses_when_the_bak_exists, test_overwrite_local_dry_run_changes_nothing,
-         test_overwrite_local_with_check_is_refused, test_overwrite_local_outside_phase_docs_is_refused)
+         test_overwrite_local_with_check_is_refused, test_overwrite_local_outside_phase_docs_is_refused,
+         test_a_valid_list_has_no_problems, test_a_package_with_no_seeded_gold_needs_no_list,
+         test_a_broken_list_is_named_in_problems, test_a_broken_list_keeps_every_copy_that_differs_from_the_gold,
+         test_a_broken_list_is_listed_in_failed, test_a_broken_list_does_not_stop_a_missing_file_being_created,
+         test_phase_docs_check_exits_1_for_a_broken_list_naming_it,
+         test_phase_docs_refresh_exits_1_for_a_broken_list_naming_it,
+         test_format_tooling_status_prints_problems_when_current, test_print_summary_prints_problems,
+         test_print_summary_prints_the_seed_count)
 
 
 def _run(fn):

@@ -61,3 +61,14 @@ fixed: `--check` exits 1 while `problems` is non-empty. Owed to the next dispatc
   tests?" → `_package` in test_seeded_local_files.py writes a valid `shipped-versions.json`; the five step-1 tests it
   breaks are re-frozen, reason citing this answer. Dispatch 3: the broken-list bullet, name reviews for steps 2-4,
   `print_summary`'s `seed` count.
+
+## Implement — dispatch 3 hand-back (2026-12-20)
+
+Step 2's broken-list bullet built (`problems`, `--check` exit 1, refresh lists it in `failed`, every differing copy
+kept), `print_summary` prints the seed count, name reviews for steps 2-4 ran (five over-claims fixed by strengthening
+assertions). 121/121 on test_seeded_local_files.py (re-run fresh by the orchestrator); whole suite 80 files, 0 non-zero
+(developer's run, production code unchanged after it started). Deviation, within Mark's yes: in place of editing the
+shared `_package` helper (which moved the freeze hash of 18 tests), the same five step-1 tests now call the existing
+`_package_with_versions`; exactly those five re-frozen citing his yes. Not planned, for review: a `--dry-run` on a broken
+list is silent; `--check` prints the problem then "is current"; `state` ignores `problems`. Trade-offs for step 6 docs:
+uppercase hex / BOM / deep nesting read as a broken list; a list without a seeded name's entry keeps its older copies.
