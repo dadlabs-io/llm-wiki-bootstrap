@@ -102,7 +102,7 @@ def colour_roles(colours_md: str) -> dict:
     return roles
 
 
-# The values v1 of the review page uses (Mark approved that page in both themes, 2026-12-16), written out here by hand.
+# The values v1 of the review page uses (the page Mark approved in both themes), written out here by hand.
 LIGHT_DARK = {
     "bg": ("#ffffff", "#0f1221"), "ink": ("#1a1f36", "#e9ecf1"), "ink2": ("#3b4260", "#c9cfdb"),
     "mut": ("#5a6179", "#9aa4b2"), "line": ("rgb(26 31 54/.14)", "rgb(255 255 255/.12)"),
