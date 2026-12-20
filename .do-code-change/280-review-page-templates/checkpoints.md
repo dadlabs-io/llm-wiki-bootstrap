@@ -86,3 +86,12 @@ confirmation. Deviations: `--overwrite-local` documented in install.md, not comm
 commands only); user pages carry no repo paths. Partial reads by the developer, for review to read whole: CHANGELOG.md,
 INSTALL-INVENTORY.md, seed/how-to/_FRAMEWORK_MANAGED.md, wiki-seed/install.md, wiki-seed/user-guide.md (edited at the
 changed lines only). The sample rows were not copied into the page templates (they hold session details).
+
+## Review round 1 — 2026-12-20
+
+22 findings (2 important, both docs). Fix round 1 addressed spec-1,2,3,4,6,7,8,10 and standards-3,5,9,10 (172/172,
+38/38, 91/91 fresh by the orchestrator; freeze PASS). Left open, non-blocking, with reasons: standards-2, 4, 6, 7, 8, 11
+(refactor and naming suggestions; keep the change tight, may go to a later task); spec-9 (no-op, the lens agreed);
+spec-11 (`scripts/_wiki_config.py:524` comment, outside `## Scope`; parked). standards-1 / spec-5 (I/O handling in
+`--overwrite-local`) is new code, put to Mark as a design question on Discord 17:57Z, unanswered so far; open until he
+answers. The orchestrator replaced one round-labelled test comment (prescan hit) itself.

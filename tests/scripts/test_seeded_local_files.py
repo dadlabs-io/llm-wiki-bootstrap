@@ -641,7 +641,7 @@ def test_an_empty_overwrite_local_name_is_refused_with_check_or_without_phase_do
         check("nothing was written or renamed", _snapshot(Path(t)) == before)
 
 
-# Fix round 1 (review findings spec-3, spec-4, spec-6, spec-10, standards-3, standards-9).
+# A broken list in every output: --check's last line, the refresh and dry run, deep nesting, one label, the JSON error.
 def _current_toolset_with_a_broken_list(t: str, label: str):
     """A toolset equal to the gold in every file, whose package list is then broken as `label` says."""
     root = _toolset_in(Path(t))
