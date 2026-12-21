@@ -189,3 +189,10 @@ Round 6 confirmed the 13 small items closed and raised 12 new ones (standards-31
 "another round". It fixes every item except standards-32 (the importlib import that floor-guard forced in place of
 `# noqa: E402`), which stays as it is and is recorded as a known gap and a skill suggestion to
 constraint-driven-development.
+
+## Fix round 7 done, straight to verify (2026-12-21)
+
+Round 7 fixed standards-31, 33 to 39 and spec-18 to 20; standards-32 stays open as Mark's known gap. Fresh runs:
+324, 38, 91, 5, 25, 16, 23, 11, 82; both freezes, floor-guard and scope-guard pass. Rounds 5 and 6 each turned up
+fresh sibling nits from the round before, so this goes to verify without a seventh review; verify's findings layer
+puts the ceiling to Mark once.
