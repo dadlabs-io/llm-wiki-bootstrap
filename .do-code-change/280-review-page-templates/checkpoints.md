@@ -203,3 +203,9 @@ Verify 2 failed only on findings-addressed (the ceiling; standards-32 the one op
 resolve the lint-marker clash". So one more small round fixes standards-32: no new `# noqa: E402` (floor-guard) and no
 import that hides its type from the type checker (the round-6 G4 finding), in `_install_tooling.py` and the test files.
 The same round adds `--save-shipped` to `seed/best-practices-local/README.md` (verify 2's small doc gap).
+
+## Pre-finish gate (2026-12-21)
+
+Verify 3: nothing open (59 of 59 ledger items addressed); findings-addressed FAILs only on the retry-ceiling round
+count. Mark (terminal): "yes sounds good! please close it and remove it from the task list". Approved FAIL accepted;
+finish with the branch kept, unmerged and not installed.
