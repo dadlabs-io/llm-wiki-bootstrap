@@ -25,8 +25,9 @@ template per page, `ingest-review.md` and `overnight-review.md`, each opening wi
 `toolset_files()`. Beside the gold files ships `shipped-versions.json`: for each seeded file, the fingerprint of every
 version we have ever shipped. A refresh compares the user's copy against it: missing → created; a match with an older
 version → untouched, so replaced by the gold; a match with none → edited, kept and named (`edited, kept: <file>`),
-status still `current`. `new-wiki.py --phase docs --overwrite-local <file>` takes the gold over an edited copy, saving
-the user's copy as `<file>.bak` first.
+status still `current`. The refresh never touches the edited file itself; it offers three choices (step 7, Mark
+2026-12-20): overwrite it with the gold (`new-wiki.py --phase docs --overwrite-local <file>`, the user's copy saved as
+`<file>.bak` first), copy the gold beside it as `<stem>.shipped<ext>` (`--save-shipped <file>`), or ignore it.
 
 ## Implementation Decisions
 
@@ -59,7 +60,7 @@ the user's copy as `<file>.bak` first.
 - `--overwrite-local <name>` takes a file name from the seeded list (`colours.md`), never a path. It is valid only with
   `--phase docs`, refused with `--check`, and acts on the named file alone: it returns before `seed_toolset`, so no
   other toolset file changes (memory "refresh installs all of HEAD"). With `--dry-run` it says what it would do and
-  renames or writes nothing.
+  renames or writes nothing. How it writes is step 7's: through a temp file and one `os.replace`.
 - Colours: every colour in the v1 template, `rgb(...)` values included, becomes a named placeholder. Roles that v1
   colours the same in both themes (the header band `#1a1f36`, the text on it `#e9ecf1` `#c9cfdb` `#9aa4b2`, the cyan
   on it `#61dafb`) are listed in `colours.md` with one value, marked "both themes". Each `rgb(r g b/alpha)` form in v1
@@ -76,7 +77,12 @@ the user's copy as `<file>.bak` first.
   existing `--phase docs` tests do).
 - Seam: the gold files themselves, read by a test: no hex colour in the template, every colour placeholder is a role
   in `colours.md`, and each gold file's current fingerprint is in `shipped-versions.json`.
+- Seam (step 7): the offer function in `_install_tooling.py`, called with an injected input function and an `isatty`
+  stub, never a real terminal; the two write helpers with `os.replace` and the temp write patched to fail (the
+  `_overwrite_local_with_a_failing` pattern); `--save-shipped` / `--overwrite-local` as subprocesses, as in step 4.
+  Tests go in `tests/scripts/test_seeded_local_files.py`.
 - manual: step 6 — each doc line read against steps 1-5's behaviour; listed in the run notes.
+- manual: step 7's doc lines (the docs half only; its code half is tested) — each line read against step 7's tests, listed in the run notes.
 
 ## Out of Scope
 
@@ -108,6 +114,13 @@ the user's copy as `<file>.bak` first.
   bullet.
 - An OSError on one file is recorded in `failed` and the rest of the refresh runs. Pinned by the existing held-file
   tests, plus step 1's Failures bullet.
+- A refresh never writes an edited seeded file without an explicit choice (`--overwrite-local`, `--save-shipped`, or
+  `o` / `s` at the prompt). Pinned by the existing kept-untouched tests (steps 2-3) plus step 7's no-answer, wrong-answer
+  and not-a-terminal tests, each comparing the toolset's bytes before and after.
+- `--check` and `--dry-run` write nothing and never prompt. Pinned by the existing `--check` / dry-run tests plus step
+  7's prompt-stub test (the input function must never be called).
+- Exit codes: 0 done, 1 an I/O failure (a named file), 2 a refused request (unknown name, existing `.bak` or
+  `.shipped`, bad flag combination) with nothing written. Pinned by step 4's tests and step 7's.
 
 ## Decisions needed
 
@@ -147,6 +160,7 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
    pass:
    - Expected: the user's copy is saved as `<name>.bak`, the gold is written, and exit 0. No other file in the
      toolset changes (the test snapshots the toolset before and after).
+   - (How the gold is written, and its failure paths, are rewritten by step 7; this step's other bullets stand.)
    - Failures: a name not in the seeded list (`README.md`, `../x`, an empty value) → exit 2 naming the four valid
      names, and nothing is written or renamed. `<name>.bak` already exists → exit 2 naming it (move it aside first),
      and nothing is written or renamed, so an earlier saved copy is never lost. With `--dry-run` → it prints what it
@@ -176,3 +190,78 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
    repo's gold with its fingerprint appended, and the refresh ships it; for other users an edit is theirs, named and
    never copied over. Each states the rule once and points to the code, never copying it.
    - Trivial stakes: yes — wording only; no behaviour changes
+7. **An edited file is offered three choices** (Mark, 2026-12-20; replaces the `--overwrite-local` write of step 4 and
+   closes the round-3 findings standards-18, standards-19, spec-15, spec-16) — done when the new tests in
+   `tests/scripts/test_seeded_local_files.py` pass and the rewritten frozen tests (below) pass:
+   - Expected (the offer): a refresh that finds an edited seeded file (`kept` non-empty, `problems` empty) leaves it
+     untouched, keeps printing `edited, kept: <file>`, then offers per file: `o` overwrite (yours saved as
+     `<file>.bak`), `s` copy the gold beside it as `<stem>.shipped<ext>` (`colours.shipped.md`,
+     `review-page.shipped.html`), `i` ignore. Enter or `i` = ignore. It prompts only when `sys.stdin.isatty()` is true
+     and the run is not `--check` or `--dry-run`; the input function and `isatty` are parameters of the offer function,
+     so tests inject them. In every other case (not a terminal, `--check`, `--dry-run`) it prints, per file, the three
+     choices with their commands (`new-wiki.py --phase docs --overwrite-local <file>`, `--save-shipped <file>`, "or do
+     nothing") and returns without reading stdin: it never blocks. The same offer runs after the `--phase docs` refresh
+     and after the global install's summary (`--mode tooling`), from one function in `_install_tooling.py`; the choice
+     text is built once there. `--mode status` is unchanged (it keeps printing `edited, kept` only).
+   - Expected (the flag): `new-wiki.py --phase docs --save-shipped <file>` writes the gold beside the user's file as
+     `<stem>.shipped<ext>`; exit 0, the user's file and every other file unchanged. Valid under the same rules as
+     `--overwrite-local` (a seeded name, never a path; `--phase docs` only; not with `--check`; `--dry-run` says what it
+     would do and writes nothing). Why this name: it says what it saves (the shipped copy), and it matches the
+     `.shipped` suffix it creates and `shipped-versions.json`; `--copy-gold` would be the only word in the tool that
+     says "gold", which is our own name for the repo copy.
+   - Expected (the write): both actions and the prompt call two shared functions in `_install_tooling.py`,
+     `overwrite_seeded_file(...)` and `save_shipped_copy(...)`, which `--overwrite-local` and `--save-shipped` also call
+     (the old copy-then-put-back code in `_overwrite_local` is deleted, not kept beside them). Each writes the gold
+     through the existing `_atomic_io.atomic_write_bytes` (a temp file in the same folder, then one `os.replace`), so the
+     destination is never truncated and a failed write leaves it as it was. `overwrite_seeded_file` order: write the
+     user's copy to `<file>.bak` the same way, then the gold over `<file>`; a failure after the `.bak` exists removes
+     the `.bak` again (it only duplicates the untouched file).
+   - Failures (all exit 1 from the flags, or named and counted as failed after the offer; the user's file is byte-equal
+     to before in every case, which each test compares):
+     - the temp write of the gold fails → the file and any `.bak` are as they were; message names the file and the
+       OSError; no "nothing was written" claim unless the folder was checked for a leftover temp.
+     - the `os.replace` fails → same as above; the `.bak` made for this run is removed.
+     - a leftover temp file (the helper's own cleanup failed) or a leftover `.bak` that could not be removed → the
+       message names its path; checked by globbing `<file>.tmp.*` after any failure. (`atomic_write_bytes` swallows its
+       own cleanup error, so the check is made by the caller.)
+     - `<file>.bak` exists before `--overwrite-local` or `o` → exit 2 (flag) or a named refusal and no write (prompt);
+       nothing written or renamed; the earlier `.bak` is never replaced.
+     - `<stem>.shipped<ext>` exists before `--save-shipped` or `s` → the same refusal naming it ("move it aside
+       first"); it is never overwritten, because it may hold the user's merge of an earlier shipped copy.
+     - no local copy of the file → `--save-shipped` and `s` refuse (exit 2: nothing is edited, a plain refresh creates
+       it); `--overwrite-local` keeps its step-4 behaviour of writing the gold with no `.bak`.
+     - both `--overwrite-local` and `--save-shipped` given → exit 2, nothing written.
+     - an unknown answer at the prompt (anything but `o`, `s`, `i`, Enter, case aside; also end of input) → treated as
+       ignore, with one line saying "not understood, kept yours". Chosen over asking again because a loop can never end
+       on a closed stdin, and ignoring is the one answer that writes nothing. One failed file never stops the offers
+       for the others.
+   - Invariants: a refresh never writes an edited file without an explicit choice; `--check` and `--dry-run` write
+     nothing and never call the input function; exit codes 0/1/2 as in `## Invariants`; with a non-empty `problems`
+     (a broken list, where `kept` is only a guess) no offer is made at all.
+   - Frozen tests it expects to touch (`.do-code-change/280-review-page-templates/test-freeze.json`; nothing in the
+     shared `.do-code-change/test-freeze.json`, and none of the three `test_global_toolset.py` ones): the ones that pin
+     the removed copy-then-put-back code (seven frozen today): `test_a_failed_bak_copy_message_names_the_file_with_the_os_error`,
+     `test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact`,
+     `test_a_failed_gold_write_message_names_the_file_with_the_os_error`,
+     `test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak`,
+     `test_a_failed_put_back_message_names_the_file_with_the_bak_path`,
+     `test_a_failed_local_folder_message_names_the_file_with_the_os_error` and
+     `test_a_failed_put_back_keeps_the_bak_with_the_users_bytes` (and `_a_failed_put_back_exits_1` in the file's list
+     if it is frozen): the put-back cases are replaced by the temp-write and replace failures above, the rest are
+     re-pointed at the new failure seam with their assertions kept or strengthened. The other `test_overwrite_local_*`
+     tests, and the tests pinning `edited, kept: <file>` output, are expected to stay green unchanged. Each unfreeze
+     is put to Mark in one plain line before it is edited, as in earlier rounds.
+   - Docs (all already in `## Scope`; each states the rule once and points to the printed message, never copying it):
+     `wiki-seed/install.md` (the `--overwrite-local` paragraph, replacing the put-back sentence; add `--save-shipped`
+     and the offer), `wiki-seed/commands.md` (the `--overwrite-local` line; add `--save-shipped`),
+     `wiki-seed/user-guide.md` (the "Building a review page" sentence on edited files), `INSTALL-INVENTORY.md` (the
+     toolset-docs bullet), `CHANGELOG.md` (the #280 entry), and the `--overwrite-local` help text in `new-wiki.py` plus
+     a `--save-shipped` one. Read against the tests; listed as `manual` in Testing Decisions.
+   - uses: `_atomic_io.atomic_write_bytes` (`scripts/_atomic_io.py`), `toolset_seeded_files`, `toolset_status`,
+     `toolset_location` (`_install_tooling.py`). New functions `overwrite_seeded_file`, `save_shipped_copy`,
+     `offer_edited_files`, searched for: "atomic", "os.replace", "isatty", "input(", ".bak": found only
+     `atomic_write_bytes` (reused) and the old code in `_overwrite_local`, which this step migrates onto the new
+     functions in the same change (its tests stay as its checks).
+   - Trivial stakes: no (prompt branching, refusals and a write path)
+
+_2026-12-20: amended after the retry-ceiling answer (checkpoints.md, "Retry-ceiling exhaustion"): added step 7 (three-choice offer, `--save-shipped`, temp-file write), and rewrote in place the Solution sentence, the `--overwrite-local` decision, Testing Decisions, Invariants and a pointer in step 4 to match. Why: round 3 reached the retry ceiling on `_overwrite_local` and Mark chose the redesign over more patches._
