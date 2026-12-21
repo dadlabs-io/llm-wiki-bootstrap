@@ -209,3 +209,7 @@ The same round adds `--save-shipped` to `seed/best-practices-local/README.md` (v
 Verify 3: nothing open (59 of 59 ledger items addressed); findings-addressed FAILs only on the retry-ceiling round
 count. Mark (terminal): "yes sounds good! please close it and remove it from the task list". Approved FAIL accepted;
 finish with the branch kept, unmerged and not installed.
+
+## Finishing decision — 2026-12-21
+
+keep — the run is on its `features/280-review-page-templates` branch; Mark's choice (via the coordinator, terminal): keep the branch, no merge, no PR, no push, no discard, nothing installed (no -RefreshOnly, no `--mode tooling`, no `--phase docs` against the real toolset). Evidence: verification-result.md (verify 3) PASS on every layer but findings-addressed, a named FAIL for the retry-ceiling round count only (59 of 59 ledger items addressed, 0 open), approved by Mark (Pre-finish gate entry above). Record tags picked by the finish (Mark: "you pick them"): code-change, tooling, global-toolset, framework-docs. Revises an earlier recorded change: no. Parked: spec-11 (parked.md, one line).
