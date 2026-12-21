@@ -196,3 +196,10 @@ Round 7 fixed standards-31, 33 to 39 and spec-18 to 20; standards-32 stays open 
 324, 38, 91, 5, 25, 16, 23, 11, 82; both freezes, floor-guard and scope-guard pass. Rounds 5 and 6 each turned up
 fresh sibling nits from the round before, so this goes to verify without a seventh review; verify's findings layer
 puts the ceiling to Mark once.
+
+## Verify 2 and standards-32 (2026-12-21)
+
+Verify 2 failed only on findings-addressed (the ceiling; standards-32 the one open item). Mark (terminal): "can we
+resolve the lint-marker clash". So one more small round fixes standards-32: no new `# noqa: E402` (floor-guard) and no
+import that hides its type from the type checker (the round-6 G4 finding), in `_install_tooling.py` and the test files.
+The same round adds `--save-shipped` to `seed/best-practices-local/README.md` (verify 2's small doc gap).
