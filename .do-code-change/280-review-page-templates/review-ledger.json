@@ -174,6 +174,54 @@
         "wiki-seed/install.md": "1247648e8117dd07598f239ddcf621b9e6e9e5cecb231e0cc46eb20d3ed5cc57",
         "wiki-seed/user-guide.md": "e4f8bee57f54e1148648ac7618310402eaf9c70a6d4151275b7c3597806345f8"
       }
+    },
+    {
+      "round": 4,
+      "at": "2026-12-21T02:20:44Z",
+      "diff_sha256": "26ade6105847c0c6d35b31f835effcc9446a88e9bc2164b3afb8a5259aa0223c",
+      "findings_sha256": "daad7476a9ad31e07062df213edff6b9a4ec1e55f2e094cc0fba56ecc4b6d441",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-21",
+        "standards-22",
+        "standards-23",
+        "standards-24",
+        "standards-25",
+        "standards-26",
+        "spec-17"
+      ],
+      "new": [
+        "standards-21",
+        "standards-22",
+        "standards-23",
+        "standards-24",
+        "standards-25",
+        "standards-26",
+        "spec-17"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "df103b8ecdad91457ada41debdac8e036d68a116c5ffef9a9ced2824c480cbeb",
+        "INSTALL-INVENTORY.md": "13fcf270a89e1b6fd796f832747c10f3eacdd297abc57825bc55724a3784f48f",
+        "scripts/_install_tooling.py": "90e0287967f06f0c739326aded489a62d327a9427bb287c9ca38be1014812a80",
+        "scripts/new-wiki.py": "694179dbdcee1cc210afc787d3615bf9d01cdc066f26283fcafdd3bd0948cbc8",
+        "seed/best-practices-local/README.md": "c561e1f61d051a3835c1cf8eba4b9dc20522b2b087e519a1c0106828f27d18f3",
+        "seed/best-practices-local/colours.md": "34df7857302864d09325cff6ababc1ff0adb7079a5f32d10252ffe01e7bc5e4d",
+        "seed/best-practices-local/ingest-review.md": "4a9af229031c6eb4404920382d7e3a99e067c91897120c34f728df18f495acda",
+        "seed/best-practices-local/overnight-review.md": "82c05ebcb7275361c75fe30e3508c2136aeec878ccd0625be99e968ec1a55140",
+        "seed/best-practices-local/review-page.html": "f8492c65ef56218789b06b472100314ad689be5398c5c18d3092d3418d8a941d",
+        "seed/best-practices-local/shipped-versions.json": "2b4ab27c3d4378102593644810c987b1c9091ff541aeaaab48b60029572ef318",
+        "seed/global-toolset-README.md": "aa47e20ce60ecceaa016476e270e38c8daa7d4c3683c89430a92ca8febb0e975",
+        "seed/how-to/_FRAMEWORK_MANAGED.md": "d4e2314325594a258505562143438496127d01482489e67fcaab9f6902505d5b",
+        "tests/scripts/test_global_toolset.py": "e1ab5e8bb4246f08b1b6ed35276a16efd79a221a2a3e8e55a6d87743a7ca0a47",
+        "tests/scripts/test_seeded_gold_files.py": "e9dc8d5d7f5dd4d8c62e2d7ef3c205089c6b313581dc0e6dc425a7e7e78ee0bb",
+        "tests/scripts/test_seeded_local_files.py": "eb052305b5e2ce3efe915e34216bf8bd44fba0bfe068f05d2d981421af683131",
+        "wiki-seed/commands.md": "74f2576c266fe3f29c67c4d3b270e5e990a4c8d324e9a9f1afe3254782357810",
+        "wiki-seed/install.md": "51d391694de022a5572be2071ab1a422709ea27e6710d3433efa6348ec818b29",
+        "wiki-seed/user-guide.md": "3a148fbc8f98b8805a3692071bbc22bf0e50860f1e632ee579dfa64ab0b0f5ab"
+      }
     }
   ],
   "items": {
@@ -1125,6 +1173,153 @@
           "round": 3,
           "verdict": "addressed",
           "fingerprint": "5065e3e7b3494cf50d6105ac3457cd73d409ae67bda67144dff2eea385f017a7"
+        }
+      ]
+    },
+    "standards-21": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] S2 Duplicated Code, `scripts/new-wiki.py:888` and `:911`: the loop `for line in edited_file_choices(status[\"kept\"], status[\"problems\"]): print(line)` appears twice in `phase_docs`, beside the two matching `edited, kept` loops (`:886`, `:909`). The `--check` branch returns at `:903`, so nothing prints twice; the defect is the copy. Fix: a helper `_print_kept(status)` that prints the kept lines, the choices and the problems, called from both branches.",
+      "file": "scripts/new-wiki.py",
+      "line": 888,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "b643c3a5d29e59a5afbaeaf524e58c227e8eacc9f33c87cd5ec3fa681456f52e",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "b643c3a5d29e59a5afbaeaf524e58c227e8eacc9f33c87cd5ec3fa681456f52e"
+        }
+      ]
+    },
+    "standards-22": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] S2 Duplicated Code, `tests/scripts/test_seeded_local_files.py`: `_a_temp_write_fails_and_its_temp_file_stays` re-declares `fake_open` and `fake_unlink`, which `_overwrite_local_with_a_failing` already defines (`def fake_open(path, mode=\"r\", *a, **k):` appears in both). Fix: one fault-injection helper with a parameter for the stuck-removal case.",
+      "file": "tests/scripts/test_seeded_local_files.py",
+      "line": null,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "eb052305b5e2ce3efe915e34216bf8bd44fba0bfe068f05d2d981421af683131",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "eb052305b5e2ce3efe915e34216bf8bd44fba0bfe068f05d2d981421af683131"
+        }
+      ]
+    },
+    "standards-23": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] F3 Flag Argument, `tests/scripts/test_seeded_local_files.py`: `_overwrite_local_with_a_failing(case, flag=\"overwrite_local\")` and `_a_temp_write_fails_and_its_temp_file_stays(flag, failing_name)` pick behaviour from a string (`run = nw._overwrite_local if flag == \"overwrite_local\" else nw._save_shipped`). Fix: pass the callable (`run=nw._save_shipped`) and the namespace attribute name as separate arguments.",
+      "file": "tests/scripts/test_seeded_local_files.py",
+      "line": null,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "eb052305b5e2ce3efe915e34216bf8bd44fba0bfe068f05d2d981421af683131",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "eb052305b5e2ce3efe915e34216bf8bd44fba0bfe068f05d2d981421af683131"
+        }
+      ]
+    },
+    "standards-24": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] R3 Two words for one concept, `tests/scripts/test_seeded_local_files.py`: the module defines `def _save_shipped(pkg, *extra)` (a subprocess helper) while the same file calls the production `nw._save_shipped`. Fix: rename the helper `_save_shipped_via_cli`.",
+      "file": "tests/scripts/test_seeded_local_files.py",
+      "line": null,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "eb052305b5e2ce3efe915e34216bf8bd44fba0bfe068f05d2d981421af683131",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "eb052305b5e2ce3efe915e34216bf8bd44fba0bfe068f05d2d981421af683131"
+        }
+      ]
+    },
+    "standards-25": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] Doc, `CHANGELOG.md` (the #280 entry's `Code:` list): it names `toolset_seeded_files`, `_text_fingerprint`, `_shipped_versions` and `_overwrite_local`, and omits this round's new code: `overwrite_seeded_file`, `save_shipped_copy`, `edited_file_choices`, `shipped_copy_name` (`_install_tooling.py`) and `_save_shipped`, `_seeded_target`, `_temp_files`, `_write_failed` (`new-wiki.py`). Fix: append them to that list.",
+      "file": "CHANGELOG.md",
+      "line": null,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "df103b8ecdad91457ada41debdac8e036d68a116c5ffef9a9ced2824c480cbeb",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "df103b8ecdad91457ada41debdac8e036d68a116c5ffef9a9ced2824c480cbeb"
+        }
+      ]
+    },
+    "standards-26": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] Doc, placeholder form: `CHANGELOG.md` writes `<stem>.shipped<ext>`; `wiki-seed/commands.md`, `wiki-seed/user-guide.md` and the `--save-shipped` help text write `<name>.shipped.<ext>`. Fix: use one form everywhere.",
+      "file": "CHANGELOG.md",
+      "line": null,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "df103b8ecdad91457ada41debdac8e036d68a116c5ffef9a9ced2824c480cbeb",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "df103b8ecdad91457ada41debdac8e036d68a116c5ffef9a9ced2824c480cbeb"
+        }
+      ]
+    },
+    "spec-17": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `scripts/new-wiki.py:167-168` (the call in `_overwrite_local`) and `:217-221` (`_write_failed`): with no local copy, a failed write still says \"nothing was written\" even when a leftover is named in the same message. Intent: plan.md step 7, Failures: \"no 'nothing was written' claim unless the folder was checked for a leftover temp\". The message must not state a state the disk does not have. Implemented: the call passes `\"your copy is as it was\" if had_copy else \"nothing was written\"` as `state`, and `_write_failed` prints `{state}` unconditionally, then appends `; left behind, move or delete it yourself: ...` when `left` is non-empty. A partial `colours.md.tmp.*` can be named in the same line as \"nothing was written\". No test covers it: the folder test has no leftover, and the leftover tests all have a local copy. Affected: a user with no local copy is told nothing was written while a partial temp file sits in `local/`; this is the round-3 defect pattern (spec-15 / spec-16 sibling). Fix: when `left` is non-empty, drop the \"nothing was written\" wording, say the file was not replaced, and name the leftover; add a test: no local copy, the temp write writes part then fails, and the temp removal is refused.",
+      "file": "scripts/new-wiki.py",
+      "line": 167,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "694179dbdcee1cc210afc787d3615bf9d01cdc066f26283fcafdd3bd0948cbc8",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "694179dbdcee1cc210afc787d3615bf9d01cdc066f26283fcafdd3bd0948cbc8"
         }
       ]
     }

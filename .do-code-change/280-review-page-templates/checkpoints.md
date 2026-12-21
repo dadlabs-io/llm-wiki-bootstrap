@@ -148,3 +148,13 @@ prompt.
 Mark (terminal): "Yes can update the tests" — the 11 fix-3 frozen tests may be re-pointed (8) or replaced (3, the
 put-back ones), per plan step 7. He asked whether overwrite still saves the copy and writes the shipped one: yes; only
 the write mechanism changes (temp file + one swap), which is why the put-back fallback goes.
+
+## Review round 4 — 2026-12-20
+
+Focused round on step 7, `review-report-round-4.md`, readonly-guard PASS. Round-3 items standards-18/19/20 and
+spec-15/16 closed at their sites. New: spec-17 [important] (no local copy + failed write + leftover temp: the message
+still says "nothing was written" beside the named leftover; untested), standards-21 (print loop duplicated in
+phase_docs), 22-24 (test-helper tidy-ups, nits), 25 (CHANGELOG Code: list lacks the new functions), 26 (placeholder
+form `<stem>.shipped<ext>` vs `<name>.shipped.<ext>`). `review-ledger.py query`: halt, round 4 past the cap of 3 →
+Retry-ceiling exhaustion checkpoint, put to Mark: continue with one small round (spec-17 + test, 21, 25, 26; 22-24
+deferred) then a confirming check, adjust the plan, or abandon.
