@@ -8,9 +8,15 @@ import json
 import os
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-wc = importlib.import_module("_wiki_config")  # after the sys.path insert, so not an import statement
+if TYPE_CHECKING:
+    # The type checker has no sys.path insert to follow, so it reads scripts/ as the `scripts` package and gets the real
+    # module type; at run time the bare name binds the module the scripts import one another by.
+    from scripts import _wiki_config as wc
+else:
+    wc = importlib.import_module("_wiki_config")
 
 
 def toolset_in(tmp: Path) -> Path:

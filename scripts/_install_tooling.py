@@ -140,7 +140,6 @@ UV_INSTALL_HINT = {
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-atomic_write_bytes = importlib.import_module("_atomic_io").atomic_write_bytes  # not an import statement: no E402
 from _wiki_config import (  # noqa: E402
     TOOLSET_FRAMEWORK_DOCS, TOOLSET_LOCAL_DIR, TOOLSET_NAME, TOOLSET_OLD_FRAMEWORK_DOCS, fill_placeholders,
     toolset_location)
@@ -247,6 +246,8 @@ def overwrite_seeded_file(gold: Path, dst: Path) -> None:
     atomic_write_bytes (a temp file beside the target, then one os.replace), so ``dst`` is never left truncated: when a
     write raises OSError ``dst`` is as it was, and the .bak made for this call is removed again (it would only duplicate
     the untouched file). The caller checks for anything a failed cleanup left behind."""
+    from _atomic_io import atomic_write_bytes  # beside this file, on sys.path from the insert at the top
+
     dst = Path(dst)
     new = Path(gold).read_bytes()
     bak = dst.with_name(dst.name + ".bak")
@@ -267,6 +268,8 @@ def overwrite_seeded_file(gold: Path, dst: Path) -> None:
 def save_shipped_copy(gold: Path, dst: Path) -> None:
     """Write the gold copy beside ``dst`` as <stem>.shipped<ext>, through one atomic_write_bytes; ``dst`` is not read or
     changed. The caller refuses when the shipped copy exists."""
+    from _atomic_io import atomic_write_bytes  # as in overwrite_seeded_file
+
     dst = Path(dst)
     atomic_write_bytes(dst.with_name(shipped_copy_name(dst.name)), Path(gold).read_bytes())
 

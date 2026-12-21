@@ -26,4 +26,6 @@ In the global toolset's copy of this folder, the install also creates four files
 (the one page layout), and `ingest-review.md` and `overnight-review.md` (what each page fills in). They are yours to
 edit. A refresh replaces a copy only while it is still a version the framework shipped; a copy you changed is left as it
 is and named in the summary as `edited, kept: <file>`. To take the framework's copy over yours, run
-`new-wiki.py --phase docs --overwrite-local <file>`: yours is saved as `<file>.bak` first.
+`new-wiki.py --phase docs --overwrite-local <file>`: yours is saved as `<file>.bak` first. To keep yours and see the
+framework's copy beside it, run `new-wiki.py --phase docs --save-shipped <file>`: it writes the shipped copy as
+`<stem>.shipped<ext>` (`colours.shipped.md`) and leaves yours as it is.

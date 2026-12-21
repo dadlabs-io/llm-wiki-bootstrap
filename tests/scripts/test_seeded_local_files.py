@@ -23,15 +23,22 @@ import tempfile
 import types
 from functools import partialmethod
 from pathlib import Path
+from typing import TYPE_CHECKING
 from unittest import mock
+
+import _seeded_toolset  # the helper module beside this file (sys.path[0] when run as a script)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(ROOT / "scripts"))
 
-_atomic_io = importlib.import_module("_atomic_io")  # after the sys.path insert, so not an import statement
-it = importlib.import_module("_install_tooling")
-_seeded_toolset = importlib.import_module("_seeded_toolset")  # the helper module beside this file
+if TYPE_CHECKING:
+    # The type checker has no sys.path insert to follow, so it reads scripts/ as the `scripts` package and gets the real
+    # module types; at run time the bare names below bind the same modules the scripts import one another by.
+    from scripts import _atomic_io, _install_tooling as it
+else:
+    _atomic_io = importlib.import_module("_atomic_io")
+    it = importlib.import_module("_install_tooling")
 _toolset_in = _seeded_toolset.toolset_in
 
 results: list[tuple[bool, str]] = []
@@ -1044,7 +1051,7 @@ def test_a_failed_write_with_no_local_copy_leaves_an_existing_bak_alone():
             raise PermissionError(13, OS_ERROR_TEXT)
 
         raised = None
-        with mock.patch.object(it, "atomic_write_bytes", failing):
+        with mock.patch.object(_atomic_io, "atomic_write_bytes", failing):
             try:
                 it.overwrite_seeded_file(gold, dst)
             except OSError as e:

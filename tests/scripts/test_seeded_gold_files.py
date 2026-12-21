@@ -19,14 +19,21 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+import _seeded_toolset  # the helper module beside this file (sys.path[0] when run as a script)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(ROOT / "scripts"))
 
-ec = importlib.import_module("_entry_checks")  # after the sys.path insert, so not an import statement
-it = importlib.import_module("_install_tooling")
-_seeded_toolset = importlib.import_module("_seeded_toolset")  # the helper module beside this file
+if TYPE_CHECKING:
+    # The type checker has no sys.path insert to follow, so it reads scripts/ as the `scripts` package and gets the real
+    # module types; at run time the bare names below bind the same modules the scripts import one another by.
+    from scripts import _entry_checks as ec, _install_tooling as it
+else:
+    ec = importlib.import_module("_entry_checks")
+    it = importlib.import_module("_install_tooling")
 
 results: list[tuple[bool, str]] = []
 
