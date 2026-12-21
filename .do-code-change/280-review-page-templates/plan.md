@@ -259,13 +259,13 @@ none. The four requirements Decisions were answered as recommended (Mark, 2026-1
      3. `test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact`: re-pointed.
      4. `test_a_failed_gold_write_exits_1`: re-pointed (the gold's temp write fails).
      5. `test_a_failed_gold_write_message_names_the_file_with_the_os_error`: re-pointed.
-     6. `test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak`: re-pointed; the "puts back" becomes "the
+     6. `test_a_failed_gold_write_leaves_the_users_file_untouched_with_no_bak`: re-pointed; the "puts back" becomes "the
         user's file is untouched and the `.bak` made for this run is removed".
      7. `test_a_failed_put_back_exits_1`: replaced by the `os.replace`-fails exit-1 test (there is no put-back).
      8. `test_a_failed_put_back_message_names_the_file_with_the_bak_path`: replaced by the `os.replace`-fails message
         test (names the file and the OSError).
-     9. `test_a_failed_local_folder_exits_1`: re-pointed (the temp write cannot create its file in the local folder).
-     10. `test_a_failed_local_folder_message_names_the_file_with_the_os_error`: re-pointed.
+     9. `test_a_failed_temp_write_with_no_local_folder_exits_1_leaving_no_colours_or_temp_file`: re-pointed (the temp write cannot create its file in the local folder).
+     10. `test_a_failed_temp_write_with_no_local_folder_names_the_file_with_the_os_error`: re-pointed.
      11. `test_a_failed_put_back_keeps_the_bak_with_the_users_bytes`: replaced by the leftover-`.bak`-cannot-be-removed
          test (the `.bak` named, holding the user's bytes).
      The other `test_overwrite_local_*` tests, and the tests pinning `edited, kept: <file>` output, are expected to stay

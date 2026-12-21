@@ -1204,21 +1204,6 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_print_summary_prints_the_choices_under_the_edited_files",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "875e23764be0dc228f723b80af6b66ea38c2284c58e1866384b0e6977d7aaf8c",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_the_choices_under_the_edited_files",
-      "exit": 1,
-      "tail": "FAIL test_print_summary_prints_the_choices_under_the_edited_files: raised ValueError: '  colours.md: you edited it, so the refresh left it as it is. Choose one:' is not in list\n0/1 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_phase_docs_prints_the_choices_for_an_edited_file",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -1349,21 +1334,6 @@
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_outside_phase_docs_is_refused",
       "exit": 1,
       "tail": "FAIL test_save_shipped_outside_phase_docs_is_refused: --mode status: exit 2 from a refusal of its own, not from an unknown option  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nFAIL test_save_shipped_outside_phase_docs_is_refused: no phase or mode: exit 2 from a refusal of its own, not from an unknown option  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_outside_phase_docs_is_refused: nothing was written\n1/3 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "39d44f9b6864ff0c1a73ae9f37b01f63bebafb705f2be681ace9eb087f96f8e2",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs",
-      "exit": 1,
-      "tail": "FAIL test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs: --phase docs --check: exit 2 from a refusal naming --save-shipped, not from an unknown option  [(2, '    [--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped \\n')]\nFAIL test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs: --mode status: exit 2 from a refusal naming --save-shipped, not from an unknown option  [(2, '    [--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped \\n')]\nPASS test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs: nothing was written\n1/3 passed",
       "date": "2026-12-21"
     }
   },
@@ -1575,7 +1545,11 @@
         "hash": "0f53ca63568a390d5f7c26f1f4c63ab4c7b00d06bc280bee0470ce3bc38c1ffc"
       }
     ],
-    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+    "retired": {
+      "reason": "renamed by the step-7 name review; the new name is frozen green in its place; Mark agreed 2026-12-20 that the 11 tests may change",
+      "date": "2026-12-21"
+    }
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
@@ -1605,7 +1579,11 @@
         "hash": "6be77a1e9758d0205b810e7cfd9a5abff8cc021b2743cf7ac4e59edd78bbb718"
       }
     ],
-    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+    "retired": {
+      "reason": "renamed by the step-7 name review; the new name is frozen green in its place; Mark agreed 2026-12-20 that the 11 tests may change",
+      "date": "2026-12-21"
+    }
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
@@ -1635,7 +1613,11 @@
         "hash": "8cb1e44484860deb88f5f0e4f15a5fcea7d5faa507dd35691fa63a0ac4612029"
       }
     ],
-    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+    "retired": {
+      "reason": "renamed by the step-7 name review; the new name is frozen green in its place; Mark agreed 2026-12-20 that the 11 tests may change",
+      "date": "2026-12-21"
+    }
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
@@ -1660,6 +1642,211 @@
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "passes at once: with a broken list nothing is printed before the code exists; bite shown in a scratch copy with the 'if problems: return []' gate of edited_file_choices removed, which failed it (step 7 hand mutation)",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_gold_write_leaves_the_users_file_untouched_with_no_bak",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "70dbaed6282d411b6717cfb2cf60b0625d2381fb44bc33512a2bbc4e9ba3f734",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "renamed only, assertions unchanged; its red witness is on the old name; bite shown by the step-7 mutation pass",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: renamed from test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak, which claimed a put-back that no longer exists; Mark agreed 2026-12-20 that the 11 tests may change",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "70dbaed6282d411b6717cfb2cf60b0625d2381fb44bc33512a2bbc4e9ba3f734"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: renamed from test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak, which claimed a put-back that no longer exists; Mark agreed 2026-12-20 that the 11 tests may change"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_temp_write_with_no_local_folder_exits_1_leaving_no_colours_or_temp_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e8dd3f188a37d7d7e557429ffa594e99dbde9c9b6b34694e9c7e8d1175f246f6",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "renamed only, assertions unchanged; red witness on the old name; bite shown by the step-7 mutation pass",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: renamed from test_a_failed_local_folder_exits_1, which claimed a failed local folder the test only sets up; Mark agreed 2026-12-20 that the 11 tests may change",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "e8dd3f188a37d7d7e557429ffa594e99dbde9c9b6b34694e9c7e8d1175f246f6"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: renamed from test_a_failed_local_folder_exits_1, which claimed a failed local folder the test only sets up; Mark agreed 2026-12-20 that the 11 tests may change"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_temp_write_with_no_local_folder_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "536f5621bde6f4b39702f0ced9647d885c772f669c304f2a96621841d1a32be7",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "renamed only, assertions unchanged; red witness on the old name; bite shown by the step-7 mutation pass",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: renamed from test_a_failed_local_folder_message_names_the_file_with_the_os_error, same stale folder claim; Mark agreed 2026-12-20 that the 11 tests may change",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "536f5621bde6f4b39702f0ced9647d885c772f669c304f2a96621841d1a32be7"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: renamed from test_a_failed_local_folder_message_names_the_file_with_the_os_error, same stale folder claim; Mark agreed 2026-12-20 that the 11 tests may change"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_print_summary_prints_the_choices_under_the_edited_files",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "36468e24ab59c68bb6d3520b843921b782e8807a2f6da9b72ac6b08566d2f54e",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_the_choices_under_the_edited_files",
+      "exit": 1,
+      "tail": "FAIL test_print_summary_prints_the_choices_under_the_edited_files: raised ValueError: '  colours.md: you edited it, so the refresh left it as it is. Choose one:' is not in list\n0/1 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name over-claimed placement under each file; assertion now checks each block follows its own file's edited, kept line",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "36468e24ab59c68bb6d3520b843921b782e8807a2f6da9b72ac6b08566d2f54e"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name over-claimed placement under each file; assertion now checks each block follows its own file's edited, kept line"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5344f56e9b07449c363e7254dea976af22fd398dd8c6e74981d15258add401dc",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs",
+      "exit": 1,
+      "tail": "FAIL test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs: --phase docs --check: exit 2 from a refusal naming --save-shipped, not from an unknown option  [(2, '    [--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped \\n')]\nFAIL test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs: --mode status: exit 2 from a refusal naming --save-shipped, not from an unknown option  [(2, '    [--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped \\n')]\nPASS test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs: nothing was written\n1/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name over-claimed the empty name as cause; added a plain --phase docs case that only the empty name can explain",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "5344f56e9b07449c363e7254dea976af22fd398dd8c6e74981d15258add401dc"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name over-claimed the empty name as cause; added a plain --phase docs case that only the empty name can explain"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_bak_that_cannot_be_removed_still_reports_the_write_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5809cf989c472d395d7a53d892ffa1cd9156ae85ccad00996eb440b267fa4637",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutant 17 (bak removal catches only FileNotFoundError) at 276/276, killed with this test (292/293)",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_write_with_no_local_copy_leaves_an_existing_bak_alone",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "96f24a10913cf227b8b1cd8172832a7e902b303cda6fa31c5f2ef6a85d95fab6",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutant 16 (bak removal guard dropped), killed with this test",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_temp_file_left_by_a_failed_bak_write_is_named",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a7b930737e5ce68cf28e7fa98a4518a352c06bfce4dae9d5add9885bfec47191",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutant 26 (overwrite checks dst's temp files only), killed with this test",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_temp_file_left_by_a_failed_shipped_write_is_named",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "14424b5f7fb47e2bf77f7674e4638bfaeb09151e7242b5fdda81e257ff9b1790",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutants 29 and 30 (shipped glob on dst, or none), killed with this test",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_replace_names_nothing_left_behind",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "296862d7acb353221b67e722866cf566cac19e537394a5f67c3ade31285bd9e5",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutant 31 (leftover not filtered by exists), killed with this test",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_write_says_the_users_copy_is_as_it_was_only_when_there_is_one",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "65aeb4ca3745cf6b2ea135ecf7bd60d5ad01d058d8e04a5ef7890a54478dc28e",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutant 35 (state text swapped), killed with this test",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_both_flags_with_empty_names_are_refused_as_a_pair",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8fce6182a23f4cc7eb45803155a502271ae1a0557c216718fe3a121c782db362",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutant 44 (both-flags check truthy not is-not-None), killed with this test",
       "date": "2026-12-21"
     }
   }

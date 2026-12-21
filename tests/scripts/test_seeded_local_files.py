@@ -900,7 +900,7 @@ def test_a_failed_gold_write_message_names_the_file_with_the_os_error():
           for ln in r["said"].splitlines()), r["said"][-300:])
 
 
-def test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak():
+def test_a_failed_gold_write_leaves_the_users_file_untouched_with_no_bak():
     r = _overwrite_local_with_a_failing("gold")
     check("the temp write of the gold was the failing call", r["hits"] == ["open:colours.md"], r["hits"])
     check("the user's bytes are in colours.md, as before the call", _users_file_is_as_it_was(r), (r["before"], r["dst"]))
@@ -951,14 +951,122 @@ def test_a_temp_file_that_cannot_be_removed_is_named():
           (r["before"], r["dst"], r["bak"]))
 
 
-def test_a_failed_local_folder_exits_1():
+def test_a_bak_that_cannot_be_removed_still_reports_the_write_error():
+    r = _overwrite_local_with_a_failing("stuck-bak")
+    check("the replace failed, then the removal of the .bak failed", r["hits"] == ["replace:colours.md", "unlink:colours.md.bak"],
+          r["hits"])
+    check("one line carries the write's OS error, and none the removal's",
+          any(OS_ERROR_TEXT in ln for ln in r["said"].splitlines()) and "cannot be removed" not in r["said"], r["said"][-300:])
+
+
+def test_a_failed_write_with_no_local_copy_leaves_an_existing_bak_alone():
+    with tempfile.TemporaryDirectory() as t:
+        gold = Path(t) / "gold.md"
+        gold.write_bytes(b"gold")
+        dst = Path(t) / "local" / "colours.md"
+        dst.parent.mkdir()
+        bak = dst.with_name("colours.md.bak")
+        bak.write_bytes(b"an earlier saved copy")
+
+        def failing(path, data):
+            raise PermissionError(13, OS_ERROR_TEXT)
+
+        raised = None
+        with mock.patch.object(it, "atomic_write_bytes", failing):
+            try:
+                it.overwrite_seeded_file(gold, dst)
+            except OSError as e:
+                raised = e
+        check("the write's OSError reaches the caller", raised is not None and OS_ERROR_TEXT in str(raised), raised)
+        check("the .bak that was there before is untouched", bak.is_file() and bak.read_bytes() == b"an earlier saved copy")
+        check("no colours.md was created", not dst.exists())
+
+
+def _a_temp_write_fails_and_its_temp_file_stays(flag: str, failing_name: str) -> dict:
+    """Run --overwrite-local / --save-shipped colours.md in this process with the temp write of `failing_name` failing after
+    part of it is written, and every removal of a temp file refused, so the temp file stays beside its target."""
+    nw = _new_wiki_module()
+    real_open, real_unlink = open, Path.unlink
+
+    def fake_open(path, mode="r", *a, **k):
+        name = Path(path).name
+        if "w" in mode and ".tmp." in name and name.split(".tmp.")[0] == failing_name:
+            with real_open(path, mode) as f:
+                f.write(b"part")
+            raise PermissionError(13, OS_ERROR_TEXT)
+        return real_open(path, mode, *a, **k)
+
+    def fake_unlink(self, *a, **k):
+        if ".tmp." in self.name:
+            raise PermissionError(13, "cannot be removed")
+        return real_unlink(self, *a, **k)
+
+    with tempfile.TemporaryDirectory() as t:
+        root, pkg = _stale_toolset_with_an_edit(t)
+        local = root / LOCAL_DIR
+        args = types.SimpleNamespace(overwrite_local=None, save_shipped=None, dry_run=False)
+        setattr(args, flag, "colours.md")
+        run = nw._overwrite_local if flag == "overwrite_local" else nw._save_shipped
+        err, out = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out), \
+                mock.patch.object(_atomic_io, "open", fake_open, create=True), mock.patch.object(Path, "unlink", fake_unlink):
+            rc = run(args, pkg)
+        return {"rc": rc, "said": err.getvalue() + out.getvalue(),
+                "tmps": sorted(p.as_posix() for p in local.glob("*.tmp.*"))}
+
+
+def test_a_temp_file_left_by_a_failed_bak_write_is_named():
+    r = _a_temp_write_fails_and_its_temp_file_stays("overwrite_local", "colours.md.bak")
+    check("exit 1, and one temp file of colours.md.bak is left", r["rc"] == 1 and len(r["tmps"]) == 1
+          and Path(r["tmps"][0]).name.startswith("colours.md.bak.tmp."), (r["rc"], r["tmps"]))
+    check("one line names the path of that temp file", any(r["tmps"] and r["tmps"][0] in ln for ln in r["said"].splitlines()),
+          r["said"][-300:])
+
+
+def test_a_temp_file_left_by_a_failed_shipped_write_is_named():
+    r = _a_temp_write_fails_and_its_temp_file_stays("save_shipped", "colours.shipped.md")
+    check("exit 1, and one temp file of colours.shipped.md is left", r["rc"] == 1 and len(r["tmps"]) == 1
+          and Path(r["tmps"][0]).name.startswith("colours.shipped.md.tmp."), (r["rc"], r["tmps"]))
+    check("one line names the path of that temp file", any(r["tmps"] and r["tmps"][0] in ln for ln in r["said"].splitlines()),
+          r["said"][-300:])
+
+
+def test_a_failed_replace_names_nothing_left_behind():
+    r = _overwrite_local_with_a_failing("replace")
+    check("the os.replace onto colours.md was the failing call", r["hits"] == ["replace:colours.md"], r["hits"])
+    check("the .bak is gone and no temp file is left", r["bak"] is None and r["tmps"] == [], (r["bak"], r["tmps"]))
+    check("the message names no file as left behind", "left behind" not in r["said"], r["said"][-300:])
+
+
+def test_a_failed_write_says_the_users_copy_is_as_it_was_only_when_there_is_one():
+    r = _overwrite_local_with_a_failing("gold")
+    check("with a copy of the user's: the temp write of the gold failed, and the message says it is as it was",
+          r["hits"] == ["open:colours.md"] and "your copy is as it was" in r["said"] and "nothing was written" not in r["said"],
+          (r["hits"], r["said"][-300:]))
+    r = _overwrite_local_with_a_failing("folder")
+    check("with none: the temp write of the gold failed, and the message says nothing was written",
+          r["hits"] == ["open:colours.md"] and "nothing was written" in r["said"] and "your copy is as it was" not in r["said"],
+          (r["hits"], r["said"][-300:]))
+
+
+def test_both_flags_with_empty_names_are_refused_as_a_pair():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        p = _docs_phase_from(pkg, "--overwrite-local", "", "--save-shipped", "")
+        said = p.stdout + p.stderr
+        check("exit 2 from the refusal of the pair", p.returncode == 2 and "together" in said, (p.returncode, said[-300:]))
+        check("nothing was written", _snapshot(Path(t)) == before)
+
+
+def test_a_failed_temp_write_with_no_local_folder_exits_1_leaving_no_colours_or_temp_file():
     r = _overwrite_local_with_a_failing("folder")
     check("the temp write of the gold was the failing call", r["hits"] == ["open:colours.md"], r["hits"])
     check("exit 1, no traceback", r["rc"] == 1, r["rc"])
     check("no colours.md exists, and no temp file is left", r["dst"] is None and r["tmps"] == [], (r["dst"], r["tmps"]))
 
 
-def test_a_failed_local_folder_message_names_the_file_with_the_os_error():
+def test_a_failed_temp_write_with_no_local_folder_names_the_file_with_the_os_error():
     r = _overwrite_local_with_a_failing("folder")
     check("the temp write of the gold was the failing call", r["hits"] == ["open:colours.md"], r["hits"])
     check("one line names colours.md with the OS error", any("colours.md" in ln and OS_ERROR_TEXT in ln
@@ -1034,7 +1142,8 @@ def test_print_summary_prints_the_choices_under_the_edited_files():
     lines = text.splitlines()
     check("each edited file keeps its `edited, kept` line, before the choices",
           "  edited, kept: colours.md" in lines and "  edited, kept: review-page.html" in lines
-          and lines.index("  edited, kept: review-page.html") < lines.index(CHOICES_COLOURS[0]), text[-900:])
+          and lines.index("  edited, kept: colours.md") < lines.index(CHOICES_COLOURS[0])
+          and lines.index("  edited, kept: review-page.html") < lines.index(CHOICES_PAGE[0]), text[-900:])
     check("the three choices of each file are printed, in order", _has_block(text, CHOICES_COLOURS) and _has_block(text, CHOICES_PAGE),
           text[-900:])
 
@@ -1177,6 +1286,10 @@ def test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs(
             said = p.stdout + p.stderr
             check(f"{label}: exit 2 from a refusal naming --save-shipped, not from an unknown option",
                   p.returncode == 2 and "--save-shipped" in said and "unrecognized" not in said, (p.returncode, said[-300:]))
+        p = _new_wiki("--phase", "docs", "--bootstrap-source", str(pkg), "--save-shipped", "")
+        said = p.stdout + p.stderr
+        check("--phase docs alone: exit 2 naming the four valid names, so the empty name itself is refused",
+              p.returncode == 2 and all(n in said for n in SEEDED), (p.returncode, said[-300:]))
         check("nothing was written", _snapshot(Path(t)) == before)
 
 
@@ -1228,12 +1341,19 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_fou
          test_a_failed_bak_copy_exits_1, test_a_failed_bak_copy_message_names_the_file_with_the_os_error,
          test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact,
          test_a_failed_gold_write_exits_1, test_a_failed_gold_write_message_names_the_file_with_the_os_error,
-         test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak,
+         test_a_failed_gold_write_leaves_the_users_file_untouched_with_no_bak,
          test_a_failed_replace_exits_1, test_a_failed_replace_message_names_the_file_with_the_os_error,
          test_a_failed_replace_leaves_no_bak_or_temp_file,
          test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes,
          test_a_temp_file_that_cannot_be_removed_is_named,
-         test_a_failed_local_folder_exits_1, test_a_failed_local_folder_message_names_the_file_with_the_os_error,
+         test_a_bak_that_cannot_be_removed_still_reports_the_write_error,
+         test_a_failed_write_with_no_local_copy_leaves_an_existing_bak_alone,
+         test_a_temp_file_left_by_a_failed_bak_write_is_named, test_a_temp_file_left_by_a_failed_shipped_write_is_named,
+         test_a_failed_replace_names_nothing_left_behind,
+         test_a_failed_write_says_the_users_copy_is_as_it_was_only_when_there_is_one,
+         test_both_flags_with_empty_names_are_refused_as_a_pair,
+         test_a_failed_temp_write_with_no_local_folder_exits_1_leaving_no_colours_or_temp_file,
+         test_a_failed_temp_write_with_no_local_folder_names_the_file_with_the_os_error,
          test_a_failed_shipped_temp_write_exits_1, test_a_failed_shipped_replace_exits_1,
          test_a_failed_shipped_write_message_names_the_file_with_the_os_error,
          test_shipped_copy_name_puts_shipped_before_the_extension,
