@@ -167,3 +167,13 @@ spec-17 (no local copy plus a leftover temp still says "nothing was written"; TD
 duplicated choices loop in `phase_docs`), standards-22/23/24 (test fault-injection helpers: one shared helper, pass
 the callable rather than a flag string, rename the CLI helper `_save_shipped_via_cli`), standards-25 (CHANGELOG
 `Code:` list) and standards-26 (one `<stem>.shipped<ext>` form everywhere). Then a confirming check, then verify.
+
+## Review round 5 (the confirming check) and the ceiling (2026-12-20)
+
+Round 5 found no Spec problems: spec-17 is closed, a test pins it, and no frozen assertion got weaker. Standards
+raised 4 non-blocking items: standards-27 (`print_summary` in `_install_tooling.py` still has its own copy of the
+kept/choices loop), standards-28 (the test helper's `run`/`attr` pair), standards-29 (one `had_copy` branch written
+twice in one call) and standards-30 (`""` used as the absence sentinel). `query` halted at the cap again (round 5).
+Decision, under Mark's round-4 answer (one more round, then a quick check, then verify): continue manually to
+verify. standards-27 to 30 are deferred as known gaps alongside standards-2, 4, 6, 7, 8, 11, 12 and spec-9; none
+of them changes behaviour.

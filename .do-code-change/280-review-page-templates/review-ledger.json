@@ -222,6 +222,48 @@
         "wiki-seed/install.md": "51d391694de022a5572be2071ab1a422709ea27e6710d3433efa6348ec818b29",
         "wiki-seed/user-guide.md": "3a148fbc8f98b8805a3692071bbc22bf0e50860f1e632ee579dfa64ab0b0f5ab"
       }
+    },
+    {
+      "round": 5,
+      "at": "2026-12-21T04:30:32Z",
+      "diff_sha256": "0505e857a037ef3aee4dfd44e53ec17de702d59c5d46f002ee3cc861b2c82e50",
+      "findings_sha256": "b62de42572cfb009e532869def44edf5a5b0e0b0966ff9cdb8173b5809772a38",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-27",
+        "standards-28",
+        "standards-29",
+        "standards-30"
+      ],
+      "new": [
+        "standards-27",
+        "standards-28",
+        "standards-29",
+        "standards-30"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "53ec3d8ff0d4faf3e8f4f603f427ca62ac37bbcef22191ec5a437e047013675f",
+        "INSTALL-INVENTORY.md": "13fcf270a89e1b6fd796f832747c10f3eacdd297abc57825bc55724a3784f48f",
+        "scripts/_install_tooling.py": "90e0287967f06f0c739326aded489a62d327a9427bb287c9ca38be1014812a80",
+        "scripts/new-wiki.py": "6415954a034f476de201503249bc7efa6240814ebc9870662f1760f8f3732faf",
+        "seed/best-practices-local/README.md": "c561e1f61d051a3835c1cf8eba4b9dc20522b2b087e519a1c0106828f27d18f3",
+        "seed/best-practices-local/colours.md": "34df7857302864d09325cff6ababc1ff0adb7079a5f32d10252ffe01e7bc5e4d",
+        "seed/best-practices-local/ingest-review.md": "4a9af229031c6eb4404920382d7e3a99e067c91897120c34f728df18f495acda",
+        "seed/best-practices-local/overnight-review.md": "82c05ebcb7275361c75fe30e3508c2136aeec878ccd0625be99e968ec1a55140",
+        "seed/best-practices-local/review-page.html": "f8492c65ef56218789b06b472100314ad689be5398c5c18d3092d3418d8a941d",
+        "seed/best-practices-local/shipped-versions.json": "2b4ab27c3d4378102593644810c987b1c9091ff541aeaaab48b60029572ef318",
+        "seed/global-toolset-README.md": "aa47e20ce60ecceaa016476e270e38c8daa7d4c3683c89430a92ca8febb0e975",
+        "seed/how-to/_FRAMEWORK_MANAGED.md": "d4e2314325594a258505562143438496127d01482489e67fcaab9f6902505d5b",
+        "tests/scripts/test_global_toolset.py": "e1ab5e8bb4246f08b1b6ed35276a16efd79a221a2a3e8e55a6d87743a7ca0a47",
+        "tests/scripts/test_seeded_gold_files.py": "e9dc8d5d7f5dd4d8c62e2d7ef3c205089c6b313581dc0e6dc425a7e7e78ee0bb",
+        "tests/scripts/test_seeded_local_files.py": "d0201753e0d7fc718d6cb2eead59bf4caaa4d7367eaca81b89a1fbf42effb21d",
+        "wiki-seed/commands.md": "f3762a4443880d6b1701821ab247ea3b1df2ed6da94a8a1becd15b302c165b98",
+        "wiki-seed/install.md": "51d391694de022a5572be2071ab1a422709ea27e6710d3433efa6348ec818b29",
+        "wiki-seed/user-guide.md": "4fa2af78f2b858e62609d98b9d7296cac8c8816959f60d1540a3de462323bc1c"
+      }
     }
   ],
   "items": {
@@ -1355,6 +1397,90 @@
           "round": 4,
           "verdict": "addressed",
           "fingerprint": "6415954a034f476de201503249bc7efa6240814ebc9870662f1760f8f3732faf"
+        }
+      ]
+    },
+    "standards-27": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] S2 Duplicated Code, `scripts/_install_tooling.py:1520-1523` (the sibling site of standards-21, still open): `print_summary` repeats the edited-kept print loop that `_print_kept` now holds in `new-wiki.py`. Verbatim: `for rel in ts.get(\"kept\") or []:` / `print(f\"  edited, kept: {Path(rel).name}\")` / `for line in edited_file_choices(ts.get(\"kept\") or [], ts.get(\"problems\") or []):` / `print(line)`. The same two loops live in two modules, so a wording change is made twice. Fix: one `print_kept(status)` in `_install_tooling.py` beside `edited_file_choices`, called by `print_summary` and `phase_docs`.",
+      "file": "scripts/_install_tooling.py",
+      "line": 1520,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d49082bda89e69fd40854c2688e35bbe1fb4587cf21f9c73b25523d6be3053a4",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "d49082bda89e69fd40854c2688e35bbe1fb4587cf21f9c73b25523d6be3053a4"
+        }
+      ]
+    },
+    "standards-28": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] S4 Data Clumps, `tests/scripts/test_seeded_local_files.py:803` (sibling of standards-23, partly open): `def _overwrite_local_with_a_failing(case: str, run=NW._overwrite_local, attr: str = \"overwrite_local\") -> dict:`. The pair `run` and `attr` travels together at lines 1002, 1063, 1071 and 1080 (`NW._save_shipped, \"save_shipped\"`), and nothing ties `attr` to `run`, so a mismatch would run one flag's function with the other's namespace attribute. Fix: drop `attr` and derive it from the callable, e.g. `setattr(args, run.__name__.lstrip(\"_\"), \"colours.md\")`.",
+      "file": "tests/scripts/test_seeded_local_files.py",
+      "line": 803,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "beb0ec97629ba0c2c1e917ab84201c1e9e6068b18e630b854c89f32a574f2e97",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "beb0ec97629ba0c2c1e917ab84201c1e9e6068b18e630b854c89f32a574f2e97"
+        }
+      ]
+    },
+    "standards-29": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] S2 Duplicated Code, `scripts/new-wiki.py:799-800`: the same `had_copy` branch is written twice in one call: `\"your copy is as it was\" if had_copy else \"nothing was written\",` and `state_if_left=\"your copy is as it was\" if had_copy else f\"{name} was not replaced\")`. Two conditionals on one fact can drift apart. Fix: compute the two strings once above the `try` and pass them.",
+      "file": "scripts/new-wiki.py",
+      "line": 799,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "2a71c730a00dd1eb9482fd3c66236b1d9350aa4c254876bfcbed3a566e1768e0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "2a71c730a00dd1eb9482fd3c66236b1d9350aa4c254876bfcbed3a566e1768e0"
+        }
+      ]
+    },
+    "standards-30": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] R8 Absence sentinel, `scripts/new-wiki.py:849`: `state_if_left: str = \"\"`, where `\"\"` means \"not given\" and is tested with `state_if_left or state`. Fix: `state_if_left: str | None = None` and test `is not None`.",
+      "file": "scripts/new-wiki.py",
+      "line": 849,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "2a71c730a00dd1eb9482fd3c66236b1d9350aa4c254876bfcbed3a566e1768e0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "2a71c730a00dd1eb9482fd3c66236b1d9350aa4c254876bfcbed3a566e1768e0"
         }
       ]
     }
