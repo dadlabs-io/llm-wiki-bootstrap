@@ -46,6 +46,7 @@ from _install_tooling import (  # noqa: E402
     InstallIncomplete, report_incomplete, uninstall_tooling,
     build_tooling_env, find_uv,
     seed_toolset, toolset_status, toolset_seeded_files, undocumented_artifacts, load_install_skill_fn,
+    edited_file_choices, overwrite_seeded_file, save_shipped_copy, shipped_copy_name,
     git_hooks_status, install_git_hooks, remove_git_hooks,
 )
 from _wiki_config import toolset_location  # noqa: E402
@@ -775,14 +776,13 @@ def _drive_oauth_walkthrough(scripts_dir: Path):
 def _overwrite_local(args, bootstrap) -> int:
     """--overwrite-local <name>: take the gold copy of one seeded file over the user's edited one, saving the edit as
     <name>.bak first. Acts on that one file alone (it returns before seed_toolset, so nothing else in the toolset
-    changes). Exit 2 for a name outside the seeded list or when <name>.bak exists; exit 1, naming the file, when a copy
-    or the folder fails (a half-made .bak is removed, and the user's copy is put back, or kept as .bak when that fails)."""
-    seeded = {rel.name: src for rel, src in toolset_seeded_files(bootstrap).items()}
-    name = args.overwrite_local
-    if name not in seeded:
-        _err(f"--overwrite-local takes the name of one seeded file ({', '.join(seeded)}), not a path; got {name!r}")
+    changes). Exit 2 for a name outside the seeded list or when <name>.bak exists; exit 1, naming the file and anything a
+    failed cleanup left behind, when a write fails (the user's file is then as it was)."""
+    target = _seeded_target("--overwrite-local", args.overwrite_local, bootstrap)
+    if target is None:
         return 2
-    dst = toolset_location()[0] / "wiki" / "best-practices" / "local" / name
+    gold, dst = target
+    name = dst.name
     bak = dst.with_name(name + ".bak")
     if bak.exists():
         _err(f"--overwrite-local: {bak.as_posix()} already exists; move it aside first, so an earlier saved copy is never lost")
@@ -792,31 +792,64 @@ def _overwrite_local(args, bootstrap) -> int:
         print((f"  would save {dst.as_posix()} as {bak.name} and write the gold {name}" if had_copy
                else f"  would write the gold {name} to {dst.as_posix()}"))
         return 0
-    if had_copy:
-        try:
-            shutil.copyfile(dst, bak)
-        except OSError as e:
-            try:
-                bak.unlink(missing_ok=True)
-            except OSError:
-                pass
-            _err(f"--overwrite-local: could not save {dst.as_posix()} as {bak.name}: {e}; nothing was changed")
-            return 1
     try:
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(seeded[name], dst)
+        overwrite_seeded_file(gold, dst)
     except OSError as e:
-        if had_copy:
-            try:
-                os.replace(bak, dst)
-            except OSError as e2:
-                _err(f"--overwrite-local: could not write {dst.as_posix()}: {e}; and putting your copy back failed ({e2}): "
-                     f"your copy is saved at {bak.as_posix()}")
-                return 1
-        _err(f"--overwrite-local: could not write {dst.as_posix()}: {e}; " + ("your copy is as it was" if had_copy else "nothing was written"))
+        _write_failed("--overwrite-local", dst, e, [bak] + _temp_files(dst, bak), "your copy is as it was" if had_copy
+                      else "nothing was written")
         return 1
     _ok(f"--overwrite-local: wrote the gold {name}" + (f"; your copy is saved as {bak.as_posix()}" if had_copy else ""))
     return 0
+
+
+def _save_shipped(args, bootstrap) -> int:
+    """--save-shipped <name>: write the gold copy of one seeded file beside the user's as <stem>.shipped<ext>. The user's
+    file and every other file stay as they are. Exit 2 for a name outside the seeded list, when the shipped copy exists
+    (it may hold the user's merge of an earlier one) or when there is no local copy (nothing is edited: a plain refresh
+    creates it); exit 1, naming the file and anything a failed cleanup left behind, when the write fails."""
+    target = _seeded_target("--save-shipped", args.save_shipped, bootstrap)
+    if target is None:
+        return 2
+    gold, dst = target
+    shipped = dst.with_name(shipped_copy_name(dst.name))
+    if shipped.exists():
+        _err(f"--save-shipped: {shipped.as_posix()} already exists; move it aside first, it may hold your merge of an "
+             "earlier shipped copy")
+        return 2
+    if not dst.is_file():
+        _err(f"--save-shipped: there is no {dst.name} at {dst.as_posix()}, so nothing is edited; a plain refresh creates it")
+        return 2
+    if args.dry_run:
+        print(f"  would write the shipped {dst.name} to {shipped.as_posix()}")
+        return 0
+    try:
+        save_shipped_copy(gold, dst)
+    except OSError as e:
+        _write_failed("--save-shipped", shipped, e, _temp_files(shipped), "your copy is as it was")
+        return 1
+    _ok(f"--save-shipped: wrote the shipped {dst.name} to {shipped.as_posix()}")
+    return 0
+
+
+def _seeded_target(flag: str, name: str, bootstrap):
+    """(gold source, destination in the toolset) of the seeded file called ``name``, or None after naming the refusal."""
+    seeded = {rel.name: src for rel, src in toolset_seeded_files(bootstrap).items()}
+    if name not in seeded:
+        _err(f"{flag} takes the name of one seeded file ({', '.join(seeded)}), not a path; got {name!r}")
+        return None
+    return seeded[name], toolset_location()[0] / "wiki" / "best-practices" / "local" / name
+
+
+def _temp_files(*targets: Path) -> list:
+    """The temp files atomic_write_bytes names `<target>.tmp.*`, left beside each target by a cleanup that failed."""
+    return [p for t in targets for p in sorted(t.parent.glob(t.name + ".tmp.*"))]
+
+
+def _write_failed(flag: str, dst: Path, error: OSError, stray: list, state: str) -> None:
+    """Name the file and the OS error, say what state the user's file is in, and name every file a failed cleanup left."""
+    left = [p.as_posix() for p in stray if p.exists()]
+    _err(f"{flag}: could not write {dst.as_posix()}: {error}; {state}"
+         + (f"; left behind, move or delete it yourself: {', '.join(left)}" if left else ""))
 
 
 def phase_docs(args):
@@ -838,6 +871,8 @@ def phase_docs(args):
         return 1
     if args.overwrite_local is not None:
         return _overwrite_local(args, bootstrap)
+    if args.save_shipped is not None:
+        return _save_shipped(args, bootstrap)
     undocumented = undocumented_artifacts(bootstrap)
     if undocumented:
         _warn("shipped without a usage page (add <artifact>/wiki-seed/<name>.md -- every skill and "
@@ -850,6 +885,8 @@ def phase_docs(args):
                 print(f"  {key.upper():<8} {rel}")
         for rel in status["kept"]:
             print(f"  edited, kept: {Path(rel).name}")
+        for line in edited_file_choices(status["kept"], status["problems"]):
+            print(line)
         for problem in status["problems"]:
             print(f"  PROBLEM: {problem}")
         if not registered:
@@ -871,9 +908,11 @@ def phase_docs(args):
             print(f"  {verb}{label}: {rel}")
     for rel in status["kept"]:
         print(f"  edited, kept: {Path(rel).name}")
+    for line in edited_file_choices(status["kept"], status["problems"]):
+        print(line)
     for problem in status["problems"]:
         print(f"  PROBLEM: {problem}")
-    failed = status.get("failed") or []
+    failed =status.get("failed") or []
     for entry in failed:
         print(f"FAILED {entry['path']}: {entry['reason']}")
     summary = (f"global toolset docs at {status['root']}: {len(status['add'])} {verb}added, "
@@ -1556,12 +1595,21 @@ def main():
     parser.add_argument("--overwrite-local", metavar="NAME", default=None,
                         help="With --phase docs only: take the gold copy of one seeded file of the toolset's local/ "
                              "folder (colours.md, review-page.html, ingest-review.md, overnight-review.md) over your "
-                             "edited one, saving yours as NAME.bak first. Touches no other file.")
+                             "edited one, saving yours as NAME.bak first. Touches no other file. The install prints "
+                             "this command, and --save-shipped, under each edited file it kept.")
+    parser.add_argument("--save-shipped", metavar="NAME", default=None,
+                        help="With --phase docs only: write the shipped copy of one seeded file (colours.md, "
+                             "review-page.html, ingest-review.md, overnight-review.md) beside your edited one, as "
+                             "<name>.shipped.<ext> (colours.shipped.md). Your file and every other file stay as they are.")
     args = parser.parse_args()
 
-    if args.overwrite_local is not None and (args.phase != "docs" or args.check):
-        _err("--overwrite-local is only meaningful with --phase docs, and not with --check")
+    if args.overwrite_local is not None and args.save_shipped is not None:
+        _err("--overwrite-local and --save-shipped cannot be given together: pick one")
         return 2
+    for flag, value in (("--overwrite-local", args.overwrite_local), ("--save-shipped", args.save_shipped)):
+        if value is not None and (args.phase != "docs" or args.check):
+            _err(f"{flag} is only meaningful with --phase docs, and not with --check")
+            return 2
     if args.mode and args.phase:
         _err("pass exactly one of --mode or --phase, not both")
         return 1

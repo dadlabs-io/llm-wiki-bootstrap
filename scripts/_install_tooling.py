@@ -139,6 +139,7 @@ UV_INSTALL_HINT = {
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _atomic_io import atomic_write_bytes  # noqa: E402
 from _wiki_config import (  # noqa: E402
     TOOLSET_FRAMEWORK_DOCS, TOOLSET_LOCAL_DIR, TOOLSET_NAME, TOOLSET_OLD_FRAMEWORK_DOCS, fill_placeholders,
     toolset_location)
@@ -185,6 +186,58 @@ def _text_fingerprint(path: Path) -> str:
     """sha256 of the file's bytes with CRLF replaced by LF: git converts line endings on checkout in either repo,
     so the same text must give one value on either (the raw-bytes ``_sha256`` cannot)."""
     return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def shipped_copy_name(name: str) -> str:
+    """The name the shipped copy of an edited seeded file is saved under, beside it: colours.md -> colours.shipped.md."""
+    return f"{Path(name).stem}.shipped{Path(name).suffix}"
+
+
+def edited_file_choices(kept: list, problems: list) -> list:
+    """The lines that offer, for each edited seeded file in ``kept``, its three choices with the command of each. Printed,
+    never asked: the install reads no input. Nothing is offered while ``problems`` is non-empty, since ``kept`` is then
+    only a guess (a broken shipped-versions.json matches no older version)."""
+    if problems:
+        return []
+    lines = []
+    for rel in kept:
+        name = Path(rel).name
+        lines += [f"  {name}: you edited it, so the refresh left it as it is. Choose one:",
+                  f"    1. overwrite it with the shipped copy (yours is saved as {name}.bak): "
+                  f"new-wiki.py --phase docs --overwrite-local {name}",
+                  f"    2. save the shipped copy beside it as {shipped_copy_name(name)}: "
+                  f"new-wiki.py --phase docs --save-shipped {name}",
+                  "    3. ignore it: do nothing, and your copy stays as it is"]
+    return lines
+
+
+def overwrite_seeded_file(gold: Path, dst: Path) -> None:
+    """Write the gold copy over ``dst``, the user's file saved as <dst>.bak first when there is one. Each write is one
+    atomic_write_bytes (a temp file beside the target, then one os.replace), so ``dst`` is never left truncated: when a
+    write raises OSError ``dst`` is as it was, and the .bak made for this call is removed again (it would only duplicate
+    the untouched file). The caller checks for anything a failed cleanup left behind."""
+    dst = Path(dst)
+    new = Path(gold).read_bytes()
+    bak = dst.with_name(dst.name + ".bak")
+    saved = dst.is_file()
+    if saved:
+        atomic_write_bytes(bak, dst.read_bytes())
+    try:
+        atomic_write_bytes(dst, new)
+    except OSError:
+        if saved:
+            try:
+                bak.unlink()
+            except OSError:
+                pass  # the caller names it: the .bak still holds the user's bytes
+        raise
+
+
+def save_shipped_copy(gold: Path, dst: Path) -> None:
+    """Write the gold copy beside ``dst`` as <stem>.shipped<ext>, through one atomic_write_bytes; ``dst`` is not read or
+    changed. The caller refuses when the shipped copy exists."""
+    dst = Path(dst)
+    atomic_write_bytes(dst.with_name(shipped_copy_name(dst.name)), Path(gold).read_bytes())
 
 
 SHIPPED_VERSIONS_REL = Path("seed") / "best-practices-local" / "shipped-versions.json"
@@ -1466,6 +1519,8 @@ def print_summary(summary: dict):
               f"{len(ts.get('seed') or [])} seeded, removed {len(ts['remove'])}; registry: {ts['registered']}  → {ts['root']}")
         for rel in ts.get("kept") or []:
             print(f"  edited, kept: {Path(rel).name}")
+        for line in edited_file_choices(ts.get("kept") or [], ts.get("problems") or []):
+            print(line)
         for problem in ts.get("problems") or []:
             print(f"  PROBLEM: {problem}")
         if ts.get("failed"):

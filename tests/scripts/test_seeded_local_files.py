@@ -17,7 +17,6 @@ import importlib.util
 import io
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import _atomic_io  # noqa: E402
 import _install_tooling as it  # noqa: E402
 import _wiki_config as wc  # noqa: E402
 
@@ -779,130 +779,415 @@ OS_ERROR_TEXT = "the file is held open"
 
 
 def _new_wiki_module():
-    """new-wiki.py loaded in this process, so its calls to shutil and os can be patched."""
+    """new-wiki.py loaded in this process, so the atomic write it calls can be patched."""
     spec = importlib.util.spec_from_file_location("new_wiki_under_test", ROOT / "scripts" / "new-wiki.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-def _overwrite_local_with_a_failing(case: str) -> dict:
-    """Run --overwrite-local colours.md in this process with one OS call made to fail, and report what came back and
-    what is on disk. case: `bak` (the copy to colours.md.bak fails after writing part of it), `gold` (the write of the
-    gold fails after truncating the user's file), `restore` (that, and putting the user's copy back fails too), `mkdir`
-    (the local/ folder cannot be made; the toolset has no local/ folder yet)."""
+# The write goes through _atomic_io.atomic_write_bytes: a temp file `<target>.tmp.<pid>.<hex>` beside the target, then one
+# os.replace. Each case makes one call of that path fail, by the name of the file it writes.
+TEMP_WRITE_FAILS = {"bak": "colours.md.bak", "gold": "colours.md", "folder": "colours.md", "shipped-temp": "colours.shipped.md"}
+REPLACE_FAILS = {"replace": "colours.md", "stuck-bak": "colours.md", "stuck-tmp": "colours.md",
+                 "shipped-replace": "colours.shipped.md"}
+
+
+def _overwrite_local_with_a_failing(case: str, flag: str = "overwrite_local") -> dict:
+    """Run --overwrite-local colours.md (or, with flag `save_shipped`, --save-shipped colours.md) in this process with one
+    call of the atomic write made to fail, and report what came back and what is on disk. case: `bak` (the temp write of
+    colours.md.bak fails after writing part of it), `gold` (the temp write of the gold fails after writing part of it),
+    `replace` (the os.replace onto colours.md fails), `stuck-bak` (that, and the .bak made for this run cannot be
+    removed), `stuck-tmp` (a replace failure, and the helper's own removal of its temp file fails), `folder` (the
+    toolset has no local/ folder and the temp write of the gold fails), `shipped-temp` / `shipped-replace` (the same two
+    failures for colours.shipped.md). `hits` lists the failing calls that really ran, so a pass cannot come from the
+    fault never firing."""
     nw = _new_wiki_module()
-    real_copy, real_mkdir = shutil.copyfile, Path.mkdir
+    real_open, real_replace, real_unlink = open, os.replace, Path.unlink
+    hits: list[str] = []
 
     def fail():
         return PermissionError(13, OS_ERROR_TEXT)
 
-    def fake_copy(src, dst, *a, **k):
-        is_bak = str(dst).endswith(".bak")
-        if case == "bak" and is_bak:
-            Path(dst).write_bytes(b"part")
+    def fake_open(path, mode="r", *a, **k):
+        name = Path(path).name
+        if "w" in mode and ".tmp." in name and name.split(".tmp.")[0] == TEMP_WRITE_FAILS.get(case):
+            with real_open(path, mode) as f:
+                f.write(b"part")
+            hits.append("open:" + name.split(".tmp.")[0])
             raise fail()
-        if case in ("gold", "restore") and not is_bak:
-            Path(dst).write_bytes(b"")
-            raise fail()
-        return real_copy(src, dst, *a, **k)
-
-    def fake_mkdir(self, *a, **k):
-        if case == "mkdir" and self.as_posix().endswith(LOCAL_DIR):
-            raise fail()
-        return real_mkdir(self, *a, **k)
+        return real_open(path, mode, *a, **k)
 
     def fake_replace(src, dst):
-        raise PermissionError(13, "the user's copy cannot be put back")
+        if Path(dst).name == REPLACE_FAILS.get(case):
+            hits.append("replace:" + Path(dst).name)
+            raise fail()
+        return real_replace(src, dst)
+
+    def fake_unlink(self, *a, **k):
+        if (case == "stuck-bak" and self.name.endswith(".bak")) or (case == "stuck-tmp" and ".tmp." in self.name):
+            hits.append("unlink:" + (self.name if self.name.endswith(".bak") else self.name.split(".tmp.")[0] + ".tmp"))
+            raise PermissionError(13, "cannot be removed")
+        return real_unlink(self, *a, **k)
 
     with tempfile.TemporaryDirectory() as t:
-        if case == "mkdir":
+        if case == "folder":
             root = _toolset_in(Path(t))
             pkg = _package_with_versions(Path(t))
         else:
             root, pkg = _stale_toolset_with_an_edit(t)
         dst = root / LOCAL_DIR / "colours.md"
         bak = dst.with_name("colours.md.bak")
+        shipped = dst.with_name("colours.shipped.md")
         before = dst.read_bytes() if dst.is_file() else None
-        args = types.SimpleNamespace(overwrite_local="colours.md", dry_run=False)
+        args = types.SimpleNamespace(overwrite_local=None, save_shipped=None, dry_run=False)
+        setattr(args, flag, "colours.md")
+        run = nw._overwrite_local if flag == "overwrite_local" else nw._save_shipped
         err, out = io.StringIO(), io.StringIO()
-        patches = [mock.patch.object(shutil, "copyfile", fake_copy), mock.patch.object(Path, "mkdir", fake_mkdir)]
-        if case == "restore":
-            patches.append(mock.patch.object(os, "replace", fake_replace))
+        patches = [mock.patch.object(_atomic_io, "open", fake_open, create=True), mock.patch.object(os, "replace", fake_replace),
+                   mock.patch.object(Path, "unlink", fake_unlink)]
         with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out), contextlib.ExitStack() as stack:
             for p in patches:
                 stack.enter_context(p)
             try:
-                rc = nw._overwrite_local(args, pkg)
+                rc = run(args, pkg)
             except Exception as e:  # a traceback escaping is a failed check below, not a crash of the test
                 rc = f"raised {type(e).__name__}: {e}"
-        return {"rc": rc, "said": err.getvalue() + out.getvalue(), "before": before,
+        return {"rc": rc, "said": err.getvalue() + out.getvalue(), "before": before, "hits": hits,
                 "dst": dst.read_bytes() if dst.is_file() else None,
-                "bak": bak.read_bytes() if bak.is_file() else None, "bak_path": bak.as_posix(), "dst_path": dst.as_posix()}
+                "bak": bak.read_bytes() if bak.is_file() else None, "bak_path": bak.as_posix(), "dst_path": dst.as_posix(),
+                "shipped": shipped.read_bytes() if shipped.is_file() else None, "shipped_path": shipped.as_posix(),
+                "tmps": sorted(p.as_posix() for p in dst.parent.glob("*.tmp.*")) if dst.parent.is_dir() else []}
+
+
+def _users_file_is_as_it_was(r: dict) -> bool:
+    """colours.md holds the bytes the test read before the call, and those are the user's edit."""
+    return r["before"] is not None and b"my own navy" in r["before"] and r["dst"] == r["before"]
 
 
 def test_a_failed_bak_copy_exits_1():
     r = _overwrite_local_with_a_failing("bak")
+    check("the temp write of colours.md.bak was the failing call", r["hits"] == ["open:colours.md.bak"], r["hits"])
     check("exit 1, no traceback", r["rc"] == 1, r["rc"])
+    check("the user's file is byte-equal to before", _users_file_is_as_it_was(r), (r["before"], r["dst"]))
 
 
 def test_a_failed_bak_copy_message_names_the_file_with_the_os_error():
     r = _overwrite_local_with_a_failing("bak")
+    check("the temp write of colours.md.bak was the failing call", r["hits"] == ["open:colours.md.bak"], r["hits"])
     check("one line names colours.md with the OS error", any("colours.md" in ln and OS_ERROR_TEXT in ln
           for ln in r["said"].splitlines()), r["said"][-300:])
 
 
 def test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact():
     r = _overwrite_local_with_a_failing("bak")
-    check("the half-made .bak is gone", r["bak"] is None, r["bak"])
-    check("the user's file is as it was", r["before"] is not None and b"my own navy" in r["before"] and r["dst"] == r["before"],
-          (r["before"], r["dst"]))
+    check("the temp write of colours.md.bak was the failing call", r["hits"] == ["open:colours.md.bak"], r["hits"])
+    check("no .bak and no temp file is left", r["bak"] is None and r["tmps"] == [], (r["bak"], r["tmps"]))
+    check("the user's file is as it was", _users_file_is_as_it_was(r), (r["before"], r["dst"]))
 
 
 def test_a_failed_gold_write_exits_1():
     r = _overwrite_local_with_a_failing("gold")
+    check("the temp write of the gold was the failing call", r["hits"] == ["open:colours.md"], r["hits"])
     check("exit 1, no traceback", r["rc"] == 1, r["rc"])
+    check("the user's file is byte-equal to before", _users_file_is_as_it_was(r), (r["before"], r["dst"]))
 
 
 def test_a_failed_gold_write_message_names_the_file_with_the_os_error():
     r = _overwrite_local_with_a_failing("gold")
+    check("the temp write of the gold was the failing call", r["hits"] == ["open:colours.md"], r["hits"])
     check("one line names colours.md with the OS error", any("colours.md" in ln and OS_ERROR_TEXT in ln
           for ln in r["said"].splitlines()), r["said"][-300:])
 
 
 def test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak():
     r = _overwrite_local_with_a_failing("gold")
-    check("the user's bytes are back in colours.md, though the write had truncated it",
-          r["before"] is not None and b"my own navy" in r["before"] and r["dst"] == r["before"], (r["before"], r["dst"]))
-    check("the .bak is gone, since the copy it saved is back", r["bak"] is None, r["bak"])
+    check("the temp write of the gold was the failing call", r["hits"] == ["open:colours.md"], r["hits"])
+    check("the user's bytes are in colours.md, as before the call", _users_file_is_as_it_was(r), (r["before"], r["dst"]))
+    check("the .bak made for this run is removed, and no temp file is left", r["bak"] is None and r["tmps"] == [],
+          (r["bak"], r["tmps"]))
 
 
-def test_a_failed_put_back_exits_1():
-    r = _overwrite_local_with_a_failing("restore")
+def test_a_failed_replace_exits_1():
+    r = _overwrite_local_with_a_failing("replace")
+    check("the os.replace onto colours.md was the failing call", r["hits"] == ["replace:colours.md"], r["hits"])
     check("exit 1, no traceback", r["rc"] == 1, r["rc"])
+    check("the user's file is byte-equal to before", _users_file_is_as_it_was(r), (r["before"], r["dst"]))
 
 
-def test_a_failed_put_back_message_names_the_file_with_the_bak_path():
-    r = _overwrite_local_with_a_failing("restore")
-    check("one line names the path of colours.md and the path of the saved copy",
-          any(r["dst_path"] + ":" in ln and r["bak_path"] in ln for ln in r["said"].splitlines()), r["said"][-300:])
+def test_a_failed_replace_message_names_the_file_with_the_os_error():
+    r = _overwrite_local_with_a_failing("replace")
+    check("the os.replace onto colours.md was the failing call", r["hits"] == ["replace:colours.md"], r["hits"])
+    check("one line names colours.md with the OS error", any("colours.md" in ln and OS_ERROR_TEXT in ln
+          for ln in r["said"].splitlines()), r["said"][-300:])
 
 
-def test_a_failed_put_back_keeps_the_bak_with_the_users_bytes():
-    r = _overwrite_local_with_a_failing("restore")
-    check("colours.md.bak still holds the user's edit",
-          r["before"] is not None and b"my own navy" in r["before"] and r["bak"] == r["before"], (r["before"], r["bak"]))
+def test_a_failed_replace_leaves_no_bak_or_temp_file():
+    r = _overwrite_local_with_a_failing("replace")
+    check("the os.replace onto colours.md was the failing call", r["hits"] == ["replace:colours.md"], r["hits"])
+    check("the .bak made for this run is removed, and no temp file is left", r["bak"] is None and r["tmps"] == [],
+          (r["bak"], r["tmps"]))
+
+
+def test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes():
+    r = _overwrite_local_with_a_failing("stuck-bak")
+    check("the replace failed, then the removal of the .bak failed", r["hits"] == ["replace:colours.md", "unlink:colours.md.bak"],
+          r["hits"])
+    check("exit 1", r["rc"] == 1, r["rc"])
+    check("one line names the path of the .bak", any(r["bak_path"] in ln for ln in r["said"].splitlines()), r["said"][-300:])
+    check("colours.md.bak holds the user's edit, and colours.md is as it was",
+          r["before"] is not None and b"my own navy" in r["before"] and r["bak"] == r["before"] and r["dst"] == r["before"],
+          (r["before"], r["bak"], r["dst"]))
+
+
+def test_a_temp_file_that_cannot_be_removed_is_named():
+    r = _overwrite_local_with_a_failing("stuck-tmp")
+    check("the replace failed, then the removal of the temp file failed",
+          r["hits"] == ["replace:colours.md", "unlink:colours.md.tmp"], r["hits"])
+    check("exit 1", r["rc"] == 1, r["rc"])
+    check("one temp file is left, and one line names its path",
+          len(r["tmps"]) == 1 and any(r["tmps"][0] in ln for ln in r["said"].splitlines()), (r["tmps"], r["said"][-300:]))
+    check("the user's file is byte-equal to before, and no .bak is left", _users_file_is_as_it_was(r) and r["bak"] is None,
+          (r["before"], r["dst"], r["bak"]))
 
 
 def test_a_failed_local_folder_exits_1():
-    r = _overwrite_local_with_a_failing("mkdir")
+    r = _overwrite_local_with_a_failing("folder")
+    check("the temp write of the gold was the failing call", r["hits"] == ["open:colours.md"], r["hits"])
     check("exit 1, no traceback", r["rc"] == 1, r["rc"])
+    check("no colours.md exists, and no temp file is left", r["dst"] is None and r["tmps"] == [], (r["dst"], r["tmps"]))
 
 
 def test_a_failed_local_folder_message_names_the_file_with_the_os_error():
-    r = _overwrite_local_with_a_failing("mkdir")
+    r = _overwrite_local_with_a_failing("folder")
+    check("the temp write of the gold was the failing call", r["hits"] == ["open:colours.md"], r["hits"])
     check("one line names colours.md with the OS error", any("colours.md" in ln and OS_ERROR_TEXT in ln
           for ln in r["said"].splitlines()), r["said"][-300:])
+
+
+def test_a_failed_shipped_temp_write_exits_1():
+    r = _overwrite_local_with_a_failing("shipped-temp", "save_shipped")
+    check("the temp write of colours.shipped.md was the failing call", r["hits"] == ["open:colours.shipped.md"], r["hits"])
+    check("exit 1, no traceback", r["rc"] == 1, r["rc"])
+    check("no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before",
+          r["shipped"] is None and r["tmps"] == [] and _users_file_is_as_it_was(r), (r["shipped"], r["tmps"]))
+
+
+def test_a_failed_shipped_replace_exits_1():
+    r = _overwrite_local_with_a_failing("shipped-replace", "save_shipped")
+    check("the os.replace onto colours.shipped.md was the failing call", r["hits"] == ["replace:colours.shipped.md"], r["hits"])
+    check("exit 1, no traceback", r["rc"] == 1, r["rc"])
+    check("no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before",
+          r["shipped"] is None and r["tmps"] == [] and _users_file_is_as_it_was(r), (r["shipped"], r["tmps"]))
+
+
+def test_a_failed_shipped_write_message_names_the_file_with_the_os_error():
+    for case in ("shipped-temp", "shipped-replace"):
+        r = _overwrite_local_with_a_failing(case, "save_shipped")
+        check(f"{case}: the fault fired", len(r["hits"]) == 1, r["hits"])
+        check(f"{case}: one line names colours.shipped.md with the OS error",
+              any("colours.shipped.md" in ln and OS_ERROR_TEXT in ln for ln in r["said"].splitlines()), r["said"][-300:])
+
+
+# The three choices for an edited file, as the installer prints them (worked out by hand here, never by the code under test).
+def _choices_for(name: str, shipped_name: str) -> list[str]:
+    return [f"  {name}: you edited it, so the refresh left it as it is. Choose one:",
+            f"    1. overwrite it with the shipped copy (yours is saved as {name}.bak): "
+            f"new-wiki.py --phase docs --overwrite-local {name}",
+            f"    2. save the shipped copy beside it as {shipped_name}: new-wiki.py --phase docs --save-shipped {name}",
+            "    3. ignore it: do nothing, and your copy stays as it is"]
+
+
+CHOICES_COLOURS = _choices_for("colours.md", "colours.shipped.md")
+CHOICES_PAGE = _choices_for("review-page.html", "review-page.shipped.html")
+
+
+def _has_block(text: str, block: list[str]) -> bool:
+    """The lines of `block` come one after the other, in order, somewhere in `text`."""
+    lines = text.splitlines()
+    return any(lines[i:i + len(block)] == block for i in range(len(lines)))
+
+
+def test_shipped_copy_name_puts_shipped_before_the_extension():
+    check("colours.md is saved beside as colours.shipped.md", it.shipped_copy_name("colours.md") == "colours.shipped.md",
+          it.shipped_copy_name("colours.md"))
+    check("review-page.html as review-page.shipped.html", it.shipped_copy_name("review-page.html") == "review-page.shipped.html",
+          it.shipped_copy_name("review-page.html"))
+
+
+def test_edited_file_choices_gives_three_choices_with_a_command_per_file():
+    got = it.edited_file_choices([KEPT_REL, PAGE_REL], [])
+    check("the lines are the colours.md block, then the review-page.html block", got == CHOICES_COLOURS + CHOICES_PAGE, got)
+
+
+def test_edited_file_choices_is_empty_when_nothing_is_kept():
+    check("no kept file, no lines", it.edited_file_choices([], []) == [], it.edited_file_choices([], []))
+
+
+def test_edited_file_choices_is_empty_when_the_list_has_a_problem():
+    check("a broken list (kept is only a guess): no lines", it.edited_file_choices([KEPT_REL], [PROBLEM]) == [],
+          it.edited_file_choices([KEPT_REL], [PROBLEM]))
+
+
+def test_print_summary_prints_the_choices_under_the_edited_files():
+    text = _summary_with(seed=[], kept=[KEPT_REL, PAGE_REL])  # an older toolset dict: no `problems` key
+    lines = text.splitlines()
+    check("each edited file keeps its `edited, kept` line, before the choices",
+          "  edited, kept: colours.md" in lines and "  edited, kept: review-page.html" in lines
+          and lines.index("  edited, kept: review-page.html") < lines.index(CHOICES_COLOURS[0]), text[-900:])
+    check("the three choices of each file are printed, in order", _has_block(text, CHOICES_COLOURS) and _has_block(text, CHOICES_PAGE),
+          text[-900:])
+
+
+def test_print_summary_prints_no_choices_when_the_list_has_a_problem():
+    text = _summary_with(seed=[], kept=[KEPT_REL], problems=[PROBLEM])
+    check("the edited file and the problem are still named", "edited, kept: colours.md" in text and PROBLEM in text, text[-500:])
+    check("no choice and no command is printed", "--overwrite-local" not in text and "--save-shipped" not in text
+          and "Choose one" not in text, text[-900:])
+
+
+def test_phase_docs_prints_the_choices_for_an_edited_file():
+    for label, extra in (("--check", ["--check"]), ("--dry-run", ["--dry-run"]), ("a refresh", [])):
+        with tempfile.TemporaryDirectory() as t:
+            root = _toolset_in(Path(t))
+            pkg = _package_with_versions(Path(t))
+            it.seed_toolset(pkg)
+            (root / LOCAL_DIR / "colours.md").write_text(EDIT, encoding="utf-8")
+            before = _snapshot(Path(t))
+            p = _docs_phase_from(pkg, *extra)
+            check(f"{label}: exit 0, as without the choices", p.returncode == 0, (p.returncode, p.stderr[-300:]))
+            check(f"{label}: the edited file is named and the three choices follow",
+                  "edited, kept: colours.md" in p.stdout and _has_block(p.stdout, CHOICES_COLOURS), p.stdout[-900:])
+            check(f"{label}: every file under the temp folder has the same name and bytes", _snapshot(Path(t)) == before)
+
+
+def test_phase_docs_prints_no_choices_when_the_list_has_a_problem():
+    for label, extra, code in (("--check", ["--check"], 1), ("--dry-run", ["--dry-run"], 0), ("a refresh", [], 1)):
+        with tempfile.TemporaryDirectory() as t:
+            _root, pkg = _broken_toolset(t, "not JSON")
+            p = _docs_phase_from(pkg, *extra)
+            check(f"{label}: the edited file and the problem are named, so the run had both",
+                  "edited, kept: colours.md" in p.stdout and "PROBLEM:" in p.stdout, p.stdout[-600:])
+            check(f"{label}: no choice and no command is printed", "--overwrite-local" not in p.stdout
+                  and "--save-shipped" not in p.stdout and "Choose one" not in p.stdout, p.stdout[-900:])
+            check(f"{label}: the exit code is the one a broken list already gave ({code})", p.returncode == code, p.returncode)
+
+
+def _save_shipped(pkg: Path, *extra: str) -> subprocess.CompletedProcess:
+    return _docs_phase_from(pkg, "--save-shipped", *extra)
+
+
+def test_save_shipped_writes_the_gold_beside_the_edit():
+    with tempfile.TemporaryDirectory() as t:
+        root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        p = _save_shipped(pkg, "colours.md")
+        want = dict(before)
+        want[root.relative_to(Path(t)).as_posix() + "/" + LOCAL_DIR + "/colours.shipped.md"] = _gold(pkg, "colours.md").read_bytes()
+        check("exit 0", p.returncode == 0, (p.returncode, p.stdout[-300:], p.stderr[-300:]))
+        check("the gold is beside the user's file as colours.shipped.md, and no other file changed or appeared",
+              _snapshot(Path(t)) == want, sorted(set(_snapshot(Path(t))) ^ set(want)))
+
+
+def test_save_shipped_keeps_the_extension_of_an_html_file():
+    with tempfile.TemporaryDirectory() as t:
+        root, pkg = _stale_toolset_with_an_edit(t)
+        p = _save_shipped(pkg, "review-page.html")
+        beside = root / LOCAL_DIR / "review-page.shipped.html"
+        check("exit 0 and review-page.shipped.html holds the gold", p.returncode == 0 and beside.is_file()
+              and beside.read_bytes() == _gold(pkg, "review-page.html").read_bytes(), (p.returncode, p.stderr[-300:]))
+
+
+def test_save_shipped_refuses_when_the_shipped_copy_exists():
+    with tempfile.TemporaryDirectory() as t:
+        root, pkg = _stale_toolset_with_an_edit(t)
+        (root / LOCAL_DIR / "colours.shipped.md").write_text("my merge of an earlier shipped copy\n", encoding="utf-8")
+        before = _snapshot(Path(t))
+        p = _save_shipped(pkg, "colours.md")
+        said = p.stdout + p.stderr
+        check("exit 2 naming colours.shipped.md and saying to move it aside",
+              p.returncode == 2 and "colours.shipped.md" in said and "move it aside" in said, (p.returncode, said[-300:]))
+        check("nothing was written or renamed, so the earlier copy is kept", _snapshot(Path(t)) == before)
+
+
+def test_save_shipped_refuses_when_there_is_no_local_copy():
+    with tempfile.TemporaryDirectory() as t:
+        root, pkg = _stale_toolset_with_an_edit(t)
+        (root / LOCAL_DIR / "colours.md").unlink()
+        before = _snapshot(Path(t))
+        p = _save_shipped(pkg, "colours.md")
+        said = p.stdout + p.stderr
+        check("exit 2 naming colours.md, from a refusal of its own", p.returncode == 2 and "colours.md" in said
+              and "--save-shipped" in said and "unrecognized" not in said, (p.returncode, said[-300:]))
+        check("nothing was written", _snapshot(Path(t)) == before)
+
+
+def test_save_shipped_refuses_a_name_outside_the_seeded_list():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        for name in ("README.md", "../x", ""):
+            p = _save_shipped(pkg, name)
+            said = p.stdout + p.stderr
+            check(f"{name!r}: exit 2 naming the four valid names",
+                  p.returncode == 2 and all(n in said for n in SEEDED), (p.returncode, said[-300:]))
+        check("nothing was written", _snapshot(Path(t)) == before)
+
+
+def test_save_shipped_with_overwrite_local_is_refused():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        p = _docs_phase_from(pkg, "--overwrite-local", "colours.md", "--save-shipped", "colours.md")
+        said = p.stdout + p.stderr
+        check("exit 2 from a refusal naming both options", p.returncode == 2 and "--overwrite-local" in said
+              and "--save-shipped" in said and "unrecognized" not in said, (p.returncode, said[-300:]))
+        check("nothing was written or renamed", _snapshot(Path(t)) == before)
+
+
+def test_save_shipped_with_check_is_refused():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        p = _save_shipped(pkg, "colours.md", "--check")
+        said = p.stdout + p.stderr
+        check("exit 2 from a refusal of its own, not from an unknown option",
+              p.returncode == 2 and "--save-shipped" in said and "unrecognized" not in said, (p.returncode, said[-300:]))
+        check("nothing was written", _snapshot(Path(t)) == before)
+
+
+def test_save_shipped_outside_phase_docs_is_refused():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        for label, extra in (("--mode status", ["--mode", "status"]), ("no phase or mode", [])):
+            p = _new_wiki(*extra, "--bootstrap-source", str(pkg), "--save-shipped", "colours.md")
+            said = p.stdout + p.stderr
+            check(f"{label}: exit 2 from a refusal of its own, not from an unknown option",
+                  p.returncode == 2 and "--save-shipped" in said and "unrecognized" not in said, (p.returncode, said[-300:]))
+        check("nothing was written", _snapshot(Path(t)) == before)
+
+
+def test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        for label, extra in (("--phase docs --check", ["--phase", "docs", "--check"]), ("--mode status", ["--mode", "status"])):
+            p = _new_wiki(*extra, "--bootstrap-source", str(pkg), "--save-shipped", "")
+            said = p.stdout + p.stderr
+            check(f"{label}: exit 2 from a refusal naming --save-shipped, not from an unknown option",
+                  p.returncode == 2 and "--save-shipped" in said and "unrecognized" not in said, (p.returncode, said[-300:]))
+        check("nothing was written", _snapshot(Path(t)) == before)
+
+
+def test_save_shipped_dry_run_changes_nothing():
+    with tempfile.TemporaryDirectory() as t:
+        _root, pkg = _stale_toolset_with_an_edit(t)
+        before = _snapshot(Path(t))
+        p = _save_shipped(pkg, "colours.md", "--dry-run")
+        check("exit 0 and a line saying it would write colours.shipped.md",
+              p.returncode == 0 and "would" in p.stdout and "colours.shipped.md" in p.stdout, (p.returncode, p.stdout[-300:]))
+        check("nothing was written", _snapshot(Path(t)) == before)
 
 
 TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_four_missing_files_as_seed,
@@ -944,9 +1229,27 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_fou
          test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact,
          test_a_failed_gold_write_exits_1, test_a_failed_gold_write_message_names_the_file_with_the_os_error,
          test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak,
-         test_a_failed_put_back_exits_1, test_a_failed_put_back_message_names_the_file_with_the_bak_path,
-         test_a_failed_put_back_keeps_the_bak_with_the_users_bytes,
-         test_a_failed_local_folder_exits_1, test_a_failed_local_folder_message_names_the_file_with_the_os_error)
+         test_a_failed_replace_exits_1, test_a_failed_replace_message_names_the_file_with_the_os_error,
+         test_a_failed_replace_leaves_no_bak_or_temp_file,
+         test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes,
+         test_a_temp_file_that_cannot_be_removed_is_named,
+         test_a_failed_local_folder_exits_1, test_a_failed_local_folder_message_names_the_file_with_the_os_error,
+         test_a_failed_shipped_temp_write_exits_1, test_a_failed_shipped_replace_exits_1,
+         test_a_failed_shipped_write_message_names_the_file_with_the_os_error,
+         test_shipped_copy_name_puts_shipped_before_the_extension,
+         test_edited_file_choices_gives_three_choices_with_a_command_per_file,
+         test_edited_file_choices_is_empty_when_nothing_is_kept,
+         test_edited_file_choices_is_empty_when_the_list_has_a_problem,
+         test_print_summary_prints_the_choices_under_the_edited_files,
+         test_print_summary_prints_no_choices_when_the_list_has_a_problem,
+         test_phase_docs_prints_the_choices_for_an_edited_file,
+         test_phase_docs_prints_no_choices_when_the_list_has_a_problem,
+         test_save_shipped_writes_the_gold_beside_the_edit, test_save_shipped_keeps_the_extension_of_an_html_file,
+         test_save_shipped_refuses_when_the_shipped_copy_exists, test_save_shipped_refuses_when_there_is_no_local_copy,
+         test_save_shipped_refuses_a_name_outside_the_seeded_list, test_save_shipped_with_overwrite_local_is_refused,
+         test_save_shipped_with_check_is_refused, test_save_shipped_outside_phase_docs_is_refused,
+         test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs,
+         test_save_shipped_dry_run_changes_nothing)
 
 
 def _run(fn):

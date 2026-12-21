@@ -966,150 +966,6 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_bak_copy_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "67b75da7b16832504bd8a61696cdb701fb68d41fdedabb83685b666705362c5c",
-    "frozen_at_step": "fix-3",
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_bak_copy_exits_1: exit 1, no traceback  [raised PermissionError: [Errno 13] the file is held open]\n0/1 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "67b75da7b16832504bd8a61696cdb701fb68d41fdedabb83685b666705362c5c"
-      }
-    ],
-    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "d35811954074203c3f84d0bfa10320e2800602162281fd1ffa0c41bc2d3f583f",
-    "frozen_at_step": "fix-3",
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_bak_copy_message_names_the_file_with_the_os_error: one line names colours.md with the OS error\n0/1 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "d35811954074203c3f84d0bfa10320e2800602162281fd1ffa0c41bc2d3f583f"
-      }
-    ],
-    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "79d2510ec0b134cdadfe76a29ad95493942cb53e5bc58f13eeb287b6102aa880",
-    "frozen_at_step": "fix-3",
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: the half-made .bak is gone  [b'part']\nPASS test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: the user's file is as it was\n1/2 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "79d2510ec0b134cdadfe76a29ad95493942cb53e5bc58f13eeb287b6102aa880"
-      }
-    ],
-    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_gold_write_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "edc5fa49b501e980e01e43204db4d6bf0c93a67d3418c9c34a3bfab3764d40fd",
-    "frozen_at_step": "fix-3",
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_gold_write_exits_1: exit 1, no traceback  [raised PermissionError: [Errno 13] the file is held open]\n0/1 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "edc5fa49b501e980e01e43204db4d6bf0c93a67d3418c9c34a3bfab3764d40fd"
-      }
-    ],
-    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_gold_write_message_names_the_file_with_the_os_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "1999f0553580d0e20a1a016542024b3386a79090380e6ef07ca01794b268d0b6",
-    "frozen_at_step": "fix-3",
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_message_names_the_file_with_the_os_error",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_gold_write_message_names_the_file_with_the_os_error: one line names colours.md with the OS error\n0/1 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "1999f0553580d0e20a1a016542024b3386a79090380e6ef07ca01794b268d0b6"
-      }
-    ],
-    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "3610fec6c151b944d6e475f5558fdf901a71b3e753240177cbbc6886c419bfac",
-    "frozen_at_step": "fix-3",
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak: the user's bytes are back in colours.md, though the write had truncated it  [(b'my own navy\\r\\n', b'')]\nFAIL test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak: the .bak is gone, since the copy it saved is back  [b'my own navy\\r\\n']\n0/2 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "3610fec6c151b944d6e475f5558fdf901a71b3e753240177cbbc6886c419bfac"
-      }
-    ],
-    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_put_back_exits_1",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -1130,7 +986,11 @@
         "hash": "e3e143206628472bff3acaf1ba6eb96697ce9c03a6d66f2f3e0fbc045eedc2da"
       }
     ],
-    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+    "retired": {
+      "reason": "plan step 7: the put-back code it pinned is deleted, so there is no put-back to fail; replaced by a new test of the atomic write path; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+      "date": "2026-12-21"
+    }
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
@@ -1154,55 +1014,11 @@
         "hash": "506d31c66d124d6a89066a8504ea1f8e1dc3f9ed9f8b22ebe7592b3201279304"
       }
     ],
-    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_local_folder_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "7ed0fb49ab846ebc46ad9c68693eead57d129fd24e83df0a5084c71305b460df",
-    "frozen_at_step": "fix-3",
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_local_folder_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_local_folder_exits_1: exit 1, no traceback  [raised PermissionError: [Errno 13] the file is held open]\n0/1 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "7ed0fb49ab846ebc46ad9c68693eead57d129fd24e83df0a5084c71305b460df"
-      }
-    ],
-    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_local_folder_message_names_the_file_with_the_os_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "4881d90b1836404b6c7d8b4e5a68e3fcdc0b8baf636472ec934309fb89449cc5",
-    "frozen_at_step": "fix-3",
-    "frozen_at": "2026-12-20",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_local_folder_message_names_the_file_with_the_os_error",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_local_folder_message_names_the_file_with_the_os_error: one line names colours.md with the OS error\n0/1 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "4881d90b1836404b6c7d8b4e5a68e3fcdc0b8baf636472ec934309fb89449cc5"
-      }
-    ],
-    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)"
+    "unfrozen_reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+    "retired": {
+      "reason": "plan step 7: the put-back code it pinned is deleted, so there is no put-back to fail; replaced by a new test of the atomic write path; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+      "date": "2026-12-21"
+    }
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
@@ -1215,6 +1031,636 @@
     "green_reason": {
       "reason": "passes on the code from before this round too (the old code never removes the .bak); its bite is the mutant that deletes the .bak when putting the copy back fails (M6), which this test alone kills in the scratch-copy pass",
       "date": "2026-12-20"
+    },
+    "retired": {
+      "reason": "plan step 7: the put-back code it pinned is deleted, so there is no put-back to fail; replaced by a new test of the atomic write path; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_replace_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d513281d7206e608119f802babea731d6a0efa4f7369196dc44482280f1cf172",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_replace_exits_1: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_replace_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_replace_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c5733c12ac96aa451ba63e25c5c34c1f4b1b60fae5ce63f9ba40f6fd090c78bc",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_replace_message_names_the_file_with_the_os_error: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpqu5z44u1/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4e152c92f9340e31e85249770aae6d29ec2c4526d02ebdb29ef7c91d8fe4b399",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes",
+      "exit": 1,
+      "tail": "FAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: the replace failed, then the removal of the .bak failed  [[]]\nFAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: exit 1  [0]\nPASS test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: one line names the path of the .bak\nFAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: colours.md.bak holds the user's edit, and colours.md is as it was  [(b'my own navy\\r\\n', b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n1/4 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_temp_file_that_cannot_be_removed_is_named",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c345aa7adc58a38a9f042610f6b80d96273907a0ed97e8ee274067f74b72c846",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_temp_file_that_cannot_be_removed_is_named",
+      "exit": 1,
+      "tail": "FAIL test_a_temp_file_that_cannot_be_removed_is_named: the replace failed, then the removal of the temp file failed  [[]]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: exit 1  [0]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: one temp file is left, and one line names its path  [([], '[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmptpmz0kzf/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\\n')]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: the user's file is byte-equal to before, and no .bak is left  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n', b'my own navy\\r\\n')]\n0/4 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_shipped_temp_write_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "37c0ca502ea0d96f7e7c86741985d142800e53cd404b60eba51624ebd2aa00b3",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_temp_write_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_shipped_temp_write_exits_1: the temp write of colours.shipped.md was the failing call  [[]]\nFAIL test_a_failed_shipped_temp_write_exits_1: exit 1, no traceback  [raised NotImplementedError: ]\nPASS test_a_failed_shipped_temp_write_exits_1: no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before\n1/3 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_shipped_replace_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d81e88234ac4ca262dcf31af204674f705ecaec9441e2bb761e5c052026c1e97",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_replace_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_shipped_replace_exits_1: the os.replace onto colours.shipped.md was the failing call  [[]]\nFAIL test_a_failed_shipped_replace_exits_1: exit 1, no traceback  [raised NotImplementedError: ]\nPASS test_a_failed_shipped_replace_exits_1: no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before\n1/3 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_shipped_write_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c9a2914919187b289ee1298be7dfc8f3bd497967e5c57916529a33873099bed1",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_write_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-temp: the fault fired  [[]]\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-temp: one line names colours.shipped.md with the OS error\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-replace: the fault fired  [[]]\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-replace: one line names colours.shipped.md with the OS error\n0/4 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_shipped_copy_name_puts_shipped_before_the_extension",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3b7cbd286aaad2ad9483b377873e0227f1053e4b2780931f6b1e9f1655752828",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_shipped_copy_name_puts_shipped_before_the_extension",
+      "exit": 1,
+      "tail": "FAIL test_shipped_copy_name_puts_shipped_before_the_extension: raised NotImplementedError:\n0/1 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_edited_file_choices_gives_three_choices_with_a_command_per_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ed50558dea99404abf8b634e3f6cfc2ff47d1938284ab94065b7fafe28799055",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_edited_file_choices_gives_three_choices_with_a_command_per_file",
+      "exit": 1,
+      "tail": "FAIL test_edited_file_choices_gives_three_choices_with_a_command_per_file: raised NotImplementedError:\n0/1 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_edited_file_choices_is_empty_when_nothing_is_kept",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ab706800e3bcd63b5d9ba9f1013cc78bca595bc6e173102411765f0143bc6191",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_edited_file_choices_is_empty_when_nothing_is_kept",
+      "exit": 1,
+      "tail": "FAIL test_edited_file_choices_is_empty_when_nothing_is_kept: raised NotImplementedError:\n0/1 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_edited_file_choices_is_empty_when_the_list_has_a_problem",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "09f36174da74551ac8cca29709730cbb617a93e649e1202f3c7f07e76bf37791",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_edited_file_choices_is_empty_when_the_list_has_a_problem",
+      "exit": 1,
+      "tail": "FAIL test_edited_file_choices_is_empty_when_the_list_has_a_problem: raised NotImplementedError:\n0/1 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_print_summary_prints_the_choices_under_the_edited_files",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "875e23764be0dc228f723b80af6b66ea38c2284c58e1866384b0e6977d7aaf8c",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_the_choices_under_the_edited_files",
+      "exit": 1,
+      "tail": "FAIL test_print_summary_prints_the_choices_under_the_edited_files: raised ValueError: '  colours.md: you edited it, so the refresh left it as it is. Choose one:' is not in list\n0/1 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_phase_docs_prints_the_choices_for_an_edited_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fc6e36c63c446227f20f7507320c6ac1c99d4ffd72c92d30d3d7bd5a349f81a3",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_phase_docs_prints_the_choices_for_an_edited_file",
+      "exit": 1,
+      "tail": "FAIL test_phase_docs_prints_the_choices_for_an_edited_file: --check: the edited file is named and the three choices follow  [  edited, kept: colours.md\n]\nPASS test_phase_docs_prints_the_choices_for_an_edited_file: --check: every file under the temp folder has the same name and bytes\nPASS test_phase_docs_prints_the_choices_for_an_edited_file: --dry-run: exit 0, as without the choices\nFAIL test_phase_docs_prints_the_choices_for_an_edited_file: --dry-run: the edited file is named and the three choices follow  [  edited, kept: colours.md\n]\nPASS test_phase_docs_prints_the_choices_for_an_edited_file: --dry-run: every file under the temp folder has the same name and bytes\nPASS test_phase_docs_prints_the_choices_for_an_edited_file: a refresh: exit 0, as without the choices\nFAIL test_phase_docs_prints_the_choices_for_an_edited_file: a refresh: the edited file is named and the three choices follow  [  edited, kept: colours.md\n]\nPASS test_phase_docs_prints_the_choices_for_an_edited_file: a refresh: every file under the temp folder has the same name and bytes\n6/9 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_writes_the_gold_beside_the_edit",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "394cb47ba9a7ca5fbb8463a18f68b3dc6178cb51226c193e1ea7e5ca020e03ee",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_writes_the_gold_beside_the_edit",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_writes_the_gold_beside_the_edit: exit 0  [(2, '', 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nFAIL test_save_shipped_writes_the_gold_beside_the_edit: the gold is beside the user's file as colours.shipped.md, and no other file changed or appeared  [['vault/notebooks/global-toolset/wiki/best-practices/local/colours.shipped.md']]\n0/2 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_keeps_the_extension_of_an_html_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6125bbc0f9850885beabba65bf9dd5a94b58197b90b449093f1159df718cdc90",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_keeps_the_extension_of_an_html_file",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_keeps_the_extension_of_an_html_file: exit 0 and review-page.shipped.html holds the gold  [(2, 'ent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped review-page.html\\n')]\n0/1 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_refuses_when_the_shipped_copy_exists",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3d0c39400fb3ff5ed81e36a8291df645ce3f78267197896a16471bdfb2ed7bc3",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_refuses_when_the_shipped_copy_exists",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_refuses_when_the_shipped_copy_exists: exit 2 naming colours.shipped.md and saying to move it aside  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_refuses_when_the_shipped_copy_exists: nothing was written or renamed, so the earlier copy is kept\n1/2 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_refuses_when_there_is_no_local_copy",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ab9f29c9ac4099a0bfb176368d30ad9ba9174292eda17b4f6359a78186cf8599",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_refuses_when_there_is_no_local_copy",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_refuses_when_there_is_no_local_copy: exit 2 naming colours.md, from a refusal of its own  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_refuses_when_there_is_no_local_copy: nothing was written\n1/2 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_refuses_a_name_outside_the_seeded_list",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c37da87b1a69773363f2c3ea21d688fde390eb8e77d7a93df15f4c17ebd1a22a",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_refuses_a_name_outside_the_seeded_list",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_refuses_a_name_outside_the_seeded_list: 'README.md': exit 2 naming the four valid names  [(2, 'ive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped README.md\\n')]\nFAIL test_save_shipped_refuses_a_name_outside_the_seeded_list: '../x': exit 2 naming the four valid names  [(2, '[--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped ../x\\n')]\nFAIL test_save_shipped_refuses_a_name_outside_the_seeded_list: '': exit 2 naming the four valid names  [(2, '    [--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped \\n')]\nPASS test_save_shipped_refuses_a_name_outside_the_seeded_list: nothing was written\n1/4 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_with_overwrite_local_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6a1e0133cf90ee39df1258053ff4aa113b35a212d7021f43f1d91ac61b499fef",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_with_overwrite_local_is_refused",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_with_overwrite_local_is_refused: exit 2 from a refusal naming both options  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_with_overwrite_local_is_refused: nothing was written or renamed\n1/2 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_with_check_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e0640ccb3b226612491e03028dc6afe6b5b84ccbdd7a221c0d1d7b66fe3b8f1c",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_with_check_is_refused",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_with_check_is_refused: exit 2 from a refusal of its own, not from an unknown option  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_with_check_is_refused: nothing was written\n1/2 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_outside_phase_docs_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1cad56ed02dfc0b40fc07765b1403a1f429cde1901ac50c67c77d6681c275145",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_outside_phase_docs_is_refused",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_outside_phase_docs_is_refused: --mode status: exit 2 from a refusal of its own, not from an unknown option  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nFAIL test_save_shipped_outside_phase_docs_is_refused: no phase or mode: exit 2 from a refusal of its own, not from an unknown option  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_outside_phase_docs_is_refused: nothing was written\n1/3 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "39d44f9b6864ff0c1a73ae9f37b01f63bebafb705f2be681ace9eb087f96f8e2",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs",
+      "exit": 1,
+      "tail": "FAIL test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs: --phase docs --check: exit 2 from a refusal naming --save-shipped, not from an unknown option  [(2, '    [--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped \\n')]\nFAIL test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs: --mode status: exit 2 from a refusal naming --save-shipped, not from an unknown option  [(2, '    [--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped \\n')]\nPASS test_an_empty_save_shipped_name_is_refused_with_check_or_without_phase_docs: nothing was written\n1/3 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_dry_run_changes_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ee358202ec3dbe3c2bab52895dec1beba47a2e71cd2281a6acf46f2b89281e1a",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_dry_run_changes_nothing",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_dry_run_changes_nothing: exit 0 and a line saying it would write colours.shipped.md  [(2, '')]\nPASS test_save_shipped_dry_run_changes_nothing: nothing was written\n1/2 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_replace_leaves_no_bak_or_temp_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "620bcd7b49210f39ff61a1224531d19026a1efd4b48f9b48534c1b399f2f8e38",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_leaves_no_bak_or_temp_file",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_replace_leaves_no_bak_or_temp_file: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_leaves_no_bak_or_temp_file: the .bak made for this run is removed, and no temp file is left  [(b'my own navy\\r\\n', [])]\n0/2 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_bak_copy_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8c18daf997eb6032f74ba57275d91ac57614bab3a20bf0f15a51f621fc7e8721",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_bak_copy_exits_1: the temp write of colours.md.bak was the failing call  [[]]\nFAIL test_a_failed_bak_copy_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_bak_copy_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "67b75da7b16832504bd8a61696cdb701fb68d41fdedabb83685b666705362c5c"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "8c18daf997eb6032f74ba57275d91ac57614bab3a20bf0f15a51f621fc7e8721"
+      }
+    ],
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c19b966029e0d0116c6a12613549a67f02d8d1f2197ddd9ff9cde053990e8f57",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_bak_copy_message_names_the_file_with_the_os_error: the temp write of colours.md.bak was the failing call  [[]]\nFAIL test_a_failed_bak_copy_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp023m8i44/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "d35811954074203c3f84d0bfa10320e2800602162281fd1ffa0c41bc2d3f583f"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "c19b966029e0d0116c6a12613549a67f02d8d1f2197ddd9ff9cde053990e8f57"
+      }
+    ],
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "05df9ad9a7d0d073ab81e27c9e36d2fe33623908530096efe1b24f69ec753d20",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: the temp write of colours.md.bak was the failing call  [[]]\nFAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: no .bak and no temp file is left  [(b'my own navy\\r\\n', [])]\nFAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: the user's file is as it was  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "79d2510ec0b134cdadfe76a29ad95493942cb53e5bc58f13eeb287b6102aa880"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "05df9ad9a7d0d073ab81e27c9e36d2fe33623908530096efe1b24f69ec753d20"
+      }
+    ],
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_gold_write_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3deb58d060a327d68504c6185c2b1b9d29a332db33833185b2df1c3e22bc034d",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_gold_write_exits_1: the temp write of the gold was the failing call  [[]]\nFAIL test_a_failed_gold_write_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_gold_write_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "edc5fa49b501e980e01e43204db4d6bf0c93a67d3418c9c34a3bfab3764d40fd"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "3deb58d060a327d68504c6185c2b1b9d29a332db33833185b2df1c3e22bc034d"
+      }
+    ],
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_gold_write_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a586d066bff70fa8848e4762f74724d375827e7541a07ae6363afc4a063ab0f5",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_gold_write_message_names_the_file_with_the_os_error: the temp write of the gold was the failing call  [[]]\nFAIL test_a_failed_gold_write_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpt_gns5a0/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "1999f0553580d0e20a1a016542024b3386a79090380e6ef07ca01794b268d0b6"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "a586d066bff70fa8848e4762f74724d375827e7541a07ae6363afc4a063ab0f5"
+      }
+    ],
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0f53ca63568a390d5f7c26f1f4c63ab4c7b00d06bc280bee0470ce3bc38c1ffc",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak: the temp write of the gold was the failing call  [[]]\nFAIL test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak: the user's bytes are in colours.md, as before the call  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\nFAIL test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak: the .bak made for this run is removed, and no temp file is left  [(b'my own navy\\r\\n', [])]\n0/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "3610fec6c151b944d6e475f5558fdf901a71b3e753240177cbbc6886c419bfac"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "0f53ca63568a390d5f7c26f1f4c63ab4c7b00d06bc280bee0470ce3bc38c1ffc"
+      }
+    ],
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_local_folder_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6be77a1e9758d0205b810e7cfd9a5abff8cc021b2743cf7ac4e59edd78bbb718",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_local_folder_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_local_folder_exits_1: the temp write of the gold was the failing call  [[]]\nFAIL test_a_failed_local_folder_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_local_folder_exits_1: no colours.md exists, and no temp file is left  [(b'gold colours.md\\r\\n', [])]\n0/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "7ed0fb49ab846ebc46ad9c68693eead57d129fd24e83df0a5084c71305b460df"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "6be77a1e9758d0205b810e7cfd9a5abff8cc021b2743cf7ac4e59edd78bbb718"
+      }
+    ],
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_local_folder_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8cb1e44484860deb88f5f0e4f15a5fcea7d5faa507dd35691fa63a0ac4612029",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_local_folder_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_local_folder_message_names_the_file_with_the_os_error: the temp write of the gold was the failing call  [[]]\nFAIL test_a_failed_local_folder_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md\n]\n0/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "4881d90b1836404b6c7d8b4e5a68e3fcdc0b8baf636472ec934309fb89449cc5"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "8cb1e44484860deb88f5f0e4f15a5fcea7d5faa507dd35691fa63a0ac4612029"
+      }
+    ],
+    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_print_summary_prints_no_choices_when_the_list_has_a_problem",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9dec1ff18f35bdc49f48d96fcb7e65f9d11298a0d65608f206f219d5c5862f69",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "passes at once: with a broken list nothing is printed before the code exists; bite shown in a scratch copy with the 'if problems: return []' gate of edited_file_choices removed, which failed it (step 7 hand mutation)",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_phase_docs_prints_no_choices_when_the_list_has_a_problem",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "45ef014608c54633b60e318ea63739190c0f224ca8fbb3a3053b4c210c4cdca9",
+    "frozen_at_step": 7,
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "passes at once: with a broken list nothing is printed before the code exists; bite shown in a scratch copy with the 'if problems: return []' gate of edited_file_choices removed, which failed it (step 7 hand mutation)",
+      "date": "2026-12-21"
     }
   }
 ]
