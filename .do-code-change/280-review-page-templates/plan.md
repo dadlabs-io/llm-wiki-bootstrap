@@ -38,6 +38,9 @@ nothing (step 7; Decision 3 kept, Mark 2026-12-20): overwrite it with the gold (
   ```
   It returns only gold files that exist (`is_file()`, as `toolset_status:186` filters), so an empty package still
   reads `not-checked`; `global_tooling_status`'s `not_checked` counts the seeded gold beside `toolset_files()` (`:1224`).
+  _2026-12-21 (fix round 7): `toolset_status` still reads `not-checked` when no toolset doc ships, so a package holding
+  only the seeded gold now makes `global_tooling_status` read `not-checked` as well (its `state`, `complete`, `current`,
+  and `--mode status` exit 3), though `not_checked` does not list "toolset docs" for it._
 - The fingerprint list is `seed/best-practices-local/shipped-versions.json`, `{"<file name>": ["<sha256>", ...]}`, oldest
   first, the current gold's fingerprint always included. It is package data: never copied into the toolset (it is not
   in the seeded list), and nothing is written on the user's machine besides the seeded files themselves. A missing or
@@ -49,8 +52,10 @@ nothing (step 7; Decision 3 kept, Mark 2026-12-20): overwrite it with the gold (
   already compares (git converts line endings on checkout; the repo has no `.gitattributes`). `_sha256` hashes raw
   bytes and is not used for it. The runtime and the gold-file test call the same function.
 - Per seeded file, on status and refresh: missing → `seed` (written); equals the gold → nothing; matches an older
-  shipped fingerprint → `seed` (replaced by the gold); matches none → `kept`. A non-empty `seed` makes the state
-  `stale`, like `add`; `kept` never does. Our own loop (Mark, 2026-12-19: "We will always roll the changes back into the
+  shipped fingerprint → `replace` (replaced by the gold; printed "replaced", counted "changed"); matches none →
+  `kept`. A non-empty `seed` or `replace` makes the state `stale`, like `add`; `kept` never does.
+  _2026-12-21: this changed in fix round 6: an older shipped copy used to go to `seed` (the line above said so) and now
+  goes to `replace`, so "seeded" means only a file that was missing. The round-6 fix brief._ Our own loop (Mark, 2026-12-19: "We will always roll the changes back into the
   main process"): a tweak to our copy shows `edited, kept` until it is copied into the gold and its fingerprint
   appended; then our copy equals the gold and is in step again.
 - Where the lists print: `new-wiki.py --phase docs` (with and without `--check`) prints `seed`, `kept` and `problems`

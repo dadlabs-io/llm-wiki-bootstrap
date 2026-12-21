@@ -178,7 +178,7 @@ def toolset_files(pkg: Path) -> dict:
 
 def toolset_seeded_files(pkg: Path) -> dict:
     """{path in the toolset: gold source in the package} for each seeded file the package has. Created when
-    missing, never replaced like the files of toolset_files()."""
+    missing; a copy that is still an older shipped version is replaced (see toolset_status), an edited one never."""
     gold = Path(pkg) / "seed" / "best-practices-local"
     return {TOOLSET_LOCAL_DIR / name: gold / name for name in SEEDED_FILE_NAMES if (gold / name).is_file()}
 
@@ -199,15 +199,29 @@ def shipped_copy_name(name: str) -> str:
     return f"{Path(name).stem}.shipped{Path(name).suffix}"
 
 
-def edited_file_notes(toolset: dict, choices: bool = True) -> list:
-    """The lines a toolset dict ({kept, problems}, either may be missing in an older one) prints about the seeded files:
-    an `edited, kept:` line for each edited file, then (with ``choices``) its three choices, then a `PROBLEM:` line for
-    each problem with the package's list. The one place these are worded, for every output that shows them."""
-    kept, problems = toolset.get("kept") or [], toolset.get("problems") or []
-    lines = [f"  edited, kept: {Path(rel).name}" for rel in kept]
-    if choices:
-        lines += edited_file_choices(kept, problems)
-    return lines + [f"  PROBLEM: {problem}" for problem in problems]
+def _complete_toolset(toolset: dict) -> dict:
+    """The toolset dict with the keys an older one lacks (``seed``, ``kept``, ``problems``) empty, so a caller reads
+    every list of ToolsetStatus by key. The one place an older dict is tolerated."""
+    return {"seed": [], "kept": [], "problems": [], **toolset}
+
+
+def edited_kept_lines(kept: list) -> list:
+    """One `edited, kept: <file>` line for each edited seeded file."""
+    return [f"  edited, kept: {Path(rel).name}" for rel in kept]
+
+
+def problem_lines(problems: list) -> list:
+    """One `PROBLEM:` line for each problem with the package's shipped-versions.json."""
+    return [f"  PROBLEM: {problem}" for problem in problems]
+
+
+def edited_file_notes(toolset: dict) -> list:
+    """The lines a toolset dict prints about the seeded files: an `edited, kept:` line for each edited file, then the
+    three choices of each, then a `PROBLEM:` line for each problem with the package's list. The status view, which
+    offers no choices, joins edited_kept_lines and problem_lines itself."""
+    toolset = _complete_toolset(toolset)
+    return (edited_kept_lines(toolset["kept"]) + edited_file_choices(toolset["kept"], toolset["problems"])
+            + problem_lines(toolset["problems"]))
 
 
 def edited_file_choices(kept: list, problems: list) -> list:
@@ -301,10 +315,16 @@ class ToolsetStatus(TypedDict):
     problems: list[str]
 
 
+class FailedOp(TypedDict):
+    """One file operation of a refresh that raised OSError (or the package's broken shipped-versions.json)."""
+    path: str
+    reason: str
+
+
 class ToolsetRefresh(ToolsetStatus, total=False):
     """What seed_toolset returns: the status it acted on, plus ``registered`` and, on a real run, ``failed``."""
     registered: str
-    failed: list[dict]
+    failed: list[FailedOp]
 
 
 def toolset_status(pkg: Path, root: Path) -> ToolsetStatus:
@@ -365,7 +385,7 @@ def _register_toolset(reg_path: Path, root: Path, dry_run: bool) -> str:
     return value
 
 
-def _guarded(op, path, failed: list) -> bool:
+def _guarded(op, path, failed: list[FailedOp]) -> bool:
     """Run one file operation; an OSError is recorded in ``failed`` as {path, reason} and False returned,
     so one held or unwritable file never stops the rest of a refresh (task 243)."""
     try:
@@ -392,7 +412,7 @@ def seed_toolset(pkg: Path, dry_run: bool = False, config_path=None) -> ToolsetR
     if dry_run:
         return status
     files = {**toolset_files(pkg), **toolset_seeded_files(pkg)}  # the gold of a seeded file is replaced like any other
-    failed: list = []
+    failed: list[FailedOp] = []
     for rel in status["add"] + status["replace"] + status["seed"]:
         dst = root / rel
         if _guarded(partial(dst.parent.mkdir, parents=True, exist_ok=True), dst, failed):
@@ -1375,7 +1395,8 @@ def global_tooling_status(bootstrap_source: Path, skills_dest: Path = None,
     missing = (bool(missing_skills or missing_scripts or missing_agents) or env in ("missing", "uv-missing")
                or toolset["state"] == "missing" or (runs is not None and runs != "ok"))
     stale = bool(stale_skills or stale_scripts or stale_agents) or env == "stale" or toolset["state"] == "stale"
-    if not_checked:
+    unchecked = bool(not_checked) or toolset["state"] == "not-checked"  # the toolset's own verdict counts, as `not_checked` does
+    if unchecked:
         state = "not-checked"
     elif len(missing_skills) == len(TRAVEL_SKILLS):
         state = "missing"
@@ -1388,7 +1409,7 @@ def global_tooling_status(bootstrap_source: Path, skills_dest: Path = None,
     pinned = None
     forced = os.environ.get("WIKI_TOOLING_STATE")  # tests: pin the state, never read the machine's
     if forced in ("installed", "stale", "partial", "missing"):
-        state, not_checked, pinned = forced, [], True
+        state, not_checked, unchecked, pinned = forced, [], False, True
         missing, stale = forced in ("partial", "missing"), forced == "stale"
     return {
         "bootstrap": str(bootstrap),
@@ -1408,8 +1429,8 @@ def global_tooling_status(bootstrap_source: Path, skills_dest: Path = None,
         "runs": runs,
         "toolset": toolset,
         "not_checked": not_checked,
-        "complete": not missing and not not_checked,
-        "current": not missing and not stale and not not_checked,
+        "complete": not missing and not unchecked,
+        "current": not missing and not stale and not unchecked,
         # one word for the skill's question: installed | stale | partial | missing
         "state": state,
         **({"pinned": True} if pinned else {}),
@@ -1423,12 +1444,13 @@ def format_tooling_status(status: dict) -> str:
              f"{status['scripts_expected'] - len(status['missing_scripts'])}/{status['scripts_expected']} scripts, "
              f"{status['agents_expected'] - len(status['missing_agents'])}/{status['agents_expected']} agents "
              f"at {status['skills_dest']}"]
-    ts = status.get("toolset")
+    ts = _complete_toolset(status["toolset"]) if status.get("toolset") else None
     if ts and ts["state"] != "current":
         lines.append(f"  global toolset docs: {ts['state']} at {ts['root']} ({len(ts['add'])} to add, "
                      f"{len(ts['replace'])} to replace, {len(ts['remove'])} to remove, "
-                     f"{len(ts.get('seed') or [])} to seed)")
-    lines += edited_file_notes(ts or {}, choices=False)  # the user's edit and a broken package are named whatever the state
+                     f"{len(ts['seed'])} to seed)")
+    if ts:  # the user's edit and a broken package are named whatever the state
+        lines += edited_kept_lines(ts["kept"]) + problem_lines(ts["problems"])
     if status.get("not_checked"):
         lines.append(f"  NOT checked: the package at {status['bootstrap']} has no {', '.join(status['not_checked'])}")
     if status.get("runs") not in (None, "ok"):
@@ -1538,11 +1560,11 @@ def print_summary(summary: dict):
     print(f"  read guard:       {summary.get('read_guard', '')}  → {CC_GLOBAL_SETTINGS_PATH} (PreToolUse, Stop, SubagentStop)")
     print(f"  agent guard:      {summary.get('agent_guard', '')}  → {CC_GLOBAL_SETTINGS_PATH} (PreToolUse, Bash|PowerShell)")
     print(f"  search mode:      {summary.get('search_mode', '')}  → {CC_GLOBAL_CONFIG_PATH}")
-    ts = summary.get("toolset")
+    ts = _complete_toolset(summary["toolset"]) if summary.get("toolset") else None
     if ts:
         verb_t = "would write" if dry else "wrote"
         print(f"  global toolset:   {verb_t} {len(ts['add'])} new, {len(ts['replace'])} changed, "
-              f"{len(ts.get('seed') or [])} seeded, removed {len(ts['remove'])}; registry: {ts['registered']}  → {ts['root']}")
+              f"{len(ts['seed'])} seeded, removed {len(ts['remove'])}; registry: {ts['registered']}  → {ts['root']}")
         for line in edited_file_notes(ts):
             print(line)
         if ts.get("failed"):

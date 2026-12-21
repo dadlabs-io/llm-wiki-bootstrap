@@ -26,7 +26,9 @@ import tempfile
 from pathlib import Path
 from unittest import mock
 
-ROOT = Path(__file__).resolve().parents[2]
+import _seeded_toolset  # the helper beside this file
+
+ROOT =Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # the install prints arrows, as new-wiki.py does
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -51,16 +53,7 @@ SPEC_NAME = "wiki-frontmatter-best-practices.md"
 DOC_NAMES = sorted(p.name for p in (ROOT / "framework-docs").glob("*.md"))
 
 
-def _toolset_in(tmp: Path) -> Path:
-    """A registry with no entry for the toolset and the machine config pointing at it; returns the toolset root."""
-    vault = tmp / "vault"
-    (vault / "notebooks").mkdir(parents=True)
-    registry = vault / "linked-notebooks.json"
-    registry.write_text(json.dumps({"notebooks": {"other": {"root": "notebooks/other"}}}), encoding="utf-8")
-    cfg = tmp / "wiki-config.json"
-    cfg.write_text(json.dumps({"registry": registry.as_posix()}), encoding="utf-8")
-    os.environ["WIKI_GLOBAL_CONFIG"] = str(cfg)
-    return wc.toolset_location()[0]
+_toolset_in = _seeded_toolset.toolset_in  # sets $WIKI_GLOBAL_CONFIG; the block below restores it
 
 
 def _plant_old_docs(root: Path) -> list[str]:
@@ -698,7 +691,7 @@ def _run(fn):
     results[first:] = [(ok, f"{fn.__name__}: {name}") for ok, name in results[first:]]
 
 
-with tempfile.TemporaryDirectory() as tmp:
+with _seeded_toolset.config_restored(), tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
     cfg = tmp / "wiki-config.json"
     os.environ["WIKI_GLOBAL_CONFIG"] = str(cfg)  # read by _wiki_config.global_config_path()

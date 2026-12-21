@@ -1,30 +1,6 @@
 [
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_print_summary_prints_edited_kept",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "70dccb2fea26f63bb11fcb29b3aad8009d868299c4b797455de835ea3cf05a36",
-    "frozen_at_step": "fix-5",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_edited_kept",
-      "exit": 1,
-      "tail": "FAIL test_print_summary_prints_edited_kept: the install summary names the edited file  [ude\\settings.json (PreToolUse, Bash|PowerShell)\n  search mode:        \u2192 C:\\Users\\mark\\.claude\\wiki-config.json\n  global toolset:   wrote 0 new, 0 changed, removed 0; registry: already  \u2192 r\n  retired:          removed 0 files of skills, scripts or agents that no longer ship\n  placeholder {{WIKI_SCRIPTS_DIR}} \u2192 s\n  placeholder {{TOOLSET_DIR}}      \u2192\n  Restart Claude Code if these dirs are new so it picks up the\n  new skills + scripts.\n============================================================\n]\n0/1 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "70dccb2fea26f63bb11fcb29b3aad8009d868299c4b797455de835ea3cf05a36"
-      }
-    ],
-    "unfrozen_reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_format_tooling_status_prints_edited_kept_when_current",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -91,54 +67,6 @@
         "date": "2026-12-21",
         "step": "fix-5",
         "hash": "818b1eb3b4cf67145d5e697cdcf823a2ae8554e88a208d1ca0f0eb5853aff9a6"
-      }
-    ],
-    "unfrozen_reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_print_summary_prints_problems",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "767c8a75c718338b21f538af05fa61d137e473d1dd55ae0f9236b2e3f3bcd257",
-    "frozen_at_step": "fix-5",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_problems",
-      "exit": 1,
-      "tail": "FAIL test_print_summary_prints_problems: the install summary names the broken list  [ude\\settings.json (PreToolUse, Bash|PowerShell)\n  search mode:        \u2192 C:\\Users\\mark\\.claude\\wiki-config.json\n  global toolset:   wrote 0 new, 0 changed, removed 0; registry: already  \u2192 r\n  retired:          removed 0 files of skills, scripts or agents that no longer ship\n  placeholder {{WIKI_SCRIPTS_DIR}} \u2192 s\n  placeholder {{TOOLSET_DIR}}      \u2192\n  Restart Claude Code if these dirs are new so it picks up the\n  new skills + scripts.\n============================================================\n]\n0/1 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "767c8a75c718338b21f538af05fa61d137e473d1dd55ae0f9236b2e3f3bcd257"
-      }
-    ],
-    "unfrozen_reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_print_summary_prints_the_seed_count",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "9e6e4013e4d08f90d4ad40825bb60dcdb4b50857731c116a64ed801313e9f339",
-    "frozen_at_step": "fix-5",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_the_seed_count",
-      "exit": 1,
-      "tail": "FAIL test_print_summary_prints_the_seed_count: the toolset line says `2 seeded`  [  global toolset:   wrote 0 new, 0 changed, removed 0; registry: already  \u2192 r]\n0/1 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "9e6e4013e4d08f90d4ad40825bb60dcdb4b50857731c116a64ed801313e9f339"
       }
     ],
     "unfrozen_reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed"
@@ -497,58 +425,6 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_print_summary_prints_no_choices_when_the_list_has_a_problem",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "0f9b6e8032c370f73e64b2403fec7c11cd0ddcaa222b49cf638e568bb77d4425",
-    "frozen_at_step": "fix-5",
-    "frozen_at": "2026-12-21",
-    "green_reason": {
-      "reason": "passes at once: with a broken list nothing is printed before the code exists; bite shown in a scratch copy with the 'if problems: return []' gate of edited_file_choices removed, which failed it (step 7 hand mutation)",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "0f9b6e8032c370f73e64b2403fec7c11cd0ddcaa222b49cf638e568bb77d4425"
-      }
-    ],
-    "unfrozen_reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_print_summary_prints_the_choices_under_the_edited_files",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "093ad4cd11c5dfd4e35748de6079e1698ea2e2c07dfb43688947f1a7591dc12d",
-    "frozen_at_step": "fix-5",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_the_choices_under_the_edited_files",
-      "exit": 1,
-      "tail": "FAIL test_print_summary_prints_the_choices_under_the_edited_files: raised ValueError: '  colours.md: you edited it, so the refresh left it as it is. Choose one:' is not in list\n0/1 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: the name over-claimed placement under each file; assertion now checks each block follows its own file's edited, kept line",
-        "date": "2026-12-21",
-        "step": 7,
-        "hash": "36468e24ab59c68bb6d3520b843921b782e8807a2f6da9b72ac6b08566d2f54e"
-      },
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "093ad4cd11c5dfd4e35748de6079e1698ea2e2c07dfb43688947f1a7591dc12d"
-      }
-    ],
-    "unfrozen_reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_write_with_no_local_copy_leaves_an_existing_bak_alone",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -598,21 +474,6 @@
       }
     ],
     "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): the temporary-toolset setup moved to the shared tests/scripts/_seeded_toolset.py and the test now calls it, with WIKI_GLOBAL_CONFIG restored in a finally by the file's runner; the same checks run, none weakened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_replaced_older_copy_is_reported_as_replaced_not_seeded",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "944f324a65d40bcdf77ee6d223f7d334aa11ebc4d1dc2991404edbfbab28c242",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_replaced_older_copy_is_reported_as_replaced_not_seeded",
-      "exit": 1,
-      "tail": "FAIL test_a_replaced_older_copy_is_reported_as_replaced_not_seeded: the install summary counts it as changed, not seeded  [  global toolset:   wrote 0 new, 0 changed, 1 seeded, removed 0; registry: already  \u2192 C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp06v8ae1d/vault/notebooks/global-toolset]\nFAIL test_a_replaced_older_copy_is_reported_as_replaced_not_seeded: --phase docs says `replaced:` for it and has no `seeded:` line  [  seeded: wiki/best-practices/local/review-page.html\n]\nFAIL test_a_replaced_older_copy_is_reported_as_replaced_not_seeded: its closing count says 1 replaced, 0 seeded  [[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp06v8ae1d/vault/notebooks/global-toolset: 0 added, 0 replaced, 0 removed, 1 seeded, 0 kept; registry: already\n]\nPASS test_a_replaced_older_copy_is_reported_as_replaced_not_seeded: the file is the new gold\n1/4 passed",
-      "date": "2026-12-21"
-    }
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
@@ -1709,36 +1570,6 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_the_problem_line_has_one_label_in_every_output",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "1615773b28fc7187d09493e2845ed8ebc74cd0675590111d37f6d2f16b54a8eb",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_the_problem_line_has_one_label_in_every_output",
-      "exit": 1,
-      "tail": "FAIL test_the_problem_line_has_one_label_in_every_output: --check: the problem line is labelled `PROBLEM:`  [['PROBLEM']]\nPASS test_the_problem_line_has_one_label_in_every_output: format_tooling_status: the problem line is labelled `PROBLEM:`\nPASS test_the_problem_line_has_one_label_in_every_output: print_summary: the problem line is labelled `PROBLEM:`\n2/3 passed",
-      "date": "2026-12-20"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "576fadc71c1874f6d9be5358fb6aa353c3674a7491aa36c03128d882cd934643"
-      },
-      {
-        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
-        "date": "2026-12-21",
-        "step": "fix-6",
-        "hash": "1615773b28fc7187d09493e2845ed8ebc74cd0675590111d37f6d2f16b54a8eb"
-      }
-    ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_deeply_nested_list_is_a_named_problem_not_a_crash",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -2069,258 +1900,6 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_replace_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "fc7b721ba685dd69c91c597178449ec070970bfb723415016da200fccc05a281",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_replace_exits_1: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_replace_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
-        "date": "2026-12-21",
-        "step": "fix-4",
-        "hash": "9e554b2341f9b946252958c8a24f40e663af4053204cf0a5a56f93f63d337a66"
-      },
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "94cb795ad9da7782eb2fbc7e6ce7388f266970f6566f59bed407ec12a3419049"
-      },
-      {
-        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
-        "date": "2026-12-21",
-        "step": "fix-6",
-        "hash": "fc7b721ba685dd69c91c597178449ec070970bfb723415016da200fccc05a281"
-      }
-    ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_replace_message_names_the_file_with_the_os_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "37e1b52fca14153301a8c6680d213206f489f12563ba1a813c514648c42bb75c",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_message_names_the_file_with_the_os_error",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_replace_message_names_the_file_with_the_os_error: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpqu5z44u1/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
-        "date": "2026-12-21",
-        "step": "fix-4",
-        "hash": "9b62bd7afb13a60a1ede867db02fdb53f50e8a684b9e543a246fbcd8d744cc4f"
-      },
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "c0218a9deb10d1ea3b22a3231fb860730fb7aa627fe2e7b2ff70b0fc65078872"
-      },
-      {
-        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
-        "date": "2026-12-21",
-        "step": "fix-6",
-        "hash": "37e1b52fca14153301a8c6680d213206f489f12563ba1a813c514648c42bb75c"
-      }
-    ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "2394d9d8f3a8eafd03541ba01d6d964b430168fe4feac9703a94b5eee6bb84a9",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes",
-      "exit": 1,
-      "tail": "FAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: the replace failed, then the removal of the .bak failed  [[]]\nFAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: exit 1  [0]\nPASS test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: one line names the path of the .bak\nFAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: colours.md.bak holds the user's edit, and colours.md is as it was  [(b'my own navy\\r\\n', b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n1/4 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
-        "date": "2026-12-21",
-        "step": "fix-4",
-        "hash": "bb60aaf5f609d017420657a0ffd5d9c0c0011a862bc3d066f2dd783374f01bd6"
-      },
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "6291571a86ccc6283643545e4cd0650d73784ed5a695ea2c72fd94da15e8bc5b"
-      },
-      {
-        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
-        "date": "2026-12-21",
-        "step": "fix-6",
-        "hash": "2394d9d8f3a8eafd03541ba01d6d964b430168fe4feac9703a94b5eee6bb84a9"
-      }
-    ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_temp_file_that_cannot_be_removed_is_named",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "1d2a4843aac498f9eccafcb28f8d1ec6eb1bad157a5e8770b05867f5293fbfa5",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_temp_file_that_cannot_be_removed_is_named",
-      "exit": 1,
-      "tail": "FAIL test_a_temp_file_that_cannot_be_removed_is_named: the replace failed, then the removal of the temp file failed  [[]]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: exit 1  [0]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: one temp file is left, and one line names its path  [([], '[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmptpmz0kzf/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\\n')]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: the user's file is byte-equal to before, and no .bak is left  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n', b'my own navy\\r\\n')]\n0/4 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
-        "date": "2026-12-21",
-        "step": "fix-4",
-        "hash": "bd03973d73d43120a955f23c4ac31193c5c8de185c273efa56ba4e01491bbb36"
-      },
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "52ac210b5a3d45669c60572d46ae937c225b24f81e68100ca5ba1ff06c287c17"
-      },
-      {
-        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
-        "date": "2026-12-21",
-        "step": "fix-6",
-        "hash": "1d2a4843aac498f9eccafcb28f8d1ec6eb1bad157a5e8770b05867f5293fbfa5"
-      }
-    ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_shipped_temp_write_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "703b848d7f770d1da1645114a7fe42b77931a542a68557e0b1ba6a3509fb6168",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_temp_write_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_shipped_temp_write_exits_1: the temp write of colours.shipped.md was the failing call  [[]]\nFAIL test_a_failed_shipped_temp_write_exits_1: exit 1, no traceback  [raised NotImplementedError: ]\nPASS test_a_failed_shipped_temp_write_exits_1: no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before\n1/3 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
-        "date": "2026-12-21",
-        "step": "fix-4",
-        "hash": "b6251a243762e481dfc9f6b9f9475958203d88e082f8b4fa9ec2d36c90f208e4"
-      },
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "39dab744637ae5856da4298ccb96a14453110c95d8b50913a61da894f6f28144"
-      },
-      {
-        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
-        "date": "2026-12-21",
-        "step": "fix-6",
-        "hash": "703b848d7f770d1da1645114a7fe42b77931a542a68557e0b1ba6a3509fb6168"
-      }
-    ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_shipped_replace_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "9227aef6fcc1fbc1f4c5d4c3375dbd1c2f458aa8390be14fc19b6f951d96adc2",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_replace_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_shipped_replace_exits_1: the os.replace onto colours.shipped.md was the failing call  [[]]\nFAIL test_a_failed_shipped_replace_exits_1: exit 1, no traceback  [raised NotImplementedError: ]\nPASS test_a_failed_shipped_replace_exits_1: no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before\n1/3 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
-        "date": "2026-12-21",
-        "step": "fix-4",
-        "hash": "1623127c1d3febe90e8bfa903de1e48ddafc26c9bf01ce8becb3f15c1513102f"
-      },
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "d2afff182282255174dd89ffc0b19e6c02de8a72766e067299381fac079f0eee"
-      },
-      {
-        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
-        "date": "2026-12-21",
-        "step": "fix-6",
-        "hash": "9227aef6fcc1fbc1f4c5d4c3375dbd1c2f458aa8390be14fc19b6f951d96adc2"
-      }
-    ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_shipped_write_message_names_the_file_with_the_os_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "d2f1b6cb4d5c31850f2973f5f7c61485f5c69eb8b5648eda1e2ea0e946e46539",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_write_message_names_the_file_with_the_os_error",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-temp: the fault fired  [[]]\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-temp: one line names colours.shipped.md with the OS error\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-replace: the fault fired  [[]]\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-replace: one line names colours.shipped.md with the OS error\n0/4 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
-        "date": "2026-12-21",
-        "step": "fix-4",
-        "hash": "436dce1bcaad08e0a104ee9522c8f3eb080bc98312b30171a16634b01cc2f018"
-      },
-      {
-        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
-        "date": "2026-12-21",
-        "step": "fix-5",
-        "hash": "d2fc40ca23e39dc9e46a511877009254102a9702305de446c834d7de7565bb1e"
-      },
-      {
-        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
-        "date": "2026-12-21",
-        "step": "fix-6",
-        "hash": "d2f1b6cb4d5c31850f2973f5f7c61485f5c69eb8b5648eda1e2ea0e946e46539"
-      }
-    ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_save_shipped_writes_the_gold_beside_the_edit",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -2573,11 +2152,573 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "eb594319dbc610bce1bd022245122135ca6bec4b862909b73ad81dead0a652b3",
+    "frozen_at_step": "fix-6",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked",
+      "exit": 1,
+      "tail": "FAIL test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked: `toolset docs` is not listed as not checked  [['skills', 'scripts', 'toolset docs']]\nPASS test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked: with no gold either it still is\n1/2 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_mode_status_exits_3_for_a_package_with_only_seeded_gold",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b891e4aeb4532dc6929d96eed4772192082e8fc66bcb06d92f6ede085d76ae12",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_mode_status_exits_3_for_a_package_with_only_seeded_gold",
+      "exit": 1,
+      "tail": "FAIL test_mode_status_exits_3_for_a_package_with_only_seeded_gold: exit 3 and the JSON says not-checked  [(0, '{\\n  \"status\": \"ok\",\\n  \"bootstrap\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpy9fsykcz\\\\\\\\pkg\",\\n  \"skills_dest\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\.claude\\\\\\\\skills\",\\n  \"scripts_dest\": \"C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\', 'rs/mark/AppData/Local/Temp/2025-05-10_Temp/tmpy9fsykcz/vault/notebooks/global-toolset (0 to add, 0 to replace, 0 to remove, 4 to seed)\\n  PROBLEM: seed/best-practices-local/shipped-versions.json: cannot be read (FileNotFoundError)\\n  stale skills: new-wiki\\n  stale scripts: new-wiki.py\\n  git hooks: on\\n')]\n0/1 passed",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_package_with_only_seeded_gold_reads_not_checked_overall",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cc0b13eb3832cb6b65f4d43ba83411b85ef6ed293900c2780ac18b94b091e233",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_package_with_only_seeded_gold_reads_not_checked_overall",
+      "exit": 1,
+      "tail": "PASS test_a_package_with_only_seeded_gold_reads_not_checked_overall: the toolset itself reads not-checked\nFAIL test_a_package_with_only_seeded_gold_reads_not_checked_overall: so the global state reads not-checked as well  [missing]\nPASS test_a_package_with_only_seeded_gold_reads_not_checked_overall: and it is neither complete nor current\n2/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix-7: the package setup moved into _package_with_only_seeded_gold so a second test shares it; no assertion changed; red witness from the first freeze (state read missing before the fix)",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "cc0b13eb3832cb6b65f4d43ba83411b85ef6ed293900c2780ac18b94b091e233"
+      }
+    ],
+    "unfrozen_reason": "fix-7: the package setup moved into _package_with_only_seeded_gold so a second test shares it; no assertion changed; red witness from the first freeze (state read missing before the fix)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_print_summary_prints_edited_kept",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "60ff60ccd96bcca96c693fae9d4621eae8554b52353756b56bf902eca997f0f6",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_edited_kept",
+      "exit": 1,
+      "tail": "FAIL test_print_summary_prints_edited_kept: the install summary names the edited file  [ude\\settings.json (PreToolUse, Bash|PowerShell)\n  search mode:        \u2192 C:\\Users\\mark\\.claude\\wiki-config.json\n  global toolset:   wrote 0 new, 0 changed, removed 0; registry: already  \u2192 r\n  retired:          removed 0 files of skills, scripts or agents that no longer ship\n  placeholder {{WIKI_SCRIPTS_DIR}} \u2192 s\n  placeholder {{TOOLSET_DIR}}      \u2192\n  Restart Claude Code if these dirs are new so it picks up the\n  new skills + scripts.\n============================================================\n]\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "70dccb2fea26f63bb11fcb29b3aad8009d868299c4b797455de835ea3cf05a36"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "60ff60ccd96bcca96c693fae9d4621eae8554b52353756b56bf902eca997f0f6"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_print_summary_prints_problems",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7f98fa9296becca4ce48c771544e417aafe443dd9c3667f558ccf3b60d3b0c5d",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_problems",
+      "exit": 1,
+      "tail": "FAIL test_print_summary_prints_problems: the install summary names the broken list  [ude\\settings.json (PreToolUse, Bash|PowerShell)\n  search mode:        \u2192 C:\\Users\\mark\\.claude\\wiki-config.json\n  global toolset:   wrote 0 new, 0 changed, removed 0; registry: already  \u2192 r\n  retired:          removed 0 files of skills, scripts or agents that no longer ship\n  placeholder {{WIKI_SCRIPTS_DIR}} \u2192 s\n  placeholder {{TOOLSET_DIR}}      \u2192\n  Restart Claude Code if these dirs are new so it picks up the\n  new skills + scripts.\n============================================================\n]\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "767c8a75c718338b21f538af05fa61d137e473d1dd55ae0f9236b2e3f3bcd257"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "7f98fa9296becca4ce48c771544e417aafe443dd9c3667f558ccf3b60d3b0c5d"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_print_summary_prints_the_seed_count",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "faf289a83fa8bd96592f83b7cbccf64d8bf2d7ffcbc2b259a7309578add8aa29",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_the_seed_count",
+      "exit": 1,
+      "tail": "FAIL test_print_summary_prints_the_seed_count: the toolset line says `2 seeded`  [  global toolset:   wrote 0 new, 0 changed, removed 0; registry: already  \u2192 r]\n0/1 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "9e6e4013e4d08f90d4ad40825bb60dcdb4b50857731c116a64ed801313e9f339"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "faf289a83fa8bd96592f83b7cbccf64d8bf2d7ffcbc2b259a7309578add8aa29"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_print_summary_prints_no_choices_when_the_list_has_a_problem",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5f1e7c48c0b8f13227fe4696b3df535164406b437c3ba380d373ab59cbe27b89",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "passes at once: with a broken list nothing is printed before the code exists; bite shown in a scratch copy with the 'if problems: return []' gate of edited_file_choices removed, which failed it (step 7 hand mutation)",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "0f9b6e8032c370f73e64b2403fec7c11cd0ddcaa222b49cf638e568bb77d4425"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "5f1e7c48c0b8f13227fe4696b3df535164406b437c3ba380d373ab59cbe27b89"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_print_summary_prints_the_choices_under_the_edited_files",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "464795ac4ddaff0e9fbf67cda7750f5925362c574d18420ac65441efb75ba5b7",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_print_summary_prints_the_choices_under_the_edited_files",
+      "exit": 1,
+      "tail": "FAIL test_print_summary_prints_the_choices_under_the_edited_files: raised ValueError: '  colours.md: you edited it, so the refresh left it as it is. Choose one:' is not in list\n0/1 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name over-claimed placement under each file; assertion now checks each block follows its own file's edited, kept line",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "36468e24ab59c68bb6d3520b843921b782e8807a2f6da9b72ac6b08566d2f54e"
+      },
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "093ad4cd11c5dfd4e35748de6079e1698ea2e2c07dfb43688947f1a7591dc12d"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "464795ac4ddaff0e9fbf67cda7750f5925362c574d18420ac65441efb75ba5b7"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_replaced_older_copy_is_reported_as_replaced_not_seeded",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "98ccec308dd2f6902a0e15ce5119840fd430d545000a3ddfeeece839b8db81c6",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_replaced_older_copy_is_reported_as_replaced_not_seeded",
+      "exit": 1,
+      "tail": "FAIL test_a_replaced_older_copy_is_reported_as_replaced_not_seeded: the install summary counts it as changed, not seeded  [  global toolset:   wrote 0 new, 0 changed, 1 seeded, removed 0; registry: already  \u2192 C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp06v8ae1d/vault/notebooks/global-toolset]\nFAIL test_a_replaced_older_copy_is_reported_as_replaced_not_seeded: --phase docs says `replaced:` for it and has no `seeded:` line  [  seeded: wiki/best-practices/local/review-page.html\n]\nFAIL test_a_replaced_older_copy_is_reported_as_replaced_not_seeded: its closing count says 1 replaced, 0 seeded  [[new-wiki] \u2713 global toolset docs at C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp06v8ae1d/vault/notebooks/global-toolset: 0 added, 0 replaced, 0 removed, 1 seeded, 0 kept; registry: already\n]\nPASS test_a_replaced_older_copy_is_reported_as_replaced_not_seeded: the file is the new gold\n1/4 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "98ccec308dd2f6902a0e15ce5119840fd430d545000a3ddfeeece839b8db81c6"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_the_problem_line_has_one_label_in_every_output",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "77d0494947474ecf47347ad086b715af6cde3226df5be67d96af779aed326def",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_the_problem_line_has_one_label_in_every_output",
+      "exit": 1,
+      "tail": "FAIL test_the_problem_line_has_one_label_in_every_output: --check: the problem line is labelled `PROBLEM:`  [['PROBLEM']]\nPASS test_the_problem_line_has_one_label_in_every_output: format_tooling_status: the problem line is labelled `PROBLEM:`\nPASS test_the_problem_line_has_one_label_in_every_output: print_summary: the problem line is labelled `PROBLEM:`\n2/3 passed",
+      "date": "2026-12-20"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "576fadc71c1874f6d9be5358fb6aa353c3674a7491aa36c03128d882cd934643"
+      },
+      {
+        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
+        "date": "2026-12-21",
+        "step": "fix-6",
+        "hash": "1615773b28fc7187d09493e2845ed8ebc74cd0675590111d37f6d2f16b54a8eb"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "77d0494947474ecf47347ad086b715af6cde3226df5be67d96af779aed326def"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_replace_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "00ec4a5216d314b38ff9c5b20c4027302e2b7d40096677bf94ba25676591f87b",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_replace_exits_1: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_replace_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "9e554b2341f9b946252958c8a24f40e663af4053204cf0a5a56f93f63d337a66"
+      },
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "94cb795ad9da7782eb2fbc7e6ce7388f266970f6566f59bed407ec12a3419049"
+      },
+      {
+        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
+        "date": "2026-12-21",
+        "step": "fix-6",
+        "hash": "fc7b721ba685dd69c91c597178449ec070970bfb723415016da200fccc05a281"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "00ec4a5216d314b38ff9c5b20c4027302e2b7d40096677bf94ba25676591f87b"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_replace_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cca0e9e9f6a0ede84efa1236c056935d2c629ff40692849f079ad8caba8a1134",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_replace_message_names_the_file_with_the_os_error: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpqu5z44u1/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "9b62bd7afb13a60a1ede867db02fdb53f50e8a684b9e543a246fbcd8d744cc4f"
+      },
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "c0218a9deb10d1ea3b22a3231fb860730fb7aa627fe2e7b2ff70b0fc65078872"
+      },
+      {
+        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
+        "date": "2026-12-21",
+        "step": "fix-6",
+        "hash": "37e1b52fca14153301a8c6680d213206f489f12563ba1a813c514648c42bb75c"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "cca0e9e9f6a0ede84efa1236c056935d2c629ff40692849f079ad8caba8a1134"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ee5e101977ae0e03bfb7e3104a068bb665beafc95ecdd1d9eaef4fa6b0538412",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes",
+      "exit": 1,
+      "tail": "FAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: the replace failed, then the removal of the .bak failed  [[]]\nFAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: exit 1  [0]\nPASS test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: one line names the path of the .bak\nFAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: colours.md.bak holds the user's edit, and colours.md is as it was  [(b'my own navy\\r\\n', b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n1/4 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "bb60aaf5f609d017420657a0ffd5d9c0c0011a862bc3d066f2dd783374f01bd6"
+      },
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "6291571a86ccc6283643545e4cd0650d73784ed5a695ea2c72fd94da15e8bc5b"
+      },
+      {
+        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
+        "date": "2026-12-21",
+        "step": "fix-6",
+        "hash": "2394d9d8f3a8eafd03541ba01d6d964b430168fe4feac9703a94b5eee6bb84a9"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "ee5e101977ae0e03bfb7e3104a068bb665beafc95ecdd1d9eaef4fa6b0538412"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_temp_file_that_cannot_be_removed_is_named",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2b99c55adecf4f6269c9ef7211fe47056a4bab99a01b7a7e72ea3a7533fe52e4",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_temp_file_that_cannot_be_removed_is_named",
+      "exit": 1,
+      "tail": "FAIL test_a_temp_file_that_cannot_be_removed_is_named: the replace failed, then the removal of the temp file failed  [[]]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: exit 1  [0]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: one temp file is left, and one line names its path  [([], '[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmptpmz0kzf/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\\n')]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: the user's file is byte-equal to before, and no .bak is left  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n', b'my own navy\\r\\n')]\n0/4 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "bd03973d73d43120a955f23c4ac31193c5c8de185c273efa56ba4e01491bbb36"
+      },
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "52ac210b5a3d45669c60572d46ae937c225b24f81e68100ca5ba1ff06c287c17"
+      },
+      {
+        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
+        "date": "2026-12-21",
+        "step": "fix-6",
+        "hash": "1d2a4843aac498f9eccafcb28f8d1ec6eb1bad157a5e8770b05867f5293fbfa5"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "2b99c55adecf4f6269c9ef7211fe47056a4bab99a01b7a7e72ea3a7533fe52e4"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_shipped_temp_write_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "46368421a7310291ac78d8c80bbe4e8a43fc97d0cbbea563244c4b57bcc9c28a",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_temp_write_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_shipped_temp_write_exits_1: the temp write of colours.shipped.md was the failing call  [[]]\nFAIL test_a_failed_shipped_temp_write_exits_1: exit 1, no traceback  [raised NotImplementedError: ]\nPASS test_a_failed_shipped_temp_write_exits_1: no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before\n1/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "b6251a243762e481dfc9f6b9f9475958203d88e082f8b4fa9ec2d36c90f208e4"
+      },
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "39dab744637ae5856da4298ccb96a14453110c95d8b50913a61da894f6f28144"
+      },
+      {
+        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
+        "date": "2026-12-21",
+        "step": "fix-6",
+        "hash": "703b848d7f770d1da1645114a7fe42b77931a542a68557e0b1ba6a3509fb6168"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "46368421a7310291ac78d8c80bbe4e8a43fc97d0cbbea563244c4b57bcc9c28a"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_shipped_replace_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "127cd5b5ebb315f254b5389bc430dbf2b206b45ce156315ba67f6eb6dac8261a",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_replace_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_shipped_replace_exits_1: the os.replace onto colours.shipped.md was the failing call  [[]]\nFAIL test_a_failed_shipped_replace_exits_1: exit 1, no traceback  [raised NotImplementedError: ]\nPASS test_a_failed_shipped_replace_exits_1: no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before\n1/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "1623127c1d3febe90e8bfa903de1e48ddafc26c9bf01ce8becb3f15c1513102f"
+      },
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "d2afff182282255174dd89ffc0b19e6c02de8a72766e067299381fac079f0eee"
+      },
+      {
+        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
+        "date": "2026-12-21",
+        "step": "fix-6",
+        "hash": "9227aef6fcc1fbc1f4c5d4c3375dbd1c2f458aa8390be14fc19b6f951d96adc2"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "127cd5b5ebb315f254b5389bc430dbf2b206b45ce156315ba67f6eb6dac8261a"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_shipped_write_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0307f1a9c88b714163d470e9d9c626a98eceaf5065d928d230ca227ba1ee636f",
+    "frozen_at_step": "fix-7",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_write_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-temp: the fault fired  [[]]\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-temp: one line names colours.shipped.md with the OS error\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-replace: the fault fired  [[]]\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-replace: one line names colours.shipped.md with the OS error\n0/4 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "436dce1bcaad08e0a104ee9522c8f3eb080bc98312b30171a16634b01cc2f018"
+      },
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "d2fc40ca23e39dc9e46a511877009254102a9702305de446c834d7de7565bb1e"
+      },
+      {
+        "reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened",
+        "date": "2026-12-21",
+        "step": "fix-6",
+        "hash": "d2f1b6cb4d5c31850f2973f5f7c61485f5c69eb8b5648eda1e2ea0e946e46539"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "0307f1a9c88b714163d470e9d9c626a98eceaf5065d928d230ca227ba1ee636f"
+      }
+    ],
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_replace_leaves_no_bak_or_temp_file",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "1d376251088961e43a4f0035e1f1597fd8627c3f9170abc1150278f496c09429",
-    "frozen_at_step": "fix-6",
+    "hash": "a06c8656df4f60e3efdcb3420850879434e6e1eb806f3a5dd428dc07857002cf",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_leaves_no_bak_or_temp_file",
@@ -2603,17 +2744,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "1d376251088961e43a4f0035e1f1597fd8627c3f9170abc1150278f496c09429"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "a06c8656df4f60e3efdcb3420850879434e6e1eb806f3a5dd428dc07857002cf"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_bak_copy_exits_1",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "041cc364156fd9d219d246e72fe618b325937052d7b60c304a64db54aaad457f",
-    "frozen_at_step": "fix-6",
+    "hash": "a5031ce3087f2060f36dd4c1f243707120d0eae2c4db910992f1685ee109f464",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_exits_1",
@@ -2651,17 +2798,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "041cc364156fd9d219d246e72fe618b325937052d7b60c304a64db54aaad457f"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "a5031ce3087f2060f36dd4c1f243707120d0eae2c4db910992f1685ee109f464"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "c0a4194212c1a4982413aec0f349c256dd7c69c887562058b7110aa97b943106",
-    "frozen_at_step": "fix-6",
+    "hash": "2e4e2d5a61f252e5a6bc0b300c654e94f325457b685fa8f6243fa9fa29ebadbb",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
@@ -2699,17 +2852,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "c0a4194212c1a4982413aec0f349c256dd7c69c887562058b7110aa97b943106"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "2e4e2d5a61f252e5a6bc0b300c654e94f325457b685fa8f6243fa9fa29ebadbb"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "f911cced3ff0ebef434ff18dfbb4b0fc6b21cc3ced8cc9d336891f7fbdcc36bb",
-    "frozen_at_step": "fix-6",
+    "hash": "2631f8d01a7a25c7db62662404e84aa135b21b2663c970dc1e415c4e0b53927d",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
@@ -2747,17 +2906,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "f911cced3ff0ebef434ff18dfbb4b0fc6b21cc3ced8cc9d336891f7fbdcc36bb"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "2631f8d01a7a25c7db62662404e84aa135b21b2663c970dc1e415c4e0b53927d"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_gold_write_exits_1",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "f742ad01cd4b2f576facbc4688b7eb12ba5893a883915480e4510fbc2438964f",
-    "frozen_at_step": "fix-6",
+    "hash": "6857fc42ab4f9180908103bf1063f239213c05a6a528a076e303dd14efb1569c",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_exits_1",
@@ -2795,17 +2960,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "f742ad01cd4b2f576facbc4688b7eb12ba5893a883915480e4510fbc2438964f"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "6857fc42ab4f9180908103bf1063f239213c05a6a528a076e303dd14efb1569c"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_gold_write_message_names_the_file_with_the_os_error",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "396a96cc3094b51f32017dc1515d9ebd560a6e0d88202e23b5b0b2d77fb2a102",
-    "frozen_at_step": "fix-6",
+    "hash": "741122744d1d2f1d982630603beebfaf73c6402709e3e30117e60adee7c12f38",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_message_names_the_file_with_the_os_error",
@@ -2843,17 +3014,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "396a96cc3094b51f32017dc1515d9ebd560a6e0d88202e23b5b0b2d77fb2a102"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "741122744d1d2f1d982630603beebfaf73c6402709e3e30117e60adee7c12f38"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_gold_write_leaves_the_users_file_untouched_with_no_bak",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "b44f5aefac4ef1c5bc3b79b39e06addf00a1aff54c9fce72c8fcafc68686b4bb",
-    "frozen_at_step": "fix-6",
+    "hash": "1cef95e8cd15d5a5f54f29052a3e78bec0a27b42e1dd2a519c99aeda766cf3c1",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "renamed only, assertions unchanged; its red witness is on the old name; bite shown by the step-7 mutation pass",
@@ -2883,17 +3060,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "b44f5aefac4ef1c5bc3b79b39e06addf00a1aff54c9fce72c8fcafc68686b4bb"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "1cef95e8cd15d5a5f54f29052a3e78bec0a27b42e1dd2a519c99aeda766cf3c1"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_temp_write_with_no_local_folder_exits_1_leaving_no_colours_or_temp_file",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "e4a90b9edeabeb580982b65689c2de1a2504225fe014c77f7251942376a775e1",
-    "frozen_at_step": "fix-6",
+    "hash": "2fb780b0a426b46701080971b49139f8572517bee8527a0004b1507d88ff76d9",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "renamed only, assertions unchanged; red witness on the old name; bite shown by the step-7 mutation pass",
@@ -2923,17 +3106,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "e4a90b9edeabeb580982b65689c2de1a2504225fe014c77f7251942376a775e1"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "2fb780b0a426b46701080971b49139f8572517bee8527a0004b1507d88ff76d9"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_temp_write_with_no_local_folder_names_the_file_with_the_os_error",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "3ff3c87c4f70aaca7054c95a06bb5db3aa43cf39f707ae58d59d8023d888a0e5",
-    "frozen_at_step": "fix-6",
+    "hash": "a4e6b38cef2b0b21fec07fac46c23469c13a417443711f65d09a5be91ccdbcca",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "renamed only, assertions unchanged; red witness on the old name; bite shown by the step-7 mutation pass",
@@ -2963,17 +3152,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "3ff3c87c4f70aaca7054c95a06bb5db3aa43cf39f707ae58d59d8023d888a0e5"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "a4e6b38cef2b0b21fec07fac46c23469c13a417443711f65d09a5be91ccdbcca"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_bak_that_cannot_be_removed_still_reports_the_write_error",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "63c9c593b82be996a469a0363e1e2e365a1100b6ca6723ae3ffe37aea19df1b0",
-    "frozen_at_step": "fix-6",
+    "hash": "54e6bc177e47262053bd3d4c47974302ed3bcd02d3fb167d348c23c71e08fd5c",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "step-7 hand mutation pass: survived mutant 17 (bak removal catches only FileNotFoundError) at 276/276, killed with this test (292/293)",
@@ -2997,17 +3192,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "63c9c593b82be996a469a0363e1e2e365a1100b6ca6723ae3ffe37aea19df1b0"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "54e6bc177e47262053bd3d4c47974302ed3bcd02d3fb167d348c23c71e08fd5c"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_temp_file_left_by_a_failed_bak_write_is_named",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "a840893cbd24ef39fb6d4969862feddbf5ad78068cf6770b95d0ac8561388caf",
-    "frozen_at_step": "fix-6",
+    "hash": "8bf41fcb14e3f04dd38af3f38ae42b24785d719286cba51eb5d317e5022c9ab8",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "step-7 hand mutation pass: survived mutant 26 (overwrite checks dst's temp files only), killed with this test",
@@ -3031,17 +3232,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "a840893cbd24ef39fb6d4969862feddbf5ad78068cf6770b95d0ac8561388caf"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "8bf41fcb14e3f04dd38af3f38ae42b24785d719286cba51eb5d317e5022c9ab8"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_temp_file_left_by_a_failed_shipped_write_is_named",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "482695911bb295314e3de678ac16785b3fee9eb7e9dbe03541407baee0ce02b6",
-    "frozen_at_step": "fix-6",
+    "hash": "a953bb183c5373d1ecab3d6ff367f8ebac879aa31dcdb43750bad4dec8c76bb5",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "step-7 hand mutation pass: survived mutants 29 and 30 (shipped glob on dst, or none), killed with this test",
@@ -3065,17 +3272,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "482695911bb295314e3de678ac16785b3fee9eb7e9dbe03541407baee0ce02b6"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "a953bb183c5373d1ecab3d6ff367f8ebac879aa31dcdb43750bad4dec8c76bb5"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_replace_names_nothing_left_behind",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "09efbf9c16ce19604993515c679dfcfc355f198e79651279eeddb715f4d0d52d",
-    "frozen_at_step": "fix-6",
+    "hash": "f2498eba2e4ffe8e0d20b3bf65507d6fc671724af0b7976cb224e472430d419a",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "step-7 hand mutation pass: survived mutant 31 (leftover not filtered by exists), killed with this test",
@@ -3099,17 +3312,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "09efbf9c16ce19604993515c679dfcfc355f198e79651279eeddb715f4d0d52d"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "f2498eba2e4ffe8e0d20b3bf65507d6fc671724af0b7976cb224e472430d419a"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_write_says_the_users_copy_is_as_it_was_only_when_there_is_one",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "8a9a08969ec9a6fb74e023655eac8fc39d8118af51f03a5b289521b2e3061610",
-    "frozen_at_step": "fix-6",
+    "hash": "0ca77fd6b7d5b0a7d3304a23dd3261c1eb904e52f18ff99e593874b3a43996cb",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "step-7 hand mutation pass: survived mutant 35 (state text swapped), killed with this test",
@@ -3133,17 +3352,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "8a9a08969ec9a6fb74e023655eac8fc39d8118af51f03a5b289521b2e3061610"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "0ca77fd6b7d5b0a7d3304a23dd3261c1eb904e52f18ff99e593874b3a43996cb"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "387e36425bd39ca2aa97946af429f61bc1d515cf5317aa39fb525d096f054ad3",
-    "frozen_at_step": "fix-6",
+    "hash": "6f3897e8df741b81b4977b303cc86a0edb6500878a58c62def9c7f002caf9685",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written",
@@ -3163,17 +3388,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "387e36425bd39ca2aa97946af429f61bc1d515cf5317aa39fb525d096f054ad3"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "6f3897e8df741b81b4977b303cc86a0edb6500878a58c62def9c7f002caf9685"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_phase_tooling_prints_the_choices_for_an_edited_file",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "5fdb1acf88518e6172bac5b7bcb2d68649bddf73349b9affb4a0b9e600b04c2d",
-    "frozen_at_step": "fix-6",
+    "hash": "5115b9c61c60d467c1c9182ec6a63c7e51a48bbe38a0ccdae1b7c88837f6d74a",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "verify-1 coverage gap, wiring already worked; bite shown by mutating new-wiki.py phase_tooling's _print_tooling_summary(summary) call to pass: 2 of its 3 checks failed (the edited file and the choices not printed)",
@@ -3191,17 +3422,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "5fdb1acf88518e6172bac5b7bcb2d68649bddf73349b9affb4a0b9e600b04c2d"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "5115b9c61c60d467c1c9182ec6a63c7e51a48bbe38a0ccdae1b7c88837f6d74a"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_install_if_missing_prints_the_choices_for_an_edited_file",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "2350369b982d9afb9b9fcff8b687cb958a80a1d44d8cdca748dfc41b103a4f9e",
-    "frozen_at_step": "fix-6",
+    "hash": "a89e0a45adaabd69429af8fd7069bed4d52c3733067dc9e32e0b8451d6b9f357",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "verify-1 coverage gap, wiring already worked; bite shown by mutating phase_b's _print_tooling_summary(summary) call to pass: the edited-file and choices checks failed",
@@ -3219,17 +3456,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "2350369b982d9afb9b9fcff8b687cb958a80a1d44d8cdca748dfc41b103a4f9e"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "a89e0a45adaabd69429af8fd7069bed4d52c3733067dc9e32e0b8451d6b9f357"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_wiki_upgrade_prints_the_choices_for_an_edited_file",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "4886ecf178478764b5d5c54b706931cf3979e54aca664d08e91081214217d2ab",
-    "frozen_at_step": "fix-6",
+    "hash": "20b0db2166395aa1f2ec38d63c9a30307a86e3892c168634bd259c31f7467685",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "verify-1 coverage gap, wiring already worked; bite shown by mutating wiki-upgrade.py's print_summary(summary) call to pass: the edited-file and choices checks failed",
@@ -3247,17 +3490,23 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "4886ecf178478764b5d5c54b706931cf3979e54aca664d08e91081214217d2ab"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "20b0db2166395aa1f2ec38d63c9a30307a86e3892c168634bd259c31f7467685"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_the_install_never_reads_stdin",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "e375fa02c1ec8dd4ccb54d2d489a46828f097c3fcae772f84ae3622fa50e2cb0",
-    "frozen_at_step": "fix-6",
+    "hash": "17df9ae10b1c7f50378ecf09bd12e01633bb102ee420b20f3200ce88d7e79f87",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "verify-1 invariant: no input() exists to fail it; bite shown by adding input() to edited_file_choices: all 3 checks failed (EOFError traceback, exit 1, the stdin-that-raises assertion)",
@@ -3275,31 +3524,28 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "e375fa02c1ec8dd4ccb54d2d489a46828f097c3fcae772f84ae3622fa50e2cb0"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "d8c0471bf793270c7784ffef093c7d075690582d84bb854112f82dc910b73968"
+      },
+      {
+        "reason": "fix-7 name review: the mocked-stdin check now also covers a second seed_toolset refresh over the edited file, not only print_summary; nothing removed",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "17df9ae10b1c7f50378ecf09bd12e01633bb102ee420b20f3200ce88d7e79f87"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "eb594319dbc610bce1bd022245122135ca6bec4b862909b73ad81dead0a652b3",
-    "frozen_at_step": "fix-6",
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked",
-      "exit": 1,
-      "tail": "FAIL test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked: `toolset docs` is not listed as not checked  [['skills', 'scripts', 'toolset docs']]\nPASS test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked: with no gold either it still is\n1/2 passed",
-      "date": "2026-12-21"
-    }
+    "unfrozen_reason": "fix-7 name review: the mocked-stdin check now also covers a second seed_toolset refresh over the edited file, not only print_summary; nothing removed"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_put_back_exits_1",
     "hash_of": "file",
-    "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323",
-    "frozen_at_step": "fix-6",
+    "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_put_back_exits_1",
@@ -3337,16 +3583,28 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "53b249813c5eb33bfb9e7e61e39a54854f681126bb746009a5a24445fa7af30e"
+      },
+      {
+        "reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_put_back_message_names_the_file_with_the_bak_path",
     "hash_of": "file",
-    "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323",
-    "frozen_at_step": "fix-6",
+    "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_put_back_message_names_the_file_with_the_bak_path",
@@ -3384,16 +3642,28 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "53b249813c5eb33bfb9e7e61e39a54854f681126bb746009a5a24445fa7af30e"
+      },
+      {
+        "reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_put_back_keeps_the_bak_with_the_users_bytes",
     "hash_of": "file",
-    "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323",
-    "frozen_at_step": "fix-6",
+    "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "passes on the code from before this round too (the old code never removes the .bak); its bite is the mutant that deletes the .bak when putting the copy back fails (M6), which this test alone kills in the scratch-copy pass",
@@ -3423,16 +3693,28 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "53b249813c5eb33bfb9e7e61e39a54854f681126bb746009a5a24445fa7af30e"
+      },
+      {
+        "reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak",
     "hash_of": "file",
-    "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323",
-    "frozen_at_step": "fix-6",
+    "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak",
@@ -3476,16 +3758,28 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "53b249813c5eb33bfb9e7e61e39a54854f681126bb746009a5a24445fa7af30e"
+      },
+      {
+        "reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_local_folder_exits_1",
     "hash_of": "file",
-    "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323",
-    "frozen_at_step": "fix-6",
+    "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_local_folder_exits_1",
@@ -3529,16 +3823,28 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "53b249813c5eb33bfb9e7e61e39a54854f681126bb746009a5a24445fa7af30e"
+      },
+      {
+        "reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_local_folder_message_names_the_file_with_the_os_error",
     "hash_of": "file",
-    "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323",
-    "frozen_at_step": "fix-6",
+    "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8",
+    "frozen_at_step": "fix-7",
     "frozen_at": "2026-12-21",
     "red": {
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_local_folder_message_names_the_file_with_the_os_error",
@@ -3582,8 +3888,20 @@
         "date": "2026-12-21",
         "step": "fix-6",
         "hash": "f2e8a2d277f63daf223d3080de1ee9a3ac8ac1e46aedd3cd8cfa2846ebcf6323"
+      },
+      {
+        "reason": "fix-7 (review round 6): the test helpers the test loads changed with no assertion removed or weakened: one _install_summary builder (standards-36), FLAG_OF mapping for the failing-write helper (standards-39), a stdin stand-in that records reads (standards-37), the partialmethod import; Mark approved changing locked tests for this run's tidy-ups",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "53b249813c5eb33bfb9e7e61e39a54854f681126bb746009a5a24445fa7af30e"
+      },
+      {
+        "reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved",
+        "date": "2026-12-21",
+        "step": "fix-7",
+        "hash": "9f3c8e293dfd6d6aed56878b94c5305e284800c1934054c0505fcd051fae78c8"
       }
     ],
-    "unfrozen_reason": "fix-6 (the 13 small items; Mark: 'yes change the locked tests'): module-level names the test loads changed (_toolset_in is now imported from the shared tests/scripts/_seeded_toolset.py, each file's runner restores WIKI_GLOBAL_CONFIG; the failing-write helper derives its namespace attribute from the function it runs, and its callers no longer pass it; the code under test moved its kept/PROBLEM printing to one helper); no assertion changed or weakened"
+    "unfrozen_reason": "fix-7: retired entry (test no longer in the file), re-recorded after the name-review edit of another test in the same file; no assertion involved"
   }
 ]

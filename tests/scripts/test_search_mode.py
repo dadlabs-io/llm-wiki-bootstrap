@@ -14,6 +14,7 @@ model and no real search ever runs.
 """
 from __future__ import annotations
 
+import atexit
 import contextlib
 import importlib.util
 import io
@@ -22,6 +23,8 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+
+import _seeded_toolset  # the helper beside this file
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -46,6 +49,9 @@ def load(name: str, file: str):
 
 tmp = Path(tempfile.mkdtemp(prefix="search-mode-"))
 cfg_path = tmp / "wiki-config.json"
+_config_restore = contextlib.ExitStack()  # this file is one module-level run, so the restore is made when it ends
+_config_restore.enter_context(_seeded_toolset.config_restored())
+atexit.register(_config_restore.close)
 os.environ["WIKI_GLOBAL_CONFIG"] = str(cfg_path)
 os.environ["WIKI_QMD_SLOT_DIR"] = str(tmp / "slots")
 os.environ.pop("WIKI_SEARCH_MODE", None)

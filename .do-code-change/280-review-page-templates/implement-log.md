@@ -113,6 +113,13 @@ Mark's terminal answer (2026-12-20): name the file, exit 1, leave no half-made `
 - Freeze: the module-level lines are part of every test's hash, so all 105 entries of the two test files were re-frozen as step `fix-5` with one reason (no assertion changed). The 4 new tests were frozen green with their bite as the reason; the loop also gave them a redundant `unfreezes` entry. Both freeze files PASS.
 - Not done: no name review of the 4 new tests; no hand mutation pass beyond the bite checks above; no mutation tool (on demand). No CONSTRAINTS.md or .pre-commit-config.yaml in the repo. Nothing committed or installed.
 
+## Fix round 7 (review round 6; Mark: "another round"; all but standards-32)
+
+- spec-18 (TDD): red `test_a_package_with_only_seeded_gold_reads_not_checked_overall` (state read `missing`), and `test_mode_status_exits_3_for_a_package_with_only_seeded_gold` (exit 0 "ok"). Fix: `global_tooling_status` counts the toolset's own `not-checked` (`unchecked`) in `state`, `complete`, `current`; `--mode status` exits 3 on `state == "not-checked"`. `not_checked` still omits "toolset docs" (frozen spec-9 test).
+- standards-37: the existing mock check already failed on a plain `sys.stdin.read()` in `print_summary` and on `input()`, but passed when the read was wrapped in try/except. Stand-in now records reads and the test asserts none; also covers a second `seed_toolset`. Bitten with all three temporary lines (removed with Edit).
+- standards-31, 33 (shared `toolset_in`, config restored), 34 (`_complete_toolset` once, subscripts, `FailedOp`), 35 (`edited_kept_lines`, `problem_lines`, no flag), 36 (`_install_summary`), 38, 39 (`FLAG_OF`), spec-19, 20, INSTALL-INVENTORY.md:76 done. standards-32 left.
+- Freeze: 73 entries re-frozen as fix-7 (34 in the project record, 39 + 6 retired in this folder), 2 new tests frozen red. Both files PASS. Floor-guard and scope-guard exit 0.
+
 ## Fix round 6 (the 13 small items; Mark: "yes change the locked tests", "one round and address these")
 
 - 1 (TDD): `toolset_status` now puts a replaced older shipped copy in `replace` (printed "replaced", counted "changed"); `seed` is only missing files. `seed_toolset` copies add+replace+seed from one merged gold map. Red first: `test_a_replaced_older_copy_is_reported_as_replaced_not_seeded` failed 3 of 4 checks and the edited `test_an_untouched_copy_follows_a_newer_gold` 1 (4/8). Callers read: `print_summary`, `phase_docs` (both branches), `format_tooling_status` count; wiki-upgrade.py reads only `failed`.

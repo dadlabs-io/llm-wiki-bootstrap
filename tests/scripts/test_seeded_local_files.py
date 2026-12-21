@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import types
+from functools import partialmethod
 from pathlib import Path
 from unittest import mock
 
@@ -93,6 +94,12 @@ def _docs_phase_from(pkg: Path, *extra: str) -> subprocess.CompletedProcess:
 
 def _snapshot(root: Path) -> dict:
     return {f.relative_to(root).as_posix(): f.read_bytes() for f in root.rglob("*") if f.is_file()}
+
+
+def _install_summary(toolset: dict, **more) -> dict:
+    """The summary dict print_summary reads, around the given toolset dict: the one place its literal is written."""
+    return {"scripts_copied": 0, "helpers_copied": 0, "skills_installed": 0, "scripts_dest": "s", "skills_dest": "k",
+            "scripts_dest_value": "s", "toolset": toolset, **more}
 
 
 def test_phase_docs_check_lists_the_four_missing_files():
@@ -220,10 +227,8 @@ def test_a_copy_equal_to_a_caught_up_gold_is_in_no_list():
 
 
 def test_print_summary_prints_edited_kept():
-    summary = {"scripts_copied": 0, "helpers_copied": 0, "skills_installed": 0, "scripts_dest": "s",
-               "skills_dest": "k", "scripts_dest_value": "s",
-               "toolset": {"add": [], "replace": [], "remove": [], "seed": [], "kept": [KEPT_REL],
-                           "registered": "already", "root": "r", "failed": []}}
+    summary = _install_summary({"add": [], "replace": [], "remove": [], "seed": [], "kept": [KEPT_REL],
+                                "registered": "already", "root": "r", "failed": []})
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         it.print_summary(summary)
@@ -330,6 +335,41 @@ def test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked():
         st = it.global_tooling_status(empty, skills_dest=Path(t) / "skills", scripts_dest=Path(t) / "scripts",
                                       agents_dest=Path(t) / "agents")
         check("with no gold either it still is", "toolset docs" in st["not_checked"], st["not_checked"])
+
+
+def _package_with_only_seeded_gold(t: str) -> Path:
+    """A package with a skill and a script but no toolset doc at all: nothing but the four seeded gold files."""
+    pkg = _package(Path(t))
+    (_gold(pkg, "README.md")).unlink()
+    skill_dir = pkg / "skills" / it.TRAVEL_SKILLS[0]
+    skill_dir.mkdir(parents=True)
+    (skill_dir / "SKILL.md").write_text("skill\n", encoding="utf-8")
+    (pkg / "scripts").mkdir()
+    (pkg / "scripts" / it.TRAVEL_SCRIPTS[0]).write_text("script\n", encoding="utf-8")
+    return pkg
+
+
+def test_mode_status_exits_3_for_a_package_with_only_seeded_gold():
+    with tempfile.TemporaryDirectory() as t:
+        _toolset_in(Path(t))
+        pkg = _package_with_only_seeded_gold(t)
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+        cmd = [sys.executable, str(ROOT / "scripts" / "new-wiki.py"), "--mode", "status", "--bootstrap-source", str(pkg)]
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", env=env)
+        check("exit 3 and the JSON says not-checked", p.returncode == 3 and '"status": "not-checked"' in p.stdout,
+              (p.returncode, p.stdout[:200], p.stderr[-300:]))
+
+
+def test_a_package_with_only_seeded_gold_reads_not_checked_overall():
+    with tempfile.TemporaryDirectory() as t:
+        _toolset_in(Path(t))
+        pkg = _package_with_only_seeded_gold(t)
+        st = it.global_tooling_status(pkg, skills_dest=Path(t) / "skills", scripts_dest=Path(t) / "scripts",
+                                      agents_dest=Path(t) / "agents")
+        check("the toolset itself reads not-checked", st["toolset"]["state"] == "not-checked", st["toolset"]["state"])
+        check("so the global state reads not-checked as well", st["state"] == "not-checked", st["state"])
+        check("and it is neither complete nor current", not st["complete"] and not st["current"],
+              (st["complete"], st["current"]))
 
 
 EDIT = "my own navy\n"
@@ -574,10 +614,8 @@ def test_format_tooling_status_prints_problems_when_current():
 
 
 def _summary_with(**toolset_keys) -> str:
-    summary = {"scripts_copied": 0, "helpers_copied": 0, "skills_installed": 0, "scripts_dest": "s",
-               "skills_dest": "k", "scripts_dest_value": "s",
-               "toolset": {"add": [], "replace": [], "remove": [], "registered": "already", "root": "r", "failed": [],
-                           **toolset_keys}}
+    summary = _install_summary({"add": [], "replace": [], "remove": [], "seed": [], "registered": "already", "root": "r",
+                                "failed": [], **toolset_keys})
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         it.print_summary(summary)
@@ -823,9 +861,12 @@ STUCK_TEMP_CASES = ("stuck-tmp", "bak-stuck-tmp", "shipped-stuck-tmp", "folder-s
 NO_LOCAL_COPY_CASES = ("folder", "folder-stuck-tmp")
 
 
+FLAG_OF = {NW._overwrite_local: "overwrite_local", NW._save_shipped: "save_shipped"}  # the namespace attribute each reads
+
+
 def _overwrite_local_with_a_failing(case: str, run=NW._overwrite_local) -> dict:
     """Run `run` (NW._overwrite_local for --overwrite-local colours.md, or NW._save_shipped for --save-shipped; the
-    namespace attribute it reads is its name without the underscore, so the two cannot be mismatched) in this process with one call
+    FLAG_OF mapping gives the namespace attribute each reads) in this process with one call
     of the atomic write made to fail, and report what came back and what is on disk. case: `bak` (the temp write of
     colours.md.bak fails after writing part of it), `gold` (the temp write of the gold fails after writing part of it),
     `replace` (the os.replace onto colours.md fails), `stuck-bak` (that, and the .bak made for this run cannot be
@@ -873,7 +914,7 @@ def _overwrite_local_with_a_failing(case: str, run=NW._overwrite_local) -> dict:
         shipped = dst.with_name("colours.shipped.md")
         before = dst.read_bytes() if dst.is_file() else None
         args = types.SimpleNamespace(overwrite_local=None, save_shipped=None, dry_run=False)
-        setattr(args, run.__name__.lstrip("_"), "colours.md")
+        setattr(args, FLAG_OF[run], "colours.md")
         err, out = io.StringIO(), io.StringIO()
         patches =[mock.patch.object(_atomic_io, "open", fake_open, create=True), mock.patch.object(os, "replace", fake_replace),
                    mock.patch.object(Path, "unlink", fake_unlink)]
@@ -1198,8 +1239,7 @@ def _install_summary_with_an_edited_file(t: str, **more) -> dict:
     pkg = _package_with_versions(Path(t))
     it.seed_toolset(pkg)
     (root / LOCAL_DIR / "colours.md").write_text(EDIT, encoding="utf-8")
-    return {"scripts_copied": 0, "helpers_copied": 0, "skills_installed": 0, "scripts_dest": "s", "skills_dest": "k",
-            "scripts_dest_value": "s", "toolset": it.seed_toolset(pkg), **more}
+    return _install_summary(it.seed_toolset(pkg), **more)
 
 
 def _check_the_choices_are_printed(who: str, code: int, want: int, out: str, err: str) -> None:
@@ -1256,12 +1296,22 @@ def test_wiki_upgrade_prints_the_choices_for_an_edited_file():
 
 
 class _StdinThatMayNotBeRead:
-    """A stdin that fails the test on any read: the install must never ask a question."""
+    """A stdin that raises on any read and records it in ``reads``: the install must never ask a question, and a read
+    that the code under test catches and swallows still shows there."""
 
-    def _refuse(self, *_args):
-        raise AssertionError("the install read stdin")
+    def __init__(self):
+        self.reads: list[str] = []
 
-    read = readline = readlines = fileno = __iter__ = __next__ = _refuse
+    def _refuse(self, name: str, *_args):
+        self.reads.append(name)
+        raise AssertionError(f"the install read stdin ({name})")
+
+    read = partialmethod(_refuse, "read")
+    readline = partialmethod(_refuse, "readline")
+    readlines = partialmethod(_refuse, "readlines")
+    fileno = partialmethod(_refuse, "fileno")
+    __iter__ = partialmethod(_refuse, "__iter__")
+    __next__ = partialmethod(_refuse, "__next__")
 
 
 def test_the_install_never_reads_stdin():
@@ -1276,10 +1326,13 @@ def test_the_install_never_reads_stdin():
         check("a refresh with stdin closed and an edited file: exit 0, no traceback", p.returncode == 0
               and "Traceback" not in p.stderr, (p.returncode, p.stderr[-300:]))
         check("a refresh with stdin closed: the three choices are printed", _has_block(p.stdout, CHOICES_COLOURS), p.stdout[-900:])
-        with mock.patch.object(sys, "stdin", _StdinThatMayNotBeRead()):
+        stdin = _StdinThatMayNotBeRead()
+        with mock.patch.object(sys, "stdin", stdin):
+            it.seed_toolset(pkg)  # a second refresh, over the edited file
             text = _summary_with(seed=[], kept=[KEPT_REL])
         check("print_summary with a stdin that raises on any read: the choices are printed",
               _has_block(text, CHOICES_COLOURS), text[-900:])
+        check("print_summary made no read of stdin, not even one it caught", stdin.reads == [], stdin.reads)
 
 
 def _save_shipped_via_cli(pkg: Path, *extra: str) -> subprocess.CompletedProcess:
@@ -1413,6 +1466,8 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_fou
          test_text_fingerprint_ignores_the_line_ending, test_an_untouched_copy_follows_a_newer_gold,
          test_a_replaced_older_copy_is_reported_as_replaced_not_seeded,
          test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked,
+         test_a_package_with_only_seeded_gold_reads_not_checked_overall,
+         test_mode_status_exits_3_for_a_package_with_only_seeded_gold,
          test_an_edited_copy_is_kept_when_the_gold_moves,
          test_overwrite_local_replaces_the_edit_with_the_gold_keeping_a_bak,
          test_overwrite_local_refuses_a_name_outside_the_seeded_list,

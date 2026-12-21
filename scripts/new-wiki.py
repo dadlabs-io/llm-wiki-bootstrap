@@ -536,7 +536,7 @@ def phase_status(args):
     status["git_hooks"] = git_hooks_status()
     print(format_tooling_status(status), file=sys.stderr)
     print(f"  git hooks: {status['git_hooks']['state']}", file=sys.stderr)
-    if status["not_checked"]:  # nothing to compare against never reads as installed (task #133)
+    if status["state"] == "not-checked":  # nothing to compare against never reads as installed (task #133)
         print(json.dumps({"status": "not-checked", **status}, indent=2))
         return 3
     print(json.dumps({"status": "ok", **status}, indent=2))
@@ -854,7 +854,8 @@ def _write_failed(flag: str, dst: Path, error: OSError, stray: list, state: str,
     """Name the file and the OS error, say what state the user's file is in (`state_if_left` instead when a failed cleanup
     left a file behind, since `state` may claim the folder is clean), and name every file the cleanup left."""
     left = [p.as_posix() for p in stray if p.exists()]
-    _err(f"{flag}: could not write {dst.as_posix()}: {error}; {state_if_left if left and state_if_left is not None else state}"
+    shown = state_if_left if left and state_if_left is not None else state
+    _err(f"{flag}: could not write {dst.as_posix()}: {error}; {shown}"
          + (f"; left behind, move or delete it yourself: {', '.join(left)}" if left else ""))
 
 
