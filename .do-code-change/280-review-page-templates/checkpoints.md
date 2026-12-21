@@ -177,3 +177,8 @@ twice in one call) and standards-30 (`""` used as the absence sentinel). `query`
 Decision, under Mark's round-4 answer (one more round, then a quick check, then verify): continue manually to
 verify. standards-27 to 30 are deferred as known gaps alongside standards-2, 4, 6, 7, 8, 11, 12 and spec-9; none
 of them changes behaviour.
+
+## After verify 1: the open small items (2026-12-21)
+
+Mark (terminal), shown the 13 open review items (the earlier deferred standards items and standards-27 to 30):
+"lets do one round and address these". So one more fix round covers all 13, then verify is re-run.
