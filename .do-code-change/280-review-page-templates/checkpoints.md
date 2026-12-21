@@ -130,3 +130,15 @@ Entry: **adjust the plan** (→ plan). The amendment:
   record of the starting version); "ask" = an interactive prompt only when stdin is a terminal and not `--check` /
   `--dry-run`, otherwise the three choices are printed with their commands (non-interactive runs and Claude sessions
   never block).
+
+## Red-team of step 7 — 2026-12-20
+
+`plan-red-team-3.md`: 5 kill-assumptions. One choice put to Mark (Discord): keep Decision 3 (the installer never asks;
+it lists the three choices with commands and the session relays them) or prompt in a terminal. Mark (terminal): "it can
+be either the installer or the prompt. installer might be cleaner since its a question, but the agent is usually doing
+the install. so maybe its the agent that relays it" → **Decision 3 kept**: no `input()`/isatty code; per edited file the
+refresh prints the three choices with their commands; a Claude session that ran it asks the user one file at a time and
+runs the chosen command. Plan errors applied by the planner: all 11 fix-3 frozen tests named for unfreeze, the seam
+patches the atomic write (not `shutil.copyfile`); every caller that prints the install summary (phase_tooling, Phase B
+install-if-missing, wiki-upgrade.py → added to Scope) prints the choices; the exit-code and EOF items fall away with the
+prompt.
