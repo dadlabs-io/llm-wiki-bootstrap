@@ -30,7 +30,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 _atomic_io = importlib.import_module("_atomic_io")  # after the sys.path insert, so not an import statement
 it = importlib.import_module("_install_tooling")
-wc = importlib.import_module("_wiki_config")
+_seeded_toolset = importlib.import_module("_seeded_toolset")  # the helper module beside this file
+_toolset_in = _seeded_toolset.toolset_in
 
 results: list[tuple[bool, str]] = []
 
@@ -41,18 +42,6 @@ SEEDED_RELS = sorted(f"{LOCAL_DIR}/{n}" for n in SEEDED)
 
 def check(name: str, ok: bool, detail: object = ""):
     results.append((bool(ok), name + (f"  [{detail}]" if not ok and detail != "" else "")))
-
-
-def _toolset_in(tmp: Path) -> Path:
-    """A registry with no entry for the toolset and the machine config pointing at it; returns the toolset root."""
-    vault = tmp / "vault"
-    (vault / "notebooks").mkdir(parents=True)
-    registry = vault / "linked-notebooks.json"
-    registry.write_text(json.dumps({"notebooks": {"other": {"root": "notebooks/other"}}}), encoding="utf-8")
-    cfg = tmp / "wiki-config.json"
-    cfg.write_text(json.dumps({"registry": registry.as_posix()}), encoding="utf-8")
-    os.environ["WIKI_GLOBAL_CONFIG"] = str(cfg)
-    return wc.toolset_location()[0]
 
 
 def _package(tmp: Path) -> Path:
@@ -286,14 +275,34 @@ def test_an_untouched_copy_follows_a_newer_gold():
         it.seed_toolset(pkg)
         _move_gold(pkg, "review-page.html", "gold review-page.html, second version\n")
         before = it.toolset_status(pkg, root)
-        check("the untouched copy is listed in seed, and the toolset is stale",
-              before["seed"] == [PAGE_REL] and before["state"] == "stale", before)
+        check("the untouched copy is listed in replace, not seed, and the toolset is stale",
+              before["replace"] == [PAGE_REL] and before["seed"] == [] and before["state"] == "stale", before)
         st = it.seed_toolset(pkg)
         check("the refresh replaced it with the new gold",
               (root / PAGE_REL).read_text(encoding="utf-8") == "gold review-page.html, second version\n")
         check("it is not named as kept", st.get("kept") == [], st.get("kept"))
         after = it.toolset_status(pkg, root)
-        check("the status afterwards is current, with nothing to seed", after["state"] == "current" and after["seed"] == [], after)
+        check("the status afterwards is current, with nothing to replace or seed",
+              after["state"] == "current" and after["replace"] == [] and after["seed"] == [], after)
+
+
+def test_a_replaced_older_copy_is_reported_as_replaced_not_seeded():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        it.seed_toolset(pkg)
+        _move_gold(pkg, "review-page.html", "gold review-page.html, second version\n")
+        text = _summary_with(**it.seed_toolset(pkg, dry_run=True))
+        line = next((ln for ln in text.splitlines() if "global toolset:" in ln and "wrote" in ln), "")
+        check("the install summary counts it as changed, not seeded", "1 changed, 0 seeded" in line, line)
+        refreshed = _docs_phase_from(pkg)
+        check("--phase docs says `replaced:` for it and has no `seeded:` line",
+              f"  replaced: {PAGE_REL}" in refreshed.stdout and "seeded:" not in refreshed.stdout,
+              refreshed.stdout[-300:])
+        check("its closing count says 1 replaced, 0 seeded", "1 replaced" in refreshed.stderr and "0 seeded" in refreshed.stderr,
+              refreshed.stderr[-300:])
+        check("the file is the new gold", (root / PAGE_REL).read_text(encoding="utf-8")
+              == "gold review-page.html, second version\n")
 
 
 def test_an_edited_copy_is_kept_when_the_gold_moves():
@@ -307,6 +316,20 @@ def test_an_edited_copy_is_kept_when_the_gold_moves():
         check("the edited copy is as the user left it", (root / PAGE_REL).read_text(encoding="utf-8") == "my own layout\n")
         check("it is listed in kept, and seed is empty", st.get("kept") == [PAGE_REL] and st["seed"] == [], st)
         check("the status afterwards is current", it.toolset_status(pkg, root)["state"] == "current")
+
+
+def test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked():
+    with tempfile.TemporaryDirectory() as t:
+        pkg = _package(Path(t))
+        (_gold(pkg, "README.md")).unlink()  # a package holding nothing but the four seeded gold files
+        st = it.global_tooling_status(pkg, skills_dest=Path(t) / "skills", scripts_dest=Path(t) / "scripts",
+                                      agents_dest=Path(t) / "agents")
+        check("`toolset docs` is not listed as not checked", "toolset docs" not in st["not_checked"], st["not_checked"])
+        empty = Path(t) / "empty"
+        empty.mkdir()
+        st = it.global_tooling_status(empty, skills_dest=Path(t) / "skills", scripts_dest=Path(t) / "scripts",
+                                      agents_dest=Path(t) / "agents")
+        check("with no gold either it still is", "toolset docs" in st["not_checked"], st["not_checked"])
 
 
 EDIT = "my own navy\n"
@@ -800,8 +823,9 @@ STUCK_TEMP_CASES = ("stuck-tmp", "bak-stuck-tmp", "shipped-stuck-tmp", "folder-s
 NO_LOCAL_COPY_CASES = ("folder", "folder-stuck-tmp")
 
 
-def _overwrite_local_with_a_failing(case: str, run=NW._overwrite_local, attr: str = "overwrite_local") -> dict:
-    """Run `run` (--overwrite-local colours.md, or NW._save_shipped with attr `save_shipped`) in this process with one call
+def _overwrite_local_with_a_failing(case: str, run=NW._overwrite_local) -> dict:
+    """Run `run` (NW._overwrite_local for --overwrite-local colours.md, or NW._save_shipped for --save-shipped; the
+    namespace attribute it reads is its name without the underscore, so the two cannot be mismatched) in this process with one call
     of the atomic write made to fail, and report what came back and what is on disk. case: `bak` (the temp write of
     colours.md.bak fails after writing part of it), `gold` (the temp write of the gold fails after writing part of it),
     `replace` (the os.replace onto colours.md fails), `stuck-bak` (that, and the .bak made for this run cannot be
@@ -849,7 +873,7 @@ def _overwrite_local_with_a_failing(case: str, run=NW._overwrite_local, attr: st
         shipped = dst.with_name("colours.shipped.md")
         before = dst.read_bytes() if dst.is_file() else None
         args = types.SimpleNamespace(overwrite_local=None, save_shipped=None, dry_run=False)
-        setattr(args, attr, "colours.md")
+        setattr(args, run.__name__.lstrip("_"), "colours.md")
         err, out = io.StringIO(), io.StringIO()
         patches =[mock.patch.object(_atomic_io, "open", fake_open, create=True), mock.patch.object(os, "replace", fake_replace),
                    mock.patch.object(Path, "unlink", fake_unlink)]
@@ -999,7 +1023,7 @@ def test_a_temp_file_left_by_a_failed_bak_write_is_named():
 
 
 def test_a_temp_file_left_by_a_failed_shipped_write_is_named():
-    r = _overwrite_local_with_a_failing("shipped-stuck-tmp", NW._save_shipped, "save_shipped")
+    r = _overwrite_local_with_a_failing("shipped-stuck-tmp", NW._save_shipped)
     check("the temp write of colours.shipped.md was the failing call", r["hits"][:1] == ["open:colours.shipped.md"], r["hits"])
     check("exit 1, and one temp file of colours.shipped.md is left", r["rc"] == 1 and len(r["tmps"]) == 1
           and Path(r["tmps"][0]).name.startswith("colours.shipped.md.tmp."), (r["rc"], r["tmps"]))
@@ -1060,7 +1084,7 @@ def test_a_failed_temp_write_with_no_local_folder_names_the_file_with_the_os_err
 
 
 def test_a_failed_shipped_temp_write_exits_1():
-    r = _overwrite_local_with_a_failing("shipped-temp", NW._save_shipped, "save_shipped")
+    r = _overwrite_local_with_a_failing("shipped-temp", NW._save_shipped)
     check("the temp write of colours.shipped.md was the failing call", r["hits"] == ["open:colours.shipped.md"], r["hits"])
     check("exit 1, no traceback", r["rc"] == 1, r["rc"])
     check("no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before",
@@ -1068,7 +1092,7 @@ def test_a_failed_shipped_temp_write_exits_1():
 
 
 def test_a_failed_shipped_replace_exits_1():
-    r = _overwrite_local_with_a_failing("shipped-replace", NW._save_shipped, "save_shipped")
+    r = _overwrite_local_with_a_failing("shipped-replace", NW._save_shipped)
     check("the os.replace onto colours.shipped.md was the failing call", r["hits"] == ["replace:colours.shipped.md"], r["hits"])
     check("exit 1, no traceback", r["rc"] == 1, r["rc"])
     check("no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before",
@@ -1077,7 +1101,7 @@ def test_a_failed_shipped_replace_exits_1():
 
 def test_a_failed_shipped_write_message_names_the_file_with_the_os_error():
     for case in ("shipped-temp", "shipped-replace"):
-        r = _overwrite_local_with_a_failing(case, NW._save_shipped, "save_shipped")
+        r = _overwrite_local_with_a_failing(case, NW._save_shipped)
         check(f"{case}: the fault fired", len(r["hits"]) == 1, r["hits"])
         check(f"{case}: one line names colours.shipped.md with the OS error",
               any("colours.shipped.md" in ln and OS_ERROR_TEXT in ln for ln in r["said"].splitlines()), r["said"][-300:])
@@ -1387,6 +1411,8 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_fou
          test_a_copy_equal_to_a_caught_up_gold_is_in_no_list, test_print_summary_prints_edited_kept,
          test_format_tooling_status_prints_edited_kept_when_current, test_phase_docs_prints_edited_kept,
          test_text_fingerprint_ignores_the_line_ending, test_an_untouched_copy_follows_a_newer_gold,
+         test_a_replaced_older_copy_is_reported_as_replaced_not_seeded,
+         test_seeded_gold_alone_keeps_toolset_docs_out_of_not_checked,
          test_an_edited_copy_is_kept_when_the_gold_moves,
          test_overwrite_local_replaces_the_edit_with_the_gold_keeping_a_bak,
          test_overwrite_local_refuses_a_name_outside_the_seeded_list,
@@ -1456,7 +1482,8 @@ def _run(fn):
     """Run one test function; every check it records is named after it, and a crash is a failed check, not the end."""
     first = len(results)
     try:
-        fn()
+        with _seeded_toolset.config_restored():
+            fn()
     except Exception as e:  # a crash is a failed check named after the test, not the end of the file
         check(f"raised {type(e).__name__}: {e}", False)
     results[first:] = [(ok, f"{fn.__name__}: {name}") for ok, name in results[first:]]

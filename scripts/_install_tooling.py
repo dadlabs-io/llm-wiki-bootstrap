@@ -27,6 +27,7 @@ import traceback
 from datetime import datetime
 from functools import partial
 from pathlib import Path
+from typing import TypedDict
 
 # ---------- Global install targets (claude-code) ----------
 CC_GLOBAL_DIR = Path.home() / ".claude"
@@ -188,9 +189,25 @@ def _text_fingerprint(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def _same_text(a: Path, b: Path) -> bool:
+    """The one rule for "equal ignoring line endings": two files with one _text_fingerprint."""
+    return _text_fingerprint(a) == _text_fingerprint(b)
+
+
 def shipped_copy_name(name: str) -> str:
     """The name the shipped copy of an edited seeded file is saved under, beside it: colours.md -> colours.shipped.md."""
     return f"{Path(name).stem}.shipped{Path(name).suffix}"
+
+
+def edited_file_notes(toolset: dict, choices: bool = True) -> list:
+    """The lines a toolset dict ({kept, problems}, either may be missing in an older one) prints about the seeded files:
+    an `edited, kept:` line for each edited file, then (with ``choices``) its three choices, then a `PROBLEM:` line for
+    each problem with the package's list. The one place these are worded, for every output that shows them."""
+    kept, problems = toolset.get("kept") or [], toolset.get("problems") or []
+    lines = [f"  edited, kept: {Path(rel).name}" for rel in kept]
+    if choices:
+        lines += edited_file_choices(kept, problems)
+    return lines + [f"  PROBLEM: {problem}" for problem in problems]
 
 
 def edited_file_choices(kept: list, problems: list) -> list:
@@ -244,7 +261,7 @@ SHIPPED_VERSIONS_REL = Path("seed") / "best-practices-local" / "shipped-versions
 _FINGERPRINT = re.compile(r"[0-9a-f]{64}")
 
 
-def _shipped_versions(pkg: Path) -> tuple:
+def _shipped_versions(pkg: Path) -> tuple[dict[str, list[str]], str | None]:
     """(versions, problem) from seed/best-practices-local/shipped-versions.json: versions is {file name: [fingerprints
     of every version shipped]}, problem is None. A missing, unreadable, invalid or wrong-shape list (not an object of
     file name -> list of 64-hex strings) gives ({}, <what is wrong>): nothing matches, so every differing copy is kept."""
@@ -272,12 +289,30 @@ def undocumented_artifacts(pkg: Path) -> list:
     return out
 
 
-def toolset_status(pkg: Path, root: Path) -> dict:
-    """What a refresh of the toolset at ``root`` would do: files to add, to replace (content differs),
-    and pages that no longer ship (to remove: this pack's skill, agent and top-level pages, and the old framework
-    docs' folder). Beside them, for the seeded files
-    of local/: ``seed`` (to create, or to replace while still an older shipped version), ``kept`` (the user's edited
-    copies, left as they are and only named) and ``problems`` (a broken shipped-versions.json). Read-only."""
+class ToolsetStatus(TypedDict):
+    """What toolset_status returns: every key is always there."""
+    root: str
+    state: str
+    add: list[str]
+    replace: list[str]
+    remove: list[str]
+    seed: list[str]
+    kept: list[str]
+    problems: list[str]
+
+
+class ToolsetRefresh(ToolsetStatus, total=False):
+    """What seed_toolset returns: the status it acted on, plus ``registered`` and, on a real run, ``failed``."""
+    registered: str
+    failed: list[dict]
+
+
+def toolset_status(pkg: Path, root: Path) -> ToolsetStatus:
+    """What a refresh of the toolset at ``root`` would do: files to add, to replace (content differs, or a seeded file
+    that is still an older shipped version), and pages that no longer ship (to remove: this pack's skill, agent and
+    top-level pages, and the old framework docs' folder). Beside them, for the seeded files of local/: ``seed`` (to
+    create), ``kept`` (the user's edited copies, left as they are and only named) and ``problems`` (a broken
+    shipped-versions.json). Read-only."""
     root = Path(root)
     files = {rel: src for rel, src in toolset_files(pkg).items() if src.is_file()}  # what the package has
     add, replace = [], []
@@ -285,7 +320,7 @@ def toolset_status(pkg: Path, root: Path) -> dict:
         dst = root / rel
         if not dst.is_file():
             add.append(rel.as_posix())
-        elif dst.read_bytes().replace(b"\r\n", b"\n") != src.read_bytes().replace(b"\r\n", b"\n"):
+        elif not _same_text(dst, src):
             replace.append(rel.as_posix())  # line endings ignored: git converts them on checkout in either repo
     seed, kept = [], []
     seeded = toolset_seeded_files(pkg)
@@ -294,11 +329,10 @@ def toolset_status(pkg: Path, root: Path) -> dict:
         if not (root / rel).is_file():
             seed.append(rel.as_posix())
             continue
-        mine = _text_fingerprint(root / rel)
-        if mine == _text_fingerprint(src):
+        if _same_text(root / rel, src):
             continue
-        if mine in shipped.get(rel.name, []):
-            seed.append(rel.as_posix())  # an older version we shipped, untouched: the gold replaces it
+        if _text_fingerprint(root / rel) in shipped.get(rel.name, []):
+            replace.append(rel.as_posix())  # an older version we shipped, untouched: the gold replaces it
         else:
             kept.append(rel.as_posix())  # the user's own version: never written, only named
     remove = []
@@ -342,7 +376,7 @@ def _guarded(op, path, failed: list) -> bool:
         return False
 
 
-def seed_toolset(pkg: Path, dry_run: bool = False, config_path=None) -> dict:
+def seed_toolset(pkg: Path, dry_run: bool = False, config_path=None) -> ToolsetRefresh:
     """Create (and register) the global toolset if it is not there yet, then make this pack's files in it
     match the package: add, replace, and remove the pages of skills or agents that no longer ship, and the
     framework docs' old copy (its emptied folder too); create the seeded review-page files of local/ when missing
@@ -357,17 +391,12 @@ def seed_toolset(pkg: Path, dry_run: bool = False, config_path=None) -> dict:
         status["registered"] = ("would add " if dry_run else "added ") + _register_toolset(reg_path, root, dry_run)
     if dry_run:
         return status
-    files = toolset_files(pkg)
+    files = {**toolset_files(pkg), **toolset_seeded_files(pkg)}  # the gold of a seeded file is replaced like any other
     failed: list = []
-    for rel in status["add"] + status["replace"]:
+    for rel in status["add"] + status["replace"] + status["seed"]:
         dst = root / rel
         if _guarded(partial(dst.parent.mkdir, parents=True, exist_ok=True), dst, failed):
             _guarded(partial(shutil.copyfile, files[Path(rel)], dst), dst, failed)
-    seeded = toolset_seeded_files(pkg)
-    for rel in status["seed"]:
-        dst = root / rel
-        if _guarded(partial(dst.parent.mkdir, parents=True, exist_ok=True), dst, failed):
-            _guarded(partial(shutil.copyfile, seeded[Path(rel)], dst), dst, failed)
     for rel in status["remove"]:
         _guarded((root / rel).unlink, root / rel, failed)
     old_docs = root / TOOLSET_OLD_FRAMEWORK_DOCS  # only an emptied folder goes, never a parent
@@ -1341,7 +1370,7 @@ def global_tooling_status(bootstrap_source: Path, skills_dest: Path = None,
     not_checked = [what for what, n in (
         ("skills", sum((skills_src / s / "SKILL.md").is_file() for s in TRAVEL_SKILLS)),
         ("scripts", len(script_names)),
-        ("toolset docs", sum(src.is_file() for src in toolset_files(pkg).values()))) if not n]
+        ("toolset docs", sum(src.is_file() for src in toolset_files(pkg).values()) + len(toolset_seeded_files(pkg)))) if not n]
 
     missing = (bool(missing_skills or missing_scripts or missing_agents) or env in ("missing", "uv-missing")
                or toolset["state"] == "missing" or (runs is not None and runs != "ok"))
@@ -1399,10 +1428,7 @@ def format_tooling_status(status: dict) -> str:
         lines.append(f"  global toolset docs: {ts['state']} at {ts['root']} ({len(ts['add'])} to add, "
                      f"{len(ts['replace'])} to replace, {len(ts['remove'])} to remove, "
                      f"{len(ts.get('seed') or [])} to seed)")
-    for rel in (ts or {}).get("kept") or []:  # the user's edit is named whatever the state
-        lines.append(f"  edited, kept: {Path(rel).name}")
-    for problem in (ts or {}).get("problems") or []:  # a broken package is named whatever the state
-        lines.append(f"  PROBLEM: {problem}")
+    lines += edited_file_notes(ts or {}, choices=False)  # the user's edit and a broken package are named whatever the state
     if status.get("not_checked"):
         lines.append(f"  NOT checked: the package at {status['bootstrap']} has no {', '.join(status['not_checked'])}")
     if status.get("runs") not in (None, "ok"):
@@ -1517,12 +1543,8 @@ def print_summary(summary: dict):
         verb_t = "would write" if dry else "wrote"
         print(f"  global toolset:   {verb_t} {len(ts['add'])} new, {len(ts['replace'])} changed, "
               f"{len(ts.get('seed') or [])} seeded, removed {len(ts['remove'])}; registry: {ts['registered']}  → {ts['root']}")
-        for rel in ts.get("kept") or []:
-            print(f"  edited, kept: {Path(rel).name}")
-        for line in edited_file_choices(ts.get("kept") or [], ts.get("problems") or []):
+        for line in edited_file_notes(ts):
             print(line)
-        for problem in ts.get("problems") or []:
-            print(f"  PROBLEM: {problem}")
         if ts.get("failed"):
             print(f"  global toolset:   INCOMPLETE, {len(ts['failed'])} file operation(s) failed:")
             for entry in ts["failed"]:

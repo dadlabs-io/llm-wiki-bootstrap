@@ -98,6 +98,8 @@ nothing (step 7; Decision 3 kept, Mark 2026-12-20): overwrite it with the gold (
 - scripts/_install_tooling.py
 - scripts/new-wiki.py
 - scripts/wiki-upgrade.py
+- scripts/_wiki_config.py (one comment only: the `TOOLSET_LOCAL_DIR` comment; added 2026-12-21 for the open
+  small items Mark asked to fix)
 - seed/best-practices-local/**
 - seed/how-to/_FRAMEWORK_MANAGED.md
 - seed/global-toolset-README.md

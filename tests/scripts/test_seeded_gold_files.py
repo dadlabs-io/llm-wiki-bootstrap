@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import importlib
 import json
-import os
 import re
 import shutil
 import sys
@@ -27,7 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 ec = importlib.import_module("_entry_checks")  # after the sys.path insert, so not an import statement
 it = importlib.import_module("_install_tooling")
-wc = importlib.import_module("_wiki_config")
+_seeded_toolset = importlib.import_module("_seeded_toolset")  # the helper module beside this file
 
 results: list[tuple[bool, str]] = []
 
@@ -224,14 +223,7 @@ def test_a_gold_change_without_its_fingerprint_prints_the_one_to_add():
 
 def test_a_fresh_toolset_is_seeded_cleanly_from_the_shipped_gold():
     with tempfile.TemporaryDirectory() as t:
-        vault = Path(t) / "vault"
-        (vault / "notebooks").mkdir(parents=True)
-        registry = vault / "linked-notebooks.json"
-        registry.write_text(json.dumps({"notebooks": {"other": {"root": "notebooks/other"}}}), encoding="utf-8")
-        cfg = Path(t) / "wiki-config.json"
-        cfg.write_text(json.dumps({"registry": registry.as_posix()}), encoding="utf-8")
-        os.environ["WIKI_GLOBAL_CONFIG"] = str(cfg)
-        root = wc.toolset_location()[0]
+        root = _seeded_toolset.toolset_in(Path(t))
         before = it.toolset_status(ROOT, root)
         st = it.seed_toolset(ROOT)
         local = root / "wiki" / "best-practices" / "local"
@@ -259,7 +251,8 @@ def _run(fn):
     """Run one test function; every check it records is named after it, and a crash is a failed check, not the end."""
     first = len(results)
     try:
-        fn()
+        with _seeded_toolset.config_restored():
+            fn()
     except Exception as e:  # a crash is a failed check named after the test, not the end of the file
         check(f"raised {type(e).__name__}: {e}", False)
     results[first:] = [(ok, f"{fn.__name__}: {name}") for ok, name in results[first:]]

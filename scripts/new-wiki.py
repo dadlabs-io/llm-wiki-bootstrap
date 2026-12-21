@@ -46,7 +46,7 @@ from _install_tooling import (  # noqa: E402
     InstallIncomplete, report_incomplete, uninstall_tooling,
     build_tooling_env, find_uv,
     seed_toolset, toolset_status, toolset_seeded_files, undocumented_artifacts, load_install_skill_fn,
-    edited_file_choices, overwrite_seeded_file, save_shipped_copy, shipped_copy_name,
+    SEEDED_FILE_NAMES, edited_file_notes, overwrite_seeded_file, save_shipped_copy, shipped_copy_name,
     git_hooks_status, install_git_hooks, remove_git_hooks,
 )
 from _wiki_config import toolset_location  # noqa: E402
@@ -788,6 +788,10 @@ def _overwrite_local(args, bootstrap) -> int:
         _err(f"--overwrite-local: {bak.as_posix()} already exists; move it aside first, so an earlier saved copy is never lost")
         return 2
     had_copy = dst.is_file()
+    if had_copy:
+        state = state_if_left = "your copy is as it was"
+    else:
+        state, state_if_left = "nothing was written", f"{name} was not replaced"
     if args.dry_run:
         print((f"  would save {dst.as_posix()} as {bak.name} and write the gold {name}" if had_copy
                else f"  would write the gold {name} to {dst.as_posix()}"))
@@ -796,8 +800,7 @@ def _overwrite_local(args, bootstrap) -> int:
         overwrite_seeded_file(gold, dst)
     except OSError as e:
         _write_failed("--overwrite-local", dst, e, [bak] + _temp_files(dst, bak),
-                      "your copy is as it was" if had_copy else "nothing was written",
-                      state_if_left="your copy is as it was" if had_copy else f"{name} was not replaced")
+                      state, state_if_left=state_if_left)
         return 1
     _ok(f"--overwrite-local: wrote the gold {name}" + (f"; your copy is saved as {bak.as_posix()}" if had_copy else ""))
     return 0
@@ -834,11 +837,12 @@ def _save_shipped(args, bootstrap) -> int:
 
 def _seeded_target(flag: str, name: str, bootstrap):
     """(gold source, destination in the toolset) of the seeded file called ``name``, or None after naming the refusal."""
-    seeded = {rel.name: src for rel, src in toolset_seeded_files(bootstrap).items()}
+    seeded = {rel.name: (src, rel) for rel, src in toolset_seeded_files(bootstrap).items()}
     if name not in seeded:
         _err(f"{flag} takes the name of one seeded file ({', '.join(seeded)}), not a path; got {name!r}")
         return None
-    return seeded[name], toolset_location()[0] / "wiki" / "best-practices" / "local" / name
+    src, rel = seeded[name]
+    return src, toolset_location()[0] / rel
 
 
 def _temp_files(*targets: Path) -> list:
@@ -846,21 +850,12 @@ def _temp_files(*targets: Path) -> list:
     return [p for t in targets for p in sorted(t.parent.glob(t.name + ".tmp.*"))]
 
 
-def _write_failed(flag: str, dst: Path, error: OSError, stray: list, state: str, state_if_left: str = "") -> None:
+def _write_failed(flag: str, dst: Path, error: OSError, stray: list, state: str, state_if_left: str | None = None) -> None:
     """Name the file and the OS error, say what state the user's file is in (`state_if_left` instead when a failed cleanup
     left a file behind, since `state` may claim the folder is clean), and name every file the cleanup left."""
     left = [p.as_posix() for p in stray if p.exists()]
-    _err(f"{flag}: could not write {dst.as_posix()}: {error}; {(state_if_left or state) if left else state}"
+    _err(f"{flag}: could not write {dst.as_posix()}: {error}; {state_if_left if left and state_if_left is not None else state}"
          + (f"; left behind, move or delete it yourself: {', '.join(left)}" if left else ""))
-
-
-def _print_kept(status: dict) -> None:
-    """Print an `edited, kept:` line for each edited seeded file, then the choices for them (none while the list has a
-    problem)."""
-    for rel in status["kept"]:
-        print(f"  edited, kept: {Path(rel).name}")
-    for line in edited_file_choices(status["kept"], status["problems"]):
-        print(line)
 
 
 def phase_docs(args):
@@ -894,9 +889,8 @@ def phase_docs(args):
         for key in ("add", "replace", "remove", "seed"):
             for rel in status[key]:
                 print(f"  {key.upper():<8} {rel}")
-        _print_kept(status)
-        for problem in status["problems"]:
-            print(f"  PROBLEM: {problem}")
+        for line in edited_file_notes(status):
+            print(line)
         if not registered:
             print(f"  not registered: a refresh would create and register {root.as_posix()}")
         if status["state"] == "current" and registered and not status["problems"]:
@@ -914,9 +908,8 @@ def phase_docs(args):
     for key, label in (("add", "added"), ("replace", "replaced"), ("remove", "removed"), ("seed", "seeded")):
         for rel in status[key]:
             print(f"  {verb}{label}: {rel}")
-    _print_kept(status)
-    for problem in status["problems"]:
-        print(f"  PROBLEM: {problem}")
+    for line in edited_file_notes(status):
+        print(line)
     failed = status.get("failed") or []
     for entry in failed:
         print(f"FAILED {entry['path']}: {entry['reason']}")
@@ -1599,12 +1592,12 @@ def main():
                              "shipped-versions.json list has a problem.")
     parser.add_argument("--overwrite-local", metavar="NAME", default=None,
                         help="With --phase docs only: take the gold copy of one seeded file of the toolset's local/ "
-                             "folder (colours.md, review-page.html, ingest-review.md, overnight-review.md) over your "
+                             f"folder ({', '.join(SEEDED_FILE_NAMES)}) over your "
                              "edited one, saving yours as NAME.bak first. Touches no other file. The install prints "
                              "this command, and --save-shipped, under each edited file it kept.")
     parser.add_argument("--save-shipped", metavar="NAME", default=None,
-                        help="With --phase docs only: write the shipped copy of one seeded file (colours.md, "
-                             "review-page.html, ingest-review.md, overnight-review.md) beside your edited one, as "
+                        help="With --phase docs only: write the shipped copy of one seeded file "
+                             f"({', '.join(SEEDED_FILE_NAMES)}) beside your edited one, as "
                              "<stem>.shipped<ext> (colours.shipped.md). Your file and every other file stay as they are.")
     args = parser.parse_args()
 
