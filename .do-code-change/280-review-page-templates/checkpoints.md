@@ -142,3 +142,9 @@ runs the chosen command. Plan errors applied by the planner: all 11 fix-3 frozen
 patches the atomic write (not `shutil.copyfile`); every caller that prints the install summary (phase_tooling, Phase B
 install-if-missing, wiki-upgrade.py → added to Scope) prints the choices; the exit-code and EOF items fall away with the
 prompt.
+
+## Plan confirmation, step 7 — 2026-12-20
+
+Mark (terminal): "Yes can update the tests" — the 11 fix-3 frozen tests may be re-pointed (8) or replaced (3, the
+put-back ones), per plan step 7. He asked whether overwrite still saves the copy and writes the shipped one: yes; only
+the write mechanism changes (temp file + one swap), which is why the put-back fallback goes.
