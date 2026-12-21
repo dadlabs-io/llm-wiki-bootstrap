@@ -158,3 +158,12 @@ phase_docs), 22-24 (test-helper tidy-ups, nits), 25 (CHANGELOG Code: list lacks 
 form `<stem>.shipped<ext>` vs `<name>.shipped.<ext>`). `review-ledger.py query`: halt, round 4 past the cap of 3 →
 Retry-ceiling exhaustion checkpoint, put to Mark: continue with one small round (spec-17 + test, 21, 25, 26; 22-24
 deferred) then a confirming check, adjust the plan, or abandon.
+
+## Retry-ceiling checkpoint after review round 4 — answer (2026-12-20)
+
+Mark (terminal): "yes change the locked tests". Read as: continue manually, one more fix round, and the frozen
+tests may change. That permission only matters for the three test-helper items, so this round takes all of them:
+spec-17 (no local copy plus a leftover temp still says "nothing was written"; TDD, new test), standards-21 (the
+duplicated choices loop in `phase_docs`), standards-22/23/24 (test fault-injection helpers: one shared helper, pass
+the callable rather than a flag string, rename the CLI helper `_save_shipped_via_cli`), standards-25 (CHANGELOG
+`Code:` list) and standards-26 (one `<stem>.shipped<ext>` form everywhere). Then a confirming check, then verify.
