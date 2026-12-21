@@ -1039,111 +1039,6 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_replace_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "d513281d7206e608119f802babea731d6a0efa4f7369196dc44482280f1cf172",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_replace_exits_1: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_replace_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_replace_message_names_the_file_with_the_os_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "c5733c12ac96aa451ba63e25c5c34c1f4b1b60fae5ce63f9ba40f6fd090c78bc",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_message_names_the_file_with_the_os_error",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_replace_message_names_the_file_with_the_os_error: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpqu5z44u1/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "4e152c92f9340e31e85249770aae6d29ec2c4526d02ebdb29ef7c91d8fe4b399",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes",
-      "exit": 1,
-      "tail": "FAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: the replace failed, then the removal of the .bak failed  [[]]\nFAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: exit 1  [0]\nPASS test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: one line names the path of the .bak\nFAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: colours.md.bak holds the user's edit, and colours.md is as it was  [(b'my own navy\\r\\n', b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n1/4 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_temp_file_that_cannot_be_removed_is_named",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "c345aa7adc58a38a9f042610f6b80d96273907a0ed97e8ee274067f74b72c846",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_temp_file_that_cannot_be_removed_is_named",
-      "exit": 1,
-      "tail": "FAIL test_a_temp_file_that_cannot_be_removed_is_named: the replace failed, then the removal of the temp file failed  [[]]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: exit 1  [0]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: one temp file is left, and one line names its path  [([], '[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmptpmz0kzf/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\\n')]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: the user's file is byte-equal to before, and no .bak is left  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n', b'my own navy\\r\\n')]\n0/4 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_shipped_temp_write_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "37c0ca502ea0d96f7e7c86741985d142800e53cd404b60eba51624ebd2aa00b3",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_temp_write_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_shipped_temp_write_exits_1: the temp write of colours.shipped.md was the failing call  [[]]\nFAIL test_a_failed_shipped_temp_write_exits_1: exit 1, no traceback  [raised NotImplementedError: ]\nPASS test_a_failed_shipped_temp_write_exits_1: no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before\n1/3 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_shipped_replace_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "d81e88234ac4ca262dcf31af204674f705ecaec9441e2bb761e5c052026c1e97",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_replace_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_shipped_replace_exits_1: the os.replace onto colours.shipped.md was the failing call  [[]]\nFAIL test_a_failed_shipped_replace_exits_1: exit 1, no traceback  [raised NotImplementedError: ]\nPASS test_a_failed_shipped_replace_exits_1: no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before\n1/3 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_shipped_write_message_names_the_file_with_the_os_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "c9a2914919187b289ee1298be7dfc8f3bd497967e5c57916529a33873099bed1",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_write_message_names_the_file_with_the_os_error",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-temp: the fault fired  [[]]\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-temp: one line names colours.shipped.md with the OS error\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-replace: the fault fired  [[]]\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-replace: one line names colours.shipped.md with the OS error\n0/4 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_shipped_copy_name_puts_shipped_before_the_extension",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -1219,81 +1114,6 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_save_shipped_writes_the_gold_beside_the_edit",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "394cb47ba9a7ca5fbb8463a18f68b3dc6178cb51226c193e1ea7e5ca020e03ee",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_writes_the_gold_beside_the_edit",
-      "exit": 1,
-      "tail": "FAIL test_save_shipped_writes_the_gold_beside_the_edit: exit 0  [(2, '', 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nFAIL test_save_shipped_writes_the_gold_beside_the_edit: the gold is beside the user's file as colours.shipped.md, and no other file changed or appeared  [['vault/notebooks/global-toolset/wiki/best-practices/local/colours.shipped.md']]\n0/2 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_save_shipped_keeps_the_extension_of_an_html_file",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "6125bbc0f9850885beabba65bf9dd5a94b58197b90b449093f1159df718cdc90",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_keeps_the_extension_of_an_html_file",
-      "exit": 1,
-      "tail": "FAIL test_save_shipped_keeps_the_extension_of_an_html_file: exit 0 and review-page.shipped.html holds the gold  [(2, 'ent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped review-page.html\\n')]\n0/1 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_save_shipped_refuses_when_the_shipped_copy_exists",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "3d0c39400fb3ff5ed81e36a8291df645ce3f78267197896a16471bdfb2ed7bc3",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_refuses_when_the_shipped_copy_exists",
-      "exit": 1,
-      "tail": "FAIL test_save_shipped_refuses_when_the_shipped_copy_exists: exit 2 naming colours.shipped.md and saying to move it aside  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_refuses_when_the_shipped_copy_exists: nothing was written or renamed, so the earlier copy is kept\n1/2 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_save_shipped_refuses_when_there_is_no_local_copy",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "ab9f29c9ac4099a0bfb176368d30ad9ba9174292eda17b4f6359a78186cf8599",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_refuses_when_there_is_no_local_copy",
-      "exit": 1,
-      "tail": "FAIL test_save_shipped_refuses_when_there_is_no_local_copy: exit 2 naming colours.md, from a refusal of its own  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_refuses_when_there_is_no_local_copy: nothing was written\n1/2 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_save_shipped_refuses_a_name_outside_the_seeded_list",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "c37da87b1a69773363f2c3ea21d688fde390eb8e77d7a93df15f4c17ebd1a22a",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_refuses_a_name_outside_the_seeded_list",
-      "exit": 1,
-      "tail": "FAIL test_save_shipped_refuses_a_name_outside_the_seeded_list: 'README.md': exit 2 naming the four valid names  [(2, 'ive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped README.md\\n')]\nFAIL test_save_shipped_refuses_a_name_outside_the_seeded_list: '../x': exit 2 naming the four valid names  [(2, '[--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped ../x\\n')]\nFAIL test_save_shipped_refuses_a_name_outside_the_seeded_list: '': exit 2 naming the four valid names  [(2, '    [--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped \\n')]\nPASS test_save_shipped_refuses_a_name_outside_the_seeded_list: nothing was written\n1/4 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_save_shipped_with_overwrite_local_is_refused",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -1304,21 +1124,6 @@
       "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_with_overwrite_local_is_refused",
       "exit": 1,
       "tail": "FAIL test_save_shipped_with_overwrite_local_is_refused: exit 2 from a refusal naming both options  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_with_overwrite_local_is_refused: nothing was written or renamed\n1/2 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_save_shipped_with_check_is_refused",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "e0640ccb3b226612491e03028dc6afe6b5b84ccbdd7a221c0d1d7b66fe3b8f1c",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_with_check_is_refused",
-      "exit": 1,
-      "tail": "FAIL test_save_shipped_with_check_is_refused: exit 2 from a refusal of its own, not from an unknown option  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_with_check_is_refused: nothing was written\n1/2 passed",
       "date": "2026-12-21"
     }
   },
@@ -1336,186 +1141,6 @@
       "tail": "FAIL test_save_shipped_outside_phase_docs_is_refused: --mode status: exit 2 from a refusal of its own, not from an unknown option  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nFAIL test_save_shipped_outside_phase_docs_is_refused: no phase or mode: exit 2 from a refusal of its own, not from an unknown option  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_outside_phase_docs_is_refused: nothing was written\n1/3 passed",
       "date": "2026-12-21"
     }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_save_shipped_dry_run_changes_nothing",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "ee358202ec3dbe3c2bab52895dec1beba47a2e71cd2281a6acf46f2b89281e1a",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_dry_run_changes_nothing",
-      "exit": 1,
-      "tail": "FAIL test_save_shipped_dry_run_changes_nothing: exit 0 and a line saying it would write colours.shipped.md  [(2, '')]\nPASS test_save_shipped_dry_run_changes_nothing: nothing was written\n1/2 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_replace_leaves_no_bak_or_temp_file",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "620bcd7b49210f39ff61a1224531d19026a1efd4b48f9b48534c1b399f2f8e38",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_leaves_no_bak_or_temp_file",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_replace_leaves_no_bak_or_temp_file: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_leaves_no_bak_or_temp_file: the .bak made for this run is removed, and no temp file is left  [(b'my own navy\\r\\n', [])]\n0/2 passed",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_bak_copy_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "8c18daf997eb6032f74ba57275d91ac57614bab3a20bf0f15a51f621fc7e8721",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_bak_copy_exits_1: the temp write of colours.md.bak was the failing call  [[]]\nFAIL test_a_failed_bak_copy_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_bak_copy_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "67b75da7b16832504bd8a61696cdb701fb68d41fdedabb83685b666705362c5c"
-      },
-      {
-        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
-        "date": "2026-12-21",
-        "step": 7,
-        "hash": "8c18daf997eb6032f74ba57275d91ac57614bab3a20bf0f15a51f621fc7e8721"
-      }
-    ],
-    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "c19b966029e0d0116c6a12613549a67f02d8d1f2197ddd9ff9cde053990e8f57",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_bak_copy_message_names_the_file_with_the_os_error: the temp write of colours.md.bak was the failing call  [[]]\nFAIL test_a_failed_bak_copy_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp023m8i44/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "d35811954074203c3f84d0bfa10320e2800602162281fd1ffa0c41bc2d3f583f"
-      },
-      {
-        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
-        "date": "2026-12-21",
-        "step": 7,
-        "hash": "c19b966029e0d0116c6a12613549a67f02d8d1f2197ddd9ff9cde053990e8f57"
-      }
-    ],
-    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "05df9ad9a7d0d073ab81e27c9e36d2fe33623908530096efe1b24f69ec753d20",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: the temp write of colours.md.bak was the failing call  [[]]\nFAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: no .bak and no temp file is left  [(b'my own navy\\r\\n', [])]\nFAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: the user's file is as it was  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "79d2510ec0b134cdadfe76a29ad95493942cb53e5bc58f13eeb287b6102aa880"
-      },
-      {
-        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
-        "date": "2026-12-21",
-        "step": 7,
-        "hash": "05df9ad9a7d0d073ab81e27c9e36d2fe33623908530096efe1b24f69ec753d20"
-      }
-    ],
-    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_gold_write_exits_1",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "3deb58d060a327d68504c6185c2b1b9d29a332db33833185b2df1c3e22bc034d",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_exits_1",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_gold_write_exits_1: the temp write of the gold was the failing call  [[]]\nFAIL test_a_failed_gold_write_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_gold_write_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "edc5fa49b501e980e01e43204db4d6bf0c93a67d3418c9c34a3bfab3764d40fd"
-      },
-      {
-        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
-        "date": "2026-12-21",
-        "step": 7,
-        "hash": "3deb58d060a327d68504c6185c2b1b9d29a332db33833185b2df1c3e22bc034d"
-      }
-    ],
-    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_gold_write_message_names_the_file_with_the_os_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "a586d066bff70fa8848e4762f74724d375827e7541a07ae6363afc4a063ab0f5",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "red": {
-      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_message_names_the_file_with_the_os_error",
-      "exit": 1,
-      "tail": "FAIL test_a_failed_gold_write_message_names_the_file_with_the_os_error: the temp write of the gold was the failing call  [[]]\nFAIL test_a_failed_gold_write_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpt_gns5a0/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
-        "date": "2026-12-20",
-        "step": "fix-3",
-        "hash": "1999f0553580d0e20a1a016542024b3386a79090380e6ef07ca01794b268d0b6"
-      },
-      {
-        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
-        "date": "2026-12-21",
-        "step": 7,
-        "hash": "a586d066bff70fa8848e4762f74724d375827e7541a07ae6363afc4a063ab0f5"
-      }
-    ],
-    "unfrozen_reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)"
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
@@ -1647,72 +1272,6 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_gold_write_leaves_the_users_file_untouched_with_no_bak",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "70dbaed6282d411b6717cfb2cf60b0625d2381fb44bc33512a2bbc4e9ba3f734",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "green_reason": {
-      "reason": "renamed only, assertions unchanged; its red witness is on the old name; bite shown by the step-7 mutation pass",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: renamed from test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak, which claimed a put-back that no longer exists; Mark agreed 2026-12-20 that the 11 tests may change",
-        "date": "2026-12-21",
-        "step": 7,
-        "hash": "70dbaed6282d411b6717cfb2cf60b0625d2381fb44bc33512a2bbc4e9ba3f734"
-      }
-    ],
-    "unfrozen_reason": "name review round 1: renamed from test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak, which claimed a put-back that no longer exists; Mark agreed 2026-12-20 that the 11 tests may change"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_temp_write_with_no_local_folder_exits_1_leaving_no_colours_or_temp_file",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "e8dd3f188a37d7d7e557429ffa594e99dbde9c9b6b34694e9c7e8d1175f246f6",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "green_reason": {
-      "reason": "renamed only, assertions unchanged; red witness on the old name; bite shown by the step-7 mutation pass",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: renamed from test_a_failed_local_folder_exits_1, which claimed a failed local folder the test only sets up; Mark agreed 2026-12-20 that the 11 tests may change",
-        "date": "2026-12-21",
-        "step": 7,
-        "hash": "e8dd3f188a37d7d7e557429ffa594e99dbde9c9b6b34694e9c7e8d1175f246f6"
-      }
-    ],
-    "unfrozen_reason": "name review round 1: renamed from test_a_failed_local_folder_exits_1, which claimed a failed local folder the test only sets up; Mark agreed 2026-12-20 that the 11 tests may change"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_temp_write_with_no_local_folder_names_the_file_with_the_os_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "536f5621bde6f4b39702f0ced9647d885c772f669c304f2a96621841d1a32be7",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "green_reason": {
-      "reason": "renamed only, assertions unchanged; red witness on the old name; bite shown by the step-7 mutation pass",
-      "date": "2026-12-21"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: renamed from test_a_failed_local_folder_message_names_the_file_with_the_os_error, same stale folder claim; Mark agreed 2026-12-20 that the 11 tests may change",
-        "date": "2026-12-21",
-        "step": 7,
-        "hash": "536f5621bde6f4b39702f0ced9647d885c772f669c304f2a96621841d1a32be7"
-      }
-    ],
-    "unfrozen_reason": "name review round 1: renamed from test_a_failed_local_folder_message_names_the_file_with_the_os_error, same stale folder claim; Mark agreed 2026-12-20 that the 11 tests may change"
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_print_summary_prints_the_choices_under_the_edited_files",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -1761,19 +1320,6 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_bak_that_cannot_be_removed_still_reports_the_write_error",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "5809cf989c472d395d7a53d892ffa1cd9156ae85ccad00996eb440b267fa4637",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "green_reason": {
-      "reason": "step-7 hand mutation pass: survived mutant 17 (bak removal catches only FileNotFoundError) at 276/276, killed with this test (292/293)",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_a_failed_write_with_no_local_copy_leaves_an_existing_bak_alone",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -1787,58 +1333,6 @@
   },
   {
     "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_temp_file_left_by_a_failed_bak_write_is_named",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "a7b930737e5ce68cf28e7fa98a4518a352c06bfce4dae9d5add9885bfec47191",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "green_reason": {
-      "reason": "step-7 hand mutation pass: survived mutant 26 (overwrite checks dst's temp files only), killed with this test",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_temp_file_left_by_a_failed_shipped_write_is_named",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "14424b5f7fb47e2bf77f7674e4638bfaeb09151e7242b5fdda81e257ff9b1790",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "green_reason": {
-      "reason": "step-7 hand mutation pass: survived mutants 29 and 30 (shipped glob on dst, or none), killed with this test",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_replace_names_nothing_left_behind",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "296862d7acb353221b67e722866cf566cac19e537394a5f67c3ade31285bd9e5",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "green_reason": {
-      "reason": "step-7 hand mutation pass: survived mutant 31 (leftover not filtered by exists), killed with this test",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
-    "test_name": "test_a_failed_write_says_the_users_copy_is_as_it_was_only_when_there_is_one",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "65aeb4ca3745cf6b2ea135ecf7bd60d5ad01d058d8e04a5ef7890a54478dc28e",
-    "frozen_at_step": 7,
-    "frozen_at": "2026-12-21",
-    "green_reason": {
-      "reason": "step-7 hand mutation pass: survived mutant 35 (state text swapped), killed with this test",
-      "date": "2026-12-21"
-    }
-  },
-  {
-    "file": "tests/scripts/test_seeded_local_files.py",
     "test_name": "test_both_flags_with_empty_names_are_refused_as_a_pair",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -1847,6 +1341,755 @@
     "frozen_at": "2026-12-21",
     "green_reason": {
       "reason": "step-7 hand mutation pass: survived mutant 44 (both-flags check truthy not is-not-None), killed with this test",
+      "date": "2026-12-21"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_replace_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9e554b2341f9b946252958c8a24f40e663af4053204cf0a5a56f93f63d337a66",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_replace_exits_1: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_replace_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "9e554b2341f9b946252958c8a24f40e663af4053204cf0a5a56f93f63d337a66"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_replace_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9b62bd7afb13a60a1ede867db02fdb53f50e8a684b9e543a246fbcd8d744cc4f",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_replace_message_names_the_file_with_the_os_error: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpqu5z44u1/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "9b62bd7afb13a60a1ede867db02fdb53f50e8a684b9e543a246fbcd8d744cc4f"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bb60aaf5f609d017420657a0ffd5d9c0c0011a862bc3d066f2dd783374f01bd6",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes",
+      "exit": 1,
+      "tail": "FAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: the replace failed, then the removal of the .bak failed  [[]]\nFAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: exit 1  [0]\nPASS test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: one line names the path of the .bak\nFAIL test_a_bak_that_cannot_be_removed_is_named_holding_the_users_bytes: colours.md.bak holds the user's edit, and colours.md is as it was  [(b'my own navy\\r\\n', b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n1/4 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "bb60aaf5f609d017420657a0ffd5d9c0c0011a862bc3d066f2dd783374f01bd6"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_temp_file_that_cannot_be_removed_is_named",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bd03973d73d43120a955f23c4ac31193c5c8de185c273efa56ba4e01491bbb36",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_temp_file_that_cannot_be_removed_is_named",
+      "exit": 1,
+      "tail": "FAIL test_a_temp_file_that_cannot_be_removed_is_named: the replace failed, then the removal of the temp file failed  [[]]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: exit 1  [0]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: one temp file is left, and one line names its path  [([], '[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmptpmz0kzf/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\\n')]\nFAIL test_a_temp_file_that_cannot_be_removed_is_named: the user's file is byte-equal to before, and no .bak is left  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n', b'my own navy\\r\\n')]\n0/4 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "bd03973d73d43120a955f23c4ac31193c5c8de185c273efa56ba4e01491bbb36"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_shipped_temp_write_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b6251a243762e481dfc9f6b9f9475958203d88e082f8b4fa9ec2d36c90f208e4",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_temp_write_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_shipped_temp_write_exits_1: the temp write of colours.shipped.md was the failing call  [[]]\nFAIL test_a_failed_shipped_temp_write_exits_1: exit 1, no traceback  [raised NotImplementedError: ]\nPASS test_a_failed_shipped_temp_write_exits_1: no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before\n1/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "b6251a243762e481dfc9f6b9f9475958203d88e082f8b4fa9ec2d36c90f208e4"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_shipped_replace_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1623127c1d3febe90e8bfa903de1e48ddafc26c9bf01ce8becb3f15c1513102f",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_replace_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_shipped_replace_exits_1: the os.replace onto colours.shipped.md was the failing call  [[]]\nFAIL test_a_failed_shipped_replace_exits_1: exit 1, no traceback  [raised NotImplementedError: ]\nPASS test_a_failed_shipped_replace_exits_1: no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before\n1/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "1623127c1d3febe90e8bfa903de1e48ddafc26c9bf01ce8becb3f15c1513102f"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_shipped_write_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "436dce1bcaad08e0a104ee9522c8f3eb080bc98312b30171a16634b01cc2f018",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_shipped_write_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-temp: the fault fired  [[]]\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-temp: one line names colours.shipped.md with the OS error\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-replace: the fault fired  [[]]\nFAIL test_a_failed_shipped_write_message_names_the_file_with_the_os_error: shipped-replace: one line names colours.shipped.md with the OS error\n0/4 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "436dce1bcaad08e0a104ee9522c8f3eb080bc98312b30171a16634b01cc2f018"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_writes_the_gold_beside_the_edit",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2e467f18e50cf82ed8b2c6c1d69e2db7b5d8200d25081d44599d285232855f8a",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_writes_the_gold_beside_the_edit",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_writes_the_gold_beside_the_edit: exit 0  [(2, '', 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nFAIL test_save_shipped_writes_the_gold_beside_the_edit: the gold is beside the user's file as colours.shipped.md, and no other file changed or appeared  [['vault/notebooks/global-toolset/wiki/best-practices/local/colours.shipped.md']]\n0/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "2e467f18e50cf82ed8b2c6c1d69e2db7b5d8200d25081d44599d285232855f8a"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_keeps_the_extension_of_an_html_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a078cc86d2329163af2ce785589a0c469add32cbbc1fb744a9b7dc02782eff74",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_keeps_the_extension_of_an_html_file",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_keeps_the_extension_of_an_html_file: exit 0 and review-page.shipped.html holds the gold  [(2, 'ent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped review-page.html\\n')]\n0/1 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "a078cc86d2329163af2ce785589a0c469add32cbbc1fb744a9b7dc02782eff74"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_refuses_when_the_shipped_copy_exists",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9867f262a24d2299db1bf85c8d3a634295c11db7497d20209bcef300019f9825",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_refuses_when_the_shipped_copy_exists",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_refuses_when_the_shipped_copy_exists: exit 2 naming colours.shipped.md and saying to move it aside  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_refuses_when_the_shipped_copy_exists: nothing was written or renamed, so the earlier copy is kept\n1/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "9867f262a24d2299db1bf85c8d3a634295c11db7497d20209bcef300019f9825"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_refuses_when_there_is_no_local_copy",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e47350ef220bd1a4f2d1ddc40a9fd0623172f14bd0248dc7808f38a32265c53e",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_refuses_when_there_is_no_local_copy",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_refuses_when_there_is_no_local_copy: exit 2 naming colours.md, from a refusal of its own  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_refuses_when_there_is_no_local_copy: nothing was written\n1/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "e47350ef220bd1a4f2d1ddc40a9fd0623172f14bd0248dc7808f38a32265c53e"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_refuses_a_name_outside_the_seeded_list",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e4aaeefadaa7beb03386f0b38b267d4f57a87754a34730707cdf320533656a70",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_refuses_a_name_outside_the_seeded_list",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_refuses_a_name_outside_the_seeded_list: 'README.md': exit 2 naming the four valid names  [(2, 'ive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped README.md\\n')]\nFAIL test_save_shipped_refuses_a_name_outside_the_seeded_list: '../x': exit 2 naming the four valid names  [(2, '[--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped ../x\\n')]\nFAIL test_save_shipped_refuses_a_name_outside_the_seeded_list: '': exit 2 naming the four valid names  [(2, '    [--drive-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped \\n')]\nPASS test_save_shipped_refuses_a_name_outside_the_seeded_list: nothing was written\n1/4 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "e4aaeefadaa7beb03386f0b38b267d4f57a87754a34730707cdf320533656a70"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_with_check_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fe1d89182005c2e90a55a37d0f281cf134e840c0275f75f30a4deba3526b5450",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_with_check_is_refused",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_with_check_is_refused: exit 2 from a refusal of its own, not from an unknown option  [(2, 've-parent-folder DRIVE_PARENT_FOLDER]\\n                   [--drive-subfolder DRIVE_SUBFOLDER] [--git-hooks {yes,no}]\\n                   [--force] [--no-agentmemory] [--dry-run] [--check]\\n                   [--overwrite-local NAME]\\nnew-wiki.py: error: unrecognized arguments: --save-shipped colours.md\\n')]\nPASS test_save_shipped_with_check_is_refused: nothing was written\n1/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "fe1d89182005c2e90a55a37d0f281cf134e840c0275f75f30a4deba3526b5450"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_save_shipped_dry_run_changes_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7cf294e2ae6dacede44112ca4bc513499a47a3a4c24e846f068990422c0eafb0",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_save_shipped_dry_run_changes_nothing",
+      "exit": 1,
+      "tail": "FAIL test_save_shipped_dry_run_changes_nothing: exit 0 and a line saying it would write colours.shipped.md  [(2, '')]\nPASS test_save_shipped_dry_run_changes_nothing: nothing was written\n1/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "7cf294e2ae6dacede44112ca4bc513499a47a3a4c24e846f068990422c0eafb0"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_replace_leaves_no_bak_or_temp_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e3f213a3d75b6d7caf1e5d77096df3f6781a446c0a7696de25296620ef3fef2a",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_replace_leaves_no_bak_or_temp_file",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_replace_leaves_no_bak_or_temp_file: the os.replace onto colours.md was the failing call  [[]]\nFAIL test_a_failed_replace_leaves_no_bak_or_temp_file: the .bak made for this run is removed, and no temp file is left  [(b'my own navy\\r\\n', [])]\n0/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "e3f213a3d75b6d7caf1e5d77096df3f6781a446c0a7696de25296620ef3fef2a"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_bak_copy_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "345de22e457776bf13143a1b60b13f3077bc822634473ece02bf679a4044687f",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_bak_copy_exits_1: the temp write of colours.md.bak was the failing call  [[]]\nFAIL test_a_failed_bak_copy_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_bak_copy_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "67b75da7b16832504bd8a61696cdb701fb68d41fdedabb83685b666705362c5c"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "8c18daf997eb6032f74ba57275d91ac57614bab3a20bf0f15a51f621fc7e8721"
+      },
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "345de22e457776bf13143a1b60b13f3077bc822634473ece02bf679a4044687f"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "19b5a3822b9ea6d2cfa0a185f8488d7590e69fa35b0f603d4b83143b11c7c2e0",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_bak_copy_message_names_the_file_with_the_os_error: the temp write of colours.md.bak was the failing call  [[]]\nFAIL test_a_failed_bak_copy_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp023m8i44/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "d35811954074203c3f84d0bfa10320e2800602162281fd1ffa0c41bc2d3f583f"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "c19b966029e0d0116c6a12613549a67f02d8d1f2197ddd9ff9cde053990e8f57"
+      },
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "19b5a3822b9ea6d2cfa0a185f8488d7590e69fa35b0f603d4b83143b11c7c2e0"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "257368a2350ec16ee4da54d6b738db500087c3fcbc027461b88ea07786bf540e",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: the temp write of colours.md.bak was the failing call  [[]]\nFAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: no .bak and no temp file is left  [(b'my own navy\\r\\n', [])]\nFAIL test_a_failed_bak_copy_leaves_no_bak_with_the_users_file_intact: the user's file is as it was  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "79d2510ec0b134cdadfe76a29ad95493942cb53e5bc58f13eeb287b6102aa880"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "05df9ad9a7d0d073ab81e27c9e36d2fe33623908530096efe1b24f69ec753d20"
+      },
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "257368a2350ec16ee4da54d6b738db500087c3fcbc027461b88ea07786bf540e"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_gold_write_exits_1",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d38ca8304d5cc2c367ac6b3bca4124cbf3ca78b345fc256156a230651b3882af",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_exits_1",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_gold_write_exits_1: the temp write of the gold was the failing call  [[]]\nFAIL test_a_failed_gold_write_exits_1: exit 1, no traceback  [0]\nFAIL test_a_failed_gold_write_exits_1: the user's file is byte-equal to before  [(b'my own navy\\r\\n', b'gold colours.md\\r\\n')]\n0/3 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "edc5fa49b501e980e01e43204db4d6bf0c93a67d3418c9c34a3bfab3764d40fd"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "3deb58d060a327d68504c6185c2b1b9d29a332db33833185b2df1c3e22bc034d"
+      },
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "d38ca8304d5cc2c367ac6b3bca4124cbf3ca78b345fc256156a230651b3882af"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_gold_write_message_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5dff297108345a3fcdb4f23fb33aff763dabad676995afbd8a81ee84b9c1d28f",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_failed_gold_write_message_names_the_file_with_the_os_error",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_gold_write_message_names_the_file_with_the_os_error: the temp write of the gold was the failing call  [[]]\nFAIL test_a_failed_gold_write_message_names_the_file_with_the_os_error: one line names colours.md with the OS error  [[new-wiki] \u2713 --overwrite-local: wrote the gold colours.md; your copy is saved as C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpt_gns5a0/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.bak\n]\n0/2 passed",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "same round, before any production code was kept: the test helper gained a dst_path key and the put-back message test now demands the colours.md path (assertion strengthened, none loosened; the .bak path alone had let a mutant that dropped the file name survive)",
+        "date": "2026-12-20",
+        "step": "fix-3",
+        "hash": "1999f0553580d0e20a1a016542024b3386a79090380e6ef07ca01794b268d0b6"
+      },
+      {
+        "reason": "plan step 7, re-pointed from the copy-then-put-back code to the atomic write path (temp file + one os.replace): that code is deleted, the claim stays; Mark's yes of 2026-12-20 (checkpoints.md, Plan confirmation step 7)",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "a586d066bff70fa8848e4762f74724d375827e7541a07ae6363afc4a063ab0f5"
+      },
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "5dff297108345a3fcdb4f23fb33aff763dabad676995afbd8a81ee84b9c1d28f"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_gold_write_leaves_the_users_file_untouched_with_no_bak",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "178711ea87fdd9d8d5e3ad1f13b9f301787be76f23cfb296c8595af05f010499",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "renamed only, assertions unchanged; its red witness is on the old name; bite shown by the step-7 mutation pass",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: renamed from test_a_failed_gold_write_puts_the_users_copy_back_leaving_no_bak, which claimed a put-back that no longer exists; Mark agreed 2026-12-20 that the 11 tests may change",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "70dbaed6282d411b6717cfb2cf60b0625d2381fb44bc33512a2bbc4e9ba3f734"
+      },
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "178711ea87fdd9d8d5e3ad1f13b9f301787be76f23cfb296c8595af05f010499"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_temp_write_with_no_local_folder_exits_1_leaving_no_colours_or_temp_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d1e0e2a124b09cd08c01699fb5d542d3f1640db1daf932a7b66e526e5b215189",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "renamed only, assertions unchanged; red witness on the old name; bite shown by the step-7 mutation pass",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: renamed from test_a_failed_local_folder_exits_1, which claimed a failed local folder the test only sets up; Mark agreed 2026-12-20 that the 11 tests may change",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "e8dd3f188a37d7d7e557429ffa594e99dbde9c9b6b34694e9c7e8d1175f246f6"
+      },
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "d1e0e2a124b09cd08c01699fb5d542d3f1640db1daf932a7b66e526e5b215189"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_temp_write_with_no_local_folder_names_the_file_with_the_os_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "68b4baba6a103a9e9bec3ea2b42794a48c35701c40bf264e12399aa10c5529e2",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "renamed only, assertions unchanged; red witness on the old name; bite shown by the step-7 mutation pass",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: renamed from test_a_failed_local_folder_message_names_the_file_with_the_os_error, same stale folder claim; Mark agreed 2026-12-20 that the 11 tests may change",
+        "date": "2026-12-21",
+        "step": 7,
+        "hash": "536f5621bde6f4b39702f0ced9647d885c772f669c304f2a96621841d1a32be7"
+      },
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "68b4baba6a103a9e9bec3ea2b42794a48c35701c40bf264e12399aa10c5529e2"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_bak_that_cannot_be_removed_still_reports_the_write_error",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cc3eebca3e65a6661f85a59f1ba9db24932e531363ba4296350b13a6ea73f735",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutant 17 (bak removal catches only FileNotFoundError) at 276/276, killed with this test (292/293)",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "cc3eebca3e65a6661f85a59f1ba9db24932e531363ba4296350b13a6ea73f735"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_temp_file_left_by_a_failed_bak_write_is_named",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "aae75a75dddd26aa346dc7df7f3f2854a2d4241f44205819a441df614650f5bc",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutant 26 (overwrite checks dst's temp files only), killed with this test",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "aae75a75dddd26aa346dc7df7f3f2854a2d4241f44205819a441df614650f5bc"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_temp_file_left_by_a_failed_shipped_write_is_named",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8ffc3a728f5536381e10a737924832b734fb914d3f463189b6f5127d3c2d7b4c",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutants 29 and 30 (shipped glob on dst, or none), killed with this test",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "8ffc3a728f5536381e10a737924832b734fb914d3f463189b6f5127d3c2d7b4c"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_replace_names_nothing_left_behind",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cd8805783679ff8100cd8348b1581bc2189bcdb4729c66453fdcd5d23b9d8c4a",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutant 31 (leftover not filtered by exists), killed with this test",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "cd8805783679ff8100cd8348b1581bc2189bcdb4729c66453fdcd5d23b9d8c4a"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_failed_write_says_the_users_copy_is_as_it_was_only_when_there_is_one",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "560f480df00b24dd7b6f28ebebca78f4ec293ecea12b34b6eb01e71ddaff573c",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "green_reason": {
+      "reason": "step-7 hand mutation pass: survived mutant 35 (state text swapped), killed with this test",
+      "date": "2026-12-21"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)",
+        "date": "2026-12-21",
+        "step": "fix-4",
+        "hash": "560f480df00b24dd7b6f28ebebca78f4ec293ecea12b34b6eb01e71ddaff573c"
+      }
+    ],
+    "unfrozen_reason": "fix round 4 (standards-22/23/24, Mark: 'yes change the locked tests'): the two fault-injection helpers merged into one, which now takes the callable and the attribute name instead of a flag string; the CLI helper renamed _save_shipped_via_cli; assertions unchanged (two temp-left tests also assert the fault fired through hits)"
+  },
+  {
+    "file": "tests/scripts/test_seeded_local_files.py",
+    "test_name": "test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7b5bd57b6efa3889a500a771197a9ee91fff48527a234b8a7a8b8fc76b38f7f7",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-21",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_local_files.py test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written",
+      "exit": 1,
+      "tail": "PASS test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written: the temp write of the gold was the failing call\nPASS test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written: exit 1\nPASS test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written: one temp file is left, and no colours.md exists\nFAIL test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written: the message does not say nothing was written  [ks/global-toolset/wiki/best-practices/local/colours.md: [Errno 13] the file is held open; nothing was written; left behind, move or delete it yourself: C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmporux_s0s/vault/notebooks/global-toolset/wiki/best-practices/local/colours.md.tmp.57348.83590bf3\n]\nPASS test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written: one line names the path of the leftover temp file\n4/5 passed",
       "date": "2026-12-21"
     }
   }

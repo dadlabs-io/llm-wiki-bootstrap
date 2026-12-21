@@ -786,23 +786,31 @@ def _new_wiki_module():
     return mod
 
 
+NW = _new_wiki_module()
+
+
 # The write goes through _atomic_io.atomic_write_bytes: a temp file `<target>.tmp.<pid>.<hex>` beside the target, then one
 # os.replace. Each case makes one call of that path fail, by the name of the file it writes.
-TEMP_WRITE_FAILS = {"bak": "colours.md.bak", "gold": "colours.md", "folder": "colours.md", "shipped-temp": "colours.shipped.md"}
+TEMP_WRITE_FAILS = {"bak": "colours.md.bak", "gold": "colours.md", "folder": "colours.md", "shipped-temp": "colours.shipped.md",
+                    "bak-stuck-tmp": "colours.md.bak", "shipped-stuck-tmp": "colours.shipped.md",
+                    "folder-stuck-tmp": "colours.md"}
 REPLACE_FAILS = {"replace": "colours.md", "stuck-bak": "colours.md", "stuck-tmp": "colours.md",
                  "shipped-replace": "colours.shipped.md"}
+STUCK_TEMP_CASES = ("stuck-tmp", "bak-stuck-tmp", "shipped-stuck-tmp", "folder-stuck-tmp")
+NO_LOCAL_COPY_CASES = ("folder", "folder-stuck-tmp")
 
 
-def _overwrite_local_with_a_failing(case: str, flag: str = "overwrite_local") -> dict:
-    """Run --overwrite-local colours.md (or, with flag `save_shipped`, --save-shipped colours.md) in this process with one
-    call of the atomic write made to fail, and report what came back and what is on disk. case: `bak` (the temp write of
+def _overwrite_local_with_a_failing(case: str, run=NW._overwrite_local, attr: str = "overwrite_local") -> dict:
+    """Run `run` (--overwrite-local colours.md, or NW._save_shipped with attr `save_shipped`) in this process with one call
+    of the atomic write made to fail, and report what came back and what is on disk. case: `bak` (the temp write of
     colours.md.bak fails after writing part of it), `gold` (the temp write of the gold fails after writing part of it),
     `replace` (the os.replace onto colours.md fails), `stuck-bak` (that, and the .bak made for this run cannot be
     removed), `stuck-tmp` (a replace failure, and the helper's own removal of its temp file fails), `folder` (the
-    toolset has no local/ folder and the temp write of the gold fails), `shipped-temp` / `shipped-replace` (the same two
-    failures for colours.shipped.md). `hits` lists the failing calls that really ran, so a pass cannot come from the
-    fault never firing."""
-    nw = _new_wiki_module()
+    toolset has no local copy of colours.md and the temp write of the gold fails), `shipped-temp` / `shipped-replace` (the
+    same two failures for colours.shipped.md), and `bak-stuck-tmp`, `shipped-stuck-tmp`, `folder-stuck-tmp` (the temp
+    write of the .bak, the shipped copy or the gold with no local copy fails after part of it is written, and every
+    removal of a temp file is refused, so the temp file stays beside its target). `hits` lists the failing calls that
+    really ran, so a pass cannot come from the fault never firing."""
     real_open, real_replace, real_unlink = open, os.replace, Path.unlink
     hits: list[str] = []
 
@@ -825,13 +833,13 @@ def _overwrite_local_with_a_failing(case: str, flag: str = "overwrite_local") ->
         return real_replace(src, dst)
 
     def fake_unlink(self, *a, **k):
-        if (case == "stuck-bak" and self.name.endswith(".bak")) or (case == "stuck-tmp" and ".tmp." in self.name):
+        if (case == "stuck-bak" and self.name.endswith(".bak")) or (case in STUCK_TEMP_CASES and ".tmp." in self.name):
             hits.append("unlink:" + (self.name if self.name.endswith(".bak") else self.name.split(".tmp.")[0] + ".tmp"))
             raise PermissionError(13, "cannot be removed")
         return real_unlink(self, *a, **k)
 
     with tempfile.TemporaryDirectory() as t:
-        if case == "folder":
+        if case in NO_LOCAL_COPY_CASES:
             root = _toolset_in(Path(t))
             pkg = _package_with_versions(Path(t))
         else:
@@ -841,10 +849,9 @@ def _overwrite_local_with_a_failing(case: str, flag: str = "overwrite_local") ->
         shipped = dst.with_name("colours.shipped.md")
         before = dst.read_bytes() if dst.is_file() else None
         args = types.SimpleNamespace(overwrite_local=None, save_shipped=None, dry_run=False)
-        setattr(args, flag, "colours.md")
-        run = nw._overwrite_local if flag == "overwrite_local" else nw._save_shipped
+        setattr(args, attr, "colours.md")
         err, out = io.StringIO(), io.StringIO()
-        patches = [mock.patch.object(_atomic_io, "open", fake_open, create=True), mock.patch.object(os, "replace", fake_replace),
+        patches =[mock.patch.object(_atomic_io, "open", fake_open, create=True), mock.patch.object(os, "replace", fake_replace),
                    mock.patch.object(Path, "unlink", fake_unlink)]
         with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out), contextlib.ExitStack() as stack:
             for p in patches:
@@ -982,41 +989,9 @@ def test_a_failed_write_with_no_local_copy_leaves_an_existing_bak_alone():
         check("no colours.md was created", not dst.exists())
 
 
-def _a_temp_write_fails_and_its_temp_file_stays(flag: str, failing_name: str) -> dict:
-    """Run --overwrite-local / --save-shipped colours.md in this process with the temp write of `failing_name` failing after
-    part of it is written, and every removal of a temp file refused, so the temp file stays beside its target."""
-    nw = _new_wiki_module()
-    real_open, real_unlink = open, Path.unlink
-
-    def fake_open(path, mode="r", *a, **k):
-        name = Path(path).name
-        if "w" in mode and ".tmp." in name and name.split(".tmp.")[0] == failing_name:
-            with real_open(path, mode) as f:
-                f.write(b"part")
-            raise PermissionError(13, OS_ERROR_TEXT)
-        return real_open(path, mode, *a, **k)
-
-    def fake_unlink(self, *a, **k):
-        if ".tmp." in self.name:
-            raise PermissionError(13, "cannot be removed")
-        return real_unlink(self, *a, **k)
-
-    with tempfile.TemporaryDirectory() as t:
-        root, pkg = _stale_toolset_with_an_edit(t)
-        local = root / LOCAL_DIR
-        args = types.SimpleNamespace(overwrite_local=None, save_shipped=None, dry_run=False)
-        setattr(args, flag, "colours.md")
-        run = nw._overwrite_local if flag == "overwrite_local" else nw._save_shipped
-        err, out = io.StringIO(), io.StringIO()
-        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out), \
-                mock.patch.object(_atomic_io, "open", fake_open, create=True), mock.patch.object(Path, "unlink", fake_unlink):
-            rc = run(args, pkg)
-        return {"rc": rc, "said": err.getvalue() + out.getvalue(),
-                "tmps": sorted(p.as_posix() for p in local.glob("*.tmp.*"))}
-
-
 def test_a_temp_file_left_by_a_failed_bak_write_is_named():
-    r = _a_temp_write_fails_and_its_temp_file_stays("overwrite_local", "colours.md.bak")
+    r = _overwrite_local_with_a_failing("bak-stuck-tmp")
+    check("the temp write of colours.md.bak was the failing call", r["hits"][:1] == ["open:colours.md.bak"], r["hits"])
     check("exit 1, and one temp file of colours.md.bak is left", r["rc"] == 1 and len(r["tmps"]) == 1
           and Path(r["tmps"][0]).name.startswith("colours.md.bak.tmp."), (r["rc"], r["tmps"]))
     check("one line names the path of that temp file", any(r["tmps"] and r["tmps"][0] in ln for ln in r["said"].splitlines()),
@@ -1024,11 +999,22 @@ def test_a_temp_file_left_by_a_failed_bak_write_is_named():
 
 
 def test_a_temp_file_left_by_a_failed_shipped_write_is_named():
-    r = _a_temp_write_fails_and_its_temp_file_stays("save_shipped", "colours.shipped.md")
+    r = _overwrite_local_with_a_failing("shipped-stuck-tmp", NW._save_shipped, "save_shipped")
+    check("the temp write of colours.shipped.md was the failing call", r["hits"][:1] == ["open:colours.shipped.md"], r["hits"])
     check("exit 1, and one temp file of colours.shipped.md is left", r["rc"] == 1 and len(r["tmps"]) == 1
           and Path(r["tmps"][0]).name.startswith("colours.shipped.md.tmp."), (r["rc"], r["tmps"]))
     check("one line names the path of that temp file", any(r["tmps"] and r["tmps"][0] in ln for ln in r["said"].splitlines()),
           r["said"][-300:])
+
+
+def test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written():
+    r = _overwrite_local_with_a_failing("folder-stuck-tmp")
+    check("the temp write of the gold was the failing call", r["hits"][:1] == ["open:colours.md"], r["hits"])
+    check("exit 1", r["rc"] == 1, r["rc"])
+    check("one temp file is left, and no colours.md exists", len(r["tmps"]) == 1 and r["dst"] is None, (r["tmps"], r["dst"]))
+    check("the message does not say nothing was written", "nothing was written" not in r["said"], r["said"][-300:])
+    check("one line names the path of the leftover temp file", any(r["tmps"] and r["tmps"][0] in ln
+          for ln in r["said"].splitlines()), r["said"][-300:])
 
 
 def test_a_failed_replace_names_nothing_left_behind():
@@ -1074,7 +1060,7 @@ def test_a_failed_temp_write_with_no_local_folder_names_the_file_with_the_os_err
 
 
 def test_a_failed_shipped_temp_write_exits_1():
-    r = _overwrite_local_with_a_failing("shipped-temp", "save_shipped")
+    r = _overwrite_local_with_a_failing("shipped-temp", NW._save_shipped, "save_shipped")
     check("the temp write of colours.shipped.md was the failing call", r["hits"] == ["open:colours.shipped.md"], r["hits"])
     check("exit 1, no traceback", r["rc"] == 1, r["rc"])
     check("no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before",
@@ -1082,7 +1068,7 @@ def test_a_failed_shipped_temp_write_exits_1():
 
 
 def test_a_failed_shipped_replace_exits_1():
-    r = _overwrite_local_with_a_failing("shipped-replace", "save_shipped")
+    r = _overwrite_local_with_a_failing("shipped-replace", NW._save_shipped, "save_shipped")
     check("the os.replace onto colours.shipped.md was the failing call", r["hits"] == ["replace:colours.shipped.md"], r["hits"])
     check("exit 1, no traceback", r["rc"] == 1, r["rc"])
     check("no colours.shipped.md and no temp file is left, and the user's file is byte-equal to before",
@@ -1091,7 +1077,7 @@ def test_a_failed_shipped_replace_exits_1():
 
 def test_a_failed_shipped_write_message_names_the_file_with_the_os_error():
     for case in ("shipped-temp", "shipped-replace"):
-        r = _overwrite_local_with_a_failing(case, "save_shipped")
+        r = _overwrite_local_with_a_failing(case, NW._save_shipped, "save_shipped")
         check(f"{case}: the fault fired", len(r["hits"]) == 1, r["hits"])
         check(f"{case}: one line names colours.shipped.md with the OS error",
               any("colours.shipped.md" in ln and OS_ERROR_TEXT in ln for ln in r["said"].splitlines()), r["said"][-300:])
@@ -1182,7 +1168,7 @@ def test_phase_docs_prints_no_choices_when_the_list_has_a_problem():
             check(f"{label}: the exit code is the one a broken list already gave ({code})", p.returncode == code, p.returncode)
 
 
-def _save_shipped(pkg: Path, *extra: str) -> subprocess.CompletedProcess:
+def _save_shipped_via_cli(pkg: Path, *extra: str) -> subprocess.CompletedProcess:
     return _docs_phase_from(pkg, "--save-shipped", *extra)
 
 
@@ -1190,7 +1176,7 @@ def test_save_shipped_writes_the_gold_beside_the_edit():
     with tempfile.TemporaryDirectory() as t:
         root, pkg = _stale_toolset_with_an_edit(t)
         before = _snapshot(Path(t))
-        p = _save_shipped(pkg, "colours.md")
+        p = _save_shipped_via_cli(pkg, "colours.md")
         want = dict(before)
         want[root.relative_to(Path(t)).as_posix() + "/" + LOCAL_DIR + "/colours.shipped.md"] = _gold(pkg, "colours.md").read_bytes()
         check("exit 0", p.returncode == 0, (p.returncode, p.stdout[-300:], p.stderr[-300:]))
@@ -1201,7 +1187,7 @@ def test_save_shipped_writes_the_gold_beside_the_edit():
 def test_save_shipped_keeps_the_extension_of_an_html_file():
     with tempfile.TemporaryDirectory() as t:
         root, pkg = _stale_toolset_with_an_edit(t)
-        p = _save_shipped(pkg, "review-page.html")
+        p = _save_shipped_via_cli(pkg, "review-page.html")
         beside = root / LOCAL_DIR / "review-page.shipped.html"
         check("exit 0 and review-page.shipped.html holds the gold", p.returncode == 0 and beside.is_file()
               and beside.read_bytes() == _gold(pkg, "review-page.html").read_bytes(), (p.returncode, p.stderr[-300:]))
@@ -1212,7 +1198,7 @@ def test_save_shipped_refuses_when_the_shipped_copy_exists():
         root, pkg = _stale_toolset_with_an_edit(t)
         (root / LOCAL_DIR / "colours.shipped.md").write_text("my merge of an earlier shipped copy\n", encoding="utf-8")
         before = _snapshot(Path(t))
-        p = _save_shipped(pkg, "colours.md")
+        p = _save_shipped_via_cli(pkg, "colours.md")
         said = p.stdout + p.stderr
         check("exit 2 naming colours.shipped.md and saying to move it aside",
               p.returncode == 2 and "colours.shipped.md" in said and "move it aside" in said, (p.returncode, said[-300:]))
@@ -1224,7 +1210,7 @@ def test_save_shipped_refuses_when_there_is_no_local_copy():
         root, pkg = _stale_toolset_with_an_edit(t)
         (root / LOCAL_DIR / "colours.md").unlink()
         before = _snapshot(Path(t))
-        p = _save_shipped(pkg, "colours.md")
+        p = _save_shipped_via_cli(pkg, "colours.md")
         said = p.stdout + p.stderr
         check("exit 2 naming colours.md, from a refusal of its own", p.returncode == 2 and "colours.md" in said
               and "--save-shipped" in said and "unrecognized" not in said, (p.returncode, said[-300:]))
@@ -1236,7 +1222,7 @@ def test_save_shipped_refuses_a_name_outside_the_seeded_list():
         _root, pkg = _stale_toolset_with_an_edit(t)
         before = _snapshot(Path(t))
         for name in ("README.md", "../x", ""):
-            p = _save_shipped(pkg, name)
+            p = _save_shipped_via_cli(pkg, name)
             said = p.stdout + p.stderr
             check(f"{name!r}: exit 2 naming the four valid names",
                   p.returncode == 2 and all(n in said for n in SEEDED), (p.returncode, said[-300:]))
@@ -1258,7 +1244,7 @@ def test_save_shipped_with_check_is_refused():
     with tempfile.TemporaryDirectory() as t:
         _root, pkg = _stale_toolset_with_an_edit(t)
         before = _snapshot(Path(t))
-        p = _save_shipped(pkg, "colours.md", "--check")
+        p = _save_shipped_via_cli(pkg, "colours.md", "--check")
         said = p.stdout + p.stderr
         check("exit 2 from a refusal of its own, not from an unknown option",
               p.returncode == 2 and "--save-shipped" in said and "unrecognized" not in said, (p.returncode, said[-300:]))
@@ -1297,7 +1283,7 @@ def test_save_shipped_dry_run_changes_nothing():
     with tempfile.TemporaryDirectory() as t:
         _root, pkg = _stale_toolset_with_an_edit(t)
         before = _snapshot(Path(t))
-        p = _save_shipped(pkg, "colours.md", "--dry-run")
+        p = _save_shipped_via_cli(pkg, "colours.md", "--dry-run")
         check("exit 0 and a line saying it would write colours.shipped.md",
               p.returncode == 0 and "would" in p.stdout and "colours.shipped.md" in p.stdout, (p.returncode, p.stdout[-300:]))
         check("nothing was written", _snapshot(Path(t)) == before)
@@ -1349,6 +1335,7 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_fou
          test_a_bak_that_cannot_be_removed_still_reports_the_write_error,
          test_a_failed_write_with_no_local_copy_leaves_an_existing_bak_alone,
          test_a_temp_file_left_by_a_failed_bak_write_is_named, test_a_temp_file_left_by_a_failed_shipped_write_is_named,
+         test_a_stuck_temp_file_with_no_local_copy_is_named_not_claimed_as_nothing_written,
          test_a_failed_replace_names_nothing_left_behind,
          test_a_failed_write_says_the_users_copy_is_as_it_was_only_when_there_is_one,
          test_both_flags_with_empty_names_are_refused_as_a_pair,

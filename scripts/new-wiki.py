@@ -795,8 +795,9 @@ def _overwrite_local(args, bootstrap) -> int:
     try:
         overwrite_seeded_file(gold, dst)
     except OSError as e:
-        _write_failed("--overwrite-local", dst, e, [bak] + _temp_files(dst, bak), "your copy is as it was" if had_copy
-                      else "nothing was written")
+        _write_failed("--overwrite-local", dst, e, [bak] + _temp_files(dst, bak),
+                      "your copy is as it was" if had_copy else "nothing was written",
+                      state_if_left="your copy is as it was" if had_copy else f"{name} was not replaced")
         return 1
     _ok(f"--overwrite-local: wrote the gold {name}" + (f"; your copy is saved as {bak.as_posix()}" if had_copy else ""))
     return 0
@@ -845,11 +846,21 @@ def _temp_files(*targets: Path) -> list:
     return [p for t in targets for p in sorted(t.parent.glob(t.name + ".tmp.*"))]
 
 
-def _write_failed(flag: str, dst: Path, error: OSError, stray: list, state: str) -> None:
-    """Name the file and the OS error, say what state the user's file is in, and name every file a failed cleanup left."""
+def _write_failed(flag: str, dst: Path, error: OSError, stray: list, state: str, state_if_left: str = "") -> None:
+    """Name the file and the OS error, say what state the user's file is in (`state_if_left` instead when a failed cleanup
+    left a file behind, since `state` may claim the folder is clean), and name every file the cleanup left."""
     left = [p.as_posix() for p in stray if p.exists()]
-    _err(f"{flag}: could not write {dst.as_posix()}: {error}; {state}"
+    _err(f"{flag}: could not write {dst.as_posix()}: {error}; {(state_if_left or state) if left else state}"
          + (f"; left behind, move or delete it yourself: {', '.join(left)}" if left else ""))
+
+
+def _print_kept(status: dict) -> None:
+    """Print an `edited, kept:` line for each edited seeded file, then the choices for them (none while the list has a
+    problem)."""
+    for rel in status["kept"]:
+        print(f"  edited, kept: {Path(rel).name}")
+    for line in edited_file_choices(status["kept"], status["problems"]):
+        print(line)
 
 
 def phase_docs(args):
@@ -883,10 +894,7 @@ def phase_docs(args):
         for key in ("add", "replace", "remove", "seed"):
             for rel in status[key]:
                 print(f"  {key.upper():<8} {rel}")
-        for rel in status["kept"]:
-            print(f"  edited, kept: {Path(rel).name}")
-        for line in edited_file_choices(status["kept"], status["problems"]):
-            print(line)
+        _print_kept(status)
         for problem in status["problems"]:
             print(f"  PROBLEM: {problem}")
         if not registered:
@@ -906,13 +914,10 @@ def phase_docs(args):
     for key, label in (("add", "added"), ("replace", "replaced"), ("remove", "removed"), ("seed", "seeded")):
         for rel in status[key]:
             print(f"  {verb}{label}: {rel}")
-    for rel in status["kept"]:
-        print(f"  edited, kept: {Path(rel).name}")
-    for line in edited_file_choices(status["kept"], status["problems"]):
-        print(line)
+    _print_kept(status)
     for problem in status["problems"]:
         print(f"  PROBLEM: {problem}")
-    failed =status.get("failed") or []
+    failed = status.get("failed") or []
     for entry in failed:
         print(f"FAILED {entry['path']}: {entry['reason']}")
     summary = (f"global toolset docs at {status['root']}: {len(status['add'])} {verb}added, "
@@ -1600,7 +1605,7 @@ def main():
     parser.add_argument("--save-shipped", metavar="NAME", default=None,
                         help="With --phase docs only: write the shipped copy of one seeded file (colours.md, "
                              "review-page.html, ingest-review.md, overnight-review.md) beside your edited one, as "
-                             "<name>.shipped.<ext> (colours.shipped.md). Your file and every other file stay as they are.")
+                             "<stem>.shipped<ext> (colours.shipped.md). Your file and every other file stay as they are.")
     args = parser.parse_args()
 
     if args.overwrite_local is not None and args.save_shipped is not None:
