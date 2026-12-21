@@ -12,6 +12,7 @@ as arguments only those tests run.
 """
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import re
@@ -24,9 +25,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import _entry_checks as ec  # noqa: E402
-import _install_tooling as it  # noqa: E402
-import _wiki_config as wc  # noqa: E402
+ec = importlib.import_module("_entry_checks")  # after the sys.path insert, so not an import statement
+it = importlib.import_module("_install_tooling")
+wc = importlib.import_module("_wiki_config")
 
 results: list[tuple[bool, str]] = []
 

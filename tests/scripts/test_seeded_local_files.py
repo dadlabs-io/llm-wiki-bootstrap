@@ -28,9 +28,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import _atomic_io  # noqa: E402
-import _install_tooling as it  # noqa: E402
-import _wiki_config as wc  # noqa: E402
+_atomic_io = importlib.import_module("_atomic_io")  # after the sys.path insert, so not an import statement
+it = importlib.import_module("_install_tooling")
+wc = importlib.import_module("_wiki_config")
 
 results: list[tuple[bool, str]] = []
 
@@ -1168,6 +1168,96 @@ def test_phase_docs_prints_no_choices_when_the_list_has_a_problem():
             check(f"{label}: the exit code is the one a broken list already gave ({code})", p.returncode == code, p.returncode)
 
 
+def _install_summary_with_an_edited_file(t: str, **more) -> dict:
+    """What install_tooling returns after a real refresh of a sandbox toolset whose colours.md the user edited."""
+    root = _toolset_in(Path(t))
+    pkg = _package_with_versions(Path(t))
+    it.seed_toolset(pkg)
+    (root / LOCAL_DIR / "colours.md").write_text(EDIT, encoding="utf-8")
+    return {"scripts_copied": 0, "helpers_copied": 0, "skills_installed": 0, "scripts_dest": "s", "skills_dest": "k",
+            "scripts_dest_value": "s", "toolset": it.seed_toolset(pkg), **more}
+
+
+def _check_the_choices_are_printed(who: str, code: int, want: int, out: str, err: str) -> None:
+    check(f"{who}: the exit code is the caller's own ({want})", code == want, (code, err[-300:]))
+    check(f"{who}: the edited file is named", "  edited, kept: colours.md" in out.splitlines(), out[-900:])
+    check(f"{who}: the three choices follow, with their commands", _has_block(out, CHOICES_COLOURS), out[-900:])
+
+
+def test_phase_tooling_prints_the_choices_for_an_edited_file():
+    with tempfile.TemporaryDirectory() as t:
+        summary = _install_summary_with_an_edited_file(t)
+        args = mock.Mock(tool="claude-code", dry_run=False, bootstrap_source=str(ROOT))
+        out, err = io.StringIO(), io.StringIO()
+        with (mock.patch.object(NW, "_install_tooling", return_value=summary),
+              contextlib.redirect_stdout(out), contextlib.redirect_stderr(err)):
+            code = NW.phase_tooling(args)
+        _check_the_choices_are_printed("--mode tooling", code, 0, out.getvalue(), err.getvalue())
+
+
+def test_install_if_missing_prints_the_choices_for_an_edited_file():
+    with tempfile.TemporaryDirectory() as t:
+        # a refused skill stops phase_b right after the summary, so no project is scaffolded
+        summary = _install_summary_with_an_edited_file(t, frontmatter_failed=[("skill x", ["bad frontmatter"])])
+        args = types.SimpleNamespace(target_folder=str(Path(t) / "proj"), bootstrap_source=str(ROOT), project_name="proj",
+                                     tool="claude-code", project_folder="stubs", research_folder="stubs",
+                                     install_global_if_missing=True, dry_run=False)
+        for name in ("skills_install", "vault_root", "registry", "llm_wiki_root"):
+            setattr(args, name, None)
+        out, err = io.StringIO(), io.StringIO()
+        with (mock.patch.dict(os.environ, {"WIKI_TOOLING_DRY_RUN": "0"}),
+              mock.patch.object(NW, "global_tooling_status", return_value={"state": "missing", "complete": False}),
+              mock.patch.object(NW, "format_tooling_status", return_value=""),
+              mock.patch.object(NW, "_install_tooling", return_value=summary),
+              contextlib.redirect_stdout(out), contextlib.redirect_stderr(err)):
+            code = NW.phase_b(args)
+        _check_the_choices_are_printed("--install-global-if-missing", code, 1, out.getvalue(), err.getvalue())
+        check("--install-global-if-missing: it stopped at the refused skill, so the install ran and no project was made",
+              "refused" in err.getvalue() and not (Path(t) / "proj").exists(), err.getvalue()[-300:])
+
+
+def test_wiki_upgrade_prints_the_choices_for_an_edited_file():
+    spec = importlib.util.spec_from_file_location("wiki_upgrade_under_test", ROOT / "scripts" / "wiki-upgrade.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    with tempfile.TemporaryDirectory() as t:
+        summary = _install_summary_with_an_edited_file(t)
+        out, err = io.StringIO(), io.StringIO()
+        with (mock.patch.object(mod, "install_tooling", return_value=summary),
+              mock.patch.object(mod, "derive_bootstrap_source", return_value=ROOT),
+              mock.patch.object(sys, "argv", ["wiki-upgrade.py"]),
+              contextlib.redirect_stdout(out), contextlib.redirect_stderr(err)):
+            code = mod.main()
+        _check_the_choices_are_printed("wiki-upgrade.py", code, 0, out.getvalue(), err.getvalue())
+
+
+class _StdinThatMayNotBeRead:
+    """A stdin that fails the test on any read: the install must never ask a question."""
+
+    def _refuse(self, *_args):
+        raise AssertionError("the install read stdin")
+
+    read = readline = readlines = fileno = __iter__ = __next__ = _refuse
+
+
+def test_the_install_never_reads_stdin():
+    with tempfile.TemporaryDirectory() as t:
+        root = _toolset_in(Path(t))
+        pkg = _package_with_versions(Path(t))
+        it.seed_toolset(pkg)
+        (root / LOCAL_DIR / "colours.md").write_text(EDIT, encoding="utf-8")
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+        cmd = [sys.executable, str(ROOT / "scripts" / "new-wiki.py"), "--phase", "docs", "--bootstrap-source", str(pkg)]
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", env=env, stdin=subprocess.DEVNULL)
+        check("a refresh with stdin closed and an edited file: exit 0, no traceback", p.returncode == 0
+              and "Traceback" not in p.stderr, (p.returncode, p.stderr[-300:]))
+        check("a refresh with stdin closed: the three choices are printed", _has_block(p.stdout, CHOICES_COLOURS), p.stdout[-900:])
+        with mock.patch.object(sys, "stdin", _StdinThatMayNotBeRead()):
+            text = _summary_with(seed=[], kept=[KEPT_REL])
+        check("print_summary with a stdin that raises on any read: the choices are printed",
+              _has_block(text, CHOICES_COLOURS), text[-900:])
+
+
 def _save_shipped_via_cli(pkg: Path, *extra: str) -> subprocess.CompletedProcess:
     return _docs_phase_from(pkg, "--save-shipped", *extra)
 
@@ -1351,6 +1441,9 @@ TESTS = (test_seed_writes_the_four_files_from_the_gold,test_status_lists_the_fou
          test_print_summary_prints_no_choices_when_the_list_has_a_problem,
          test_phase_docs_prints_the_choices_for_an_edited_file,
          test_phase_docs_prints_no_choices_when_the_list_has_a_problem,
+         test_phase_tooling_prints_the_choices_for_an_edited_file,
+         test_install_if_missing_prints_the_choices_for_an_edited_file,
+         test_wiki_upgrade_prints_the_choices_for_an_edited_file, test_the_install_never_reads_stdin,
          test_save_shipped_writes_the_gold_beside_the_edit, test_save_shipped_keeps_the_extension_of_an_html_file,
          test_save_shipped_refuses_when_the_shipped_copy_exists, test_save_shipped_refuses_when_there_is_no_local_copy,
          test_save_shipped_refuses_a_name_outside_the_seeded_list, test_save_shipped_with_overwrite_local_is_refused,

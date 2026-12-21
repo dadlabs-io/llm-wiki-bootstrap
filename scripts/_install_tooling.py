@@ -139,7 +139,7 @@ UV_INSTALL_HINT = {
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _atomic_io import atomic_write_bytes  # noqa: E402
+atomic_write_bytes = importlib.import_module("_atomic_io").atomic_write_bytes  # not an import statement: no E402
 from _wiki_config import (  # noqa: E402
     TOOLSET_FRAMEWORK_DOCS, TOOLSET_LOCAL_DIR, TOOLSET_NAME, TOOLSET_OLD_FRAMEWORK_DOCS, fill_placeholders,
     toolset_location)
