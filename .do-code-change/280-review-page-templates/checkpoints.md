@@ -182,3 +182,10 @@ of them changes behaviour.
 
 Mark (terminal), shown the 13 open review items (the earlier deferred standards items and standards-27 to 30):
 "lets do one round and address these". So one more fix round covers all 13, then verify is re-run.
+
+## Review round 6 and the ceiling (2026-12-21)
+
+Round 6 confirmed the 13 small items closed and raised 12 new ones (standards-31 to 39, spec-18 to 20). Mark (terminal):
+"another round". It fixes every item except standards-32 (the importlib import that floor-guard forced in place of
+`# noqa: E402`), which stays as it is and is recorded as a known gap and a skill suggestion to
+constraint-driven-development.
