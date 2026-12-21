@@ -68,6 +68,11 @@ These are listed for completeness. `/wiki-cycle` invokes them in order; you can 
 - [`drive-setup`](./drive-setup.md) — Google Drive OAuth one-time setup
 - [`install`](./install.md) — installing the framework on a fresh machine
 
+## Review-page files
+
+- `new-wiki.py --phase docs --overwrite-local <file>` — take the shipped copy of one review-page file over one you edited.
+- `new-wiki.py --phase docs --save-shipped <file>` — write the shipped copy beside one you edited, as `<stem>.shipped<ext>`. The refresh prints both commands under each file it kept; [`install`](./install.md) says how they work.
+
 ## Where to ask the agent for help
 
 You can always ask in plain English. The agent has this file loaded (CLAUDE.md imports it) and reads the other pages in this folder when a question needs them. Try things like:

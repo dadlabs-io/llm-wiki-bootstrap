@@ -1,0 +1,1 @@
+- spec-11: update the comment at scripts/_wiki_config.py:524 ("only its README.md is the install's"), false since #280 seeds four files; outside #280's Scope (review round 1)

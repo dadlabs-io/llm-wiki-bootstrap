@@ -26,7 +26,9 @@ import tempfile
 from pathlib import Path
 from unittest import mock
 
-ROOT = Path(__file__).resolve().parents[2]
+import _seeded_toolset  # the helper beside this file
+
+ROOT =Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # the install prints arrows, as new-wiki.py does
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -51,16 +53,7 @@ SPEC_NAME = "wiki-frontmatter-best-practices.md"
 DOC_NAMES = sorted(p.name for p in (ROOT / "framework-docs").glob("*.md"))
 
 
-def _toolset_in(tmp: Path) -> Path:
-    """A registry with no entry for the toolset and the machine config pointing at it; returns the toolset root."""
-    vault = tmp / "vault"
-    (vault / "notebooks").mkdir(parents=True)
-    registry = vault / "linked-notebooks.json"
-    registry.write_text(json.dumps({"notebooks": {"other": {"root": "notebooks/other"}}}), encoding="utf-8")
-    cfg = tmp / "wiki-config.json"
-    cfg.write_text(json.dumps({"registry": registry.as_posix()}), encoding="utf-8")
-    os.environ["WIKI_GLOBAL_CONFIG"] = str(cfg)
-    return wc.toolset_location()[0]
+_toolset_in = _seeded_toolset.toolset_in  # sets $WIKI_GLOBAL_CONFIG; the block below restores it
 
 
 def _plant_old_docs(root: Path) -> list[str]:
@@ -235,6 +228,11 @@ def test_non_md_items_in_old_folder_keep_the_folder():
               (root / OLD_DIR / "notes.txt").is_file() and (root / OLD_DIR / "sub" / "keep.txt").is_file())
 
 
+# The install also seeds these four files into the toolset's local/ folder (seed/best-practices-local/), so a
+# folder that cannot be written fails them beside the six docs and local/README.md.
+SEEDED_NAMES = ["colours.md", "review-page.html", "ingest-review.md", "overnight-review.md"]
+
+
 def test_write_failure_is_listed_failed_rest_refreshed():
     with tempfile.TemporaryDirectory() as t:
         root = _toolset_in(Path(t))
@@ -242,9 +240,9 @@ def test_write_failure_is_listed_failed_rest_refreshed():
         (root / "wiki" / "best-practices").write_text("a plain file where the folder belongs\n", encoding="utf-8")
         st = it.seed_toolset(ROOT)
         failed_paths = sorted(Path(e["path"]).name for e in st["failed"])
-        check("a plain file where wiki/best-practices/ belongs: the six docs and local/README.md listed in failed, "
-              "each with a reason",
-              failed_paths == sorted(DOC_NAMES + ["README.md"]) and all(e["reason"] for e in st["failed"]),
+        check("a plain file where wiki/best-practices/ belongs: the six docs, local/README.md and the four seeded files "
+              "listed in failed, each with a reason",
+              failed_paths == sorted(DOC_NAMES + ["README.md"] + SEEDED_NAMES) and all(e["reason"] for e in st["failed"]),
               st["failed"])
         check("a plain file where wiki/best-practices/ belongs: every other file still written",
               all((root / rel).is_file() for rel in it.toolset_files(ROOT)
@@ -454,9 +452,11 @@ def test_plain_file_where_local_belongs_lists_readme_in_failed():
             check("plain file: seed_toolset does not raise", False, repr(e))
             return
         failed = st.get("failed")
-        check("plain file: exactly the README in failed, with a reason",
-              isinstance(failed, list) and len(failed) == 1 and failed[0]["path"] == (root / LOCAL_README).as_posix()
-              and failed[0]["reason"], failed)
+        check("plain file: exactly the README and the four seeded files in failed, each with a reason",
+              isinstance(failed, list)
+              and sorted(e["path"] for e in failed)
+              == sorted([(root / LOCAL_README).as_posix()] + [(root / LOCAL_DIR / n).as_posix() for n in SEEDED_NAMES])
+              and all(e["reason"] for e in failed), failed)
         check("plain file: every other file still refreshed (the edited page restored)",
               commands.read_bytes() == (ROOT / "wiki-seed" / "commands.md").read_bytes())
         p = _docs_phase()
@@ -564,8 +564,9 @@ def test_phase_docs_failure_line_is_a_warning_with_the_count():
         root = _toolset_in(Path(t))
         _plain_file_where_best_practices_belongs(root)
         p = _docs_phase()
-        want = re.compile(rf"(?<!\d){len(DOC_NAMES) + 1} file operation\(s\) FAILED, so the refresh is incomplete")
-        check(f"--phase docs with {len(DOC_NAMES) + 1} failed writes: exit 1, a `!` warning line counts them",
+        count = len(DOC_NAMES) + 1 + len(SEEDED_NAMES)  # the docs, local/README.md and the four seeded files
+        want = re.compile(rf"(?<!\d){count} file operation\(s\) FAILED, so the refresh is incomplete")
+        check(f"--phase docs with {count} failed writes: exit 1, a `!` warning line counts them",
               p.returncode == 1 and any(ln.startswith("[new-wiki] ! ") and want.search(ln) for ln in p.stderr.splitlines()),
               (p.returncode, p.stderr[-400:]))
 
@@ -690,7 +691,7 @@ def _run(fn):
     results[first:] = [(ok, f"{fn.__name__}: {name}") for ok, name in results[first:]]
 
 
-with tempfile.TemporaryDirectory() as tmp:
+with _seeded_toolset.config_restored(), tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
     cfg = tmp / "wiki-config.json"
     os.environ["WIKI_GLOBAL_CONFIG"] = str(cfg)  # read by _wiki_config.global_config_path()

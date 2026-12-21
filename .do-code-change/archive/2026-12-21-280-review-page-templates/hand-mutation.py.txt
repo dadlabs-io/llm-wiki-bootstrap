@@ -1,0 +1,214 @@
+"""Hand-rolled mutation pass for change 280 (prove_tests_bite.py mutates only src/**/*.py and runs pytest, so it is
+COULD-NOT-RUN on this repo: code in scripts/, tests are standalone scripts). Pattern: change 243's hand-mutation.py.txt.
+
+Usage: python hand-mutation.py <scratch-root> <result.json> [ids]
+It copies the repo's shipped folders to <scratch-root> (scripts/, tests/scripts/, framework-docs/, seed/, skills/,
+agents/, templates/, wiki-seed/, tools/, pyproject.toml, VERSION). Every test finds the repo from its own __file__
+(ROOT = parents[2]), so a test run from the copy exercises the copy's scripts/. One bug is planted at a time in the copy
+only, never in the repo. A mutant is killed when any test file exits non-zero or its last line is not 'N/N passed';
+files are run in order and the run stops at the first one that fails. The mutated lines are those of
+`git diff main...HEAD -- scripts/` (nothing in scripts/ is edited after the last green of change 280)."""
+import json, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+REPO = Path(r"C:\github.com\llm-wiki-bootstrap")
+SCRATCH = Path(sys.argv[1])
+OUT = Path(sys.argv[2])
+PY = str(REPO / ".venv" / "Scripts" / "python.exe")
+FILES = ["seeded_local_files", "seeded_gold_files", "global_toolset", "refresh_prunes", "not_checked", "local_folder",
+         "install_incomplete", "install_manifest", "tooling_state_seam", "search_mode", "standalone"]
+
+IT, NW = "_install_tooling.py", "new-wiki.py"
+M = []  # (id, file, old, new)
+
+
+def m(i, f, old, new):
+    M.append((i, f, old, new))
+
+
+# canary: not a changed line; must be killed
+m("M0", IT, '        op()\n        return True\n', '        pass\n        return True\n')
+# ---- _install_tooling.py: the seeded list and its helpers
+m("M1", IT, 'SEEDED_FILE_NAMES = ("colours.md", "review-page.html", "ingest-review.md", "overnight-review.md")',
+  'SEEDED_FILE_NAMES = ("colours.md", "review-page.html", "ingest-review.md")')
+m("M2", IT, 'for name in SEEDED_FILE_NAMES if (gold / name).is_file()}', 'for name in SEEDED_FILE_NAMES}')
+m("M3", IT, 'gold = Path(pkg) / "seed" / "best-practices-local"\n    return {TOOLSET_LOCAL_DIR',
+  'gold = Path(pkg) / "seed" / "best-practice"\n    return {TOOLSET_LOCAL_DIR')
+m("M4", IT, '{TOOLSET_LOCAL_DIR / name: gold / name for', '{Path(name): gold / name for')
+m("M5", IT, '{TOOLSET_LOCAL_DIR / name: gold / name for', '{TOOLSET_LOCAL_DIR / name: gold / "colours.md" for')
+m("M6", IT, 'hashlib.sha256(Path(path).read_bytes().replace(b"\\r\\n", b"\\n")).hexdigest()',
+  'hashlib.sha256(Path(path).read_bytes()).hexdigest()')
+m("M7", IT, 'hashlib.sha256(Path(path).read_bytes().replace(b"\\r\\n", b"\\n")).hexdigest()',
+  'hashlib.sha1(Path(path).read_bytes().replace(b"\\r\\n", b"\\n")).hexdigest()')
+m("M8", IT, 'replace(b"\\r\\n", b"\\n")).hexdigest()', 'replace(b"\\n", b"\\r\\n")).hexdigest()')
+m("M9", IT, 'SHIPPED_VERSIONS_REL = Path("seed") / "best-practices-local" / "shipped-versions.json"',
+  'SHIPPED_VERSIONS_REL = Path("seed") / "best-practices-local" / "shipped.json"')
+m("M10", IT, '_FINGERPRINT = re.compile(r"[0-9a-f]{64}")', '_FINGERPRINT = re.compile(r"[0-9a-f]{63}")')
+m("M11", IT, '_FINGERPRINT = re.compile(r"[0-9a-f]{64}")', '_FINGERPRINT = re.compile(r"[0-9a-fA-F]{64}")')
+m("M12", IT, '_FINGERPRINT = re.compile(r"[0-9a-f]{64}")', '_FINGERPRINT = re.compile(r"[0-9a-f]+")')
+m("M13", IT, 'return {}, f"{where}: cannot be read ({type(e).__name__})"', 'return {}, None')
+m("M14", IT, 'return {}, f"{where}: is not valid JSON"', 'return {}, None')
+m("M15", IT, '    except OSError as e:\n        return {}, f"{where}', '    except ZeroDivisionError as e:\n        return {}, f"{where}')
+m("M16", IT, '    except ValueError:\n        return {}, f"{where}: is not valid JSON"',
+  '    except ZeroDivisionError:\n        return {}, f"{where}: is not valid JSON"')
+m("M17", IT, 'if not (isinstance(data, dict) and all(isinstance(v, list) and all(',
+  'if not (all(isinstance(v, list) and all(')
+m("M18", IT, 'all(isinstance(v, list) and all(isinstance(f, str) and _FINGERPRINT.fullmatch(f)',
+  'all(all(isinstance(f, str) and _FINGERPRINT.fullmatch(f)')
+m("M19", IT, 'all(isinstance(f, str) and _FINGERPRINT.fullmatch(f)', 'all(_FINGERPRINT.fullmatch(f)')
+m("M20", IT, '_FINGERPRINT.fullmatch(f)\n', '_FINGERPRINT.match(f)\n')
+m("M21", IT, '        return {}, f"{where}: has the wrong shape (an object of file name -> list of 64-hex fingerprints)"\n    return data, None',
+  '        return {}, f"{where}: has the wrong shape (an object of file name -> list of 64-hex fingerprints)"\n    return {}, None')
+m("M22", IT, '        return {}, f"{where}: has the wrong shape', '        return data, f"{where}: has the wrong shape')
+# ---- toolset_status
+m("M23", IT, 'shipped, problem = _shipped_versions(pkg) if seeded else ({}, None)', 'shipped, problem = _shipped_versions(pkg)')
+m("M24", IT, 'shipped, problem = _shipped_versions(pkg) if seeded else ({}, None)', 'shipped, problem = ({}, None)')
+m("M25", IT, '        if not (root / rel).is_file():\n            seed.append', '        if (root / rel).is_file():\n            seed.append')
+m("M26", IT, '        if not (root / rel).is_file():\n            seed.append(rel.as_posix())\n            continue',
+  '        if not (root / rel).is_file():\n            seed.append(rel.as_posix())')
+m("M27", IT, '        mine = _text_fingerprint(root / rel)\n        if mine == _text_fingerprint(src):\n            continue',
+  '        mine = _text_fingerprint(root / rel)\n        if False:\n            continue')
+m("M28", IT, '        if mine == _text_fingerprint(src):', '        if mine != _text_fingerprint(src):')
+m("M29", IT, '        if mine in shipped.get(rel.name, []):', '        if True:')
+m("M30", IT, '        if mine in shipped.get(rel.name, []):', '        if False:')
+m("M31", IT, '        if mine in shipped.get(rel.name, []):', '        if mine in shipped.get(rel.as_posix(), []):')
+m("M32", IT, '        if mine in shipped.get(rel.name, []):', '        if mine not in shipped.get(rel.name, []):')
+m("M33", IT, 'seed.append(rel.as_posix())  # an older version', 'kept.append(rel.as_posix())  # an older version')
+m("M34", IT, 'kept.append(rel.as_posix())  # the user', 'seed.append(rel.as_posix())  # the user')
+m("M35", IT, 'kept.append(rel.as_posix())  # the user', 'pass  # the user')
+m("M36", IT, '("stale" if add or replace or remove or seed else "current")', '("stale" if add or replace or remove else "current")')
+m("M37", IT, '("stale" if add or replace or remove or seed else "current")', '("stale" if add or replace or remove or seed or kept else "current")')
+m("M38", IT, '"seed": seed, "kept": kept, "problems": [problem] if problem else []}', '"seed": [], "kept": kept, "problems": [problem] if problem else []}')
+m("M39", IT, '"seed": seed, "kept": kept, "problems": [problem] if problem else []}', '"seed": seed, "kept": [], "problems": [problem] if problem else []}')
+m("M40", IT, '"seed": seed, "kept": kept, "problems": [problem] if problem else []}', '"seed": seed, "kept": kept, "problems": []}')
+# ---- seed_toolset
+m("M41", IT, '    seeded = toolset_seeded_files(pkg)\n    for rel in status["seed"]:', '    seeded = toolset_seeded_files(pkg)\n    for rel in []:')
+m("M42", IT, '            _guarded(partial(shutil.copyfile, seeded[Path(rel)], dst), dst, failed)\n',
+  '            shutil.copyfile(seeded[Path(rel)], dst)\n')
+m("M43", IT, '            _guarded(partial(shutil.copyfile, seeded[Path(rel)], dst), dst, failed)\n', '            pass\n')
+m("M44", IT, '        if _guarded(partial(dst.parent.mkdir, parents=True, exist_ok=True), dst, failed):\n            _guarded(partial(shutil.copyfile, seeded',
+  '        if True:\n            _guarded(partial(shutil.copyfile, seeded')
+m("M45", IT, '    for problem in status["problems"]:  # a broken checkout', '    for problem in []:  # a broken checkout')
+m("M46", IT, 'failed.append({"path": (Path(pkg) / SHIPPED_VERSIONS_REL).as_posix(), "reason": problem})',
+  'failed.append({"path": Path(pkg).as_posix(), "reason": problem})')
+m("M47", IT, 'failed.append({"path": (Path(pkg) / SHIPPED_VERSIONS_REL).as_posix(), "reason": problem})',
+  'failed.append({"path": (Path(pkg) / SHIPPED_VERSIONS_REL).as_posix(), "reason": ""})')
+# ---- format_tooling_status, print_summary
+m("M48", IT, 'for rel in (ts or {}).get("kept") or []:  # the user\'s edit is named whatever the state',
+  'for rel in ((ts or {}).get("kept") or []) if ts and ts["state"] != "current" else []:')
+m("M49", IT, '        lines.append(f"  edited, kept: {Path(rel).name}")', '        lines.append(f"  edited, kept: {rel}")')
+m("M50", IT, 'for problem in (ts or {}).get("problems") or []:  # a broken package is named whatever the state',
+  'for problem in ((ts or {}).get("problems") or []) if ts and ts["state"] != "current" else []:')
+m("M51", IT, '        lines.append(f"  PROBLEM: {problem}")', '        pass')
+m("M52", IT, 'f"{len(ts.get(\'seed\') or [])} seeded, removed {len(ts[\'remove\'])}',
+  'f"0 seeded, removed {len(ts[\'remove\'])}')
+m("M53", IT, '        for rel in ts.get("kept") or []:\n            print(f"  edited, kept: {Path(rel).name}")',
+  '        for rel in []:\n            print(f"  edited, kept: {Path(rel).name}")')
+m("M54", IT, '            print(f"  edited, kept: {Path(rel).name}")', '            print(f"  edited, kept: {rel}")')
+m("M55", IT, '        for problem in ts.get("problems") or []:\n            print(f"  PROBLEM: {problem}")',
+  '        for problem in []:\n            print(f"  PROBLEM: {problem}")')
+# ---- new-wiki.py: _overwrite_local
+m("M56", NW, '    seeded = {rel.name: src for rel, src in toolset_seeded_files(bootstrap).items()}', '    seeded = {}')
+m("M57", NW, '    if name not in seeded:\n        _err(', '    if name in seeded:\n        _err(')
+m("M58", NW, 'not a path; got {name!r}")\n        return 2', 'not a path; got {name!r}")\n        return 0')
+m("M59", NW, '({\', \'.join(seeded)})', '({\', \'.join(seeded)[:0]})')
+m("M60", NW, 'dst = toolset_location()[0] / "wiki" / "best-practices" / "local" / name', 'dst = toolset_location()[0] / "wiki" / "best-practices" / name')
+m("M61", NW, '    bak = dst.with_name(name + ".bak")', '    bak = dst.with_name(name + ".old")')
+m("M62", NW, '    if bak.exists():', '    if False:')
+m("M63", NW, 'so an earlier saved copy is never lost")\n        return 2', 'so an earlier saved copy is never lost")\n        return 0')
+m("M64", NW, '    if args.dry_run:\n        print(f"  would save', '    if False:\n        print(f"  would save')
+m("M65", NW, 'and write the gold {name}")\n        return 0', 'and write the gold {name}")\n        return 1')
+m("M66", NW, '    if had_copy:\n        shutil.copyfile(dst, bak)', '    if True:\n        shutil.copyfile(dst, bak)')
+m("M67", NW, '    if had_copy:\n        shutil.copyfile(dst, bak)', '    if had_copy:\n        pass')
+m("M68", NW, '    dst.parent.mkdir(parents=True, exist_ok=True)\n    shutil.copyfile(seeded[name], dst)', '    shutil.copyfile(seeded[name], dst)')
+m("M69", NW, '    shutil.copyfile(seeded[name], dst)\n    _ok(', '    _ok(')
+m("M70", NW, '(f"; your copy is saved as {bak.as_posix()}" if had_copy else "")', '(f"; your copy is saved as {bak.as_posix()}")')
+m("M71", NW, '(f"; your copy is saved as {bak.as_posix()}" if had_copy else "")', '""')
+# ---- new-wiki.py: phase_docs and main
+m("M72", NW, '    if args.overwrite_local is not None:\n        return _overwrite_local(args, bootstrap)', '    if False:\n        return _overwrite_local(args, bootstrap)')
+m("M73", NW, '        for key in ("add", "replace", "remove", "seed"):', '        for key in ("add", "replace", "remove"):')
+m("M74", NW, '        for rel in status["kept"]:\n            print(f"  edited, kept: {Path(rel).name}")\n        for problem in status["problems"]:',
+  '        for rel in []:\n            print(f"  edited, kept: {Path(rel).name}")\n        for problem in status["problems"]:')
+m("M75", NW, '            print(f"  PROBLEM  {problem}")', '            pass')
+m("M76", NW, 'if status["state"] == "current" and registered and not status["problems"]:', 'if status["state"] == "current" and registered:')
+m("M77", NW, '("remove", "removed"), ("seed", "seeded")):', '("remove", "removed")):')
+m("M78", NW, '    for rel in status["kept"]:\n        print(f"  edited, kept: {Path(rel).name}")\n    failed',
+  '    for rel in []:\n        print(f"  edited, kept: {Path(rel).name}")\n    failed')
+m("M79", NW, 'f"{len(status[\'seed\'])} {verb}seeded, {len(status[\'kept\'])} kept; "', 'f"0 {verb}seeded, {len(status[\'kept\'])} kept; "')
+m("M80", NW, 'f"{len(status[\'seed\'])} {verb}seeded, {len(status[\'kept\'])} kept; "', 'f"{len(status[\'seed\'])} {verb}seeded, 0 kept; "')
+m("M81", NW, '    if args.overwrite_local is not None and (args.phase != "docs" or args.check):', '    if args.overwrite_local is not None and (args.phase != "docs"):')
+m("M82", NW, '    if args.overwrite_local is not None and (args.phase != "docs" or args.check):', '    if args.overwrite_local is not None and (args.check):')
+m("M83", NW, '    if args.overwrite_local is not None and (args.phase != "docs" or args.check):', '    if args.overwrite_local and (args.phase != "docs" or args.check):')
+m("M84", NW, 'not with --check")\n        return 2', 'not with --check")\n        return 1')
+m("M85", NW, '    parser.add_argument("--overwrite-local", metavar="NAME", default=None,', '    parser.add_argument("--overwrite-local", metavar="NAME", default="",')
+
+LAST = {}
+
+
+def setup():
+    if SCRATCH.exists():
+        shutil.rmtree(SCRATCH)
+    SCRATCH.mkdir(parents=True)
+    for d in ("scripts", "framework-docs", "seed", "skills", "agents", "templates", "wiki-seed", "tools"):
+        shutil.copytree(REPO / d, SCRATCH / d, ignore=shutil.ignore_patterns("__pycache__", ".venv", ".results"))
+    (SCRATCH / "tests").mkdir()
+    shutil.copytree(REPO / "tests" / "scripts", SCRATCH / "tests" / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
+    for f in ("pyproject.toml", "uv.lock", ".python-version", "VERSION", "V2_ROADMAP.md", "CHANGELOG.md", "INSTALL-INVENTORY.md", "README.md", "CLAUDE.md"):
+        if (REPO / f).is_file():
+            shutil.copyfile(REPO / f, SCRATCH / f)
+
+
+def run_file(name):
+    p = subprocess.run([PY, f"tests/scripts/test_{name}.py"], cwd=SCRATCH, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=600,
+                       env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    lines = p.stdout.strip().splitlines() or [""]
+    tail = lines[-1] if lines[-1] else (p.stderr.strip().splitlines() or [""])[-1]
+    ok = p.returncode == 0 and re.match(r"^(\d+)/\1 passed", lines[-1]) is not None
+    return ok, tail
+
+
+def line_of(text, old):
+    return text[: text.index(old)].count("\n") + 1
+
+
+only = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None
+setup()
+base = {}
+for f in FILES:
+    ok, tail = run_file(f)
+    base[f] = tail
+    print(f"baseline {f}: {tail}", flush=True)
+    assert ok, f"unmutated {f} is not green: {tail}"
+
+results = []
+for mid, fname, old, new in M:
+    if only and mid not in only:
+        continue
+    target = SCRATCH / "scripts" / fname
+    orig = (REPO / "scripts" / fname).read_text(encoding="utf-8")
+    assert orig.count(old) == 1, f"{mid}: old text occurs {orig.count(old)} times in {fname}: {old!r}"
+    target.write_text(orig.replace(old, new), encoding="utf-8", newline="\n")
+    ran, killed_by, tail = [], None, ""
+    t0 = time.time()
+    try:
+        for f in FILES:
+            ran.append(f)
+            ok, tail = run_file(f)
+            if not ok:
+                killed_by = f
+                break
+    except subprocess.TimeoutExpired:
+        killed_by, tail = f, "timeout"
+    finally:
+        shutil.copyfile(REPO / "scripts" / fname, target)
+    r = {"id": mid, "file": f"scripts/{fname}", "line": line_of(orig, old),
+         "change": f"{old.strip()}  ->  {new.strip()}", "test_files_run": ran,
+         "killed_by": killed_by, "last_line": tail, "killed": killed_by is not None}
+    results.append(r)
+    print(f"{mid} {fname}:{r['line']} {'killed by ' + killed_by + ' (' + tail[:60] + ')' if killed_by else 'SURVIVED'}"
+          f"  [{time.time() - t0:.0f}s]", flush=True)
+    OUT.write_text(json.dumps(results, indent=1), encoding="utf-8")
+
+s = sum(not r["killed"] for r in results)
+print(f"total {len(results)}, killed {len(results) - s}, survived {s}")

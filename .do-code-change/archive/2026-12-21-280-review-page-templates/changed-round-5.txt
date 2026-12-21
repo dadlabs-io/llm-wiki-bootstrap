@@ -1,0 +1,6 @@
+review-ledger: 5 file(s) changed since round 4 (the focused round's scope; add the sibling sites of each finding the fix round addressed):
+  changed CHANGELOG.md
+  changed scripts/new-wiki.py
+  changed tests/scripts/test_seeded_local_files.py
+  changed wiki-seed/commands.md
+  changed wiki-seed/user-guide.md

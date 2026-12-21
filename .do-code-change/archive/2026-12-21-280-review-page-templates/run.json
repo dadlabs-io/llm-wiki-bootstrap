@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "slug": "280-review-page-templates",
+  "branch": "features/280-review-page-templates",
+  "fixed_point": "858a93736c7c40068b7d54236c097f270b4a1b1c",
+  "head_at_finish": "0a14b1d",
+  "outcome": "success",
+  "outcome_note": "success with one named exception approved by Mark (terminal, 2026-12-21: \"yes sounds good! please close it and remove it from the task list\"): findings-addressed FAIL on the retry-ceiling round count only (review-ledger.py query exit 3, halt, round 6 past the cap of 3); the ledger holds 59 of 59 items addressed, 0 open. Kept on the branch, not merged, not pushed, not installed.",
+  "size": "full",
+  "size_moved_to_full": "proposed full from the start (open Decisions 1-4), never moved",
+  "finishing_decision": {
+    "option": "keep the branch (Mark's choice: no merge, no PR, no push, no install)",
+    "recorded_in": "checkpoints.md, 'Finishing decision - 2026-12-21'",
+    "tags": ["code-change", "tooling", "global-toolset", "framework-docs"],
+    "revises": "none"
+  },
+  "stages": [
+    {"step": "clarify and requirements confirmation", "end": "2026-12-19T15:03:54-05:00", "commit": "0d0f07e"},
+    {"step": "plan and plan review", "end": "2026-12-19T14:32:59-05:00", "commit": "7bbdc1f"},
+    {"step": "red-team 1 and 2 (plan revised for design B)", "end": "2026-12-19T15:46:37-05:00", "commits": ["483c78c", "0f74229"]},
+    {"step": "plan confirmation", "end": "2026-12-19T18:49:18-05:00", "commit": "7e299a9"},
+    {"step": "implement, steps 1-6", "end": "2026-12-20T12:49:43-05:00", "commits": ["f0a7122", "e2d66ad", "5adc1ee", "68d6a80", "2129695"]},
+    {"step": "review", "rounds": 6, "ends": {"1": "6333b96", "2": "d52fec2", "3": "4502624", "4": "a2914c6", "5": "d93301a", "6": "ec786ee"}},
+    {"step": "plan amendment and step 7 (three printed choices, --save-shipped)", "end": "2026-12-20T21:14:33-05:00", "commits": ["dc8ab20", "a90472e", "6dd5be6", "ecadbe7", "a69b6b1", "a6c9858", "4d3ee19"]},
+    {"step": "fix rounds", "count": 8, "commits": ["63f0553", "8d489fe", "3a87475", "b09f0e5", "1a6f268", "a64dd7a", "f630ce2", "70c8f55"]},
+    {"step": "verify", "passes": 3, "ends": {"1": "FAIL on coverage and floor (d482cc7)", "2": "FAIL on findings-addressed, the ceiling (fe33f52)", "3": "FAIL on findings-addressed, the ceiling only; nothing open (4d359bf)"}},
+    {"step": "pre-finish gate", "end": "2026-12-21T15:00:58-05:00", "commit": "0a14b1d"}
+  ],
+  "retries": {
+    "review_rounds": 6,
+    "ceiling": 3,
+    "ceiling_exhausted": true,
+    "fix_rounds": 8,
+    "verify_passes": 3,
+    "verify_fail_causes": {"coverage": 1, "bar-unmoved": 1, "findings-addressed": 2}
+  },
+  "gates": {
+    "post_plan": "PASS (plan confirmed after two red-teams and the step 7 revision)",
+    "pre_verify": "halt at the ceiling after rounds 3, 4, 5 and 6; Mark chose to continue each time (checkpoints.md)",
+    "pre_finish": "findings-addressed named FAIL accepted by Mark; every other layer PASS or off (tests-bite off by the project's on-demand setting)"
+  },
+  "run_budget_status": [
+    "minutes: 571 of 720 active minutes used, 149 left (2914 on the wall clock; a gap over 10 minutes is a wait, not counted)",
+    "turns: 1585 of 2200 used (main session 368, sub-agents 1217), 615 left",
+    "cost: $79.42 of $120.00 used, $40.58 left (estimated at API list prices as of 2026-10-06)",
+    "run-budget: exit 0 - every cap that stops the run has room left"
+  ],
+  "parked": "parked.md, 1 line (spec-11: the comment at scripts/_wiki_config.py:524, outside Scope)",
+  "carried": "not installed: -RefreshOnly and --mode status are not run; the branch is unmerged; the notebook decision page global-toolset-one-notebook-for-every-tooling-doc-2026-10-05.md revised at this finish"
+}
