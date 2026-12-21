@@ -113,3 +113,20 @@ still documents the flag; verdict re-set addressed. Fix rounds used: 3 of 3, so 
 exhaustion checkpoint, put to Mark as a design question: redesign the write as gold → temp file → os.replace (dst
 never truncated, the put-back branch goes away) and name a leftover `.bak`, versus patch the two branches, versus
 leave them as known gaps.
+
+## Retry-ceiling exhaustion — answer, 2026-12-20
+
+Mark (terminal), over four messages: "why not do another round"; then proposed comparing fingerprints and offering a
+copy under another name; then "the point is that we copy over defaults, but do not copy over changed files, we can let
+the user know the defaults have changed and we can overwrite or saved as shipped"; then, to the design put back to him,
+"yes if its there and changed, we ask the userr if they want to overwrite it, or copy it to a new file, or ignore it".
+Entry: **adjust the plan** (→ plan). The amendment:
+- unedited seeded file (missing / gold / older shipped fingerprint) → written on refresh, as now;
+- edited file (no fingerprint match) → never touched by the refresh; the user is offered three choices: overwrite it
+  with the shipped copy (theirs saved as `.bak`), copy the shipped one to a new file beside it
+  (`<stem>.shipped<ext>`), or ignore it (keep theirs, the current behaviour);
+- my fills, told to Mark: the overwrite writes via a temp file + one os.replace (closes standards-18/19, spec-15/16:
+  a failed write never leaves a half-written file); the offer shows on every refresh while the file stays edited (no
+  record of the starting version); "ask" = an interactive prompt only when stdin is a terminal and not `--check` /
+  `--dry-run`, otherwise the three choices are printed with their commands (non-interactive runs and Claude sessions
+  never block).
