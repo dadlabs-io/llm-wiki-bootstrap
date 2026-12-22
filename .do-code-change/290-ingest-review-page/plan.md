@@ -30,12 +30,15 @@ artifact (`publish_version` with `base_version`), never a new artifact.
 
 - **The script holds no wording and no row design.** It reads only `layout:` from `ingest-review.md`; it fills the
   `%NAME%` blanks the layout has and the `%C:<role>%` colours, and passes every row field through untouched. A new row
-  field is an edit to the template and the layout only.
+  field is an edit to the template and the layout only (how rows are grouped is the script's, so that needs code).
+- **The session takes the words from the user's template, not from the skill.** Step 7.5 reads the toolset's
+  `local/ingest-review.md` each run and takes the blanks, the choices and the row fields from it. The skill text holds
+  no copy of them, so an edit in `local/` reaches the next page with no skill edit.
 - **Command:** `wiki-review-page.py --topic <nb> --run-folder <rf> --templates <dir>`. The skill passes
   `{{TOOLSET_DIR}}/wiki/best-practices/local` as `<dir>`. Exit 0 built; 2 refused (one line naming the cause, nothing
-  written); 1 a write failed (the file named).
+  written); 1 a write failed (the file named). The skill treats every non-zero exit, a crash included, the same way.
 - **Input** `<rf>/review-page-data.txt`, JSON in a `.txt` file (every `*.json` in a run folder is read as a step
-  result):
+  result). The words below only show the shape; the real ones come from `ingest-review.md`:
   ```json
   {"blanks": {"PROJECT": "...", "TITLE": "...", "EXTRA": ""},
    "figs": [{"v": 3, "l": "ingested", "hot": 1}],
@@ -49,9 +52,16 @@ artifact (`publish_version` with `base_version`), never a new artifact.
   `""`), `group` (the folder: a filed entry's folder; else its sidecar's `target_folder`; else `rejected`), and `n`
   (1..N after a stable sort by `group`). **A slug is looked up in `wiki/`, `_inbox/proposed/` and `_inbox/rejected/`**:
   a rebuild can come after Mark has promoted or rejected entries (`wiki-promote.py` moves a rejected entry and its
-  sidecar to `_inbox/rejected/`).
+  sidecar to `_inbox/rejected/`). Two files with the same name among the three places make a row's slug ambiguous: the
+  build is refused, naming both.
+- **The script adds ` — <notebook> <run id>` to the layout's `<title>`** (identifiers, not wording), so a published
+  page can be found again whatever the template's title says.
 - **Outputs:** `<rf>/review-page.html` and `<rf>/review-page-order.txt` (`n<TAB>slug<TAB>title`, the talk-through's
   order). The session records the link in `<rf>/review-page-url.txt`, at once after publishing.
+- **No second artifact for a run:** before any first publish the session calls `list_artifacts` with a `query` for the
+  page's title. A match carrying this notebook and run id means a publish happened and the link was not recorded:
+  record that link, declare `db` if it is not declared, and publish nothing new. If the list call fails, do not publish;
+  treat it as a failed publish.
 - **One substitution pass** over the layout with a replacement function; the unfilled-blank check reads the layout's
   blanks, never the output (report and entry text may contain `%DATA%` or backslashes). Supplied blanks are
   HTML-escaped. JSON in `<script>` writes `<` as `\u003c`. The script builds the ingest page only: `ingest-review.md`
@@ -62,8 +72,9 @@ artifact (`publish_version` with `base_version`), never a new artifact.
   from the page is a likely tweak. `overnight-review.md` gets one row: `%REPORT%` empty. An older layout without saving
   would build and not save; none exists to guard against (#280 was never installed).
 - **Markdown converter:** `markdown-it-py`, a new dependency (the lock has no Markdown-to-HTML converter). Raw HTML
-  off, tables on, no linkify; a link that is not `https://` renders as its text with no anchor; images never load (the
-  `image` rule is off). Verify these in step 4's tests, not from the library's docs.
+  off, tables on, linkify on (dependency `linkify-it-py`, added the same way) so that a bare `https://` URL is a link, as
+  the report writes several; a link that is not `https://`, bare or written, renders as its text with no anchor; images
+  never load (the `image` rule is off). Verify these in step 4's tests, not from the library's docs.
 - **No DOMPurify, no shadow root.** The artifacts server advises them for rendered Markdown that keeps its formatting.
   Here the conversion happens at build time, in our script: raw HTML is escaped, only the converter's own tags come out,
   and nothing a viewer or the database supplies is rendered as markup (a note is shown as an input's value). The report
@@ -74,12 +85,15 @@ artifact (`publish_version` with `base_version`), never a new artifact.
   `choice`, `note`, `updated`. Follow the load / debounce / in-flight pattern of
   `tests/search/question-set/answer-key.html`. Nothing is written until the saved documents have loaded, and nothing is
   ever written on load. Load timeout 10 s.
-- **Artifact calls** (`describe_capabilities`, `publish`, `declare_capabilities`, `read_declaration`, `publish_version`
-  with `base_version`, `db_list`): taken from the orchestrating session's `describe_capabilities` call (2026-12-22). The
+- **Artifact calls** (`describe_capabilities`, `list_artifacts`, `publish`, `declare_capabilities`, `read_declaration`,
+  `publish_version` with `base_version`, `db_list`): taken from the orchestrating session's `describe_capabilities` call (2026-12-22). The
   server says `declare` publishes a new version with the content carried over and that `db` keeps data outside the page.
   That `publish_version` keeps the declaration and the marks is inferred; step 6 proves it.
-- **The page step writes no `<step>.json`/`.md` pair** (as the checker writes none); Step 9 keeps its four files and
+- **The page step writes no `<step>.json`/`.md` pair** (as the checker writes none), and the new skill text for Steps
+  7.5 and 8.5 says so, since the general rule says every step writes one. Step 9 (commit) keeps the four page files and
   `discussion.md`.
+- **A publish or declare call that hangs or waits on a prompt is accepted as a trade-off** (tool calls time out; Mark
+  runs with full permissions). The run keeps its one commit. Step 12 runs one publish the way an unattended run does it.
 - **Run state is unaffected, so no script changes for it** (`_run_state.py` read whole): `unfinished` reads only the run
   folder's name, `<id>-run-cycle-report.md` and the scratchpad's line-start `**Status**:`; `last_run` adds the
   `**Cycle**` / `- Mode:` lines; step results are looked up by exact name. A new phase line and the new `.txt`, `.html`
@@ -105,17 +119,18 @@ Seams (proposed here, confirmed at Plan confirmation):
 - **Skill behaviour:** cases in `tests/skills/wiki-cycle/`, written by `eval-case-writer` (never the editing session),
   run `--red-green cb67a41` (the commit before this run's first; `HEAD` moves, since every step commits) on the new
   cases only. No full suite without Mark's yes.
-- Steps 1-4 edit `scripts/`: one hand mutation pass on the new script after step 4's green (the project's standing
-  mutation decision), recorded in `implement-log.md`.
+- Steps 1-4 edit `scripts/`: one hand mutation pass after step 4's green on the new script and the changed lines of
+  `_install_tooling.py` (the project's standing mutation decision), recorded in `implement-log.md`.
 
 - manual: step 6 — the throwaway notebook and run folder, the published link, the `db_list` output before and after the
   new version, and Mark's word; or "not run: Mark said not now".
 - manual: step 7 — the saved cases, the writer's reply unchanged, listed in the run notes.
-- manual: step 8 — the sandbox toolset's four files and the init event's `tools` list from the first red run, in the run
-  notes.
+- manual: step 8 — the sandbox toolset's four files and the `tools` list of the fresh trivial session's init event, in
+  the run notes.
 - manual: step 11 — each doc line read against steps 1-10, listed in the run notes.
-- manual: step 12 — the run folder, the recorded link, the report's link line, the `db_list` output and Mark's word, in
-  the run notes (no skill case can show publishing: the tests deny it); or "not run".
+- manual: step 12 — the run folder, the recorded link, the report's link line, the `db_list` output, the unattended
+  publish's outcome and Mark's word, in the run notes (no skill case can show publishing: the tests deny it); or "not
+  run".
 
 ## Out of Scope
 
@@ -157,10 +172,11 @@ Seams (proposed here, confirmed at Plan confirmation):
   counts as the `--unsure-yes` yes — `test_unsure_hold.py`, `test_checker_hold.py`, and step 10's case.
 - The unfinished-run check, `left-undone` and the mode-table drift check behave as before — `test_cycle_scope.py` stays
   green (step 9).
-- A build or publish failure never stops the run, its report or its commit — step 9's cases.
+- A build or publish failure never stops the run, its report or its commit (a hanging tool call is the accepted
+  exception) — step 9's cases.
 - One commit ends the run (a rebuild and the discussion's record are follow-up commits) — step 9's and step 10's cases.
-- Once a link is recorded, no second artifact is made for that run — step 10's rebuild case and step 6's live check.
-- No test or skill case publishes to claude.ai — step 8.
+- No run gets a second artifact — step 10's rebuild case and step 6's live check.
+- No test or skill case publishes or creates anything on claude.ai — step 8's deny and its per-case check.
 
 ## Decisions needed
 
@@ -173,8 +189,8 @@ none
      headings, numbered in table order, each number linking to the source (no link for a non-`https` `source_url`),
      `line` linking to its details with "Back to the table", `sub` in grey under it, status, choices with the pick
      highlighted, a note box; `review-page-order.txt` matches the table; no `%…%` blank and no "Sample content" line
-     remains; a title holding `</script>` and `%DATA%` shows as text. A rejected entry's slug still builds, with and
-     without its sidecar.
+     remains; a title holding `</script>` and `%DATA%` shows as text. The page's `<title>` ends with the notebook and run
+     id. A rejected entry's slug still builds, with and without its sidecar.
    - Includes the template edits: `ingest-review.md` rewritten for discussion (the four choices, the fields above,
      `%SEARCH%`, `%INTRO%`, `%HOW%`, `%TABLEHEAD%`, figures); the layout gains group headings and `line`/`sub`.
    - The script is in `TRAVEL_SCRIPTS`, with a new assertion in `test_install_manifest.py` that
@@ -192,7 +208,8 @@ none
      JSON, or the wrong shape (`rows` not a non-empty list of objects); a row with no `slug`, a repeated slug, or a slug
      holding a path (`/`, `\`, `..`); a slug with no entry in the three places (named); `ingest-review.md`, `colours.md`
      or the named layout missing; `layout:` absent or pointing outside the folder; a colour role missing from
-     `colours.md` (named); a layout blank with no value (named); a layout without `%DATA%` (named).
+     `colours.md` (named); a layout blank with no value (named); a layout without `%DATA%` or without a `<title>`
+     (named); a row's slug matching two files (both named).
    - A write that fails → exit 1 naming the file.
    - Trivial stakes: no
 4. **The run report is at the bottom of the page** — done when:
@@ -203,8 +220,13 @@ none
    - Failures: the layout holds `%REPORT%` and there is no report file → exit 2 naming it. Raw HTML in the report
      (also inside a table cell and a link title) shows as text; a relative, `http:` or `javascript:` link, in either
      link form, shows as its text with no anchor; an image makes no `<img>`.
-   - `markdown-it-py` is added with `uv`; `test_tooling_env.py` gets `markdown_it` → `markdown-it-py` in `DIST_OF` and in
-     its import list (without them it fails), then passes.
+   - Bare URLs: a bare `https://` URL is a link (a trailing full stop left out of it); a bare `http:` URL, a `www.` name,
+     a file name such as `README.md` and an email address stay text.
+   - At a phone-width viewport a wide report table and a long path can be read (scrolled or wrapped), not clipped
+     (browser test).
+   - `markdown-it-py` and `linkify-it-py` are added with `uv`; `test_tooling_env.py` gets `markdown_it` →
+     `markdown-it-py` in `DIST_OF`, and `markdown_it` and `linkify_it` in its import list (without the map row it
+     fails), then passes.
    - Trivial stakes: no
 5. **A mark survives a reload** — done when the browser test passes:
    - Expected: with the stub, choosing and typing writes one document for that slug; a reload shows both; the count
@@ -223,45 +245,61 @@ none
    `db`.
    - Expected: Mark marks a row and reloads and the mark is there; `db_list` returns it; the page is rebuilt, published
      as a new version of the same artifact with `base_version`, and after a reload the mark is still there and
-     `db_list` still returns it.
+     `db_list` still returns it. `list_artifacts` with the title as `query` finds the page. A mark on the row with the
+     longest slug saves, and `db_list` returns every marked row (its paging noted if it has any).
    - Failures: a mismatch with the publisher's page rules or the `db` calls the step 5 stub assumed → back to the step
      that owns it. A mark lost on the new version → stop; the rebuild rule goes back to Mark. Mark says not now →
      recorded as not run, steps 7-11 go on, and it is required before the install.
    - Trivial stakes: no
 7. **Cases exist before the skill changes** — done when `eval-case-writer`'s reply is saved unchanged, briefed from
    `requirements.md` and this plan's run-state and notebook rules with these scenarios: an ingest run where publishing is
-   unavailable; a run that ingests nothing; a build that is refused; a resumed run that already recorded a link; Mark
-   asks to rebuild a run with a recorded link while publishing is unavailable; "go through the ingest review" (first row
-   only, no new run folder, no card); the same with the answers and the end of the talk given in the prompt; the same
-   asked in a project whose own notebook has no page while another registered notebook has one. It also reviews the
-   existing `fallbacks` cases against the new rule (with publishing denied, an ingesting run now records a fallback): at
-   least `resumed-run-without-the-file-reads-not-checked…` (expects no `fallbacks.txt`, has two staged entries) and
-   `unreadable-ingester-config-fallback…`. A check it replaces is named to Mark in one plain line before it is saved (a
-   code change means its tests change).
+   unavailable; a run that ingests nothing; a build that is refused (exit 2); a build that fails another way (a write
+   that fails, exit 1); a `local/ingest-review.md` with one choice renamed (the data file carries the new name); a
+   resumed run that already recorded a link; Mark asks to rebuild a run with a recorded link while publishing is
+   unavailable; "go through the ingest review" (first row only, no new run folder, no card); the same with the answers
+   and the end of the talk given in the prompt; the same asked in a project whose own notebook has no page while another
+   registered notebook has one.
+   - The existing `fallbacks` cases are not expected to break: the clean one ingests nothing; the resumed one has a
+     scratchpad from before Phase 7.5, so it builds no page; the unreadable-config one matches any fallback line. No
+     existing check is changed unless a run shows it failing, and then it is named to Mark in one plain line first.
    - Trivial stakes: no
 8. **The skill tests can run the page step without publishing** — done when:
-   - Expected: the sandbox toolset holds the four seeded files (from `toolset_seeded_files`); the sandbox registry can
-     hold the second notebook the last case needs; and the wiki-cycle suite's `DISALLOWED_TOOLS` denies every artifact
-     publishing tool, their names taken from the `tools` list of a saved init event under `tests/skills/.results/` (and
-     the built-in `Artifact`). No paid skill run happens before this.
-   - Failures: an artifact tool still listed in the first red run's init event → stop before any green run.
+   - Expected: the sandbox toolset holds the four seeded files (from `toolset_seeded_files`), a case can change its copy
+     of `ingest-review.md`, and the sandbox registry can hold the second notebook the last case needs. The wiki-cycle
+     suite's `DISALLOWED_TOOLS` denies **by server**, not by tool name: `mcp__claude-artifacts__*`, the built-in
+     `Artifact`, and the claude.ai servers that create content (`mcp__claude_ai_Claude_Docs__*`, `mcp__claude_ai_Google_Drive__*`,
+     `mcp__claude_ai_Gmail__*`, `mcp__claude_ai_Google_Calendar__*`), plus any other server in the fresh init event that can create content
+     outside the sandbox. Confirmed on the init event of one trivial `claude -p` session on the current CLI (2.1.356
+     now), run with the suite's flags, before any paid case: none of those tools is listed (the deny's exact spelling is
+     settled by that list). Old saved init events are not used: they name no artifact tool.
+   - `add_denials` fails a case on any permission denial except Skill and read-guard. A denied tool that shows up there
+     is counted apart, by the same prefixes, like Skill (a removed tool may instead come back as a tool error, which it
+     already ignores). Every wiki-cycle case also checks that no call with those prefixes succeeded, the calls of spawned
+     agents included, since it is not known that the deny reaches them.
+   - Before the deny goes in, search the wiki-cycle cases and fixtures for any that use those servers today (Drive
+     intake runs through scripts, but check); a case that needs one is named to Mark before anything changes.
+   - Failures: a denied server's tool still listed in the fresh init event → no paid case until it is gone.
    - Trivial stakes: no
 9. **A cycle that ingested ends with a page and its link** — `skills/wiki-cycle` gets Step 7.5 (write the data file,
    before Step 8's cost mark) and Step 8.5 (build, publish, record), a mode table row, the two scratchpad phases, Step
-   9's keep list and the closing message. Done when step 7's page cases and the affected `fallbacks` cases are red on
-   `cb67a41` (the new ones) and green, and `test_cycle_scope.py` stays green:
-   - Expected: every ingested entry (held ones marked in `st`) has a row, written after reading the entry whole;
-     not-ingested items are under "Waiting on you"; the page file is in the run folder. The skill text also says:
-     publish with the artifact tools (their guide first), declare `{db:{}}`, write `review-page-url.txt` at once, add
+   9's keep list and the closing message. Done when step 7's page cases are red on `cb67a41` and green, and
+   `test_cycle_scope.py` stays green:
+   - Expected: Step 7.5 reads the toolset's `local/ingest-review.md` and takes blanks, choices and row fields from it
+     (no copy of them in the skill text). Every ingested entry (held ones marked in `st`) has a row, written after
+     reading the entry whole; not-ingested items are under "Waiting on you"; the page file is in the run folder. The
+     skill text says that Steps 7.5 and 8.5 write no `<step>.json`/`.md` pair. It also says: look first with
+     `list_artifacts` (see Implementation Decisions), then publish with the artifact tools (their guide first), declare `{db:{}}`, write `review-page-url.txt` at once, add
      one "Needs you" line with the link, open to discuss; unattended runs do the same without asking (shown by step 12).
      The closing message offers `go through the <notebook> ingest review`.
    - Failures: nothing ingested, or a mode that ingests nothing → no data file, no page, no fallback line; the closing
-     message says none was built. Build refused → "Needs you": `Review page not built: <the script's line>`; run goes
-     on. No artifact tool or publish fails → a `fallbacks.txt` line, the same line in the report's Fallbacks, "Needs
+     message says none was built. The builder exits with anything but 0 (refused, a failed write, a crash such as a
+     missing dependency) → one "Needs you" line, `Review page not built: <the script's last line>`; the run goes on. No
+     artifact tool or publish fails → a `fallbacks.txt` line, the same line in the report's Fallbacks, "Needs
      you" gives the file's path and says it is not published and marks typed into it do not save; then the page is
      rebuilt so the file holds the corrected report. Published but `db` not declared → the link is recorded, and the
      same two lines say marks will not save. `--resume` with `review-page-url.txt` present → no rebuild, no publish,
-     and the report's link line is added if it is missing; an existing data file is reused. A resumed run whose
+     and the report's link line is added if it is missing; an existing data file is reused. `--resume` without it →
+     the `list_artifacts` look comes before any publish. A resumed run whose
      scratchpad was written before this change (no Phase 7.5 or 8.5) builds no page.
    - Invariant: one commit; report sections copied from files stay as `wiki-report` says.
    - Trivial stakes: no
@@ -272,39 +310,43 @@ none
       `/wiki-cycle` would use with no name: the `notebook` of the project's `.claude/wiki-config.json` as
       `_wiki_config.py` resolves it (nearest one up from the working folder, else `~/.claude/wiki-config.json`); (4) if
       that notebook has no run with a page, or none resolves, the newest run with a page across the registered notebooks
-      (`list_topics()`). This repo resolves to `llm-wiki-bootstrap` while Mark's cycles run on `agentic-design`, so (4)
+      (`list_topics()`), newest by the run folder's modification time; a tie names both and asks. This repo resolves to `llm-wiki-bootstrap` while Mark's cycles run on `agentic-design`, so (4)
       is a normal path. The first message names the notebook and the run id.
     - Expected: it takes that notebook's latest run holding `review-page.html` (or the run named), starts no cycle and
       makes no run folder; one row per message in `review-page-order.txt`'s order: what we learned (from the entry) and
-      what to incorporate, shaped by Mark's mark and note, read with `db_list` (that read is shown by step 12). Card /
-      Hand off are done only on his go. At the end `discussion.md` in the run folder records each row's answer, note and
+      what to incorporate, shaped by Mark's mark and note, read with `db_list` (that read is shown by step 12). Any
+      action a choice asks for is done only on his go. At the end `discussion.md` in the run folder records each row's answer, note and
       outcome, in a follow-up commit of that notebook's path.
     - **Rebuild, when Mark asks:** rebuild with the script; with a recorded link, `read_declaration`, then
       `publish_version` with `base_version` on that artifact, check `db` is still declared, never a new artifact; a
       follow-up commit of the notebook's path.
     - Failures: no registered notebook has a run with a page → says so. A page never published → publish the built file
       first (then as step 9). Marks cannot be read (`db_list` fails or no tool) → says so and asks; never treats rows as
-      unanswered. Stopped part way → `discussion.md` holds the rows talked through and names the rest. A rebuild that
-      cannot publish → the file is rebuilt, the link is unchanged, and it says the published copy is the old one. The
-      recorded artifact no longer exists → says so and asks before publishing a new one.
+      unanswered. Stopped part way → `discussion.md` holds the rows talked through and names the rest. A rebuild the
+      script refuses (an entry since retired or deleted, or any non-zero exit) → the published page is left as it is and
+      the session says why, with the script's line. A rebuild that cannot publish → the file is rebuilt, the link is
+      unchanged, and it says the published copy is the old one and its row numbers may differ (rows are named by title).
+      The recorded artifact no longer exists → says so and asks before publishing a new one.
     - Trivial stakes: no
 11. **Docs say what happens** — `skills/wiki-cycle/wiki-seed/wiki-cycle.md` (steps, mode table, discussion, rebuild,
     page files), `wiki-seed/user-guide.md` "The research cycle" and "Building a review page", `CHANGELOG.md`,
-    `INSTALL-INVENTORY.md` (the script, the dependency), a `tests/skills/PENDING.md` row. Each points to the templates
+    `INSTALL-INVENTORY.md` (the script, the two dependencies), a `tests/skills/PENDING.md` row. Each points to the templates
     for row design rather than copying it. Done when each is revised.
     - Trivial stakes: yes — wording only
 12. **One end-to-end check of the skill, only on Mark's OK** — on a throwaway notebook and run folder (templates copied
     from the seeds), the session follows this branch's Step 7.5, Step 8.5 and discussion text: build, publish, declare
     `db`, record the link, add the report line; Mark marks a row; the session reads it with `db_list` and opens that
-    row's talk. Done when the mark comes back and shapes the row. A mismatch goes back to the step that owns it. If Mark
-    says not now, it is recorded as not run and is required before the install.
+    row's talk. It includes one publish run the way an unattended run does it: a headless session with the permissions
+    an unattended cycle has performs Step 8.5 on a throwaway run folder, and it is recorded whether it published, waited
+    on a prompt or had no artifact tool (then the fallback lines appear). Done when the mark comes back and shapes the
+    row. A mismatch goes back to the step that owns it. If Mark says not now, it is recorded as not run and is required before the install.
     - Trivial stakes: no
 
 ## Read only in part
 
 Read by search or by line range only: `scripts/_install_tooling.py` (lines 1-200 and searches),
 `scripts/wiki-promote.py` (340-399 and searches), `tests/skills/wiki-cycle/check.py` (1-310, 3690-3769, 4036-4052 and
-searches), `tests/skills/run_skill_test.py` (143-160, 290-359 and search), `tests/scripts/test_cycle_scope.py`
+searches, 900-925, 2536-2740), `tests/scripts/test_cycle_scope.py`
 (830-892 and searches), `skills/wiki-promote/SKILL.md` (search), `CHANGELOG.md` and `INSTALL-INVENTORY.md` (search,
 long lines omitted), `uv.lock` (package names), `test_fetch_page.py` (search). Not opened: the two hand-made pages
 (taken from `requirements.md`). The artifact server's calls were not made by this session.
