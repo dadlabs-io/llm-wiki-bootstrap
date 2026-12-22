@@ -1,1 +1,2 @@
 - Whether a single `/wiki-update` or a `/wrap-up` should ever feed a discussion page (today excluded; does not change #290).
+- Recent real cycle runs write update.json with a `staged` slug list, not the contract's `queued[].slug` (agentic-design 2026-11-26-01/02, 2026-12-12-01/02; found while planning): should Step 2 be held to the cycle step return format? (outside #290: the page does not read update.json)
