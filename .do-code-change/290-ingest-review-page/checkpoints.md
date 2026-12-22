@@ -1,0 +1,22 @@
+# Checkpoints: 290-ingest-review-page
+
+## Requirements confirmation — 2026-12-22
+
+Decisions put one at a time, in requirements.md's order.
+
+- Decision 1 (what goes on the page), Mark verbatim: "The table can have the information from the markdown as well. Maybe even if there is a link at teh top to the MD table that we have in the HTML report at the bottom (reformatted for HTML) -- tyhata should be easy right"
+  Recorded: discussion table at the top, a link at the top to the whole Markdown report shown at the bottom of the same page as HTML.
+- Decision 2 (which items get a row), Mark verbatim: "its a summary of what we have done, so everything we injested gets a row"
+  Recorded: every ingested entry (staged or filed, held marked) gets a row; not-ingested items under "Waiting on you".
+- Decision 3 (talking-point form): Mark asked to look at the last two hand-made pages (2026-12-12: WXMZp6K1C7pkRYMP34dmUe, CHU2awqoMaeBUmed2BaoHP); I proposed their row shape (one line + grey note line, topic groups). Mark verbatim: "yes do that. The actual template itself is best guess for now but iut will tweak. We should be prepared fopr that"
+  Recorded: that row shape; looks and row content live in the user-owned local/ template so tweaks need no code change.
+- Decision 4 (who writes the rows), Mark verbatim: "this is the same thing we do all the time? Whats the problem?"
+  Recorded: the cycle session writes them, as it does today; not a real choice.
+- Decision 5 (row choices): taken as settled by Mark's earlier "ok leave that for later ... most everything we injest we file" reply to Discuss / Card / Hand off / Nothing for us; told him so, open to objection.
+- Decision 6 (how the discussion starts), Mark verbatim: "basically after you hgave read the docs (or they have been injested) i want to go through each one and get a summary of what we learned and what we shold incorporate into our plan"
+  Recorded: go through each ingested source: what we learned, what to incorporate into our plan; lives in /wiki-cycle as a post-ingest discussion section (placement not contested).
+- Decision 7 (rows covered): follows from Decision 6: every row, in order.
+- Mark stopped the one-at-a-time questions ("What are you asking?", "I'm starting to think you do not understand this?") and restated the whole flow: sort by owner, ingest ours as wiki pages (regular ingest), then "create a web page that is a summary of what you have read and what you think they apply for. Then we can discuss after and see how they fit into my cycle."
+  Recorded as a Fact. Decisions 8-11 (mechanics) taken as recommended, shown to him once as a list.
+- Mark verbatim, after the shown list: "proceed"
+  Requirements accepted. Size: full (decided by the run on the #280 precedent: a skill behaviour change, a new builder script and changed seeded files that the install ships; red-then-green tests). Branch: features/290-ingest-review-page (the #280 precedent; told Mark).
