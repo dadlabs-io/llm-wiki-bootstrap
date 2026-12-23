@@ -80,7 +80,7 @@ section.d ul{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
 const D=%DATA%;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const id=r=>'i'+r.n;
-const badge=r=>r.st?`<span class="st${r.w?' w':''}">${esc(r.st)}</span>`:'';
+const badge=r=>r.st||r.w?`<span class="st${r.w?' w':''}">${esc(r.st||'Held')}</span>`:'';
 const seg=(r,w)=>`<div class="seg" role="group" aria-label="Answer for ${esc(r.n)}">${r.opts.map(o=>`<button type="button" data-r="${esc(r.n)}" data-o="${esc(o)}" id="${w}${esc(r.n)}-${esc(o).replace(/\W/g,'')}" aria-pressed="false" class="${o===r.pick?'mine':''}">${esc(o)}</button>`).join('')}</div>`;
 document.getElementById('figs').innerHTML=D.figs.map(f=>`<div class="${f.hot?'hot':''}"><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join('');
 let group='';

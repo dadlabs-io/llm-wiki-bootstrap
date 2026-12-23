@@ -58,3 +58,9 @@ Cycle 1: the Rebuild bullet could be reached from a resume — contract misread 
 STOP: trivial findings.
 
 The builder's and the layout's new branches are pinned by tests seen red first and by the hand mutants, so no cycle for them.
+
+## Fix round 3
+
+No non-trivial decision: the look-first wording, the resume line, the checker's rules and the fallback badge are what the
+findings prescribe. The checker's new branches were probed offline (scratch script, no model); the badge is pinned by
+browser tests.

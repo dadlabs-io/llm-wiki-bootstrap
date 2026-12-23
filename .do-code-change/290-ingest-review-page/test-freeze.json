@@ -1026,5 +1026,50 @@
       }
     ],
     "unfrozen_reason": "fix round 2, STD2-2, ordered by the orchestrator: the field name is expected in backticks (stricter)"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_held_row_with_no_status_shows_a_held_badge",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a73930cd3c1cf6f3a6a457660cc3f0409864890eaabbde3838b22c3e5a56b432",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_held_row_with_no_status_shows_a_held_badge",
+      "exit": 1,
+      "tail": "FAIL test_a_held_row_with_no_status_shows_a_held_badge: each held row has a Held badge in the table  [[]]\nFAIL test_a_held_row_with_no_status_shows_a_held_badge: the badges in the table are coloured as waiting  [[]]\nFAIL test_a_held_row_with_no_status_shows_a_held_badge: each held row has a Held badge in the details  [[]]\nFAIL test_a_held_row_with_no_status_shows_a_held_badge: the badges in the details are coloured as waiting  [[]]\nPASS test_a_held_row_with_no_status_shows_a_held_badge: the page's script throws no error\n1/5 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_only_a_held_row_is_coloured_as_waiting",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d271328075747c3406b94c1be614e07b8122475f91866a03aa8d5d981f773918",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "added after the mutation pass; covers existing class logic, seen to fail against the mutant that colours every badge as waiting",
+      "date": "2026-12-23"
+    },
+    "retired": {
+      "reason": "name review fix round 3: over-claimed; renamed to test_the_waiting_colour_follows_the_w_flag with stronger assertions. Added and replaced within this hand-back, never committed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_the_waiting_colour_follows_the_w_flag",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8eb236d164de536fe88569d977e21ac136315951bbd537281bfbd1e405a45395",
+    "frozen_at_step": "fix-3",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "name review fix round 3: replaces test_only_a_held_row_is_coloured_as_waiting; covers existing class logic, its bite checked against the mutant that colours every badge",
+      "date": "2026-12-23"
+    }
   }
 ]

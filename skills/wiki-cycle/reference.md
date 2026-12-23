@@ -112,7 +112,7 @@ The user asks "what did we load?" or "morning report": show the run's report (`/
 
 Step 8.5, after the page is built. The artifact tools are the session's own (`guide`, `list_artifacts`, `publish`, `declare_capabilities`, `read_declaration`, `publish_version`, `db_list`); a session may have none.
 
-1. **Look first**, so a run never gets a second artifact: call `list_artifacts` with `<notebook> <run id>` as the `query`. A match whose title ends with ` — <notebook> <run id>` (the suffix the build adds to the page's `<title>`), whatever stands before it, so that an edited template still finds it, means it was published and the link was not recorded: record that link, declare `{db:{}}` if it is not declared, and publish nothing. If this call fails, publish nothing and treat it as a failed publish.
+1. **Look first**, so a run never gets a second artifact: take the suffix from the built `review-page.html`'s own `<title>`, the text after its last ` — ` as displayed (`&amp;` is `&`). The build puts the notebook's folder name and the run id there, and the folder's name may not be the one you call the notebook. Call `list_artifacts` with that suffix as the `query`; the query matches part of a title, so this one query is enough. A match whose title ends with ` — <that suffix>`, whatever stands before it, so that an edited template still finds it, means it was published and the link was not recorded: record that link, declare `{db:{}}` if it is not declared, and publish nothing. If this call fails, publish nothing and treat it as a failed publish.
 2. **Publish**: the tools' `guide` first (and `describe_capabilities`, for the page's `db`), then publish `review-page.html` as a private artifact. Write the link, alone on one line, to `<run-folder>/review-page-url.txt` at once, then declare `{db:{}}`, which lets the page save the user's marks.
 3. **Report**: add one line to ⚠️ Needs you, `Review page: <link> (open to discuss: "go through the <notebook> ingest review")`.
 
@@ -123,7 +123,7 @@ Step 8.5, after the page is built. The artifact tools are the session's own (`gu
 
 **Published but `db` not declared** (declaring it failed): the link stays recorded. Add `Step 8.5 | declare the page's db | the published page without it | <why>` to `fallbacks.txt`, the Decisions log and the report's Fallbacks section, and in ⚠️ Needs you `Review page: <link>; marks typed into it will not save.`
 
-**`db` could not be checked** (`read_declaration` fails, or the session has no artifact tool): the link stays recorded and its link line stays in ⚠️ Needs you, with the check added: `Review page: <link> (open to discuss: "go through the <notebook> ingest review"); could not check whether marks save on this page.` Add `Step 8.5 | read the review page's db declaration | the recorded link, unchecked | <why>` to `fallbacks.txt` (write its header line first if the file is missing), the Decisions log and the report's Fallbacks section. Build nothing.
+**`db` could not be checked** (`read_declaration` fails, or the session has no artifact tool): the link stays recorded, and this line replaces its link line in ⚠️ Needs you: `Review page: <link> (open to discuss: "go through the <notebook> ingest review"); could not check whether marks save on this page.` Add `Step 8.5 | read the review page's db declaration | the recorded link, unchecked | <why>` to `fallbacks.txt` (write its header line first if the file is missing), the Decisions log and the report's Fallbacks section. Build nothing.
 
 ## Post-ingest discussion
 

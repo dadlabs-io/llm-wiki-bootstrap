@@ -59,8 +59,10 @@ artifact (`publish_version` with `base_version`), never a new artifact.
   page can be found again whatever the template's title says.
 - **Outputs:** `<rf>/review-page.html` and `<rf>/review-page-order.txt` (`n<TAB>slug<TAB>title`, the talk-through's
   order). The session records the link in `<rf>/review-page-url.txt`, at once after publishing.
-- **No second artifact for a run:** before any first publish the session calls `list_artifacts` with `<notebook> <run id>` as the
-  `query`. A match whose title ends with ` — <notebook> <run id>` (amended in fix round 2) means a publish happened and the link was not recorded:
+- **No second artifact for a run:** before any first publish the session calls `list_artifacts` with the suffix of the
+  built page's `<title>` (the text after its last ` — `: the notebook's folder name and the run id) as the `query`; the
+  query matches part of a title. A match whose title ends with ` — <that suffix>` (amended in fix rounds 2 and 3) means a
+  publish happened and the link was not recorded:
   record that link, declare `db` if it is not declared, and publish nothing new. If the list call fails, do not publish;
   treat it as a failed publish.
 - **One substitution pass** over the layout with a replacement function; the unfilled-blank check reads the layout's
@@ -304,7 +306,7 @@ none
      you" gives the file's path and says it is not published and marks typed into it do not save; then the page is
      rebuilt so the file holds the corrected report. Published but `db` not declared → the link is recorded, and the
      same two lines say marks will not save. On a resume whose `db` cannot be checked, the link line stays and says it
-     could not check whether marks save (amended in fix round 2). `--resume` with `review-page-url.txt` present → no rebuild, no publish,
+     could not check whether marks save (amended in fix round 2; one line, which replaces the plain link line, fix round 3). `--resume` with `review-page-url.txt` present → no rebuild, no publish,
      and the report's link line is added if it is missing; an existing data file is reused. `--resume` without it →
      the `list_artifacts` look comes before any publish. A resumed run whose
      scratchpad was written before this change (no Phase 7.5 or 8.5) builds no page.
@@ -342,7 +344,8 @@ none
     - Trivial stakes: yes — wording only
 12. **One end-to-end check of the skill, only on Mark's OK** — on a throwaway notebook and run folder (templates copied
     from the seeds), the session follows this branch's Step 7.5, Step 8.5 and discussion text: build, publish, declare
-    `db`, record the link, add the report line; Mark marks a row; the session reads it with `db_list` and opens that
+    `db`, record the link, add the report line; after the publish it also runs the look's query (reference.md, "Look
+    first") and requires it to find the new artifact (added in fix round 3); Mark marks a row; the session reads it with `db_list` and opens that
     row's talk. It includes one publish run the way an unattended run does it: a headless session with the permissions
     an unattended cycle has performs Step 8.5 on a throwaway run folder, and it is recorded whether it published, waited
     on a prompt or had no artifact tool (then the fallback lines appear). Done when the mark comes back and shapes the

@@ -134,3 +134,11 @@ It passes on cb67a41. The writer replaced the function (eval-case-writer-reply-r
 - wiki-cycle dry build, no model session: 55/55 cases built. The held row in the finished-talk case is held by `wiki-promote.py --auto --dry-run`; its new check is True untouched, False after `--unsure-yes`, False when filed. The resume-linked checks: a bare link line and a "will not save" line fail, the "could not check" line passes.
 - The `check.py` edits (resume-linked, finished talk) were written by the editing session on the orchestrator's order, not by eval-case-writer (tests/skills/README.md, "Who writes the cases"). No baseline entry was added; no model has run the new wording.
 - All 83 files of tests/scripts: 82 passed, `test_dedup_content.py` failed 14/15 ("partial overlap") in the suite and in 1 of 6 repeats, 15/15 in the others; the test and `wiki-update.py` have no diff against cb67a41; cause not looked into.
+
+## Fix round 3 (2026-12-23)
+
+- Fixed SPEC3-1/RISK3-1 (look first: query and suffix from the built page's `<title>`), SPEC3-2 (step 12 runs the query after the publish), SPEC3-3, STD3-1 to STD3-6, RISK3-3. RISK3-2 and RISK3-4 left, by the requester's call.
+- Red then green: `test_a_held_row_with_no_status_shows_a_held_badge`. `test_the_waiting_colour_follows_the_w_flag` frozen green (added after a surviving mutant, renamed by name review).
+- `check.py` and `cases.json` were edited by the editing session on the orchestrator's order, not by eval-case-writer: the db check needs `db` with `read`/`unchecked` on one line; the never-will-not-save check strips the required phrase, then applies `REVIEW_NOT_SAVED` to lines about the page or marks; `REVIEW_NOT_SAVED` also matches "cannot" and a curly "n’t" (also widens the unpublished case's check); the two Fallbacks blocks share `_rv_fallback`; row 1 of the finished-talk prompt now approves the entry. Offline probe of the new rules: all as expected. No model run.
+- Hand mutation pass: `VERDICT: 14 mutants, 12 killed, 2 survived, 0 not applied`; both survivors killed by the browser tests (`VERDICT: 2 mutants, 2 killed, 0 survived, 0 not applied`).
+- wiki-cycle dry build: 55/55 cases built, no errors. All tests/scripts: `TOTAL: 83 passed, 0 failed`. check-freeze: exit 0.

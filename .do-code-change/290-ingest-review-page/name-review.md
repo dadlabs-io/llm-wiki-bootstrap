@@ -64,3 +64,8 @@
 - test_a_row_field_of_the_wrong_shape_is_refused: OK
 - test_a_section_of_the_wrong_shape_is_refused: OK
 - test_a_figure_of_the_wrong_shape_is_refused: OK
+
+## Fix round 3 (doubt-reviewer, haiku)
+
+- test_a_held_row_with_no_status_shows_a_held_badge: holds.
+- test_only_a_held_row_is_coloured_as_waiting: over-claims (table only; the held row's status words and `w` flag were not told apart). Fixed: renamed to test_the_waiting_colour_follows_the_w_flag, checks the table and the details, and the status words disagree with the flag; old entry retired. The renamed test was not sent back to a reviewer.

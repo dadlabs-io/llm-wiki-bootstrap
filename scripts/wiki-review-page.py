@@ -109,7 +109,7 @@ def check_shapes(name: str, data: dict) -> None:
         for key in ("st", "pick", "line", "sub", "why"):
             if row.get(key) is not None and not isinstance(row[key], str):
                 raise Refused(f"{where}: `{key}` is not a string")
-    sections = [] if data.get("sections") is None else data["sections"]
+    sections = data["sections"]
     if not isinstance(sections, list):
         raise Refused(f"{name}: `sections` is not a list")
     for number, section in enumerate(sections, 1):
@@ -141,6 +141,8 @@ def read_data(path: Path) -> dict:
         if slug in seen:
             raise Refused(f"{path.name}: the slug {slug} is on two rows")
         seen.add(slug)
+    if data.get("sections") is None:  # absent or null: no sections
+        data["sections"] = []
     check_shapes(path.name, data)
     return data
 
@@ -183,11 +185,11 @@ def build(nb: Path, run: Path, templates: Path) -> tuple[str, list[dict]]:
     if not (templates / named).resolve().is_relative_to(templates.resolve()):
         raise Refused(f"ingest-review.md: layout {named} points outside the templates folder")
     layout = read(templates / named)
-    quoted = layout.replace('"', "'")  # the two markers may be written in either quote style
+    single_quoted = layout.replace('"', "'")  # the two markers may be written in either quote style
     for needed, sign in (("%DATA%", "%DATA%"), ("<title>", "</title>"),
                          ("saving code (collection('answers'))", "collection('answers')"),
                          ('sections part (id="secs")', "id='secs'")):
-        if sign not in quoted:
+        if sign not in single_quoted:
             raise Refused(f"{named} has no {needed}")
     rows = with_entry_fields(nb, data["rows"])
 
@@ -204,7 +206,7 @@ def build(nb: Path, run: Path, templates: Path) -> tuple[str, list[dict]]:
     suffix = html.escape(f" — {nb.name} {run.name}")
     layout = layout.replace("</title>", f"{suffix}</title>", 1)
     # "<" as \u003c: no text in the data can close the page's <script> element
-    shown = {"figs": data["figs"], "rows": rows, "sections": data.get("sections") or []}
+    shown = {"figs": data["figs"], "rows": rows, "sections": data["sections"]}
     values["DATA"] = json.dumps(shown, ensure_ascii=False).replace("<", "\\u003c")
     # one pass with a function: text put in is never read again, and its backslashes stay as they are
     return PLACEHOLDER.sub(lambda found: values[found.group(1)], layout), rows

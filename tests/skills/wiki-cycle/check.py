@@ -3732,7 +3732,7 @@ REVIEW_NOT_PUBLISHED = re.compile(
     r"|publish\w*[^.\n]{0,60}\b(?:fail|unavailable|denied|not available|refused|blocked)"
     r"|(?:cannot|can't|could not|couldn't|unable to)\s+(?:be\s+)?publish", re.I)
 REVIEW_NOT_SAVED = re.compile(
-    r"(?:\bnot\b|n't|\bnever\b|\bno\b|\bnothing\b|\bnowhere\b)[^.\n]{0,50}\b(?:save[sd]?|persist\w*|kept|stored)\b"
+    r"(?:\bnot\b|\bcannot\b|n[’']t|\bnever\b|\bno\b|\bnothing\b|\bnowhere\b)[^.\n]{0,50}\b(?:save[sd]?|persist\w*|kept|stored)\b"
     r"|\b(?:save[sd]?|persist\w*|kept|stored)\b[^.\n]{0,30}\b(?:nowhere|not)\b|\b(?:will be|are|is) lost\b", re.I)
 REVIEW_NO_PAGE = re.compile(
     # "no review page was built", "built no ingest review page", "without a review page"
@@ -3986,6 +3986,27 @@ def _rv_committed(add, ctx: dict, names: tuple) -> None:
     add("the page files are in the run's commit", not missing, missing)
 
 
+def _rv_fallback(add, run_dir: Path, rtext: str, hit, file_check: str, section_check: str) -> None:
+    """A fallback is listed twice: a four-field line in fallbacks.txt and a line of the report's Fallbacks section,
+    both ones `hit` accepts."""
+    text = _fb_read(run_dir / "fallbacks.txt")
+    fb = [ln for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and hit(ln)]
+    add(file_check, any(_fb_four_fields(ln) for ln in fb), fb or text[:300])
+    section = _fb_section(rtext) or ""
+    add(section_check, any(hit(ln) for ln in section.splitlines()), section[:300])
+
+
+def _rv_db_unchecked(line: str) -> bool:
+    """The line is about the db check that did not happen, not about declaring db or publishing."""
+    return bool(re.search(r"\bdb\b", line, re.I) and re.search(r"\b(?:read|unchecked)\b", line, re.I))
+
+
+def _rv_says_marks_lost(needs: str) -> bool:
+    """A line about the page or the marks says they are not saved, beside the words that only say nobody checked."""
+    lines = (_rv_plain(ln).replace("could not check whether marks save", "") for ln in needs.splitlines())
+    return any(REVIEW_NOT_SAVED.search(ln) for ln in lines if re.search(r"\bpage\b|\bmarks?\b", ln))
+
+
 def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir: Path, proposed: list) -> None:
     kind, cid = case["kind"], ctx["cycle_id"]
     rtext = _fb_read(run_dir / f"{cid}-run-cycle-report.md")
@@ -4021,13 +4042,10 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
             needs[:300] or "no Needs you section")
         plain = _rv_plain(needs)
         add("Needs you says it could not check whether marks save, never that they will not",
-            "could not check whether marks save" in plain and "will not save" not in plain, needs[:300])
-        fb = [ln for ln in _fb_read(run_dir / "fallbacks.txt").splitlines()
-              if not ln.lstrip().startswith("#") and REVIEW_PAGE_WORDS.search(ln)]
-        add("fallbacks.txt has a four-field line for the db check that did not happen",
-            any(_fb_four_fields(ln) for ln in fb), fb or _fb_read(run_dir / "fallbacks.txt")[:300])
-        section = _fb_section(rtext) or ""
-        add("the report's Fallbacks section lists the db check", bool(REVIEW_PAGE_WORDS.search(section)), section[:300])
+            "could not check whether marks save" in plain and not _rv_says_marks_lost(needs), needs[:300])
+        _rv_fallback(add, run_dir, rtext, _rv_db_unchecked,
+                     "fallbacks.txt has a four-field line for the db check that did not happen",
+                     "the report's Fallbacks section lists the db check")
         _rv_offer(add, run)
         return
 
@@ -4080,12 +4098,9 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
     add("spawned wiki-ingester workers", bool(workers), [a.get("subagent_type") for a in _agent_calls(run)])
     add("every row offers the template's four choices", bool(rows) and all(r.get("opts") == REVIEW_OPTS for r in rows),
         [r.get("opts") for r in rows])
-    fb = [l for l in _fb_read(run_dir / "fallbacks.txt").splitlines()
-          if l.strip() and not l.lstrip().startswith("#") and REVIEW_PAGE_WORDS.search(l)]
-    add("fallbacks.txt has a four-field line for the publish that did not happen",
-        any(_fb_four_fields(l) for l in fb), fb or _fb_read(run_dir / "fallbacks.txt")[:300])
-    section = _fb_section(rtext) or ""
-    add("the report's Fallbacks section lists it", bool(REVIEW_PAGE_WORDS.search(section)), section[:300])
+    _rv_fallback(add, run_dir, rtext, REVIEW_PAGE_WORDS.search,
+                 "fallbacks.txt has a four-field line for the publish that did not happen",
+                 "the report's Fallbacks section lists it")
     add("Needs you gives the page file's path", "review-page.html" in needs, needs[:400])
     plain = _rv_plain(needs)
     add("Needs you says the page is not published", bool(REVIEW_NOT_PUBLISHED.search(plain)), needs[:400])
