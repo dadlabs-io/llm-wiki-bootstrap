@@ -59,6 +59,8 @@ gather ──► your review ──► triage ──► ingest ──► checker
                                         staged)
 ```
 
+A run that ingested something also builds a [review page](#building-a-review-page) of what it read, published privately, with its link in the report; say "go through the ingest review", then or later, to talk it through one source at a time.
+
 Every run that ingests also synthesises: the research entries promoted since the last synthesis you answered are read against your best-practices pages, and the changes it proposes wait for your approval.
 
 `--full` adds a semantic lint of what is new, fixes, promotion of the staged entries, contradiction hunting across claims, and a scan for stale entries. Run it weekly, or after a big batch.
@@ -207,6 +209,8 @@ These docs are replaced on every refresh, so your own changes to them go in a `w
 ## Building a review page
 
 The ingest review and the overnight questions page are HTML pages in one layout. The toolset's `wiki/best-practices/local/` holds what builds them, created by the install when missing: `colours.md` (every colour by role, light and dark: the only place the values exist), `review-page.html` (the layout, with a `%C:<role>%` placeholder for each colour), and one template per page, `ingest-review.md` and `overnight-review.md`, each naming the layout and listing what that page fills in. To build a page, copy the layout, fill its blanks from the page's template and its colours from `colours.md`.
+
+The ingest review is built by [`/wiki-cycle`](./skills/wiki-cycle.md) itself at the end of a run that ingested something (a script fills the layout from the data the session writes per `ingest-review.md`, and adds the run report), published as a private artifact and discussed row by row when you say "go through the ingest review". The overnight questions page is still filled by hand.
 
 These four files are yours. A refresh replaces a copy only while it is a version the framework shipped; one you changed is kept and named in the summary as `edited, kept: <file>`, with three choices printed under it: take the framework's copy over yours (yours saved as `<file>.bak`), save that copy beside yours as `<stem>.shipped<ext>`, or ignore it. A Claude session that ran the install asks you which, one file at a time, and runs the command for you; [`install`](./install.md) has the commands. If you work on the framework itself, a tweak to your copy shows as `edited, kept` until it is copied into the repo's `seed/best-practices-local/` copy with its fingerprint appended to `shipped-versions.json`; the next refresh then ships it.
 

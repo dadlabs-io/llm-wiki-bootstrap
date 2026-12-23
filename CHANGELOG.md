@@ -9,6 +9,15 @@
 
 ---
 
+## 2026-12-23
+
+### A cycle that ingests builds a review page to talk through (task #290)
+- **Why**: a run's report says what was filed, not what each source could mean for us; Mark wants a page to mark up and then go through one row at a time.
+- **What**: `/wiki-cycle` writes `review-page-data.txt` (Step 7.5, from the toolset's `local/ingest-review.md`, read every run), builds the page with the new `wiki-review-page.py` (Step 8.5), publishes it as a private artifact and puts the link in the report's Needs you; "go through the ingest review" discusses it, and Mark can ask for a rebuild (same link, never a second artifact). A failed build or publish never stops a run.
+- **Dependencies**: `markdown-it-py`, `linkify-it-py`.
+- **Tests**: `test_review_page.py`, `test_review_page_browser.py`; the new `wiki-cycle` model cases; a hand mutation pass on the script.
+- **Migration**: none to run now; prepared on `features/290-ingest-review-page`, not merged, not installed.
+
 ## 2026-12-20
 
 ### The toolset's `local/` gets the review-page template and colours page, kept once edited (task #280)
