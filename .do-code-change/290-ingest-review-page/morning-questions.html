@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>llm-wiki-bootstrap — overnight questions (2026-12-23, #290)</title>
+<meta name="claude:search" content="A short list of assumptions and questions from an overnight build of the ingest review page, each with a recommendation, three answer buttons and a note box that saves. It reads like a one-page memo for a morning review.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff,#2a201c);--ink:light-dark(#1a1817,#f3ebe7);--mute:light-dark(#5b5452,#bfb3ae);--teal:light-dark(#0d7680,#4fc0c9);--claret:light-dark(#990f3d,#ff7aa2);--line:light-dark(#e9cfc7,#4a3a34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800;margin:0 0 12px}
+.lead{font-size:17px;max-width:68ch}
+.state{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 8px;font-weight:600}
+.state span b{color:var(--teal)}
+#banner{background:var(--claret);color:#fff;padding:10px 14px;border-radius:6px;margin:12px 0}
+h2{font-size:22px;margin:36px 0 10px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;margin:0 0 14px}
+article h3{margin:0 0 6px;font-size:18px;line-height:1.3}
+.k{font-size:13px;font-weight:600;color:var(--mute)}
+.rec{border-inline-start:4px solid var(--teal);padding:6px 12px;margin:10px 0;background:light-dark(#eef7f7,#1f2e30)}
+.rec b{color:var(--teal)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+textarea{width:100%;min-height:70px;font:inherit;font-size:16px;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:light-dark(#fffaf8,#1c1512);color:var(--ink)}
+button:disabled,textarea:disabled{opacity:.55;cursor:wait}
+</style></head><body><main>
+<h1>Overnight questions on #290, the ingest review page</h1>
+<p class="lead">You said to use my judgement and keep going, so nothing below blocked the work. Each item is either an assumption I made or something only you can decide. Each has my recommendation. Choose an answer or leave a note; both save as you go. In the morning I'll read them and act on them.</p>
+<div class="state" id="state"></div>
+<div id="banner" hidden></div>
+<div id="list"></div>
+</main>
+<script>
+{
+const ITEMS=[
+ {id:'step12',g:'Decisions for you',t:'Run step 12, the real end-to-end test, this morning?',
+  bg:'Step 12 makes a throwaway cycle follow the new skill text: build the page, create it, record the link, then you mark a row and I talk it through. It also runs one publish the way an unattended overnight run does, to see whether it publishes, waits on a prompt or falls back. It needs you to mark a row, so I could not run it overnight.',
+  rec:'Yes, first thing. About 20 minutes of your time, and one small headless session.'},
+ {id:'fullrun',g:'Decisions for you',t:'When do we run the paid full run-through?',
+  bg:'Overnight I ran only the new skill cases, red on the old code and then green, as you said. The full wiki-cycle suite has not run on this branch.',
+  rec:'Run it after step 12 and before the install, so the install goes on a green suite.'},
+ {id:'install',g:'Decisions for you',t:'Install #280 and #290 together?',
+  bg:'#280 (the templates) is committed but not installed. #290 builds on it. The install is one refresh of the global tooling.',
+  rec:'Yes, once step 12 and the full run-through are green. I will not install until you say go.'},
+ {id:'testpage',g:'Decisions for you',t:'Delete the step 6 test page afterwards?',
+  bg:'The "Ingest review — review-test 2026-12-12-01" page holds 8 copied rows and your two test marks. It is private to you.',
+  rec:'Keep it until step 12 passes, then delete it. Deleting needs your confirmation on the delete prompt.'},
+ {id:'eight',g:'Assumptions I made',t:'Step 6 used 8 of the run\'s 38 entries',
+  bg:'The plan said to copy all the entries from the 2026-12-12 run. I copied 8 that cover every case the page has to handle: six folders, the longest file name and one rejected entry. The other 30 would only add more rows of the same kinds.',
+  rec:'Fine as it is. Step 12 and the first real cycle show a full-size page.'},
+ {id:'template',g:'Assumptions I made',t:'The template wording is a best guess',
+  bg:'You said the template is best guess for now and will be tweaked. The page takes its words, choices and row fields from local/ingest-review.md, so a tweak there reaches the next page with no code change.',
+  rec:'After the first real page, tell me what reads wrong and I will change the template.'},
+ {id:'gaps',g:'Assumptions I made',t:'Known small gaps in the page builder, left as they are',
+  bg:'A note typed less than a second before a reload can be lost. A malformed data file can crash (exit 1) where a clean refusal (exit 2) would be nicer; the cycle treats both the same. A staged entry that has lost its sidecar file shows under "rejected". The old _proposed_metadata.json file name is not read; it only exists in May-era archive folders. A % sign in a notebook name would break the title; notebook names never have one.',
+  rec:'Leave them all, per your rule: bad input fails loudly and is fixed when it is real.'},
+ {id:'db',g:'Assumptions I made',t:'Marks are kept with the artifact, so a rebuild keeps them',
+  bg:'Your step 6 test proved this. The page was rebuilt as a new version of the same artifact, and both marks survived, including the one with the longest file name. Three corner cases of the database were not seen and were not tested: what the page shows when the first load comes back empty, which document names the database refuses, and whether a refused save can be retried later.',
+  rec:'Treat these as closed unless one shows up in real use.'},
+];
+const OPTS=['Agree','Disagree','Discuss'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let html='',last='';
+for(const it of ITEMS){if(it.g!==last){html+=`<h2>${esc(it.g)}</h2>`;last=it.g}
+ html+=`<article><h3>${esc(it.t)}</h3><p>${esc(it.bg)}</p><div class="rec"><b>My recommendation:</b> ${esc(it.rec)}</div>
+ <div class="seg">${OPTS.map(o=>`<button type="button" data-r="${esc(it.id)}" data-o="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div>
+ <label class="k" for="n-${esc(it.id)}">Your note</label><textarea id="n-${esc(it.id)}" data-r="${esc(it.id)}"></textarea></article>`}
+document.getElementById('list').innerHTML=html;
+const ans={},note={},dirty=new Set(),busy=new Set(),failed=new Set(),timers={},ids=new Set(ITEMS.map(i=>i.id));
+let col=null,state='loading';
+const banner=t=>{const b=document.getElementById('banner');b.textContent=t;b.hidden=!t};
+const enable=()=>{for(const c of document.querySelectorAll('.seg button,textarea'))c.disabled=state==='loading'};
+const count=()=>{const k=ITEMS.filter(i=>ans[i.id]||note[i.id]).length;
+ document.getElementById('state').innerHTML=`<span><b>${k}</b> of ${ITEMS.length} answered</span><span>${state==='loading'?'Loading saved answers…':state==='ready'?'Saving as you go':'Not saving'}</span>`};
+const paint=(id,typing)=>{for(const x of document.querySelectorAll(`.seg button[data-r="${CSS.escape(id)}"]`))x.setAttribute('aria-pressed',x.dataset.o===ans[id]?'true':'false');
+ const t=document.getElementById('n-'+id);if(t&&t!==typing)t.value=note[id]||'';count()};
+const off=()=>{clearTimeout(limit);state='off';enable();count();banner('Answers will not save on this page. Copy what you want to keep.')};
+const limit=setTimeout(off,10000);
+const flush=id=>{if(state!=='ready'||busy.has(id)||!dirty.has(id))return;busy.add(id);dirty.delete(id);
+ (async()=>col.doc(id).set({choice:ans[id]||'',note:note[id]||'',updated:new Date().toISOString()}))().then(
+  ()=>{busy.delete(id);if(failed.delete(id)&&!failed.size&&state==='ready')banner('');flush(id)},
+  ()=>{busy.delete(id);dirty.add(id);failed.add(id);if(state==='ready')banner('Your last answer was not saved. Change it again to retry.')})};
+const edited=id=>{dirty.add(id);clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),800)};
+const arrived=snap=>{if(state==='off')return;
+ for(const d of snap.docs){if(!ids.has(d.id)||dirty.has(d.id)||busy.has(d.id))continue;const v=d.data();ans[d.id]=v.choice||'';note[d.id]=v.note||'';paint(d.id)}
+ if(state==='loading'){clearTimeout(limit);state='ready';enable();banner('')}count()};
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b||b.disabled)return;const id=b.dataset.r;ans[id]=ans[id]===b.dataset.o?'':b.dataset.o;paint(id);edited(id)});
+document.addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;const id=t.dataset.r;note[id]=t.value;paint(id,t);edited(id)});
+addEventListener('pagehide',()=>{for(const id of [...dirty])flush(id)});
+enable();count();
+(async()=>{const db=await window.claude?.use?.('db');if(!db)return off();if(state==='off')return;
+ col=db.collection('answers');col.onSnapshot(arrived,off)})().catch(off);
+}
+</script>
+</body></html>
