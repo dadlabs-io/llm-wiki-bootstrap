@@ -20,3 +20,14 @@ Decisions put one at a time, in requirements.md's order.
   Recorded as a Fact. Decisions 8-11 (mechanics) taken as recommended, shown to him once as a list.
 - Mark verbatim, after the shown list: "proceed"
   Requirements accepted. Size: full (decided by the run on the #280 precedent: a skill behaviour change, a new builder script and changed seeded files that the install ships; red-then-green tests). Branch: features/290-ingest-review-page (the #280 precedent; told Mark).
+
+## Plan confirmation — 2026-12-22
+
+Shown: plan.md beside plan-red-team.md. Plan errors from the red-team applied and listed as fixed. Mechanics decided by the run and shown once: list_artifacts look before publishing (no second page), bare https URLs linked, a hanging publish call accepted as a trade-off. Decisions needed: none. step_gates: none.
+
+- Live test page (step 6), Mark verbatim: "yes like a fake page that shows summaries? Thats cool do what you ythink isd bvest once we are donje we can do a test. A real test. But test now too"
+  Recorded: step 6 runs, one private test page from a copy of the 2026-12-12 entries; step 12 (a real run) after the build, as planned.
+- Paid skill cases, Mark verbatim: "yeah just test what you need to for the new part, then we will do a paid fill run throughj after"
+  Recorded: new cases only, red-then-green; a full paid run-through after the build.
+- Step 11 (docs) Trivial stakes: yes, Mark verbatim: "yup sounds good"
+  Recorded: step 11 exempt from the mutation pass.
