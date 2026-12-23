@@ -143,12 +143,12 @@ def render_without(skill: str, ref: str | None, dest: Path, repo: Path = REPO) -
 
 
 def build_toolset(root: Path, repo: Path = REPO, without: str | None = None) -> Path:
-    """The sandbox's global toolset: the repo's files as an install lays them out (toolset_files()),
-    added beside whatever the suite already put there (e.g. another pack's usage pages). ``without``
-    names a skill whose own usage page is left out (--ablation: the page carries its walkthrough)."""
+    """The sandbox's global toolset: the repo's files as an install lays them out (toolset_files() and the
+    seeded local/ files), added beside whatever the suite already put there (e.g. another pack's usage pages).
+    ``without`` names a skill whose own usage page is left out (--ablation: the page carries its walkthrough)."""
     sys.path.insert(0, str(REPO / "scripts"))
-    from _install_tooling import toolset_files
-    for rel, src in toolset_files(repo).items():
+    from _install_tooling import toolset_files, toolset_seeded_files
+    for rel, src in {**toolset_files(repo), **toolset_seeded_files(repo)}.items():
         if without and src.parent.name == "wiki-seed" and src.parent.parent.name == without \
                 and src.parent.parent.parent.name == "skills":
             continue
