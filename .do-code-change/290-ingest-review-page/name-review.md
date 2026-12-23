@@ -1,0 +1,45 @@
+# Name review
+
+## Step 1 (one doubt-reviewer, haiku)
+
+- test_three_rows_build_a_page: ok
+- test_the_table_shows_each_row_under_its_folder: ok
+- test_a_rejected_entry_still_builds: ok
+- test_the_ingest_template_describes_a_discussion_page: over-claims (no assertion checked the discussion purpose). Fixed: assertion added; re-frozen.
+- test_the_review_page_builder_is_installed: over-claims (the reviewer read the checked file as the source; it is the install destination, which the brief did not make clear). Assertion added all the same: the installed copy equals the package's script; re-frozen.
+
+## Step 3 (one doubt-reviewer, haiku)
+
+- test_a_bad_data_file_is_refused: ok
+- test_a_bad_slug_is_refused: ok, with a weak assertion noted (path cases could pass on a "no entry" message). Fixed: "path" is now required; re-frozen.
+- test_a_slug_matching_two_files_is_refused: ok
+- test_a_missing_template_is_refused: over-claims (two layout-line cases are not missing files). Fixed: moved to test_a_bad_layout_line_is_refused; both frozen again.
+- test_a_page_that_cannot_be_filled_is_refused: ok
+- test_a_failed_write_exits_one: ok
+
+## Step 4 (one doubt-reviewer, haiku)
+
+- test_a_layout_with_the_report_blank_needs_the_report_file: ok
+- test_the_run_report_is_at_the_bottom_of_the_page: over-claims "at the bottom". Fixed: #report must be main's last element.
+- test_a_layout_without_the_report_shows_no_report_link: could pass vacuously. Fixed: the header shows no link at all.
+- test_markup_in_the_report_is_shown_as_text: the raw img tag not asserted as text. Fixed.
+- test_a_bare_https_url_is_a_link: ok
+- test_a_wide_report_can_be_read_on_a_phone: a narrow desktop window. Fixed: is_mobile and has_touch. Cut-off content is what it checks; a scrolling box counts as readable (plan.md's wording).
+- test_the_overnight_template_leaves_the_report_empty: ok
+
+## Step 5 (one doubt-reviewer, haiku)
+
+- test_a_mark_survives_a_reload, test_loading_writes_nothing, test_the_controls_wait_for_the_saved_marks, test_one_write_per_row_is_under_way_at_a_time, test_an_overnight_page_saves_under_the_row_number, test_a_page_that_cannot_save_says_so, test_a_rejected_write_is_reported: ok
+- test_a_later_snapshot_leaves_a_marked_row_alone: over-claims (only an unsaved mark, note not checked). Fixed: renamed to test_a_later_snapshot_leaves_an_unsaved_mark_alone, note assertion added, old entry retired.
+- test_documents_that_do_not_load_stop_every_write: over-claims "every write" (clicks only). Fixed: a typed note added.
+
+## Step 5, the two tests added afterwards (one doubt-reviewer, haiku)
+
+- test_the_warning_goes_once_the_retry_saves: over-claims the timing (end state only). Fixed: the warning is checked still there between the click and the save.
+- test_a_write_that_throws_is_reported: ok
+- Also re-frozen after the hand-back review: test_a_wide_report_can_be_read_on_a_phone could not fail (same name, check repaired and seen failing).
+
+## Step 2 (one doubt-reviewer, haiku)
+
+- test_sections_are_headed_lists_after_the_table: over-claims (no position check against the table, no list-under-heading check). Fixed: assertions added; re-frozen.
+- test_the_ingest_template_names_the_two_sections: over-claims (names not tied to the `sections` bullet). Fixed: assertion made stricter; re-frozen.

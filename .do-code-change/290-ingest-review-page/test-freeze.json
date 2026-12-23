@@ -1,0 +1,647 @@
+[
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_three_rows_build_a_page",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bab2320cc015e4d8dfba8a5d35b868c4dfe46433bc24f773e2f8e3b07464ac24",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_three_rows_build_a_page",
+      "exit": 1,
+      "tail": "FAIL test_three_rows_build_a_page: exit 0  [(1, 'Traceback (most recent call last):\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\wiki-review-page.py\", line 11, in <module>\\n    raise SystemExit(main())\\n                     ~~~~^^\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\wiki-review-page.py\", line 7, in main\\n    raise NotImplementedError\\nNotImplementedError\\n')]\nFAIL test_three_rows_build_a_page: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpfu9fkupg\\\\vault\\\\notebooks\\\\nb\\\\_inbox\\\\reports\\\\2026-12-22\\\\2026-12-22-01\\\\review-page.html'\n0/2 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_the_table_shows_each_row_under_its_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c8818e6246b5266577bc5ab21889bf65c9c46dd2fd1d43ed53ee5e270126072c",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_the_table_shows_each_row_under_its_folder",
+      "exit": 1,
+      "tail": "FAIL test_the_table_shows_each_row_under_its_folder: folder headings, each over its rows, numbered in table order  [[('', ['1'], '1\\tAlpha agent\\tHeld: unsure\\tCard\\t\\nDiscuss\\nCard\\nHand off\\nNothing for us'), ('', ['2'], '2\\tBeta tool\\tStaged\\tCard\\t\\nDiscuss\\nCard\\nHand off\\nNothing for us'), ('', ['3'], '3\\tGamma </script> %DATA% \\\\1 <b>title</b>\\tStaged\\tCard\\t\\nDiscuss\\nCard\\nHand off\\nNothing for us')]]\nPASS test_the_table_shows_each_row_under_its_folder: each number links to its https source\nPASS test_the_table_shows_each_row_under_its_folder: a source that is not https has no link\nFAIL test_the_table_shows_each_row_under_its_folder: what the source says links to the row's details  [<a href=\"#i1\">Alpha agent</a>]\nFAIL test_the_table_shows_each_row_under_its_folder: raised TimeoutError: Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#tb td.t\").first.locator(\".sub\")\n2/5 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_rejected_entry_still_builds",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "39e1754660578638d07b19d4b096661ded2d9973c22a680333d64101119cb837",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_rejected_entry_still_builds",
+      "exit": 1,
+      "tail": "FAIL test_a_rejected_entry_still_builds: exit 0  [(1, 't(main())\\n                     ~~~~^^\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\wiki-review-page.py\", line 92, in main\\n    page, rows = build(Path(topic_root(args.topic)), run, args.templates)\\n                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\wiki-review-page.py\", line 71, in build\\n    rows = with_entry_fields(nb, data[\"rows\"])\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\wiki-review-page.py\", line 53, in with_entry_fields\\n    path = paths[given[\"slug\"]]\\n           ~~~~~^^^^^^^^^^^^^^^\\nKeyError: \\'kept-sidecar\\'\\n')]\nFAIL test_a_rejected_entry_still_builds: with a sidecar its target folder is the group; without one the group is rejected  [[]]\n0/2 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "developer's own slip before any production code: the expected list carried a stray [::-1]; 'rejected' sorts before 'research/long-term' as plan.md's sort by group says",
+        "date": "2026-12-23",
+        "step": 1,
+        "hash": "39e1754660578638d07b19d4b096661ded2d9973c22a680333d64101119cb837"
+      }
+    ],
+    "unfrozen_reason": "developer's own slip before any production code: the expected list carried a stray [::-1]; 'rejected' sorts before 'research/long-term' as plan.md's sort by group says"
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_the_ingest_template_describes_a_discussion_page",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e426c06740dad93d1a4842ed71b40391450c3d0131bbc0a73632b05065385a8e",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_the_ingest_template_describes_a_discussion_page",
+      "exit": 1,
+      "tail": "PASS test_the_ingest_template_describes_a_discussion_page: every blank of the layout the session fills has its row\nFAIL test_the_ingest_template_describes_a_discussion_page: the choices are the four about meaning\nFAIL test_the_ingest_template_describes_a_discussion_page: every field the session writes is named  [['line', 'slug', 'sub']]\nFAIL test_the_ingest_template_describes_a_discussion_page: the approval wording is gone\n1/4 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claimed a discussion page; assertion added for the discussion purpose, none removed",
+        "date": "2026-12-23",
+        "step": 1,
+        "hash": "e426c06740dad93d1a4842ed71b40391450c3d0131bbc0a73632b05065385a8e"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claimed a discussion page; assertion added for the discussion purpose, none removed"
+  },
+  {
+    "file": "tests/scripts/test_install_manifest.py",
+    "test_name": "test_the_review_page_builder_is_installed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6b967561fbc1d14b8af4c02acba730e6d12e2a674bdfb1931c87aca7596c05d2",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_install_manifest.py",
+      "exit": 1,
+      "tail": "PASS an edited file is left and named\nPASS a file the install never wrote is untouched\nPASS the .venv is removed\nPASS the manifest goes last\nPASS empty skill folders go; one holding a kept file stays\nPASS agents are removed\nPASS a second uninstall with no manifest refuses\nPASS remove_hooks takes out our three entries\nPASS ... keeps another tool's hook and every other setting\nPASS ... drops an event left empty\nPASS ... and backs the file up first\n21/22 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name claimed installed; assertion added that the installed copy equals the package's script, none removed",
+        "date": "2026-12-23",
+        "step": 1,
+        "hash": "6b967561fbc1d14b8af4c02acba730e6d12e2a674bdfb1931c87aca7596c05d2"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name claimed installed; assertion added that the installed copy equals the package's script, none removed"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_sections_are_headed_lists_after_the_table",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "71e8e08a7a5538235ef9b63443f44751211db7bc83864b3404d0ad6e0c37bdaa",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_sections_are_headed_lists_after_the_table",
+      "exit": 1,
+      "tail": "FAIL test_sections_are_headed_lists_after_the_table: a section with items has its heading after the table, an empty one none  [['What we ingested', 'Details']]\nFAIL test_sections_are_headed_lists_after_the_table: its items are a list, shown as text  [[]]\nPASS test_sections_are_headed_lists_after_the_table: the page's script throws no error\nPASS test_sections_are_headed_lists_after_the_table: no sections in the data renders none\nPASS test_sections_are_headed_lists_after_the_table: the page's script throws no error\n3/5 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: position after the table and the list-under-heading link were not asserted; assertions added, none removed",
+        "date": "2026-12-23",
+        "step": 2,
+        "hash": "71e8e08a7a5538235ef9b63443f44751211db7bc83864b3404d0ad6e0c37bdaa"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: position after the table and the list-under-heading link were not asserted; assertions added, none removed"
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_the_ingest_template_names_the_two_sections",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "87a54d6a1180914e3eda3153f24c1f0d8f377a20b85a8cb45de14c03e7fd1595",
+    "frozen_at_step": 2,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_the_ingest_template_names_the_two_sections",
+      "exit": 1,
+      "tail": "FAIL test_the_ingest_template_names_the_two_sections: both sections are named\nFAIL test_the_ingest_template_names_the_two_sections: they go in the data's sections\nPASS test_the_ingest_template_names_the_two_sections: %EXTRA% is left empty\n1/3 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the names were not tied to the sections bullet; assertion made stricter",
+        "date": "2026-12-23",
+        "step": 2,
+        "hash": "87a54d6a1180914e3eda3153f24c1f0d8f377a20b85a8cb45de14c03e7fd1595"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the names were not tied to the sections bullet; assertion made stricter"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_slug_matching_two_files_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9903821ed4acac73cace9c0a1f6544af71fc7a99588218579fc2178093bbfe5b",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_slug_matching_two_files_is_refused",
+      "exit": 1,
+      "tail": "FAIL test_a_slug_matching_two_files_is_refused: two files of one name: exit 2 with one line naming ['_inbox/proposed/beta-tool.md', 'wiki/research/active/beta-tool.md']  [(0, '')]\nFAIL test_a_slug_matching_two_files_is_refused: two files of one name: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\n0/2 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_page_that_cannot_be_filled_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "991fd906c3c4c66c583831b33fbe4b280f5ee4c9f31037588a25427bfa3c63e3",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_page_that_cannot_be_filled_is_refused",
+      "exit": 1,
+      "tail": "FAIL test_a_page_that_cannot_be_filled_is_refused: a colour role missing: exit 2 with one line naming ['acc-soft']  [(1, '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\wiki-review-page.py\", line 83, in <lambda>\\n    return PLACEHOLDER.sub(lambda found: values[found.group(1)], layout), rows\\n                                         ~~~~~~^^^^^^^^^^^^^^^^\\nKeyError: \\'C:acc-soft\\'\\n')]\nPASS test_a_page_that_cannot_be_filled_is_refused: a colour role missing: the run folder is unchanged\nFAIL test_a_page_that_cannot_be_filled_is_refused: a blank with no value: exit 2 with one line naming ['%HOW%']  [(1, '~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\wiki-review-page.py\", line 83, in <lambda>\\n    return PLACEHOLDER.sub(lambda found: values[found.group(1)], layout), rows\\n                                         ~~~~~~^^^^^^^^^^^^^^^^\\nKeyError: \\'HOW\\'\\n')]\nPASS test_a_page_that_cannot_be_filled_is_refused: a blank with no value: the run folder is unchanged\nFAIL test_a_page_that_cannot_be_filled_is_refused: a layout without %DATA%: exit 2 with one line naming ['%DATA%']  [(0, '')]\nFAIL test_a_page_that_cannot_be_filled_is_refused: a layout without %DATA%: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_page_that_cannot_be_filled_is_refused: a layout without a title: exit 2 with one line naming ['<title>']  [(0, '')]\nFAIL test_a_page_that_cannot_be_filled_is_refused: a layout without a title: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\n2/8 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_failed_write_exits_one",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "115d1c936feafbbc31309c951f493deb7fcabc4007ff457956608e1359485891",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_failed_write_exits_one",
+      "exit": 1,
+      "tail": "FAIL test_a_failed_write_exits_one: exit 1 with one line naming the file  [(1, \"al\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp39cpjlpd\\\\\\\\vault\\\\\\\\notebooks\\\\\\\\nb\\\\\\\\_inbox\\\\\\\\reports\\\\\\\\2026-12-22\\\\\\\\2026-12-22-01\\\\\\\\review-page.html.tmp.41276.8bf3108c' -> 'C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmp39cpjlpd\\\\\\\\vault\\\\\\\\notebooks\\\\\\\\nb\\\\\\\\_inbox\\\\\\\\reports\\\\\\\\2026-12-22\\\\\\\\2026-12-22-01\\\\\\\\review-page.html'\\n\")]\n0/1 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_bad_slug_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4d5627ad4219918d5df4aa1209524b846e03df4a76eb4c379bb515dc8477ea4a",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_bad_slug_is_refused",
+      "exit": 1,
+      "tail": "PASS test_a_bad_slug_is_refused: a row with no slug: the run folder is unchanged\nFAIL test_a_bad_slug_is_refused: a repeated slug: exit 2 with one line naming ['slug', 'beta-tool']  [(0, '')]\nFAIL test_a_bad_slug_is_refused: a repeated slug: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nPASS test_a_bad_slug_is_refused: a slug with a slash: exit 2 with one line naming ['slug', 'research/beta-tool']\nPASS test_a_bad_slug_is_refused: a slug with a slash: the run folder is unchanged\nPASS test_a_bad_slug_is_refused: a slug with a backslash: exit 2 with one line naming ['slug', 'a\\\\beta-tool']\nPASS test_a_bad_slug_is_refused: a slug with a backslash: the run folder is unchanged\nPASS test_a_bad_slug_is_refused: a slug with ..: exit 2 with one line naming ['slug', '..beta-tool']\nPASS test_a_bad_slug_is_refused: a slug with ..: the run folder is unchanged\nPASS test_a_bad_slug_is_refused: a slug with no entry: exit 2 with one line naming ['no-such-entry']\nPASS test_a_bad_slug_is_refused: a slug with no entry: the run folder is unchanged\n9/12 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "the helper rows_of crashed with a TypeError, so the first red was for the wrong reason; helper fixed (test source unchanged) and red witnessed again with the checks removed",
+        "date": "2026-12-23",
+        "step": 3,
+        "hash": "bb67efe6aa030002c90529565c35982b0b073d132cbfab78824d67a98ac0911f"
+      },
+      {
+        "reason": "name review round 1: the path cases now require the line to say path; assertions added, none removed",
+        "date": "2026-12-23",
+        "step": 3,
+        "hash": "4d5627ad4219918d5df4aa1209524b846e03df4a76eb4c379bb515dc8477ea4a"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the path cases now require the line to say path; assertions added, none removed"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_missing_template_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a99c1286b4855cfa3ce090393a5abfc7a1f0082dfe89cc6bb8ee1820abeffc84",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_missing_template_is_refused",
+      "exit": 1,
+      "tail": "FAIL test_a_missing_template_is_refused: no ingest-review.md: exit 2 with one line naming ['ingest-review.md']  [(1, \"n open\\n    return io.open(self, mode, buffering, encoding, errors, newline)\\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpldfo1axp\\\\\\\\templates\\\\\\\\ingest-review.md'\\n\")]\nPASS test_a_missing_template_is_refused: no ingest-review.md: the run folder is unchanged\nFAIL test_a_missing_template_is_refused: no colours.md: exit 2 with one line naming ['colours.md']  [(1, \"537, in open\\n    return io.open(self, mode, buffering, encoding, errors, newline)\\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmpc0ua8jfx\\\\\\\\templates\\\\\\\\colours.md'\\n\")]\nPASS test_a_missing_template_is_refused: no colours.md: the run folder is unchanged\nFAIL test_a_missing_template_is_refused: no layout file: exit 2 with one line naming ['review-page.html']  [(1, \"n open\\n    return io.open(self, mode, buffering, encoding, errors, newline)\\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\\\\\Users\\\\\\\\mark\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\2025-05-10_Temp\\\\\\\\tmphe7hhj9c\\\\\\\\templates\\\\\\\\review-page.html'\\n\")]\nPASS test_a_missing_template_is_refused: no layout file: the run folder is unchanged\nFAIL test_a_missing_template_is_refused: no layout: line: exit 2 with one line naming ['layout']  [(1, 'tes)\\n                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\wiki-review-page.py\", line 72, in build\\n    layout = (templates / front[\"layout\"]).read_text(encoding=\"utf-8\")\\n                          ~~~~~^^^^^^^^^^\\nKeyError: \\'layout\\'\\n')]\nPASS test_a_missing_template_is_refused: no layout: line: the run folder is unchanged\nFAIL test_a_missing_template_is_refused: a layout outside the folder: exit 2 with one line naming ['layout', 'outside.html']  [(0, '')]\nFAIL test_a_missing_template_is_refused: a layout outside the folder: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\n4/10 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the two layout-line cases moved unchanged to test_a_bad_layout_line_is_refused, since they are not missing files",
+        "date": "2026-12-23",
+        "step": 3,
+        "hash": "a99c1286b4855cfa3ce090393a5abfc7a1f0082dfe89cc6bb8ee1820abeffc84"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the two layout-line cases moved unchanged to test_a_bad_layout_line_is_refused, since they are not missing files"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_bad_layout_line_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "93ddef84b3abf50c8f6a89445163dc644a385d08d5c91010c82e7f698f4874bc",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "split by name review from test_a_missing_template_is_refused, whose red run covered these two cases before the refusals existed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_bad_data_file_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7c6c91aac02c2c3e61425f4ee38fded8eb6227a6acea4173958ccfd9ebd7e029",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_bad_data_file_is_refused",
+      "exit": 1,
+      "tail": "PASS test_a_bad_data_file_is_refused: not UTF-8: the run folder is unchanged\nPASS test_a_bad_data_file_is_refused: not an object: exit 2 with one line naming ['review-page-data.txt']\nPASS test_a_bad_data_file_is_refused: not an object: the run folder is unchanged\nPASS test_a_bad_data_file_is_refused: no rows: exit 2 with one line naming ['review-page-data.txt', 'rows']\nPASS test_a_bad_data_file_is_refused: no rows: the run folder is unchanged\nPASS test_a_bad_data_file_is_refused: empty rows: exit 2 with one line naming ['review-page-data.txt', 'rows']\nPASS test_a_bad_data_file_is_refused: empty rows: the run folder is unchanged\nPASS test_a_bad_data_file_is_refused: rows not a list: exit 2 with one line naming ['review-page-data.txt', 'rows']\nPASS test_a_bad_data_file_is_refused: rows not a list: the run folder is unchanged\nPASS test_a_bad_data_file_is_refused: a row that is not an object: exit 2 with one line naming ['review-page-data.txt', 'rows']\nPASS test_a_bad_data_file_is_refused: a row that is not an object: the run folder is unchanged\n15/16 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "the helper rows_of crashed with a TypeError in the last cases; helper fixed (test source unchanged) and red witnessed again with the checks removed",
+        "date": "2026-12-23",
+        "step": 3,
+        "hash": "de41163b5b3d1fb79a9b0130d873c1e654b77538babbc4d82daa532f388dfe20"
+      },
+      {
+        "reason": "doubt cycle finding: a data file that is not UTF-8 crashed instead of being refused as not JSON; one case added",
+        "date": "2026-12-23",
+        "step": 3,
+        "hash": "7c6c91aac02c2c3e61425f4ee38fded8eb6227a6acea4173958ccfd9ebd7e029"
+      }
+    ],
+    "unfrozen_reason": "doubt cycle finding: a data file that is not UTF-8 crashed instead of being refused as not JSON; one case added"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_layout_with_the_report_blank_needs_the_report_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "15c245837d6c41494c40da3764e2d754f56aa6f8198d79ed1558f20784de7627",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_layout_with_the_report_blank_needs_the_report_file",
+      "exit": 1,
+      "tail": "FAIL test_a_layout_with_the_report_blank_needs_the_report_file: no report file: exit 2 with one line naming ['2026-12-22-01-run-cycle-report.md']  [(0, '')]\nFAIL test_a_layout_with_the_report_blank_needs_the_report_file: no report file: the run folder is unchanged  [['review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_layout_with_the_report_blank_needs_the_report_file: raised AssertionError: the layout has no %REPORT%\n0/3 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_bare_https_url_is_a_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f36af5ecd57f6150a80ef24b98c1f3b6779f3b05b7644d0110d92a06ee1488bf",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_bare_https_url_is_a_link",
+      "exit": 1,
+      "tail": "FAIL test_a_bare_https_url_is_a_link: the https URL alone is a link, without the full stop  [[]]\nFAIL test_a_bare_https_url_is_a_link: raised TimeoutError: Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#report\")\n0/2 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_the_overnight_template_leaves_the_report_empty",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c0025384945dcbf5f114246def901a12d92e9842ee07e212712c0df2bfb29895",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_the_overnight_template_leaves_the_report_empty",
+      "exit": 1,
+      "tail": "FAIL test_the_overnight_template_leaves_the_report_empty: %REPORT% has its row, left empty\n0/1 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_the_run_report_is_at_the_bottom_of_the_page",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "563af3afbd2195d465368cf8b22ea3a9684130ff55bb660ec9f956ebb41be6df",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_the_run_report_is_at_the_bottom_of_the_page",
+      "exit": 1,
+      "tail": "FAIL test_the_run_report_is_at_the_bottom_of_the_page: raised TimeoutError: Locator.inner_html: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#report\")\n0/1 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "the jump check read the position while the page's smooth scroll was still running; reduced motion makes the jump instant, assertions unchanged",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "fbc0820f55efbbb29c567d32eade6d0709f07fd25d30909ceac20888b2d360ef"
+      },
+      {
+        "reason": "name review round 1: nothing checked that no content follows the report; assertion added",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "563af3afbd2195d465368cf8b22ea3a9684130ff55bb660ec9f956ebb41be6df"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: nothing checked that no content follows the report; assertion added"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_layout_without_the_report_shows_no_report_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2a2fbcdb1db4c824b59bdd195cda306a7befc3344c83778b4d9537f36ed29cc5",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_layout_without_the_report_shows_no_report_link",
+      "exit": 1,
+      "tail": "FAIL test_a_layout_without_the_report_shows_no_report_link: raised AssertionError: the layout has no %REPORT%\n0/1 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: a link under another href would have passed; assertion added",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "2a2fbcdb1db4c824b59bdd195cda306a7befc3344c83778b4d9537f36ed29cc5"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: a link under another href would have passed; assertion added"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_markup_in_the_report_is_shown_as_text",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1942fee8b2f1e0363423197f1c157e3748bce50cacfb048f0fc116b77b172334",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_markup_in_the_report_is_shown_as_text",
+      "exit": 1,
+      "tail": "FAIL test_markup_in_the_report_is_shown_as_text: raised TimeoutError: Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#report\")\n0/1 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the raw img tag was not asserted as text; assertion added",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "1942fee8b2f1e0363423197f1c157e3748bce50cacfb048f0fc116b77b172334"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the raw img tag was not asserted as text; assertion added"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_mark_survives_a_reload",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7e26e334154ea5536c2e18d75c79ef4918abbc7d14aefbd2ccb8381f186793be",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_mark_survives_a_reload",
+      "exit": 1,
+      "tail": "FAIL test_a_mark_survives_a_reload: choosing then typing writes one document, for that slug  [[]]\nFAIL test_a_mark_survives_a_reload: it holds the choice, the note, when  [{}]\nFAIL test_a_mark_survives_a_reload: the reload shows the choice, in the table and the details  [[]]\nFAIL test_a_mark_survives_a_reload: the reload shows the note in both places  [['', '']]\nFAIL test_a_mark_survives_a_reload: the count reads 1 of 3 answered  [0 of 3 answered]\nPASS test_a_mark_survives_a_reload: with the marks loaded no banner is left\nPASS test_a_mark_survives_a_reload: ok: the page's script throws no error\n2/7 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_loading_writes_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a6ba235910eea13283b898e4eaba5d5f62498c7ffc9c5713e723d72d73ba49a5",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_loading_writes_nothing",
+      "exit": 1,
+      "tail": "FAIL test_loading_writes_nothing: the saved mark is shown on its row  [[]]\nPASS test_loading_writes_nothing: nothing is written by loading\nPASS test_loading_writes_nothing: ok: the page's script throws no error\n2/3 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_the_controls_wait_for_the_saved_marks",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5f838428087f5800e697bbbf6153963405aa6e1420a7b5c55001097d6a173674",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_the_controls_wait_for_the_saved_marks",
+      "exit": 1,
+      "tail": "FAIL test_the_controls_wait_for_the_saved_marks: every control is disabled while the documents load  [[False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False]]\nFAIL test_the_controls_wait_for_the_saved_marks: the page says it is loading\nPASS test_the_controls_wait_for_the_saved_marks: load-hangs: the page's script throws no error\n1/3 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_later_snapshot_leaves_a_marked_row_alone",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d9ef7d3b49d05b7a25108c8c9565b4d9aa3845c2d69be385d7ffb47cb5ff57fa",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_later_snapshot_leaves_a_marked_row_alone",
+      "exit": 1,
+      "tail": "FAIL test_a_later_snapshot_leaves_a_marked_row_alone: raised Error: Page.evaluate: TypeError: window.__push is not a function\n    at eval (eval at evaluate (:311:30), <anonymous>:1:8)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:311:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n0/1 passed",
+      "date": "2026-12-23"
+    },
+    "retired": {
+      "reason": "renamed to test_a_later_snapshot_leaves_an_unsaved_mark_alone: the name review found the old name claimed more than it checks",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_one_write_per_row_is_under_way_at_a_time",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c15cd93fceed7e64ed1fbcf738520bb6d0f9bfe081e21e6682b5d756d30e7a17",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_one_write_per_row_is_under_way_at_a_time",
+      "exit": 1,
+      "tail": "FAIL test_one_write_per_row_is_under_way_at_a_time: the second waits for the first  [[]]\nFAIL test_one_write_per_row_is_under_way_at_a_time: raised Error: Page.evaluate: TypeError: window.__finish is not a function\n    at eval (eval at evaluate (:311:30), <anonymous>:1:8)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:311:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n0/2 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_an_overnight_page_saves_under_the_row_number",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e433fae2e6cc37046fb4750196cd883480c7161af96ad9c132b643fbad67c392",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_an_overnight_page_saves_under_the_row_number",
+      "exit": 1,
+      "tail": "FAIL test_an_overnight_page_saves_under_the_row_number: the mark is saved under n  [{}]\nPASS test_an_overnight_page_saves_under_the_row_number: ok: the page's script throws no error\n1/2 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_page_that_cannot_save_says_so",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3e8a3883b564a967758152a73673415e3d7a8d6d072553d047cd63c5f99375f9",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_page_that_cannot_save_says_so",
+      "exit": 1,
+      "tail": "FAIL test_a_page_that_cannot_save_says_so: no-claude: the banner says marks will not save\nPASS test_a_page_that_cannot_save_says_so: no-claude: the controls work\nPASS test_a_page_that_cannot_save_says_so: no-claude: nothing is written\nPASS test_a_page_that_cannot_save_says_so: no-claude: the page's script throws no error\nFAIL test_a_page_that_cannot_save_says_so: use-null: the banner says marks will not save\nPASS test_a_page_that_cannot_save_says_so: use-null: the controls work\nPASS test_a_page_that_cannot_save_says_so: use-null: nothing is written\nPASS test_a_page_that_cannot_save_says_so: use-null: the page's script throws no error\n6/8 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_rejected_write_is_reported",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7239371c901de4a1cadeb6b1e7cb4c2634ab1096d71dd5883bb6e53702ee2ec9",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_rejected_write_is_reported",
+      "exit": 1,
+      "tail": "FAIL test_a_rejected_write_is_reported: the banner says it was not saved\nPASS test_a_rejected_write_is_reported: the controls still work\nPASS test_a_rejected_write_is_reported: write-rejects: the page's script throws no error\n2/3 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_later_snapshot_leaves_an_unsaved_mark_alone",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0ab80a39e212a1cc2b3c3be2aa3acf1ad3724f6bd0e0afe50b5c78e2016812cb",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "renamed from ..._leaves_a_marked_row_alone after name review, with one assertion added; the old name's red was witnessed and the page code is unchanged since",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_documents_that_do_not_load_stop_every_write",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a0256d9e3aa911fd1e02b32cc12f1fc53a02fce9bc61bdee5a1014fa885cbbb2",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_documents_that_do_not_load_stop_every_write",
+      "exit": 1,
+      "tail": "PASS test_documents_that_do_not_load_stop_every_write: load-hangs: the page's script throws no error\nFAIL test_documents_that_do_not_load_stop_every_write: load-errors: the banner says marks will not save\nPASS test_documents_that_do_not_load_stop_every_write: load-errors: the controls work\nPASS test_documents_that_do_not_load_stop_every_write: load-errors: no write ever\nPASS test_documents_that_do_not_load_stop_every_write: load-errors: the page's script throws no error\nFAIL test_documents_that_do_not_load_stop_every_write: load-late: still loading before 10 s\nFAIL test_documents_that_do_not_load_stop_every_write: raised Error: Page.evaluate: TypeError: window.__release is not a function\n    at eval (eval at evaluate (:311:30), <anonymous>:1:8)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:311:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n9/16 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: only a choice click was driven; a typed note added so 'every write' covers both edit paths",
+        "date": "2026-12-23",
+        "step": 5,
+        "hash": "a0256d9e3aa911fd1e02b32cc12f1fc53a02fce9bc61bdee5a1014fa885cbbb2"
+      }
+    ],
+    "unfrozen_reason": "name review: only a choice click was driven; a typed note added so 'every write' covers both edit paths"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_wide_report_can_be_read_on_a_phone",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7c5bd4f7c8c1692e46a0eb0626fb9562aed466742b032a22a6ceb0330d320015",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_wide_report_can_be_read_on_a_phone",
+      "exit": 1,
+      "tail": "FAIL test_a_wide_report_can_be_read_on_a_phone: the report is there with its wide table\nFAIL test_a_wide_report_can_be_read_on_a_phone: raised TimeoutError: Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#report\")\n0/2 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the narrow window was not a mobile context; is_mobile and has_touch added, assertions unchanged",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "9a5d0646e5bf2d5698c1d41d53103f55394673b07d143be1c15e38f8578b2104"
+      },
+      {
+        "reason": "the check could not fail: a mobile window's innerWidth grew with the overflow and the long path wrapped at its hyphens; now compared with 375, the text's own box, an unbreakable path; seen failing with overflow-wrap removed and with the table's scroll box removed, both restored",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "7c5bd4f7c8c1692e46a0eb0626fb9562aed466742b032a22a6ceb0330d320015"
+      }
+    ],
+    "unfrozen_reason": "the check could not fail: a mobile window's innerWidth grew with the overflow and the long path wrapped at its hyphens; now compared with 375, the text's own box, an unbreakable path; seen failing with overflow-wrap removed and with the table's scroll box removed, both restored"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_write_that_throws_is_reported",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e64e600c2667a70061f735cba8d23557e0ef767407da014b99114609811a7af7",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_write_that_throws_is_reported",
+      "exit": 1,
+      "tail": "FAIL test_a_write_that_throws_is_reported: the banner says it was not saved\nFAIL test_a_write_that_throws_is_reported: the next change is tried again  [1]\nFAIL test_a_write_that_throws_is_reported: ok: the page's script throws no error  [['Object']]\n0/3 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_the_warning_goes_once_the_retry_saves",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "63aef728fcd22f432cbc876a23960e0041b8ad31a00b6e302c7144380cb7c2f6",
+    "frozen_at_step": 5,
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_the_warning_goes_once_the_retry_saves",
+      "exit": 1,
+      "tail": "PASS test_the_warning_goes_once_the_retry_saves: the first write is reported\nPASS test_the_warning_goes_once_the_retry_saves: the retry is stored\nFAIL test_the_warning_goes_once_the_retry_saves: and the warning is gone  [Your last mark was not saved. Change it again to retry.]\nPASS test_the_warning_goes_once_the_retry_saves: ok: the page's script throws no error\n3/4 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review: only the end state was checked; assertion added that the warning stays until the retry has saved",
+        "date": "2026-12-23",
+        "step": 5,
+        "hash": "63aef728fcd22f432cbc876a23960e0041b8ad31a00b6e302c7144380cb7c2f6"
+      }
+    ],
+    "unfrozen_reason": "name review: only the end state was checked; assertion added that the warning stays until the retry has saved"
+  }
+]

@@ -1,0 +1,24 @@
+# Doubt log
+
+## Steps 1 and 3: lookup, substitution, refusals (reviewer: doubt-reviewer, haiku, one tier down)
+
+CLAIM: "wiki-review-page.py refuses every input plan.md lists, writing nothing, and fills the layout in one pass so no inserted text is read again."
+Cycle 1: a data file that is not UTF-8 crashes instead of being refused as not JSON — actionable (fixed: red then green, one case added to test_a_bad_data_file_is_refused); data with no figs, blanks not an object, an entry with no title, or a broken sidecar crashes with exit 1 — trade-off (plan.md names no refusal for these and says the skill treats every non-zero exit, a crash included, the same way; named to the orchestrator as a gap); the <title> suffix is inserted before the pass, so a %X% in a notebook or run folder name would be read — noise (notebook names and run ids cannot hold %); a lone surrogate in the data makes the write raise a non-OSError — trade-off (exit 1, nothing half written); the script's t, url, group, n overwrite row keys — contract misread (plan.md: the script owns those four fields); the legacy `_proposed_metadata.json` sidecar name is not read, and target_folder is not normalised as wiki-promote does — trade-off (plan.md says "its sidecar's target_folder"; wiki-update writes the dot form with a validated folder; named to the orchestrator); a rejected README.md or _x.md is a lookup candidate — noise (no row carries such a slug).
+Cycle 2: covered by the step 4 cycle below, whose artifact is the same script with this fix in it.
+STOP: see the step 4 block.
+
+## Step 4: report HTML and link safety (reviewer: doubt-reviewer, haiku)
+
+CLAIM: "Only the converter's own tags come out of the run report: no raw HTML, no image, no link but https, and no %...% in it or in any inserted text is read again."
+Cycle 1 (cycle 2 for the builder): a %NAME% in a notebook or run folder name is read by the pass, through the <title> suffix — noise (as above: neither name can hold one; an unknown one would exit 1 with nothing written); a report that is not UTF-8 crashes with exit 1 — trade-off (plan.md names only the missing report; the cycle writes the report itself; named to the orchestrator); validateLink is off, so https_links_only is the only scheme guard — trade-off (plan.md's design, so a refused link keeps its text; test_markup_in_the_report_is_shown_as_text pins the anchors); trailing full stop and README.md unsettled by the reviewer — noise (test_a_bare_https_url_is_a_link runs both and passes).
+STOP: no actionable finding.
+
+## Step 5: saving the marks (reviewer: doubt-reviewer, haiku)
+
+CLAIM: "Nothing is written before the saved marks are loaded or after the page gave up, one write per row is under way, the latest mark wins and a snapshot never overwrites an unsaved edit."
+Spawn 1: returned nothing usable (the brief named the file instead of quoting it). Resent with the script quoted.
+Cycle 1: two rows sharing one document id — noise (the builder requires unique, non-empty slugs; an overnight page has no slugs and unique numbers); a synchronous throw from doc()/set() would leave the row busy and unreported — trade-off (ids are entry file stems; only the live check, plan step 6, can show what the real database rejects); a first snapshot lacking a stored document, then a full-replacement set — trade-off (depends on the real database; for step 6); controls rendered after enable() — contract misread (all rows render before it); the "not saved" banner stays after a later write succeeds — trade-off (plan.md asks only that a rejected write is reported); an out-of-order snapshot repaints an older value — noise.
+STOP: no actionable finding.
+Afterwards an advisor review called two of the trade-offs actionable (the warning staying after a successful retry; a synchronous throw leaving the row busy). Both got a red test and a fix in flush.
+Cycle 2, on the changed flush: a failure followed by 'off' leaves the old warning — noise (off() writes its own message over it); an edit made during a write that then fails waits for the next edit — trade-off (the warning stays and says to change it again); edits during loading or a return to loading — contract misread (controls are disabled, state never returns); a throwing banner() — noise; a rejected write applied later by the database — trade-off (for step 6).
+STOP: no actionable finding.

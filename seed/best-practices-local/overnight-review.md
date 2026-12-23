@@ -23,6 +23,7 @@ background sits below the table, with a link back. The page ends with what was d
 | `%TABLEHEAD%` | `Questions for you` |
 | `%COLT%` | `Question` |
 | `%EXTRA%` | the sections after the table: `Done overnight` (what was built, tested, reviewed, filed) and `Not done, and why`, each `<h2>` heading and a `<ul class="list">` |
+| `%REPORT%` | leave empty |
 | `%DATA%` | the object below |
 
 ## The data

@@ -245,7 +245,37 @@ def test_a_fresh_toolset_is_seeded_cleanly_from_the_shipped_gold():
               after["state"] == "current" and after["seed"] == [] and after["kept"] == [] and after["problems"] == [], after)
 
 
-TESTS = (test_the_layout_holds_no_literal_colour, test_the_colour_scan_names_every_kind_of_literal,
+def test_the_ingest_template_describes_a_discussion_page():
+    text = _read(ROOT, "ingest-review.md")
+    blanks = set(re.findall(r"%([A-Z][A-Z0-9_]*)%", _read(ROOT, "review-page.html"))) - {"DATA", "REPORT"}
+    filled = set(re.findall(r"^\|\s*`%([A-Z][A-Z0-9_]*)%`", text, re.MULTILINE))
+    check("every blank of the layout the session fills has its row", blanks <= filled, sorted(blanks - filled))
+    check("the choices are the four about meaning", '`["Discuss", "Card", "Hand off", "Nothing for us"]`' in text)
+    named = set(re.findall(r"`([a-z]+)`", text))
+    missing = {"slug", "line", "sub", "st", "w", "pick", "why", "opts", "body", "figs", "rows"} - named
+    check("every field the session writes is named", not missing, sorted(missing))
+    check("the approval wording is gone", "Decide each item" not in text and "need a decision" not in text)
+    check("it says the page is for a discussion that goes through every row",
+          re.search(r"for\s+a\s+discussion\s+afterwards", text) is not None and "go through every row" in text)
+
+
+def test_the_ingest_template_names_the_two_sections():
+    text = _read(ROOT, "ingest-review.md")
+    check("both sections are named", "`Waiting on you`" in text and "`Possible duplicates`" in text)
+    bullet = re.search(r"^- `sections`:.*\n((?:  .*\n)+)", text, re.MULTILINE)
+    under = re.findall(r"^  - `([^`]+)`", bullet.group(1), re.MULTILINE) if bullet else []
+    check("they go in the data's sections", under == ["Waiting on you", "Possible duplicates"], under)
+    check("%EXTRA% is left empty", re.search(r"^\|\s*`%EXTRA%`\s*\|\s*leave empty\b", text, re.MULTILINE) is not None)
+
+
+def test_the_overnight_template_leaves_the_report_empty():
+    text = _read(ROOT, "overnight-review.md")
+    check("%REPORT% has its row, left empty",
+          re.search(r"^\|\s*`%REPORT%`\s*\|\s*leave empty\b", text, re.MULTILINE) is not None)
+
+
+TESTS = (test_the_overnight_template_leaves_the_report_empty, test_the_ingest_template_describes_a_discussion_page,test_the_ingest_template_names_the_two_sections,
+         test_the_layout_holds_no_literal_colour,test_the_colour_scan_names_every_kind_of_literal,
          test_the_layout_placeholders_are_exactly_the_colour_roles, test_the_colours_page_gives_each_role_its_v1_value,
          test_each_page_template_names_a_layout_that_ships, test_the_three_markdown_files_have_loadable_frontmatter,
          test_shipped_versions_lists_the_four_seeded_names_with_valid_fingerprints,
