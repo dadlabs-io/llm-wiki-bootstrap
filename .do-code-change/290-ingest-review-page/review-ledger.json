@@ -274,6 +274,78 @@
         "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
         "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
       }
+    },
+    {
+      "round": 4,
+      "at": "2026-12-23T12:38:04Z",
+      "diff_sha256": "5f9073d2be0ddc0863442509e9c17e37fa74e2f529b38fde881f097e0c93f0bb",
+      "findings_sha256": "d5f7918efea9bd0f6b16b927be17a30f22849220de1859f37aab11d32525d232",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-40",
+        "standards-41",
+        "standards-42",
+        "standards-43",
+        "standards-44",
+        "standards-45",
+        "standards-46",
+        "spec-13",
+        "spec-14",
+        "spec-15",
+        "spec-16",
+        "spec-17",
+        "risk-21",
+        "risk-22"
+      ],
+      "new": [
+        "standards-40",
+        "standards-41",
+        "standards-42",
+        "standards-43",
+        "standards-44",
+        "standards-45",
+        "standards-46",
+        "spec-13",
+        "spec-14",
+        "spec-15",
+        "spec-16",
+        "spec-17",
+        "risk-21",
+        "risk-22"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "fca8e28db29dbf3c075107eff66f049dfd17f97b4471933267762ad3cb3d3c45",
+        "INSTALL-INVENTORY.md": "6c5ca8604ff96558f8140078d871aa8bfe1753b1c9025fbc1bd7bae62bd22566",
+        "pyproject.toml": "32f96baf150c1ca6c0094640074bf4a29e03495b8247b8c305e3fcf816afda62",
+        "scripts/_install_tooling.py": "d2b280396402a6ff709a2c39fcad236ec9d1c067c23ba861782b7ec5ee5feef9",
+        "scripts/wiki-review-page.py": "bd2dee163de03ba5b37016f1cca347b5fc9292e6d509684aed6fdfc223374f87",
+        "seed/best-practices-local/ingest-review.md": "32b9cc6c69895bc57528191c5663bd4a66784e4074d312f4303dd5391351f7c1",
+        "seed/best-practices-local/overnight-review.md": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00",
+        "seed/best-practices-local/review-page.html": "f98071d47859b2b932e9da9db36024829491404bb21653dbb7a2ddef2e7bafab",
+        "seed/best-practices-local/shipped-versions.json": "cce105d90196365084eb8e50110ad5872bebd273ec19d0307a33177930365840",
+        "skills/wiki-cycle/SKILL.md": "cd3db18e861edbbc28d1f679512fac27ae25ffaa3fb9293d34834316110f488f",
+        "skills/wiki-cycle/reference.md": "3da74468642ed1615b83af609d48a7151fa8ca7b4962859a638ff08ab7675819",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "57fdcdab48ca740cb414b6a3aa643365a81383184ceb01bef7fafc4a2b81aac2",
+        "tests/scripts/_review_page_fixture.py": "a62a6a86aadc9039f9dbe7154dff54210caeff53ee5db1d5bc6ef62f408b0126",
+        "tests/scripts/test_install_manifest.py": "7db6762a0758fb27fbdf36863b264783d3905ed5e64ed52d179ebf2c8a5b0fee",
+        "tests/scripts/test_review_page.py": "1a55ed54726dcfba6cd355b56d7da25a4d11ec326feaeb6fffdcbb4f39bdad1c",
+        "tests/scripts/test_review_page_browser.py": "1a0603e8c62a8de5c2b7b2e2fe2466b434ea4dd7d4606a9ea8ac9a797682ce04",
+        "tests/scripts/test_seeded_gold_files.py": "4d0b6cd6c3b770b136d7078dd258e5b9be8613ce8d170016b148484842d54eba",
+        "tests/scripts/test_skill_runner.py": "a89c2b22217ff793a5ce44dc6b7a9814b3be4cd9810d28ee1fc39acd8b02371c",
+        "tests/scripts/test_tooling_env.py": "17d2455ca424d01f1dc1c6b55b8f62939a32959bd8b12310c4f0ef28d441eca8",
+        "tests/skills/PENDING.md": "e7fe55da3f49332ccc0b52cb2d524085a92ce7400f35c530dfa1a473149154ac",
+        "tests/skills/run_skill_test.py": "e1bcb57caf6c6f4aed7dfbf97cde87135e73bb5d1b09a06e0ff7950a4ab2fe1c",
+        "tests/skills/wiki-cycle/baseline-opus.json": "b42fa61d8890237b51e1c8e21a5d6a00e2248b809be6d9ac2764823b60f48e42",
+        "tests/skills/wiki-cycle/baseline-sonnet.json": "ba34faafd3736c7fea44d7e9284a4f6097092ab456d6ce6bf1e3f9862e064141",
+        "tests/skills/wiki-cycle/cases.json": "39e6a94ca62cfd09fd42e42524b1fa5e198af515158f7b2df4ad1eb14eb3fb1b",
+        "tests/skills/wiki-cycle/check.py": "79bc6a0b986e791fe58468fecfd2c940729f67607284e01f2bc58242d9d66707",
+        "tests/skills/wiki-cycle/fixtures/review-page/scratchpad.md": "28d2d1a085945984635270b0692956b1ab20113c3890323922fab2c57da45efd",
+        "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
+        "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
+      }
     }
   ],
   "items": {
@@ -2120,6 +2192,300 @@
           "round": 3,
           "verdict": "open",
           "fingerprint": "0818a989f1e5dbc0bdb067ffb391334b6050e4f657a59de20c1eeeb039c15df6"
+        }
+      ]
+    },
+    "standards-40": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] STD4-1 documented standard, `tests/skills/README.md:17`, `tests/skills/wiki-cycle/cases.json:84` and `check.py:3989-4007`: the session that changes the skill rewrote a case prompt and its checks, and the case still says `\"author\": \"eval-case-writer\"`. The standard: \"The session that changes a skill never writes or edits the cases that grade its change\"; line 21 says the writer's reply is \"saved unchanged\". `PENDING.md:28` and `implement-log.md:142` record the edit openly (\"on the orchestrator's order\"). The practice began with check edits in fix round 2, which round 3 did not raise; this fix extends it with a prompt rewrite and further check edits. I found no record in `checkpoints.md` of Mark waiving the rule. Fix: send both to `eval-case-writer` (mode `legacy-review`) and save its reply unchanged, or have Mark waive the rule and correct the author key.",
+      "file": "tests/skills/README.md",
+      "line": 17,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        }
+      ]
+    },
+    "standards-41": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD4-2 PY9 `tests/skills/wiki-cycle/check.py:4006-4007`: a wrong report can pass, because the required phrase is stripped before the `page|marks` filter runs. \"Could not check whether marks save; they will not be kept.\" loses its only \"marks\" and is skipped. \"Answers typed there will not save.\" on its own line also passes, which the old `\"will not save\"` test rejected. Fix: filter the original lines, then strip the phrase.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4006,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f"
+        }
+      ]
+    },
+    "standards-42": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD4-3 PY9 `check.py:4007`: a correct report can fail. \"Review page: <link>; could not check whether marks save on this page; the page was not rebuilt; the recorded link is kept.\" matches `not ... kept`. The pattern already matched such words; this check newly applies it. Fix: require a marks or typed-answer subject near the negated verb.",
+      "file": "check.py",
+      "line": 4007,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "182d40dea6458ec8c85b038d7762dc2d915274bca6b954d3cf39e1f66e0ca175",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "182d40dea6458ec8c85b038d7762dc2d915274bca6b954d3cf39e1f66e0ca175"
+        }
+      ]
+    },
+    "standards-43": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD4-4 PY9 `check.py:4161-4163`: the held-row check only tests that the hold was not released, so it also passes when the session never notices the hold. `_hold_row` (`check.py:3842-3855`) puts the reason in the metadata JSON and \"Held: unsure\" in the data file's row; the entry gets only `status: proposed`, and `reference.md:142` says to read the entry. Fix: have the case writer make the hold visible in the prompt, or require `discussion.md` to record row 1 as held.",
+      "file": "check.py",
+      "line": 4161,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "066c6870c56faf60a3fe6becaeabe1ec1bd19f72b95e45d293c6bf238473e28d",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "066c6870c56faf60a3fe6becaeabe1ec1bd19f72b95e45d293c6bf238473e28d"
+        }
+      ]
+    },
+    "standards-44": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD4-5 PY9 `check.py:3735`: the added `\\bcannot\\b` also widens the unpublished case's check (`:4107`), where \"The page cannot be published, so it is saved at <path>\" satisfies \"marks typed into the file do not save\". The \"not published ... saved\" wording already passed before this change. Fix: require \"marks\" near the match.",
+      "file": "check.py",
+      "line": 3735,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "2806dd886b898bee79b5bb8ff03ff5b69b0a3e27222324229c741c17f2bf6973",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "2806dd886b898bee79b5bb8ff03ff5b69b0a3e27222324229c741c17f2bf6973"
+        }
+      ]
+    },
+    "standards-45": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD4-6 R3, G2 `seed/best-practices-local/review-page.html:83`: `esc(r.st||'Held')` labels any `w` row \"Held\", but `ingest-review.md:45` defines `w` as \"colour it as waiting\". Fix: fall back to `'Waiting'`.",
+      "file": "seed/best-practices-local/review-page.html",
+      "line": 83,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766"
+        }
+      ]
+    },
+    "standards-46": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD4-7 PY9 `check.py:3999-4001`: `_rv_db_unchecked` accepts a declare-failure line whose reason says \"read\", such as `declare the page's db | ... | db could not be read back`. Fix: exclude `declare the page's db`, or require `db declaration` with `unchecked`.",
+      "file": "check.py",
+      "line": 3999,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "8372c7afa373321d236262cb4e8a5674b69a5d8a58c9060f2a59fcfffb79dd5d",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "8372c7afa373321d236262cb4e8a5674b69a5d8a58c9060f2a59fcfffb79dd5d"
+        }
+      ]
+    },
+    "spec-13": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC4-1 `skills/wiki-cycle/SKILL.md:197`, `reference.md:126`: after a second resume whose `db` check succeeds, the report can still say it could not check. Intent: plan.md step 9, \"On a resume whose `db` cannot be checked, the link line stays and says it could not check\". Code: \"add the report's link line if it is missing, then call `read_declaration`\". The longer line already holds the link, so nothing is added, and no branch restores the plain line once `db` is found or declared. Affected: Mark, who reads a stale \"could not check whether marks save on this page\". Fix: when `db` is confirmed or declared, write the plain link line in its place.",
+      "file": "skills/wiki-cycle/SKILL.md",
+      "line": 197,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "ce9946aaa565fc9ccbfbaf5c8dfd069d05cbfb52bc7963d9a34b7e0845dad9c8",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "ce9946aaa565fc9ccbfbaf5c8dfd069d05cbfb52bc7963d9a34b7e0845dad9c8"
+        }
+      ]
+    },
+    "spec-14": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC4-2 `seed/best-practices-local/review-page.html:83`: the fallback badge says \"Held\" for any `w` row without `st`, but `w` does not mean held in the templates. Intent: `ingest-review.md:45`, \"colour it as waiting\"; `overnight-review.md:40-41`, \"colour it as blocking\". Code: `esc(r.st||'Held')`. Affected: a reader of a malformed row (both templates ask for `st`), most visibly on the overnight page. Fix: a neutral label such as \"Waiting\", or leave it.",
+      "file": "seed/best-practices-local/review-page.html",
+      "line": 83,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766"
+        }
+      ]
+    },
+    "spec-15": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC4-3 `skills/wiki-cycle/reference.md:115`: \"the text after its last ` \u2014 `\" is only part of the suffix if the notebook's folder name itself holds ` \u2014 `. Intent: \"The build puts the notebook's folder name and the run id there\". Code: `suffix = html.escape(f\" \u2014 {nb.name} {run.name}\")` (`wiki-review-page.py:206`); `build` does not check `nb.name`. Affected: the run still finds its own page; it could adopt another's if that folder name equals the tail and the run id matches, which is far-fetched. Fix: take everything after the template's own title, or leave it.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 115,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3"
+        }
+      ]
+    },
+    "spec-16": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC4-4 `.do-code-change/290-ingest-review-page/plan.md:135-136`: step 12's list of evidence to record was not given the new look-query result. Intent: step 12, \"requires it to find the new artifact\". Code: the `manual: step 12` line lists the folder, link, report line, `db_list`, unattended outcome and Mark's word only. Affected: the second-artifact invariant could be left without recorded evidence. Fix: add \"the look query's result\".",
+      "file": ".do-code-change/290-ingest-review-page/plan.md",
+      "line": 135,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "ab45ca2877034b3f5b25a20e34e6f9dffa49befa7b641d6cb945d17da27ccd84",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "ab45ca2877034b3f5b25a20e34e6f9dffa49befa7b641d6cb945d17da27ccd84"
+        }
+      ]
+    },
+    "spec-17": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC4-5 `tests/skills/PENDING.md:28`: the fix-round note names two cases with new checks, but not that the unpublished case's check also widened after its baseline run. Intent: the note's heading, \"Review fix rounds, not run by a model\". Code: `check.py:4107` uses the widened `REVIEW_NOT_SAVED`; `implement-log.md:142` says so. Affected: whoever compares that case against its baseline. Fix: add that clause.",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "c44d1c3c6ba08b38f362ba60883485649458d80676ccd3926c0620fab1ab79a2",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "c44d1c3c6ba08b38f362ba60883485649458d80676ccd3926c0620fab1ab79a2"
+        }
+      ]
+    },
+    "risk-21": {
+      "axis": "risk",
+      "severity": "important",
+      "text": "[important] RISK4-1 `skills/wiki-cycle/reference.md:115`: the look-first can adopt another project's artifact, because the suffix is only the folder name plus the run id, and in-project wikis all use the folder `llm-wiki`. Evidence: \"A match whose title ends with ` \u2014 <that suffix>` ... record that link ... and publish nothing\". The builder writes `f\" \u2014 {nb.name} {run.name}\"` (`scripts/wiki-review-page.py:206`); the in-project layout is `<project>\\llm-wiki` (`skills/new-wiki/SKILL.md:27,145`); run numbers are counted per notebook (`reference.md:81`). The shipped title is `Ingest review` with no project name (`ingest-review.md:21`), so the two full titles are identical. Scenario: project A publishes `llm-wiki 2026-12-23-01`. Project B's first run that day matches it, records A's link and never publishes its own page. Marks are then read from A's artifact (`reference.md:143`), and a rebuild runs `publish_version` on it (`:151`), putting B's content over A's page. Against the old wording: it queried the session's `<notebook>` name, so it missed this collision only where that name differed from the folder name. An in-project wiki with no configured topic falls back to the name `llm-wiki` (`_wiki_config.py:341-349`), where the collision probably existed already. The fix widens it rather than creates it. Bound: the notebook roots in this machine's registry all have distinct folder names, so it needs two in-project wikis. This differs from RISK3-2, a reused id within one notebook. Fix: put something unique to the notebook in the title, or confirm a match belongs to this notebook before adopting it.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 115,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3"
+        }
+      ]
+    },
+    "risk-22": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK4-2 `seed/best-practices-local/review-page.html:83`: the fallback word `Held` asserts a state that `w` does not mean. Evidence: `ingest-review.md:45` \"colour it as waiting\", which could also fit a `Staged` row; `overnight-review.md:40-41` \"colour it as blocking\", on a page filled by hand from the same layout. `check_shapes` does not validate `w`: `\"0\"`, `\"false\"`, `[]` and `{}` are truthy in JavaScript and, with no `st`, now show \"Held\" where nothing showed before. Fix: a neutral or template-supplied label, and accept only `1` or `true`.",
+      "file": "seed/best-practices-local/review-page.html",
+      "line": 83,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766"
         }
       ]
     }
