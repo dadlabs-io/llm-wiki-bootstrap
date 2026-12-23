@@ -31,3 +31,14 @@ Shown: plan.md beside plan-red-team.md. Plan errors from the red-team applied an
   Recorded: new cases only, red-then-green; a full paid run-through after the build.
 - Step 11 (docs) Trivial stakes: yes, Mark verbatim: "yup sounds good"
   Recorded: step 11 exempt from the mutation pass.
+
+## Overnight answers — 2026-12-23 (morning-questions page, db_list)
+
+Mark answered all 8 items "Agree". His notes, verbatim:
+- step12: "yes you can erven do the fuill wiki cycle. there are things in the shared folder, as well as emails I am sure and yopu can search the sites we go to as well." → step 12 becomes a real /wiki-cycle overnight (on agentic-design), following this branch's skill text and script. His mark and the talk-through come in the morning.
+- install: "lets check the full process oivernight, do any tyweaks and then rollout tomorrow afterwards" → the full process and the paid full run-through happen overnight; install tomorrow on his go.
+- fullrun: Agree → after step 12, before the install.
+- testpage: "yeah we can mark it for post job cleanup when we /wrap-up everything" → delete the step 6 test page at the end-of-job wrap-up.
+- template: "I th8ink we will be changing the template every timne we run it for a bit"
+- gaps: "yup faiul loud" → leave them.
+- eight, db: Agree, no note.
