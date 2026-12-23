@@ -59,7 +59,7 @@ A run that ingested at least one entry ends with a web page of what it read and 
 
 The page is published as a **private** artifact, without asking, and its link goes in the report's **⚠️ Needs you**. Marks and notes you make on the published page are saved with it. The run folder keeps `review-page-data.txt` (what was written for the page), `review-page.html`, `review-page-order.txt` (the row numbers) and `review-page-url.txt` (the link), all in the run's commit.
 
-It never stops a run. If the page cannot be built, the report says `Review page not built:` with the reason. If it cannot be published (a session with no artifact tool, or a failed publish), the report gives the file's path and says marks typed into it do not save, with a line under Fallbacks. A run that ingested nothing builds no page. A `--resume` of a run that already has a link neither rebuilds nor republishes (it only makes sure the page can save your marks, and says so when it cannot), and one begun before the page existed builds none.
+It never stops a run. If the page cannot be built, the report says `Review page not built:` with the reason. If it cannot be published (a session with no artifact tool, or a failed publish), the report gives the file's path and says marks typed into it do not save, with a line under Fallbacks. A run that ingested nothing builds no page. A `--resume` of a run that already has a link neither rebuilds nor republishes (it only makes sure the page can save your marks, and says so when it cannot, or when it could not check), and one begun before the page existed builds none.
 
 ## Going through what was ingested
 

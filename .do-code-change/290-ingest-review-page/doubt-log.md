@@ -50,3 +50,11 @@ No existing check needed changing and no existing case uses a denied server, so 
 ## Fix round 1 (review round 1, 2026-12-23)
 
 No new cycle. The new branching (the data file's shapes, the two layout markers, the group name) is behavioural and pinned by failing tests written first, then a hand mutation pass (28 mutants). The skill text changes (resume declares `db`, exact title, notebook rules, the holds sentence) are wording the findings prescribe; no model run covers them yet (the paid run follows).
+
+## Fix round 2: the resume `db` wording (doubt-reviewer, haiku)
+
+CLAIM: "On a resume with a recorded link the report says marks will not save only when declaring `db` failed, and says it could not check otherwise, without rebuilding or publishing a second artifact."
+Cycle 1: the Rebuild bullet could be reached from a resume — contract misread (it sits under Post-ingest discussion, run only when the user asks); the no-file path skips the look-first (two findings, second about an edited title) — contract misread (the excerpt left out SKILL.md's "publish it as reference.md says: it covers the look for an earlier publish"); a `read_declaration` result without `db` has no branch — noise (that is "not declared", so declare); a declare that errors after applying still says "will not save" — trade-off (plan.md: "Published but `db` not declared" takes these lines; no run can force it); "failed publish" and the header line undefined — contract misread (defined under "Not published" and Step 0's fallbacks rule, outside the excerpt); a ` | ` in `<why>` — contract misread (SKILL.md's fallbacks rule forbids it); declare's tool not named — noise (the section lists `declare_capabilities`).
+STOP: trivial findings.
+
+The builder's and the layout's new branches are pinned by tests seen red first and by the hand mutants, so no cycle for them.

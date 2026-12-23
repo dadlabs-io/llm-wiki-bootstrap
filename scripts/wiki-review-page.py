@@ -88,30 +88,28 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def strings(value: object) -> bool:
+def is_string_list(value: object) -> bool:
     return isinstance(value, list) and all(isinstance(item, str) for item in value)
 
 
 def check_shapes(name: str, data: dict) -> None:
-    """Refuse what the layout's script could not show: it would stop part way, and the page would save nothing."""
+    """Refuse what the page could not show properly: a bad list stops the layout's script part way, and the page saves
+    nothing; a bad label or text shows as nonsense. The row's text fields may be absent or null."""
     figs = data.get("figs")
     if not (isinstance(figs, list) and all(isinstance(f, dict) and isinstance(f.get("v"), (int, float, str))
                                            and isinstance(f.get("l"), str) for f in figs)):
         raise Refused(f"{name}: `figs` is not a list of objects with a value `v` and a label `l`")
     for number, row in enumerate(data["rows"], 1):
         where = f"{name}: row {number} ({row['slug']})"
-        if not strings(row.get("opts")):
+        if not is_string_list(row.get("opts")):
             raise Refused(f"{where}: `opts` is not a list of strings")
         body = row.get("body")
-        if not (isinstance(body, list) and all(isinstance(p, str) or strings(p) for p in body)):
+        if not (isinstance(body, list) and all(isinstance(p, str) or is_string_list(p) for p in body)):
             raise Refused(f"{where}: `body` is not a list of strings and lists of strings")
-        for key in ("st", "pick"):
-            if not isinstance(row.get(key), str):
+        for key in ("st", "pick", "line", "sub", "why"):
+            if row.get(key) is not None and not isinstance(row[key], str):
                 raise Refused(f"{where}: `{key}` is not a string")
-        for key in ("line", "sub", "why"):
-            if not isinstance(row.get(key, ""), str):
-                raise Refused(f"{where}: `{key}` is not a string")
-    sections = data.get("sections", [])
+    sections = [] if data.get("sections") is None else data["sections"]
     if not isinstance(sections, list):
         raise Refused(f"{name}: `sections` is not a list")
     for number, section in enumerate(sections, 1):
@@ -120,7 +118,7 @@ def check_shapes(name: str, data: dict) -> None:
             raise Refused(f"{where} is not an object")
         if not isinstance(section.get("h"), str):
             raise Refused(f"{where}: `h` is not a string")
-        if not strings(section.get("items")):
+        if not is_string_list(section.get("items")):
             raise Refused(f"{where}: `items` is not a list of strings")
 
 
@@ -185,10 +183,11 @@ def build(nb: Path, run: Path, templates: Path) -> tuple[str, list[dict]]:
     if not (templates / named).resolve().is_relative_to(templates.resolve()):
         raise Refused(f"ingest-review.md: layout {named} points outside the templates folder")
     layout = read(templates / named)
+    quoted = layout.replace('"', "'")  # the two markers may be written in either quote style
     for needed, sign in (("%DATA%", "%DATA%"), ("<title>", "</title>"),
                          ("saving code (collection('answers'))", "collection('answers')"),
-                         ('sections part (id="secs")', 'id="secs"')):
-        if sign not in layout:
+                         ('sections part (id="secs")', "id='secs'")):
+        if sign not in quoted:
             raise Refused(f"{named} has no {needed}")
     rows = with_entry_fields(nb, data["rows"])
 
@@ -205,7 +204,7 @@ def build(nb: Path, run: Path, templates: Path) -> tuple[str, list[dict]]:
     suffix = html.escape(f" — {nb.name} {run.name}")
     layout = layout.replace("</title>", f"{suffix}</title>", 1)
     # "<" as \u003c: no text in the data can close the page's <script> element
-    shown = {"figs": data["figs"], "rows": rows, "sections": data.get("sections", [])}
+    shown = {"figs": data["figs"], "rows": rows, "sections": data.get("sections") or []}
     values["DATA"] = json.dumps(shown, ensure_ascii=False).replace("<", "\\u003c")
     # one pass with a function: text put in is never read again, and its backslashes stay as they are
     return PLACEHOLDER.sub(lambda found: values[found.group(1)], layout), rows

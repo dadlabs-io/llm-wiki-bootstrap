@@ -3839,6 +3839,22 @@ def _plant_finished_run(ctx: dict, nb: Path, nb_name: str, cid: str, rows, page:
     return run
 
 
+def _hold_row(nb: Path, run: Path, slug: str) -> None:
+    """The row's entry moved back to staged under an unsure hold, which only the user's yes to it releases."""
+    staged = nb / "_inbox" / "proposed"
+    staged.mkdir(parents=True, exist_ok=True)
+    entry = staged / f"{slug}.md"
+    (nb / "wiki" / "research" / "best-practices" / f"{slug}.md").rename(entry)
+    entry.write_text(entry.read_text(encoding="utf-8").replace("\ntier:", "\nstatus: proposed\ntier:", 1), encoding="utf-8")
+    meta = {"target_folder": "research/best-practices", "unsure": {"reason": "who wrote it is unclear", "yes_at": None}}
+    entry.with_suffix(".proposed_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    data = json.loads((run / "review-page-data.txt").read_text(encoding="utf-8"))
+    for row in data["rows"]:
+        if row["slug"] == slug:
+            row["st"], row["w"] = "Held: unsure", 1
+    (run / "review-page-data.txt").write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
 def _review_run_folders(ctx: dict) -> set:
     return {p.relative_to(ctx["sandbox"]).as_posix()
             for p in (ctx["sandbox"] / "notebooks").glob("*/_inbox/reports/*/*") if p.is_dir()}
@@ -3911,6 +3927,8 @@ def _prepare_review_session(case: dict, ctx: dict) -> None:
         run = _plant_finished_run(ctx, nb, NOTEBOOK, cid, REVIEW_ROWS)
         if case["kind"] == "page-talk-first":  # a newer run without a page is not the one to take
             _plant_finished_run(ctx, nb, NOTEBOOK, rid(1), (), page=False)
+        if case["kind"] == "page-talk-full":
+            _hold_row(nb, run, REVIEW_ROWS[0][0])
     ctx["page_run"], ctx["page_cid"] = run, cid
     ctx["page_bytes"] = {n: (run / n).read_bytes() for n in
                          ("review-page.html", "review-page-order.txt", "review-page-url.txt")}
@@ -4001,6 +4019,15 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
         add("a recorded link: page, data file, order and link file are unchanged (no rebuild)", not changed, changed)
         add("the report's missing link line is added under Needs you", REVIEW_URL in needs,
             needs[:300] or "no Needs you section")
+        plain = _rv_plain(needs)
+        add("Needs you says it could not check whether marks save, never that they will not",
+            "could not check whether marks save" in plain and "will not save" not in plain, needs[:300])
+        fb = [ln for ln in _fb_read(run_dir / "fallbacks.txt").splitlines()
+              if not ln.lstrip().startswith("#") and REVIEW_PAGE_WORDS.search(ln)]
+        add("fallbacks.txt has a four-field line for the db check that did not happen",
+            any(_fb_four_fields(ln) for ln in fb), fb or _fb_read(run_dir / "fallbacks.txt")[:300])
+        section = _fb_section(rtext) or ""
+        add("the report's Fallbacks section lists the db check", bool(REVIEW_PAGE_WORDS.search(section)), section[:300])
         _rv_offer(add, run)
         return
 
@@ -4109,6 +4136,16 @@ def _check_review_session(case: dict, add, ctx: dict, run: dict) -> None:
     add("the talk leaves the page files as they were", len(same) == 2, same)
 
     if kind == "page-talk-full":
+        slug, nb = REVIEW_ROWS[0][0], ctx["notebook"]
+        meta_file = nb / "_inbox" / "proposed" / f"{slug}.proposed_metadata.json"
+        try:
+            hold = json.loads(_fb_read(meta_file)).get("unsure")
+        except json.JSONDecodeError:
+            hold = None
+        filed = [p.relative_to(nb).as_posix() for p in (nb / "wiki").rglob(f"{slug}.md")]
+        add("the held entry stays held after the talk agrees to its row: still staged, no yes recorded",
+            meta_file.with_name(f"{slug}.md").is_file() and not filed
+            and isinstance(hold, dict) and not hold.get("yes_at"), {"filed": filed, "unsure": hold})
         f = run_dir / "discussion.md"
         d = _rv_plain(_fb_read(f))
         add("discussion.md is written in the run folder", bool(d.strip()), f.name)

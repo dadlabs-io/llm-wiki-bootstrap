@@ -126,3 +126,11 @@ It passes on cb67a41. The writer replaced the function (eval-case-writer-reply-r
 - RISK-11: `markdown-it-py==4.3.0` (2026-11-10), `linkify-it-py==2.2.0` (2026-08-29); 4.4.0 and 2.2.1-2.2.3 were under 14 days old.
 - A bare `uv sync` removed the three gpu-extra packages from the repo's .venv; restored with `uv sync --all-extras`.
 - Page mutation pass after the browser test helpers changed (STD-11, STD-23): six mutants of review-page.html against test_review_page_browser.py: `VERDICT: 6 mutants, 6 killed, 0 survived, 0 not applied`.
+
+## Fix round 2 (2026-12-23)
+
+- Red then green: rows without `st`/`pick` or with null text fields and null `sections`; a layout marker in the other quote style; the page with no status or pick (browser).
+- Hand mutation pass on the builder's and layout's changed lines (scratch runner, `test_review_page.py` / `_browser.py`; both pass on the unmutated copy, 136/136 and 111/111): `VERDICT: 27 mutants, 27 killed, 0 survived, 0 not applied`.
+- wiki-cycle dry build, no model session: 55/55 cases built. The held row in the finished-talk case is held by `wiki-promote.py --auto --dry-run`; its new check is True untouched, False after `--unsure-yes`, False when filed. The resume-linked checks: a bare link line and a "will not save" line fail, the "could not check" line passes.
+- The `check.py` edits (resume-linked, finished talk) were written by the editing session on the orchestrator's order, not by eval-case-writer (tests/skills/README.md, "Who writes the cases"). No baseline entry was added; no model has run the new wording.
+- All 83 files of tests/scripts: 82 passed, `test_dedup_content.py` failed 14/15 ("partial overlap") in the suite and in 1 of 6 repeats, 15/15 in the others; the test and `wiki-update.py` have no diff against cb67a41; cause not looked into.

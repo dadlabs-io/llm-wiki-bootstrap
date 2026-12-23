@@ -49,7 +49,8 @@ artifact (`publish_version` with `base_version`), never a new artifact.
   `line` is what the source says (the row's link to its details; `t` when absent), `sub` the small grey line (what we
   should incorporate / what it applies to).
 - **The script owns four row fields:** `t` (the entry's title), `url` (its `source_url` when it starts `https://`, else
-  `""`), `group` (the folder: a filed entry's folder; else its sidecar's `target_folder`; else `rejected`), and `n`
+  `""`), `group` (the folder: a filed entry's folder; else its sidecar's `target_folder`; else `rejected` for an entry in
+  `_inbox/rejected/`, `no folder named` for a staged one; amended in fix round 1), and `n`
   (1..N after a stable sort by `group`). **A slug is looked up in `wiki/`, `_inbox/proposed/` and `_inbox/rejected/`**:
   a rebuild can come after Mark has promoted or rejected entries (`wiki-promote.py` moves a rejected entry and its
   sidecar to `_inbox/rejected/`). Two files with the same name among the three places make a row's slug ambiguous: the
@@ -58,8 +59,8 @@ artifact (`publish_version` with `base_version`), never a new artifact.
   page can be found again whatever the template's title says.
 - **Outputs:** `<rf>/review-page.html` and `<rf>/review-page-order.txt` (`n<TAB>slug<TAB>title`, the talk-through's
   order). The session records the link in `<rf>/review-page-url.txt`, at once after publishing.
-- **No second artifact for a run:** before any first publish the session calls `list_artifacts` with a `query` for the
-  page's title. A match carrying this notebook and run id means a publish happened and the link was not recorded:
+- **No second artifact for a run:** before any first publish the session calls `list_artifacts` with `<notebook> <run id>` as the
+  `query`. A match whose title ends with ` — <notebook> <run id>` (amended in fix round 2) means a publish happened and the link was not recorded:
   record that link, declare `db` if it is not declared, and publish nothing new. If the list call fails, do not publish;
   treat it as a failed publish.
 - **One substitution pass** over the layout with a replacement function; the unfilled-blank check reads the layout's
@@ -69,8 +70,9 @@ artifact (`publish_version` with `base_version`), never a new artifact.
 - **The layout must hold `%DATA%`** (the rows and the saving). **`%REPORT%` is optional**: it sits at the bottom of the
   seeded layout, and a layout without it gets no report section and no top link (the link is shown only when a non-empty
   report section exists), and needs no report file. A later run may write one report, the other or both, so dropping it
-  from the page is a likely tweak. `overnight-review.md` gets one row: `%REPORT%` empty. An older layout without saving
-  would build and not save; none exists to guard against (#280 was never installed).
+  from the page is a likely tweak. `overnight-review.md` gets one row: `%REPORT%` empty. A layout without the saving code
+  (`collection('answers')`) or without the sections part (`id="secs"`), written in either quote style, is refused
+  (amended in fix rounds 1 and 2).
 - **Markdown converter:** `markdown-it-py`, a new dependency (the lock has no Markdown-to-HTML converter). Raw HTML
   off, tables on, linkify on (dependency `linkify-it-py`, added the same way) so that a bare `https://` URL is a link, as
   the report writes several; a link that is not `https://`, bare or written, renders as its text with no anchor; images
@@ -210,6 +212,10 @@ none
      or the named layout missing; `layout:` absent or pointing outside the folder; a colour role missing from
      `colours.md` (named); a layout blank with no value (named); a layout without `%DATA%` or without a `<title>`
      (named); a row's slug matching two files (both named).
+     Amended in fix rounds 1 and 2: a layout without the saving code (`collection('answers')`) or the sections part
+     (`id="secs"`), either quote style; `figs`, a row's `opts` or `body`, `sections`, or a section's `h` or `items` in a
+     shape the page cannot show; a row's `st`, `pick`, `line`, `sub` or `why` that is present, not null and not text
+     (absent and null are fine, as is a null `sections`).
    - A write that fails → exit 1 naming the file.
    - Trivial stakes: no
 4. **The run report is at the bottom of the page** — done when:
@@ -297,7 +303,8 @@ none
      artifact tool or publish fails → a `fallbacks.txt` line, the same line in the report's Fallbacks, "Needs
      you" gives the file's path and says it is not published and marks typed into it do not save; then the page is
      rebuilt so the file holds the corrected report. Published but `db` not declared → the link is recorded, and the
-     same two lines say marks will not save. `--resume` with `review-page-url.txt` present → no rebuild, no publish,
+     same two lines say marks will not save. On a resume whose `db` cannot be checked, the link line stays and says it
+     could not check whether marks save (amended in fix round 2). `--resume` with `review-page-url.txt` present → no rebuild, no publish,
      and the report's link line is added if it is missing; an existing data file is reused. `--resume` without it →
      the `list_artifacts` look comes before any publish. A resumed run whose
      scratchpad was written before this change (no Phase 7.5 or 8.5) builds no page.

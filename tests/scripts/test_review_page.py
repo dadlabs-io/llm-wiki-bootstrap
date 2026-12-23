@@ -102,10 +102,10 @@ def test_a_bad_data_file_is_refused() -> None:
         ("not JSON", lambda s: write_data(s, "{nope"), name),
         ("not UTF-8", lambda s: (s.run / "review-page-data.txt").write_bytes("{}".encode("utf-16")) and None, name),
         ("not an object", lambda s: write_data(s, []), name),
-        ("no rows", lambda s: write_data(s, no_rows), [*name, "rows"]),
-        ("empty rows", rows_of(), [*name, "rows"]),
-        ("rows not a list", lambda s: write_data(s, {**no_rows, "rows": {"a": 1}}), [*name, "rows"]),
-        ("a row that is not an object", rows_of("beta-tool"), [*name, "rows"]),
+        ("no rows", lambda s: write_data(s, no_rows), [*name, "`rows`"]),
+        ("empty rows", rows_of(), [*name, "`rows`"]),
+        ("rows not a list", lambda s: write_data(s, {**no_rows, "rows": {"a": 1}}), [*name, "`rows`"]),
+        ("a row that is not an object", rows_of("beta-tool"), [*name, "`rows`"]),
     ])
 
 
@@ -132,7 +132,7 @@ def changed(key: str, value: object = None, *, drop: bool = False) -> Callable[[
 
 def test_a_row_field_of_the_wrong_shape_is_refused() -> None:
     name = "review-page-data.txt"
-    refused([(label, changed(key, value), [name, "row 2", key]) for label, key, value in (
+    refused([(label, changed(key, value), [name, "row 2", f"`{key}`"]) for label, key, value in (
         ("opts not a list", "opts", "Card"),
         ("an option that is not a string", "opts", ["Card", 1]),
         ("body a string", "body", "one paragraph"),
@@ -143,7 +143,7 @@ def test_a_row_field_of_the_wrong_shape_is_refused() -> None:
         ("line not a string", "line", ["a"]),
         ("sub not a string", "sub", 1),
         ("why not a string", "why", {}),
-    )] + [(f"no {key}", changed(key, drop=True), [name, "row 2", key]) for key in ("opts", "body", "st", "pick")])
+    )] + [(f"no {key}", changed(key, drop=True), [name, "row 2", f"`{key}`"]) for key in ("opts", "body")])
 
 
 def sections_of(sections: object) -> Callable[[Site], None]:
@@ -153,11 +153,12 @@ def sections_of(sections: object) -> Callable[[Site], None]:
 def test_a_section_of_the_wrong_shape_is_refused() -> None:
     name = "review-page-data.txt"
     refused([(label, sections_of(sections), [name, *named]) for label, sections, named in (
-        ("sections not a list", {"h": "A", "items": []}, ["sections"]),
+        ("sections not a list", {"h": "A", "items": []}, ["`sections`"]),
+        ("sections an empty object", {}, ["`sections`"]),
         ("a section that is not an object", ["A"], ["section 1"]),
-        ("no items", [{"h": "A"}], ["section 1", "items"]),
-        ("items not a list", [{"h": "A", "items": "one"}], ["section 1", "items"]),
-        ("an item that is not a string", [{"h": "A", "items": [{}]}], ["section 1", "items"]),
+        ("no items", [{"h": "A"}], ["section 1", "`items`"]),
+        ("items not a list", [{"h": "A", "items": "one"}], ["section 1", "`items`"]),
+        ("an item that is not a string", [{"h": "A", "items": [{}]}], ["section 1", "`items`"]),
         ("no heading", [{"h": "A", "items": []}, {"items": []}], ["section 2", "`h`"]),
     )])
 
@@ -169,7 +170,7 @@ def figs_of(figs: object) -> Callable[[Site], None]:
 def test_a_figure_of_the_wrong_shape_is_refused() -> None:
     no_figs = data([row("beta-tool")])
     del no_figs["figs"]
-    name = ["review-page-data.txt", "figs"]
+    name = ["review-page-data.txt", "`figs`"]
     refused([("no figs", lambda s: write_data(s, no_figs), name)] + [(label, figs_of(figs), name) for label, figs in (
         ("figs not a list", {"v": 1, "l": "a"}),
         ("figs an empty object", {}),
@@ -180,13 +181,16 @@ def test_a_figure_of_the_wrong_shape_is_refused() -> None:
 
 
 def test_a_row_without_its_optional_fields_builds() -> None:
+    optional = ("st", "pick", "line", "sub", "why")
     with site() as s:
         bare = row("beta-tool")
-        for key in ("line", "sub", "why"):
+        for key in optional:
             del bare[key]
-        write_data(s, data([bare]))
+        write_data(s, data([bare, row("alpha-agent", **dict.fromkeys(optional))], sections=None))
         done = build(s)
         check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
+        sections = page_data(s)["sections"] if done.returncode == 0 else None
+        check("null sections are no sections", sections == [], sections)
 
 
 def test_a_figure_value_written_as_text_builds() -> None:
@@ -254,6 +258,14 @@ def test_a_layout_without_the_saving_code_or_the_sections_part_is_refused() -> N
          ["review-page.html", "collection('answers')"]),
         ("no sections part", edit("review-page.html", 'id="secs"', 'id="other"'), ["review-page.html", 'id="secs"']),
     ])
+
+
+def test_a_layout_marker_in_the_other_quote_style_builds() -> None:
+    for old, new in (("collection('answers')", 'collection("answers")'), ('id="secs"', "id='secs'")):
+        with site() as s:
+            edit("review-page.html", old, new)(s)
+            done = build(s)
+            check(f"a layout written {new} builds", done.returncode == 0, (done.returncode, done.stderr[-300:]))
 
 
 def test_a_layout_with_the_report_blank_needs_the_report_file() -> None:
@@ -336,7 +348,7 @@ TESTS = (test_three_rows_build_a_page, test_a_rejected_entry_still_builds, test_
          test_a_dropped_link_leaves_no_closing_tag, test_a_staged_entry_with_no_folder_is_not_called_rejected,
          test_a_row_field_of_the_wrong_shape_is_refused, test_a_section_of_the_wrong_shape_is_refused,
          test_a_figure_of_the_wrong_shape_is_refused, test_a_layout_without_the_saving_code_or_the_sections_part_is_refused,
-         test_a_row_without_its_optional_fields_builds, test_a_figure_value_written_as_text_builds)
+         test_a_row_without_its_optional_fields_builds, test_a_layout_marker_in_the_other_quote_style_builds, test_a_figure_value_written_as_text_builds)
 
 if __name__ == "__main__":
     sys.exit(run_tests(TESTS))

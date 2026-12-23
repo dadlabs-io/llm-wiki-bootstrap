@@ -112,7 +112,7 @@ The user asks "what did we load?" or "morning report": show the run's report (`/
 
 Step 8.5, after the page is built. The artifact tools are the session's own (`guide`, `list_artifacts`, `publish`, `declare_capabilities`, `read_declaration`, `publish_version`, `db_list`); a session may have none.
 
-1. **Look first**, so a run never gets a second artifact: call `list_artifacts` with the built page's `<title>` as the `query` (it ends with the notebook and the run id). A match whose title is exactly the built page's title (the file's `<title>`, its HTML escapes read back), not one that only contains it or part of it, means it was published and the link was not recorded: record that link, declare `{db:{}}` if it is not declared, and publish nothing. If this call fails, publish nothing and treat it as a failed publish.
+1. **Look first**, so a run never gets a second artifact: call `list_artifacts` with `<notebook> <run id>` as the `query`. A match whose title ends with ` — <notebook> <run id>` (the suffix the build adds to the page's `<title>`), whatever stands before it, so that an edited template still finds it, means it was published and the link was not recorded: record that link, declare `{db:{}}` if it is not declared, and publish nothing. If this call fails, publish nothing and treat it as a failed publish.
 2. **Publish**: the tools' `guide` first (and `describe_capabilities`, for the page's `db`), then publish `review-page.html` as a private artifact. Write the link, alone on one line, to `<run-folder>/review-page-url.txt` at once, then declare `{db:{}}`, which lets the page save the user's marks.
 3. **Report**: add one line to ⚠️ Needs you, `Review page: <link> (open to discuss: "go through the <notebook> ingest review")`.
 
@@ -121,7 +121,9 @@ Step 8.5, after the page is built. The artifact tools are the session's own (`gu
 2. Edit the report: the line in its Fallbacks section, in that section's own form (it then no longer reads `none`), and in ⚠️ Needs you `Review page not published: <full path of review-page.html>; marks typed into it do not save.`
 3. Run the build command again, so the file holds the corrected report.
 
-**Published but `db` not declared**: the link stays recorded. Add `Step 8.5 | declare the page's db | the published page without it | <why>` to `fallbacks.txt`, the Decisions log and the report's Fallbacks section, and in ⚠️ Needs you `Review page: <link>; marks typed into it will not save.`
+**Published but `db` not declared** (declaring it failed): the link stays recorded. Add `Step 8.5 | declare the page's db | the published page without it | <why>` to `fallbacks.txt`, the Decisions log and the report's Fallbacks section, and in ⚠️ Needs you `Review page: <link>; marks typed into it will not save.`
+
+**`db` could not be checked** (`read_declaration` fails, or the session has no artifact tool): the link stays recorded and its link line stays in ⚠️ Needs you, with the check added: `Review page: <link> (open to discuss: "go through the <notebook> ingest review"); could not check whether marks save on this page.` Add `Step 8.5 | read the review page's db declaration | the recorded link, unchecked | <why>` to `fallbacks.txt` (write its header line first if the file is missing), the Decisions log and the report's Fallbacks section. Build nothing.
 
 ## Post-ingest discussion
 
@@ -146,7 +148,7 @@ The user asks to go through the ingest review. Start no cycle and make no run fo
 
 **Rebuild** (when the user asks, for example after editing the template): run Step 8.5's build command again.
 - Any exit but 0: leave the published page as it is and say why, with the script's last line.
-- A recorded link: `read_declaration`, then `publish_version` with `base_version` on that artifact, then check `db` is still declared, declaring it if not (when that fails, the lines under **Published but `db` not declared**). Never a new artifact.
+- A recorded link: `read_declaration`, then `publish_version` with `base_version` on that artifact, then check `db` is still declared, declaring it if not (when the declare fails, the lines under **Published but `db` not declared**; when the check itself cannot be made, say you could not check whether marks save on this page). Never a new artifact.
 - It cannot be published: the file is rebuilt and the link unchanged; say the published copy is the old one and that its row numbers may differ (name rows by title).
 - The recorded artifact no longer exists: say so and ask before publishing a new one.
 - Then one follow-up commit of that notebook's path only.

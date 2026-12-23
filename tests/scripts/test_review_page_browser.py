@@ -88,6 +88,23 @@ def test_the_table_shows_each_row_under_its_folder() -> None:
                   and tab.locator("section#i1 a.top").get_attribute("href") == "#top")
 
 
+def test_a_row_with_no_status_or_pick_shows_nothing_in_their_place() -> None:
+    with site() as s:
+        bare = row("beta-tool")
+        for key in ("st", "pick"):
+            del bare[key]
+        write_data(s, data([bare, row("alpha-agent", st=None, pick=None)]))
+        with browser_page(built(s)) as tab:
+            text = tab.locator("body").inner_text()
+            check("no 'undefined' or 'null' shows", "undefined" not in text and "null" not in text, text[:600])
+            check("no status badge is drawn", tab.locator(".st").count() == 0, tab.locator(".st").count())
+            cells = tab.locator("#tb td.pk").all_inner_texts()
+            empty = tab.locator("#tb td:nth-child(3):empty").count()
+            check("the status and pick cells are empty", cells == ["", ""] and empty == 2, (cells, empty))
+            details = tab.locator("#dets").inner_text()
+            check("the details name no pick", "My pick" not in details, details[:400])
+
+
 def test_sections_are_headed_lists_after_the_table() -> None:
     with site() as s:
         sections = [{"h": "Waiting on <you>", "items": ["Save <img src=x> as a PDF", "second"]},
@@ -514,7 +531,7 @@ def test_a_note_typed_alone_is_saved() -> None:
             check("it is written with no choice made", db.docs.get("alpha-agent", {}).get("note") == "only a note", db.docs)
 
 
-TESTS = (test_the_warning_goes_once_the_retry_saves, test_a_write_that_throws_is_reported,
+TESTS = (test_a_row_with_no_status_or_pick_shows_nothing_in_their_place, test_the_warning_goes_once_the_retry_saves, test_a_write_that_throws_is_reported,
          test_a_mark_survives_a_reload,test_loading_writes_nothing, test_the_controls_wait_for_the_saved_marks,
          test_a_later_snapshot_leaves_an_unsaved_mark_alone,test_one_write_per_row_is_under_way_at_a_time,
          test_an_overnight_page_saves_under_the_row_number, test_a_page_that_cannot_save_says_so,

@@ -208,7 +208,7 @@ These docs are replaced on every refresh, so your own changes to them go in a `w
 
 ## Building a review page
 
-The ingest review and the overnight questions page are HTML pages in one layout. The toolset's `wiki/best-practices/local/` holds what builds them, created by the install when missing: `colours.md` (every colour by role, light and dark: the only place the values exist), `review-page.html` (the layout, with a `%C:<role>%` placeholder for each colour), and one template per page, `ingest-review.md` and `overnight-review.md`, each naming the layout and listing what that page fills in. To build a page, copy the layout, fill its blanks from the page's template and its colours from `colours.md`.
+The ingest review and the overnight questions page are HTML pages in one layout. The toolset's `wiki/best-practices/local/` holds what builds them, created by the install when missing: `colours.md` (every colour by role, light and dark: the only place the values exist), `review-page.html` (the layout, with a `%C:<role>%` placeholder for each colour), and one template per page, `ingest-review.md` and `overnight-review.md`, each naming the layout and listing what that page fills in. To build the overnight questions page, copy the layout, fill its blanks from the page's template and its colours from `colours.md`.
 
 The ingest review is built by [`/wiki-cycle`](./skills/wiki-cycle.md) itself at the end of a run that ingested something (a script fills the layout from the data the session writes per `ingest-review.md`, and adds the run report), published as a private artifact and discussed row by row when you say "go through the ingest review". The overnight questions page is still filled by hand.
 

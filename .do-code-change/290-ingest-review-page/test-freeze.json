@@ -209,36 +209,6 @@
   },
   {
     "file": "tests/scripts/test_review_page.py",
-    "test_name": "test_a_bad_data_file_is_refused",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "7c6c91aac02c2c3e61425f4ee38fded8eb6227a6acea4173958ccfd9ebd7e029",
-    "frozen_at_step": 3,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page.py test_a_bad_data_file_is_refused",
-      "exit": 1,
-      "tail": "PASS test_a_bad_data_file_is_refused: not UTF-8: the run folder is unchanged\nPASS test_a_bad_data_file_is_refused: not an object: exit 2 with one line naming ['review-page-data.txt']\nPASS test_a_bad_data_file_is_refused: not an object: the run folder is unchanged\nPASS test_a_bad_data_file_is_refused: no rows: exit 2 with one line naming ['review-page-data.txt', 'rows']\nPASS test_a_bad_data_file_is_refused: no rows: the run folder is unchanged\nPASS test_a_bad_data_file_is_refused: empty rows: exit 2 with one line naming ['review-page-data.txt', 'rows']\nPASS test_a_bad_data_file_is_refused: empty rows: the run folder is unchanged\nPASS test_a_bad_data_file_is_refused: rows not a list: exit 2 with one line naming ['review-page-data.txt', 'rows']\nPASS test_a_bad_data_file_is_refused: rows not a list: the run folder is unchanged\nPASS test_a_bad_data_file_is_refused: a row that is not an object: exit 2 with one line naming ['review-page-data.txt', 'rows']\nPASS test_a_bad_data_file_is_refused: a row that is not an object: the run folder is unchanged\n15/16 passed",
-      "date": "2026-12-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "the helper rows_of crashed with a TypeError in the last cases; helper fixed (test source unchanged) and red witnessed again with the checks removed",
-        "date": "2026-12-23",
-        "step": 3,
-        "hash": "de41163b5b3d1fb79a9b0130d873c1e654b77538babbc4d82daa532f388dfe20"
-      },
-      {
-        "reason": "doubt cycle finding: a data file that is not UTF-8 crashed instead of being refused as not JSON; one case added",
-        "date": "2026-12-23",
-        "step": 3,
-        "hash": "7c6c91aac02c2c3e61425f4ee38fded8eb6227a6acea4173958ccfd9ebd7e029"
-      }
-    ],
-    "unfrozen_reason": "doubt cycle finding: a data file that is not UTF-8 crashed instead of being refused as not JSON; one case added"
-  },
-  {
-    "file": "tests/scripts/test_review_page.py",
     "test_name": "test_a_layout_with_the_report_blank_needs_the_report_file",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -298,36 +268,6 @@
       "command": "uv run python tests/scripts/test_review_page.py test_a_staged_entry_with_no_folder_is_not_called_rejected",
       "exit": 1,
       "tail": "PASS test_a_staged_entry_with_no_folder_is_not_called_rejected: exit 0\nFAIL test_a_staged_entry_with_no_folder_is_not_called_rejected: both sit under their own heading, never under rejected  [[('no-sidecar', 'rejected'), ('empty-folder', 'rejected')]]\n1/2 passed",
-      "date": "2026-12-23"
-    }
-  },
-  {
-    "file": "tests/scripts/test_review_page.py",
-    "test_name": "test_a_row_field_of_the_wrong_shape_is_refused",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "fd47e17ea3bb2b8b3960ca107a75305e6aca8bf54a916eed56e6ed06c017b4be",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page.py test_a_row_field_of_the_wrong_shape_is_refused",
-      "exit": 1,
-      "tail": "FAIL test_a_row_field_of_the_wrong_shape_is_refused: sub not a string: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: why not a string: exit 2 with one line naming ['review-page-data.txt', 'row 2', 'why']  [(0, '')]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: why not a string: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no opts: exit 2 with one line naming ['review-page-data.txt', 'row 2', 'opts']  [(0, '')]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no opts: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no body: exit 2 with one line naming ['review-page-data.txt', 'row 2', 'body']  [(0, '')]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no body: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no st: exit 2 with one line naming ['review-page-data.txt', 'row 2', 'st']  [(0, '')]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no st: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no pick: exit 2 with one line naming ['review-page-data.txt', 'row 2', 'pick']  [(0, '')]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no pick: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\n0/28 passed",
-      "date": "2026-12-23"
-    }
-  },
-  {
-    "file": "tests/scripts/test_review_page.py",
-    "test_name": "test_a_section_of_the_wrong_shape_is_refused",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "a58f427f29fa5c43edcc64d06e4848326ec5a691a0e37ca5f5cbdfe24a400048",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page.py test_a_section_of_the_wrong_shape_is_refused",
-      "exit": 1,
-      "tail": "FAIL test_a_section_of_the_wrong_shape_is_refused: sections not a list: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_section_of_the_wrong_shape_is_refused: a section that is not an object: exit 2 with one line naming ['review-page-data.txt', 'section 1']  [(0, '')]\nFAIL test_a_section_of_the_wrong_shape_is_refused: a section that is not an object: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_section_of_the_wrong_shape_is_refused: no items: exit 2 with one line naming ['review-page-data.txt', 'section 1', 'items']  [(0, '')]\nFAIL test_a_section_of_the_wrong_shape_is_refused: no items: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_section_of_the_wrong_shape_is_refused: items not a list: exit 2 with one line naming ['review-page-data.txt', 'section 1', 'items']  [(0, '')]\nFAIL test_a_section_of_the_wrong_shape_is_refused: items not a list: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_section_of_the_wrong_shape_is_refused: an item that is not a string: exit 2 with one line naming ['review-page-data.txt', 'section 1', 'items']  [(0, '')]\nFAIL test_a_section_of_the_wrong_shape_is_refused: an item that is not a string: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_section_of_the_wrong_shape_is_refused: no heading: exit 2 with one line naming ['review-page-data.txt', 'section 2', '`h`']  [(0, '')]\nFAIL test_a_section_of_the_wrong_shape_is_refused: no heading: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\n0/12 passed",
       "date": "2026-12-23"
     }
   },
@@ -860,41 +800,6 @@
   },
   {
     "file": "tests/scripts/test_review_page.py",
-    "test_name": "test_a_figure_of_the_wrong_shape_is_refused",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "ec8a8a7bfd590600d54b6651ed4fd0932f5b6cbbc7b8efe8d4c53334d6458a8b",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-12-23",
-    "green_reason": {
-      "reason": "kills the mutant that drops the list check on figs, which survived without it",
-      "date": "2026-12-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "fix round 1 mutation pass: one case added (figs an empty object), nothing removed",
-        "date": "2026-12-23",
-        "step": "fix-1",
-        "hash": "ec8a8a7bfd590600d54b6651ed4fd0932f5b6cbbc7b8efe8d4c53334d6458a8b"
-      }
-    ],
-    "unfrozen_reason": "fix round 1 mutation pass: one case added (figs an empty object), nothing removed"
-  },
-  {
-    "file": "tests/scripts/test_review_page.py",
-    "test_name": "test_a_row_without_its_optional_fields_builds",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "2d006886a9d74f2ce313ab6bccd0cb1ab47333c5c23ce70f2e282a274384ece9",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-12-23",
-    "green_reason": {
-      "reason": "guards line/sub/why staying optional: kills the mutant that makes them required",
-      "date": "2026-12-23"
-    }
-  },
-  {
-    "file": "tests/scripts/test_review_page.py",
     "test_name": "test_a_figure_value_written_as_text_builds",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -961,5 +866,165 @@
       }
     ],
     "unfrozen_reason": "STD-22: a ticket reference removed from a comment; no code changed"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_row_without_its_optional_fields_builds",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d89da8c9f614ea7251c7b5609a64d1d01a7eec1c8bcb0ef9ede0af0382b798d0",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_row_without_its_optional_fields_builds",
+      "exit": 1,
+      "tail": "FAIL test_a_row_without_its_optional_fields_builds: exit 0  [(2, 'refused: review-page-data.txt: row 1 (beta-tool): `st` is not a string\\n')]\nFAIL test_a_row_without_its_optional_fields_builds: null sections are no sections  [None]\n0/2 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 2, SPEC2-1 and RISK2-4, ordered by the orchestrator: st and pick are optional too, and null counts as absent",
+        "date": "2026-12-23",
+        "step": "fix-2",
+        "hash": "d89da8c9f614ea7251c7b5609a64d1d01a7eec1c8bcb0ef9ede0af0382b798d0"
+      }
+    ],
+    "unfrozen_reason": "fix round 2, SPEC2-1 and RISK2-4, ordered by the orchestrator: st and pick are optional too, and null counts as absent"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_layout_marker_in_the_other_quote_style_builds",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "996efeba9bca1ccf6703c413c9e08cbbdcaa1ac2035acb247f3bf6b4a96252cb",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_layout_marker_in_the_other_quote_style_builds",
+      "exit": 1,
+      "tail": "FAIL test_a_layout_marker_in_the_other_quote_style_builds: a layout written collection(\"answers\") builds  [(2, \"refused: review-page.html has no saving code (collection('answers'))\\n\")]\nFAIL test_a_layout_marker_in_the_other_quote_style_builds: a layout written id='secs' builds  [(2, 'refused: review-page.html has no sections part (id=\"secs\")\\n')]\n0/2 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_row_with_no_status_or_pick_shows_nothing_in_their_place",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b215c35d528fd0848a7af9a22f223af6faddacc5fb1f3b6cf9f744d335149608",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_row_with_no_status_or_pick_shows_nothing_in_their_place",
+      "exit": 1,
+      "tail": "beta-tool body\none\ntwo\nMy pick: undefined \u2014 it is small\nYour answer\nDiscuss\nCard\nHand off\nNothing for us\nBack to the table]\nPASS test_a_row_with_no_status_or_pick_shows_nothing_in_their_place: the page's script throws no error\n1/5 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_bad_data_file_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "888e5f2e463af4cf5f244feceedaf3b3dd58f63b4dcb37f98cd5c7fe6fdf3ba8",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "the messages already use backticks; bite shown by the hand mutant B-msg-rows (killed)",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "the helper rows_of crashed with a TypeError in the last cases; helper fixed (test source unchanged) and red witnessed again with the checks removed",
+        "date": "2026-12-23",
+        "step": 3,
+        "hash": "de41163b5b3d1fb79a9b0130d873c1e654b77538babbc4d82daa532f388dfe20"
+      },
+      {
+        "reason": "doubt cycle finding: a data file that is not UTF-8 crashed instead of being refused as not JSON; one case added",
+        "date": "2026-12-23",
+        "step": 3,
+        "hash": "7c6c91aac02c2c3e61425f4ee38fded8eb6227a6acea4173958ccfd9ebd7e029"
+      },
+      {
+        "reason": "fix round 2, STD2-2, ordered by the orchestrator: the field name is expected in backticks (stricter)",
+        "date": "2026-12-23",
+        "step": "fix-2",
+        "hash": "888e5f2e463af4cf5f244feceedaf3b3dd58f63b4dcb37f98cd5c7fe6fdf3ba8"
+      }
+    ],
+    "unfrozen_reason": "fix round 2, STD2-2, ordered by the orchestrator: the field name is expected in backticks (stricter)"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_row_field_of_the_wrong_shape_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2bae1fae4053c4fdbf7895a30ad642a8cbc4f1732170cd966c408fcd860209a0",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "the messages already use backticks; bite shown by the hand mutants B-msg-field, B-msg-opts and B-msg-body (all killed)",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 2, STD2-2 and SPEC2-1, ordered by the orchestrator: field names in backticks; the 'no st' and 'no pick' refusals removed, since both are now optional",
+        "date": "2026-12-23",
+        "step": "fix-2",
+        "hash": "2bae1fae4053c4fdbf7895a30ad642a8cbc4f1732170cd966c408fcd860209a0"
+      }
+    ],
+    "unfrozen_reason": "fix round 2, STD2-2 and SPEC2-1, ordered by the orchestrator: field names in backticks; the 'no st' and 'no pick' refusals removed, since both are now optional"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_section_of_the_wrong_shape_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "523a4e8c330a84dbb3ae0e2e2cb7476a5a6fef2e8c333c04b5e75210d8e32c3b",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "passes on the old code too; bite shown by the hand mutants B-sections-falsy, B-msg-sections and B-msg-items (all killed)",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 2, STD2-2 and RISK2-4, ordered by the orchestrator: field names in backticks; one case added (sections an empty object)",
+        "date": "2026-12-23",
+        "step": "fix-2",
+        "hash": "523a4e8c330a84dbb3ae0e2e2cb7476a5a6fef2e8c333c04b5e75210d8e32c3b"
+      }
+    ],
+    "unfrozen_reason": "fix round 2, STD2-2 and RISK2-4, ordered by the orchestrator: field names in backticks; one case added (sections an empty object)"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_figure_of_the_wrong_shape_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b99109cb8ac65305dc03985d6f0143294ebc02cc49dfd453e4f1b5c7e04b953c",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "the messages already use backticks; bite shown by the hand mutant B-msg-figs (killed)",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1 mutation pass: one case added (figs an empty object), nothing removed",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "ec8a8a7bfd590600d54b6651ed4fd0932f5b6cbbc7b8efe8d4c53334d6458a8b"
+      },
+      {
+        "reason": "fix round 2, STD2-2, ordered by the orchestrator: the field name is expected in backticks (stricter)",
+        "date": "2026-12-23",
+        "step": "fix-2",
+        "hash": "b99109cb8ac65305dc03985d6f0143294ebc02cc49dfd453e4f1b5c7e04b953c"
+      }
+    ],
+    "unfrozen_reason": "fix round 2, STD2-2, ordered by the orchestrator: the field name is expected in backticks (stricter)"
   }
 ]

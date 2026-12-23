@@ -54,3 +54,13 @@
 - test_a_layout_without_the_saving_code_is_refused: over-claims (it also covers the sections part): renamed test_a_layout_without_the_saving_code_or_the_sections_part_is_refused.
 - test_the_overnight_template_says_how_its_marks_save: over-claims (two fragments): the assertions now pin both instruction sentences.
 - The harness check "seeded local files" (test_skill_runner.py): NOT CHECKED, module-level code.
+
+## Fix round 2 (doubt-reviewer, haiku)
+
+- test_a_row_without_its_optional_fields_builds: OK
+- test_a_layout_marker_in_the_other_quote_style_builds: OK
+- test_a_row_with_no_status_or_pick_shows_nothing_in_their_place: OK (the reviewer could not see the layout behind `td.pk` and column 3)
+- test_a_bad_data_file_is_refused: OK
+- test_a_row_field_of_the_wrong_shape_is_refused: OK
+- test_a_section_of_the_wrong_shape_is_refused: OK
+- test_a_figure_of_the_wrong_shape_is_refused: OK
