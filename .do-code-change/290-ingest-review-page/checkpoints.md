@@ -57,3 +57,18 @@ Round 4 (the fourth attempt, past the cap of 3 retries) left 2 open important fi
 - STD4-1: the fix rounds edited a case prompt (cases.json:84) and checks in check.py themselves; tests/skills/README.md says the editing session never does.
 Recommendation (choice: continue manually / adjust the plan / abandon): **continue manually** — (1) make the title suffix unique per notebook (the project folder's name for an in-project wiki) and test it; (2) send the check.py and cases.json edits of fix rounds 2-3 to eval-case-writer (legacy-review) and save its reply unchanged; (3) one focused review round that also re-verifies the stale items. Both are small; neither is a redesign.
 Meanwhile the real cycle (step 12) builds and publishes its page with tonight's text: RISK4-1 cannot hit agentic-design (unique folder name), and the run is the live check the plan asks for.
+
+## Step 12 — the real cycle (agentic-design 2026-12-23-01), evidence so far — 2026-12-23
+Run on this branch's skill text, unattended (`--no-confirm-discovery`), on Mark's overnight word ("yes you can erven do the fuill wiki cycle"). Builder and templates from the repo (not installed); fallbacks.txt records both.
+- Run folder: `C:\github.com\project-notebooks\notebooks\agentic-design\_inbox\reports\2026-12-23\2026-12-23-01`
+- Step 7.5: `review-page-data.txt`, 24 rows for 24 ingested (count checked by the assembler against `_inbox/proposed/`); held row rammcodes `Held: unsure`, `w: 1`.
+- Step 8.5 build: `wiki-review-page.py ... --templates <repo>/seed/best-practices-local` exit 0, "24 rows". Under the installed wiki-scripts environment it failed (`ModuleNotFoundError: markdown_it`): the installed pyproject predates #280/#290; the repo's lists `markdown-it-py==4.3.0`, so the install carries it. Check after the install that `uv sync --locked` in wiki-scripts picks it up.
+- Look-first query `agentic-design 2026-12-23-01` (the built title's suffix): no artifact before publishing.
+- Unattended publish's outcome: created without a prompt, private (`read: owner`), slug bdcd9c3f-53d4-465d-b5f6-994c8c667a59. `publish_files` refused the notebook path (not a folder the session may attach); the file was copied byte for byte to the session scratchpad and created from there. A note for reference.md: the publish needs a path the session may attach.
+- Recorded link: `review-page-url.txt` = https://claude.ai/artifact/QSPSJzKhb5ND2qYuLd8bXE
+- db: `read_declaration` {} → `declare_capabilities {db:{}}` → version 1798031418-cf07.
+- Look query after publishing (SPEC4-4): finds exactly the new artifact, title "Ingest review — agentic-design 2026-12-23-01".
+- `db_list answers`: empty (no marks yet).
+- Report's link line: first line of ⚠️ Needs you in `2026-12-23-01-run-cycle-report.md`.
+- Still open: Mark marks a row, then the talk-through ("go through the agentic-design ingest review"), then Mark's word. Step 12 is not done until then.
+- Page size: 279 KB, most of it the report's 683 left-undone lines; whether that reads badly is a tweak for Mark, not changed tonight.
