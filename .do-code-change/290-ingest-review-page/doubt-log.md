@@ -22,3 +22,27 @@ STOP: no actionable finding.
 Afterwards an advisor review called two of the trade-offs actionable (the warning staying after a successful retry; a synchronous throw leaving the row busy). Both got a red test and a fix in flush.
 Cycle 2, on the changed flush: a failure followed by 'off' leaves the old warning — noise (off() writes its own message over it); an edit made during a write that then fails waits for the next edit — trade-off (the warning stays and says to change it again); edits during loading or a return to loading — contract misread (controls are disabled, state never returns); a throwing banner() — noise; a rejected write applied later by the database — trade-off (for step 6).
 STOP: no actionable finding.
+
+## Steps 9 and 10: the skill text (2026-12-23)
+
+CLAIM: the Step 7.5/8.5 and Post-ingest discussion text meets plan steps 9 and 10, publishes at most one artifact per run and never stops a run.
+Cycle 1 (doubt-reviewer, haiku), 10 findings, reconciled against the text:
+- 1, 2, 3 (resume gates only in reference.md, so Step 7.5/8.5 read literally would rewrite, rebuild or build on an old scratchpad): valid, fixed in SKILL.md.
+- 4 (no rule for an unreadable ingest-review.md): valid, a rule added.
+- 5 (db-not-declared pointed at the "not published" wording): valid, its own lines written.
+- 7 (describe_capabilities not named): valid and cheap, added.
+- 9 (closing message silent on refused or unpublished): valid, reworded.
+- 10 ("both" undefined): valid, reworded.
+- 6 (link written before db is declared; plan lists declare first): kept on purpose. Writing the link first means a run that dies at the declare call cannot publish twice.
+- 8 (rebuild: getting the artifact from the recorded link): noted, not changed. UNVERIFIED: step6-live-check.md does not show a rebuild that started from the link, and its new version was published with `publish_files` and `base_version`, while the plan and the skill name `publish_version`. No model run covers it (no case can publish).
+STOP: one cycle; the fixes are wording that moves rules already in reference.md into the steps.
+
+## For Mark in the morning
+
+No existing check needed changing and no existing case uses a denied server, so nothing was held back for that.
+
+1. Rebuild tool name. The skill (as the plan) says `read_declaration` then `publish_version` with `base_version`; the step 6 live check published the new version with `publish_files` and `base_version`. Recommendation: at step 12's real run, ask for a rebuild and see which tool the session uses; if `publish_version` does not exist, change the two lines in reference.md.
+2. Link written before `db` is declared (the plan lists declare first). Recommendation: keep it; a run that dies between the two cannot then publish twice.
+3. Case writer: should a build failure also go in the report's Fallbacks section? The requirement names only "Needs you". Recommendation: no; Fallbacks is for a step that used a substitute, and a failed build used none.
+4. Case writer: when marks cannot be read, should the first talk message still show row 1? Recommendation: leave it open, as now (say so and ask).
+5. Case writer: after a failed publish, should the closing message still offer the discussion? Recommendation: yes (the skill text does, saying the page is not published).
