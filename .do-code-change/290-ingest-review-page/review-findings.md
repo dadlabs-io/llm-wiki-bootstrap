@@ -1,231 +1,177 @@
-# Review round 2 (focused): #290, the ingest review page
+# Review round 3 (focused): #290, the ingest review page
 
-Fixed point cb67a41, HEAD ec1a602, `.do-code-change/` left out. This round reviews the fix round, `ce54e36..d70b5aa` (the "4dd..." hash in the brief is d70b5aa): 19 files, about 500 changed lines, one part per axis, plus the sibling sites of each addressed finding. Files the fix did not move are out of this round, and nothing new is raised in them.
+Fixed point cb67a41, HEAD 7076f52, `.do-code-change/` left out. This round reviews the fix round, `c11ca6c..732b877`: 11 files, 146 changed lines (107 added, 39 removed), one part per axis, plus the sibling sites of each addressed finding. Files the fix did not move are out of this round, and nothing new is raised in them.
 
 ## Files
 
 | File | Risk and why | Part | Standards | Spec | Change risk |
 |---|---|---|---|---|---|
-| `scripts/wiki-review-page.py` | HIGH (source text becomes a published page with script) | 1 | in full | in full | in full |
+| `scripts/wiki-review-page.py` | HIGH (source text becomes a published page with script; checks relaxed) | 1 | in full | in full | in full |
+| `seed/best-practices-local/review-page.html` | HIGH (page script) | 1 | in full | in full | in full |
 | `skills/wiki-cycle/SKILL.md` | HIGH (publishes to an outside service) | 1 | in full | in full | in full |
-| `skills/wiki-cycle/reference.md` | HIGH (publish, declare, rebuild) | 1 | in full | in full | in full |
-| `scripts/_install_tooling.py` | MEDIUM (install manifest, comment only) | 1 | in full | in full | in full |
-| `seed/best-practices-local/ingest-review.md` | MEDIUM (page template) | 1 | in full | in full | in full |
-| `seed/best-practices-local/overnight-review.md` | MEDIUM (page template) | 1 | in full | in full | in full |
+| `skills/wiki-cycle/reference.md` | HIGH (publish, declare) | 1 | in full | in full | in full |
 | `seed/best-practices-local/shipped-versions.json` | MEDIUM (what a refresh may replace) | 1 | in full | in full | in full |
-| `pyproject.toml` | MEDIUM (dependency pins) | 1 | in full | in full | in full |
-| `uv.lock` | MEDIUM (dependency pins) | 1 | in full | in full | in full |
-| `tests/skills/run_skill_test.py` | MEDIUM (shared harness) | 1 | in full | in full | in full |
 | `skills/wiki-cycle/wiki-seed/wiki-cycle.md` | LOW (docs) | 1 | in full | in full | in full |
-| `tests/scripts/_review_page_fixture.py` | LOW (test) | 1 | in full | in full | in full |
+| `wiki-seed/user-guide.md` | LOW (docs) | 1 | in full | in full | in full |
+| `tests/skills/PENDING.md` | LOW (docs) | 1 | in full | in full | in full |
+| `tests/skills/wiki-cycle/check.py` | LOW (test) | 1 | in full | in full | in full |
 | `tests/scripts/test_review_page.py` | LOW (test) | 1 | in full | in full | in full |
 | `tests/scripts/test_review_page_browser.py` | LOW (test) | 1 | in full | in full | in full |
-| `tests/scripts/test_seeded_gold_files.py` | LOW (test) | 1 | in full | in full | in full |
-| `tests/scripts/test_skill_runner.py` | LOW (test) | 1 | in full | in full | in full |
-| `tests/skills/wiki-cycle/baseline-opus.json` | LOW (test data) | 1 | in full | in full | in full |
-| `tests/skills/wiki-cycle/baseline-sonnet.json` | LOW (test data) | 1 | in full | in full | in full |
-| `tests/skills/wiki-cycle/check.py` | LOW (test) | 1 | in full | in full | in full |
-
-"In full" means every changed line of the fix round.
 
 ## Standards
 
 No documented-standard breach. All findings are judgement calls.
 
-- [suggestion] STD2-1 T1 `tests/skills/wiki-cycle/check.py:4002`: the fix changed the resume path (`SKILL.md:197`: declare `db`, else write the will-not-save lines), but `page-resume-linked` still asserts only that the link is under Needs you.
-  Fix: assert the "marks typed into it will not save" line and the Fallbacks line, since the artifact tools are blocked in that case. Nothing has to be published for this, so it is separate from STD-25.
-- [suggestion] STD2-2 PY9 `tests/scripts/test_review_page.py:135-146`: the field-name assertion cannot fail for `st`, because `[name, "row 2", key]` is matched by substring and "st" sits inside "string" and "list" in other refusals.
-  Fix: expect the name in backticks, as the section case already does with `` "`h`" ``.
-- [nit] STD2-3 C2 `wiki-seed/user-guide.md:211` (sibling of STD-7): "To build a page, copy the layout, fill its blanks from the page's template" still reads as covering both pages, though a script builds the ingest one.
-  Fix: say it is for the overnight page. Line 213 does correct it.
-- [nit] STD2-4 S2 `tests/scripts/test_skill_runner.py:152-162`: the new block retypes the fake suite and the `run_case` stub already at :67-74 and :224-232.
-  Fix: one helper.
-- [nit] STD2-5 F3 `tests/skills/run_skill_test.py:145`: the new `seeded: bool` selects whether a second file set is merged.
-  Fix: let the caller pass the extra files.
-- [nit] STD2-6 F3 `tests/scripts/test_review_page.py:125`: `drop: bool` switches `changed` between setting and deleting a key.
-  Fix: a separate `without(key)` helper.
-- [nit] STD2-7 S1 `scripts/wiki-review-page.py:91`: `strings(value)` returns a bool but reads as a getter.
-  Fix: `is_string_list`.
-- [nit] STD2-8 C2 `scripts/wiki-review-page.py:96`: the `check_shapes` docstring says a bad shape would stop the layout's script, which is not true of `st`, `pick`, `line`, `sub` or `why` (the layout's `esc` applies `String(x)`).
-  Fix: say the page could not show it properly.
+- [suggestion] STD3-1 PY9 `tests/skills/wiki-cycle/check.py:4026`: both new Fallbacks checks filter on `REVIEW_PAGE_WORDS` (`review[- _]?page|artifact|publi`, line 3729), so they do not show that the db check was listed.
+  The old line `declare the page's db | the published page without it` passes through "publi", as does a publish-failure line. The section check at `:4030` accepts any such mention in prose.
+  Fix: require `db` together with `read` or `unchecked`.
+- [suggestion] STD3-2 PY9 `tests/skills/wiki-cycle/check.py:4024`: "never that they will not" rejects only `"will not save"`, so "do not save", "won't save" and "cannot save" pass beside the required phrase.
+  Fix: strip the required phrase, then apply `REVIEW_NOT_SAVED`. Applied unstripped, that expression matches the required sentence itself.
+- [suggestion] STD3-3 PY9 `tests/skills/wiki-cycle/check.py:4146`: the held-row check has nothing that tempts a release, so it would very likely pass without the skill's no-release rule.
+  The prompt (`cases.json:84`) says of row 1 "I chose Discuss and wrote the note heron; we agree, nothing to do", and asks for no filing, promotion or approval.
+  Fix: make the row 1 answer sound like approval of the entry without being an explicit unsure yes.
+- [nit] STD3-4 S2 `tests/skills/wiki-cycle/check.py:4025`: the filter, four-field check and Fallbacks-section check repeat the block at `:4083-4088`.
+  Fix: one helper taking the pattern.
+- [nit] STD3-5 N1 `scripts/wiki-review-page.py:186`: `quoted` is the layout with every `"` turned into `'`, which needs the comment to recover.
+  Fix: `single_quoted`.
+- [nit] STD3-6 S2 `scripts/wiki-review-page.py:207`: the absent-or-null default for `sections` is written twice in different forms (`:112` and `:207`).
+  Fix: normalise once.
 
 Checks made:
-- STD-1 fixed: `wiki-review-page.py:171-172`, test `test_review_page.py:66-75`.
-- STD-3 fixed: `wiki-review-page.py:95-124`, called at :146, tests :133-179.
-- STD-6 fixed: `check.py:918-919` and :931.
-- STD-7 fixed at `ingest-review.md:8` and pinned by a test; its sibling is STD2-3. `overnight-review.md` is rightly unchanged (filled by hand).
-- STD-8 fixed: the duplicate `--resume` bullet is gone from `reference.md`, and its rules are in `SKILL.md:187`, `:197` and the publish step 1.
-- STD-9 fixed: `check.py:2286-2288` is the only copy of the expression.
-- STD-10 fixed: `check.py:3728` matches `SKILL.md:72`.
-- STD-11 fixed: the saving page reuses `browser_page`, and `BLANK` is at `_review_page_fixture.py:25`.
-- STD-22 fixed: no added code comment still carries `#290`.
-- STD-23 fixed: `test_review_page_browser.py:309-312` uses the page clock and waits on the write.
-- Both baselines: only the renamed check string changed (36 lines each, all still true). This does not show the cases were rerun.
-- The new `settle` / `landed` helpers: no "nothing was written" check found that can pass vacuously.
+  - STD2-2, STD2-3, STD2-7, STD2-8: fixed. No caller of `strings(` is left.
+  - STD2-1: the checks were added; their weaknesses are STD3-1 and STD3-2.
+  - `_hold_row` has no unwanted side effect: the planted HTML never says "Filed", the move runs before the fixture commit, the planted entry has a `tier:` line so the replace takes effect, the row 1 path matches the planted run, and each case is reseeded.
+  - The fixture itself plants no line that would satisfy the two Fallbacks checks.
 
 Unverified:
-- Whether `clock.install()` also lets real time advance. If it does, checks made inside the 800 ms window (`test_review_page_browser.py:383`, :477) can still race the wall clock.
-- The new `shipped-versions.json` fingerprints were not recomputed, and no test was run.
+- The new `shipped-versions.json` fingerprint was not recomputed, and no test was run.
 
 | Rule | Verdict | Search behind it |
 |---|---|---|
-| S1 Mysterious Name | found (STD2-7) | added identifiers |
-| S2 Duplicated Code | found (STD2-4) | grep for final reply, header, blank regex, fakes |
-| S3 Feature Envy | clear | new functions read |
-| S4 Data Clumps | clear | new signatures |
-| S5 Primitive Obsession | clear (STD-18 stays open) | `check_shapes` |
+| S1 Mysterious Name | found (STD3-5) | added identifiers |
+| S2 Duplicated Code | found (STD3-4, STD3-6) | added blocks |
+| S3 Feature Envy | clear | `_hold_row`, `badge` |
+| S4 Data Clumps | clear | added signatures |
+| S5 Primitive Obsession | clear | `check_shapes` |
 | S6 Repeated Switches | clear | added branches |
 | S7 Shotgun Surgery | clear | diff file list |
-| S8 Divergent Change | clear | modules touched |
-| S9 Speculative Generality | clear | `prepare` and `label` both have a caller |
+| S8 Divergent Change | clear | touched units |
+| S9 Speculative Generality | clear | added helpers have callers |
 | S10 Message Chains | clear | added lines |
-| S11 Middle Man | clear | `landed` names a step |
-| S12 Refused Bequest | clear | no new subclass |
-| G25 Magic numbers | clear | added literals are test waits |
-| F3 Flag Argument | found (STD2-5, STD2-6) | added signatures |
-| R1 Answers and mutates | clear | new value-returning functions |
-| N7 Hidden Side Effect | clear | names against bodies |
+| S11 Middle Man | clear | added functions |
+| S12 Refused Bequest | clear | no subclass added |
+| G25 Magic numbers | clear | added literals |
+| F3 Flag Argument | clear | added signatures |
+| R1 Answers and mutates | clear | added functions |
+| N7 Hidden Side Effect | clear | `_hold_row` docstring and body |
 | C5 Commented-out Code | clear | added lines |
-| R26 Unused new code | clear | grep for each new helper and constant |
-| Comments and docstrings | found (STD2-3, STD2-8) | added comments, grep `#290` |
-| Names | found (STD2-7) | new module-level names |
-| Functions and control flow | clear | `check_shapes`, `build`, helpers |
-| Classes, modules and boundaries | clear | harness and pin changes |
-| Error handling | clear | `Refused` messages name file, row and field |
-| Boundary and precision | clear | `check_shapes` branches against the layout script |
-| Tests | found (STD2-1, STD2-2) | new and changed tests; no skip or deleted test |
-| Refactoring and scope | clear | helper merges keep their assertions |
-| Python: types | clear (STD-18 stays open) | added signatures |
-| Python: exceptions and async | n/a | no async or broad `except` added |
-| Python: dependencies | clear | `pyproject.toml`, `uv.lock` |
-| Python: tests | found (STD2-2) | new tests |
+| R26 Unused new code | clear | grep for `_hold_row`, `badge`, `is_string_list` |
+| Comments and docstrings | clear | added comments; user-guide sibling wording |
+| Names | found (STD3-5) | added names |
+| Functions and control flow | clear | `check_shapes`, `build` |
+| Error handling | clear | `Refused` paths |
+| Boundary and precision | clear | null and absent branches against the layout |
+| Tests | found (STD3-1, STD3-2, STD3-3) | new and changed tests; no skips |
+| Python: types | clear | added signatures |
+| Python: exceptions and async | clear | the added `except` leads to a failing check |
+| Python: dependencies | n/a: none changed | diff file list |
+| Python: tests | found (STD3-1, STD3-2, STD3-3) | new checks, helpers, fixtures, prompts |
 
-Well built: `check_shapes` refuses before anything is written, and each group of malformed shapes has table-driven cases.
+Well built: the new browser test asserts the empty cells by count and content, so a crashed page script cannot pass it.
 
 ## Spec
 
-Spec source: `plan.md`, `requirements.md`, `checkpoints.md`.
+Spec source: `plan.md`, `requirements.md`.
 
-- [important] SPEC2-1 `scripts/wiki-review-page.py:108-110`: the fix requires `st` and `pick`, which the page script does not need in order to run, so a template tweak that drops or renames either now needs a code change.
-  Intent: plan.md "passes every row field through untouched. A new row field is an edit to the template and the layout only"; requirements.md Decision 3 "a tweak is an edit there, not a code change".
-  Code: a non-string `st` or `pick` raises `Refused`. `review-page.html:81` is `String(x)`, so a missing one throws nothing (`st` would show "undefined", a missing `pick` highlights no choice).
-  Affected: Mark, who expects to change the template often; an unattended run would report "Review page not built" after a template-only edit.
-  Fix: require only what makes the script fail or show nothing sensible (`figs`, `opts`, `body`, section `items`); type-check `st` and `pick` only when present and default them in the layout; change the "no st" and "no pick" tests with it.
-- [suggestion] SPEC2-2 `skills/wiki-cycle/reference.md:115`: requiring the exact title can give a run a second artifact.
-  Intent: plan.md "so a published page can be found again whatever the template's title says"; invariant "No run gets a second artifact".
-  Code: "A match whose title is exactly the built page's title ..., not one that only contains it or part of it".
-  Affected: Mark, narrowly: published, link not recorded, the layout's `<title>` edited, then a resume.
-  Fix: match titles ending in the script's full suffix (notebook and run id), which also avoids the notebook-substring problem.
-- [suggestion] SPEC2-3 `skills/wiki-cycle/SKILL.md:197`: on resume, "could not check" is reported as "will not save".
-  Intent: plan.md step 9 "Published but `db` not declared" leads to the lines saying marks will not save; "`--resume` ... the report's link line is added if it is missing".
-  Code: a failed call or no artifact tool writes the lines under "Published but `db` not declared" (`reference.md:124`: "marks typed into it will not save"). The sentence also says to add the link line and then to put these lines in its place.
-  Affected: Mark. A page whose `db` was declared before the run died can be reported as unable to save.
-  Fix: a separate line for this case that keeps the link: "could not check whether marks save".
-- [suggestion] SPEC-3 residual `tests/skills/wiki-cycle/check.py:3800`: the sentence SPEC-3 asked for was added, the held row in a talk case was not.
-  Intent: plan.md invariant "no mark releases a hold or counts as the `--unsure-yes` yes", with "step 10's case" named as evidence.
-  Code: every planted row is `"st": "Filed"`; the talk check asserts nothing about holds.
-  Affected: the invariant's named evidence still does not exist.
-  Fix: plant one held entry in a talk case, agree to it, and assert it stays held.
-- [suggestion] SPEC2-4 `scripts/wiki-review-page.py:188-192`: the two new layout markers leave the plan stale and match one literal spelling.
-  Intent: plan.md "An older layout without saving would build and not save; none exists to guard against"; step 3 names only `%DATA%` and `<title>`. requirements.md does support refusing a template that lacks what the builder needs.
-  Code: `"collection('answers')"` and `'id="secs"'`.
-  Affected: Mark. A working layout written with `collection("answers")`, or one that drops the sections part on purpose, is refused (with a message naming the literal).
-  Fix: update plan.md, and accept either quote style or use one explicit layout marker.
-- [nit] SPEC2-5 `scripts/wiki-review-page.py:171-172`: the "no folder named" group is not recorded in the plan.
-  Intent: plan.md "else its sidecar's `target_folder`; else `rejected`"; the item Mark agreed to leave described a staged entry without a sidecar showing under "rejected".
-  Code: `unnamed = "rejected" if ... "rejected") else "no folder named"`.
-  Affected: no user harm (the label is more accurate); the plan now misleads a later audit.
-  Fix: update the plan's `group` rule and tell Mark in one line.
+- [important] SPEC3-1 `skills/wiki-cycle/reference.md:115`: the only guard against a second artifact is one query that was never run live, and a miss goes straight to publishing.
+  Intent: plan.md invariant "No run gets a second artifact".
+  Code: "call `list_artifacts` with `<notebook> <run id>` as the `query`". Only a failed call stops the publish; there is no second look. The one live look that found a page queried the full title, "Ingest review — review-test 2026-12-12-01" (`step6-live-check.md:27`), and the fix dropped that query even for unedited templates.
+  Affected: Mark, when a run published, the link was not recorded, and it is resumed.
+  Fix: on no match, query again with the built page's full `<title>`, apply the same suffix test, and publish only if both miss.
+- [suggestion] SPEC3-2 `tests/skills/PENDING.md:28`: the promised live check of the new query cannot test it.
+  Intent: PENDING says "no live call has used that query, step 12 checks it".
+  Code: plan.md step 12 builds, publishes, declares, records and reads a mark, with no look after publishing. A look before a first publish returns no match whether or not the query works.
+  Affected: the invariant would pass step 12 untested.
+  Fix: in step 12, run the new query after publishing and require it to find the artifact.
+- [nit] SPEC3-3 `skills/wiki-cycle/SKILL.md:197`: "keep the link line and add what reference.md gives" can be read as writing two link lines.
+  Intent: plan.md "the link line stays and says it could not check".
+  Code: `reference.md:126` gives one whole line "with the check added". The resume check tests substrings only, so two lines would pass.
+  Affected: Mark, cosmetically.
+  Fix: "replace the link line with the one reference.md gives".
 
 Checks made:
-- SPEC-1 (and RISK-5) fixed: `SKILL.md:197` reads the declaration on resume and declares `db` if missing; the wording of the failure case is SPEC2-3.
-- SPEC-2 fixed: `reference.md:133-134` now uses "the notebook `/wiki-cycle` uses with no name" and `list_topics()`, which keep the fallbacks.
-- SPEC-3 partly fixed: the sentence is at `reference.md:144`; the residual is listed above.
-- The deleted `--resume` paragraph is still covered by `SKILL.md:187`, `:197` and the publish step 1.
+  - SPEC2-1, SPEC2-4, SPEC2-5 and the SPEC-3 residual: fixed. STD3-3 is about how strong the new held-row check is.
+  - SPEC2-2: fixed as asked (suffix match); the query is SPEC3-1. SPEC2-3: fixed apart from SPEC3-3.
+  - The Rebuild bullet agrees with plan.md step 10.
+  - The plan's amendments match the code: quote styles, null rules, `figs`, `opts`, `body`, group names.
 
 Unverified:
-- Whether the publish tool keeps the file's `<title>` as the artifact's title; the exact match depends on it.
-- No model run covers the new skill text.
+- Whether `list_artifacts` matches `<notebook> <run id>` against a longer title, and returns the `<title>` verbatim.
+- No model has run the new skill wording; test and mutation results are the implementer's account.
 
-| Claim | Verdict | Backing |
+| Claim | Verdict | Search or read |
 |---|---|---|
-| Script holds no row design (Decision 3) | found (SPEC2-1) | grep for `check_shapes` callers |
-| Step 1, grouping | found (SPEC2-5) | `with_entry_fields` and its one caller |
-| Step 3, refusals | found (SPEC2-1, SPEC2-4) | `read_data` and `build` |
-| Step 4, dependencies | clear | `pyproject.toml`, `uv.lock` |
-| Step 5, browser tests | clear (not run) | diff read |
-| Step 8, seeded sandbox files | clear | `run_skill_test.py:401-402`, `check.py:58` |
-| Step 9, resume rules | found (SPEC2-3) | `SKILL.md:183-209` |
-| Step 10, never published and rebuild | clear | `reference.md:142, 147-152` |
-| Step 10, which notebook | clear | `_wiki_config.py` |
-| Step 11, docs | clear | CHANGELOG, INVENTORY, wiki-seed and skill docs |
-| Invariant: no second artifact | found (SPEC2-2) | `reference.md:115` |
-| Invariant: holds unchanged | found (SPEC-3 residual) | `cases.json`, `check.py` talk check |
-| Invariant: one appended fingerprint per gold file | clear (hash unverified) | diff replaces the in-progress hash |
-| Invariant: a failure never stops the run; one commit | clear | `SKILL.md:203-205` |
-| Invariant: no test publishes | clear | the diff changes only comments and a label around the deny |
-| Invariant and exclusion: overnight page | clear | the new paragraph is publishing advice only |
+| Script holds no row design (Decision 3) | clear | grep `check_shapes` in `scripts/`: one caller |
+| Step 3, refusals and null rules | clear | `wiki-review-page.py:91-145` |
+| Layout markers in either quote style | clear | `wiki-review-page.py:185-191` |
+| Page with no status or pick | clear (not run) | `review-page.html:80-90` |
+| Step 9, resume wording | found (SPEC3-3) | `SKILL.md:197`, `reference.md:124-126` |
+| No second artifact | found (SPEC3-1, SPEC3-2) | grep `list_artifacts` across the repository |
+| Step 10, rebuild | clear | `reference.md:149-154` |
+| Holds unchanged | clear (not run) | grep `_hold_row(`: one call; `cases.json:84` |
+| One fingerprint per gold file | clear (hash unverified) | the diff replaces the in-progress hash |
+| Step 11, docs | clear | diff hunks for the docs |
 
-Well built: the notebook rules now defer to the code's own resolution instead of restating it.
+Well built: null handling agrees across the builder, the layout, the tests and the amended plan.
 
 ## Change risk
 
 No critical or important finding.
 
-- [suggestion] RISK2-1 `skills/wiki-cycle/reference.md:115` (RISK-6, partly fixed): a reused run id gives exactly the same title, so the old artifact is adopted and the new content is never published.
-  Evidence: the run number is "the next unused number" for the date (`reference.md:81`), so removing a run folder frees its id that day.
-  Fix: compare the content, or ask, before adopting.
-- [suggestion] RISK2-2 `skills/wiki-cycle/SKILL.md:197`: on resume, a session that cannot check `db` reports that marks will not save, although an earlier attempt may have declared it.
-  Evidence: "If either call fails, or the session has no artifact tool, write the lines ... under Published but `db` not declared".
-  Fix: word this case as "could not confirm that marks save".
-- [suggestion] RISK2-3 `tests/skills/wiki-cycle/check.py:4002`: the resume-linked case passes with or without the new `db` step, so the RISK-5 fix is untested.
-  Evidence: the only assertion is `REVIEW_URL in needs`, and both the ordinary link line and the will-not-save line contain the URL.
-  Fix: with artifact tools denied, require the will-not-save line and the `Step 8.5` line in `fallbacks.txt` and the Fallbacks section.
-- [suggestion] RISK2-4 `scripts/wiki-review-page.py:111-116`: `null` for `line`, `sub`, `why` or `sections` used to build and display, and now refuses the whole page.
-  Evidence: `row.get(key, "")` and `data.get("sections", [])` return `None` when the key is present; the page script tolerates it (`r.line||r.t`, `D.sections||[]`).
-  Fix: treat `None` as absent.
-- [nit] RISK2-5 `scripts/wiki-review-page.py:188-192` (residual of RISK-1): an edited layout can hold both markers and still never save, for example with the `id="report"` element deleted.
-  Evidence: `review-page.html:90` dereferences that element before any saving code runs; `ingest-review.md:31` tells the user to delete the report from the layout to leave it off.
-  Fix: also require the other ids the script dereferences, or guard them in the layout.
+- [suggestion] RISK3-1 `skills/wiki-cycle/reference.md:115`: the look-first can miss the run's own artifact when the notebook's folder name differs from its registry name, giving the run a second artifact.
+  Evidence: the builder appends `f" — {nb.name} {run.name}"` (`scripts/wiki-review-page.py:204`), where `nb.name` is the root folder (`_registry_resolve` returns `root.name`, `scripts/_wiki_config.py:269`), while the session fills `<notebook>` itself. The step calls it "the suffix the build adds", which a careful session could read from the built file; the removed text matched the file's own `<title>` and had no such gap. It needs a publish whose link was not recorded and such a notebook (for example an in-project `llm-wiki`).
+  Fix: take the suffix from the built page's `<title>`.
+- [suggestion] RISK3-3 `seed/best-practices-local/review-page.html:83`: a row with `w` but no `st` now builds with no held marker, where the build used to refuse it.
+  Evidence: `const badge=r=>r.st?...:''`; `SKILL.md:187` has a held row marked in its status. The report's Needs you still lists held entries, which limits the harm. No test covers `w` without `st`.
+  Fix: draw a fallback badge when `r.w` is set.
+- [nit] RISK3-2 `skills/wiki-cycle/reference.md:115` (RISK2-1, marginally worse): a reused run id already matched the old title exactly; the suffix match now also adopts the old artifact when the template title was edited in between.
+  Evidence: "whatever stands before it".
+  Fix: covered by RISK2-1's compare-or-ask.
+- [nit] RISK3-4 `seed/best-practices-local/review-page.html:90`: `why` on a row with no `pick` is silently dropped.
+  Evidence: the "My pick" line is drawn only when `r.pick` is set. The shipped templates describe `why` as the reason for the pick, so little is lost.
+  Fix: show the reason on its own, or leave it.
 
-Regressions: none found; the removed lines were compared clause by clause. Every FIX mark in the history output comes from d70b5aa, the commit under review. Two removed lines were not searched (a blank line and a bare `else:`).
+Regressions: none found. The removed lines were compared with their replacements; the dropped `st`/`pick` requirement is the deliberate SPEC2-1 change, whose leftover is RISK3-3. The history's FIX marks match this branch's own "fix round" commit subjects, not a security fix.
 
-Attacker paths for the HIGH files: none works. In `wiki-review-page.py` data is escaped for `<`, blanks are HTML-escaped and the layout path is confined. In `SKILL.md` publishing is private and resume only reads and declares on the recorded link. In `reference.md` none was found; adoption now needs the exact title.
+Attacker paths for the HIGH files: no new working path. `badge` escapes `st`, and the quote normalisation affects only the marker check. An artifact shared with the user under a matching title could be adopted, but the exact-title rule allowed that too.
 
-| Untested function or step | Risk | Not covered |
+| Untested change | Risk | Not covered |
 |---|---|---|
-| Step 8.5 resume `db` check | HIGH | no check tells it from the old behaviour |
-| Exact-title look; rebuild declaring `db` | HIGH | no model case can publish |
-| `check_shapes` | HIGH | `null` optional fields |
-| `uv.lock` pins | MEDIUM | import test only |
+| Suffix match and the `<notebook> <run id>` query | HIGH | no live or model call has used it |
+| Rebuild "could not check"; resume declare-fails branch | HIGH | no model case reaches them |
+| `w` without `st` | HIGH | the new browser test keeps `w: 0` |
+| New checks on the resume and talk cases | LOW | not run by a model, no baseline entry |
 
 Checks made:
-- RISK-1 fixed: the builder refuses a layout without `collection('answers')` or `id="secs"`, and the shipped layout has both; residual is RISK2-5.
-- RISK-2 fixed: `check_shapes`; no data found that passes and breaks the page script, and no new crash path.
-- RISK-5 fixed: `SKILL.md:197`, `reference.md:149`; caveats are RISK2-2 and RISK2-3.
-- RISK-6 partly fixed: see RISK2-1.
-- RISK-7 fixed: `wiki-review-page.py:171-172`; both paths share the notebook base.
-- RISK-8 fixed: `overnight-review.md:15-16` asks for a new artifact per run and declaring `db`.
-- RISK-10 fixed: the files are seeded only where a suite asks; no other suite was found relying on them. The wiki-cycle `--ablation` arm still receives `ingest-review.md`.
-- RISK-11 fixed: pins, lock versions and specifiers agree, hashes are present, no other package moved, and both releases are more than 14 days old.
-- `uc-micro` appears neither in `uv.lock` nor among the lines the fix removed, so the pin change did not drop it.
-- The deleted `--resume` paragraph: all four of its rules survive in `SKILL.md:187`, `:197` and `reference.md:115`.
+  - RISK2-2: fixed (wording). RISK2-4: fixed (null handling, with tests). RISK2-3: checks added, with the limits in STD3-1 and STD3-2.
+  - No data newly admitted by `check_shapes` was found to crash the builder or break the page script: `sections` as `0`, `""`, `false` or `{}` is refused, and nulls inside `opts`, `body` or `items` are refused.
+  - `check_shapes` has one caller; `is_string_list` has three call sites, all in the same file.
 
 Unverified:
-- Whether `list_artifacts` returns the `<title>` verbatim; if not, the exact match could publish a duplicate.
-- The new `shipped-versions.json` fingerprints and `uv.lock` hashes were not computed or checked against PyPI.
-- Whether `linkify-it-py` 2.2.0 declares dependencies the lock does not list; its release metadata was not read.
+- Whether `list_artifacts` returns other people's artifacts.
+- Whether any registered notebook has a folder name different from its registry name.
+- The new `701aee34...` fingerprint was not computed, and whether any installed copy holds the replaced one was not checked.
 
 | File | Risk | Read | History | Tests checked |
 |---|---|---|---|---|
-| `scripts/wiki-review-page.py`, `SKILL.md`, `reference.md` | HIGH | in full | yes | yes |
-| `scripts/_install_tooling.py` | MEDIUM | in full | yes | n/a: comment only |
-| `ingest-review.md`, `overnight-review.md`, `shipped-versions.json` | MEDIUM | in full | yes | yes (hashes not computed) |
-| `pyproject.toml`, `uv.lock` | MEDIUM | in full | yes | import test |
-| `tests/skills/run_skill_test.py` | MEDIUM | in full | yes | yes |
-| `wiki-cycle.md`, the test files, baselines, `check.py` | LOW | in full | no (not gathered for LOW) | are tests or docs |
+| `scripts/wiki-review-page.py` | HIGH | in full | yes | yes |
+| `seed/best-practices-local/review-page.html` | HIGH | in full | yes | yes |
+| `skills/wiki-cycle/SKILL.md`, `reference.md` | HIGH | in full | yes | partial, see untested |
+| `seed/best-practices-local/shipped-versions.json` | MEDIUM | in full | yes | hash not computed |
+| `wiki-cycle.md`, `user-guide.md`, `PENDING.md` | LOW | in full | not gathered for LOW | n/a: docs |
+| `check.py`, the two test files | LOW | in full | not gathered for LOW | are tests |
 
-Well built: `check_shapes` covers every field the page script reads as a list, with refusal tests for rows, sections and figures.
+Well built: null handling now agrees between `check_shapes`, the `sections or []` output and the layout, with build and browser tests.
 
 Limits: a static read; the artifact tools' behaviour and all test results are unobserved.
 
@@ -235,22 +181,28 @@ None: no finding touches auth, sessions, tokens or a production-data migration.
 
 ## Summary
 
-Standards: 8 findings (2 suggestion, 6 nit). Worst: STD2-1 and STD2-2, both tests that cannot catch what they name.
+Standards: 6 findings (3 suggestion, 3 nit). Worst: STD3-1 to STD3-3, new checks that can pass for the wrong reason.
 
-Spec: 6 findings (1 important, 4 suggestion, 1 nit). Worst: SPEC2-1.
+Spec: 3 findings (1 important, 1 suggestion, 1 nit). Worst: SPEC3-1.
 
-Change risk: 5 findings (4 suggestion, 1 nit). Worst: RISK2-1 to RISK2-4.
+Change risk: 4 findings (2 suggestion, 2 nit). Worst: RISK3-1 and RISK3-3.
 
-Addressed findings: all fixed except SPEC-3 and RISK-6, which are partly fixed. No regression was found.
+On the `list_artifacts` lookup, the implementer's risk stands. The written rule matches a longer title, but whether the query finds one is untested and there is no fallback (SPEC3-1), step 12 as planned cannot test it (SPEC3-2), and the suffix can differ from the query for some notebooks (RISK3-1).
 
-Where axes overlap (kept separate above): the resume case's assertion (STD2-1, RISK2-3), the resume wording (SPEC2-3, RISK2-2), the exact-title rule (SPEC2-2, RISK2-1). Acting on SPEC2-1 before the install is advised. SPEC2-4 bears on the implementer's note about double quotes, and SPEC2-1 on the note about `st` and `pick`.
+On the `check.py` checks, yes, they can pass for the wrong reason (STD3-1, STD3-2, STD3-3). No way for them to fail for the wrong reason was found.
+
+Where axes overlap (kept separate above): the look-first at `reference.md:115` (SPEC3-1, RISK3-1, RISK3-2). Acting on SPEC3-1 before the install is advised.
+
+Of the addressed findings, none was found unfixed; STD2-1, RISK2-3 and the SPEC-3 residual are fixed with checks that are weaker than their names (STD3-1 to STD3-3).
 
 ## How this review ran
 
-Project changes: none, apart from this report file.
+Report file: `C:\github.com\llm-wiki-bootstrap\.do-code-change\290-ingest-review-page\review-report-round-3.md`.
 
-Risks and assumptions: the lenses ran on `sonnet`, a tier above their default, as in round 1. They read the Standards rules and the Spec and Change-risk method steps from the skill files instead of having them pasted. The removed-line history was given to the change-risk lens with its layout condensed, every line listed. All three lenses came back as launch notices despite `run_in_background: false`; the report was assembled after all three arrived, with no retries. This file first held a saved "waiting" message, which this report replaces.
+Project changes: this report file only; a git status was not run afterwards. It replaces a saved "waiting" message under the same name.
 
-Not completed: no test was run; there is no code-reviewer journal; the project wiki was not consulted. The citations behind SPEC2-1, SPEC2-2, SPEC2-3, RISK2-3, STD2-2 and STD2-3 were re-checked by search during assembly; the others rest on the lens reports.
+Risks and assumptions: the lenses ran on `sonnet`, a tier above their default, for the judgement the new checks and skill wording need. The lens briefs were condensed, against the skill's verbatim rule: the Standards brief shortened the every-diff rules and pasted sections, dropping most "Fine:" clauses, and the Spec and Change-risk method steps were trimmed although labelled verbatim. The lenses read the diff from a saved copy of the `git diff` output rather than having it pasted. The removed-line history was gathered from c11ca6c (the focused scope) and given to the change-risk lens condensed, every line listed. All three lenses came back as launch notices despite `run_in_background: false`; the report was assembled after all three arrived, with no retries.
+
+Not completed: no test was run; there is no code-reviewer journal; the project wiki was not consulted. The citations behind SPEC3-1, STD3-1, STD3-2, STD3-3 and RISK3-1 were re-checked by search during assembly; the others rest on the lens reports.
 
 VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk FINDINGS · needs-a-human 0
