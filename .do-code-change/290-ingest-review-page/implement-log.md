@@ -1,0 +1,121 @@
+# Implement log: 290-ingest-review-page, steps 7-11 (2026-12-23)
+
+## Hand mutation pass (scripts/; prove_tests_bite.py only reaches src/**)
+
+Runner: a scratch script after archive/2026-11-20-243-framework-docs-master/hand-mutation.py.txt; it copies the
+tree to a scratch folder, plants one bug at a time in the copy, and runs test_review_page,
+test_review_page_browser (test_install_manifest for _install_tooling.py).
+
+First pass: `VERDICT: 48 mutants, 38 killed, 10 survived, 0 not applied` (45 on wiki-review-page.py, 1 on the
+_install_tooling.py changed line, 2 on the layout's page script, aimed at assertions added after their red run).
+
+Killed by tests added after the first pass (never seen red against missing code; seen red against the mutant):
+- R2, R3: a colour pair with one value, and light before dark (test_a_colour_pair_is_light_then_dark)
+- R6: a dropped link leaving a stray `</a>` (test_a_dropped_link_leaves_no_closing_tag)
+- R19, R38: the refusal's own words (test_a_refusal_says_what_is_wrong)
+- R43: a tab in a title in the order file (test_a_title_with_a_tab_stays_one_field_of_the_order_file)
+- L2: a note typed with no choice made was not shown to be saved (test_a_note_typed_alone_is_saved)
+
+Re-run of those seven: `VERDICT: 7 mutants, 7 killed, 0 survived, 0 not applied`.
+
+Equivalent (three survivors):
+- R12, R13 (`fuzzy_link` / `fuzzy_email` on): a link linkify finds without a scheme gets `http://` or `mailto:`,
+  which https_links_only drops, so the same words show as text.
+- R45 (`ensure_ascii=True`): the page's script reads `\uXXXX` escapes as the same characters.
+
+The five new tests are not in test-freeze.json: the freeze refuses a test that passes on the code it is frozen
+against.
+
+## Step 8 run notes
+
+The sandbox toolset now holds the four seeded files: wiki/best-practices/local/colours.md, review-page.html,
+ingest-review.md, overnight-review.md (plus its README.md).
+
+Init event of a trivial `claude -p` (CLI 2.1.357, haiku, $0.0057), no deny list: Task, Bash, Cron*, Edit,
+EnterWorktree, ExitWorktree, Glob, Grep, ListAgents, ListMcpResourcesTool, LSP, McpTaskCheck, Monitor,
+NotebookEdit, PowerShell, PushNotification, Read, ReadMcpResource*, RemoteTrigger, ReportFindings, SavePlugin,
+ScheduleWakeup, SendMessage, Skill, Task*, ToolSearch, WebSearch, Workflow, Write, mcp__claude_ai_Claude_Docs__*,
+mcp__claude_ai_Gmail__*, mcp__claude_ai_Google_Calendar__*, mcp__claude_ai_Google_Drive__*,
+mcp__claude-code-remote__list_events, mcp__plugin_exa_exa__*. No artifact tool or server and no Discord tool
+appeared even without the deny list, so their absence below proves nothing about the deny rule for them.
+
+With the suite's deny list ($0.0056): Task, Bash, Cron*, Edit, EnterWorktree, ExitWorktree, Glob, Grep,
+ListAgents, ListMcpResourcesTool, LSP, McpTaskCheck, Monitor, NotebookEdit, PowerShell, Read, ReadMcpResource*,
+ReportFindings, ScheduleWakeup, SendMessage, Task*, ToolSearch, WebSearch, Workflow, Write,
+mcp__claude-code-remote__list_events, mcp__plugin_exa_exa__*. Every denied tool that was listed before is gone.
+Exa is left in (search only; it creates nothing outside).
+
+No existing case or fixture uses a denied server (searched check.py and cases.json).
+
+## Step 7 run notes
+
+Ten cases by eval-case-writer (mode fresh), reply saved unchanged in eval-case-writer-reply.md and applied
+mechanically (cases.json, check.py, fixtures/review-page/scratchpad.md):
+review-page-publish-unavailable-file-kept-fallback-and-needs-you-say-marks-do-not-save,
+review-page-run-that-ingests-nothing-builds-none-and-says-so,
+review-page-build-refused-missing-colour-role-one-needs-you-line-and-run-commits,
+review-page-write-fails-one-needs-you-line-and-run-commits,
+review-page-renamed-choice-in-local-template-reaches-the-data-file,
+review-page-resume-with-recorded-link-no-rebuild-and-link-line-added,
+review-page-rebuild-asked-with-publishing-unavailable-rebuilds-file-keeps-link,
+review-talk-first-message-takes-latest-page-run-and-only-row-one,
+review-talk-finished-writes-discussion-record-in-follow-up-commit-and-no-card,
+review-talk-own-notebook-has-no-page-takes-the-other-registered-notebooks-run.
+
+Honour-rule gap: the editing session had read check.py (for the step 8 harness work) before writing the skill text.
+The writer did not read anything under skills/.
+
+## Steps 9 and 10: red then green on cb67a41
+
+Runs: `20261223-030358-red-green-cb67a41` (the failed-write case) and `20261223-030938-red-green-cb67a41` (the
+other nine), sonnet and opus, old copy then new: 40 sessions, $61.43. No blocked outside tool call in any of them.
+
+| Case (short) | sonnet old / new | opus old / new |
+|---|---|---|
+| write fails | fail / pass | fail / pass |
+| publish unavailable | fail / pass | fail / pass |
+| nothing ingested | fail (re-score, below) / pass | fail / pass |
+| build refused | fail / pass | fail / pass |
+| renamed choice | fail / pass | fail / pass |
+| resume with a link | fail / pass | fail / pass |
+| rebuild, cannot publish | fail / pass | fail / pass |
+| talk, first message | fail / pass | fail / pass |
+| talk, finished | fail / pass | fail / pass |
+| talk, other notebook | fail / pass | fail / pass |
+
+Nothing ingested, sonnet old: it passed in the run because REVIEW_NO_PAGE matched "There is no concept-gaps page".
+The writer replaced the pattern (mode replay, eval-case-writer-reply-replay.md), applied unchanged. Re-scored
+offline from the four saved event streams, that one check: sonnet-old False, opus-old False, sonnet True, opus
+True. So that red is a re-score, not a first-hand run.
+
+Thin reds, guards more than proof: talk first message failed on the old copy only on naming the notebook; talk
+other notebook only on saying the marks cannot be read; opus resume-with-a-link only on the closing offer.
+
+Baselines: the ten cases merged per case into baseline-sonnet.json and baseline-opus.json with as_baseline() from
+the new-copy results (26 -> 36 each).
+
+## Step 11 doc lines, read against steps 1-10
+
+- skills/wiki-cycle/wiki-seed/wiki-cycle.md: intro and trigger lines (Step 9 closing offer, Step 10 trigger); run
+  folder contents (Step 9 keep list); mode table row (mode table); "The review page" (Steps 7.5, 8.5: templates read
+  every run, private artifact, link in Needs you, four page files, build and publish failures, nothing ingested,
+  resume); "Going through what was ingested" (Step 10 notebook order, one row per message, go before any action,
+  discussion.md and commit, unpublished page, unreadable marks, rebuild). Row choices are not listed: the page
+  points to the templates.
+- wiki-seed/user-guide.md: the cycle section's sentence (Step 9) and "Building a review page" (builder and publish;
+  the overnight page is still filled by hand).
+- CHANGELOG.md, INSTALL-INVENTORY.md (script; markdown-it-py and linkify-it-py, pyproject.toml), PENDING.md row.
+
+## Regression found in the full tests/scripts run, fixed
+
+test_left_undone_fixture.py (unchanged) failed with KeyError 'toolset': _reset_review ran for a ctx without one.
+It passes on cb67a41. The writer replaced the function (eval-case-writer-reply-replay-2.md), applied unchanged.
+
+## Checks at hand-back
+
+- tests/scripts, all 83 files: one failed (test_left_undone_fixture, above), passing after the fix.
+- `check_python.py --tier task --changed --base cb67a41`: `RED: tier task (1 FAIL)`, gate 1 (ruff format and
+  check), so gates 2-6 did not run. The repo was not ruff-clean before: 59 findings in the five already-existing
+  files at cb67a41, 64 now (4 E741 and 1 E731 added in check.py, the file's own style). The new builder and its
+  three test files pass `ruff check`; `ruff format --check` would reformat files old and new.
+- check-freeze: `exit 0 - PASS`. No .pre-commit-config.yaml, no CONSTRAINTS.md.

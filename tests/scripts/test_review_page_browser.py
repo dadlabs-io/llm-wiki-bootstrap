@@ -494,6 +494,15 @@ def test_a_write_that_throws_is_reported() -> None:
             check("the next change is tried again", tab.evaluate("window.asked") == 2, tab.evaluate("window.asked"))
 
 
+def test_a_note_typed_alone_is_saved() -> None:
+    with site() as s:
+        db = Db()
+        with saving_page(built(s), db) as tab:
+            tab.locator("#tn1").fill("only a note", timeout=3000)
+            settle(tab)
+            check("it is written with no choice made", db.docs.get("alpha-agent", {}).get("note") == "only a note", db.docs)
+
+
 TESTS = (test_the_warning_goes_once_the_retry_saves, test_a_write_that_throws_is_reported,
          test_a_mark_survives_a_reload,test_loading_writes_nothing, test_the_controls_wait_for_the_saved_marks,
          test_a_later_snapshot_leaves_an_unsaved_mark_alone,test_one_write_per_row_is_under_way_at_a_time,
@@ -502,7 +511,7 @@ TESTS = (test_the_warning_goes_once_the_retry_saves, test_a_write_that_throws_is
          test_the_table_shows_each_row_under_its_folder, test_sections_are_headed_lists_after_the_table,
          test_the_run_report_is_at_the_bottom_of_the_page, test_a_layout_without_the_report_shows_no_report_link,
          test_markup_in_the_report_is_shown_as_text, test_a_bare_https_url_is_a_link,
-         test_a_wide_report_can_be_read_on_a_phone)
+         test_a_wide_report_can_be_read_on_a_phone, test_a_note_typed_alone_is_saved)
 
 if __name__ == "__main__":
     sys.exit(run_tests(TESTS))

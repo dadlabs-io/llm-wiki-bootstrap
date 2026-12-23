@@ -186,9 +186,61 @@ def test_a_failed_write_exits_one() -> None:
               (done.returncode, done.stderr[-300:]))
 
 
+def test_a_colour_pair_is_light_then_dark() -> None:
+    with site() as s:
+        colours = (s.templates / "colours.md").read_text(encoding="utf-8")
+        layout = (s.templates / "review-page.html").read_text(encoding="utf-8")
+        pairs = [m for m in re.findall(r"^\| `([a-z0-9-]+)` \| `([^`]+)` \| `([^`]+)`", colours, re.MULTILINE)
+                 if f"%C:{m[0]}%" in layout and m[1] != m[2]]
+        assert pairs, "no light and dark pair the layout uses"
+        role, light, dark = pairs[0]
+        done = build(s)
+        check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
+        check("the light value comes first", f"light-dark({light},{dark})" in page(s), (role, light, dark))
+        edit("colours.md", f"| `{role}` | `{light}` | `{dark}`", f"| `{role}` | `{light}` |")(s)
+        done = build(s)
+        check("a pair with one value is no value", done.returncode == 2 and role in done.stderr,
+              (done.returncode, done.stderr[-300:]))
+
+
+def test_a_refusal_says_what_is_wrong() -> None:
+    no_slug = row("beta-tool")
+    no_slug["slug"] = ""
+    refused([
+        ("an empty slug", rows_of(no_slug), ["row 1 has no slug"]),
+        ("a colour role missing", edit("colours.md", "| `acc-soft` |", "| acc-soft |"),
+         ["colours.md has no value for the role acc-soft"]),
+    ])
+
+
+def test_a_title_with_a_tab_stays_one_field_of_the_order_file() -> None:
+    with site() as s:
+        entry(s.nb, "wiki/research/tooling", "delta-tabbed", "Delta", "https://example.com/d")
+        path = s.nb / "wiki" / "research" / "tooling" / "delta-tabbed.md"
+        path.write_text(path.read_text(encoding="utf-8").replace('title: "Delta"', 'title: "Delta\tparts"'),
+                        encoding="utf-8")
+        write_data(s, data([row("delta-tabbed")]))
+        done = build(s)
+        order = (s.run / "review-page-order.txt").read_text(encoding="utf-8") if done.returncode == 0 else ""
+        check("the tab becomes a space", order == "1\tdelta-tabbed\tDelta parts\n", (order, done.stderr[-300:]))
+
+
+def test_a_dropped_link_leaves_no_closing_tag() -> None:
+    with site() as s:
+        (s.run / f"{RUN_ID}-run-cycle-report.md").write_text(
+            "[one](http://example.com/a) and [two](https://example.com/b) and [three](../up.md)\n", encoding="utf-8")
+        done = build(s)
+        check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
+        report = page(s).split('id="report"', 1)[-1].split("</main>", 1)[0]
+        counts = (len(re.findall(r"<a[ >]", report)), report.count("</a>"))
+        check("one link opens and one closes", counts == (1, 1), (counts, report[:300]))
+
+
 TESTS = (test_three_rows_build_a_page, test_a_rejected_entry_still_builds, test_a_bad_data_file_is_refused,
          test_a_bad_slug_is_refused, test_a_slug_matching_two_files_is_refused, test_a_missing_template_is_refused,
-         test_a_bad_layout_line_is_refused, test_a_layout_with_the_report_blank_needs_the_report_file, test_a_page_that_cannot_be_filled_is_refused, test_a_failed_write_exits_one)
+         test_a_bad_layout_line_is_refused, test_a_layout_with_the_report_blank_needs_the_report_file, test_a_page_that_cannot_be_filled_is_refused, test_a_failed_write_exits_one, test_a_colour_pair_is_light_then_dark,
+         test_a_refusal_says_what_is_wrong, test_a_title_with_a_tab_stays_one_field_of_the_order_file,
+         test_a_dropped_link_leaves_no_closing_tag)
 
 if __name__ == "__main__":
     sys.exit(run_tests(TESTS))
