@@ -119,3 +119,10 @@ It passes on cb67a41. The writer replaced the function (eval-case-writer-reply-r
   files at cb67a41, 64 now (4 E741 and 1 E731 added in check.py, the file's own style). The new builder and its
   three test files pass `ruff check`; `ruff format --check` would reformat files old and new.
 - check-freeze: `exit 0 - PASS`. No .pre-commit-config.yaml, no CONSTRAINTS.md.
+
+## Fix round 1 (2026-12-23)
+
+- Hand mutation pass on the builder's new lines (scratch runner, test_review_page.py alone): first run `VERDICT: 28 mutants, 25 killed, 3 survived, 0 not applied` (figs as an empty object; optional row fields; a text figure value); three test cases added; second run `VERDICT: 28 mutants, 28 killed, 0 survived, 0 not applied`.
+- RISK-11: `markdown-it-py==4.3.0` (2026-11-10), `linkify-it-py==2.2.0` (2026-08-29); 4.4.0 and 2.2.1-2.2.3 were under 14 days old.
+- A bare `uv sync` removed the three gpu-extra packages from the repo's .venv; restored with `uv sync --all-extras`.
+- Page mutation pass after the browser test helpers changed (STD-11, STD-23): six mutants of review-page.html against test_review_page_browser.py: `VERDICT: 6 mutants, 6 killed, 0 survived, 0 not applied`.

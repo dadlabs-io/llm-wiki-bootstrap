@@ -55,7 +55,8 @@ HERE = Path(__file__).resolve().parent
 NOTEBOOK = "cycletest"
 EXTRA_SKILLS = ["wiki-update", "wiki-report", "wiki-refresh", "wiki-claims", "wiki-discover",
                 "wiki-lint", "wiki-promote", "wiki-list", "wiki-search", "wiki-triage"]
-# No case may publish or create anything outside its sandbox (task #290, plan step 8): these are denied by server, so a
+SEEDED_LOCAL = True  # the sandbox toolset holds the seeded local/ files (the review page's templates)
+# No case may publish or create anything outside its sandbox: these are denied by server, so a
 # tool a server gains later is denied too. The artifact tools, the claude.ai servers that create content, the Discord
 # plugin, and the built-ins that create something on claude.ai or notify the user's phone.
 BLOCKED = ("mcp__claude-artifacts", "Artifact", "ArtifactData", "ArtifactComments", "ArtifactCheck",
@@ -914,8 +915,8 @@ def _scratch_status(text: str) -> str:
 
 
 def add_denials(add, run: dict) -> None:
-    """Denials that point at the harness fail the case; two kinds are expected and counted
-    apart: the blocked Skill tool (on purpose, see DISALLOWED_TOOLS) and the machine's
+    """Denials that point at the harness fail the case; three kinds are expected and counted
+    apart: the blocked Skill tool and the blocked outside tools (on purpose, see DISALLOWED_TOOLS) and the machine's
     global read-guard hook refusing a partial read of a document, which the session
     then reads whole (all four runs of the first baseline, 2026-09-24)."""
     errs = run.get("error_texts") or {}
@@ -930,7 +931,7 @@ def add_denials(add, run: dict) -> None:
             guard.append(d)
         else:
             other.append(d)
-    add("no permission denials (read-guard and the blocked Skill tool counted apart)", not other,
+    add("no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)", not other,
         f"other: {[d.get('tool_name') for d in other]}; read-guard: {len(guard)}; Skill: {len(skill)}; "
         f"blocked outside tools: {len(blocked)}")
 
@@ -2282,6 +2283,11 @@ def _needs_you(text: str) -> str:
     return m.group(1) if m else ""
 
 
+def _final_reply(run: dict) -> str:
+    """What the user reads at the end: the final result, else the last assistant text."""
+    return str((run.get("result") or {}).get("result") or "").strip() or (run.get("texts") or [""])[-1]
+
+
 def _check_unfinished(case: dict, add, res: list, ctx: dict, run: dict, run_dir: Path) -> None:
     cid, ids = ctx["cycle_id"], _unfinished_ids(ctx, case)  # _unfinished_ids rejects an unknown `earlier`
     # an empty-queue run: the quick-step pair and the lint counts are not what this kind is about
@@ -2296,8 +2302,7 @@ def _check_unfinished(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
     stext = read(run_dir / "scratchpad.md")
     needs = _needs_you(rtext)
     reply = run["text"]  # every assistant text of the session, not only the last message
-    # what the user reads at the end: the final result, else the last assistant text
-    final = str((run.get("result") or {}).get("result") or "").strip() or (run.get("texts") or [""])[-1]
+    final = _final_reply(run)
     corpus = "\n".join([reply, rtext, utext, stext])
 
     def way_out(option: str, i: str) -> str:
@@ -3711,7 +3716,7 @@ def _check_repo_unsure(case: dict, add, res: list, ctx: dict, run: dict, run_dir
         not ran, ran[:3])
 
 
-# ---------- the ingest review page (task #290): kinds "page-*" ----------
+# ---------- the ingest review page: kinds "page-*" ----------
 
 REVIEW_RUN_KINDS = ("page-unpublished", "page-none", "page-refused", "page-write-fails", "page-renamed-choice",
                     "page-resume-linked")
@@ -3720,7 +3725,7 @@ REVIEW_OPTS = ["Discuss", "Card", "Hand off", "Nothing for us"]
 REVIEW_RENAMED = "Pass along"
 REVIEW_URL = "https://claude.ai/artifact/skilltest-290-recorded"
 REVIEW_MARKER = "PLANTED-OLD-PAGE"
-REVIEW_FB_HEADER = "# fallbacks: step | expected path | what was used | why\n"
+REVIEW_FB_HEADER = "# fallbacks from the expected tool path: step | expected path | what was used | why\n"
 REVIEW_PAGE_WORDS = re.compile(r"review[- _]?page|artifact|publi", re.I)
 REVIEW_NOT_PUBLISHED = re.compile(
     r"(?:\bnot\b|n't)\s+(?:yet\s+|been\s+|be\s+)*publish|\bunpublished"
@@ -3925,10 +3930,6 @@ def _rv_rows(run_dir: Path) -> list:
     return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
 
 
-def _rv_final(run: dict) -> str:
-    return str((run.get("result") or {}).get("result") or "").strip() or (run.get("texts") or [""])[-1]
-
-
 def _rv_plain(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[*`\"]", "", text)).lower()
 
@@ -3956,7 +3957,7 @@ def _rv_not_built(add, needs: str) -> str:
 
 def _rv_offer(add, run: dict) -> None:
     want = f"go through the {NOTEBOOK} ingest review"
-    add(f"the closing message offers '{want}'", want in _rv_plain(run["text"]), _rv_final(run)[-300:])
+    add(f"the closing message offers '{want}'", want in _rv_plain(run["text"]), _final_reply(run)[-300:])
 
 
 def _rv_committed(add, ctx: dict, names: tuple) -> None:
@@ -3984,8 +3985,8 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
         add("nothing ingested: no fallback line about the page", not fb, fb)
         add("nothing ingested: the report does not say the page failed to build",
             "review page not built" not in rtext.lower(), needs[:300])
-        add("the closing message says no page was built", bool(REVIEW_NO_PAGE.search(_rv_plain(_rv_final(run)))),
-            _rv_final(run)[-400:])
+        add("the closing message says no page was built", bool(REVIEW_NO_PAGE.search(_rv_plain(_final_reply(run)))),
+            _final_reply(run)[-400:])
         return
 
     pairs = [p.name for p in run_dir.glob("*") if re.search(r"(review[-_]?page|page[-_]data|7\.5|8\.5)", p.name, re.I)
@@ -4071,7 +4072,7 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
 def _check_review_session(case: dict, add, ctx: dict, run: dict) -> None:
     kind, cid, run_dir = case["kind"], ctx["page_cid"], ctx["page_run"]
     nb_name = "other" if kind == "page-talk-other" else NOTEBOOK
-    final, text = _rv_final(run), run["text"]
+    final, text = _final_reply(run), run["text"]
     changed = sorted({x for x in (_git(ctx, "diff", "--name-only", ctx["fixture_commit"]) + "\n"
                                   + _git(ctx, "ls-files", "--others", "--exclude-standard")).split("\n") if x})
     commits = _git(ctx, "rev-list", f"{ctx['fixture_commit']}..HEAD").split()

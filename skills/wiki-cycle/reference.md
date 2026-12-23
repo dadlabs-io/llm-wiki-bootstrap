@@ -112,7 +112,7 @@ The user asks "what did we load?" or "morning report": show the run's report (`/
 
 Step 8.5, after the page is built. The artifact tools are the session's own (`guide`, `list_artifacts`, `publish`, `declare_capabilities`, `read_declaration`, `publish_version`, `db_list`); a session may have none.
 
-1. **Look first**, so a run never gets a second artifact: call `list_artifacts` with the built page's `<title>` as the `query` (it ends with the notebook and the run id). A match whose title carries both this notebook and this run id means it was published and the link was not recorded: record that link, declare `{db:{}}` if it is not declared, and publish nothing. If this call fails, publish nothing and treat it as a failed publish.
+1. **Look first**, so a run never gets a second artifact: call `list_artifacts` with the built page's `<title>` as the `query` (it ends with the notebook and the run id). A match whose title is exactly the built page's title (the file's `<title>`, its HTML escapes read back), not one that only contains it or part of it, means it was published and the link was not recorded: record that link, declare `{db:{}}` if it is not declared, and publish nothing. If this call fails, publish nothing and treat it as a failed publish.
 2. **Publish**: the tools' `guide` first (and `describe_capabilities`, for the page's `db`), then publish `review-page.html` as a private artifact. Write the link, alone on one line, to `<run-folder>/review-page-url.txt` at once, then declare `{db:{}}`, which lets the page save the user's marks.
 3. **Report**: add one line to ⚠️ Needs you, `Review page: <link> (open to discuss: "go through the <notebook> ingest review")`.
 
@@ -123,8 +123,6 @@ Step 8.5, after the page is built. The artifact tools are the session's own (`gu
 
 **Published but `db` not declared**: the link stays recorded. Add `Step 8.5 | declare the page's db | the published page without it | <why>` to `fallbacks.txt`, the Decisions log and the report's Fallbacks section, and in ⚠️ Needs you `Review page: <link>; marks typed into it will not save.`
 
-**`--resume`**: a scratchpad with no Phase 7.5 or 8.5 was written before the review page existed: build none. With `review-page-url.txt` present: no rebuild and no publish; add the report's link line if it is missing. With no link recorded: build, and the look in step 1 comes before any publish. An existing `review-page-data.txt` is reused, not rewritten.
-
 ## Post-ingest discussion
 
 The user asks to go through the ingest review. Start no cycle and make no run folder.
@@ -132,8 +130,8 @@ The user asks to go through the ingest review. Start no cycle and make no run fo
 **Which notebook**, the first that applies:
 1. the one the user names;
 2. the one whose cycle ran in this session;
-3. the `notebook` of the project's `.claude/wiki-config.json` (the nearest one up from the working folder, else `~/.claude/wiki-config.json`);
-4. when that notebook has no run with a page, or none resolves: the run with a page, across every registered notebook (the `registry` file's `notebooks`), whose run folder was modified last. A tie: name both and ask.
+3. the notebook `/wiki-cycle` uses with no name;
+4. when that notebook has no run with a page, or none resolves: the run with a page, across every notebook `list_topics()` (in the scripts' `_wiki_config.py`) returns, whose run folder was modified last. A tie: name both and ask.
 
 **The run**: the one named, else that notebook's latest run folder under `_inbox/reports/` holding `review-page.html`. No registered notebook has one: say so and stop.
 
@@ -143,11 +141,12 @@ The user asks to go through the ingest review. Start no cycle and make no run fo
 - Marks: `db_list` on the artifact recorded in `review-page-url.txt`, collection `answers`, one document per row under its slug. When they cannot be read (no tool, or the call fails), say so and ask for them; never treat the rows as unanswered.
 - A page never published: publish the built file first, as above.
 - A card, a handoff or any other action a choice asks for is done only on the user's go.
+- No mark and no "go" in this talk releases a promotion hold or counts as the `--unsure-yes` yes.
 - At the end, write `<run-folder>/discussion.md`: each row's title, answer, note and outcome. Stopped part way: the rows talked through, and the rest named. Then one follow-up commit of that notebook's path only.
 
 **Rebuild** (when the user asks, for example after editing the template): run Step 8.5's build command again.
 - Any exit but 0: leave the published page as it is and say why, with the script's last line.
-- A recorded link: `read_declaration`, then `publish_version` with `base_version` on that artifact, then check `db` is still declared. Never a new artifact.
+- A recorded link: `read_declaration`, then `publish_version` with `base_version` on that artifact, then check `db` is still declared, declaring it if not (when that fails, the lines under **Published but `db` not declared**). Never a new artifact.
 - It cannot be published: the file is rebuilt and the link unchanged; say the published copy is the old one and that its row numbers may differ (name rows by title).
 - The recorded artifact no longer exists: say so and ask before publishing a new one.
 - Then one follow-up commit of that notebook's path only.

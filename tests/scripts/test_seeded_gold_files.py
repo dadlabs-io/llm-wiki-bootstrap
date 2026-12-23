@@ -188,6 +188,9 @@ def test_each_page_template_names_a_layout_that_ships():
         rule = next((ln for ln in body.splitlines() if ln.strip()), "")
         check(f"{name}: the first line of the body is the build rule, naming the layout and colours.md",
               "review-page.html" in rule and "colours.md" in rule, rule)
+        by_script = name == "ingest-review.md"  # the overnight page is filled by hand
+        check(f"{name}: the build rule says who fills the layout",
+              ("wiki-review-page.py" in rule, "copy the layout" in rule) == (by_script, not by_script), rule)
 
 
 def test_the_three_markdown_files_have_loadable_frontmatter():
@@ -274,7 +277,14 @@ def test_the_overnight_template_leaves_the_report_empty():
           re.search(r"^\|\s*`%REPORT%`\s*\|\s*leave empty\b", text, re.MULTILINE) is not None)
 
 
-TESTS = (test_the_overnight_template_leaves_the_report_empty, test_the_ingest_template_describes_a_discussion_page,test_the_ingest_template_names_the_two_sections,
+def test_the_overnight_template_says_how_its_marks_save():
+    text = " ".join(_read(ROOT, "overnight-review.md").split())
+    check("it says to declare db, so that the marks save",
+          "and declare `{db:{}}`, which lets the page save the marks." in text)
+    check("it says to use a new artifact for each run", "When you publish it, use a new artifact for each run" in text)
+
+
+TESTS = (test_the_overnight_template_says_how_its_marks_save, test_the_overnight_template_leaves_the_report_empty, test_the_ingest_template_describes_a_discussion_page,test_the_ingest_template_names_the_two_sections,
          test_the_layout_holds_no_literal_colour,test_the_colour_scan_names_every_kind_of_literal,
          test_the_layout_placeholders_are_exactly_the_colour_roles, test_the_colours_page_gives_each_role_its_v1_value,
          test_each_page_template_names_a_layout_that_ships, test_the_three_markdown_files_have_loadable_frontmatter,

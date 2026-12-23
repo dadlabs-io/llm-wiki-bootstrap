@@ -1,36 +1,6 @@
 [
   {
     "file": "tests/scripts/test_review_page.py",
-    "test_name": "test_three_rows_build_a_page",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "bab2320cc015e4d8dfba8a5d35b868c4dfe46433bc24f773e2f8e3b07464ac24",
-    "frozen_at_step": 1,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page.py test_three_rows_build_a_page",
-      "exit": 1,
-      "tail": "FAIL test_three_rows_build_a_page: exit 0  [(1, 'Traceback (most recent call last):\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\wiki-review-page.py\", line 11, in <module>\\n    raise SystemExit(main())\\n                     ~~~~^^\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\wiki-review-page.py\", line 7, in main\\n    raise NotImplementedError\\nNotImplementedError\\n')]\nFAIL test_three_rows_build_a_page: raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmpfu9fkupg\\\\vault\\\\notebooks\\\\nb\\\\_inbox\\\\reports\\\\2026-12-22\\\\2026-12-22-01\\\\review-page.html'\n0/2 passed",
-      "date": "2026-12-23"
-    }
-  },
-  {
-    "file": "tests/scripts/test_review_page_browser.py",
-    "test_name": "test_the_table_shows_each_row_under_its_folder",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "c8818e6246b5266577bc5ab21889bf65c9c46dd2fd1d43ed53ee5e270126072c",
-    "frozen_at_step": 1,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_the_table_shows_each_row_under_its_folder",
-      "exit": 1,
-      "tail": "FAIL test_the_table_shows_each_row_under_its_folder: folder headings, each over its rows, numbered in table order  [[('', ['1'], '1\\tAlpha agent\\tHeld: unsure\\tCard\\t\\nDiscuss\\nCard\\nHand off\\nNothing for us'), ('', ['2'], '2\\tBeta tool\\tStaged\\tCard\\t\\nDiscuss\\nCard\\nHand off\\nNothing for us'), ('', ['3'], '3\\tGamma </script> %DATA% \\\\1 <b>title</b>\\tStaged\\tCard\\t\\nDiscuss\\nCard\\nHand off\\nNothing for us')]]\nPASS test_the_table_shows_each_row_under_its_folder: each number links to its https source\nPASS test_the_table_shows_each_row_under_its_folder: a source that is not https has no link\nFAIL test_the_table_shows_each_row_under_its_folder: what the source says links to the row's details  [<a href=\"#i1\">Alpha agent</a>]\nFAIL test_the_table_shows_each_row_under_its_folder: raised TimeoutError: Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#tb td.t\").first.locator(\".sub\")\n2/5 passed",
-      "date": "2026-12-23"
-    }
-  },
-  {
-    "file": "tests/scripts/test_review_page.py",
     "test_name": "test_a_rejected_entry_still_builds",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -100,30 +70,6 @@
       }
     ],
     "unfrozen_reason": "name review round 1: the name claimed installed; assertion added that the installed copy equals the package's script, none removed"
-  },
-  {
-    "file": "tests/scripts/test_review_page_browser.py",
-    "test_name": "test_sections_are_headed_lists_after_the_table",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "71e8e08a7a5538235ef9b63443f44751211db7bc83864b3404d0ad6e0c37bdaa",
-    "frozen_at_step": 2,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_sections_are_headed_lists_after_the_table",
-      "exit": 1,
-      "tail": "FAIL test_sections_are_headed_lists_after_the_table: a section with items has its heading after the table, an empty one none  [['What we ingested', 'Details']]\nFAIL test_sections_are_headed_lists_after_the_table: its items are a list, shown as text  [[]]\nPASS test_sections_are_headed_lists_after_the_table: the page's script throws no error\nPASS test_sections_are_headed_lists_after_the_table: no sections in the data renders none\nPASS test_sections_are_headed_lists_after_the_table: the page's script throws no error\n3/5 passed",
-      "date": "2026-12-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: position after the table and the list-under-heading link were not asserted; assertions added, none removed",
-        "date": "2026-12-23",
-        "step": 2,
-        "hash": "71e8e08a7a5538235ef9b63443f44751211db7bc83864b3404d0ad6e0c37bdaa"
-      }
-    ],
-    "unfrozen_reason": "name review round 1: position after the table and the list-under-heading link were not asserted; assertions added, none removed"
   },
   {
     "file": "tests/scripts/test_seeded_gold_files.py",
@@ -307,21 +253,6 @@
     }
   },
   {
-    "file": "tests/scripts/test_review_page_browser.py",
-    "test_name": "test_a_bare_https_url_is_a_link",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "f36af5ecd57f6150a80ef24b98c1f3b6779f3b05b7644d0110d92a06ee1488bf",
-    "frozen_at_step": 4,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_bare_https_url_is_a_link",
-      "exit": 1,
-      "tail": "FAIL test_a_bare_https_url_is_a_link: the https URL alone is a link, without the full stop  [[]]\nFAIL test_a_bare_https_url_is_a_link: raised TimeoutError: Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#report\")\n0/2 passed",
-      "date": "2026-12-23"
-    }
-  },
-  {
     "file": "tests/scripts/test_seeded_gold_files.py",
     "test_name": "test_the_overnight_template_leaves_the_report_empty",
     "hash_of": "test",
@@ -333,129 +264,6 @@
       "command": "uv run python tests/scripts/test_seeded_gold_files.py test_the_overnight_template_leaves_the_report_empty",
       "exit": 1,
       "tail": "FAIL test_the_overnight_template_leaves_the_report_empty: %REPORT% has its row, left empty\n0/1 passed",
-      "date": "2026-12-23"
-    }
-  },
-  {
-    "file": "tests/scripts/test_review_page_browser.py",
-    "test_name": "test_the_run_report_is_at_the_bottom_of_the_page",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "563af3afbd2195d465368cf8b22ea3a9684130ff55bb660ec9f956ebb41be6df",
-    "frozen_at_step": 4,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_the_run_report_is_at_the_bottom_of_the_page",
-      "exit": 1,
-      "tail": "FAIL test_the_run_report_is_at_the_bottom_of_the_page: raised TimeoutError: Locator.inner_html: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#report\")\n0/1 passed",
-      "date": "2026-12-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "the jump check read the position while the page's smooth scroll was still running; reduced motion makes the jump instant, assertions unchanged",
-        "date": "2026-12-23",
-        "step": 4,
-        "hash": "fbc0820f55efbbb29c567d32eade6d0709f07fd25d30909ceac20888b2d360ef"
-      },
-      {
-        "reason": "name review round 1: nothing checked that no content follows the report; assertion added",
-        "date": "2026-12-23",
-        "step": 4,
-        "hash": "563af3afbd2195d465368cf8b22ea3a9684130ff55bb660ec9f956ebb41be6df"
-      }
-    ],
-    "unfrozen_reason": "name review round 1: nothing checked that no content follows the report; assertion added"
-  },
-  {
-    "file": "tests/scripts/test_review_page_browser.py",
-    "test_name": "test_a_layout_without_the_report_shows_no_report_link",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "2a2fbcdb1db4c824b59bdd195cda306a7befc3344c83778b4d9537f36ed29cc5",
-    "frozen_at_step": 4,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_layout_without_the_report_shows_no_report_link",
-      "exit": 1,
-      "tail": "FAIL test_a_layout_without_the_report_shows_no_report_link: raised AssertionError: the layout has no %REPORT%\n0/1 passed",
-      "date": "2026-12-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: a link under another href would have passed; assertion added",
-        "date": "2026-12-23",
-        "step": 4,
-        "hash": "2a2fbcdb1db4c824b59bdd195cda306a7befc3344c83778b4d9537f36ed29cc5"
-      }
-    ],
-    "unfrozen_reason": "name review round 1: a link under another href would have passed; assertion added"
-  },
-  {
-    "file": "tests/scripts/test_review_page_browser.py",
-    "test_name": "test_markup_in_the_report_is_shown_as_text",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "1942fee8b2f1e0363423197f1c157e3748bce50cacfb048f0fc116b77b172334",
-    "frozen_at_step": 4,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_markup_in_the_report_is_shown_as_text",
-      "exit": 1,
-      "tail": "FAIL test_markup_in_the_report_is_shown_as_text: raised TimeoutError: Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#report\")\n0/1 passed",
-      "date": "2026-12-23"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: the raw img tag was not asserted as text; assertion added",
-        "date": "2026-12-23",
-        "step": 4,
-        "hash": "1942fee8b2f1e0363423197f1c157e3748bce50cacfb048f0fc116b77b172334"
-      }
-    ],
-    "unfrozen_reason": "name review round 1: the raw img tag was not asserted as text; assertion added"
-  },
-  {
-    "file": "tests/scripts/test_review_page_browser.py",
-    "test_name": "test_a_mark_survives_a_reload",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "7e26e334154ea5536c2e18d75c79ef4918abbc7d14aefbd2ccb8381f186793be",
-    "frozen_at_step": 5,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_mark_survives_a_reload",
-      "exit": 1,
-      "tail": "FAIL test_a_mark_survives_a_reload: choosing then typing writes one document, for that slug  [[]]\nFAIL test_a_mark_survives_a_reload: it holds the choice, the note, when  [{}]\nFAIL test_a_mark_survives_a_reload: the reload shows the choice, in the table and the details  [[]]\nFAIL test_a_mark_survives_a_reload: the reload shows the note in both places  [['', '']]\nFAIL test_a_mark_survives_a_reload: the count reads 1 of 3 answered  [0 of 3 answered]\nPASS test_a_mark_survives_a_reload: with the marks loaded no banner is left\nPASS test_a_mark_survives_a_reload: ok: the page's script throws no error\n2/7 passed",
-      "date": "2026-12-23"
-    }
-  },
-  {
-    "file": "tests/scripts/test_review_page_browser.py",
-    "test_name": "test_loading_writes_nothing",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "a6ba235910eea13283b898e4eaba5d5f62498c7ffc9c5713e723d72d73ba49a5",
-    "frozen_at_step": 5,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_loading_writes_nothing",
-      "exit": 1,
-      "tail": "FAIL test_loading_writes_nothing: the saved mark is shown on its row  [[]]\nPASS test_loading_writes_nothing: nothing is written by loading\nPASS test_loading_writes_nothing: ok: the page's script throws no error\n2/3 passed",
-      "date": "2026-12-23"
-    }
-  },
-  {
-    "file": "tests/scripts/test_review_page_browser.py",
-    "test_name": "test_the_controls_wait_for_the_saved_marks",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "5f838428087f5800e697bbbf6153963405aa6e1420a7b5c55001097d6a173674",
-    "frozen_at_step": 5,
-    "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_the_controls_wait_for_the_saved_marks",
-      "exit": 1,
-      "tail": "FAIL test_the_controls_wait_for_the_saved_marks: every control is disabled while the documents load  [[False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False, False]]\nFAIL test_the_controls_wait_for_the_saved_marks: the page says it is loading\nPASS test_the_controls_wait_for_the_saved_marks: load-hangs: the page's script throws no error\n1/3 passed",
       "date": "2026-12-23"
     }
   },
@@ -479,90 +287,475 @@
     }
   },
   {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_staged_entry_with_no_folder_is_not_called_rejected",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4bea88808a0dc5864d1612bb1700d7344601369b226d738bc9d0e00db0f00b0e",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_staged_entry_with_no_folder_is_not_called_rejected",
+      "exit": 1,
+      "tail": "PASS test_a_staged_entry_with_no_folder_is_not_called_rejected: exit 0\nFAIL test_a_staged_entry_with_no_folder_is_not_called_rejected: both sit under their own heading, never under rejected  [[('no-sidecar', 'rejected'), ('empty-folder', 'rejected')]]\n1/2 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_row_field_of_the_wrong_shape_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fd47e17ea3bb2b8b3960ca107a75305e6aca8bf54a916eed56e6ed06c017b4be",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_row_field_of_the_wrong_shape_is_refused",
+      "exit": 1,
+      "tail": "FAIL test_a_row_field_of_the_wrong_shape_is_refused: sub not a string: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: why not a string: exit 2 with one line naming ['review-page-data.txt', 'row 2', 'why']  [(0, '')]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: why not a string: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no opts: exit 2 with one line naming ['review-page-data.txt', 'row 2', 'opts']  [(0, '')]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no opts: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no body: exit 2 with one line naming ['review-page-data.txt', 'row 2', 'body']  [(0, '')]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no body: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no st: exit 2 with one line naming ['review-page-data.txt', 'row 2', 'st']  [(0, '')]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no st: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no pick: exit 2 with one line naming ['review-page-data.txt', 'row 2', 'pick']  [(0, '')]\nFAIL test_a_row_field_of_the_wrong_shape_is_refused: no pick: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\n0/28 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_section_of_the_wrong_shape_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a58f427f29fa5c43edcc64d06e4848326ec5a691a0e37ca5f5cbdfe24a400048",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_section_of_the_wrong_shape_is_refused",
+      "exit": 1,
+      "tail": "FAIL test_a_section_of_the_wrong_shape_is_refused: sections not a list: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_section_of_the_wrong_shape_is_refused: a section that is not an object: exit 2 with one line naming ['review-page-data.txt', 'section 1']  [(0, '')]\nFAIL test_a_section_of_the_wrong_shape_is_refused: a section that is not an object: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_section_of_the_wrong_shape_is_refused: no items: exit 2 with one line naming ['review-page-data.txt', 'section 1', 'items']  [(0, '')]\nFAIL test_a_section_of_the_wrong_shape_is_refused: no items: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_section_of_the_wrong_shape_is_refused: items not a list: exit 2 with one line naming ['review-page-data.txt', 'section 1', 'items']  [(0, '')]\nFAIL test_a_section_of_the_wrong_shape_is_refused: items not a list: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_section_of_the_wrong_shape_is_refused: an item that is not a string: exit 2 with one line naming ['review-page-data.txt', 'section 1', 'items']  [(0, '')]\nFAIL test_a_section_of_the_wrong_shape_is_refused: an item that is not a string: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_section_of_the_wrong_shape_is_refused: no heading: exit 2 with one line naming ['review-page-data.txt', 'section 2', '`h`']  [(0, '')]\nFAIL test_a_section_of_the_wrong_shape_is_refused: no heading: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\n0/12 passed",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_layout_without_the_saving_code_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "03084a6d890b0af7eaeec130cf3ae8c2e260cda02aa9267e7459d86a092ea442",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_layout_without_the_saving_code_is_refused",
+      "exit": 1,
+      "tail": "FAIL test_a_layout_without_the_saving_code_is_refused: no saving code: exit 2 with one line naming ['review-page.html', \"collection('answers')\"]  [(0, '')]\nFAIL test_a_layout_without_the_saving_code_is_refused: no saving code: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\nFAIL test_a_layout_without_the_saving_code_is_refused: no sections part: exit 2 with one line naming ['review-page.html', 'id=\"secs\"']  [(0, '')]\nFAIL test_a_layout_without_the_saving_code_is_refused: no sections part: the run folder is unchanged  [['2026-12-22-01-run-cycle-report.md', 'review-page-data.txt', 'review-page-order.txt', 'review-page.html']]\n0/4 passed",
+      "date": "2026-12-23"
+    },
+    "retired": {
+      "reason": "name review, fix round 1: renamed to say it also covers the sections part; same assertions under the new name",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_each_page_template_names_a_layout_that_ships",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7eee8c9b3f0311fbbc13453a65065f2b59427210648618854d8a1ec0516b0d8d",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "red": {
+      "command": "uv run python tests/scripts/test_seeded_gold_files.py test_each_page_template_names_a_layout_that_ships",
+      "exit": 1,
+      "tail": "PASS test_each_page_template_names_a_layout_that_ships: ingest-review.md: layout is review-page.html\nPASS test_each_page_template_names_a_layout_that_ships: ingest-review.md: that layout is a file of the package and a seeded name\nPASS test_each_page_template_names_a_layout_that_ships: ingest-review.md: the first line of the body is the build rule, naming the layout and colours.md\nFAIL test_each_page_template_names_a_layout_that_ships: ingest-review.md: the build rule says who fills the layout  [Build rule: copy the layout named above (`review-page.html`), fill its `%\u2026%` blanks from this file and its `%C:<role>%` colours from `colours.md`.]\nPASS test_each_page_template_names_a_layout_that_ships: overnight-review.md: layout is review-page.html\nPASS test_each_page_template_names_a_layout_that_ships: overnight-review.md: that layout is a file of the package and a seeded name\nPASS test_each_page_template_names_a_layout_that_ships: overnight-review.md: the first line of the body is the build rule, naming the layout and colours.md\nPASS test_each_page_template_names_a_layout_that_ships: overnight-review.md: the build rule says who fills the layout\n7/8 passed",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix-5 after verify 1 (Mark: 'yes change the locked tests'): the floor-guard flagged the `# noqa: E402` on the module-level imports of _install_tooling / _wiki_config / _atomic_io / _entry_checks; they are now importlib.import_module assignments (same modules, same names), so every test of this file hashes differently through its module-level names; no assertion changed",
+        "date": "2026-12-21",
+        "step": "fix-5",
+        "hash": "57ddfb09e17eb3dab8087de743d63670913d7bdce1da665714ed43beecec8d43"
+      },
+      {
+        "reason": "fix-8 (standards-32, Mark: 'yes change the locked tests'): the module-level import lines moved into typed forms (import _seeded_toolset at the top, a TYPE_CHECKING twin beside the runtime binding, function-local import of atomic_write_bytes in _install_tooling); the module text is part of every test's hash; no assertion changed, the one patch now targets _atomic_io.atomic_write_bytes, the object the code calls",
+        "date": "2026-12-21",
+        "step": "fix-8",
+        "hash": "77bbe84f2d676acfda8d284142e8e8ec921b88cb246b668deaa50e1de2f038d0"
+      },
+      {
+        "reason": "fix round 1, STD-7: the ingest build rule no longer says to copy the layout; the check now also pins who fills it (ordered by the orchestrator)",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "7eee8c9b3f0311fbbc13453a65065f2b59427210648618854d8a1ec0516b0d8d"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-7: the ingest build rule no longer says to copy the layout; the check now also pins who fills it (ordered by the orchestrator)"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_three_rows_build_a_page",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5c09489820afa2bf2b2879a2a01a9ed0ebb648eca6138e701a20c53644c15e51",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "5c09489820afa2bf2b2879a2a01a9ed0ebb648eca6138e701a20c53644c15e51"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_the_table_shows_each_row_under_its_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "14c49f0a4a2d75943519b34975fc1c6bd8c772ee812a1db8ae670c0016d31fb6",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "14c49f0a4a2d75943519b34975fc1c6bd8c772ee812a1db8ae670c0016d31fb6"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_sections_are_headed_lists_after_the_table",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cf164177a053e2696afe53fbcbe82d101c8f1cf2145d83032bbfacb9f7b491e2",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: position after the table and the list-under-heading link were not asserted; assertions added, none removed",
+        "date": "2026-12-23",
+        "step": 2,
+        "hash": "71e8e08a7a5538235ef9b63443f44751211db7bc83864b3404d0ad6e0c37bdaa"
+      },
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "cf164177a053e2696afe53fbcbe82d101c8f1cf2145d83032bbfacb9f7b491e2"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_bare_https_url_is_a_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8465a00ed64bf0a4e0a57f69ced552172dd29363dad3e760870c76593b7a4899",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "8465a00ed64bf0a4e0a57f69ced552172dd29363dad3e760870c76593b7a4899"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_the_run_report_is_at_the_bottom_of_the_page",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a227291c49d9c6225ebc145e88c01ef550262e4ee76d6dfb32c721db953ab177",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "the jump check read the position while the page's smooth scroll was still running; reduced motion makes the jump instant, assertions unchanged",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "fbc0820f55efbbb29c567d32eade6d0709f07fd25d30909ceac20888b2d360ef"
+      },
+      {
+        "reason": "name review round 1: nothing checked that no content follows the report; assertion added",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "563af3afbd2195d465368cf8b22ea3a9684130ff55bb660ec9f956ebb41be6df"
+      },
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "a227291c49d9c6225ebc145e88c01ef550262e4ee76d6dfb32c721db953ab177"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_layout_without_the_report_shows_no_report_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5cf594ac91e1729dedb36aa287de328e8e30e68b123f58e214a36f0c67dc0c21",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: a link under another href would have passed; assertion added",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "2a2fbcdb1db4c824b59bdd195cda306a7befc3344c83778b4d9537f36ed29cc5"
+      },
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "5cf594ac91e1729dedb36aa287de328e8e30e68b123f58e214a36f0c67dc0c21"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_markup_in_the_report_is_shown_as_text",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d522153e5fb6e9c23331fdcec9eb9a866e71896d47fef7b691e3b65001e6a626",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the raw img tag was not asserted as text; assertion added",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "1942fee8b2f1e0363423197f1c157e3748bce50cacfb048f0fc116b77b172334"
+      },
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "d522153e5fb6e9c23331fdcec9eb9a866e71896d47fef7b691e3b65001e6a626"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_mark_survives_a_reload",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e351cd957b5ecd1caa7ec5f4780d92751809fbcd8f76924fb0a29c1a68e9bdb9",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "e351cd957b5ecd1caa7ec5f4780d92751809fbcd8f76924fb0a29c1a68e9bdb9"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_loading_writes_nothing",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cd9ecb2ef00b52744cd9099fa2eb849e485fae94dc875125fe29c046ea51e105",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "cd9ecb2ef00b52744cd9099fa2eb849e485fae94dc875125fe29c046ea51e105"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_the_controls_wait_for_the_saved_marks",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7b91e46adecf01934dd91b755cf89f6f8c9f283b4d31cd85b58a87b27125da52",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "7b91e46adecf01934dd91b755cf89f6f8c9f283b4d31cd85b58a87b27125da52"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
     "file": "tests/scripts/test_review_page_browser.py",
     "test_name": "test_one_write_per_row_is_under_way_at_a_time",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "c15cd93fceed7e64ed1fbcf738520bb6d0f9bfe081e21e6682b5d756d30e7a17",
-    "frozen_at_step": 5,
+    "hash": "737771cca336529a6ae34ff18baf3c64ec68777a2f0b68919ca019d2518b6735",
+    "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_one_write_per_row_is_under_way_at_a_time",
-      "exit": 1,
-      "tail": "FAIL test_one_write_per_row_is_under_way_at_a_time: the second waits for the first  [[]]\nFAIL test_one_write_per_row_is_under_way_at_a_time: raised Error: Page.evaluate: TypeError: window.__finish is not a function\n    at eval (eval at evaluate (:311:30), <anonymous>:1:8)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:311:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n0/2 passed",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
       "date": "2026-12-23"
-    }
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "737771cca336529a6ae34ff18baf3c64ec68777a2f0b68919ca019d2518b6735"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
   },
   {
     "file": "tests/scripts/test_review_page_browser.py",
     "test_name": "test_an_overnight_page_saves_under_the_row_number",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "e433fae2e6cc37046fb4750196cd883480c7161af96ad9c132b643fbad67c392",
-    "frozen_at_step": 5,
+    "hash": "19afc241fb25eb8d2358909e30264c554d78adf8b712adbcd9901d5d96542f58",
+    "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_an_overnight_page_saves_under_the_row_number",
-      "exit": 1,
-      "tail": "FAIL test_an_overnight_page_saves_under_the_row_number: the mark is saved under n  [{}]\nPASS test_an_overnight_page_saves_under_the_row_number: ok: the page's script throws no error\n1/2 passed",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
       "date": "2026-12-23"
-    }
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "19afc241fb25eb8d2358909e30264c554d78adf8b712adbcd9901d5d96542f58"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
   },
   {
     "file": "tests/scripts/test_review_page_browser.py",
     "test_name": "test_a_page_that_cannot_save_says_so",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "3e8a3883b564a967758152a73673415e3d7a8d6d072553d047cd63c5f99375f9",
-    "frozen_at_step": 5,
+    "hash": "b4a0d50aa30aa4e606c3b055e4fec748b33788fcfa01cb7b183751b97f4c80aa",
+    "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_page_that_cannot_save_says_so",
-      "exit": 1,
-      "tail": "FAIL test_a_page_that_cannot_save_says_so: no-claude: the banner says marks will not save\nPASS test_a_page_that_cannot_save_says_so: no-claude: the controls work\nPASS test_a_page_that_cannot_save_says_so: no-claude: nothing is written\nPASS test_a_page_that_cannot_save_says_so: no-claude: the page's script throws no error\nFAIL test_a_page_that_cannot_save_says_so: use-null: the banner says marks will not save\nPASS test_a_page_that_cannot_save_says_so: use-null: the controls work\nPASS test_a_page_that_cannot_save_says_so: use-null: nothing is written\nPASS test_a_page_that_cannot_save_says_so: use-null: the page's script throws no error\n6/8 passed",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
       "date": "2026-12-23"
-    }
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "b4a0d50aa30aa4e606c3b055e4fec748b33788fcfa01cb7b183751b97f4c80aa"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
   },
   {
     "file": "tests/scripts/test_review_page_browser.py",
     "test_name": "test_a_rejected_write_is_reported",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "7239371c901de4a1cadeb6b1e7cb4c2634ab1096d71dd5883bb6e53702ee2ec9",
-    "frozen_at_step": 5,
+    "hash": "dd28624686114a10ebca0397f251b22263cdb29d83f514ee50f0be6aef92631e",
+    "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_rejected_write_is_reported",
-      "exit": 1,
-      "tail": "FAIL test_a_rejected_write_is_reported: the banner says it was not saved\nPASS test_a_rejected_write_is_reported: the controls still work\nPASS test_a_rejected_write_is_reported: write-rejects: the page's script throws no error\n2/3 passed",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
       "date": "2026-12-23"
-    }
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "dd28624686114a10ebca0397f251b22263cdb29d83f514ee50f0be6aef92631e"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
   },
   {
     "file": "tests/scripts/test_review_page_browser.py",
     "test_name": "test_a_later_snapshot_leaves_an_unsaved_mark_alone",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "0ab80a39e212a1cc2b3c3be2aa3acf1ad3724f6bd0e0afe50b5c78e2016812cb",
-    "frozen_at_step": 5,
+    "hash": "8d3a5e4fd7f5a71d4a63e8a4ddc30bfb8530342e1e891b0e711a7a2fa78c1953",
+    "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-23",
     "green_reason": {
-      "reason": "renamed from ..._leaves_a_marked_row_alone after name review, with one assertion added; the old name's red was witnessed and the page code is unchanged since",
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
       "date": "2026-12-23"
-    }
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "8d3a5e4fd7f5a71d4a63e8a4ddc30bfb8530342e1e891b0e711a7a2fa78c1953"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
   },
   {
     "file": "tests/scripts/test_review_page_browser.py",
     "test_name": "test_documents_that_do_not_load_stop_every_write",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "a0256d9e3aa911fd1e02b32cc12f1fc53a02fce9bc61bdee5a1014fa885cbbb2",
-    "frozen_at_step": 5,
+    "hash": "ad1e2462b511a93d26f56d459bf01427364417a1b2024979ede6a0b5dbe145b2",
+    "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_documents_that_do_not_load_stop_every_write",
-      "exit": 1,
-      "tail": "PASS test_documents_that_do_not_load_stop_every_write: load-hangs: the page's script throws no error\nFAIL test_documents_that_do_not_load_stop_every_write: load-errors: the banner says marks will not save\nPASS test_documents_that_do_not_load_stop_every_write: load-errors: the controls work\nPASS test_documents_that_do_not_load_stop_every_write: load-errors: no write ever\nPASS test_documents_that_do_not_load_stop_every_write: load-errors: the page's script throws no error\nFAIL test_documents_that_do_not_load_stop_every_write: load-late: still loading before 10 s\nFAIL test_documents_that_do_not_load_stop_every_write: raised Error: Page.evaluate: TypeError: window.__release is not a function\n    at eval (eval at evaluate (:311:30), <anonymous>:1:8)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:311:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n9/16 passed",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
       "date": "2026-12-23"
     },
     "unfreezes": [
@@ -571,22 +764,26 @@
         "date": "2026-12-23",
         "step": 5,
         "hash": "a0256d9e3aa911fd1e02b32cc12f1fc53a02fce9bc61bdee5a1014fa885cbbb2"
+      },
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "ad1e2462b511a93d26f56d459bf01427364417a1b2024979ede6a0b5dbe145b2"
       }
     ],
-    "unfrozen_reason": "name review: only a choice click was driven; a typed note added so 'every write' covers both edit paths"
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
   },
   {
     "file": "tests/scripts/test_review_page_browser.py",
     "test_name": "test_a_wide_report_can_be_read_on_a_phone",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "7c5bd4f7c8c1692e46a0eb0626fb9562aed466742b032a22a6ceb0330d320015",
-    "frozen_at_step": 4,
+    "hash": "3f2ac26fce0f9e67e2a19ec71e99f990d71e4589353812b04a4f8676ae69d399",
+    "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_wide_report_can_be_read_on_a_phone",
-      "exit": 1,
-      "tail": "FAIL test_a_wide_report_can_be_read_on_a_phone: the report is there with its wide table\nFAIL test_a_wide_report_can_be_read_on_a_phone: raised TimeoutError: Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#report\")\n0/2 passed",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
       "date": "2026-12-23"
     },
     "unfreezes": [
@@ -601,37 +798,48 @@
         "date": "2026-12-23",
         "step": 4,
         "hash": "7c5bd4f7c8c1692e46a0eb0626fb9562aed466742b032a22a6ceb0330d320015"
+      },
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "3f2ac26fce0f9e67e2a19ec71e99f990d71e4589353812b04a4f8676ae69d399"
       }
     ],
-    "unfrozen_reason": "the check could not fail: a mobile window's innerWidth grew with the overflow and the long path wrapped at its hyphens; now compared with 375, the text's own box, an unbreakable path; seen failing with overflow-wrap removed and with the table's scroll box removed, both restored"
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
   },
   {
     "file": "tests/scripts/test_review_page_browser.py",
     "test_name": "test_a_write_that_throws_is_reported",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "e64e600c2667a70061f735cba8d23557e0ef767407da014b99114609811a7af7",
-    "frozen_at_step": 5,
+    "hash": "75a9aebf31a328121e661262a1180a082fbb51184b17f9cbc69deb8ddb5a47b6",
+    "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_write_that_throws_is_reported",
-      "exit": 1,
-      "tail": "FAIL test_a_write_that_throws_is_reported: the banner says it was not saved\nFAIL test_a_write_that_throws_is_reported: the next change is tried again  [1]\nFAIL test_a_write_that_throws_is_reported: ok: the page's script throws no error  [['Object']]\n0/3 passed",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
       "date": "2026-12-23"
-    }
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "75a9aebf31a328121e661262a1180a082fbb51184b17f9cbc69deb8ddb5a47b6"
+      }
+    ],
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
   },
   {
     "file": "tests/scripts/test_review_page_browser.py",
     "test_name": "test_the_warning_goes_once_the_retry_saves",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "63aef728fcd22f432cbc876a23960e0041b8ad31a00b6e302c7144380cb7c2f6",
-    "frozen_at_step": 5,
+    "hash": "010c22f71e07c76e2f332ba307bd411cff985fc9377b3f7f604912f2d98a84e8",
+    "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-23",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page_browser.py test_the_warning_goes_once_the_retry_saves",
-      "exit": 1,
-      "tail": "PASS test_the_warning_goes_once_the_retry_saves: the first write is reported\nPASS test_the_warning_goes_once_the_retry_saves: the retry is stored\nFAIL test_the_warning_goes_once_the_retry_saves: and the warning is gone  [Your last mark was not saved. Change it again to retry.]\nPASS test_the_warning_goes_once_the_retry_saves: ok: the page's script throws no error\n3/4 passed",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
       "date": "2026-12-23"
     },
     "unfreezes": [
@@ -640,8 +848,118 @@
         "date": "2026-12-23",
         "step": 5,
         "hash": "63aef728fcd22f432cbc876a23960e0041b8ad31a00b6e302c7144380cb7c2f6"
+      },
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "010c22f71e07c76e2f332ba307bd411cff985fc9377b3f7f604912f2d98a84e8"
       }
     ],
-    "unfrozen_reason": "name review: only the end state was checked; assertion added that the warning stays until the retry has saved"
+    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_figure_of_the_wrong_shape_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ec8a8a7bfd590600d54b6651ed4fd0932f5b6cbbc7b8efe8d4c53334d6458a8b",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "kills the mutant that drops the list check on figs, which survived without it",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 1 mutation pass: one case added (figs an empty object), nothing removed",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "ec8a8a7bfd590600d54b6651ed4fd0932f5b6cbbc7b8efe8d4c53334d6458a8b"
+      }
+    ],
+    "unfrozen_reason": "fix round 1 mutation pass: one case added (figs an empty object), nothing removed"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_row_without_its_optional_fields_builds",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2d006886a9d74f2ce313ab6bccd0cb1ab47333c5c23ce70f2e282a274384ece9",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "guards line/sub/why staying optional: kills the mutant that makes them required",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_figure_value_written_as_text_builds",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cc5db8b19834252a358025a293573906e3e506eb31d049196147411e5b9fc7f3",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "guards a text figure value: kills the mutant that accepts numbers only",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_layout_without_the_saving_code_or_the_sections_part_is_refused",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fe14dcfd94c09d65c1ff212616721a36beb837a324e34f7b8214324f6e0eef7e",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "renamed only; its red run was seen under the old name, and the hand mutation pass kills the removal of either marker",
+      "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_seeded_gold_files.py",
+    "test_name": "test_the_overnight_template_says_how_its_marks_save",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6719c1f3dc6e4541890c09536d5fae747eb0cee8427ce237569a2c2294c211a5",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "stricter assertions on text already written; red was seen on the weaker form",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review, fix round 1: the assertions now pin the instruction sentences, not fragments",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "6719c1f3dc6e4541890c09536d5fae747eb0cee8427ce237569a2c2294c211a5"
+      }
+    ],
+    "unfrozen_reason": "name review, fix round 1: the assertions now pin the instruction sentences, not fragments"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "seeded local files",
+    "hash_of": "file",
+    "hash": "ff91a46c4af1b86e3ce0196791ec02f11db2eb349e45fc8c7c63098616acc900",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-23",
+    "green_reason": {
+      "reason": "comment-only edit; its red run is on record",
+      "date": "2026-12-23"
+    },
+    "unfreezes": [
+      {
+        "reason": "STD-22: a ticket reference removed from a comment; no code changed",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "ff91a46c4af1b86e3ce0196791ec02f11db2eb349e45fc8c7c63098616acc900"
+      }
+    ],
+    "unfrozen_reason": "STD-22: a ticket reference removed from a comment; no code changed"
   }
 ]

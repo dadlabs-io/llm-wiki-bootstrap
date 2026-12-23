@@ -43,3 +43,14 @@
 
 - test_sections_are_headed_lists_after_the_table: over-claims (no position check against the table, no list-under-heading check). Fixed: assertions added; re-frozen.
 - test_the_ingest_template_names_the_two_sections: over-claims (names not tied to the `sections` bullet). Fixed: assertion made stricter; re-frozen.
+
+## Fix round 1 (doubt-reviewer, haiku), the new and changed builder, template and layout tests
+
+- test_a_staged_entry_with_no_folder_is_not_called_rejected: OK.
+- test_a_row_field_of_the_wrong_shape_is_refused, test_a_section_of_the_wrong_shape_is_refused: OK.
+- test_a_figure_of_the_wrong_shape_is_refused: not settled (the brief elided its cases); its assertions are `refused`'s, naming the file and `figs` for every case.
+- test_a_row_without_its_optional_fields_builds, test_a_figure_value_written_as_text_builds: OK.
+- test_each_page_template_names_a_layout_that_ships: OK (the "ships" assertion, `is_file()` and `SEEDED_FILE_NAMES`, was a placeholder in the brief; it is in the code).
+- test_a_layout_without_the_saving_code_is_refused: over-claims (it also covers the sections part): renamed test_a_layout_without_the_saving_code_or_the_sections_part_is_refused.
+- test_the_overnight_template_says_how_its_marks_save: over-claims (two fragments): the assertions now pin both instruction sentences.
+- The harness check "seeded local files" (test_skill_runner.py): NOT CHECKED, module-level code.

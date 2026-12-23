@@ -22,6 +22,7 @@ NOTEBOOK = "nb"
 RUN_ID = "2026-12-22-01"
 CHOICES = ["Discuss", "Card", "Hand off", "Nothing for us"]
 HOSTILE_TITLE = "Gamma </script> %DATA% \\1 <b>title</b>"
+BLANK = re.compile(r"%(?:C:[a-z0-9-]+|[A-Z][A-Z0-9_]*)%")  # a layout blank, filled or not
 
 results: list[tuple[bool, str]] = []
 

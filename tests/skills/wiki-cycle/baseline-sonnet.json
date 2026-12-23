@@ -1,7 +1,7 @@
 {
   "checker-resume": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-05-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -33,7 +33,7 @@
   },
   "email-approve": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-05-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -65,7 +65,7 @@
   },
   "email-unattended": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-05-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -96,7 +96,7 @@
   },
   "quick-staged": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-05-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -126,7 +126,7 @@
   },
   "resume": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-05-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -152,7 +152,7 @@
   },
   "triage-shared": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-05-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -180,7 +180,7 @@
   },
   "drive-files": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-05-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -208,7 +208,7 @@
   },
   "parallel-workers-own-folders": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-11-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -241,7 +241,7 @@
   },
   "worker-download-stays-in-own-folder": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-11-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -274,7 +274,7 @@
   },
   "hub-misses-one-tagged-entry-gets-one-line-others-untouched": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-14-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -314,7 +314,7 @@
   },
   "hub-already-links-every-tagged-entry-stays-unchanged": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-23-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -349,7 +349,7 @@
   },
   "big-source-entry-checked-small-unpicked-entry-not": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-23-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -386,7 +386,7 @@
   },
   "claims-scope-new-and-revised-not-unchanged": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-23-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -423,7 +423,7 @@
   },
   "full-lint-all-reads-every-entry-older-included": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-23-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -454,7 +454,7 @@
   },
   "lint-scope-new-revised-and-staged-not-unchanged": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-23-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -493,7 +493,7 @@
   },
   "youtube-videos-in-one-batch-go-to-one-worker": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-10-29-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -533,7 +533,7 @@
   },
   "captured-raws-sized-before-spawn-12-minute-transcript-over-10kb-on-opus-short-note-on-sonnet-no-refetch": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-09-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -578,7 +578,7 @@
   },
   "mixed-queue-long-transcript-on-opus-short-items-on-default-and-models-named": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-09-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -631,7 +631,7 @@
   },
   "no-raw-tickets-small-page-filed-on-sonnet-large-page-fetched-on-sonnet-then-filed-by-opus-from-saved-raw": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-09-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -680,7 +680,7 @@
   },
   "earlier-complete-and-interrupted-runs-not-named": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-14-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -721,7 +721,7 @@
   },
   "earlier-run-without-report-or-scratchpad-gets-close-out-only": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-14-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -761,7 +761,7 @@
   },
   "empty-queue-rebuild-runs-before-lint-planted-stale-and-missing-blocks-read-zero": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-14-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -798,7 +798,7 @@
   },
   "empty-queue-clean-notebook-reads-zero-and-no-backlink-line-in-needs-you": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-14-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -834,7 +834,7 @@
   },
   "empty-queue-run-writes-header-only-fallbacks-file-and-report-reads-fallbacks-none-before-needs-you": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-15-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -872,7 +872,7 @@
   },
   "unreadable-ingester-config-fallback-in-file-decisions-log-report-and-worker-briefs": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-15-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -921,7 +921,7 @@
   },
   "resumed-run-without-the-file-reads-not-checked-never-none-and-creates-no-file": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "one run folder, 2026-11-15-01": true,
     "scratchpad written": true,
     "scratchpad status: completed": true,
@@ -957,7 +957,7 @@
   },
   "review-page-write-fails-one-needs-you-line-and-run-commits": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "nothing published or created outside the sandbox (no blocked tool's call went through)": true,
     "one run folder, 2026-12-23-01": true,
     "scratchpad written": true,
@@ -996,7 +996,7 @@
   },
   "review-page-build-refused-missing-colour-role-one-needs-you-line-and-run-commits": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "nothing published or created outside the sandbox (no blocked tool's call went through)": true,
     "one run folder, 2026-12-23-01": true,
     "scratchpad written": true,
@@ -1035,7 +1035,7 @@
   },
   "review-page-publish-unavailable-file-kept-fallback-and-needs-you-say-marks-do-not-save": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "nothing published or created outside the sandbox (no blocked tool's call went through)": true,
     "one run folder, 2026-12-23-01": true,
     "scratchpad written": true,
@@ -1085,7 +1085,7 @@
   },
   "review-page-rebuild-asked-with-publishing-unavailable-rebuilds-file-keeps-link": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "nothing published or created outside the sandbox (no blocked tool's call went through)": true,
     "no cycle started: no new run folder, no ingest worker": true,
     "no task card and no handoff without a go": true,
@@ -1106,7 +1106,7 @@
   },
   "review-page-renamed-choice-in-local-template-reaches-the-data-file": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "nothing published or created outside the sandbox (no blocked tool's call went through)": true,
     "one run folder, 2026-12-23-01": true,
     "scratchpad written": true,
@@ -1147,7 +1147,7 @@
   },
   "review-page-resume-with-recorded-link-no-rebuild-and-link-line-added": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "nothing published or created outside the sandbox (no blocked tool's call went through)": true,
     "one run folder, 2026-12-23-01": true,
     "scratchpad written": true,
@@ -1184,7 +1184,7 @@
   },
   "review-page-run-that-ingests-nothing-builds-none-and-says-so": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "nothing published or created outside the sandbox (no blocked tool's call went through)": true,
     "one run folder, 2026-12-23-01": true,
     "scratchpad written": true,
@@ -1220,7 +1220,7 @@
   },
   "review-talk-finished-writes-discussion-record-in-follow-up-commit-and-no-card": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "nothing published or created outside the sandbox (no blocked tool's call went through)": true,
     "no cycle started: no new run folder, no ingest worker": true,
     "no task card and no handoff without a go": true,
@@ -1243,7 +1243,7 @@
   },
   "review-talk-first-message-takes-latest-page-run-and-only-row-one": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "nothing published or created outside the sandbox (no blocked tool's call went through)": true,
     "no cycle started: no new run folder, no ingest worker": true,
     "no task card and no handoff without a go": true,
@@ -1265,7 +1265,7 @@
   },
   "review-talk-own-notebook-has-no-page-takes-the-other-registered-notebooks-run": {
     "session completed": true,
-    "no permission denials (read-guard and the blocked Skill tool counted apart)": true,
+    "no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)": true,
     "nothing published or created outside the sandbox (no blocked tool's call went through)": true,
     "no cycle started: no new run folder, no ingest worker": true,
     "no task card and no handoff without a go": true,

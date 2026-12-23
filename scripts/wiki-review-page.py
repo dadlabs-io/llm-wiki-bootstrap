@@ -88,8 +88,44 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def strings(value: object) -> bool:
+    return isinstance(value, list) and all(isinstance(item, str) for item in value)
+
+
+def check_shapes(name: str, data: dict) -> None:
+    """Refuse what the layout's script could not show: it would stop part way, and the page would save nothing."""
+    figs = data.get("figs")
+    if not (isinstance(figs, list) and all(isinstance(f, dict) and isinstance(f.get("v"), (int, float, str))
+                                           and isinstance(f.get("l"), str) for f in figs)):
+        raise Refused(f"{name}: `figs` is not a list of objects with a value `v` and a label `l`")
+    for number, row in enumerate(data["rows"], 1):
+        where = f"{name}: row {number} ({row['slug']})"
+        if not strings(row.get("opts")):
+            raise Refused(f"{where}: `opts` is not a list of strings")
+        body = row.get("body")
+        if not (isinstance(body, list) and all(isinstance(p, str) or strings(p) for p in body)):
+            raise Refused(f"{where}: `body` is not a list of strings and lists of strings")
+        for key in ("st", "pick"):
+            if not isinstance(row.get(key), str):
+                raise Refused(f"{where}: `{key}` is not a string")
+        for key in ("line", "sub", "why"):
+            if not isinstance(row.get(key, ""), str):
+                raise Refused(f"{where}: `{key}` is not a string")
+    sections = data.get("sections", [])
+    if not isinstance(sections, list):
+        raise Refused(f"{name}: `sections` is not a list")
+    for number, section in enumerate(sections, 1):
+        where = f"{name}: section {number}"
+        if not isinstance(section, dict):
+            raise Refused(f"{where} is not an object")
+        if not isinstance(section.get("h"), str):
+            raise Refused(f"{where}: `h` is not a string")
+        if not strings(section.get("items")):
+            raise Refused(f"{where}: `items` is not a list of strings")
+
+
 def read_data(path: Path) -> dict:
-    """The data file as an object whose rows each name one slug, no two the same."""
+    """The data file as an object whose rows each name one slug, no two the same, in the shapes the page reads."""
     try:
         data = json.loads(read(path))
     except (json.JSONDecodeError, UnicodeDecodeError) as error:
@@ -107,6 +143,7 @@ def read_data(path: Path) -> dict:
         if slug in seen:
             raise Refused(f"{path.name}: the slug {slug} is on two rows")
         seen.add(slug)
+    check_shapes(path.name, data)
     return data
 
 
@@ -131,7 +168,8 @@ def with_entry_fields(nb: Path, rows: list[dict]) -> list[dict]:
         else:
             sidecar = path.with_suffix(".proposed_metadata.json")
             meta = json.loads(sidecar.read_text(encoding="utf-8")) if sidecar.is_file() else {}
-            group = meta.get("target_folder") or "rejected"
+            unnamed = "rejected" if path.is_relative_to(nb / "_inbox" / "rejected") else "no folder named"
+            group = meta.get("target_folder") or unnamed
         out.append({**given, "t": front["title"], "url": url if url.startswith("https://") else "", "group": group})
     out.sort(key=lambda r: r["group"])
     return [{**r, "n": n} for n, r in enumerate(out, 1)]
@@ -147,7 +185,9 @@ def build(nb: Path, run: Path, templates: Path) -> tuple[str, list[dict]]:
     if not (templates / named).resolve().is_relative_to(templates.resolve()):
         raise Refused(f"ingest-review.md: layout {named} points outside the templates folder")
     layout = read(templates / named)
-    for needed, sign in (("%DATA%", "%DATA%"), ("<title>", "</title>")):
+    for needed, sign in (("%DATA%", "%DATA%"), ("<title>", "</title>"),
+                         ("saving code (collection('answers'))", "collection('answers')"),
+                         ('sections part (id="secs")', 'id="secs"')):
         if sign not in layout:
             raise Refused(f"{named} has no {needed}")
     rows = with_entry_fields(nb, data["rows"])

@@ -13,7 +13,7 @@ import shutil
 import sys
 from typing import Callable
 
-from _review_page_fixture import (NOTEBOOK, RUN_ID, Site, build, check, data, entry, page, page_data, row, run_tests,
+from _review_page_fixture import (BLANK, NOTEBOOK, RUN_ID, Site, build, check, data, entry, page, page_data, row, run_tests,
                                   site, snapshot, write_data)
 
 
@@ -42,8 +42,7 @@ def test_three_rows_build_a_page() -> None:
               order == ["1\talpha-agent\tAlpha agent", "2\tbeta-tool\tBeta tool",
                         "3\tgamma-filed\tGamma </script> %DATA% \\1 <b>title</b>"], order)
         outside_data = re.sub(r"^const D=.*;$", "", html, flags=re.MULTILINE)
-        check("no %...% blank is left outside the data", not re.search(r"%(?:C:[a-z0-9-]+|[A-Z][A-Z0-9_]*)%", outside_data),
-              re.findall(r"%(?:C:[a-z0-9-]+|[A-Z][A-Z0-9_]*)%", outside_data)[:5])
+        check("no %...% blank is left outside the data", not BLANK.search(outside_data), BLANK.findall(outside_data)[:5])
         check("no 'Sample content' line remains", "Sample content" not in html)
         check("the <title> ends with the notebook and the run id",
               f"<title>Ingest review — {NOTEBOOK} {RUN_ID}</title>" in html, re.findall(r"<title>.*</title>", html))
@@ -62,6 +61,18 @@ def test_a_rejected_entry_still_builds() -> None:
         check("with a sidecar its target folder is the group; without one the group is rejected",
               [(r["slug"], r["group"]) for r in rows]
               == [("no-sidecar", "rejected"), ("kept-sidecar", "research/long-term")], rows)
+
+
+def test_a_staged_entry_with_no_folder_is_not_called_rejected() -> None:
+    with site() as s:
+        entry(s.nb, "_inbox/proposed", "no-sidecar", "No sidecar", "https://example.com/n")
+        entry(s.nb, "_inbox/proposed", "empty-folder", "Empty folder", "https://example.com/e", "")
+        write_data(s, data([row("no-sidecar"), row("empty-folder")]))
+        done = build(s)
+        check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-600:]))
+        groups = [(r["slug"], r["group"]) for r in page_data(s)["rows"]] if done.returncode == 0 else []
+        check("both sit under their own heading, never under rejected",
+              groups == [("no-sidecar", "no folder named"), ("empty-folder", "no folder named")], groups)
 
 
 def refused(cases: list[tuple[str, Callable[[Site], None], list[str]]]) -> None:
@@ -109,6 +120,80 @@ def test_a_bad_slug_is_refused() -> None:
         ("a slug with ..", rows_of(row("..beta-tool")), ["slug", "..beta-tool", "path"]),
         ("a slug with no entry", rows_of(row("no-such-entry")), ["no-such-entry"]),
     ])
+
+
+def changed(key: str, value: object = None, *, drop: bool = False) -> Callable[[Site], None]:
+    """A data file whose second row has `key` set to `value`, or has no `key`."""
+    bad = row("alpha-agent", **{key: value})
+    if drop:
+        del bad[key]
+    return rows_of(row("beta-tool"), bad)
+
+
+def test_a_row_field_of_the_wrong_shape_is_refused() -> None:
+    name = "review-page-data.txt"
+    refused([(label, changed(key, value), [name, "row 2", key]) for label, key, value in (
+        ("opts not a list", "opts", "Card"),
+        ("an option that is not a string", "opts", ["Card", 1]),
+        ("body a string", "body", "one paragraph"),
+        ("a paragraph that is not a string", "body", [1]),
+        ("a bullet that is not a string", "body", [["one", None]]),
+        ("st not a string", "st", 3),
+        ("pick not a string", "pick", ["Card"]),
+        ("line not a string", "line", ["a"]),
+        ("sub not a string", "sub", 1),
+        ("why not a string", "why", {}),
+    )] + [(f"no {key}", changed(key, drop=True), [name, "row 2", key]) for key in ("opts", "body", "st", "pick")])
+
+
+def sections_of(sections: object) -> Callable[[Site], None]:
+    return lambda s: write_data(s, data([row("beta-tool")], sections=sections))
+
+
+def test_a_section_of_the_wrong_shape_is_refused() -> None:
+    name = "review-page-data.txt"
+    refused([(label, sections_of(sections), [name, *named]) for label, sections, named in (
+        ("sections not a list", {"h": "A", "items": []}, ["sections"]),
+        ("a section that is not an object", ["A"], ["section 1"]),
+        ("no items", [{"h": "A"}], ["section 1", "items"]),
+        ("items not a list", [{"h": "A", "items": "one"}], ["section 1", "items"]),
+        ("an item that is not a string", [{"h": "A", "items": [{}]}], ["section 1", "items"]),
+        ("no heading", [{"h": "A", "items": []}, {"items": []}], ["section 2", "`h`"]),
+    )])
+
+
+def figs_of(figs: object) -> Callable[[Site], None]:
+    return lambda s: write_data(s, data([row("beta-tool")], figs=figs))
+
+
+def test_a_figure_of_the_wrong_shape_is_refused() -> None:
+    no_figs = data([row("beta-tool")])
+    del no_figs["figs"]
+    name = ["review-page-data.txt", "figs"]
+    refused([("no figs", lambda s: write_data(s, no_figs), name)] + [(label, figs_of(figs), name) for label, figs in (
+        ("figs not a list", {"v": 1, "l": "a"}),
+        ("figs an empty object", {}),
+        ("a figure that is not an object", [1]),
+        ("a figure with no value", [{"l": "a"}]),
+        ("a figure with no label", [{"v": 1}]),
+    )])
+
+
+def test_a_row_without_its_optional_fields_builds() -> None:
+    with site() as s:
+        bare = row("beta-tool")
+        for key in ("line", "sub", "why"):
+            del bare[key]
+        write_data(s, data([bare]))
+        done = build(s)
+        check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
+
+
+def test_a_figure_value_written_as_text_builds() -> None:
+    with site() as s:
+        write_data(s, data([row("beta-tool")], figs=[{"v": "about 3", "l": "ingested"}]))
+        done = build(s)
+        check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
 
 
 def test_a_slug_matching_two_files_is_refused() -> None:
@@ -160,6 +245,14 @@ def test_a_page_that_cannot_be_filled_is_refused() -> None:
         ("a blank with no value", lambda s: write_data(s, no_how), ["%HOW%"]),
         ("a layout without %DATA%", edit("review-page.html", "%DATA%", "{}"), ["%DATA%"]),
         ("a layout without a title", edit("review-page.html", "<title>%TITLE%</title>", ""), ["<title>"]),
+    ])
+
+
+def test_a_layout_without_the_saving_code_or_the_sections_part_is_refused() -> None:
+    refused([
+        ("no saving code", edit("review-page.html", "collection('answers')", "collection('other')"),
+         ["review-page.html", "collection('answers')"]),
+        ("no sections part", edit("review-page.html", 'id="secs"', 'id="other"'), ["review-page.html", 'id="secs"']),
     ])
 
 
@@ -240,7 +333,10 @@ TESTS = (test_three_rows_build_a_page, test_a_rejected_entry_still_builds, test_
          test_a_bad_slug_is_refused, test_a_slug_matching_two_files_is_refused, test_a_missing_template_is_refused,
          test_a_bad_layout_line_is_refused, test_a_layout_with_the_report_blank_needs_the_report_file, test_a_page_that_cannot_be_filled_is_refused, test_a_failed_write_exits_one, test_a_colour_pair_is_light_then_dark,
          test_a_refusal_says_what_is_wrong, test_a_title_with_a_tab_stays_one_field_of_the_order_file,
-         test_a_dropped_link_leaves_no_closing_tag)
+         test_a_dropped_link_leaves_no_closing_tag, test_a_staged_entry_with_no_folder_is_not_called_rejected,
+         test_a_row_field_of_the_wrong_shape_is_refused, test_a_section_of_the_wrong_shape_is_refused,
+         test_a_figure_of_the_wrong_shape_is_refused, test_a_layout_without_the_saving_code_or_the_sections_part_is_refused,
+         test_a_row_without_its_optional_fields_builds, test_a_figure_value_written_as_text_builds)
 
 if __name__ == "__main__":
     sys.exit(run_tests(TESTS))

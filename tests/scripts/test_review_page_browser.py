@@ -9,29 +9,32 @@ from __future__ import annotations
 
 import contextlib
 import json
-import re
 import sys
 from pathlib import Path
-from typing import Iterator
+from typing import Callable, Iterator
 
 from playwright.sync_api import Page, sync_playwright
 
-from _review_page_fixture import (CHOICES, HOSTILE_TITLE, RUN_ID, Site, build, check, data, row, run_tests, site,
+from _review_page_fixture import (BLANK, CHOICES, HOSTILE_TITLE, RUN_ID, Site, build, check, data, row, run_tests, site,
                                   write_data)
 
 
 @contextlib.contextmanager
-def browser_page(path: Path, **context: object) -> Iterator[Page]:
-    """The built file open in a new Chromium page; an error thrown by the page's script fails the test."""
+def browser_page(path: Path, prepare: Callable[[Page], None] | None = None, label: str = "",
+                 **context: object) -> Iterator[Page]:
+    """The built file open in a new Chromium page, `prepare` run on the page before it loads; an error thrown by
+    the page's script fails the test."""
     with sync_playwright() as p:
         browser = p.chromium.launch()
         try:
             tab = browser.new_context(**context).new_page()
             errors: list[str] = []
             tab.on("pageerror", lambda e: errors.append(str(e)))
+            if prepare:
+                prepare(tab)
             tab.goto(path.as_uri())
             yield tab
-            check("the page's script throws no error", not errors, errors)
+            check(f"{label}the page's script throws no error", not errors, errors)
         finally:
             browser.close()
 
@@ -254,7 +257,9 @@ STUB = """(() => {
         else if (mode !== 'load-hangs') load();
       },
       doc: id => ({set: async body => {
-        await window.__dbSet(c, id, body);
+        const sent = window.__dbSet(c, id, body);
+        (window.__sent ||= []).push(sent);
+        await sent;
         if (mode === 'write-slow') await new Promise(done => window.__finish = done);
         if (mode === 'write-rejects') throw {code: 'quota_exceeded'};
       }})
@@ -277,29 +282,34 @@ class Db:
 
 
 @contextlib.contextmanager
-def saving_page(path: Path, db: Db, mode: str = "ok", *, clock: bool = False) -> Iterator[Page]:
-    """The built file with the stubbed window.claude; `clock` hands the page's timers to the test."""
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        try:
-            tab = browser.new_page()
-            errors: list[str] = []
-            tab.on("pageerror", lambda e: errors.append(str(e)))
-            tab.expose_binding("__dbSet", db.put)
-            tab.expose_binding("__dbLoad", db.load)
-            tab.add_init_script(STUB.replace("MODE", repr(mode)))
-            if clock:
-                tab.clock.install()
-            tab.goto(path.as_uri())
-            yield tab
-            check(f"{mode}: the page's script throws no error", not errors, errors)
-        finally:
-            browser.close()
+def saving_page(path: Path, db: Db, mode: str = "ok") -> Iterator[Page]:
+    """The built file with the stubbed window.claude, the page's timers on a clock the test can move."""
+    def stub(tab: Page) -> None:
+        tab.expose_binding("__dbSet", db.put)
+        tab.expose_binding("__dbLoad", db.load)
+        tab.add_init_script(STUB.replace("MODE", repr(mode)))
+        tab.clock.install()
+
+    with browser_page(path, stub, f"{mode}: ") as tab:
+        yield tab
+
+
+# every write asked for has reached Python, and the page has reacted to it (a MessageChannel turn: the clock
+# fakes setTimeout, not this)
+LANDED = """async () => {
+  await Promise.allSettled(window.__sent || []);
+  await new Promise(done => { const c = new MessageChannel(); c.port1.onmessage = done; c.port2.postMessage(0) });
+}"""
+
+
+def landed(tab: Page) -> None:
+    tab.evaluate(LANDED)
 
 
 def settle(tab: Page) -> None:
-    """Long enough for the debounce to fire and the write to land."""
-    tab.wait_for_timeout(1200)
+    """Past the debounce on the page's clock, then until the write it started has landed."""
+    tab.clock.run_for(1000)
+    landed(tab)
 
 
 def choose(tab: Page, row_number: int, choice: str) -> None:
@@ -348,6 +358,7 @@ def test_loading_writes_nothing() -> None:
         db = Db()
         db.docs = {"beta-tool": {"choice": "Discuss", "note": "old", "updated": "x"}}
         with saving_page(built(s), db) as tab:
+            tab.locator("#tb button:not([disabled])").first.wait_for(timeout=3000)
             settle(tab)
             check("the saved mark is shown on its row", pressed(tab) == [("2", "Discuss")], pressed(tab))
             check("nothing is written by loading", db.writes == [], db.writes)
@@ -386,7 +397,7 @@ def test_one_write_per_row_is_under_way_at_a_time() -> None:
             settle(tab)
             check("the second waits for the first", len(db.writes) == 1, db.writes)
             tab.evaluate("window.__finish()")
-            tab.wait_for_timeout(300)
+            landed(tab)
             check("then the latest mark is written",
                   [b["choice"] for _, _, b in db.writes] == ["Card", "Discuss"], db.writes)
 
@@ -399,7 +410,7 @@ def test_an_overnight_page_saves_under_the_row_number() -> None:
         page = (s.templates / "review-page.html").read_text(encoding="utf-8")
         page = page.replace("%DATA%", json.dumps({"figs": [], "rows": rows})).replace("%REPORT%", "")
         filled = s.run / "overnight.html"
-        filled.write_text(re.sub(r"%(?:C:[a-z0-9-]+|[A-Z][A-Z0-9_]*)%", "", page), encoding="utf-8")
+        filled.write_text(BLANK.sub("", page), encoding="utf-8")
         db = Db()
         with saving_page(filled, db) as tab:
             tab.locator("#tb .seg button[data-o='B']").click(timeout=3000)
@@ -423,7 +434,7 @@ def test_documents_that_do_not_load_stop_every_write() -> None:
     for mode in ("use-hangs", "load-hangs", "load-errors", "load-late"):
         with site() as s:
             db = Db()
-            with saving_page(built(s), db, mode, clock=True) as tab:
+            with saving_page(built(s), db, mode) as tab:
                 if mode != "load-errors":
                     tab.clock.run_for(9000)
                     check(f"{mode}: still loading before 10 s", all(all_disabled(tab)), banner(tab))

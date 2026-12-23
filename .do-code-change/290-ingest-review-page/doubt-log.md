@@ -46,3 +46,7 @@ No existing check needed changing and no existing case uses a denied server, so 
 3. Case writer: should a build failure also go in the report's Fallbacks section? The requirement names only "Needs you". Recommendation: no; Fallbacks is for a step that used a substitute, and a failed build used none.
 4. Case writer: when marks cannot be read, should the first talk message still show row 1? Recommendation: leave it open, as now (say so and ask).
 5. Case writer: after a failed publish, should the closing message still offer the discussion? Recommendation: yes (the skill text does, saying the page is not published).
+
+## Fix round 1 (review round 1, 2026-12-23)
+
+No new cycle. The new branching (the data file's shapes, the two layout markers, the group name) is behavioural and pinned by failing tests written first, then a hand mutation pass (28 mutants). The skill text changes (resume declares `db`, exact title, notebook rules, the holds sentence) are wording the findings prescribe; no model run covers them yet (the paid run follows).

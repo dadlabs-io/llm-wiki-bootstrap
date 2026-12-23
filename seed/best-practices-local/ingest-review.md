@@ -5,7 +5,7 @@ tags: [best-practices, local, review-page]
 layout: review-page.html
 ---
 
-Build rule: copy the layout named above (`review-page.html`), fill its `%…%` blanks from this file and its `%C:<role>%` colours from `colours.md`.
+Build rule: `wiki-review-page.py` fills the layout named above (`review-page.html`): its `%…%` blanks from this file, its `%C:<role>%` colours from `colours.md`.
 
 # Ingest review page
 
