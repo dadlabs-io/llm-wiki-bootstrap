@@ -42,3 +42,8 @@ Mark answered all 8 items "Agree". His notes, verbatim:
 - template: "I th8ink we will be changing the template every timne we run it for a bit"
 - gaps: "yup faiul loud" → leave them.
 - eight, db: Agree, no note.
+
+## Review round 1, read-only guard — 2026-12-23
+
+`readonly-guard.py check --step review` exited 1 naming one file: `.do-code-change/290-ingest-review-page/morning-questions.html` [modified]. The change was the orchestrator's, not the reviewer's. While the review ran, I edited the page, copied it to the scratchpad and ran `git checkout --` on it. The checkout rewrote the file with CRLF line endings, so its bytes differ from the snapshot. `git status` and `git diff` show no change to it. Mark was asleep and had told me to use my judgement and move forward, so the report is saved and the run goes on. This is flagged for him on the morning summary.
+- Ledger labels: the reviewer's `[minor]` was mapped to `[suggestion]` in review-findings.md (33 bullets), a label rename only; review-report-round-1.md is unchanged.
