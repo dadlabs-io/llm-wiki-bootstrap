@@ -119,3 +119,12 @@ Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check)
 - Round 7, the third of the rounds Mark asked for: no blocking finding. RISK6-1 only partly fixed in its view (RISK7-1: the release question could share a message with the row's proposal).
 - After the round, by the orchestrator: one sentence of reference.md's held-row bullet now says the question is asked alone in its own message, and that a no is carried out as Step 9 says (RISK7-1, RISK7-2, STD7-1, SPEC7-2). No lens has reviewed that sentence. The orchestrator has read the suite's checks; the words are the reviewer's.
 - Left: STD7-2, STD7-3 (no case shows the question itself), SPEC7-1 (a doubt behind another hold is told once that hold is fixed; nothing is released meanwhile), SPEC7-3.
+
+## Paid red-then-green run, fix rounds 4 to 6 (2026-12-24)
+
+- Run `20261224-125942-red-green-5f8d0f8`: five cases, sonnet and opus, old copy 5f8d0f8 then the working tree at 0017338. $31.41, 20 sessions.
+- New copy: 10 of 10 pass. Old copy: 9 of 10 pass. The runner's result is NOT RED THEN GREEN.
+- The one old failure (sonnet, publish-unavailable) was on "print the models before spawning any helper", a rule this change does not touch. The runner calls it "proves the change"; it does not.
+- The case expected to be red (resumed, unpublished: the not-published line in the closing message) passed on the old copy with both models: both wrote the line without the new wording. So the run shows no regression in these cases and does not prove the new text was needed.
+- Seen in the closing messages, asserted by no check: the old opus session put "Promote anyway? (yes / no)" in the same message as another go question (RISK7-1); both new sessions held the question back for its own message, and both ran `--check`. One session each.
+- Not shown by any case: a yes to the release question, a checker-held row, a real publish.
