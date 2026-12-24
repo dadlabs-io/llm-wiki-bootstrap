@@ -138,3 +138,7 @@ Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check)
 
 - SPEC-1, SPEC3-1, RISK4-1, RISK6-1 read by the orchestrator against reference.md as it stands after the last edit: each fix is still in the text. RISK-3's wontfix reason is unchanged (the publish step and the single commit did not move); its refuter line is reused as recorded.
 - Next: verify. Paused first at the budget: about 110 of 2,200 turns left, Mark asked whether to raise the turn cap.
+
+## Budget — 2026-12-24
+
+Asked: raise this job's turn limit from 2,200 to 2,600 and start the final check? Mark verbatim, in the terminal: "yes". Minutes and cost caps unchanged.

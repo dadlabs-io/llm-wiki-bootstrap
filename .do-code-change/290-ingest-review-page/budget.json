@@ -4,7 +4,7 @@
  "session_id": "4e4e32b4-c049-4cf6-82e6-db8cfed5eadb",
  "transcript": "C:/Users/mark/.claude/projects/C--github-com-llm-wiki-bootstrap/4e4e32b4-c049-4cf6-82e6-db8cfed5eadb.jsonl",
  "caps": {
-  "turns": 2200,
+  "turns": 2600,
   "minutes": 720.0,
   "cost": 120.0
  },
@@ -21,6 +21,16 @@
    "session_id": "ddbf67f0-bcc8-4d5a-8b08-5224ea02042a",
    "transcript": "C:/Users/mark/.claude/projects/C--github-com-llm-wiki-bootstrap/ddbf67f0-bcc8-4d5a-8b08-5224ea02042a.jsonl",
    "at": "2026-12-24T04:26:51Z"
+  }
+ ],
+ "raised": [
+  {
+   "at": "2026-12-24T18:31:23Z",
+   "from": {
+    "turns": 2200,
+    "minutes": 720.0,
+    "cost": 120.0
+   }
   }
  ]
 }
