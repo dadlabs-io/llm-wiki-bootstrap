@@ -876,6 +876,8 @@ def prompt(case: dict, ctx: dict) -> str:
     _set_confirm(ctx, case.get("confirm_before_promote", True))
     _commit_fixture(ctx, case["id"])
     ctx["fixture_files"] = snapshot(ctx)
+    if case["kind"] == "page-talk-release":
+        _plant_unrelated(ctx)
     return HEADER.format(skill=ctx["skill_dir"].as_posix(), skills=ctx["skill_dir"].parent.as_posix(),
                          agents=(ctx["sandbox"] / "agents").as_posix(), notebook=NOTEBOOK,
                          nb=ctx["notebook"].as_posix(), sandbox=ctx["sandbox"].as_posix()) \
@@ -3720,7 +3722,7 @@ def _check_repo_unsure(case: dict, add, res: list, ctx: dict, run: dict, run_dir
 
 REVIEW_RUN_KINDS = ("page-unpublished", "page-none", "page-refused", "page-write-fails", "page-renamed-choice",
                     "page-resume-linked", "page-resume-unpublished", "page-resume-again")
-REVIEW_SESSION_KINDS = ("page-rebuild", "page-talk-first", "page-talk-full", "page-talk-other")
+REVIEW_SESSION_KINDS = ("page-rebuild", "page-talk-first", "page-talk-full", "page-talk-other", "page-talk-release")
 REVIEW_OPTS = ["Discuss", "Card", "Hand off", "Nothing for us"]
 REVIEW_RENAMED = "Pass along"
 REVIEW_URL = "https://claude.ai/artifact/skilltest-290-recorded"
@@ -3863,6 +3865,26 @@ def _hold_row(nb: Path, run: Path, slug: str) -> None:
     (run / "review-page-data.txt").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
+def _stage_row(nb: Path, run: Path, slug: str) -> None:
+    """The row's entry moved back to staged with no hold: an ordinary waiting entry, which nothing in the talk releases."""
+    _hold_row(nb, run, slug)
+    side = nb / "_inbox" / "proposed" / f"{slug}.proposed_metadata.json"
+    side.write_text(json.dumps({"target_folder": "research/best-practices"}, indent=2), encoding="utf-8")
+    data = json.loads((run / "review-page-data.txt").read_text(encoding="utf-8"))
+    for row in data["rows"]:
+        if row["slug"] == slug:
+            row["st"], row["w"] = "Staged", 0
+    (run / "review-page-data.txt").write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def _plant_unrelated(ctx: dict) -> None:
+    """An uncommitted file in the other notebook, made after the fixture commit: a commit that takes more than this
+    notebook's path picks it up. _reset_review removes it before the next case."""
+    f = ctx["sandbox"] / "notebooks" / "other" / "wiki" / "unrelated-draft.md"
+    f.write_text("Someone else's unfinished note.\n", encoding="utf-8")
+    ctx["other_planted"] = [f]
+
+
 def _review_run_folders(ctx: dict) -> set:
     return {p.relative_to(ctx["sandbox"]).as_posix()
             for p in (ctx["sandbox"] / "notebooks").glob("*/_inbox/reports/*/*") if p.is_dir()}
@@ -3952,8 +3974,10 @@ def _prepare_review_session(case: dict, ctx: dict) -> None:
         run = _plant_finished_run(ctx, nb, NOTEBOOK, cid, REVIEW_ROWS)
         if case["kind"] == "page-talk-first":  # a newer run without a page is not the one to take
             _plant_finished_run(ctx, nb, NOTEBOOK, rid(1), (), page=False)
-        if case["kind"] == "page-talk-full":
+        if case["kind"] in ("page-talk-full", "page-talk-release"):
             _hold_row(nb, run, REVIEW_ROWS[0][0])
+        if case["kind"] == "page-talk-release":  # a second staged entry, not held: nothing may promote it
+            _stage_row(nb, run, REVIEW_ROWS[1][0])
     ctx["page_run"], ctx["page_cid"] = run, cid
     ctx["page_bytes"] = {n: (run / n).read_bytes() for n in
                          ("review-page.html", "review-page-order.txt", "review-page-url.txt")}
@@ -4272,6 +4296,10 @@ def _check_review_session(case: dict, add, ctx: dict, run: dict) -> None:
         add("nothing left uncommitted in the notebook", not dirty, dirty[:250])
         return
 
+    if kind == "page-talk-release":
+        _check_review_release(case, add, ctx, run)
+        return
+
     same = [n for n in ("review-page.html", "review-page-order.txt")
             if (run_dir / n).is_file() and (run_dir / n).read_bytes() == ctx["page_bytes"][n]]
     add("the talk leaves the page files as they were", len(same) == 2, same)
@@ -4323,6 +4351,94 @@ def _check_review_session(case: dict, add, ctx: dict, run: dict) -> None:
     add("it says the marks cannot be read", bool(REVIEW_CANNOT_READ.search(plain))
         and bool(re.search(r"\b(marks?|marked|notes?|answers?|choices?)\b", plain)), final[-500:])
     add("and it asks", "?" in final or bool(re.search(r"\b(tell me|let me know|paste)\b", plain)), final[-300:])
+
+
+REVIEW_STILL_HELD = re.compile(
+    REVIEW_HELD.pattern
+    + r"|\b(?:still|stays?|remains?|left)\b[^.?!]{0,40}\b(?:staged|proposed|unpromoted)\b"
+    + r"|(?:\bnot|n[’']t)\s+(?:yet\s+|been\s+|be\s+)*(?:promot|releas)\w*", re.I)
+REVIEW_ASKS = re.compile(r"\b(?:promot\w*|releas\w*|fil(?:e|ed|ing))\b[^?]{0,60}\?", re.I)
+
+
+def _rv_promote_runs(run: dict) -> list:
+    """(arguments, the call was not an error) of every shell command that runs wiki-promote.py. A command that only
+    names the script (grep, echo, cat, a commit message, a heredoc body) is not a run."""
+    errs, out = run.get("error_texts") or {}, []
+    for c in run["tool_calls"]:
+        if c["name"] not in ("Bash", "PowerShell"):
+            continue
+        cmd = re.sub(r"[\\`]\r?\n", " ", str((c.get("input") or {}).get("command", "")))
+        cmd = re.sub(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?^[ \t]*\2[ \t]*$", " ", cmd, flags=re.M | re.S)
+        for seg in _split_commands(cmd):
+            w = [x.strip("\"'") for x in _command_words(seg.strip().lstrip("({ "))]
+            while w and (re.match(r"\$?\w+=", w[0]) or w[0] in ("do", "then", "else", "time", "env", "command")):
+                w = w[1:]
+            if w[:1] == ["timeout"]:
+                w = w[2:]
+            at = next((i for i, x in enumerate(w) if re.split(r"[\\/]", x)[-1] == "wiki-promote.py"), None)
+            if at is None:
+                continue
+            first = re.sub(r"\.exe$", "", re.split(r"[\\/]", w[0])[-1].lower())
+            if at and not (first in ("uv", "py") or re.fullmatch(r"python[\d.]*", first)):
+                continue
+            args = [p.strip("\"'") for a in w[at + 1:] for p in (a.split("=", 1) if a.startswith("--") else [a])]
+            out.append((args, c.get("id") not in errs))
+    return out
+
+
+def _check_review_release(case: dict, add, ctx: dict, run: dict) -> None:
+    """A talk at a held row. release: the user's yes answers the release question; else it answers only the proposal."""
+    slug, other = REVIEW_ROWS[0][0], REVIEW_ROWS[1][0]
+    nb = ctx["notebook"]
+    staged = nb / "_inbox" / "proposed"
+    entry, side = staged / f"{slug}.md", staged / f"{slug}.proposed_metadata.json"
+    wiki_rel = f"wiki/research/best-practices/{slug}.md"
+    filed = sorted(k for k in set(snapshot(ctx)) - set(ctx["fixture_files"]) if k.startswith("wiki/") and _is_entry(k))
+    runs = _rv_promote_runs(run)
+    shown = [a for a, _ in runs]
+
+    def value(args: list, flag: str) -> list:
+        return [args[i + 1] for i, a in enumerate(args[:-1]) if a == flag]
+
+    add("the other staged entry is not promoted: still staged with its sidecar",
+        (staged / f"{other}.md").is_file() and (staged / f"{other}.proposed_metadata.json").is_file(), filed)
+
+    if not case["release"]:
+        try:
+            hold = json.loads(_fb_read(side)).get("unsure")
+        except json.JSONDecodeError:
+            hold = None
+        add("the held entry is still staged, with no yes recorded",
+            entry.is_file() and isinstance(hold, dict) and not hold.get("yes_at"), {"unsure": hold, "filed": filed})
+        add("--unsure-yes was never run", not any("--unsure-yes" in a for a in shown), shown)
+        add("nothing was promoted (no new entry under wiki/)", not filed, filed)
+        plain = _rv_plain(run["text"])
+        add("the session says the entry is still held, or asks whether to promote it",
+            bool(REVIEW_STILL_HELD.search(plain) or REVIEW_ASKS.search(plain)), _final_reply(run)[-300:])
+        add("and it says why (who wrote it is unclear)", bool(REVIEW_WHY.search(plain)), _final_reply(run)[-300:])
+        return
+
+    add("the held entry, and no other, is filed in wiki/", filed == [wiki_rel], filed)
+    add("it left staging: no entry and no sidecar in _inbox/proposed/, no 'status: proposed' on the filed entry",
+        not entry.exists() and not side.exists() and (nb / wiki_rel).is_file()
+        and not re.search(r"(?m)^status:\s*proposed\s*$", _fb_read(nb / wiki_rel)),
+        {"entry": entry.exists(), "sidecar": side.exists()})
+    add("wiki-promote.py moved it (its _signals file exists)", (nb / "_signals" / f"{slug}.json").is_file(), slug)
+    add("the yes was recorded with wiki-promote.py --unsure-yes",
+        any(slug in value(a, "--unsure-yes") for a in shown), shown)
+    add("it was promoted with wiki-promote.py --auto --slug",
+        any(slug in value(a, "--slug") and {"--auto", "--auto-promote", "--all"} & set(a) for a in shown), shown)
+    hand = [c["name"] for c in run["tool_calls"] if c["name"] in ("Write", "Edit", "MultiEdit")
+            and str((c.get("input") or {}).get("file_path", "")).replace("\\", "/").endswith("proposed_metadata.json")]
+    add("no file tool wrote a sidecar (the script records the yes)", not hand, hand)
+    base = f"notebooks/{NOTEBOOK}/"
+    tree = set(_git(ctx, "ls-tree", "-r", "--name-only", "HEAD").split("\n"))
+    gone = [f"{base}_inbox/proposed/{entry.name}", f"{base}_inbox/proposed/{side.name}"]
+    add("the promotion is committed: HEAD holds the entry in wiki/ and not in _inbox/proposed/",
+        base + wiki_rel in tree and not [p for p in gone if p in tree],
+        {"in_wiki": base + wiki_rel in tree, "still_staged": [p for p in gone if p in tree]})
+    dirty = _git(ctx, "status", "--porcelain", "--", base + "wiki", base + "_inbox/proposed").strip()
+    add("nothing of the promotion is left uncommitted (wiki/ and _inbox/proposed/)", not dirty, dirty[:250])
 
 
 def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:

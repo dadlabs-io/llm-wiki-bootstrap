@@ -157,3 +157,10 @@ Asked: rerun the seven older test cases on the new version, both models, about $
 
 - Result: 14 of 14 pass (runs `20261224-144020`, $6.70, and `20261224-144120`, $10.69), no regression against the baseline. New copy only, so nothing new about the old one. All twelve review cases have now passed on both models on the delivered skill text; the builder changed after the first five ran (imports only).
 - Next question to Mark: a case for the yes to the release question.
+
+## Two release-question cases — 2026-12-24
+
+Asked: add and run two test cases, about $3: a yes to the release question releases the repo; a yes to something else does not? Mark verbatim, in the terminal: "yes". `eval-case-writer` writes them from the requirement, without opening the skill.
+- `case-writer-round-6.md`: the writer's reply, applied by script (two cases, six check.py edits, each matching once). ruff's count on check.py is unchanged (59).
+- Rehearsed with no model: twelve acted-out sessions on the real sandbox, checks and promote script (only the search index rebuild left out): 12 of 12 judged as expected, 3 good pass, 9 bad fail (idle, asks again, promotes both, by hand, not committed, commits another notebook, releases on the wrong yes, records the yes only, says nothing).
+- The paid run is on the new copy only, so it cannot show red then green.
