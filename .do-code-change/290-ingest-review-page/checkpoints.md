@@ -150,3 +150,10 @@ Asked: raise this job's turn limit from 2,200 to 2,600 and start the final check
 - Coverage, already shown by the real run 2026-12-23-01, read from its files: a held entry marked in `st` (1 row, "Held: unsure", `w` set), not-ingested items under "Waiting on you" (14) and "Possible duplicates" (3), 24 rows for 24 ingested, and no `<step>` pair for 7.5 or 8.5 in the run folder.
 - Rebuild on 2026-12-24 used `publish_files` with `slug` and `base_version`, not `publish_version`, which the text names.
 - Open, for Mark: the seven review cases not run since the fix rounds (about $17 on the new copy only, from their 12-23 costs), a case for a yes to the release question, the six unfrozen tests, and which untested rows are left as known gaps.
+
+## Rerun of the seven older review cases — 2026-12-24
+
+Asked: rerun the seven older test cases on the new version, both models, about $17? Mark verbatim, in the terminal: "rerun". Started in two batches (four and three cases), each in its own sandbox folder.
+
+- Result: 14 of 14 pass (runs `20261224-144020`, $6.70, and `20261224-144120`, $10.69), no regression against the baseline. New copy only, so nothing new about the old one. All twelve review cases have now passed on both models on the delivered skill text; the builder changed after the first five ran (imports only).
+- Next question to Mark: a case for the yes to the release question.
