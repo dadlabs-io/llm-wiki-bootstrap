@@ -166,3 +166,6 @@ It passes on cb67a41. The writer replaced the function (eval-case-writer-reply-r
   `test_review_page.py`): `VERDICT: 7 mutants, 7 killed, 0 survived, 0 not applied`.
 - Still no freeze entry for `test_a_project_root_key_does_not_change_the_title_suffix` (carried over from fix round 4,
   not retried).
+- Held entries (checkpoints.md, "Answer, held entries"): the talk-through bullet in reference.md now says a held row
+  is named with why, what releases each kind of hold, and that `discussion.md` records it as held; one sentence in
+  the usage page. No model has run it.

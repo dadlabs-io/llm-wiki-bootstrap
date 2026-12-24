@@ -143,7 +143,7 @@ The user asks to go through the ingest review. Start no cycle and make no run fo
 - Marks: `db_list` on the artifact recorded in `review-page-url.txt`, collection `answers`, one document per row under its slug. When they cannot be read (no tool, or the call fails), say so and ask for them; never treat the rows as unanswered.
 - A page never published: publish the built file first, as above.
 - A card, a handoff or any other action a choice asks for is done only on the user's go.
-- No mark and no "go" in this talk releases a promotion hold or counts as the `--unsure-yes` yes.
+- No mark and no "go" in this talk releases a promotion hold or counts as the `--unsure-yes` yes. When a held row comes up, say it is held and why, from the entry's sidecar (`unsure`: the repo doubt, `looks fake` included; `checker`: its findings). An unsure or fake-looking repo is released only by the user's yes after hearing the doubt, never by an earlier approval; a checker hold is released by correcting the entry (Step 2.6), not by a yes. `discussion.md` records a row still held as held, with why.
 - At the end, write `<run-folder>/discussion.md`: each row's title, answer, note and outcome. Stopped part way: the rows talked through, and the rest named. Then one follow-up commit of that notebook's path only.
 
 **Rebuild** (when the user asks, for example after editing the template): run Step 8.5's build command again.

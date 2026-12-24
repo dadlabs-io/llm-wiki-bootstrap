@@ -100,3 +100,9 @@ Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check)
 - So: a held row stays held whatever its mark or an early "that one's good" says; the session says it is held and why when it reaches the row; only a yes after that releases it. reference.md gets that sentence; the held-row check stays.
 - The case writer's other questions, settled from the skill text by the orchestrator, not by Mark: the fallback line for an unchecked `db` is required (reference.md says so); "may not save" passes, since the rule forbids only saying marks will not save.
 - The rest of his message is about the talk itself, not this change: it goes on card #297.
+
+## Fix round 5: second half (2026-12-24)
+
+- reference.md and the usage page carry the held-row wording (by the developer agent, which has not opened `tests/skills/`).
+- `check.py`: the case writer's 11 edits applied by script, unchanged, each matching once (`case-writer-round-5.md`). Its 33 accept/reject examples and two lines the skill writes itself: 35 of 35 as expected through the real checks. No model run.
+- The writer names what its simpler checks give up ("Not covered" in its reply).
