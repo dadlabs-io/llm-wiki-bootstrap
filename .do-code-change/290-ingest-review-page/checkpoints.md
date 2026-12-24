@@ -133,3 +133,8 @@ Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check)
 
 - Live page before: byte-identical to the committed file (sha256 1b9f004d...). Rebuilt with the branch's builder from the run's own data, exit 0, 24 rows, order unchanged; three lines differ (the publish fallback, the page's own link line, the status default "Waiting").
 - Updated in place on the recorded artifact, version 1798136909-ea22: same link, still private, `db` still declared, Mark's two marks still there after the update. This is the only real run of the Rebuild path; no test case covers it.
+
+## Stale verdicts re-read (2026-12-24)
+
+- SPEC-1, SPEC3-1, RISK4-1, RISK6-1 read by the orchestrator against reference.md as it stands after the last edit: each fix is still in the text. RISK-3's wontfix reason is unchanged (the publish step and the single commit did not move); its refuter line is reused as recorded.
+- Next: verify. Paused first at the budget: about 110 of 2,200 turns left, Mark asked whether to raise the turn cap.

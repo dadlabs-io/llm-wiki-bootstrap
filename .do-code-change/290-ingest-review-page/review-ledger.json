@@ -1214,8 +1214,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "addressed",
-      "verdict_round": 5,
-      "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd",
+      "verdict_round": 7,
+      "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -1233,6 +1233,11 @@
           "round": 5,
           "verdict": "addressed",
           "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c"
         }
       ]
     },
@@ -1359,8 +1364,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "wontfix",
-      "verdict_round": 1,
-      "fingerprint": "e2162542df4d80b03fade695404f7db0ba0740364b7a6fd1e912c0464d023fe0",
+      "verdict_round": 7,
+      "fingerprint": "a5a9edac8bc3b2aa3fac9d8907735890196b01a406cb638223d13f597c52e2e9",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": "VERDICT: risk-3 FALSE POSITIVE \u2014 gate 3 (Real impact) FAIL: the effect is recoverable and already accepted by the agreed plan: the hang is the named exception to \"never stops the commit\" (plan.md:95-96, 175-176), the unlisted dead run is a stated gap (plan.md:101-103), and the proposed fix would break \"One commit ends the run\" (plan.md:177) (no oracle)",
       "history": [
@@ -1373,6 +1378,11 @@
           "round": 1,
           "verdict": "wontfix",
           "fingerprint": "e2162542df4d80b03fade695404f7db0ba0740364b7a6fd1e912c0464d023fe0"
+        },
+        {
+          "round": 7,
+          "verdict": "wontfix",
+          "fingerprint": "a5a9edac8bc3b2aa3fac9d8907735890196b01a406cb638223d13f597c52e2e9"
         }
       ]
     },
@@ -2248,8 +2258,8 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 5,
-      "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd",
+      "verdict_round": 7,
+      "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -2267,6 +2277,11 @@
           "round": 5,
           "verdict": "addressed",
           "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c"
         }
       ]
     },
@@ -2807,8 +2822,8 @@
       "first_round": 4,
       "last_seen_round": 4,
       "verdict": "addressed",
-      "verdict_round": 4,
-      "fingerprint": "72ffabfd0bb94b8de8aa9f1403bf96c61d9e3210d95fedd921630ce1684d7ddc",
+      "verdict_round": 7,
+      "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -2821,6 +2836,11 @@
           "round": 4,
           "verdict": "addressed",
           "fingerprint": "72ffabfd0bb94b8de8aa9f1403bf96c61d9e3210d95fedd921630ce1684d7ddc"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c"
         }
       ]
     },
@@ -3431,8 +3451,8 @@
       "first_round": 6,
       "last_seen_round": 6,
       "verdict": "addressed",
-      "verdict_round": 6,
-      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "verdict_round": 7,
+      "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -3445,6 +3465,11 @@
           "round": 6,
           "verdict": "addressed",
           "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c"
         }
       ]
     },
