@@ -432,8 +432,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "addressed",
-      "verdict_round": 1,
-      "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624",
+      "verdict_round": 5,
+      "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -446,6 +446,11 @@
           "round": 1,
           "verdict": "addressed",
           "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
         }
       ]
     },
@@ -458,8 +463,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "addressed",
-      "verdict_round": 1,
-      "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624",
+      "verdict_round": 5,
+      "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -472,6 +477,11 @@
           "round": 1,
           "verdict": "addressed",
           "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
         }
       ]
     },
@@ -1082,8 +1092,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "addressed",
-      "verdict_round": 1,
-      "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9",
+      "verdict_round": 5,
+      "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -1096,6 +1106,11 @@
           "round": 1,
           "verdict": "addressed",
           "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
         }
       ]
     },
@@ -1160,8 +1175,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "addressed",
-      "verdict_round": 1,
-      "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624",
+      "verdict_round": 5,
+      "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -1174,6 +1189,11 @@
           "round": 1,
           "verdict": "addressed",
           "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
         }
       ]
     },
@@ -1186,8 +1206,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "addressed",
-      "verdict_round": 1,
-      "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624",
+      "verdict_round": 5,
+      "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -1200,6 +1220,11 @@
           "round": 1,
           "verdict": "addressed",
           "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
         }
       ]
     },
@@ -1654,8 +1679,8 @@
       "first_round": 2,
       "last_seen_round": 2,
       "verdict": "addressed",
-      "verdict_round": 2,
-      "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67",
+      "verdict_round": 5,
+      "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -1668,6 +1693,11 @@
           "round": 2,
           "verdict": "addressed",
           "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
         }
       ]
     },
@@ -2096,8 +2126,8 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 3,
-      "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3",
+      "verdict_round": 5,
+      "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -2110,6 +2140,11 @@
           "round": 3,
           "verdict": "addressed",
           "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
         }
       ]
     },
@@ -2278,7 +2313,7 @@
       "first_round": 4,
       "last_seen_round": 4,
       "verdict": "open",
-      "verdict_round": 4,
+      "verdict_round": 5,
       "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d",
       "fingerprint_kind": "text-only",
       "fp_verdict": null,
@@ -2295,6 +2330,16 @@
         },
         {
           "round": 4,
+          "verdict": "open",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        },
+        {
+          "round": 5,
           "verdict": "open",
           "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
         }
@@ -2543,8 +2588,8 @@
       "first_round": 4,
       "last_seen_round": 4,
       "verdict": "open",
-      "verdict_round": 4,
-      "fingerprint": "4d59c15e54e93b9fc1f84c5ffafcdbc71e09afa8850003bdecb1ef7caa571803",
+      "verdict_round": 5,
+      "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -2562,6 +2607,16 @@
           "round": 4,
           "verdict": "open",
           "fingerprint": "4d59c15e54e93b9fc1f84c5ffafcdbc71e09afa8850003bdecb1ef7caa571803"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698"
+        },
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698"
         }
       ]
     },
@@ -2651,8 +2706,8 @@
       "line": 4071,
       "first_round": 5,
       "last_seen_round": 5,
-      "verdict": "open",
-      "verdict_round": null,
+      "verdict": "addressed",
+      "verdict_round": 5,
       "fingerprint": "f93da40d15177d4e34de526c0d07d918256aab378cc12ba795aa9ea0d2ff830e",
       "fingerprint_kind": "text-only",
       "fp_verdict": null,
@@ -2660,6 +2715,11 @@
         {
           "round": 5,
           "verdict": "open",
+          "fingerprint": "f93da40d15177d4e34de526c0d07d918256aab378cc12ba795aa9ea0d2ff830e"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
           "fingerprint": "f93da40d15177d4e34de526c0d07d918256aab378cc12ba795aa9ea0d2ff830e"
         }
       ]
@@ -2672,8 +2732,8 @@
       "line": 4068,
       "first_round": 5,
       "last_seen_round": 5,
-      "verdict": "open",
-      "verdict_round": null,
+      "verdict": "addressed",
+      "verdict_round": 5,
       "fingerprint": "0715805396fe916256402db1584d2564f0c81b56da5fe714c9110088d07b6fd9",
       "fingerprint_kind": "text-only",
       "fp_verdict": null,
@@ -2681,6 +2741,11 @@
         {
           "round": 5,
           "verdict": "open",
+          "fingerprint": "0715805396fe916256402db1584d2564f0c81b56da5fe714c9110088d07b6fd9"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
           "fingerprint": "0715805396fe916256402db1584d2564f0c81b56da5fe714c9110088d07b6fd9"
         }
       ]
@@ -2693,8 +2758,8 @@
       "line": 3742,
       "first_round": 5,
       "last_seen_round": 5,
-      "verdict": "open",
-      "verdict_round": null,
+      "verdict": "addressed",
+      "verdict_round": 5,
       "fingerprint": "7cfb2e5667d51d7bb6e1e73859dd2eaf3b4efb0c7178bb9794580a9e5dd2177a",
       "fingerprint_kind": "text-only",
       "fp_verdict": null,
@@ -2702,6 +2767,11 @@
         {
           "round": 5,
           "verdict": "open",
+          "fingerprint": "7cfb2e5667d51d7bb6e1e73859dd2eaf3b4efb0c7178bb9794580a9e5dd2177a"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
           "fingerprint": "7cfb2e5667d51d7bb6e1e73859dd2eaf3b4efb0c7178bb9794580a9e5dd2177a"
         }
       ]
@@ -2714,8 +2784,8 @@
       "line": 4158,
       "first_round": 5,
       "last_seen_round": 5,
-      "verdict": "open",
-      "verdict_round": null,
+      "verdict": "addressed",
+      "verdict_round": 5,
       "fingerprint": "7f783723f5b6fdd886a4ea57defd03fea07edb49af00eabb23a3d92cb38de103",
       "fingerprint_kind": "text-only",
       "fp_verdict": null,
@@ -2723,6 +2793,11 @@
         {
           "round": 5,
           "verdict": "open",
+          "fingerprint": "7f783723f5b6fdd886a4ea57defd03fea07edb49af00eabb23a3d92cb38de103"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
           "fingerprint": "7f783723f5b6fdd886a4ea57defd03fea07edb49af00eabb23a3d92cb38de103"
         }
       ]
@@ -2735,8 +2810,8 @@
       "line": 4125,
       "first_round": 5,
       "last_seen_round": 5,
-      "verdict": "open",
-      "verdict_round": null,
+      "verdict": "addressed",
+      "verdict_round": 5,
       "fingerprint": "3765b447b3079ef23ac898facc317ecead4e79092cc9a65e964a364b7d7b96c7",
       "fingerprint_kind": "text-only",
       "fp_verdict": null,
@@ -2744,6 +2819,11 @@
         {
           "round": 5,
           "verdict": "open",
+          "fingerprint": "3765b447b3079ef23ac898facc317ecead4e79092cc9a65e964a364b7d7b96c7"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
           "fingerprint": "3765b447b3079ef23ac898facc317ecead4e79092cc9a65e964a364b7d7b96c7"
         }
       ]
@@ -2757,8 +2837,8 @@
       "first_round": 5,
       "last_seen_round": 5,
       "verdict": "open",
-      "verdict_round": null,
-      "fingerprint": "6a44c1eda04c1e96437205295b1ca09e8a80259fe4bfb8d9492a727d7d1feecc",
+      "verdict_round": 5,
+      "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -2766,6 +2846,11 @@
           "round": 5,
           "verdict": "open",
           "fingerprint": "6a44c1eda04c1e96437205295b1ca09e8a80259fe4bfb8d9492a727d7d1feecc"
+        },
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
         }
       ]
     },
@@ -2777,8 +2862,8 @@
       "line": 4212,
       "first_round": 5,
       "last_seen_round": 5,
-      "verdict": "open",
-      "verdict_round": null,
+      "verdict": "addressed",
+      "verdict_round": 5,
       "fingerprint": "d019ff8d49c850a69ca9dba40211128b109bcdcc28d0af32dbc1131a932e14d2",
       "fingerprint_kind": "text-only",
       "fp_verdict": null,
@@ -2786,6 +2871,11 @@
         {
           "round": 5,
           "verdict": "open",
+          "fingerprint": "d019ff8d49c850a69ca9dba40211128b109bcdcc28d0af32dbc1131a932e14d2"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
           "fingerprint": "d019ff8d49c850a69ca9dba40211128b109bcdcc28d0af32dbc1131a932e14d2"
         }
       ]
@@ -2798,8 +2888,8 @@
       "line": 4045,
       "first_round": 5,
       "last_seen_round": 5,
-      "verdict": "open",
-      "verdict_round": null,
+      "verdict": "addressed",
+      "verdict_round": 5,
       "fingerprint": "063bc7a4a57af18b379da0b07091f17aea910646b4fb0420795085a4df303c6f",
       "fingerprint_kind": "text-only",
       "fp_verdict": null,
@@ -2807,6 +2897,11 @@
         {
           "round": 5,
           "verdict": "open",
+          "fingerprint": "063bc7a4a57af18b379da0b07091f17aea910646b4fb0420795085a4df303c6f"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
           "fingerprint": "063bc7a4a57af18b379da0b07091f17aea910646b4fb0420795085a4df303c6f"
         }
       ]
@@ -2897,8 +2992,8 @@
       "line": 4278,
       "first_round": 5,
       "last_seen_round": 5,
-      "verdict": "open",
-      "verdict_round": null,
+      "verdict": "addressed",
+      "verdict_round": 5,
       "fingerprint": "75f738cd5ba52dd9b5dae4ff3a01329a40b027d36ae064db2cd5692a454d9af3",
       "fingerprint_kind": "text-only",
       "fp_verdict": null,
@@ -2906,6 +3001,11 @@
         {
           "round": 5,
           "verdict": "open",
+          "fingerprint": "75f738cd5ba52dd9b5dae4ff3a01329a40b027d36ae064db2cd5692a454d9af3"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
           "fingerprint": "75f738cd5ba52dd9b5dae4ff3a01329a40b027d36ae064db2cd5692a454d9af3"
         }
       ]
