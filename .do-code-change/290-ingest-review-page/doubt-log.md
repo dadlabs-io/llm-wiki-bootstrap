@@ -69,3 +69,8 @@ browser tests.
 
 No non-trivial decision beyond what tests pin: the title suffix's one branch (tests seen red, hand mutants), the badge
 word, and skill wording the findings and the plan prescribe (no model run covers it).
+
+## Fix round 5
+
+No non-trivial decision beyond what tests pin: the title name's one line (rule fixed in plan.md, tests seen red, hand
+mutants) and skill wording the findings and the plan prescribe (no model run covers it).

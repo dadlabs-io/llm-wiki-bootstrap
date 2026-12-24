@@ -76,3 +76,13 @@
 
 - test_a_held_row_with_no_status_shows_a_held_badge: holds.
 - test_only_a_held_row_is_coloured_as_waiting: over-claims (table only; the held row's status words and `w` flag were not told apart). Fixed: renamed to test_the_waiting_colour_follows_the_w_flag, checks the table and the details, and the status words disagree with the flag; old entry retired. The renamed test was not sent back to a reviewer.
+
+## Fix round 5 (one doubt-reviewer, haiku)
+
+- test_an_in_project_wiki_is_titled_by_its_project_folder: OK
+- test_a_linked_llm_wiki_is_titled_by_the_folder_holding_the_link: OK
+- test_an_in_project_wiki_is_titled_apart_from_a_registry_notebook_of_its_name: OK
+- test_a_relative_vault_root_still_names_the_project_folder: called over-claiming (nothing checks that `vault_root: "."`
+  shaped the result). Not renamed: the relative root is the test's input and the title is its assertion, and it is the
+  only test that fails under the hand mutant `nb.parent.name` (the path not made absolute), so the relative path does
+  reach the guarded line.

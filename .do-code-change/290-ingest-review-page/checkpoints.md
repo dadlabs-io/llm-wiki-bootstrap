@@ -94,3 +94,4 @@ Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check)
 - **Now, by a developer:** RISK5-1, RISK5-2, STD5-9 (the title's name in the builder), RISK5-3 (the scratch copy), SPEC5-1 (both longer lines go back to the plain one), STD5-10 (a test helper's name). plan.md amended for them.
 - **Held for Mark's answer on held entries, then by `eval-case-writer`:** STD5-1 to STD5-7 and SPEC5-2 (all in `check.py`). His answer decides whether the held-row check stays, and whether the skill text must say so.
 - **Left:** STD5-8 (the `llm-wiki` folder rule is also in `_wiki_config.py`): one condition, and that file is outside this change's scope.
+- Fix round 5, the developer's part is in; diff read by the orchestrator; all 83 files of `tests/scripts` pass (`passed 83; failed:` none). No model has run the new wording. The review round waits so that it also covers the `check.py` fixes.

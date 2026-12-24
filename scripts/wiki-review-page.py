@@ -203,9 +203,11 @@ def build(nb: Path, run: Path, templates: Path) -> tuple[str, list[dict]]:
         if name.startswith("C:"):
             raise Refused(f"colours.md has no value for the role {name[2:]}")
         raise Refused(f"no value for the blank %{name}% of {named}")
-    # every wiki kept inside its project is in a folder of one name, so its project's folder names it there
-    name = nb.resolve().parent.name if nb.name == DEFAULT_TOPIC_FALLBACK else nb.name
-    suffix = html.escape(f" — {name} {run.name}")
+    # Every wiki kept inside its project is in a folder of one name, so there the title names the project's folder and
+    # that name: the folder alone could be a registry notebook's. The path is made absolute before the last step is
+    # taken, not after, so that a link at llm-wiki is not followed.
+    title_name = f"{nb.parent.resolve().name} {nb.name}" if nb.name == DEFAULT_TOPIC_FALLBACK else nb.name
+    suffix = html.escape(f" — {title_name} {run.name}")
     layout = layout.replace("</title>", f"{suffix}</title>", 1)
     # "<" as \u003c: no text in the data can close the page's <script> element
     shown = {"figs": data["figs"], "rows": rows, "sections": data["sections"]}

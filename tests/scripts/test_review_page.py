@@ -12,7 +12,11 @@ import json
 import re
 import shutil
 import sys
+from pathlib import Path
 from typing import Callable
+
+if sys.platform == "win32":
+    import _winapi
 
 from _review_page_fixture import (BLANK, NOTEBOOK, RUN_ID, Site, build, check, data, entry, page, page_data, row, run_tests,
                                   site, snapshot, write_data)
@@ -342,8 +346,9 @@ def test_a_dropped_link_leaves_no_closing_tag() -> None:
         check("one link opens and one closes", counts == (1, 1), (counts, report[:300]))
 
 
-def in_project_title(s: Site, project: str) -> str:
-    """The <title> built in the site turned into a wiki kept inside `project` (<project>/llm-wiki, no registry)."""
+def build_in_project_wiki(s: Site, project: str) -> str:
+    """Turn a copy of the site's notebook into a wiki kept inside `project` (<project>/llm-wiki, no registry), build
+    it and return the page's <title>."""
     proj = s.proj.parent / project
     nb = proj / "llm-wiki"
     shutil.copytree(s.nb, nb)
@@ -358,14 +363,14 @@ def in_project_title(s: Site, project: str) -> str:
 
 def test_an_in_project_wiki_is_titled_by_its_project_folder() -> None:
     with site() as s:
-        titles = [in_project_title(s, "alpha-proj"), in_project_title(s, "beta-proj")]
+        titles = [build_in_project_wiki(s, "alpha-proj"), build_in_project_wiki(s, "beta-proj")]
         check("the same run id gives each project its own title ending",
-              titles == [f"Ingest review — alpha-proj {RUN_ID}", f"Ingest review — beta-proj {RUN_ID}"], titles)
+              titles == [f"Ingest review — alpha-proj llm-wiki {RUN_ID}", f"Ingest review — beta-proj llm-wiki {RUN_ID}"], titles)
 
 
 def test_a_relative_vault_root_still_names_the_project_folder() -> None:
     with site() as s:
-        in_project_title(s, "alpha-proj")
+        build_in_project_wiki(s, "alpha-proj")
         proj = s.proj.parent / "alpha-proj"
         config = {"vault_root": ".", "wiki_topic": "llm-wiki"}
         (proj / ".claude" / "wiki-config.json").write_text(json.dumps(config), encoding="utf-8")
@@ -373,7 +378,39 @@ def test_a_relative_vault_root_still_names_the_project_folder() -> None:
         done = build(there, "llm-wiki")
         check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
         titles = re.findall(r"<title>(.*)</title>", page(there))
-        check("the title ends with the project folder's name", titles == [f"Ingest review — alpha-proj {RUN_ID}"], titles)
+        check("the title names the project folder", titles == [f"Ingest review — alpha-proj llm-wiki {RUN_ID}"], titles)
+
+
+def test_an_in_project_wiki_is_titled_apart_from_a_registry_notebook_of_its_name() -> None:
+    with site() as s:
+        done = build(s)
+        check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
+        titles = [*re.findall(r"<title>(.*)</title>", page(s)), build_in_project_wiki(s, NOTEBOOK)]
+        check("only the in-project one says llm-wiki",
+              titles == [f"Ingest review — {NOTEBOOK} {RUN_ID}", f"Ingest review — {NOTEBOOK} llm-wiki {RUN_ID}"], titles)
+
+
+def link_folder(link: Path, target: Path) -> None:
+    """A junction on Windows, which needs no admin rights there; a symlink elsewhere."""
+    if sys.platform == "win32":
+        _winapi.CreateJunction(str(target), str(link))
+    else:
+        link.symlink_to(target, target_is_directory=True)
+
+
+def test_a_linked_llm_wiki_is_titled_by_the_folder_holding_the_link() -> None:
+    with site() as s:
+        build_in_project_wiki(s, "alpha-proj")
+        proj = s.proj.parent / "alpha-proj"
+        link = proj / "llm-wiki"
+        target = s.proj.parent / "stored" / "shared-wiki"
+        shutil.move(link, target)
+        link_folder(link, target)
+        there = Site(proj, link, link / s.run.relative_to(s.nb), s.templates)
+        done = build(there, "llm-wiki")
+        check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
+        titles = re.findall(r"<title>(.*)</title>", page(there))
+        check("the link is not followed", titles == [f"Ingest review — alpha-proj llm-wiki {RUN_ID}"], titles)
 
 
 def test_a_project_root_key_does_not_change_the_title_suffix() -> None:
@@ -388,6 +425,8 @@ def test_a_project_root_key_does_not_change_the_title_suffix() -> None:
 
 
 TESTS = (test_an_in_project_wiki_is_titled_by_its_project_folder, test_a_relative_vault_root_still_names_the_project_folder,
+         test_an_in_project_wiki_is_titled_apart_from_a_registry_notebook_of_its_name,
+         test_a_linked_llm_wiki_is_titled_by_the_folder_holding_the_link,
          test_a_project_root_key_does_not_change_the_title_suffix,
          test_three_rows_build_a_page, test_a_rejected_entry_still_builds, test_a_bad_data_file_is_refused,
          test_a_bad_slug_is_refused, test_a_slug_matching_two_files_is_refused, test_a_missing_template_is_refused,

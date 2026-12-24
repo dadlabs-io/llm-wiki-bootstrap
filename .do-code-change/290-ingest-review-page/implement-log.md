@@ -149,3 +149,20 @@ It passes on cb67a41. The writer replaced the function (eval-case-writer-reply-r
 - `test_a_relative_vault_root_still_names_the_project_folder` is not named in plan.md. Its red was staged: `resolve()` had been written first, was removed, the test seen to fail (empty name in the title), then `resolve()` restored.
 - Hand mutation pass on `scripts/wiki-review-page.py`'s changed line (scratch runner `mutate_fix4.py`, `test_review_page.py`): `VERDICT: 6 mutants, 6 killed, 0 survived, 0 not applied`.
 - Open: `test_a_project_root_key_does_not_change_the_title_suffix` has no entry in `test-freeze.json`. It replaces `test_a_registry_notebook_is_titled_by_its_own_folder` (name review), whose entry is retired; the `--green-reason` freeze of the new name was refused by the auto mode classifier and was not retried.
+
+## Fix round 5 (2026-12-24)
+
+- RISK5-1, RISK5-2, STD5-9: a wiki in an `llm-wiki` folder is titled `<project folder> llm-wiki`, the project folder
+  taken as `nb.parent.resolve().name` (a link at `llm-wiki` is not followed; tested with a junction); variable
+  `title_name`. `_wiki_config.py` not touched.
+- STD5-10: test helper `in_project_title` is `build_in_project_wiki`.
+- RISK5-3: the scratch copy goes in `<notebook>-<cycle_id>/`; a failed copy counts as not published, in "Not published"
+  and in the rebuild bullet.
+- SPEC5-1: SKILL.md Step 8.5 names both lines; reference.md says so under "`db` not declared" too.
+- wiki-cycle usage page, user guide, CHANGELOG: searched, nothing made untrue, not edited.
+- Four tests seen red, then frozen (step fix-5). A first name for the two-titles test held `and`, refused by
+  check-freeze's own naming rule and renamed. No command was refused by the auto mode check.
+- Hand mutation pass on `scripts/wiki-review-page.py`'s changed line (scratch runner `mutate_fix5.py`,
+  `test_review_page.py`): `VERDICT: 7 mutants, 7 killed, 0 survived, 0 not applied`.
+- Still no freeze entry for `test_a_project_root_key_does_not_change_the_title_suffix` (carried over from fix round 4,
+  not retried).

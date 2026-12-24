@@ -1078,21 +1078,6 @@
   },
   {
     "file": "tests/scripts/test_review_page.py",
-    "test_name": "test_an_in_project_wiki_is_titled_by_its_project_folder",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "2e86bea2a0f268de3b64dd9e5344a5107c9c7ee6fa455b76743e986a314faadb",
-    "frozen_at_step": "fix-4",
-    "frozen_at": "2026-12-24",
-    "red": {
-      "command": "uv run python tests/scripts/test_review_page.py test_an_in_project_wiki_is_titled_by_its_project_folder",
-      "exit": 1,
-      "tail": "FAIL test_an_in_project_wiki_is_titled_by_its_project_folder: the same run id gives each project its own title ending  [['Ingest review \u2014 llm-wiki 2026-12-22-01', 'Ingest review \u2014 llm-wiki 2026-12-22-01']]\n0/1 passed",
-      "date": "2026-12-24"
-    }
-  },
-  {
-    "file": "tests/scripts/test_review_page.py",
     "test_name": "test_a_registry_notebook_is_titled_by_its_own_folder",
     "hash_of": "test",
     "hash_scope": "test+module",
@@ -1125,16 +1110,79 @@
   },
   {
     "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_an_in_project_wiki_is_titled_by_its_project_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "78590ec3d1d197a0d594a50eda4772272cb7dc0cf469e5e49564a33617bc92c8",
+    "frozen_at_step": "fix-5",
+    "frozen_at": "2026-12-24",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_an_in_project_wiki_is_titled_by_its_project_folder",
+      "exit": 1,
+      "tail": "FAIL test_an_in_project_wiki_is_titled_by_its_project_folder: the same run id gives each project its own title ending  [['Ingest review \u2014 alpha-proj 2026-12-22-01', 'Ingest review \u2014 beta-proj 2026-12-22-01']]\n0/1 passed",
+      "date": "2026-12-24"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 5, plan.md amended: an in-project wiki's title name is the project folder, a space and llm-wiki (RISK5-1); helper renamed (STD5-10)",
+        "date": "2026-12-24",
+        "step": "fix-5",
+        "hash": "78590ec3d1d197a0d594a50eda4772272cb7dc0cf469e5e49564a33617bc92c8"
+      }
+    ],
+    "unfrozen_reason": "fix round 5, plan.md amended: an in-project wiki's title name is the project folder, a space and llm-wiki (RISK5-1); helper renamed (STD5-10)"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
     "test_name": "test_a_relative_vault_root_still_names_the_project_folder",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "a642334c034cc9e073337bd82d93c6da749d49eb5f0eddc6da6f362af146d493",
-    "frozen_at_step": "fix-4",
+    "hash": "2065afe32b1491f638a1779f80ade6526e43733455f51b987225d0347d2d6fc3",
+    "frozen_at_step": "fix-5",
     "frozen_at": "2026-12-24",
     "red": {
       "command": "uv run python tests/scripts/test_review_page.py test_a_relative_vault_root_still_names_the_project_folder",
       "exit": 1,
-      "tail": "PASS test_a_relative_vault_root_still_names_the_project_folder: exit 0\nFAIL test_a_relative_vault_root_still_names_the_project_folder: the title ends with the project folder's name  [['Ingest review \u2014  2026-12-22-01']]\n1/2 passed",
+      "tail": "PASS test_a_relative_vault_root_still_names_the_project_folder: exit 0\nFAIL test_a_relative_vault_root_still_names_the_project_folder: the title names the project folder  [['Ingest review \u2014 alpha-proj 2026-12-22-01']]\n1/2 passed",
+      "date": "2026-12-24"
+    },
+    "unfreezes": [
+      {
+        "reason": "fix round 5, plan.md amended: the expected title ends llm-wiki (RISK5-1); helper renamed (STD5-10)",
+        "date": "2026-12-24",
+        "step": "fix-5",
+        "hash": "2065afe32b1491f638a1779f80ade6526e43733455f51b987225d0347d2d6fc3"
+      }
+    ],
+    "unfrozen_reason": "fix round 5, plan.md amended: the expected title ends llm-wiki (RISK5-1); helper renamed (STD5-10)"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_linked_llm_wiki_is_titled_by_the_folder_holding_the_link",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "09f14f7b0bb07b7f004c2071414121bdccc0725b65dca0a2acb22258ea9b417e",
+    "frozen_at_step": "fix-5",
+    "frozen_at": "2026-12-24",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_linked_llm_wiki_is_titled_by_the_folder_holding_the_link",
+      "exit": 1,
+      "tail": "PASS test_a_linked_llm_wiki_is_titled_by_the_folder_holding_the_link: exit 0\nFAIL test_a_linked_llm_wiki_is_titled_by_the_folder_holding_the_link: the link is not followed  [['Ingest review \u2014 stored 2026-12-22-01']]\n1/2 passed",
+      "date": "2026-12-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_an_in_project_wiki_is_titled_apart_from_a_registry_notebook_of_its_name",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6c6120251bb71b3adf67f3fbe21247c13e01e5659b0b5024d34ddd0fd7d1cabe",
+    "frozen_at_step": "fix-5",
+    "frozen_at": "2026-12-24",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_an_in_project_wiki_is_titled_apart_from_a_registry_notebook_of_its_name",
+      "exit": 1,
+      "tail": "PASS test_an_in_project_wiki_is_titled_apart_from_a_registry_notebook_of_its_name: exit 0\nFAIL test_an_in_project_wiki_is_titled_apart_from_a_registry_notebook_of_its_name: only the in-project one says llm-wiki  [['Ingest review \u2014 nb 2026-12-22-01', 'Ingest review \u2014 nb 2026-12-22-01']]\n1/2 passed",
       "date": "2026-12-24"
     }
   }
