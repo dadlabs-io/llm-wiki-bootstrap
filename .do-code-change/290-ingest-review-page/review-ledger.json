@@ -482,6 +482,66 @@
         "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
         "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
       }
+    },
+    {
+      "round": 7,
+      "at": "2026-12-24T17:57:19Z",
+      "diff_sha256": "bb42a54c6be3e5dadd27e570159bd0c4f45ae74df5cd21d9b4df578bdeae93a5",
+      "findings_sha256": "794db17e275413e5f18f373805e38ddc84d3170e96f943eb85ab6dee1743168c",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-61",
+        "standards-62",
+        "standards-63",
+        "spec-23",
+        "spec-24",
+        "spec-25",
+        "risk-28",
+        "risk-29"
+      ],
+      "new": [
+        "standards-61",
+        "standards-62",
+        "standards-63",
+        "spec-23",
+        "spec-24",
+        "spec-25",
+        "risk-28",
+        "risk-29"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "fca8e28db29dbf3c075107eff66f049dfd17f97b4471933267762ad3cb3d3c45",
+        "INSTALL-INVENTORY.md": "6c5ca8604ff96558f8140078d871aa8bfe1753b1c9025fbc1bd7bae62bd22566",
+        "pyproject.toml": "32f96baf150c1ca6c0094640074bf4a29e03495b8247b8c305e3fcf816afda62",
+        "scripts/_install_tooling.py": "d2b280396402a6ff709a2c39fcad236ec9d1c067c23ba861782b7ec5ee5feef9",
+        "scripts/wiki-review-page.py": "75b04285516083b58e7a336c48198bef10e3cfba424d9819ec17f96fb3787e26",
+        "seed/best-practices-local/ingest-review.md": "32b9cc6c69895bc57528191c5663bd4a66784e4074d312f4303dd5391351f7c1",
+        "seed/best-practices-local/overnight-review.md": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00",
+        "seed/best-practices-local/review-page.html": "7a7a2a9df9fb53d603ab3e1565617ded5aa8162ec7e356776299ad2d803a3dba",
+        "seed/best-practices-local/shipped-versions.json": "e822b393e0e51e22edf8fd9e58038e473aaba1f7b5e304d753c5d6031fc6db0d",
+        "skills/wiki-cycle/SKILL.md": "36ab89ac1fcee26f407fc2196cfd966f4e8fc26622c8ca081958d2e4a25c437d",
+        "skills/wiki-cycle/reference.md": "e3dcf80cdbf1dd804aab9176705db63db4f3b615ec58a80590ca792cad80988a",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "2cfd35ace2e8f89125832209886809ed0ed5bfe666e26dc79fe404fe58d6a1be",
+        "tests/scripts/_review_page_fixture.py": "89f6f1ad1a6e323c85d51ece804d3a4b8b49a6ab8cc588ae22de452f0b1326f9",
+        "tests/scripts/test_install_manifest.py": "7db6762a0758fb27fbdf36863b264783d3905ed5e64ed52d179ebf2c8a5b0fee",
+        "tests/scripts/test_review_page.py": "ff5d0b3d56167e5c6ed0b785cc6f0761f13a2b6e9bb09bfd2fb4ea7e24f86738",
+        "tests/scripts/test_review_page_browser.py": "63c87847bc3dc155726412bedccb119f1be6aefb70317db3ef09e0601e017d76",
+        "tests/scripts/test_seeded_gold_files.py": "4d0b6cd6c3b770b136d7078dd258e5b9be8613ce8d170016b148484842d54eba",
+        "tests/scripts/test_skill_runner.py": "a89c2b22217ff793a5ce44dc6b7a9814b3be4cd9810d28ee1fc39acd8b02371c",
+        "tests/scripts/test_tooling_env.py": "17d2455ca424d01f1dc1c6b55b8f62939a32959bd8b12310c4f0ef28d441eca8",
+        "tests/skills/PENDING.md": "ae99824ef22f3282688a5e4366fa9305c85e07e69bfc42ab91284d787bb3258a",
+        "tests/skills/run_skill_test.py": "e1bcb57caf6c6f4aed7dfbf97cde87135e73bb5d1b09a06e0ff7950a4ab2fe1c",
+        "tests/skills/wiki-cycle/baseline-opus.json": "b42fa61d8890237b51e1c8e21a5d6a00e2248b809be6d9ac2764823b60f48e42",
+        "tests/skills/wiki-cycle/baseline-sonnet.json": "ba34faafd3736c7fea44d7e9284a4f6097092ab456d6ce6bf1e3f9862e064141",
+        "tests/skills/wiki-cycle/cases.json": "c777d27465937d32f556b8ceee7156ee88ffe8fd882cc0c8042cf3fce95b5146",
+        "tests/skills/wiki-cycle/check.py": "f2aa81e173f1aeead249045cc6598014a884fbd4bcaaa310fd32e1662cbf6ce2",
+        "tests/skills/wiki-cycle/fixtures/review-page/scratchpad.md": "28d2d1a085945984635270b0692956b1ab20113c3890323922fab2c57da45efd",
+        "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
+        "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
+      }
     }
   ],
   "items": {
@@ -3400,6 +3460,174 @@
         {
           "round": 6,
           "verdict": "addressed",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "standards-61": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD7-1 `skills/wiki-cycle/reference.md:146`: a fake-looking repo gets the unsure repo's question, while the rest of the skill opens it differently (G26, S2/G5; a judgement call). The bullet says a \"doubted or fake-looking repo is released only by a yes to `<the doubt>. Promote anyway? (yes / no)`, then as `SKILL.md` Step 9 says\". `SKILL.md:205` raises a fake one as `This repo looks fake: <the evidence>. Let's discuss.` and `skills/wiki-promote/SKILL.md:123` also says to discuss first. \"then as\" follows the yes, so it does not clearly bring in the discussion or the \"no\" path. Fix: point to Step 9 for the asking as well as the release (discuss a fake-looking repo first; a no moves it to `_inbox/rejected/`).",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "standards-62": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD7-3 `skills/wiki-cycle/reference.md:146`: the lens found no assertion that would fail without this round's new wording (T1, T5; a judgement call). The talk case asserts that the held entry stays held after the talk agrees to its row (`tests/skills/wiki-cycle/check.py:4279-4303`) and that the reply says why, both of which the old wording also required. `_hold_row` (`check.py:3850`) plants only an `unsure` hold, not a checker hold or a looks-fake one. Fix, through the case writer: assert that the held row's `Promote anyway? (yes / no)` question appears and that `--check --slug` ran in the talk.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "standards-63": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD7-2 `skills/wiki-cycle/reference.md:146`: \"other holds only by fixing what the check names\" leads, for a checker hold, to a printed command with no `--topic` (G26; a judgement call). `scripts/wiki-promote.py:396` prints `wiki-cycle-scope.py checker-corrected --entry ...`. The old bullet pointed to Step 2.6, whose command has `--topic <notebook>`. In a talk about another notebook it should fail loudly (\"not staged\"), so the risk is small. Fix: add \"with `--topic <notebook>`\", or name Step 2.6 for a checker hold.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "spec-23": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC7-1 `skills/wiki-cycle/reference.md:146`: a repo doubt behind another hold is not told when the talk reaches the row. Intent: \"the session says it is held and why when it reaches the row\" (`checkpoints.md:100`). Code: on a problem, `--check` prints only that and moves on (`wiki-promote.py:748-751`), so `NOTE unsure:` is not printed. This covers a missing `target_folder` and an uncorrected checker `fix`, which can each carry a doubt. Affected: Mark does not hear the doubt, a looks-fake one included, unless the other hold is fixed and checked again. The entry stays held, so nothing is released by mistake. Fix: with an error, also read the sidecar's `unsure.reason` and say it.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "spec-24": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC7-2 `skills/wiki-cycle/reference.md:146`: the release text does not clearly cover a \"no\", and words a fake-looking repo's question differently from Step 9. Intent: the holds \"work exactly as today\" (`requirements.md:54`). Code: \"released only by a yes to ..., then as `SKILL.md` Step 9 says\". Step 9 (`SKILL.md:205`) discusses a fake one first and says \"a no moves it to `_inbox/rejected/`\". Affected: after a \"no\", a session may leave a fake repo staged, and the discussion may be skipped. Fix: \"A doubted or fake-looking repo is asked, and a yes or no carried out, as `SKILL.md` Step 9 says; only a yes there releases it.\"",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "spec-25": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC7-3 `skills/wiki-cycle/reference.md:146`: the first and third sentences can read as contradicting each other. Intent: separate a \"go\" from the releasing yes (SPEC6-3). Code: \"No mark, \"go\" or other yes here releases a promotion hold.\" and later \"released only by a yes to ...\". Affected: the session reading it; the specific question probably wins. Fix: \"No mark, \"go\" or other yes here, except the one below, releases a hold.\"",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "risk-28": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK7-1 `skills/wiki-cycle/reference.md:146`: nothing says `Promote anyway?` must be asked in its own message, so one bare \"yes\" could answer both it and the row's incorporate proposal. The talk sends one row per message with \"what to incorporate\" (`reference.md:142`). The session puts the proposal and the question in that message, the user answers \"yes\" to the proposal, and the session runs `--unsure-yes`. Only the instruction text ties that flag to the user's yes (`wiki-promote.py:411`). Against it: the message would show the doubt and the question, and \"No mark, \"go\" or other yes\" discourages the reading. Step 9's \"one at a time\" is not clearly imported by \"then as\". Fix: add \"asked alone, in its own message\".",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "risk-29": {
+      "axis": "risk",
+      "severity": "nit",
+      "text": "[nit] RISK7-2 `skills/wiki-cycle/reference.md:146`: for a fake-looking repo the bullet's release question differs from the one in the section it points to. `SKILL.md:205` has `This repo looks fake: <the evidence>. Let's discuss.` The bullet's \"only\" reads as governing and is the stricter text, so no release on a weaker yes follows. Fix: \"(a fake-looking one too, after Step 9's discussion)\".",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
           "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
         }
       ]

@@ -113,3 +113,9 @@ Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check)
 - Fix: one bullet of reference.md, rewritten to use `wiki-promote.py --check` for what is held and why, and a question of its own for the release. It covers RISK6-1, RISK6-2, SPEC6-1 to SPEC6-3 and STD6-3.
 - Left: STD6-1 (the marks-lost check misses the singular "mark"; the cases are about several marks), STD6-4, STD6-5 (small repeats in tests).
 - Next is review round 7, the third and last of the 2-3 rounds Mark asked for, on that bullet only.
+
+## Review round 7 and after (2026-12-24)
+
+- Round 7, the third of the rounds Mark asked for: no blocking finding. RISK6-1 only partly fixed in its view (RISK7-1: the release question could share a message with the row's proposal).
+- After the round, by the orchestrator: one sentence of reference.md's held-row bullet now says the question is asked alone in its own message, and that a no is carried out as Step 9 says (RISK7-1, RISK7-2, STD7-1, SPEC7-2). No lens has reviewed that sentence. The orchestrator has read the suite's checks; the words are the reviewer's.
+- Left: STD7-2, STD7-3 (no case shows the question itself), SPEC7-1 (a doubt behind another hold is told once that hold is fixed; nothing is released meanwhile), SPEC7-3.
