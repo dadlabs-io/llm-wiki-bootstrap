@@ -169,3 +169,13 @@ It passes on cb67a41. The writer replaced the function (eval-case-writer-reply-r
 - Held entries (checkpoints.md, "Answer, held entries"): the talk-through bullet in reference.md now says a held row
   is named with why, what releases each kind of hold, and that `discussion.md` records it as held; one sentence in
   the usage page. No model has run it.
+
+## Fix round 6 (2026-12-24)
+
+- RISK6-1, RISK6-2, SPEC6-1 to SPEC6-3, STD6-3: the held-row bullet in reference.md "The talk" rewritten. It no longer
+  describes the sidecar: the session runs `wiki-promote.py --check --slug`, and a doubted repo needs a yes to its own
+  question. No longer than the bullet it replaces. Usage page sentence still true, not edited.
+- `--check` tried on a throwaway notebook in the scratchpad (nothing written in any case): unsure and looks fake print
+  `NOTE unsure:` with exit 0 and "0 would be held back"; a checker hold, a broken and a missing sidecar print an error,
+  exit 1. With a checker hold and a doubt together only the checker's error prints, hence "then check again".
+- No model has run the new wording. No command was refused.

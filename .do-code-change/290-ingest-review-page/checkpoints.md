@@ -106,3 +106,10 @@ Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check)
 - reference.md and the usage page carry the held-row wording (by the developer agent, which has not opened `tests/skills/`).
 - `check.py`: the case writer's 11 edits applied by script, unchanged, each matching once (`case-writer-round-5.md`). Its 33 accept/reject examples and two lines the skill writes itself: 35 of 35 as expected through the real checks. No model run.
 - The writer names what its simpler checks give up ("Not covered" in its reply).
+
+## Fix round 6: scope (2026-12-24)
+
+- Round 6: one open important finding (RISK6-1): in the talk, a yes to a row's proposal could be taken as the yes that releases a doubted repo. Round 5's findings are confirmed fixed.
+- Fix: one bullet of reference.md, rewritten to use `wiki-promote.py --check` for what is held and why, and a question of its own for the release. It covers RISK6-1, RISK6-2, SPEC6-1 to SPEC6-3 and STD6-3.
+- Left: STD6-1 (the marks-lost check misses the singular "mark"; the cases are about several marks), STD6-4, STD6-5 (small repeats in tests).
+- Next is review round 7, the third and last of the 2-3 rounds Mark asked for, on that bullet only.
