@@ -4,6 +4,7 @@ The builder (scripts/wiki-review-page.py) runs on it as a subprocess, the way th
 from __future__ import annotations
 
 import contextlib
+import io
 import json
 import os
 import re
@@ -124,7 +125,8 @@ def snapshot(folder: Path) -> dict[str, bytes]:
 def run_tests(tests: tuple[Callable[[], None], ...]) -> int:
     """Run the tests named on the command line (all with none); a crash is a failed check named after its test."""
     for stream in (sys.stdout, sys.stderr):
-        stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     wanted = set(sys.argv[1:])
     for fn in tests:
         if wanted and fn.__name__ not in wanted:
@@ -132,7 +134,7 @@ def run_tests(tests: tuple[Callable[[], None], ...]) -> int:
         first = len(results)
         try:
             fn()
-        except Exception as e:  # noqa: BLE001  (a crash is a failed check, not the end of the file)
+        except Exception as e:  # a crash is a failed check, not the end of the file
             check(f"raised {type(e).__name__}: {e}", False)
         results[first:] = [(ok, f"{fn.__name__}: {name}") for ok, name in results[first:]]
     failed = [n for ok, n in results if not ok]

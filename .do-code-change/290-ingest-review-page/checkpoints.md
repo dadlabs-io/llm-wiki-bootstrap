@@ -142,3 +142,11 @@ Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check)
 ## Budget — 2026-12-24
 
 Asked: raise this job's turn limit from 2,200 to 2,600 and start the final check? Mark verbatim, in the terminal: "yes". Minutes and cost caps unchanged.
+
+## Verify round 1 and its fixes (2026-12-24)
+
+- Verdict FAIL on two layers: coverage and bar unmoved (`verification-result.md`).
+- Bar unmoved: the six suppressions removed by the orchestrator, none approved. The builder's `sys.path.insert` was not needed (a script's own folder is already first on the path); the test helper checks the stream's type; the unused BLE001 comment is gone. floor-guard exit 0, ruff clean, the five related test files exit 0, check-freeze exit 0. The full 83 files are to be rerun at the next verify.
+- Coverage, already shown by the real run 2026-12-23-01, read from its files: a held entry marked in `st` (1 row, "Held: unsure", `w` set), not-ingested items under "Waiting on you" (14) and "Possible duplicates" (3), 24 rows for 24 ingested, and no `<step>` pair for 7.5 or 8.5 in the run folder.
+- Rebuild on 2026-12-24 used `publish_files` with `slug` and `base_version`, not `publish_version`, which the text names.
+- Open, for Mark: the seven review cases not run since the fix rounds (about $17 on the new copy only, from their 12-23 costs), a case for a yes to the release question, the six unfrozen tests, and which untested rows are left as known gaps.

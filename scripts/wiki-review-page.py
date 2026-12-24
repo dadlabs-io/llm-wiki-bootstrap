@@ -19,11 +19,10 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 from markdown_it.rules_core import StateCore
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _atomic_io import atomic_write_text  # noqa: E402
-from _cycle_common import entries, staged  # noqa: E402
-from _entry_checks import split_frontmatter  # noqa: E402
-from _wiki_config import DEFAULT_TOPIC_FALLBACK, topic_root  # noqa: E402
+from _atomic_io import atomic_write_text
+from _cycle_common import entries, staged
+from _entry_checks import split_frontmatter
+from _wiki_config import DEFAULT_TOPIC_FALLBACK, topic_root
 
 PLACEHOLDER = re.compile(r"%(C:[a-z0-9-]+|[A-Z][A-Z0-9_]*)%")
 COLOUR_ROW = re.compile(r"^\|\s*`([a-z0-9-]+)`\s*\|\s*`([^`]+)`\s*(?:\|\s*`([^`]+)`\s*)?\|")
