@@ -1185,5 +1185,83 @@
       "tail": "PASS test_an_in_project_wiki_is_titled_apart_from_a_registry_notebook_of_its_name: exit 0\nFAIL test_an_in_project_wiki_is_titled_apart_from_a_registry_notebook_of_its_name: only the in-project one says llm-wiki  [['Ingest review \u2014 nb 2026-12-22-01', 'Ingest review \u2014 nb 2026-12-22-01']]\n1/2 passed",
       "date": "2026-12-24"
     }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_project_root_key_does_not_change_the_title_suffix",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e41c54d37d6934608ee738d8f45ab598b89342325b3a42a9a374ed3160fe2b89",
+    "frozen_at_step": "verify-1",
+    "frozen_at": "2026-12-24",
+    "green_reason": {
+      "reason": "guard on behaviour that must not change (registry suffix), so it passes on the code as it stands; bite proven 2026-12-24 in a scratch copy: a builder that names the notebook by its project_root fails it",
+      "date": "2026-12-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_colour_pair_is_light_then_dark",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "75f8f9c8045eba032401ef0e085a67a4fbf245fae150d844f536ff38e5528b67",
+    "frozen_at_step": "verify-1",
+    "frozen_at": "2026-12-24",
+    "green_reason": {
+      "reason": "added after the first mutation pass, when the code it covers already worked; bite proven 2026-12-24 in scratch copies: dark before light, and a pair with one value accepted, each fail it",
+      "date": "2026-12-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_dropped_link_leaves_no_closing_tag",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "08b9b5184d61cb619dae29bb3aa9c1051858068e47971b0bad4be4cc1aa745d4",
+    "frozen_at_step": "verify-1",
+    "frozen_at": "2026-12-24",
+    "green_reason": {
+      "reason": "added after the first mutation pass, when the code it covers already worked; bite proven 2026-12-24 in a scratch copy: keeping a dropped link's closing tag fails it",
+      "date": "2026-12-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_refusal_says_what_is_wrong",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "500255390c5e72f2b19f4985649636b5ce51d1aa8ff017718f2b94e8364396e6",
+    "frozen_at_step": "verify-1",
+    "frozen_at": "2026-12-24",
+    "green_reason": {
+      "reason": "added after the first mutation pass, when the code it covers already worked; bite proven 2026-12-24 in scratch copies: a vague message for an empty slug, and for a missing colour role, each fail it",
+      "date": "2026-12-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_title_with_a_tab_stays_one_field_of_the_order_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "272b88f1f9a4db9fbaced1d267e88c63cb624b7dc01960ef274048521e0056ec",
+    "frozen_at_step": "verify-1",
+    "frozen_at": "2026-12-24",
+    "green_reason": {
+      "reason": "added after the first mutation pass, when the code it covers already worked; bite proven 2026-12-24 in a scratch copy: writing the title with its tab fails it",
+      "date": "2026-12-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_note_typed_alone_is_saved",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7320f68eed8dec95243352f39f7a5a03d51d21d0d5cf516515a8cc975edd681d",
+    "frozen_at_step": "verify-1",
+    "frozen_at": "2026-12-24",
+    "green_reason": {
+      "reason": "added after the first mutation pass, when the code it covers already worked; bite proven 2026-12-24 in a scratch copy: a page that saves a note only once a choice is made fails it",
+      "date": "2026-12-24"
+    }
   }
 ]

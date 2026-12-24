@@ -168,3 +168,10 @@ Asked: add and run two test cases, about $3: a yes to the release question relea
 - Seen in the same run: opus, on case B, asked the release question in the same message as its answer on the proposal, not alone; no check looks for that.
 - The check fixed by the writer (`case-writer-round-7.md`, two edits applied unchanged): 27 of 27 examples as expected; over 536 saved sessions, 17 show more runs than before and none fewer; ruff count unchanged. The opus case A session re-scored on its saved record: both command checks now pass, and its other checks had passed, so the run stands at 4 of 4, one of them re-scored and not rerun.
 - Next question to Mark: lock the six unfrozen tests.
+
+## Six tests locked — 2026-12-24
+
+Asked: lock the six unfrozen tests in this job's lock file? Mark verbatim, in the terminal: "yes p0lease do and contoinue testing".
+- Before locking, each test's bite was proven again on today's code in scratch copies (eight broken versions, the repo not written): all six tests pass unbroken, and all eight breaks are caught by the test meant to catch them.
+- All six frozen with `--green-reason`, step `verify-1`, none refused this time; check-freeze exit 0.
+- A later message in the terminal (going to bed, a questions page, a wrap-up) was taken back by Mark ("errr sorry", "thats wring"), so nothing in it counts as an approval.
