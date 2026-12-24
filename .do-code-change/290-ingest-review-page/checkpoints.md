@@ -128,3 +128,8 @@ Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check)
 - The case expected to be red (resumed, unpublished: the not-published line in the closing message) passed on the old copy with both models: both wrote the line without the new wording. So the run shows no regression in these cases and does not prove the new text was needed.
 - Seen in the closing messages, asserted by no check: the old opus session put "Promote anyway? (yes / no)" in the same message as another go question (RISK7-1); both new sessions held the question back for its own message, and both ran `--check`. One session each.
 - Not shown by any case: a yes to the release question, a checker-held row, a real publish.
+
+## Overnight page rebuilt (2026-12-24)
+
+- Live page before: byte-identical to the committed file (sha256 1b9f004d...). Rebuilt with the branch's builder from the run's own data, exit 0, 24 rows, order unchanged; three lines differ (the publish fallback, the page's own link line, the status default "Waiting").
+- Updated in place on the recorded artifact, version 1798136909-ea22: same link, still private, `db` still declared, Mark's two marks still there after the update. This is the only real run of the Rebuild path; no test case covers it.
