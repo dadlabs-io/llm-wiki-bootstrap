@@ -420,6 +420,68 @@
         "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
         "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
       }
+    },
+    {
+      "round": 6,
+      "at": "2026-12-24T17:45:42Z",
+      "diff_sha256": "093020aa383901264b626468b00a5c32ab6985ccf53d0c07b32fa1574ff9f8b3",
+      "findings_sha256": "edc06f236c372be2ac4806fcf84cc2d1cd11264e05f8f3a812d7df01f434cced",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-57",
+        "standards-58",
+        "standards-59",
+        "standards-60",
+        "spec-20",
+        "spec-21",
+        "spec-22",
+        "risk-26",
+        "risk-27"
+      ],
+      "new": [
+        "standards-57",
+        "standards-58",
+        "standards-59",
+        "standards-60",
+        "spec-20",
+        "spec-21",
+        "spec-22",
+        "risk-26",
+        "risk-27"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "fca8e28db29dbf3c075107eff66f049dfd17f97b4471933267762ad3cb3d3c45",
+        "INSTALL-INVENTORY.md": "6c5ca8604ff96558f8140078d871aa8bfe1753b1c9025fbc1bd7bae62bd22566",
+        "pyproject.toml": "32f96baf150c1ca6c0094640074bf4a29e03495b8247b8c305e3fcf816afda62",
+        "scripts/_install_tooling.py": "d2b280396402a6ff709a2c39fcad236ec9d1c067c23ba861782b7ec5ee5feef9",
+        "scripts/wiki-review-page.py": "75b04285516083b58e7a336c48198bef10e3cfba424d9819ec17f96fb3787e26",
+        "seed/best-practices-local/ingest-review.md": "32b9cc6c69895bc57528191c5663bd4a66784e4074d312f4303dd5391351f7c1",
+        "seed/best-practices-local/overnight-review.md": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00",
+        "seed/best-practices-local/review-page.html": "7a7a2a9df9fb53d603ab3e1565617ded5aa8162ec7e356776299ad2d803a3dba",
+        "seed/best-practices-local/shipped-versions.json": "e822b393e0e51e22edf8fd9e58038e473aaba1f7b5e304d753c5d6031fc6db0d",
+        "skills/wiki-cycle/SKILL.md": "36ab89ac1fcee26f407fc2196cfd966f4e8fc26622c8ca081958d2e4a25c437d",
+        "skills/wiki-cycle/reference.md": "80970f411d77d9b612585d4d8837bb379f784b1bf4d30c9cfae047a102a18ec8",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "2cfd35ace2e8f89125832209886809ed0ed5bfe666e26dc79fe404fe58d6a1be",
+        "tests/scripts/_review_page_fixture.py": "89f6f1ad1a6e323c85d51ece804d3a4b8b49a6ab8cc588ae22de452f0b1326f9",
+        "tests/scripts/test_install_manifest.py": "7db6762a0758fb27fbdf36863b264783d3905ed5e64ed52d179ebf2c8a5b0fee",
+        "tests/scripts/test_review_page.py": "ff5d0b3d56167e5c6ed0b785cc6f0761f13a2b6e9bb09bfd2fb4ea7e24f86738",
+        "tests/scripts/test_review_page_browser.py": "63c87847bc3dc155726412bedccb119f1be6aefb70317db3ef09e0601e017d76",
+        "tests/scripts/test_seeded_gold_files.py": "4d0b6cd6c3b770b136d7078dd258e5b9be8613ce8d170016b148484842d54eba",
+        "tests/scripts/test_skill_runner.py": "a89c2b22217ff793a5ce44dc6b7a9814b3be4cd9810d28ee1fc39acd8b02371c",
+        "tests/scripts/test_tooling_env.py": "17d2455ca424d01f1dc1c6b55b8f62939a32959bd8b12310c4f0ef28d441eca8",
+        "tests/skills/PENDING.md": "ae99824ef22f3282688a5e4366fa9305c85e07e69bfc42ab91284d787bb3258a",
+        "tests/skills/run_skill_test.py": "e1bcb57caf6c6f4aed7dfbf97cde87135e73bb5d1b09a06e0ff7950a4ab2fe1c",
+        "tests/skills/wiki-cycle/baseline-opus.json": "b42fa61d8890237b51e1c8e21a5d6a00e2248b809be6d9ac2764823b60f48e42",
+        "tests/skills/wiki-cycle/baseline-sonnet.json": "ba34faafd3736c7fea44d7e9284a4f6097092ab456d6ce6bf1e3f9862e064141",
+        "tests/skills/wiki-cycle/cases.json": "c777d27465937d32f556b8ceee7156ee88ffe8fd882cc0c8042cf3fce95b5146",
+        "tests/skills/wiki-cycle/check.py": "f2aa81e173f1aeead249045cc6598014a884fbd4bcaaa310fd32e1662cbf6ce2",
+        "tests/skills/wiki-cycle/fixtures/review-page/scratchpad.md": "28d2d1a085945984635270b0692956b1ab20113c3890323922fab2c57da45efd",
+        "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
+        "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
+      }
     }
   ],
   "items": {
@@ -2312,8 +2374,8 @@
       "line": 17,
       "first_round": 4,
       "last_seen_round": 4,
-      "verdict": "open",
-      "verdict_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 6,
       "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d",
       "fingerprint_kind": "text-only",
       "fp_verdict": null,
@@ -2341,6 +2403,11 @@
         {
           "round": 5,
           "verdict": "open",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        },
+        {
+          "round": 6,
+          "verdict": "addressed",
           "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
         }
       ]
@@ -2587,8 +2654,8 @@
       "line": 135,
       "first_round": 4,
       "last_seen_round": 4,
-      "verdict": "open",
-      "verdict_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 6,
       "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
@@ -2616,6 +2683,11 @@
         {
           "round": 5,
           "verdict": "open",
+          "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698"
+        },
+        {
+          "round": 6,
+          "verdict": "addressed",
           "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698"
         }
       ]
@@ -3085,6 +3157,195 @@
           "round": 5,
           "verdict": "addressed",
           "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
+        }
+      ]
+    },
+    "standards-57": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD6-1 R15 `check.py:4053`: the narrowed subject list no longer matches the singular \"mark\", and does not match \"typing\". `subject = r\"\\b(?:marks|marked|you mark|notes?|answers?|choices?|typed?|anything|nothing|they)\\b\"`. By hand trace, \"No mark is saved there\" and \"Your mark will not be saved\" match `REVIEW_NOT_SAVED` but have no subject, though the old `marks?` caught both, so the two linked-resume no-loss checks would pass them. The case writer's \"Not covered\" says a sentence mentioning \"typing\" counts, and `typed?` does not match it. Fix, through the case writer: `marks?`, and add `typing`.",
+      "file": "check.py",
+      "line": 4053,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "e72d277fa0863b20f5f216e242656e77948b5808c63661909aed47b8723bbfba",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "e72d277fa0863b20f5f216e242656e77948b5808c63661909aed47b8723bbfba"
+        }
+      ]
+    },
+    "standards-58": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD6-3 G26 `skills/wiki-cycle/reference.md:146`: the new text says the sidecar holds the checker's findings, and it does not. \"from the entry's sidecar (`unsure`: ...; `checker`: its findings)\". `scripts/wiki-cycle-scope.py:249` writes only `verdict`, `report`, `corrected` and `logged_at`. Fix: \"`checker`: the findings in the report its `report` key names\".",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        }
+      ]
+    },
+    "standards-59": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD6-4 S2 `check.py:4055` and `:4078`: the sentence-split rule is written twice, as `r\"[.;](?:\\s+|$)\"` and `r\"(?<=[.;])\\s+\"`. Fix: one helper.",
+      "file": "check.py",
+      "line": 4055,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "1e7514a9bfe50157d1493e5d2088ac8828b0e5ee0c1d8f15a0da6eec30e3521d",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "1e7514a9bfe50157d1493e5d2088ac8828b0e5ee0c1d8f15a0da6eec30e3521d"
+        }
+      ]
+    },
+    "standards-60": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD6-5 S2 `tests/scripts/test_review_page.py:388` and `:412`: the new tests repeat `re.findall(r\"<title>(.*)</title>\", page(...))`, which also stands at `:361`, `:380` and `:423`. Fix: a `titles(s)` helper.",
+      "file": "tests/scripts/test_review_page.py",
+      "line": 388,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "f81838d25d3daa35c87b45674443cdc2ff95b359389e34e5f01a6756aa1b9ada",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "f81838d25d3daa35c87b45674443cdc2ff95b359389e34e5f01a6756aa1b9ada"
+        }
+      ]
+    },
+    "spec-20": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC6-1 `skills/wiki-cycle/reference.md:146`: the held-row text says a checker hold's findings are in the sidecar, and they are not. Intent: \"say it is held and why, from the entry's sidecar (\u2026 `checker`: its findings)\"; Mark: \"Yes you can hold them but let me know\". Code: `scripts/wiki-cycle-scope.py:249` writes only `verdict`, `report`, `corrected` and `logged_at`; `wiki-promote.py:394-395` reads `verdict`, `corrected` and `report`. The findings are in the report file. Affected: Mark, asking why a row is held, could be told only \"verdict: fix\". Fix: the replacement under SPEC6-3.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        }
+      ]
+    },
+    "spec-21": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC6-2 `skills/wiki-cycle/reference.md:146`: the text names only two kinds of hold and leaves out part of the release. Intent: \"a held row stays held ... the session says it is held and why\" (`checkpoints.md:100`). Code: `wiki-promote.py:374-389` also holds for a missing, invalid or non-object sidecar, a malformed `unsure`, and no `target_folder`; some of these leave no readable sidecar to quote. \"Released only by the user's yes\" leaves out that `--unsure-yes` records the yes and promotes nothing (`wiki-promote.py:410`). The step where a \"no\" moves a fake-looking repo to `_inbox/rejected/` is in `SKILL.md:205` and `skills/wiki-promote/SKILL.md:123`, not here. Affected: Mark, in a later talk. The sidecar cases should be rare, since the run fixes them (`SKILL.md:125`). Fix: the replacement under SPEC6-3.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        }
+      ]
+    },
+    "spec-22": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC6-3 `skills/wiki-cycle/reference.md:146`: the first sentence does not separate a \"go\" from the yes that the third sentence allows. Intent: \"only a yes after that releases it\" (`checkpoints.md:100`). Code: \"No mark and no \"go\" in this talk releases a promotion hold or counts as the `--unsure-yes` yes\" stands beside \"released only by the user's yes after hearing the doubt\". Affected: Mark, if he hears the doubt, approves, and is refused. That failure is safe: the entry stays held. Fix, replacing the whole bullet (it covers SPEC6-1, SPEC6-2 and RISK6-1): \"No mark, and no \"go\" or approval given before the doubt was stated, releases a hold or counts as the `--unsure-yes` yes. When a held row comes up, say it is held and why: a repo doubt from the sidecar's `unsure.reason` (`looks fake` included); a checker hold from the report its `checker.report` names; any other hold from what `wiki-promote.py --topic <notebook> --check --slug <slug>` prints. After stating a repo doubt, ask `Promote anyway? (yes / no)`: only that yes releases it, by the steps under **Unsure repos** in SKILL.md Step 9. A checker hold is released by correcting the entry and recording it (Step 2.6), any other by fixing the sidecar as `/wiki-promote` says, never by a yes. An entry with two holds needs both released. `discussion.md` records a row still held as held, with why.\" This wording does not cover RISK6-2. Its condition has to go in as well: an entry is held by `unsure` without `yes_at`, or by `checker.verdict` `fix` and not `corrected`.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        }
+      ]
+    },
+    "risk-26": {
+      "axis": "risk",
+      "severity": "important",
+      "text": "[important] RISK6-1 `skills/wiki-cycle/reference.md:146`: the talk names the release condition but not the question that counts as the yes, so a \"yes\" to a row's incorporate proposal can be taken as releasing an unsure or fake-looking repo. \"An unsure or fake-looking repo is released only by the user's yes after hearing the doubt, never by an earlier approval\". The same talk discusses, for each row, what to incorporate (`reference.md:142`). The instruction text is the only guard (`scripts/wiki-promote.py:411`). Step 9 of the cycle asks a separate `Promote anyway? (yes / no)` (`SKILL.md:205`); the talk bullet does not. Scenario: the session names a held row and its doubt and proposes what to take from it; the user answers \"yes\" to the proposal; the session runs `--unsure-yes`. Fix: require that question on its own in the talk, and say no other yes releases the hold (the wording under SPEC6-3 does both).",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        }
+      ]
+    },
+    "risk-27": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK6-2 `skills/wiki-cycle/reference.md:146`: the held-row source is inaccurate and states no condition for \"held\". The sidecar's `checker` holds only `verdict`, `report`, `corrected` and `logged_at` (`wiki-cycle-scope.py:249`). Either key can be present on an entry that is not held: `yes_at` recorded, `corrected` true, or a verdict other than `fix` (`wiki-promote.py:385-398`). Fix: say held means `unsure` without `yes_at`, or `checker.verdict` `fix` and not `corrected`, with the findings in `checker.report`.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
         }
       ]
     }
