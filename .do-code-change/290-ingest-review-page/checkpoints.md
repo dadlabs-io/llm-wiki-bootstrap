@@ -87,3 +87,10 @@ Run on this branch's skill text, unattended (`--no-confirm-discovery`), on Mark'
 - Budget at this point: 458 of 720 minutes, 1,862 of 2,200 turns, $85.59 of $120, but that cost leaves out every call on claude-opus-5-6 and claude-sonnet-5-6 (844 calls: no price on file), so the real cost is higher.
 - Ledger before round 5: round 4's findings marked addressed, except four left open. `standards-40` (STD4-1) and `spec-16` (SPEC4-4) are fixed, but the ledger's `fixed` check watches the wrong file for each (the README that states the rule; `plan.md`, which its diff leaves out), so they stay open for round 5 to confirm: the evidence is `40afb54` (`cases.json`, `check.py`, `case-writer-round-4.md`) and `5f8d0f8` (`plan.md`). `spec-15` (SPEC4-3) is left by choice. `risk-22` (RISK4-2) had its label fixed, its stricter `w` values not.
 - Budget at this point: 458 of 720 minutes, 1,862 of 2,200 turns, $85.59 of $120, but that cost leaves out every call on claude-opus-5-6 and claude-sonnet-5-6 (844 calls: no price on file), so the real cost is higher.
+
+## Fix round 5: scope (2026-12-24)
+
+Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check); round 4's named findings are confirmed fixed, STD4-4 partly, and the stale older ones still hold.
+- **Now, by a developer:** RISK5-1, RISK5-2, STD5-9 (the title's name in the builder), RISK5-3 (the scratch copy), SPEC5-1 (both longer lines go back to the plain one), STD5-10 (a test helper's name). plan.md amended for them.
+- **Held for Mark's answer on held entries, then by `eval-case-writer`:** STD5-1 to STD5-7 and SPEC5-2 (all in `check.py`). His answer decides whether the held-row check stays, and whether the skill text must say so.
+- **Left:** STD5-8 (the `llm-wiki` folder rule is also in `_wiki_config.py`): one condition, and that file is outside this change's scope.

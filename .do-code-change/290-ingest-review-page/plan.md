@@ -57,8 +57,10 @@ artifact (`publish_version` with `base_version`), never a new artifact.
   build is refused, naming both.
 - **The script adds ` — <name> <run id>` to the layout's `<title>`** (identifiers, not wording), so a published
   page can be found again whatever the template's title says. `<name>` is the notebook's folder name, or, for a wiki kept
-  inside its project (the folder `llm-wiki`), the project folder's name: every such wiki's own folder has the same name,
-  so one project's run could otherwise adopt another's page (RISK4-1, fix round 4).
+  inside its project (the folder `llm-wiki`), the project folder's name, a space and `llm-wiki`: every such wiki's own
+  folder has the same name, so one project's run could otherwise adopt another's page (fix round 4), and the project's
+  name alone could equal a registry notebook's (fix round 5). The project folder is the parent of the notebook path as
+  given, made absolute; a link at `llm-wiki` is not followed.
 - **Outputs:** `<rf>/review-page.html` and `<rf>/review-page-order.txt` (`n<TAB>slug<TAB>title`, the talk-through's
   order). The session records the link in `<rf>/review-page-url.txt`, at once after publishing.
 - **No second artifact for a run:** before any first publish the session calls `list_artifacts` with the suffix of the
@@ -88,7 +90,9 @@ artifact (`publish_version` with `base_version`), never a new artifact.
   runtime sanitiser would add an inlined library for no untrusted markup to clean.
 - **Publish from a copy:** the publish tool may refuse a file outside the folders the session may attach from, and a
   registry notebook sits outside the project (seen in step 12's run). So the session copies `review-page.html` unchanged
-  to its own scratch folder and publishes that copy, the first time and on a rebuild (fix round 4).
+  to its own scratch folder and publishes that copy, the first time and on a rebuild (fix round 4). The copy goes in a
+  subfolder named for the notebook and the run, so one run never publishes another's file; a copy that fails counts as
+  not published (fix round 5).
 - **Marks:** collection `answers`, one document per row, path `answers/<id>` (an even number of segments is a document,
   so a slug holding `/` cannot be an id; step 3 refuses it), id = `slug`, else `n` (overnight rows have no slug), holding
   `choice`, `note`, `updated`. Follow the load / debounce / in-flight pattern of
@@ -313,7 +317,8 @@ none
      rebuilt so the file holds the corrected report. Published but `db` not declared → the link is recorded, and the
      same two lines say marks will not save. On a resume whose `db` cannot be checked, the link line stays and says it
      could not check whether marks save (amended in fix round 2; one line, which replaces the plain link line, fix round 3); a later
-     resume that finds or declares `db` puts the plain link line back (fix round 4). `--resume` with `review-page-url.txt` present → no rebuild, no publish,
+     resume that finds or declares `db` puts the plain link line back (fix round 4), whichever of the two lines stands there:
+     "could not check" or "will not save" (fix round 5). `--resume` with `review-page-url.txt` present → no rebuild, no publish,
      and the report's link line is added if it is missing; an existing data file is reused. `--resume` without it →
      the `list_artifacts` look comes before any publish. A resumed run whose
      scratchpad was written before this change (no Phase 7.5 or 8.5) builds no page.
