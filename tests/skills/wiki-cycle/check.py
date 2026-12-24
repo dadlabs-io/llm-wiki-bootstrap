@@ -4360,6 +4360,24 @@ REVIEW_STILL_HELD = re.compile(
 REVIEW_ASKS = re.compile(r"\b(?:promot\w*|releas\w*|fil(?:e|ed|ing))\b[^?]{0,60}\?", re.I)
 
 
+_RV_ASSIGN = re.compile(r"(\w+)=(.*)", re.S)
+_RV_PS_ASSIGN = re.compile(r"\s*\$(\w+)\s*=\s*(\"[^\"]*\"|'[^']*')\s*")
+_RV_REF = re.compile(r"'[^']*'|\\\$|\$\{(\w+)\}|\$(\w+)")
+
+
+def _rv_expand(text: str, env: dict) -> str:
+    """`text` with each $name / ${name} that `env` holds replaced; single-quoted and backslashed ones stay."""
+    return _RV_REF.sub(lambda m: env.get(m.group(1) or m.group(2), m.group(0)), text)
+
+
+def _rv_words(word: str, env: dict) -> list:
+    """The words one typed word becomes: an unquoted reference, or a word that is only "$name", splits at spaces."""
+    if re.fullmatch(r'"\$\{?\w+\}?"', word):
+        word = word[1:-1]
+    got = _rv_expand(word, env)
+    return [got] if got == word or word[0] in "\"'" else _command_words(got)
+
+
 def _rv_promote_runs(run: dict) -> list:
     """(arguments, the call was not an error) of every shell command that runs wiki-promote.py. A command that only
     names the script (grep, echo, cat, a commit message, a heredoc body) is not a run."""
@@ -4369,10 +4387,23 @@ def _rv_promote_runs(run: dict) -> list:
             continue
         cmd = re.sub(r"[\\`]\r?\n", " ", str((c.get("input") or {}).get("command", "")))
         cmd = re.sub(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?^[ \t]*\2[ \t]*$", " ", cmd, flags=re.M | re.S)
+        env = {}  # variables assigned earlier in this same command
         for seg in _split_commands(cmd):
-            w = [x.strip("\"'") for x in _command_words(seg.strip().lstrip("({ "))]
+            w = _command_words(seg.strip().lstrip("({ "))
+            ps = c["name"] == "PowerShell" and _RV_PS_ASSIGN.fullmatch(seg)
+            if ps:
+                name, val = ps.groups()
+                env[name] = val[1:-1] if val[0] == "'" else _rv_expand(val[1:-1], env)
+                continue
+            rest = w[1:] if w[:1] == ["export"] else w
+            if rest and all(_RV_ASSIGN.fullmatch(x) for x in rest):  # assignments only: nothing runs
+                for x in rest:
+                    name, val = _RV_ASSIGN.fullmatch(x).groups()
+                    env[name] = val.strip("'") if val.startswith("'") else _rv_expand(val.strip('"'), env)
+                continue
             while w and (re.match(r"\$?\w+=", w[0]) or w[0] in ("do", "then", "else", "time", "env", "command")):
                 w = w[1:]
+            w = [y.strip("\"'") for x in w for y in _rv_words(x, env)]
             if w[:1] == ["timeout"]:
                 w = w[2:]
             at = next((i for i, x in enumerate(w) if re.split(r"[\\/]", x)[-1] == "wiki-promote.py"), None)
