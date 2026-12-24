@@ -175,3 +175,8 @@ Asked: lock the six unfrozen tests in this job's lock file? Mark verbatim, in th
 - Before locking, each test's bite was proven again on today's code in scratch copies (eight broken versions, the repo not written): all six tests pass unbroken, and all eight breaks are caught by the test meant to catch them.
 - All six frozen with `--green-reason`, step `verify-1`, none refused this time; check-freeze exit 0.
 - A later message in the terminal (going to bed, a questions page, a wrap-up) was taken back by Mark ("errr sorry", "thats wring"), so nothing in it counts as an approval.
+
+## Baseline entries for the four newer review cases — 2026-12-24
+
+- Added to `baseline-sonnet.json` and `baseline-opus.json` from the saved records of runs `20261224-125942-red-green-5f8d0f8` (the two resume cases) and `20261224-152945` (the two release-question cases); no older entry changed. The runner's `--save-baseline` replaces the whole file, so the four were merged in by script.
+- Opus, the yes to the release question: two checks are stored as passed from the offline re-score, not from the run itself.
