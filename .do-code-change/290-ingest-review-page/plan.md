@@ -55,12 +55,14 @@ artifact (`publish_version` with `base_version`), never a new artifact.
   a rebuild can come after Mark has promoted or rejected entries (`wiki-promote.py` moves a rejected entry and its
   sidecar to `_inbox/rejected/`). Two files with the same name among the three places make a row's slug ambiguous: the
   build is refused, naming both.
-- **The script adds ` — <notebook> <run id>` to the layout's `<title>`** (identifiers, not wording), so a published
-  page can be found again whatever the template's title says.
+- **The script adds ` — <name> <run id>` to the layout's `<title>`** (identifiers, not wording), so a published
+  page can be found again whatever the template's title says. `<name>` is the notebook's folder name, or, for a wiki kept
+  inside its project (the folder `llm-wiki`), the project folder's name: every such wiki's own folder has the same name,
+  so one project's run could otherwise adopt another's page (RISK4-1, fix round 4).
 - **Outputs:** `<rf>/review-page.html` and `<rf>/review-page-order.txt` (`n<TAB>slug<TAB>title`, the talk-through's
   order). The session records the link in `<rf>/review-page-url.txt`, at once after publishing.
 - **No second artifact for a run:** before any first publish the session calls `list_artifacts` with the suffix of the
-  built page's `<title>` (the text after its last ` — `: the notebook's folder name and the run id) as the `query`; the
+  built page's `<title>` (the text after its last ` — `: the name above and the run id) as the `query`; the
   query matches part of a title. A match whose title ends with ` — <that suffix>` (amended in fix rounds 2 and 3) means a
   publish happened and the link was not recorded:
   record that link, declare `db` if it is not declared, and publish nothing new. If the list call fails, do not publish;
@@ -84,6 +86,9 @@ artifact (`publish_version` with `base_version`), never a new artifact.
   and nothing a viewer or the database supplies is rendered as markup (a note is shown as an input's value). The report
   can carry strings from sources, so this rests on the converter settings, which step 4 tests with hostile input. A
   runtime sanitiser would add an inlined library for no untrusted markup to clean.
+- **Publish from a copy:** the publish tool may refuse a file outside the folders the session may attach from, and a
+  registry notebook sits outside the project (seen in step 12's run). So the session copies `review-page.html` unchanged
+  to its own scratch folder and publishes that copy, the first time and on a rebuild (fix round 4).
 - **Marks:** collection `answers`, one document per row, path `answers/<id>` (an even number of segments is a document,
   so a slug holding `/` cannot be an id; step 3 refuses it), id = `slug`, else `n` (overnight rows have no slug), holding
   `choice`, `note`, `updated`. Follow the load / debounce / in-flight pattern of
@@ -132,8 +137,8 @@ Seams (proposed here, confirmed at Plan confirmation):
 - manual: step 8 — the sandbox toolset's four files and the `tools` list of the fresh trivial session's init event, in
   the run notes.
 - manual: step 11 — each doc line read against steps 1-10, listed in the run notes.
-- manual: step 12 — the run folder, the recorded link, the report's link line, the `db_list` output, the unattended
-  publish's outcome and Mark's word, in the run notes (no skill case can show publishing: the tests deny it); or "not
+- manual: step 12 — the run folder, the recorded link, the report's link line, the look query's result after the
+  publish, the `db_list` output, the unattended publish's outcome and Mark's word, in the run notes (no skill case can show publishing: the tests deny it); or "not
   run".
 
 ## Out of Scope
@@ -298,7 +303,8 @@ none
      skill text says that Steps 7.5 and 8.5 write no `<step>.json`/`.md` pair. It also says: look first with
      `list_artifacts` (see Implementation Decisions), then publish with the artifact tools (their guide first), declare `{db:{}}`, write `review-page-url.txt` at once, add
      one "Needs you" line with the link, open to discuss; unattended runs do the same without asking (shown by step 12).
-     The closing message offers `go through the <notebook> ingest review`.
+     The closing message offers `go through the <notebook> ingest review`; when the page was built but not published, it
+     carries the report's `Review page not published: <full path>` line too, not the report alone (Mark, fix round 4).
    - Failures: nothing ingested, or a mode that ingests nothing → no data file, no page, no fallback line; the closing
      message says none was built. The builder exits with anything but 0 (refused, a failed write, a crash such as a
      missing dependency) → one "Needs you" line, `Review page not built: <the script's last line>`; the run goes on. No
@@ -306,7 +312,8 @@ none
      you" gives the file's path and says it is not published and marks typed into it do not save; then the page is
      rebuilt so the file holds the corrected report. Published but `db` not declared → the link is recorded, and the
      same two lines say marks will not save. On a resume whose `db` cannot be checked, the link line stays and says it
-     could not check whether marks save (amended in fix round 2; one line, which replaces the plain link line, fix round 3). `--resume` with `review-page-url.txt` present → no rebuild, no publish,
+     could not check whether marks save (amended in fix round 2; one line, which replaces the plain link line, fix round 3); a later
+     resume that finds or declares `db` puts the plain link line back (fix round 4). `--resume` with `review-page-url.txt` present → no rebuild, no publish,
      and the report's link line is added if it is missing; an existing data file is reused. `--resume` without it →
      the `list_artifacts` look comes before any publish. A resumed run whose
      scratchpad was written before this change (no Phase 7.5 or 8.5) builds no page.
