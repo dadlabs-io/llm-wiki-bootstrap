@@ -65,6 +65,13 @@
 - test_a_section_of_the_wrong_shape_is_refused: OK
 - test_a_figure_of_the_wrong_shape_is_refused: OK
 
+## Fix round 4 (one doubt-reviewer, haiku)
+
+- test_an_in_project_wiki_is_titled_by_its_project_folder: OK
+- test_a_waiting_row_with_no_status_shows_a_waiting_badge: OK
+- test_a_registry_notebook_is_titled_by_its_own_folder: over-claims "registry notebook". Renamed to test_a_project_root_key_does_not_change_the_title_suffix; old entry retired; the new name's freeze was refused by the auto mode classifier and is not done.
+- test_a_relative_vault_root_still_names_the_project_folder: added after the review, not sent to a reviewer.
+
 ## Fix round 3 (doubt-reviewer, haiku)
 
 - test_a_held_row_with_no_status_shows_a_held_badge: holds.

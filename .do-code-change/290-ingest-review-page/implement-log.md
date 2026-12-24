@@ -142,3 +142,10 @@ It passes on cb67a41. The writer replaced the function (eval-case-writer-reply-r
 - `check.py` and `cases.json` were edited by the editing session on the orchestrator's order, not by eval-case-writer: the db check needs `db` with `read`/`unchecked` on one line; the never-will-not-save check strips the required phrase, then applies `REVIEW_NOT_SAVED` to lines about the page or marks; `REVIEW_NOT_SAVED` also matches "cannot" and a curly "n’t" (also widens the unpublished case's check); the two Fallbacks blocks share `_rv_fallback`; row 1 of the finished-talk prompt now approves the entry. Offline probe of the new rules: all as expected. No model run.
 - Hand mutation pass: `VERDICT: 14 mutants, 12 killed, 2 survived, 0 not applied`; both survivors killed by the browser tests (`VERDICT: 2 mutants, 2 killed, 0 survived, 0 not applied`).
 - wiki-cycle dry build: 55/55 cases built, no errors. All tests/scripts: `TOTAL: 83 passed, 0 failed`. check-freeze: exit 0.
+
+## Fix round 4 (2026-12-23)
+
+- RISK4-1: title suffix for a wiki in an `llm-wiki` folder is the project folder's name. `Held` fallback badge is `Waiting` (test renamed, old one retired). Skill text: publish from a scratch copy, closing message carries the not-published line, resume restores the plain link line. STD4-1 to STD4-5 and STD4-7 (cases, checks) are not the developer's in this round.
+- `test_a_relative_vault_root_still_names_the_project_folder` is not named in plan.md. Its red was staged: `resolve()` had been written first, was removed, the test seen to fail (empty name in the title), then `resolve()` restored.
+- Hand mutation pass on `scripts/wiki-review-page.py`'s changed line (scratch runner `mutate_fix4.py`, `test_review_page.py`): `VERDICT: 6 mutants, 6 killed, 0 survived, 0 not applied`.
+- Open: `test_a_project_root_key_does_not_change_the_title_suffix` has no entry in `test-freeze.json`. It replaces `test_a_registry_notebook_is_titled_by_its_own_folder` (name review), whose entry is retired; the `--green-reason` freeze of the new name was refused by the auto mode classifier and was not retried.

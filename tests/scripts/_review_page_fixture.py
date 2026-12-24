@@ -100,8 +100,8 @@ def site() -> Iterator[Site]:
         yield s
 
 
-def build(s: Site) -> subprocess.CompletedProcess[str]:
-    return subprocess.run([sys.executable, str(SCRIPT), "--topic", NOTEBOOK, "--run-folder", str(s.run),
+def build(s: Site, topic: str = NOTEBOOK) -> subprocess.CompletedProcess[str]:
+    return subprocess.run([sys.executable, str(SCRIPT), "--topic", topic, "--run-folder", str(s.run),
                            "--templates", str(s.templates)], cwd=s.proj, capture_output=True, text=True,
                           encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
 

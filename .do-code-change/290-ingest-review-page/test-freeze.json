@@ -1040,6 +1040,10 @@
       "exit": 1,
       "tail": "FAIL test_a_held_row_with_no_status_shows_a_held_badge: each held row has a Held badge in the table  [[]]\nFAIL test_a_held_row_with_no_status_shows_a_held_badge: the badges in the table are coloured as waiting  [[]]\nFAIL test_a_held_row_with_no_status_shows_a_held_badge: each held row has a Held badge in the details  [[]]\nFAIL test_a_held_row_with_no_status_shows_a_held_badge: the badges in the details are coloured as waiting  [[]]\nPASS test_a_held_row_with_no_status_shows_a_held_badge: the page's script throws no error\n1/5 passed",
       "date": "2026-12-23"
+    },
+    "retired": {
+      "reason": "fix round 4 (STD4-6, SPEC4-2, RISK4-2): the fallback label is Waiting, not Held; replaced by test_a_waiting_row_with_no_status_shows_a_waiting_badge, authorised by the fix-round brief",
+      "date": "2026-12-24"
     }
   },
   {
@@ -1070,6 +1074,68 @@
     "green_reason": {
       "reason": "name review fix round 3: replaces test_only_a_held_row_is_coloured_as_waiting; covers existing class logic, its bite checked against the mutant that colours every badge",
       "date": "2026-12-23"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_an_in_project_wiki_is_titled_by_its_project_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2e86bea2a0f268de3b64dd9e5344a5107c9c7ee6fa455b76743e986a314faadb",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-24",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_an_in_project_wiki_is_titled_by_its_project_folder",
+      "exit": 1,
+      "tail": "FAIL test_an_in_project_wiki_is_titled_by_its_project_folder: the same run id gives each project its own title ending  [['Ingest review \u2014 llm-wiki 2026-12-22-01', 'Ingest review \u2014 llm-wiki 2026-12-22-01']]\n0/1 passed",
+      "date": "2026-12-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_registry_notebook_is_titled_by_its_own_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a1824dabcba571aa227807aa96afed5595611c07f5a4ee7e990217921a2b9e58",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-24",
+    "green_reason": {
+      "reason": "guard on behaviour that must not change (registry suffix); bite proven by the hand mutant that names every notebook by project_root",
+      "date": "2026-12-24"
+    },
+    "retired": {
+      "reason": "name review round 1: renamed to test_a_project_root_key_does_not_change_the_title_suffix, which claims only what it asserts (added earlier in this same fix round)",
+      "date": "2026-12-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_a_waiting_row_with_no_status_shows_a_waiting_badge",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e52903f3c5861c4068f21ad16d37d91796c8ffe9fbce7e553fbf19e24a9db944",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-24",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page_browser.py test_a_waiting_row_with_no_status_shows_a_waiting_badge",
+      "exit": 1,
+      "tail": "FAIL test_a_waiting_row_with_no_status_shows_a_waiting_badge: each waiting row has a Waiting badge in the table  [['Held', 'Held']]\nPASS test_a_waiting_row_with_no_status_shows_a_waiting_badge: the badges in the table are coloured as waiting\nFAIL test_a_waiting_row_with_no_status_shows_a_waiting_badge: each waiting row has a Waiting badge in the details  [['Held', 'Held']]\nPASS test_a_waiting_row_with_no_status_shows_a_waiting_badge: the badges in the details are coloured as waiting\nPASS test_a_waiting_row_with_no_status_shows_a_waiting_badge: the page's script throws no error\n3/5 passed",
+      "date": "2026-12-24"
+    }
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_relative_vault_root_still_names_the_project_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a642334c034cc9e073337bd82d93c6da749d49eb5f0eddc6da6f362af146d493",
+    "frozen_at_step": "fix-4",
+    "frozen_at": "2026-12-24",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_relative_vault_root_still_names_the_project_folder",
+      "exit": 1,
+      "tail": "PASS test_a_relative_vault_root_still_names_the_project_folder: exit 0\nFAIL test_a_relative_vault_root_still_names_the_project_folder: the title ends with the project folder's name  [['Ingest review \u2014  2026-12-22-01']]\n1/2 passed",
+      "date": "2026-12-24"
     }
   }
 ]

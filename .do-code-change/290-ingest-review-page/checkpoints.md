@@ -75,3 +75,11 @@ Run on this branch's skill text, unattended (`--no-confirm-discovery`), on Mark'
 - Report's link line: first line of ⚠️ Needs you in `2026-12-23-01-run-cycle-report.md`.
 - Still open: Mark marks a row, then the talk-through ("go through the agentic-design ingest review"), then Mark's word. Step 12 is not done until then.
 - Page size: 279 KB, most of it the report's 683 left-undone lines; whether that reads badly is a tweak for Mark, not changed tonight.
+
+## Fix round 4: state before review round 5 (2026-12-23)
+
+- The developer's fixes are in: title ending for a wiki inside its project, publish from a copy, the closing message's not-published line, the plain link line on a later resume, the fallback badge `Waiting`.
+- Re-run by the orchestrator, all exit 0: `test_review_page`, `test_review_page_browser`, `test_seeded_gold_files`, `test_seeded_local_files`, `test_install_manifest`, `test_cycle_scope`. The rest of `tests/scripts` was not run this round.
+- Skill cases: `eval-case-writer`'s reply applied unchanged (`case-writer-round-4.md`); two new cases, three rewritten checks. No model has run them.
+- **Not frozen:** `test_a_project_root_key_does_not_change_the_title_suffix` passes but has no entry in `test-freeze.json`. Auto mode refused the developer's freeze command; it was not retried another way. Waiting on Mark.
+- **Open question to Mark:** should a held entry stay on hold until he has been told the doubt and said yes to it? The new check assumes yes. The paid run waits on this.

@@ -8,6 +8,7 @@ code and its output files. The page's behaviour in a browser is test_review_page
 """
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import sys
@@ -341,7 +342,54 @@ def test_a_dropped_link_leaves_no_closing_tag() -> None:
         check("one link opens and one closes", counts == (1, 1), (counts, report[:300]))
 
 
-TESTS = (test_three_rows_build_a_page, test_a_rejected_entry_still_builds, test_a_bad_data_file_is_refused,
+def in_project_title(s: Site, project: str) -> str:
+    """The <title> built in the site turned into a wiki kept inside `project` (<project>/llm-wiki, no registry)."""
+    proj = s.proj.parent / project
+    nb = proj / "llm-wiki"
+    shutil.copytree(s.nb, nb)
+    (proj / ".claude").mkdir()
+    config = {"llm_wiki_root": nb.as_posix(), "vault_root": proj.as_posix(), "wiki_topic": "llm-wiki"}
+    (proj / ".claude" / "wiki-config.json").write_text(json.dumps(config), encoding="utf-8")
+    there = Site(proj, nb, nb / s.run.relative_to(s.nb), s.templates)
+    done = build(there, "llm-wiki")
+    assert done.returncode == 0, done.stderr[-600:]
+    return re.findall(r"<title>(.*)</title>", page(there))[0]
+
+
+def test_an_in_project_wiki_is_titled_by_its_project_folder() -> None:
+    with site() as s:
+        titles = [in_project_title(s, "alpha-proj"), in_project_title(s, "beta-proj")]
+        check("the same run id gives each project its own title ending",
+              titles == [f"Ingest review — alpha-proj {RUN_ID}", f"Ingest review — beta-proj {RUN_ID}"], titles)
+
+
+def test_a_relative_vault_root_still_names_the_project_folder() -> None:
+    with site() as s:
+        in_project_title(s, "alpha-proj")
+        proj = s.proj.parent / "alpha-proj"
+        config = {"vault_root": ".", "wiki_topic": "llm-wiki"}
+        (proj / ".claude" / "wiki-config.json").write_text(json.dumps(config), encoding="utf-8")
+        there = Site(proj, proj / "llm-wiki", proj / "llm-wiki" / s.run.relative_to(s.nb), s.templates)
+        done = build(there, "llm-wiki")
+        check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
+        titles = re.findall(r"<title>(.*)</title>", page(there))
+        check("the title ends with the project folder's name", titles == [f"Ingest review — alpha-proj {RUN_ID}"], titles)
+
+
+def test_a_project_root_key_does_not_change_the_title_suffix() -> None:
+    with site() as s:
+        registry = s.proj.parent / "vault" / "linked-notebooks.json"
+        entry_of = {"root": f"notebooks/{NOTEBOOK}", "project_root": "elsewhere"}
+        registry.write_text(json.dumps({"notebooks": {NOTEBOOK: entry_of}}), encoding="utf-8")
+        done = build(s)
+        check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
+        titles = re.findall(r"<title>(.*)</title>", page(s))
+        check("its project_root does not name it", titles == [f"Ingest review — {NOTEBOOK} {RUN_ID}"], titles)
+
+
+TESTS = (test_an_in_project_wiki_is_titled_by_its_project_folder, test_a_relative_vault_root_still_names_the_project_folder,
+         test_a_project_root_key_does_not_change_the_title_suffix,
+         test_three_rows_build_a_page, test_a_rejected_entry_still_builds, test_a_bad_data_file_is_refused,
          test_a_bad_slug_is_refused, test_a_slug_matching_two_files_is_refused, test_a_missing_template_is_refused,
          test_a_bad_layout_line_is_refused, test_a_layout_with_the_report_blank_needs_the_report_file, test_a_page_that_cannot_be_filled_is_refused, test_a_failed_write_exits_one, test_a_colour_pair_is_light_then_dark,
          test_a_refusal_says_what_is_wrong, test_a_title_with_a_tab_stays_one_field_of_the_order_file,

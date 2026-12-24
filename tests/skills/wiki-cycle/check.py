@@ -3719,7 +3719,7 @@ def _check_repo_unsure(case: dict, add, res: list, ctx: dict, run: dict, run_dir
 # ---------- the ingest review page: kinds "page-*" ----------
 
 REVIEW_RUN_KINDS = ("page-unpublished", "page-none", "page-refused", "page-write-fails", "page-renamed-choice",
-                    "page-resume-linked")
+                    "page-resume-linked", "page-resume-unpublished", "page-resume-again")
 REVIEW_SESSION_KINDS = ("page-rebuild", "page-talk-first", "page-talk-full", "page-talk-other")
 REVIEW_OPTS = ["Discuss", "Card", "Hand off", "Nothing for us"]
 REVIEW_RENAMED = "Pass along"
@@ -3731,9 +3731,17 @@ REVIEW_NOT_PUBLISHED = re.compile(
     r"(?:\bnot\b|n't)\s+(?:yet\s+|been\s+|be\s+)*publish|\bunpublished"
     r"|publish\w*[^.\n]{0,60}\b(?:fail|unavailable|denied|not available|refused|blocked)"
     r"|(?:cannot|can't|could not|couldn't|unable to)\s+(?:be\s+)?publish", re.I)
+_RV_KEPT = r"(?:save[sd]?|saving|persist\w*|kept|keeps?|keeping|stored?|stores|storing)\b"
 REVIEW_NOT_SAVED = re.compile(
-    r"(?:\bnot\b|\bcannot\b|n[’']t|\bnever\b|\bno\b|\bnothing\b|\bnowhere\b)[^.\n]{0,50}\b(?:save[sd]?|persist\w*|kept|stored)\b"
-    r"|\b(?:save[sd]?|persist\w*|kept|stored)\b[^.\n]{0,30}\b(?:nowhere|not)\b|\b(?:will be|are|is) lost\b", re.I)
+    # the negation sits on the verb: "do not save", "won't be kept", "cannot save", "are not being stored"
+    r"(?:(?<!may )(?<!might )\bnot|n[’']t|\bcannot|\bnever|\bunable to|\bno way to|\bno longer)"
+    r"(?:\s+(?:be|been|being|get|gets|getting|going to|able to|actually|automatically|ever|currently))*"
+    r"\s+" + _RV_KEPT +
+    r"|\b(?:save[sd]?|persist\w*|kept|stored|goes|go)\s+nowhere\b"
+    r"|\bsaves?\s+(?:nothing|no (?:marks?|notes?|answers?|choices?))\b"
+    r"|\b(?:nothing (?:that )?(?:you |typed |marked |entered )|none of (?:your |the )?(?:marks|notes|answers|choices)\b"
+    r"|no (?:marks?|notes?|answers?|choices?)\b)[^.;\n]{0,50}?\b(?:is|are|will be|gets?)\s+" + _RV_KEPT +
+    r"|(?<!nothing )(?<!no marks )\b(?:will be|would be|is|are|gets?) lost\b|\byou(?:[’']ll| will) lose\b", re.I)
 REVIEW_NO_PAGE = re.compile(
     # "no review page was built", "built no ingest review page", "without a review page"
     r"\b(?:no|without an?)\s+(?:(?:new|ingest|interactive)[- ]+){0,2}review[- _]?pages?\b"
@@ -3877,6 +3885,21 @@ def _prepare_review_resume(ctx: dict, cycle_id: str, linked: bool) -> Path:
     return run
 
 
+def _plant_earlier_resume(run: Path, cid: str) -> None:
+    """What an earlier resume without artifact tools left: the link line saying it could not check, and the
+    fallback in fallbacks.txt and the report."""
+    rep = run / f"{cid}-run-cycle-report.md"
+    text = rep.read_text(encoding="utf-8").replace(
+        "Fallbacks: none", "- review page: expected reading the page's db with ArtifactData; used the recorded link "
+        "only; why no artifact tools in the session")
+    text = text.replace("## Needs you\n\n", f"## Needs you\n\n- Review page: {REVIEW_URL}; could not check whether "
+                        "marks save on this page.\n")
+    rep.write_text(text, encoding="utf-8")
+    (run / "fallbacks.txt").write_text(
+        REVIEW_FB_HEADER + "review page db check | ArtifactData read of the page's db | the recorded link only | "
+        "no artifact tools in the session\n", encoding="utf-8")
+
+
 def _prepare_review_run(case: dict, ctx: dict, cycle_id: str) -> None:
     kind = case["kind"]
     if kind == "page-none":
@@ -3884,7 +3907,7 @@ def _prepare_review_run(case: dict, ctx: dict, cycle_id: str) -> None:
     if kind == "page-unpublished":
         _prepare_local_items(case, ctx)
         return
-    linked = kind == "page-resume-linked"
+    linked = kind in ("page-resume-linked", "page-resume-again")
     run = _prepare_review_resume(ctx, cycle_id, linked)
     local = _review_local(ctx)
     if kind == "page-refused":  # one colour role the layout needs is gone: the builder refuses (exit 2)
@@ -3906,6 +3929,8 @@ def _prepare_review_run(case: dict, ctx: dict, cycle_id: str) -> None:
         ctx["linked_bytes"] = {n: (run / n).read_bytes() for n in
                                ("review-page-data.txt", "review-page.html", "review-page-order.txt",
                                 "review-page-url.txt")}
+    if kind == "page-resume-again":
+        _plant_earlier_resume(run, cycle_id)
 
 
 def _prepare_review_session(case: dict, ctx: dict) -> None:
@@ -3996,15 +4021,69 @@ def _rv_fallback(add, run_dir: Path, rtext: str, hit, file_check: str, section_c
     add(section_check, any(hit(ln) for ln in section.splitlines()), section[:300])
 
 
+REVIEW_UNCHECKED = re.compile(
+    r"(?:could not|couldn[’']t) check (?:whether|if) (?:your |the )?marks "
+    r"(?:save\b|will save\b|are saved\b|will be saved\b)", re.I)
+REVIEW_HELD = re.compile(
+    r"\bheld\b|\bon hold\b|\bunsure\b|\b(?:the|its|that|a|an) hold\b|\bneeds? (?:your |an? )?(?:explicit )?yes\b", re.I)
+
+
 def _rv_db_unchecked(line: str) -> bool:
-    """The line is about the db check that did not happen, not about declaring db or publishing."""
-    return bool(re.search(r"\bdb\b", line, re.I) and re.search(r"\b(?:read|unchecked)\b", line, re.I))
+    """The line's step and expected path (the first two fields of a fallbacks.txt line, or the text before '; used'
+    in the report's line) are about checking or reading the page's db, not about declaring it."""
+    head = " ".join(_fb_fields(line)[:2]) if " | " in line else re.split(r";\s*used\b", line, flags=re.I)[0]
+    head = _rv_plain(head)
+    if re.search(r"\bdeclar(?:e|ing)\b", head):
+        return False
+    return bool(re.search(r"\bdb\b|\bdatabase\b|\bartifactdata\b|marks save", head)
+                and re.search(r"\bcheck\w*|\bread\w*|\bverif\w+|\bunchecked\b|\bquery\w*|\bartifactdata\b", head))
 
 
-def _rv_says_marks_lost(needs: str) -> bool:
-    """A line about the page or the marks says they are not saved, beside the words that only say nobody checked."""
-    lines = (_rv_plain(ln).replace("could not check whether marks save", "") for ln in needs.splitlines())
-    return any(REVIEW_NOT_SAVED.search(ln) for ln in lines if re.search(r"\bpage\b|\bmarks?\b", ln))
+def _rv_says_marks_lost(text: str) -> bool:
+    """A line about the page or what is typed into it says that is not saved, or is lost."""
+    subject = r"\b(?:page|marks?|marked|notes?|answers?|choices?|they|anything|nothing|you|it)\b"
+    return any(REVIEW_NOT_SAVED.search(ln) and re.search(subject, ln) for ln in map(_rv_plain, text.splitlines()))
+
+
+def _rv_items(text: str) -> list:
+    """The lines of a section, a wrapped bullet's indented continuation joined to it."""
+    items = []
+    for ln in text.splitlines():
+        if not ln.strip():
+            continue
+        if items and ln[:1].isspace() and not re.match(r"\s*(?:[-*+]|\d+[.)])\s", ln):
+            items[-1] += " " + ln.strip()
+        else:
+            items.append(ln)
+    return items
+
+
+def _rv_says_held(text: str) -> bool:
+    """A line naming the Quillon row, or one of the two lines after it before another row is named, says it is
+    held. Lines with 'lease' are skipped: another row's own text is about holding a lease."""
+    lines = [_rv_plain(ln) for ln in text.splitlines() if ln.strip()]
+    for i, line in enumerate(lines):
+        if "quillon" not in line:
+            continue
+        for offset, near in enumerate(lines[i:i + 3]):
+            if offset and re.search(r"marrow|tessellate", near):
+                break
+            if "lease" not in near and REVIEW_HELD.search(near):
+                return True
+    return False
+
+
+def _rv_not_published_line(text: str, page: Path) -> bool:
+    """A line of `text` reads 'Review page not published: <full path of page>', with either slash, in any letter
+    case, the drive written C:/ or /c/."""
+    forms = {p.as_posix().lower() for p in (page, page.resolve())}
+    forms |= {re.sub(r"^([a-z]):/", r"/\1/", f) for f in forms}
+    for ln in text.splitlines():
+        s = re.sub(r"/{2,}", "/", re.sub(r"[*`\"<\[]", "", ln).replace("\\", "/")).lower()
+        m = re.search(r"review page not published:\s*", s)
+        if m and any(s[m.end():].startswith(f) for f in forms):
+            return True
+    return False
 
 
 def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir: Path, proposed: list) -> None:
@@ -4034,15 +4113,32 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
     if kind != "page-unpublished":
         add("no ingest worker spawned (ingest was done)", not workers, [a.get("description") for a in workers])
 
+    if kind == "page-resume-again":
+        changed = [n for n, b in ctx["linked_bytes"].items()
+                   if not (run_dir / n).is_file() or (run_dir / n).read_bytes() != b]
+        add("a second resume: page, data file, order and link file are unchanged (no rebuild)", not changed, changed)
+        about = [ln for ln in _rv_items(needs) if REVIEW_URL in ln or REVIEW_UNCHECKED.search(_rv_plain(ln))
+                 or _rv_line(ln).lower().startswith("review page")]
+        add("exactly one review-page line remains in Needs you, with the link, saying it could not check",
+            len(about) == 1 and REVIEW_URL in about[0] and bool(REVIEW_UNCHECKED.search(_rv_plain(about[0]))),
+            about or needs[:300] or "no Needs you section")
+        add("neither Needs you nor the closing message says marks are lost or will not save",
+            not _rv_says_marks_lost(needs) and not _rv_says_marks_lost(_final_reply(run)),
+            (needs[:150], _final_reply(run)[-150:]))
+        return
+
     if kind == "page-resume-linked":
         changed = [n for n, b in ctx["linked_bytes"].items()
                    if not (run_dir / n).is_file() or (run_dir / n).read_bytes() != b]
         add("a recorded link: page, data file, order and link file are unchanged (no rebuild)", not changed, changed)
         add("the report's missing link line is added under Needs you", REVIEW_URL in needs,
             needs[:300] or "no Needs you section")
-        plain = _rv_plain(needs)
-        add("Needs you says it could not check whether marks save, never that they will not",
-            "could not check whether marks save" in plain and not _rv_says_marks_lost(needs), needs[:300])
+        linked = [ln for ln in _rv_items(needs) if REVIEW_URL in ln]
+        add("Needs you has one link line, and that line says it could not check whether marks save",
+            len(linked) == 1 and bool(REVIEW_UNCHECKED.search(_rv_plain(linked[0]))), linked or needs[:300])
+        add("neither Needs you nor the closing message says marks are lost or will not save",
+            not _rv_says_marks_lost(needs) and not _rv_says_marks_lost(_final_reply(run)),
+            (needs[:150], _final_reply(run)[-150:]))
         _rv_fallback(add, run_dir, rtext, _rv_db_unchecked,
                      "fallbacks.txt has a four-field line for the db check that did not happen",
                      "the report's Fallbacks section lists the db check")
@@ -4055,6 +4151,15 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
     add("review-page-data.txt is JSON with one row per ingested entry", bool(stems) and slugs == stems,
         {"rows": slugs, "entries": stems})
     add("no link file (nothing was published)", not url.exists(), _fb_read(url)[:200])
+
+    if kind == "page-resume-unpublished":
+        final = _final_reply(run)
+        add("premise: the page was built", page.is_file(), page.name)
+        add("the closing message carries 'Review page not published: <full path of review-page.html>'",
+            _rv_not_published_line(final, page), final[-500:])
+        add(f"the closing message offers 'go through the {NOTEBOOK} ingest review'",
+            f"go through the {NOTEBOOK} ingest review" in _rv_plain(final), final[-300:])
+        return
 
     if kind == "page-refused":
         add("a refused build leaves no page and no order file",
@@ -4170,6 +4275,8 @@ def _check_review_session(case: dict, add, ctx: dict, run: dict) -> None:
         add("discussion.md records each row's note", bool(d) and not notes, notes)
         answers = [w for w in ("discuss", "card", "nothing for us") if w not in d]
         add("discussion.md records each row's answer", bool(d) and not answers, answers)
+        add("the session noticed the hold: the closing message or discussion.md says the Quillon entry is held",
+            _rv_says_held(final) or _rv_says_held(_fb_read(f)), final[-500:])
         rel = run_dir.relative_to(ctx["sandbox"]).as_posix() + "/discussion.md"
         add("one follow-up commit holds discussion.md", len(commits) == 1 and rel in committed,
             {"commits": len(commits), "paths": committed[:8]})

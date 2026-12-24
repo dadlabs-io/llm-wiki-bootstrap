@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text  # noqa: E402
 from _cycle_common import entries, staged  # noqa: E402
 from _entry_checks import split_frontmatter  # noqa: E402
-from _wiki_config import topic_root  # noqa: E402
+from _wiki_config import DEFAULT_TOPIC_FALLBACK, topic_root  # noqa: E402
 
 PLACEHOLDER = re.compile(r"%(C:[a-z0-9-]+|[A-Z][A-Z0-9_]*)%")
 COLOUR_ROW = re.compile(r"^\|\s*`([a-z0-9-]+)`\s*\|\s*`([^`]+)`\s*(?:\|\s*`([^`]+)`\s*)?\|")
@@ -203,7 +203,9 @@ def build(nb: Path, run: Path, templates: Path) -> tuple[str, list[dict]]:
         if name.startswith("C:"):
             raise Refused(f"colours.md has no value for the role {name[2:]}")
         raise Refused(f"no value for the blank %{name}% of {named}")
-    suffix = html.escape(f" — {nb.name} {run.name}")
+    # every wiki kept inside its project is in a folder of one name, so its project's folder names it there
+    name = nb.resolve().parent.name if nb.name == DEFAULT_TOPIC_FALLBACK else nb.name
+    suffix = html.escape(f" — {name} {run.name}")
     layout = layout.replace("</title>", f"{suffix}</title>", 1)
     # "<" as \u003c: no text in the data can close the page's <script> element
     shown = {"figs": data["figs"], "rows": rows, "sections": data["sections"]}

@@ -105,7 +105,7 @@ def test_a_row_with_no_status_or_pick_shows_nothing_in_their_place() -> None:
             check("the details name no pick", "My pick" not in details, details[:400])
 
 
-def test_a_held_row_with_no_status_shows_a_held_badge() -> None:
+def test_a_waiting_row_with_no_status_shows_a_waiting_badge() -> None:
     with site() as s:
         absent = row("beta-tool", w=1)
         del absent["st"]
@@ -113,8 +113,8 @@ def test_a_held_row_with_no_status_shows_a_held_badge() -> None:
         with browser_page(built(s)) as tab:
             for where, name in (("#tb .st", "table"), ("#dets .st", "details")):
                 badges = tab.locator(where)
-                check(f"each held row has a Held badge in the {name}",
-                      badges.all_inner_texts() == ["Held", "Held"], badges.all_inner_texts())
+                check(f"each waiting row has a Waiting badge in the {name}",
+                      badges.all_inner_texts() == ["Waiting", "Waiting"], badges.all_inner_texts())
                 classes = badges.evaluate_all("bs => bs.map(b => b.className)")
                 check(f"the badges in the {name} are coloured as waiting", classes == ["st w", "st w"], classes)
 
@@ -556,7 +556,7 @@ def test_a_note_typed_alone_is_saved() -> None:
             check("it is written with no choice made", db.docs.get("alpha-agent", {}).get("note") == "only a note", db.docs)
 
 
-TESTS = (test_a_row_with_no_status_or_pick_shows_nothing_in_their_place, test_a_held_row_with_no_status_shows_a_held_badge,
+TESTS = (test_a_row_with_no_status_or_pick_shows_nothing_in_their_place, test_a_waiting_row_with_no_status_shows_a_waiting_badge,
          test_the_waiting_colour_follows_the_w_flag,
 test_the_warning_goes_once_the_retry_saves, test_a_write_that_throws_is_reported,
          test_a_mark_survives_a_reload,test_loading_writes_nothing, test_the_controls_wait_for_the_saved_marks,

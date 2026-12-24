@@ -64,3 +64,8 @@ The builder's and the layout's new branches are pinned by tests seen red first a
 No non-trivial decision: the look-first wording, the resume line, the checker's rules and the fallback badge are what the
 findings prescribe. The checker's new branches were probed offline (scratch script, no model); the badge is pinned by
 browser tests.
+
+## Fix round 4
+
+No non-trivial decision beyond what tests pin: the title suffix's one branch (tests seen red, hand mutants), the badge
+word, and skill wording the findings and the plan prescribe (no model run covers it).
