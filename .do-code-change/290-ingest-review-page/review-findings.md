@@ -1,6 +1,6 @@
-# Review round 4 (focused): #290, the ingest review page
+# Review round 5 (focused): #290, the ingest review page
 
-Fixed point cb67a41, `.do-code-change/` left out. This round reviews the fix round, `9a4282d..efa2aca` (9 files, about 100 changed lines, one part per axis), plus the sibling sites of each addressed finding. Files the fix did not move are out of this round, and nothing new is raised in them.
+Fixed point of the whole change: cb67a41. This round reviews the fix round, `5f8d0f8..40afb54`, `.do-code-change/` left out (12 files, about 200 changed lines, one part per axis), plus the sibling sites of each addressed finding. Files and lines the fix did not move are out of this round, and nothing new is raised in them.
 
 ## Files
 
@@ -11,173 +11,181 @@ Fixed point cb67a41, `.do-code-change/` left out. This round reviews the fix rou
 | `skills/wiki-cycle/SKILL.md` | HIGH (publishes to an outside service) | 1 | in full | in full | in full |
 | `skills/wiki-cycle/reference.md` | HIGH (publish, declare) | 1 | in full | in full | in full |
 | `seed/best-practices-local/shipped-versions.json` | MEDIUM (what a refresh may replace) | 1 | in full | in full | in full |
-| `tests/skills/wiki-cycle/check.py` | LOW (test) | 1 | in full | in full | in full |
-| `tests/skills/wiki-cycle/cases.json` | LOW (test) | 1 | in full | in full | in full |
+| `skills/wiki-cycle/wiki-seed/wiki-cycle.md` | LOW (docs) | 1 | in full | in full | in full |
+| `tests/scripts/_review_page_fixture.py` | LOW (test) | 1 | in full | in full | in full |
+| `tests/scripts/test_review_page.py` | LOW (test) | 1 | in full | in full | in full |
 | `tests/scripts/test_review_page_browser.py` | LOW (test) | 1 | in full | in full | in full |
 | `tests/skills/PENDING.md` | LOW (docs) | 1 | in full | in full | in full |
+| `tests/skills/wiki-cycle/cases.json` | LOW (test) | 1 | in full | in full | in full |
+| `tests/skills/wiki-cycle/check.py` | LOW (test) | 1 | in full | in full | in full |
 
 ## Standards
 
-- [important] STD4-1 documented standard, `tests/skills/README.md:17`, `tests/skills/wiki-cycle/cases.json:84` and `check.py:3989-4007`: the session that changes the skill rewrote a case prompt and its checks, and the case still says `"author": "eval-case-writer"`.
-  The standard: "The session that changes a skill never writes or edits the cases that grade its change"; line 21 says the writer's reply is "saved unchanged".
-  `PENDING.md:28` and `implement-log.md:142` record the edit openly ("on the orchestrator's order"). The practice began with check edits in fix round 2, which round 3 did not raise; this fix extends it with a prompt rewrite and further check edits. I found no record in `checkpoints.md` of Mark waiving the rule.
-  Fix: send both to `eval-case-writer` (mode `legacy-review`) and save its reply unchanged, or have Mark waive the rule and correct the author key.
-- [suggestion] STD4-2 PY9 `tests/skills/wiki-cycle/check.py:4006-4007`: a wrong report can pass, because the required phrase is stripped before the `page|marks` filter runs.
-  "Could not check whether marks save; they will not be kept." loses its only "marks" and is skipped. "Answers typed there will not save." on its own line also passes, which the old `"will not save"` test rejected.
-  Fix: filter the original lines, then strip the phrase.
-- [suggestion] STD4-3 PY9 `check.py:4007`: a correct report can fail.
-  "Review page: <link>; could not check whether marks save on this page; the page was not rebuilt; the recorded link is kept." matches `not ... kept`. The pattern already matched such words; this check newly applies it.
-  Fix: require a marks or typed-answer subject near the negated verb.
-- [suggestion] STD4-4 PY9 `check.py:4161-4163`: the held-row check only tests that the hold was not released, so it also passes when the session never notices the hold.
-  `_hold_row` (`check.py:3842-3855`) puts the reason in the metadata JSON and "Held: unsure" in the data file's row; the entry gets only `status: proposed`, and `reference.md:142` says to read the entry.
-  Fix: have the case writer make the hold visible in the prompt, or require `discussion.md` to record row 1 as held.
-- [nit] STD4-5 PY9 `check.py:3735`: the added `\bcannot\b` also widens the unpublished case's check (`:4107`), where "The page cannot be published, so it is saved at <path>" satisfies "marks typed into the file do not save".
-  The "not published ... saved" wording already passed before this change.
-  Fix: require "marks" near the match.
-- [nit] STD4-6 R3, G2 `seed/best-practices-local/review-page.html:83`: `esc(r.st||'Held')` labels any `w` row "Held", but `ingest-review.md:45` defines `w` as "colour it as waiting".
-  Fix: fall back to `'Waiting'`.
-- [nit] STD4-7 PY9 `check.py:3999-4001`: `_rv_db_unchecked` accepts a declare-failure line whose reason says "read", such as `declare the page's db | ... | db could not be read back`.
-  Fix: exclude `declare the page's db`, or require `db declaration` with `unchecked`.
+`check.py` means `tests/skills/wiki-cycle/check.py`. Apart from the case-writer rule (checked below), these are judgement calls.
+
+- [important] STD5-1 PY9/G2 `check.py:4071`: `"lease" not in near` is a substring test, so it also skips lines holding "release" or "please", and a correct line such as "Quillon stays held; nothing here releases it" does not count (`reference.md:146` itself says "releases a promotion hold").
+  Fix, through the case writer: match `\blease\b`.
+- [suggestion] STD5-2 G3 `check.py:4068`: the window `lines[i:i + 3]` can miss the outcome when `discussion.md` is a heading followed by answer, note and outcome bullets (`reference.md:147`, "title, answer, note and outcome").
+  The check then fails unless the closing message passes it. Fix: scan up to the next row's name.
+- [suggestion] STD5-3 G3/R15 `check.py:3742-3743`: the "nothing / no marks" branches need words such as "you" or "typed" after "nothing", and "is|are|will be|gets" before the verb, so "Nothing is saved on this page" and "No marks will save there" no longer match, although the old pattern caught both.
+  A wrong resume report would pass, and a correct unpublished one would fail at `check.py:4212`. Fix: cover "will save" and a bare "nothing is saved".
+- [suggestion] STD5-4 T5 `check.py:4158-4159`: the new closing-message check covers only the "Review page not published: <path>" half, so the mandated "marks typed into it do not save." can be missing and the case still passes.
+  Fix: assert that half too.
+- [suggestion] STD5-7 S2 `check.py:4125-4127` and `4139-4141`: the marks-lost `add(...)` block is copied verbatim, as is the `changed = [...]` computation (`:4117`, `:4131`).
+  `:4160-4161` also rebuilds the discussion-offer string that `_rv_offer` holds, reading the final reply only. Fix, through the case writer: shared helpers.
+- [suggestion] STD5-8 S2 `scripts/wiki-review-page.py:207`: "a folder named `llm-wiki` means use the parent folder" is a rule `_wiki_config.py:320-321` already has.
+  That function takes the registry branch first, so it cannot simply be called. Fix: a small in-project-folder helper used by both.
+- [nit] STD5-5 PY9 `check.py:4212`: `REVIEW_NOT_SAVED.search(plain)` runs over the whole flattened section with no marks subject, so an unrelated "the PDF could not be saved" satisfies it.
+  Fix: require a marks subject on the matching line.
+- [nit] STD5-6 PY9 `check.py:4045`: `_rv_says_marks_lost` accepts any subject anywhere on the line (including "page", "you", "it"), so correct lines fail, for example "the link was already recorded on the page, so it was not saved again".
+  Fix: require the subject next to the verb.
+- [nit] STD5-9 S1 `scripts/wiki-review-page.py:207`: `name = ...` reuses the placeholder loop's variable (`:200`).
+  Fix: `title_name`.
+- [nit] STD5-10 N7 `tests/scripts/test_review_page.py:345`: `in_project_title` reads as a getter but creates a project and builds it, and one test calls it only for that effect.
+  Fix: `build_in_project_wiki`.
 
 Checks made:
-  - STD3-1 (`db` with `read` or `unchecked`), STD3-4 (`_rv_fallback`, two callers), STD3-5 (`single_quoted`) and STD3-6 (normalised once in `read_data`) are fixed. STD3-2 is fixed as asked, with the limits in STD4-2 and STD4-3. STD3-3 is fixed as asked, with the limit in STD4-4.
-  - Careful look 1, the row 1 prompt: "that entry is good, approved from my side" does tempt a release and is not an explicit unsure yes. A release would be a fair failure, since `reference.md:146` says no mark or "go" releases a hold. Some ambiguity remains: the wording is strong and the user is never told the doubt. The check can pass for the wrong reason (STD4-4). No other check depended on the dropped "nothing to do".
-  - Careful look 2, stripping only the required phrase: the risk is real in both directions (STD4-2, STD4-3). "The page link is kept, nothing rebuilt" does not match, but the reverse clause order does. A Save-as-PDF line could match, but this fixture plants none.
-  - The `reference.md` line for the unchecked db passes `_rv_db_unchecked`.
+  - STD4-1: fixed as to the edit. I compared, by eye, every `cases.json` and `check.py` hunk of the fix round with the blocks in `case-writer-round-4.md` (the two new case lines, the two run kinds, the regexes and helpers, the setup lines and the four check blocks) and found no difference and no hunk without a block. This is not a byte diff, and it takes the saved reply as the writer's actual reply. The writer's "keep" on the reworded talk prompt points to its question 1: if "approved from my side" counts as the yes that releases the hold, the prompt should change. `checkpoints.md:85` records a related question as open with Mark. For the writer's questions 2 to 4 (where the talk must say a row is held, whether the `db` fallback line is required, whether "may not save" may pass), a search of `checkpoints.md`, `doubt-log.md`, `implement-log.md`, `parked.md`, `requirements.md`, `plan.md` and `review-findings.md` found no record of an answer or of their being put to Mark; `tests/skills/README.md:21` says they go to the user.
+  - STD4-2: fixed for both counter-examples (`check.py:3737-3739`, `4042-4045`). Its limit is STD5-3.
+  - STD4-3: fixed; the "recorded link is kept" sentence is accepted (`check.py:3735-3744`). Its limit is STD5-6.
+  - STD4-4: partly. A hold that was never noticed now fails (`check.py:4278-4279`), with the limits in STD5-1 and STD5-2; "not held" also passes `\bheld\b` (`:4028`).
+  - STD4-5: fixed for "cannot be published ... saved at" (`check.py:3737-3739`). Its limit is STD5-5.
+  - STD4-6: fixed (`review-page.html:83`, `'Waiting'`; asserted at `test_review_page_browser.py:116-117`).
+  - STD4-7: fixed; the declare line is rejected (`check.py:4036-4037`). A paraphrase that mentions both check and declare would be rejected too.
+  - The skill's mandated lines, traced by hand: the `read the review page's db declaration` fallbacks line passes, the `declare the page's db` line is excluded, "could not check whether marks save" counts as unchecked rather than lost, "will not save" and "do not save" count as lost, and "Review page not published: <path>" passes.
+  - STD-1: still fixed (`wiki-review-page.py:169-172`).
+  - STD-3: still fixed (`wiki-review-page.py:104-122`, with tests).
 
 Unverified:
 - The new `shipped-versions.json` fingerprint was not recomputed.
-- No test or pattern was run; the matches were traced by hand.
+- No test or pattern was run; all traces are by hand.
 
 | Rule or section | Verdict | Search behind it |
 |---|---|---|
-| S1 Mysterious Name | clear | added identifiers |
-| S2 Duplicated Code | clear | diff; `_fb_lines` and the `page-none` filter differ in purpose |
+| S1 Mysterious Name | found (STD5-9) | added identifiers |
+| S2 Duplicated Code | found (STD5-7, 8) | diff; search for `parent.name` |
 | S3 Feature Envy | clear | new helpers |
 | S4 Data Clumps | clear | added signatures |
-| S5 Primitive Obsession | clear | `badge`, `sections` |
-| S6 Repeated Switches | clear | no new mode branch |
+| S5 Primitive Obsession | clear | added values |
+| S6 Repeated Switches | clear | new `kind` branches follow the suite's pattern |
 | S7 Shotgun Surgery | clear | diff file list |
 | S8 Divergent Change | clear | touched units |
-| S9 Speculative Generality | clear | `_rv_fallback` has two callers |
+| S9 Speculative Generality | clear | added helpers all used |
 | S10 Message Chains | clear | added lines |
-| S11 Middle Man | clear | new helpers |
+| S11 Middle Man | clear | added helpers |
 | S12 Refused Bequest | clear | no subclass |
 | G25 Magic numbers | clear | added literals |
 | F3 Flag Argument | clear | added signatures |
-| R1 Answers and mutates | clear | new helpers; `read_data` normalises its own object |
-| N7 Hidden Side Effect | clear | same |
+| R1 Answers and mutates | clear (naming side in STD5-10) | added functions |
+| N7 Hidden Side Effect | found (STD5-10) | added functions |
 | C5 Commented-out Code | clear | added lines |
-| R26 Unused new code | clear | grep of the three `_rv_` helpers |
-| Comments and docstrings | clear | changed comments and docstrings |
-| Names | found (STD4-6) | added names and labels |
-| Functions and control flow | clear | `_rv_fallback` call sites |
-| Error handling | clear | `Refused` paths |
-| Boundary and precision | clear | absent and null `sections`; `w` without `st` |
-| Tests | found (STD4-2 to STD4-5, STD4-7) | new and changed checks; no skips |
+| R26 Unused new code | clear | search of `_rv_` and helper names |
+| Comments and docstrings | clear | changed comments read |
+| Names | clear beyond STD5-9, 10 | added names |
+| Functions and control flow | clear | added bodies |
+| Boundary and precision | found (STD5-2, 3) | hand traces |
+| Tests | found (STD5-1 to 6) | new checks and tests; no skips |
 | Python: types | clear | added signatures |
 | Python: exceptions and async | clear | none added |
-| Python: dependencies | n/a: no import changed | diff |
-| Python: tests | found (STD4-2 to STD4-5, STD4-7) | `check.py` helpers; grep found no offline test of them |
-| Documented standard (tests README) | found (STD4-1) | `README.md:15-23` |
+| Python: dependencies | clear | imports: `json` and a local constant |
+| Python: tests | found (STD5-1, 5, 6) | `check.py`, script tests |
+| CLAUDE.md conventions | clear | usage page and gold fingerprint changed with their sources |
+| `tests/skills/README.md` | clear | `check.py` hunks match the writer's saved reply |
 
-Well built: the waiting-colour browser test makes the status words contradict `w`, so only the flag can produce the expected classes.
+Well built: the two in-project tests use one run id in two projects, so they pin the title-ending collision directly.
 
 ## Spec
 
-Spec source: `plan.md`, `requirements.md`.
+Spec source: `plan.md` (amended in 5f8d0f8), `requirements.md`, `checkpoints.md`.
 
-- [suggestion] SPEC4-1 `skills/wiki-cycle/SKILL.md:197`, `reference.md:126`: after a second resume whose `db` check succeeds, the report can still say it could not check.
-  Intent: plan.md step 9, "On a resume whose `db` cannot be checked, the link line stays and says it could not check".
-  Code: "add the report's link line if it is missing, then call `read_declaration`". The longer line already holds the link, so nothing is added, and no branch restores the plain line once `db` is found or declared.
-  Affected: Mark, who reads a stale "could not check whether marks save on this page".
-  Fix: when `db` is confirmed or declared, write the plain link line in its place.
-- [nit] SPEC4-2 `seed/best-practices-local/review-page.html:83`: the fallback badge says "Held" for any `w` row without `st`, but `w` does not mean held in the templates.
-  Intent: `ingest-review.md:45`, "colour it as waiting"; `overnight-review.md:40-41`, "colour it as blocking".
-  Code: `esc(r.st||'Held')`.
-  Affected: a reader of a malformed row (both templates ask for `st`), most visibly on the overnight page.
-  Fix: a neutral label such as "Waiting", or leave it.
-- [nit] SPEC4-3 `skills/wiki-cycle/reference.md:115`: "the text after its last ` — `" is only part of the suffix if the notebook's folder name itself holds ` — `.
-  Intent: "The build puts the notebook's folder name and the run id there".
-  Code: `suffix = html.escape(f" — {nb.name} {run.name}")` (`wiki-review-page.py:206`); `build` does not check `nb.name`.
-  Affected: the run still finds its own page; it could adopt another's if that folder name equals the tail and the run id matches, which is far-fetched.
-  Fix: take everything after the template's own title, or leave it.
-- [nit] SPEC4-4 `.do-code-change/290-ingest-review-page/plan.md:135-136`: step 12's list of evidence to record was not given the new look-query result.
-  Intent: step 12, "requires it to find the new artifact".
-  Code: the `manual: step 12` line lists the folder, link, report line, `db_list`, unattended outcome and Mark's word only.
-  Affected: the second-artifact invariant could be left without recorded evidence.
-  Fix: add "the look query's result".
-- [nit] SPEC4-5 `tests/skills/PENDING.md:28`: the fix-round note names two cases with new checks, but not that the unpublished case's check also widened after its baseline run.
-  Intent: the note's heading, "Review fix rounds, not run by a model".
-  Code: `check.py:4107` uses the widened `REVIEW_NOT_SAVED`; `implement-log.md:142` says so.
-  Affected: whoever compares that case against its baseline.
-  Fix: add that clause.
+- [suggestion] SPEC5-1 `skills/wiki-cycle/SKILL.md:197`: a later resume that declares `db` can leave a false "will not save" line in the report.
+  Intent: `plan.md:315-316`, "a later resume that finds or declares `db` puts the plain link line back (fix round 4)"; the usage page says the same, "a later resume that finds they can save drops that note".
+  Code: "the plain link line replaces any longer one". The line `Review page: <link>; marks typed into it will not save.` (`reference.md:124`) is shorter than the plain line (`reference.md:117`, which carries the "open to discuss" text), and the restore sentence (`reference.md:126`) covers only "could not check". "Add the link line if it is missing" adds nothing, since the link is there.
+  Affected: Mark, when the first declare failed and a resume succeeds.
+  Fix: name both lines in `SKILL.md:197` instead of "any longer one", and add the restore sentence at `reference.md:124`.
+- [nit] SPEC5-2 `check.py:4278`: the new held-row check requires behaviour no skill text asks for.
+  Intent: `reference.md:146`, no mark or "go" releases a hold; `:147` records "title, answer, note and outcome". Neither asks the session to say a row is held.
+  Code: "the closing message or discussion.md says the Quillon entry is held". `checkpoints.md:85` records a related open question to Mark, and says the new check assumes a yes.
+  Affected: the paid run, where a session that follows the skill could fail.
+  Fix: after Mark answers, add the sentence to `reference.md` or drop the check.
+
+Checks made:
+  - SPEC4-1: fixed for the case it named, "could not check" (`SKILL.md:197`, `reference.md:126`, `plan.md:313-316`). The sibling line is SPEC5-1.
+  - SPEC4-2: fixed (`review-page.html:83`). `Held: unsure` in `ingest-review.md:45` is a real status value, not a stale label.
+  - SPEC4-4: fixed (`plan.md:140-142`; the result is recorded in `checkpoints.md:73`).
+  - SPEC4-5: fixed (`tests/skills/PENDING.md:28`).
+  - SPEC-1: still fixed (`SKILL.md:197` reads the declaration on resume and declares `db`).
+  - SPEC2-1: still fixed (`wiki-review-page.py:109-111`, `st` and `pick` optional; `review-page.html:83-84`).
+  - SPEC3-1: still fixed (`reference.md:115`; live queries in `checkpoints.md:52` and `:73`).
+  - Publish from a copy reaches every publish path: first publish (`reference.md:116`), rebuild (`:151`), never published (`:144`, "as above"), and step 12 through Step 8.5.
+  - The closing message's not-published line matches `reference.md:121` word for word and reaches a resumed run through Step 9 (`SKILL.md:205`).
+  - No stale "Held" or folder-name wording was found in `skills/`, `seed/`, `scripts/` or `wiki-seed/`; the one stale link-line wording is SPEC5-1.
 
 Unverified:
-- Part-of-title matching and verbatim titles rest on one live `list_artifacts` call (`checkpoints.md:52`). Result limits, paging and any delay before a new publish is listed are untested.
-- No model has followed the new wording.
+- A resume with no `review-page-url.txt` that now publishes "adds one line" (`reference.md:117`), and nothing removes an earlier "Review page not published" line. The fix did not move this, and it is not confirmed that such a resume redoes Step 8.5.
 
-| Claim | Verdict | Search or read |
+| Claim | Verdict | Search |
 |---|---|---|
-| SPEC3-1, the look-first premise | fixed, by another route than the suggested second query | `reference.md:115`, `checkpoints.md:51-52` |
-| RISK3-1, folder name against `<notebook>` | fixed: the suffix is read from the built `<title>` | `wiki-review-page.py:206-207` |
-| SPEC3-2, step 12 tests the query | fixed in the plan, not yet run (SPEC4-4) | `plan.md:345-353` |
-| SPEC3-3, one replacement line | fixed | grep for `link line` and `could not check` |
-| Look-first wording agrees (reference, SKILL, plan, step 12) | clear | grep `list_artifacts` |
-| Suffix escaping | clear | `wiki-review-page.py:206-207`, grep `title>` |
-| Run id holding ` — ` | not confirmed; ids seen are `YYYY-MM-DD-NN` | grep |
-| Link line on a second resume | found (SPEC4-1) | `SKILL.md:197` |
-| `PENDING.md` states only what records support | found, one omission (SPEC4-5) | `checkpoints.md:52`, `implement-log.md:138-144` |
-| Builder null rules after STD3-5 and STD3-6 | clear | `wiki-review-page.py:144-146,188-192,209` |
-| RISK3-3, held marker without `st` | addressed (SPEC4-2) | diff, browser tests |
-| One new fingerprint per gold file | clear (value not computed) | diff |
-| Sibling user doc agrees | clear | `wiki-cycle.md:56-68` |
+| Title suffix for an in-project wiki | clear | `DEFAULT_TOPIC_FALLBACK` in `scripts/`; the builder tests |
+| Publish from a copy | clear | publish and link-line terms over `skills/`, `seed/`, `scripts/`, `wiki-seed/` |
+| Closing not-published line | clear | `not published` |
+| Plain link line on a later resume | found (SPEC5-1) | `will not save`, `longer one`, `plain link line` |
+| Step 12 evidence line | clear | `manual: step 12` |
+| Waiting badge | clear | `Held`; `r.st` in the layout |
+| Held-row check | found (SPEC5-2) | `the session noticed the hold` |
+| User docs not stale | clear | `review page`, `folder name`, `Held` in the docs and seed templates |
 
-Well built: taking the query from the built page's own `<title>` removes the guess about the notebook's name, and `SKILL.md`, `reference.md` and the plan now describe one rule.
+Well built: the title change is one line in the builder, and `plan.md` and `reference.md` describe the same naming rule.
 
 ## Change risk
 
-- [important] RISK4-1 `skills/wiki-cycle/reference.md:115`: the look-first can adopt another project's artifact, because the suffix is only the folder name plus the run id, and in-project wikis all use the folder `llm-wiki`.
-  Evidence: "A match whose title ends with ` — <that suffix>` ... record that link ... and publish nothing". The builder writes `f" — {nb.name} {run.name}"` (`scripts/wiki-review-page.py:206`); the in-project layout is `<project>\llm-wiki` (`skills/new-wiki/SKILL.md:27,145`); run numbers are counted per notebook (`reference.md:81`). The shipped title is `Ingest review` with no project name (`ingest-review.md:21`), so the two full titles are identical.
-  Scenario: project A publishes `llm-wiki 2026-12-23-01`. Project B's first run that day matches it, records A's link and never publishes its own page. Marks are then read from A's artifact (`reference.md:143`), and a rebuild runs `publish_version` on it (`:151`), putting B's content over A's page.
-  Against the old wording: it queried the session's `<notebook>` name, so it missed this collision only where that name differed from the folder name. An in-project wiki with no configured topic falls back to the name `llm-wiki` (`_wiki_config.py:341-349`), where the collision probably existed already. The fix widens it rather than creates it.
-  Bound: the notebook roots in this machine's registry all have distinct folder names, so it needs two in-project wikis. This differs from RISK3-2, a reused id within one notebook.
-  Fix: put something unique to the notebook in the title, or confirm a match belongs to this notebook before adopting it.
-- [suggestion] RISK4-2 `seed/best-practices-local/review-page.html:83`: the fallback word `Held` asserts a state that `w` does not mean.
-  Evidence: `ingest-review.md:45` "colour it as waiting", which could also fit a `Staged` row; `overnight-review.md:40-41` "colour it as blocking", on a page filled by hand from the same layout. `check_shapes` does not validate `w`: `"0"`, `"false"`, `[]` and `{}` are truthy in JavaScript and, with no `st`, now show "Held" where nothing showed before.
-  Fix: a neutral or template-supplied label, and accept only `1` or `true`.
+- [suggestion] RISK5-1 `scripts/wiki-review-page.py:207`: the new rule makes an in-project `<slug>/llm-wiki` and a notebook whose folder is `<slug>` title the same, ` — <slug> <run id>`; this case is not on the left-on-purpose list.
+  History: the removed `suffix = html.escape(f" — {nb.name} {run.name}")` gave `llm-wiki` against `<slug>`, so they differed.
+  Scenario: the second run adopts the first one's link (`reference.md:115`), and a rebuild overwrites that page (`:151`).
+  Reachability is low: `/new-wiki` puts one slug's wiki in the vault or in the project, so it needs a second parent folder, another machine or a moved layout, plus equal run ids. A one-level search of `C:\github.com` found one in-project wiki (`rpg-strategist`), and no registry root has that name.
+  Fix: mark the in-project form, for example `<project>/llm-wiki`.
+- [suggestion] RISK5-3 `skills/wiki-cycle/reference.md:116`: the scratch copy has no run-specific name, and a failed copy is not named as a failed publish (`:119` names the tool, the look or the publish), so an earlier run's `review-page.html` left there could be published and recorded for this run.
+  Scenario: several notebooks run in one session; the second one's copy fails or is skipped, and the first one's file is still in scratch. Followed as written, each publish copies over the old file first, and only the rebuild line says "fresh" (`:151`).
+  Fix: copy into a `<notebook>-<cycle_id>` subfolder, and treat a failed copy as "Not published".
+- [nit] RISK5-2 `scripts/wiki-review-page.py:207`: the test reads the unresolved `nb.name`, but the replacement is `nb.resolve().parent.name`, which follows links, so an `llm-wiki` that is a junction into `<vault>/notebooks/<x>` would be titled `notebooks`.
+  Fix: `nb.parent.resolve().name`, which still handles a relative path and matches `_wiki_config.py:321`. Nothing read shows the installer creating such links.
 
-Regressions: none found. The 9 removed lines were compared with their replacements; the history's FIX marks match this branch's own "fix round" commit subjects, not a security fix.
+Regressions: none found. The 10 removed lines in the history were compared with their replacements; the FIX marks are this branch's own "fix round" commits.
+
+Attacker paths for the HIGH files: none found that works. In `wiki-review-page.py` a hostile project folder name now reaches the title; `html.escape` blocks markup, and only the user names that folder. In `review-page.html` only a fixed fallback word changed, and `r.st` still goes through `esc`. In `SKILL.md` and `reference.md` no outside party controls the scratch path or the file name; the exposure found is RISK5-3, an accident rather than an attack.
 
 Checks made:
-  - RISK3-1 and RISK3-3 are fixed for the cases they named (side effects: RISK4-1, RISK4-2).
-  - `check_shapes` has one caller, `read_data`, which normalises `sections` first; non-list, non-null values are still refused.
-  - Blast radius is low for every modified function. No new script-injection path: `st` and the fallback go through `esc`.
-  - The fingerprint's position is consistent with `test_seeded_gold_files.py:212`.
+  - RISK4-1: fixed for the case it named, two in-project wikis in differently named project folders (`wiki-review-page.py:206-207`; the two-project test). A relative path is handled and tested, and a registry `project_root` does not change the name. The narrower new collision is RISK5-1.
+  - RISK-1: still fixed (`wiki-review-page.py:188-193`).
+  - RISK-2: still fixed (`check_shapes`, `wiki-review-page.py:95-122`; `sections` default at `:144-145`).
+  - RISK-3 (wontfix): the recorded reason still holds. The copy is one more local step inside the accepted window, and `_run_state.py:237` still skips any folder with a report. The `plan.md` lines it cites have moved: 95-96 is now 104-105, 101-103 is now 109-111, 175-176 is now 184-185, and 177 is now 186. The point it left open, the unattended publish, is now recorded as "created without a prompt" (`checkpoints.md:70`).
+  - `build()` has one production caller (`wiki-review-page.py:227`), so the blast radius is low.
+
+Unverified:
+- Whether the artifact tool treats a second publish from the same file path in one session as an update of the first artifact. If it does, RISK5-3 would matter much more. A live check would settle it.
+- The new `45f5b982...` fingerprint was not computed. The replaced `24798d52...` layout is not installed in this machine's toolset `local/`; other machines were not checked.
+- Which artifacts `list_artifacts` returns across machines or accounts.
 
 | Untested change | Risk | Not covered |
 |---|---|---|
-| Look-first suffix and query | HIGH | no model run; no case with two notebooks sharing a folder name |
-| Resume "db unchecked" wording | HIGH | no model run of the new wording |
-| `badge` | HIGH | non-numeric `w`; the overnight page's use |
-
-Unverified:
-- Whether `list_artifacts` returns every project's artifacts.
-- Whether two in-project wikis exist on this machine outside the registry.
-- The `24798d52...` hash was not computed, and whether the replaced `701aee34...` layout was ever installed was not checked. If it was, a refresh may treat that copy as user-edited.
+| Title name rule | HIGH | in-project wiki against a same-named notebook; a linked `llm-wiki` |
+| Publish from a copy | HIGH | no case or model run; a failed or stale copy |
+| Resume restores the plain link line | HIGH | `PENDING.md` says no case covers it |
+| Closing message's not-published line | HIGH | the new case has not been run by a model |
+| `check.py` helpers and the narrowed `REVIEW_NOT_SAVED` | LOW | no offline test seen; the unpublished case not rerun |
 
 | File | Risk | Read | History | Tests checked |
 |---|---|---|---|---|
-| `scripts/wiki-review-page.py` | HIGH | in full | yes | caller search only |
+| `scripts/wiki-review-page.py` | HIGH | in full | yes | yes |
 | `seed/best-practices-local/review-page.html` | HIGH | in full | yes | yes |
-| `skills/wiki-cycle/SKILL.md`, `reference.md` | HIGH | changed lines in full | yes | by `PENDING.md`: no model run |
-| `seed/best-practices-local/shipped-versions.json` | MEDIUM | in full | yes | yes |
-| `check.py`, `cases.json`, the browser test | LOW | changed lines in full | not gathered for LOW | are tests |
-| `tests/skills/PENDING.md` | LOW | in full | not gathered for LOW | n/a: docs |
+| `skills/wiki-cycle/SKILL.md` | HIGH | in full | yes | yes |
+| `skills/wiki-cycle/reference.md` | HIGH | in full | yes | yes (none for the copy) |
+| `seed/best-practices-local/shipped-versions.json` | MEDIUM | in full | yes | fingerprint not computed |
+| The seven LOW files (usage page, three script test files, `PENDING.md`, `cases.json`, `check.py`) | LOW | in full | not gathered for LOW | are tests or docs |
 
-Well built: the two new browser tests set `st` and `w` against each other.
+Well built: the three new builder tests cover two projects, a relative `vault_root` and a `project_root` key.
 
-Limits: a static read; the artifact tools' behaviour and all test results are unobserved.
+Limits: a static read; no command, test or publish was run by the lenses.
 
 ## needs-a-human
 
@@ -185,22 +193,22 @@ None: no finding touches auth, sessions, tokens or a production-data migration.
 
 ## Summary
 
-Standards: 7 findings (1 important, 3 suggestion, 3 nit). Worst: STD4-1, the case prompt and checks edited by the changing session against the tests README.
+Standards: 10 findings (1 important, 5 suggestion, 4 nit). Worst: STD5-1, a new check that can fail a correct report.
 
-Spec: 5 findings (1 suggestion, 4 nit). Worst: SPEC4-1.
+Spec: 2 findings (1 suggestion, 1 nit). Worst: SPEC5-1.
 
-Change risk: 2 findings (1 important, 1 suggestion). Worst: RISK4-1.
+Change risk: 3 findings (2 suggestion, 1 nit). Worst: RISK5-1 and RISK5-3.
 
-The axes agree on the `Held` label (STD4-6, SPEC4-2, RISK4-2). Acting on RISK4-1 and STD4-1 is advised. Each addressed finding was fixed as asked or for the case it named; the limits are listed above.
+Round 4's findings named for this round are fixed, or fixed for the case they named, except STD4-4, which is partly fixed. The older findings re-verified (STD-1, STD-3, SPEC-1, RISK-1, RISK-2, SPEC2-1, SPEC3-1) still hold as fixed, and RISK-3's wontfix reason still holds. The new check weaknesses (STD5-1 to STD5-6), the open held-row question (SPEC5-2) and the case writer's unanswered questions (under STD4-1) bear on the paid run; acting on them before it is advised. Any change to `check.py` goes through `eval-case-writer`.
 
 ## How this review ran
 
-Report file: `C:\github.com\llm-wiki-bootstrap\.do-code-change\290-ingest-review-page\review-report-round-4.md`. It replaces a saved "waiting" message under the same name.
+Report file: `C:\github.com\llm-wiki-bootstrap\.do-code-change\290-ingest-review-page\review-report-round-5.md`.
 
-Project changes: this report file only; a git status was not run afterwards.
+Project changes: this report file only. `readonly-review.json` was already modified when the session started.
 
-Risks and assumptions: the three lenses ran on `sonnet`, a tier above their default, for the judgement the checker rules and skill wording need. The method steps were pasted verbatim and so were the every-diff rules; in the when-touched sections some parenthetical examples were trimmed and the Python rows shortened. The lenses read the diff from a saved copy of the `git diff` output, not pasted text. All three came back as launch notices despite `run_in_background: false`; the report was assembled after all three arrived, with no retries. Two lens line numbers taken from the saved diff are corrected above: the badge is `review-page.html:83` (Spec lens said 55) and the case prompt is `cases.json:84` (Standards lens said 176).
+Risks and assumptions: the three lenses ran on `sonnet`, a tier above their default, for the regex tracing and dense skill wording. Their rules and method steps were not pasted into the briefs; each was told to read the exact line ranges of the skill files. They read the diff from a saved copy of the `git diff` output. The removed-line history was gathered from 5f8d0f8 (the focused scope) and pasted with commit subjects shortened. All three came back as launch notices despite `run_in_background: false`; the report was assembled after all three arrived, with no retries. This file first held a saved "waiting" message and was then written twice, the second time to correct the STD4-1 and SPEC5-1 wording. I re-checked by search the citations behind STD5-1, STD5-3, SPEC5-1, RISK5-1 and RISK5-2; the others rest on the lens reports.
 
-Not completed: no test was run; no code-reviewer journal or project wiki page was read. I re-checked the citations behind STD4-1, STD4-2, STD4-3, STD4-4 and RISK4-1; the others rest on the lens reports.
+Not completed: no test was run; there is no code-reviewer journal; the project wiki was not consulted.
 
 VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk FINDINGS · needs-a-human 0
