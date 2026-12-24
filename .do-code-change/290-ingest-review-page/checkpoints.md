@@ -180,3 +180,9 @@ Asked: lock the six unfrozen tests in this job's lock file? Mark verbatim, in th
 
 - Added to `baseline-sonnet.json` and `baseline-opus.json` from the saved records of runs `20261224-125942-red-green-5f8d0f8` (the two resume cases) and `20261224-152945` (the two release-question cases); no older entry changed. The runner's `--save-baseline` replaces the whole file, so the four were merged in by script.
 - Opus, the yes to the release question: two checks are stored as passed from the offline re-score, not from the run itself.
+
+## Script tests rerun after the import cleanup — 2026-12-24
+
+- All 83 `tests/scripts` files exit 0 on `00f833c`, over two runs: 73 in the first (ten lanes at once, on a machine already about 60% busy), the other ten in a second (three lanes, 144 s). In the first, those ten did not fail an assertion: three ended on a child script's time limit, seven were stopped at 540 s. An earlier six-lane run was stopped when its child processes stalled, and is not counted.
+- Five stale verdicts (RISK-1, RISK-2, SPEC2-1, STD-1, STD-3) re-read by the orchestrator against `wiki-review-page.py`: each fix is still there, only its import lines had changed. Ledger: met. floor-guard, check-freeze (61 entries) and scope-guard exit 0.
+- Next question to Mark: which untested situations are left as known gaps.
