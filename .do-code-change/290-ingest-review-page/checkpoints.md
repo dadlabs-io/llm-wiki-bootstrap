@@ -95,3 +95,8 @@ Round 5 left one open important finding (STD5-1, in `check.py`'s held-row check)
 - **Held for Mark's answer on held entries, then by `eval-case-writer`:** STD5-1 to STD5-7 and SPEC5-2 (all in `check.py`). His answer decides whether the held-row check stays, and whether the skill text must say so.
 - **Left:** STD5-8 (the `llm-wiki` folder rule is also in `_wiki_config.py`): one condition, and that file is outside this change's scope.
 - Fix round 5, the developer's part is in; diff read by the orchestrator; all 83 files of `tests/scripts` pass (`passed 83; failed:` none). No model has run the new wording. The review round waits so that it also covers the `check.py` fixes.
+
+**Answer, held entries (Mark, Discord DM, 2026-12-24):** "Yes you can hold them but let me know. Sometimes I see the headline and it looked interesting. Other times I've read it and want to discuss. Especially when there are a lot of skills/repos. People, I think, are creating useful workflows and we can leverage that".
+- So: a held row stays held whatever its mark or an early "that one's good" says; the session says it is held and why when it reaches the row; only a yes after that releases it. reference.md gets that sentence; the held-row check stays.
+- The case writer's other questions, settled from the skill text by the orchestrator, not by Mark: the fallback line for an unchecked `db` is required (reference.md says so); "may not save" passes, since the rule forbids only saying marks will not save.
+- The rest of his message is about the talk itself, not this change: it goes on card #297.
