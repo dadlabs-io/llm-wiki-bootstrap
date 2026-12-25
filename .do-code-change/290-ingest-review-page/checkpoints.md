@@ -212,3 +212,7 @@ Mark asked for the full list of the 21 untested situations, whether to fix or te
 - Script test added by the orchestrator: `tests/scripts/test_wiki_cycle_nothing_outside.py`, exit 0; seven planted faults in scratch copies (the check, the deny list, the runner's deny flag) each make it fail. Not frozen yet.
 - Seen with it: the 43 session starts saved from the 2026-12-24 runs list no tool that publishes, mails or writes to Drive, the calendar or Discord.
 - What Mark was told about gap 6 and 14 ("a fake-looking repo stays held when you say no") was wrong: by the skill (SKILL.md Step 9), a no on a fake-looking repo moves it to `_inbox/rejected/`; a no on an unsure one leaves it staged. The case is written to the rule. He is to be told.
+- `case-writer-round-8.md`: the writer's reply, applied by script unchanged (three cases, six check.py edits, each matching once). ruff's count on check.py goes from 59 to 61.
+- The writer's questions, settled by the orchestrator from the skill's text, not by Mark: a no given up front is enough to reject a fake-looking entry (SKILL.md Step 9: "a no moves it to `_inbox/rejected/`"); one follow-up commit is reference.md's own words; `w` stays ungraded.
+- Rehearsed with no model on the real sandbox, checks and page builder: 29 of 29 acted-out sessions judged as expected (7 good pass, 22 bad fail). For the data case only its own checks were rehearsed, not the common run checks.
+- The paid run is on the new copy only, so it cannot show red then green.
