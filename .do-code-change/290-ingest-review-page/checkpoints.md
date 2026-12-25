@@ -203,3 +203,12 @@ Asked (question 3 of 3, Discord DM and terminal): leave the rare situations unte
 - `PENDING.md`'s #290 row corrected: three stale phrases (an earlier correction of the same row, in the round 1 fixes, was not noted here).
 - Discord, 2026-12-25T02:22:53Z, from Mark's account: "Create a ticket with them though so they are teacher and add to backlog". The harness marked it as unverified, so the ticket waits for his OK.
 - Still needed: the second real cycle, the paid full run-through he agreed to before the install, step 12's open evidence.
+
+## Three more cases and a script test — 2026-12-25
+
+Mark asked for the full list of the 21 untested situations, whether to fix or test them, and why they were not tested. He was shown all 21, grouped, in the terminal. Asked: add and run three test cases on Sonnet and Opus (about $3-11), and add the free script test? Mark verbatim, in the terminal: "yes".
+- The cases cover gaps 6 and 14 (a no on a held, fake-looking repo), 8 (naming the notebook), and 15, 16 and 17 (a held entry's row, "Waiting on you", entries read whole). The script test covers gap 21 (`add_nothing_outside`, `add_denials`).
+- Proposed to him in the same message, not asked as a question: the small second cycle covers gap 10, and the other 13 go on one backlog ticket.
+- Script test added by the orchestrator: `tests/scripts/test_wiki_cycle_nothing_outside.py`, exit 0; seven planted faults in scratch copies (the check, the deny list, the runner's deny flag) each make it fail. Not frozen yet.
+- Seen with it: the 43 session starts saved from the 2026-12-24 runs list no tool that publishes, mails or writes to Drive, the calendar or Discord.
+- What Mark was told about gap 6 and 14 ("a fake-looking repo stays held when you say no") was wrong: by the skill (SKILL.md Step 9), a no on a fake-looking repo moves it to `_inbox/rejected/`; a no on an unsure one leaves it staged. The case is written to the rule. He is to be told.
