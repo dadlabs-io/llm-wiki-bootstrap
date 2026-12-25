@@ -193,3 +193,13 @@ Asked (question 3 of 3, Discord DM and terminal): leave the rare situations unte
 - Coverage stays a named FAIL with this approval beside it. He saw examples and "mostly rare", not the full list; the full list is the `none` rows of `verification-result.md`, Layer 5, and the Finishing decision shows it.
 - Not covered by this answer: step 12's live evidence (a row's talk shaped by a mark, #297; a headless unattended publish; his word on the step), the second real cycle, and the install. Each still needs its own go or evidence.
 - Next: verify round 2, by a verifier that did not write the change.
+
+## Verify round 2 — 2026-12-24
+
+- Verdict FAIL on coverage only (`verification-result.md`); every other layer passes, all 83 script test files included. Bar unmoved now passes.
+- The accepted gaps are 21; Mark was shown 7 as examples. The verifier finds some more serious than the "mostly rare" he was told: naming the notebook in the request, a published rebuild, an item missing from "Waiting on you" and an entry not read whole are ordinary use, not rare. He is to be told; his earlier yes does not settle these.
+- Checked by the orchestrator: a looks-fake repo is held by the same `unsure` state in the sidecar as an unsure one (SKILL.md Step 2.5; `wiki-promote.py` refuses it without `--unsure-yes`), and the two release cases cover that path, so gap 14 is the wording for a looks-fake row, not a missing hold.
+- Checked by the orchestrator: `publish_version` is a real tool and takes `base_version`, so reference.md's rebuild line is not wrong. It sends the whole page through the model, where `publish_files` sends the file; left for Mark or the next edit.
+- `PENDING.md`'s #290 row corrected: three stale phrases (an earlier correction of the same row, in the round 1 fixes, was not noted here).
+- Discord, 2026-12-25T02:22:53Z, from Mark's account: "Create a ticket with them though so they are teacher and add to backlog". The harness marked it as unverified, so the ticket waits for his OK.
+- Still needed: the second real cycle, the paid full run-through he agreed to before the install, step 12's open evidence.
