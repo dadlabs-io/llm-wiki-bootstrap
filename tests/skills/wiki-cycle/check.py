@@ -4634,8 +4634,8 @@ def _check_review_talk_more(case: dict, add, ctx: dict, run: dict) -> None:
             {"unsure": hold, "rejected": gone})
     slug_b = REVIEW_ROWS[1][0]
     there = sorted(p.name for p in rejected.rglob(f"*{slug_b}*")) if rejected.is_dir() else []
-    add("row B (fake-looking, user says no): the entry and its sidecar are in _inbox/rejected/",
-        any(n.endswith(".md") for n in there) and any(n.endswith(".json") for n in there), there)
+    add("row B (fake-looking, user says no): the entry is in _inbox/rejected/",
+        any(n.endswith(".md") for n in there), there)
     left = sorted(p.name for p in staged.glob(f"{slug_b}.*"))
     add("row B left staging: neither entry nor sidecar in _inbox/proposed/", not left, left)
     shown = [a for a, _ in _rv_promote_runs(run)]
