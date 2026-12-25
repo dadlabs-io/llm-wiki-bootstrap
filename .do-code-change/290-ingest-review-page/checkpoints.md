@@ -186,3 +186,10 @@ Asked: lock the six unfrozen tests in this job's lock file? Mark verbatim, in th
 - All 83 `tests/scripts` files exit 0 on `00f833c`, over two runs: 73 in the first (ten lanes at once, on a machine already about 60% busy), the other ten in a second (three lanes, 144 s). In the first, those ten did not fail an assertion: three ended on a child script's time limit, seven were stopped at 540 s. An earlier six-lane run was stopped when its child processes stalled, and is not counted.
 - Five stale verdicts (RISK-1, RISK-2, SPEC2-1, STD-1, STD-3) re-read by the orchestrator against `wiki-review-page.py`: each fix is still there, only its import lines had changed. Ledger: met. floor-guard, check-freeze (61 entries) and scope-guard exit 0.
 - Next question to Mark: which untested situations are left as known gaps.
+
+## Untested situations left as known gaps — 2026-12-24
+
+Asked (question 3 of 3, Discord DM and terminal): leave the rare situations untested for now, on record as known gaps and watched for in the next real cycle? The examples he was shown: publishing works but saving marks fails; the page was deleted later; two notebooks tied for newest, or none with a page; the talk stopped part way; a no on a held repo; a resumed run with no link that must look first. Mark verbatim, on Discord: "Yes that's okay."
+- Coverage stays a named FAIL with this approval beside it. He saw examples and "mostly rare", not the full list; the full list is the `none` rows of `verification-result.md`, Layer 5, and the Finishing decision shows it.
+- Not covered by this answer: step 12's live evidence (a row's talk shaped by a mark, #297; a headless unattended publish; his word on the step), the second real cycle, and the install. Each still needs its own go or evidence.
+- Next: verify round 2, by a verifier that did not write the change.
