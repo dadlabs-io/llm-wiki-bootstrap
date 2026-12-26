@@ -67,8 +67,10 @@ def https_links_only(state: StateCore) -> None:
 
 
 def report_html(text: str) -> str:
-    """The run report as HTML: only the converter's own tags, raw HTML escaped, no images, https links alone."""
-    md = MarkdownIt("commonmark", {"html": False, "linkify": True}).enable(["table", "linkify"]).disable("image")
+    """The run report as HTML: only the converter's own tags, raw HTML escaped, no images, https links alone. A
+    backslash is kept as written, so a Windows path stays whole, except before a bar in a table cell."""
+    md = MarkdownIt("commonmark", {"html": False, "linkify": True}).enable(["table", "linkify"])
+    md.disable(["image", "escape"])
     md.linkify.set({"fuzzy_link": False, "fuzzy_email": False})  # a bare URL needs its scheme written
     md.validateLink = lambda url: True  # every link becomes a token, so https_links_only sees it and keeps its text
     md.core.ruler.push("https_links_only", https_links_only)

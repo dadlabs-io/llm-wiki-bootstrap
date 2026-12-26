@@ -1,0 +1,26 @@
+[
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_windows_path_in_the_report_keeps_its_backslash",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0cc4500bfda6a10ddce3b255da9e9d2a839f05f652d772147cf427656025cbbe",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_windows_path_in_the_report_keeps_its_backslash",
+      "exit": 1,
+      "tail": "<tr>\n<td>C:\\notes_inbox</td>\n<td>a|b</td>\n</tr>\n</tbody>\n</table></div>\n<p>Run <code>C:\\notes\\_inbox</code> once.</p>\n</div>\n]\nPASS test_a_windows_path_in_the_report_keeps_its_backslash: a code span holds one backslash\nPASS test_a_windows_path_in_the_report_keeps_its_backslash: a bar written with a backslash in a cell is a bar\n3/5 passed",
+      "date": "2026-12-26"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name says a Windows path, the fixture only had a backslash before _ ; the path now also has one before a letter",
+        "date": "2026-12-26",
+        "step": 1,
+        "hash": "0cc4500bfda6a10ddce3b255da9e9d2a839f05f652d772147cf427656025cbbe"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name says a Windows path, the fixture only had a backslash before _ ; the path now also has one before a letter"
+  }
+]

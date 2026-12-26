@@ -346,6 +346,20 @@ def test_a_dropped_link_leaves_no_closing_tag() -> None:
         check("one link opens and one closes", counts == (1, 1), (counts, report[:300]))
 
 
+def test_a_windows_path_in_the_report_keeps_its_backslash() -> None:
+    lines = [r"Moved C:\notes\_inbox today.", "", "| Folder | Bar |", "| --- | --- |", r"| C:\notes\_inbox | a\|b |",
+             "", r"Run `C:\notes\_inbox` once."]
+    with site() as s:
+        (s.run / f"{RUN_ID}-run-cycle-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        done = build(s)
+        check("exit 0", done.returncode == 0, (done.returncode, done.stderr[-300:]))
+        report = page(s).split('id="report"', 1)[-1].split("</main>", 1)[0]
+        check("plain text keeps it", r"<p>Moved C:\notes\_inbox today.</p>" in report, report[:400])
+        check("a table cell keeps it", r"<td>C:\notes\_inbox</td>" in report, report[:400])
+        check("a code span holds one backslash", r"<code>C:\notes\_inbox</code>" in report, report[:400])
+        check("a bar written with a backslash in a cell is a bar", "<td>a|b</td>" in report, report[:400])
+
+
 def build_in_project_wiki(s: Site, project: str) -> str:
     """Turn a copy of the site's notebook into a wiki kept inside `project` (<project>/llm-wiki, no registry), build
     it and return the page's <title>."""
@@ -435,7 +449,8 @@ TESTS = (test_an_in_project_wiki_is_titled_by_its_project_folder, test_a_relativ
          test_a_dropped_link_leaves_no_closing_tag, test_a_staged_entry_with_no_folder_is_not_called_rejected,
          test_a_row_field_of_the_wrong_shape_is_refused, test_a_section_of_the_wrong_shape_is_refused,
          test_a_figure_of_the_wrong_shape_is_refused, test_a_layout_without_the_saving_code_or_the_sections_part_is_refused,
-         test_a_row_without_its_optional_fields_builds, test_a_layout_marker_in_the_other_quote_style_builds, test_a_figure_value_written_as_text_builds)
+         test_a_row_without_its_optional_fields_builds, test_a_layout_marker_in_the_other_quote_style_builds, test_a_figure_value_written_as_text_builds,
+         test_a_windows_path_in_the_report_keeps_its_backslash)
 
 if __name__ == "__main__":
     sys.exit(run_tests(TESTS))
