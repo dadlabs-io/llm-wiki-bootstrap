@@ -221,3 +221,10 @@ Mark asked for the full list of the 21 untested situations, whether to fix or te
 - Seen in the run: sonnet gave the ordinary staged row `w: 1`; no check grades `w`.
 - Found, outside this change: `wiki-promote.py`'s reject keeps the sidecar, which holds the reason a repo was doubted; `/wiki-promote` Step 5's hand steps delete it. Proposed to Mark for the backlog.
 - Coverage: gaps 6, 8, 14, 15, 16, 17 and 21 now have a test. Gap 10 is for the second cycle; the other 13 stay known gaps.
+
+## Small live test, and nine older cases — 2026-12-25
+
+- Mark put the second real cycle on hold (Discord: "Let's wait on the cycle..."). Instead, a small test on the 2026-12-23-01 page: rebuilt with the branch's builder, byte-identical to the live page, so nothing was published; his marks were read with `db_list` and opened row 3's talk. He said the notes on rows 3 and 4 were only for the test, so no real mark has shaped a talk yet (#297). The notes were cleared at his request.
+- The 13 untested situations are on one backlog card, #298, on his word.
+- Asked: run 9 of the 45 older cases on both models, about $35-45, instead of all 45 (about $167)? Mark verbatim, in the terminal: "yes opelkase run the tests, and increase the tinme." Minutes cap raised from 720 to 960; turns and cost unchanged. The other 36 older cases stay unrun on this text.
+- The nine: quick-staged, resume, checker-resume, parallel-workers-own-folders, fetch-429, paywalled-item, confirm-false-ingest-only-resume, unsure-github-repo, clean-lint-only.
