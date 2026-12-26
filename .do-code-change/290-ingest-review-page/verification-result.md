@@ -1,179 +1,209 @@
-# Verification: #290, the ingest review page — round 2, 2026-12-24
+# Verification: #290, the ingest review page — round 3, 2026-12-26
 
-Branch `features/290-ingest-review-page`, HEAD `9b8f492`, fixed point `cb67a41`. Run by a verifier that did not write the
+Branch `features/290-ingest-review-page`, HEAD `e7bce04`, fixed point `cb67a41`. Run by a verifier that did not write the
 change. Nothing was fixed, committed, staged, pushed or installed; no paid model run was made; nothing was written in
 project-notebooks. The only repository file written is this one. Runner and probe scripts are in the session scratchpad.
 
-**Since round 1** (FAIL: coverage, bar unmoved): the six suppressions are gone and the bar layer now passes; the six
-unfrozen tests are frozen; the seven older review cases were rerun; two release-question cases were added; four baseline
-entries were added; one stale part of `PENDING.md` was fixed. Coverage still fails.
+**Since round 2** (HEAD `9b8f492`, FAIL: coverage): a script test for the suite's nothing-outside checks, three model
+cases with checks, five corrected checks, `--lint-only` now lists Step 9 (one line of `SKILL.md`), baselines and
+`PENDING.md`. The builder, `reference.md` and the seed files did not change. No review round covered this diff; it is
+read below. Coverage still fails, on 13 accepted gaps **and on other open items**.
 
 ## Layers
 
-tests: PASS — all 83 tests/scripts files, three at a time, "TOTAL files 83, exit 0: 83, non-zero: 0 []", runner exit 0
+tests: PASS — all 84 tests/scripts files, six at a time, each its own process, "TOTAL files 84, exit 0: 84, non-zero: 0 []", runner exit 0; no file needed a rerun
 
-diff contains the change: PASS — every file the plan's steps name is in `git diff cb67a41 --stat` (28 files, 3571 insertions, 112 deletions); `git status --short` was empty before and after the test run
+diff contains the change: PASS — every file the plan's steps name is in `git diff cb67a41 --stat` (67 files, 17336 insertions, 122 deletions, run artifacts included); `git status --short` was empty before and after the test run
 
 findings addressed: PASS — review-ledger.py exit 0, "review-ledger: exit 0 - met" ("met - no open blocking item, every verdict current (12 closed, 105 non-blocking), 7 round(s)")
 
-frozen tests: PASS — check-freeze.py exit 0, "frozen-tests layer: PASS — 61 entries checked (+ 812 from earlier changes), all match or unfrozen with a reason (40 retired: deleted on purpose) (387 frozen green, each with its reason)"; "check-freeze: exit 0 - PASS: every frozen test matches, or changed with a reason"
+frozen tests: PASS — check-freeze.py exit 0, "frozen-tests layer: PASS — 61 entries checked (+ 812 from earlier changes), all match or unfrozen with a reason (40 retired: deleted on purpose) (387 frozen green, each with its reason)"; "check-freeze: exit 0 - PASS: every frozen test matches, or changed with a reason". The new `test_wiki_cycle_nothing_outside.py` has no entry, so this layer does not protect it
 
-coverage: FAIL — done criteria with no test (accepted by Mark as known gaps, quoted below, still a FAIL) and step 12's live evidence is incomplete (not covered by that answer)
+coverage: FAIL — 13 situations with no test (accepted by Mark, #298), plus the rebuild of a published page (no test, no approval) and step 12's incomplete live evidence
 
 bar unmoved: PASS — floor-guard.py exit 0, "floor-guard: exit 0 - clean: no move lowers the bar"
 
 in scope: PASS — scope-guard.py exit 0, "scope-guard: exit 0 - PASS: every touched file is inside the declared scope"
 
-tests bite: off — on demand by project setting (Mark, 2026-11-20): prove_tests_bite.py --check exit 4, "tests-bite layer: OFF - mutation testing is on demand in this project (.claude/do-code-change.json: decided by Mark, 2026-11-20); no pass runs with each change (exit 4)"
-
-## The claims in checkpoints.md, checked
-
-- **Suppressions:** gone. Since `8d16895` the builder lost its `sys.path.insert` and four `noqa`, the test helper checks
-  the stream type instead of `type: ignore`, and the BLE001 comment is gone. `pyproject.toml` since `cb67a41` adds only
-  two pinned dependencies, no lint setting. `ruff check` on the builder and its three test files: "All checks passed!".
-  The builder now finds its sibling modules only because a script's own folder is on the path; the tests run it that way.
-- **Six tests frozen:** all six are in the freeze file with a green reason. I re-proved them: in a scratch copy each of
-  the six passes unbroken, and each of eight planted bugs fails the test meant to catch it. The reasons are truthful.
-- **Paid runs:** `20261224-144020` 8 of 8 ($6.70), `20261224-144120` 6 of 6 ($10.69), `20261224-152945` 3 of 4 ($1.71),
-  read from their reports. Skill text and seed files are unchanged since `0017338`; the builder differs by its imports.
-- **Opus re-score (yes to the release question):** sound. I ran today's `_rv_promote_runs` on the saved event stream: it
-  finds `--check`, `--unsure-yes` and `--auto --slug`; the run record's other 21 checks, the disk ones included, had
-  passed. **It stays named: re-scored offline, not rerun.** The same function on the "yes to the proposal" streams, both
-  models, finds only `--check`, so those passes hold under it too.
-- **Baselines:** four entries added per model, no older entry changed. They equal their run records, except the two opus
-  checks stored as passed from the re-score.
-- **Limit of "0 regressions":** the baselines lack the checks added after 12-23 to two older cases (5 in
-  resume-with-recorded-link, 3 in talk-finished). They passed on 12-24, but a later failure of them would not be flagged.
-- **`git diff 8d16895 HEAD`:** builder imports, the test helper, `cases.json` (two cases), `check.py` (their checks),
-  both baselines, and `PENDING.md`. **The `PENDING.md` edit is not mentioned in checkpoints.md.** The `check.py` edits
-  match the case writer's replies of rounds 6 and 7.
-- **`PENDING.md`:** the "These five have not been run" text is fixed. The same row still says "Review fix rounds, not run
-  by a model", "with no baseline entry yet and no model run" and "36 per model" (now 40): stale.
-- **ruff on `check.py`:** 59 findings, as claimed. Round 1 measured 56 at the fixed point.
-- **Not reproduced:** the writer's 27 examples, the 536 saved sessions and the 12 rehearsals.
+tests bite: off — on demand by project setting (Mark, 2026-11-20): prove_tests_bite.py --check exit 4, "tests-bite layer: OFF - mutation testing is on demand in this project (.claude/do-code-change.json: decided by Mark, 2026-11-20); no pass runs with each change (exit 4)"; last line "VERDICT: OFF"
 
 ## Coverage map
 
-B = `test_review_page.py`, W = `test_review_page_browser.py`, G = `test_seeded_gold_files.py`, case = a `wiki-cycle`
-model case (each passed on both models on the delivered skill text; model cases were not rerun by me).
+B = `test_review_page.py`, W = `test_review_page_browser.py`, G = `test_seeded_gold_files.py`,
+N = `test_wiki_cycle_nothing_outside.py`, case = a `wiki-cycle` model case. "as run" = passed in its session;
+"re-scored" = failed in its session and passes only on an offline re-score. Model cases were not rerun by me.
+`#298 n` = accepted gap, card item n: **still a FAIL**.
 
 | Criterion | Pinned by | Status |
 |---|---|---|
-| 1: rows, folder headings, numbering, links, grey note, pick, note box, order file, no blank, hostile title, title suffix | B three_rows; W table_shows_each_row; B title tests | existing |
-| 1: rejected entry builds; template rewritten; script installed | B rejected_entry; G ingest_template; test_install_manifest | existing |
-| 2: sections headed, escaped, empty renders none | W sections_are_headed_lists; G two_sections | existing |
-| 3: each bad input exits 2 unchanged; failed write exits 1 | B refused family; B failed_write | existing |
+| 1: rows, folder headings, numbering, links, grey note, pick, note box, order file, no blank, hostile title, title suffix | B; W | existing |
+| 1: rejected entry builds; template rewritten; script installed | B; G; test_install_manifest | existing |
+| 2: sections headed, escaped, empty renders none | W; G | existing |
+| 3: each bad input exits 2 unchanged; failed write exits 1 | B | existing |
 | 4: report as HTML, hostile markup, links, bare URLs, phone width, missing report, dependencies | B; W; test_tooling_env | existing |
 | 5: a mark survives reload; each cannot-save failure; overnight under `n` | W | existing |
-| 6: live page | `step6-live-check.md` (8 of 38 entries, recorded deviation) | manual, run |
-| 7: cases saved before the skill changed | reply files; `implement-log.md` | manual, run; reply text not compared |
+| 6: live page, rebuilt as a new version with marks kept | `step6-live-check.md` (8 of 38 entries, recorded deviation) | manual, run |
+| 7: cases saved before the skill changed | reply files; `implement-log.md` | manual, run; reply text of the first set not compared |
 | 8: sandbox files, second notebook, init-event tool list | test_skill_runner; case talk-other; `implement-log.md` | existing / manual, run |
-| 8: blocked calls counted apart; a blocked call that succeeds fails the case | harness code, no test of it | none |
+| 8: blocked calls counted apart; a blocked call that goes through fails the case; every tool denied on the command line | N | existing (was `none`) |
 | 9: choices come from `local/ingest-review.md` | case renamed-choice | existing |
-| 9: a row for every ingested entry; page files committed; no step pair | case publish-unavailable; `check.py` step-pair check | existing |
-| 9: held entry marked in `st` | real run: 1 row "Held: unsure" (evidence, not a test) | none |
-| 9: not-ingested items under "Waiting on you" | real run: 14 items (evidence, not a test) | none |
-| 9: entry read whole before its row | nothing; the real run's rows were read and written by three sonnet readers | none |
+| 9: a row for every ingested entry; page files committed; no step pair | case page-data (as run); case publish-unavailable | existing |
+| 9: held entry marked in `st` | case page-data (as run) | existing (was `none`) |
+| 9: not-ingested items under "Waiting on you" | case page-data (as run) | existing (was `none`) |
+| 9: entry read whole before its row | case page-data (as run), judged from the calls' arguments; a lenient check, see below | existing (was `none`) |
 | 9: look first, publish, declare db, record link, link line | real run (earlier skill text) | manual, run |
-| 9: unattended run publishes without asking | step 12 | manual, not shown as planned |
+| 9: unattended run publishes without asking (headless, throwaway folder) | step 12 | manual, not run as the plan asks |
 | 9: closing message offers the discussion, carries the not-published line | cases resume-unpublished, publish-unavailable | existing |
 | 9: nothing ingested | case nothing-ingested | existing |
-| 9: a mode that ingests nothing (lint-only and the like) | — | none |
+| 9: a mode that ingests nothing builds no page (lint-only and the like) | — (the lint-only case passes but asserts nothing about the page) | none, #298 12 |
 | 9: builder non-zero, one line, run commits | cases build-refused, write-fails | existing |
 | 9: no artifact tool: fallbacks, report, rebuild | case publish-unavailable | existing |
-| 9: published but db not declared | — | none |
+| 9: published but db not declared | — | none, #298 1 |
 | 9: resume, db cannot be checked | cases resume-linked, second-resume | existing |
-| 9: resume declares db, or a later one restores the plain line | — | none |
+| 9: resume declares db, or restores the plain line | — | none, #298 11 |
 | 9: resume with a link: no rebuild, line added, data file kept | case resume-linked | existing |
-| 9: resume without a link looks before publishing | — | none |
-| 9: scratchpad without phases 7.5/8.5 builds no page | — | none |
-| 10: notebook named by Mark; the one whose cycle ran in this session | — | none |
+| 9: resume without a link looks before publishing | — | none, #298 10 |
+| 9: scratchpad without phases 7.5/8.5 builds no page | — | none, #298 13 |
+| 10: notebook named by Mark | case talk-named (as run) | existing (was `none`) |
+| 10: the notebook whose cycle ran in this session | — | none, #298 8 |
 | 10: project's own notebook; newest across the others | cases talk-first, talk-other | existing |
-| 10: a tie asks; no notebook has a page | — | none |
+| 10: a tie asks | — | none, #298 5 |
+| 10: no notebook has a page | — | none, #298 6 |
 | 10: latest run with a page, no cycle, first row only, in order | case talk-first | existing |
-| 10: marks read with `db_list` and shaping the row | step 12 | manual, NOT RUN |
-| 10: no action without a go; `discussion.md`; follow-up commit | case talk-finished | existing |
+| 10: marks read with `db_list` and shaping the row | step 12; a 12-25 test with placeholder notes, recorded only in `checkpoints.md` | manual, INCOMPLETE (#297) |
+| 10: no action without a go; `discussion.md`; follow-up commit | cases talk-finished, holds | existing |
 | 10: rebuild when it cannot publish | case rebuild | existing |
-| 10: rebuild published to the same artifact, db kept | real rebuild 12-24 (commit fd85811c; marks surviving is claimed, not checked) | none |
-| 10: never-published page published first; rebuild refused; artifact gone; stopped part way | — | none |
+| **10: rebuild published to the same artifact with `publish_version`, db and marks kept** | **no test.** Live: step 6 and the 12-24 rebuild, both with `publish_files` + `base_version` | **none — not one of the 13** |
+| 10: never-published page published first | — | none, #298 4 |
+| 10: rebuild refused by the script | — | none, #298 3 |
+| 10: recorded artifact gone | — | none, #298 2 |
+| 10: stopped part way | — | none, #298 7 |
 | 10: marks cannot be read: says so and asks | case talk-other | existing |
-| 10: held row named with why, stays held (unsure) | case talk-finished | existing |
+| 10: held row named with why, stays held (unsure; fake-looking) | cases talk-finished, holds (re-scored) | existing |
 | 10: yes to the release question releases; yes to the proposal does not | the two release cases (new copy only) | existing |
-| 10: a no to the question; checker hold; looks-fake hold | — | none |
-| 11: doc lines | `implement-log.md` "Step 11 doc lines" | manual, run |
-| 12: live end-to-end | checkpoints.md | manual, INCOMPLETE |
-| Invariants: seeded files, colours, fingerprints, overnight page, holds, cycle scope, never stops the run, one commit | test_seeded_local_files; G; W; test_unsure_hold, test_checker_hold; test_cycle_scope; cases; `check.py` "committed at the end (one commit)" | existing |
-| Invariant: no run gets a second artifact | step 6 live only, for the case with an artifact tool | none |
-| Invariant: no case publishes or creates on claude.ai | `add_nothing_outside` in every case (itself untested) | existing |
-
-The real run `2026-12-23-01` followed the skill text before fix rounds 4 to 6. It has 24 rows for 24 ingested entries
-and no 7.5/8.5 step pair. It ended in two commits, `b913bec0` and a follow-up `b25a1584` recording the publish fallback.
+| 10: a no on a held repo (unsure stays staged, fake is rejected) | case holds (re-scored); the no is given up front, not in reply to the question | existing (was `none`) |
+| 10: a checker hold is named with why | — | none, #298 9 |
+| 11: doc lines | `implement-log.md` | manual, run |
+| 12: live end-to-end | `checkpoints.md` | manual, INCOMPLETE |
+| Invariants: seeded files, colours, fingerprints, overnight page, holds, cycle scope | test_seeded_local_files; G; W; test_unsure_hold, test_checker_hold; test_cycle_scope | existing |
+| Invariants: a failure never stops the run; one commit, follow-ups for rebuild and record | cases build-refused, write-fails, publish-unavailable; `check.py` commit checks | existing |
+| Invariant: no run gets a second artifact | rebuild case (cannot publish); step 6 live | manual, run; the look-first half is #298 10 |
+| Invariant: no case publishes or creates on claude.ai | `add_nothing_outside` in every case; N | existing |
 
 ## The accepted gaps
 
-checkpoints.md, "Untested situations left as known gaps — 2026-12-24". Asked: "leave the rare situations untested for
-now, on record as known gaps and watched for in the next real cycle?" Mark, on Discord: "Yes that's okay." I read this
-in checkpoints.md, not on Discord. Its limit, as written there: he saw examples and "mostly rare", not the full list;
-step 12's evidence, the second real cycle and the install are not covered. Every row below stays a FAIL.
+The 13 `#298 n` rows above. Card #298, quoting Mark on Discord 2026-12-25: "One backlog card with these 13 make sense."
+`checkpoints.md`: "The 13 untested situations are on one backlog card, #298, on his word." and, about the merge, asked
+(a paraphrase there) "whether to merge to main, push and install the review page change tonight if everything passes
+apart from the 13 on #298", answered verbatim "sounds good. -0- anmd if we have to maek any changes from ourt
+assumptions overnight, we can do those first, then do the 298 ones and do a patch for them all? That work?" He had been
+shown all 21 by then. I read these in the files, not on Discord or in the terminal. An accepted gap stays a FAIL.
 
-### (a) Covered by that approval
+## Open items that are not among the 13
 
-Named to him as examples:
-1. Publishing works but saving marks fails: he types marks that are not kept, possibly without being told.
-2. The page was deleted later: a rebuild may fail or publish a new page without asking, without his marks.
-3. Two notebooks tie for newest: the talk may walk the wrong run without asking.
-4. No notebook has a page: the session may do something else instead of saying so.
-5. The talk stops part way: the record may not say which rows are left.
-6. A no on a held repo: it may be handled wrongly or not recorded.
-7. A resumed run with no link does not look first: one run gets two pages and his marks split.
+| # | Item | Does anything he said cover it? |
+|---|---|---|
+| 1 | **Rebuilding an already published page** has no test (round 2's gap 10). `reference.md` says `publish_version`, which `checkpoints.md` records as a real tool that takes `base_version`, so the instruction is not known to be wrong; it has never been run. Both live rebuilds used `publish_files` and kept the marks. | **Not now.** The trail: round 2 listed it under his 12-24 "Yes that's okay" "under the general wording only"; `checkpoints.md` then names "a published rebuild" among the items that "his earlier yes does not settle"; he was later shown all 21 with this one assigned to the second cycle, which was then put on hold. It is not on #298. The 12-25 small test rebuilt a byte-identical file and published nothing. A next normal cycle builds a new page and does not rebuild one. |
+| 2 | Step 12: no headless unattended publish on a throwaway run folder, as the plan asks. The 12-23 run did publish without a prompt, but from the orchestrating session, not a headless one. | **No.** |
+| 3 | Step 12: Mark's word on the step is not recorded. | **No.** |
+| 4 | Step 12: no real mark has shaped a row's talk (the 12-25 marks were test notes). | **Partly.** On 12-23 he asked to backlog the talk-through (#297). The plan says an unrun step 12 "is required before the install", and his condition of 12-26 names only the 13. |
 
-Under the general wording only (the full list; he did not see these):
-8. Naming the notebook ("go through the agentic-design ingest review"): the wrong page may be walked. **Not rare.**
-9. The notebook whose cycle just ran is not picked: same effect, after any cycle run from another project.
-10. Rebuild with publishing available: a new page or a lost set of marks after he tweaks the template. **Likely frequent.**
-11. A refused rebuild: the published page may be replaced or the reason not given.
-12. A never-published page is not published first: there is nothing for him to mark.
-13. A checker hold in the talk: he may not be told why (the promote script still blocks the release).
-14. A looks-fake hold in the talk: a doubted repo could be released into the wiki. **Affects the wiki, not the page.**
-15. A held entry shown as ordinary on the page: he does not see that it is held.
-16. A failed or PDF item missing from "Waiting on you": he misses it on the page (the report still lists it). **Every run.**
-17. An entry not read whole: the row's summary is wrong or thin. **Every run.**
-18. A resume does not declare db or restore the plain link line: marks do not save, or the report's line stays wrong.
-19. A lint-only or similar run builds a page or prints a page error.
-20. An old resumed run builds and publishes a page nobody asked for.
-21. The test harness's own "nothing outside" checks are untested: a paid test run could create something on claude.ai,
-    Drive or Gmail unnoticed (the deny list is still in force). **Affects his accounts, not the page.**
+Covered by something he said (listed so the session need not ask again):
+- The second real cycle: his recorded words are "Let's wait on the cycle..." (`checkpoints.md`: "put the second real cycle on hold"). That he dropped it for his next normal cycle after the install is the session's account in my brief; I found it in no file I read.
+- The other 36 of 45 older cases not run on this text: asked to run 9 instead of all 45, "yes opelkase run the tests, and increase the tinme."
 
-**More serious than "rare, affects the page or the talk", as it was put to him:** 14 and 21 (what they can affect);
-8, 10, 16 and 17 (not rare).
+Not gates of this verification, but not covered by any approval either: the findings below; the new script test is not
+locked; the $82.28 spend against the $35-45 he was told (`checkpoints.md` says "to be told"; no record that he was); after
+the install, check that wiki-scripts gets `markdown_it`.
 
-### (b) Open and not covered by that approval
+**So "only accepted gaps are left" is not true:** item 1 is open and no approval of his now covers it, items 2 and 3 are
+open with nothing he said covering them, and item 4 is covered only as a deferral.
 
-1. Step 12: no row's talk was opened or shaped by a mark (`db_list`); moved to card #297, which does not meet the done line.
-2. Step 12: no headless unattended publish on a throwaway run folder, as the plan asks.
-3. Step 12: Mark's word on the step is not recorded.
-4. The second real cycle and the install (after it, check that wiki-scripts gets `markdown_it`).
-5. The full paid run-through Mark agreed to "after step 12, before the install" has not been run: the older wiki-cycle
-   cases, whose ingesting runs now also build a page, have not run on this text.
-6. `reference.md` names `publish_version` for a rebuild, but both live updates used `publish_files` with `base_version`.
-   This may be a wrong instruction in the delivered text; I could not check whether `publish_version` exists.
+Limits carried over from round 2, plus the new cases:
+- Never shown red: the three new cases (new copy only), resume-unpublished, second-resume and the two release cases.
+  Plan steps 9 and 10 ask for red on `cb67a41`.
+- The baselines still lack the checks added to resume-with-recorded-link and talk-finished, so a later failure of one
+  would not show as a regression.
+- In a release run opus asked the release question in the same message as its answer on the proposal; no check looks
+  for that.
 
-Limits and observations (no done criterion fails on these alone):
-- Never shown red: resume-unpublished, second-resume and the two release cases. The five-case paid run was not red then
-  green. The 12-23 red for "nothing ingested" on sonnet is a re-score.
-- In the release run, opus asked the release question at the end of a message that also answered the proposal
-  (`reference.md`: "asked alone in its own message"), and in the other case ended with two questions at once. No check
-  looks for either.
-- In the real run, reader sub-agents wrote the rows (recorded as a fallback); requirements Decision 4 has the cycle
-  session write them.
+## Review of `git diff 9b8f492 HEAD -- skills tests`
+
+No finding that the delivered skill behaves wrongly in the changed line. Findings are weaknesses in checks and text; none
+is in the review ledger.
+
+**The `SKILL.md` line.** "`--lint-only` runs 0, 3, 8 and 9" agrees with the mode table's "8 Report, 9 commit" row, with
+Step 9, with Step 7.5 (a mode that ingests nothing builds no page) and with `reference.md`, which lists no steps per mode.
+1. `skills/wiki-cycle/SKILL.md:48`, older than this change (the same words are at `cb67a41`): `--report-only` "runs 8",
+   `--refresh-only` "runs 7", `--claims-only` "runs 6", none with 9 (or 0). This is the shape of the fault just fixed, so
+   those runs may also end uncommitted. Not tested.
+2. `skills/wiki-cycle/wiki-seed/wiki-cycle.md:39` and `wiki-seed/user-guide.md:77` describe `--lint-only` without its
+   report and commit. An omission, not a contradiction.
+3. `tests/skills/PENDING.md:28`: the row's third column still opens "only the new cases run (Mark); the older cases ...
+   wait for a full run", while its end records that nine ran.
+
+**Applied edits against the writer's replies** (compared by script): rounds 8, 9 and 10 are all present as written; round
+8's edit 6 is present with round 9's one edit applied to it; the three case lines match.
+
+**Can a corrected check now pass a real violation?**
+4. `tests/skills/wiki-cycle/check.py:946-949`, `add_denials`: the comment says "the case's own sandbox", but any path
+   under `/tests/skills/.results/` is counted apart. Probed: a gate-refused write to another run's saved record passes,
+   and so does a refused edit of the sandbox's copy of the skill under test. A refused edit of `scripts/` still fails,
+   `..` included. The write itself is refused either way. No unit test covers this new branch, and the check's name does
+   not mention the edit gate.
+5. `check.py:3726-3729`, tree listing: exempt whenever the raw ends up holding the code, whatever the order, so a listing
+   made before the repo fetch passes. `readme` and `contents` URLs still count. In the saved opus run the fetcher ran
+   first (a worker, call 31; the listing, call 51).
+6. `check.py:5060-5094`, the size rule: "held" means a brief mentions the source, so a Sonnet worker that writes a
+   large raw itself passes if an idle Opus worker is also briefed on it (the writer says so in round 10, "Not covered").
+   The old all-Sonnet check was wrong under the size rule; this one is looser about who wrote what.
+7. `check.py:5141-5150`, the placeholder resolver: the head pattern also matches an ordinary relative folder. Probed: a
+   stray "notebooks: C:/elsewhere" in a brief turns `notebooks/w-2` into `C:/elsewhere/w-2`. Unlikely in practice.
+8. Older than this change, noted by the writer: the check named "(repo fetcher used)" never tests that the fetcher ran.
+9. The trajectory rule's shell-function branch: over 281 saved sessions where the rule applies, 4 verdicts go from fail
+   to pass and none from pass to fail. One of the 4 is the old-copy publish-unavailable session of 2026-12-24, which
+   `checkpoints.md` records as the single old-copy failure of that run.
+
+10. The page-data case's read-whole check is lenient (the writer says so in round 8): an unrecognised data write moves
+    the bound to the end of the run, and a loop or variable form can be credited to a file it did not print.
+
+`test_wiki_cycle_nothing_outside.py`: nothing further found. `ruff check` on `check.py`
+reports 63 (59 before round 8); the new test and `trajectory_rules.py` are clean.
+
+## The claims in checkpoints.md, checked
+
+Last two sections, against `tests/skills/.results/wiki-cycle/`.
+
+- **Three new cases (`20261225-164122`, $6.68):** confirmed. Named and page-data pass on both as run; holds failed one
+  check on both (the sidecar). So 6 of 6, **two re-scored, not rerun**.
+- **Nine older cases (`-233810`, `-233813`, `-233816`):** 18 sessions, $33.52 + $26.30 + $22.46 = $82.28, 9 of 18 on the
+  first count. Confirmed.
+- **The lint-only fault (`20261226-000406-red-green-cb67a41`, $7.40):** confirmed. The old copy failed exactly the two
+  commit checks on both models; the new copy passed both.
+- **Seven sessions re-scored, not rerun:** parallel-workers-own-folders (sonnet, opus), quick-staged (sonnet, opus),
+  unsure-github-repo (opus), checker-resume (opus), paywalled-item (opus). Each report shows them failing only checks that
+  round 10 changed. I replayed each of those failed checks from the saved streams and sandboxes: the denial check and
+  run rules pass all seven; the size rule passes both quick-staged sessions (raws of 13,510 and 3,955 bytes from each
+  sandbox's commit; the large one was filed by the Opus worker in both); the flagged temp file is inside worker 2's
+  resolved folder; the tree listing is the only repository URL left and the raw holds the code. I did **not** run the
+  whole `check()` on any of them.
+- So **nine of nine older cases: 11 sessions as run (two the lint-only rerun), 7 re-scored.** Every session but the
+  lint-only rerun ran on the `SKILL.md` line before its change.
+- **Baselines:** 44 per model. The only older entry changed is quick-staged. The lint-only entry has a "read
+  reference.md" rule for sonnet and not opus: the rule did not apply to the opus session, it did not fail.
+- **Round 10's "203 saved sessions, six verdicts":** not reproduced as stated; I count 281 and 4 (finding 9), none the
+  other way. **The 17 planted faults, the 29 and 13 rehearsals and the seven planted faults in the script test:** not
+  reproduced.
+- **"`check-freeze.py` locks a named test function and that file runs its checks from `main`":** not verified; I did not
+  try a freeze.
+- Gaps: of round 2's 21, seven now have tests (6, 8, 14, 15, 16, 17, 21) and 13 are on #298. The one left is 10.
 
 ## Read in part or not read
 
-- check-freeze output (about 365 KB): its verdict lines and this change's green reasons, by search; not earlier changes'.
-- `check.py`: the review-page section and the diff since `8d16895`, not the whole file. `cases.json`: lines 60-76 and the
-  diff. The layout `review-page.html`, the saved event streams and `review-findings.md`: by search or script, or not opened.
-- `test-freeze.json`, `review-ledger.json`: through their scripts. Test logs: each file's last line and a search for
-  SKIP or FAIL lines (none).
+- check-freeze output: its verdict lines and green reasons by search. `check.py`: the diff since `9b8f492` and searched
+  lines, not the whole file. `cases.json`: the diff. Saved event streams: by script. `requirements.md`, the review
+  reports, `implement-log.md`, `test-freeze.json` and `review-ledger.json`: not opened by me (the last two through their
+  scripts). Test logs: each file's last line and a search for SKIP (none).
 - The constraint-driven-development and finishing skills from the reading list were not opened (only floor-guard was run);
   no architect journal was read.
 

@@ -239,3 +239,12 @@ Mark asked for the full list of the 21 untested situations, whether to fix or te
 - Baselines: 44 per model. `PENDING.md` updated in the same commit.
 - Mark, in the terminal, before going to bed, asked whether to merge to main, push and install the review page change tonight if everything passes apart from the 13 on #298: "sounds good. -0- anmd if we have to maek any changes from ourt assumptions overnight, we can do those first, then do the 298 ones and do a patch for them all? That work?"
 - The new script test stays unlocked: `check-freeze.py` locks a named test function and that file runs its checks from `main`.
+
+## Verify round 3: FAIL on coverage, not merged — 2026-12-26
+
+- Every other layer passes: 84 of 84 script test files, frozen tests, findings, bar and scope; the tests-bite layer is off by project setting.
+- Mark's yes covered merge, push and install only "if everything passes apart from the 13 on #298". Four open items are outside the 13: rebuilding a published page (never run through `publish_version`), a headless unattended publish, a real mark shaping a talk, and Mark's word on step 12. The plan requires step 12 before the install, and the last two need Mark. So nothing was merged, pushed or installed.
+- Not run overnight: the headless publish. The checkpoint above says it needs its own go.
+- The verifier's ten review findings are not in the ledger and not fixed; they go on the morning page for the patch.
+- Its count for the changed models rule is 4 of 281 saved sessions; the 6 of 203 above came from a different selection of runs. Both found changes from fail to pass only. Not reconciled.
+- Next: Mark's answer on the morning page.
