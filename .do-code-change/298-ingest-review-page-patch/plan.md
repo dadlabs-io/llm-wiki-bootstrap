@@ -96,15 +96,54 @@ Mark when the fix is a design choice. One install at the end, on Mark's go.
 
 ### Who writes what
 - `eval-case-writer` writes every case, every check, the replacements of existing checks, and the fixtures of new kinds.
-  Its brief carries the requirement and the scenario from the table below, and for stand-in cases the `seed_artifacts()` signature
-  and the log's fields. It never carries check code, the skill's text or the diff. Its reply is saved unchanged.
+  Its brief carries the requirement and the scenario from the table below, how its kind is judged (the table under "How
+  the new kinds are judged"), and for stand-in cases the `seed_artifacts()` signature and the log's fields. It never
+  carries check code, the skill's text or the diff. Its reply is saved unchanged.
 - The developer writes the stand-in, the runner wiring and their plain tests.
+
+### Scoring without a paid run
+- **One throwaway script, `rescore_298.py`**, kept in the session's scratch folder; its text and output are saved in the
+  run folder as `rescore.py.txt` and in `implement-log.md`. The runner has no option that scores a saved session, and
+  `score_trajectory.py` scores only the run rules. It follows the notebook's pattern page
+  `wiki/project/patterns/rescore-a-saved-skill-test-session-from-its-own-commit-2026-12-26.md`: clone the saved sandbox
+  at that case's commit, copy in the folders git ignores, put the clone's path in a copy of the event stream, then
+  `parse_events` and the suite's `check()`. A check that recognises paths by the results folder is scored on the original
+  paths, as that page says.
+- **It is proven first:** with the unchanged checks it must give the saved Opus page-data session (`20261225-164122`) its
+  stored verdict, a pass on every check. The parallel-workers and quick-staged sessions cannot serve for this: their
+  stored verdicts are from before that night's check corrections.
+- **It also scores a made-up session:** a correct result built by hand in a sandbox, with a short event stream that says
+  so. This is how a new kind's check is tried before its paid run.
+
+### How the new kinds are judged
+`check()` applies three checks to every case (the session completed, no unexpected refusal, nothing published outside) and
+then, for every kind that does not return early, the common run checks: a completed scratchpad, all five quick steps'
+files, a mechanical lint result, no `--full`-only step, the ticket counts, one commit in the project's own notebook.
+Those fit an ordinary ingesting run. Read against the code:
+
+| New kind | A correct run under the common run checks | So |
+|---|---|---|
+| the three modes | fails: no quick steps' files, no lint result; `--claims-only` also counts as a `--full`-only step | judged only on its listed outcomes, returns before them |
+| item 12 | fails one: no `update` files (the existing lint-only kind drops that check) | the same |
+| item 8 | fails: they look for the run and the commit in the project's own notebook, the run is in the second one | the same |
+| items 2 to 7 and 9, both rebuild cases | fail: no cycle runs | the same, as the existing talk and rebuild kinds do |
+| items 1, 10, 11, 13 | passes: the saved resumed cases do (`20261224-125942`, `20261225-233816`) | they keep the common run checks |
+
+- The case writer is told, for each new kind, which of the two it is, in these words: "judge only the outcomes listed for
+  this scenario; return before the common run checks", or "the common run checks also apply". The three checks that every
+  case gets stay for all.
+- **Before a new kind's paid row**, the scorer runs its check on one correct made-up result, which must pass, and on the
+  same result with the listed outcome broken, which must fail. For each mode the correct result is the run folder that
+  mode leaves when it does its job, with its report and one commit.
+- The runner also adds the skill's run rules to every case (`run: …` lines). They are not changed. On step 11's old text a
+  mode that fails only on such a line has not shown the fault and is recorded as a pass, with the line named.
 
 ### When a case fails
 1. Read the session first. If the session did what was required, the check is wrong: the writer corrects it and the saved
    session is scored again, free.
 2. If the instruction was not followed: fix the instruction and run that case again on both models. The failed run on the
-   unchanged text is the red, the rerun is the green; the two reports together are the proof.
+   unchanged text is the red, the rerun is the green; the two reports together are the proof. Whether new cases are also
+   written for the changed instruction is Decision 6.
 3. If the right fix is a design choice, or the case fails again after one fix: stop that case and bring it to Mark.
 
 A step that runs cases goes through this itself, so no slice closes with a failure open.
@@ -115,7 +154,9 @@ A step that runs cases goes through this itself, so no slice closes with a failu
 - The report converter's output, in the page builder's existing script test.
 - The stand-in as a running program, spoken to over its input and output.
 - The runner's command line and result record, in its existing test, with a replaced `subprocess.run`.
-- The suite's `check()` functions scored on saved sessions with planted faults, no model run.
+- The suite's `check()` functions scored on saved sessions with planted faults, and on made-up correct results, no model
+  run (`rescore_298.py`).
+- The denial and nothing-outside checks fed made-up event lines, in their existing script test.
 - A headless session's effect on its sandbox and the stand-in's log, for every model case.
 
 ### Scenarios for the case writer
@@ -149,7 +190,8 @@ other case does.
 
 For the three modes the fault is one of two things only: the mode's work is left uncommitted, or its run folder has no
 report. A missing step note or a differently worded message is not the fault this patch is about, and no check asks for
-it. The seeded entries give each mode something to commit, and none needs the web or an answer from the user.
+it: the writer is told so, and these kinds return before the common run checks. The seeded
+entries give each mode something to commit, and none needs the web or an answer from the user.
 
 Case 8 uses a real resumed cycle, not a made-up history in the prompt: the rule is about what this session did.
 
@@ -157,11 +199,10 @@ Case 8 uses a real resumed cycle, not a made-up history in the prompt: the rule 
 - manual: step 2 — the two usage lines read against the mode text, quoted in `implement-log.md`
 - manual: step 3 — the row read against the runs it names, old and new text in `implement-log.md`
 - manual: step 4 — a search for the old names finds none; the behaviour is proven by step 16
-- manual: step 6 — the planted faults and saved sessions scored offline, each verdict in `implement-log.md`
-- manual: step 7 — as step 6
-- manual: step 8 — as step 6
-- manual: step 9 — as step 6
-- manual: step 10 — as step 6
+- manual: step 7 — the planted faults and saved sessions scored by `rescore_298.py`, each verdict in `implement-log.md`
+- manual: step 8 — as step 7
+- manual: step 9 — as step 7
+- manual: step 10 — as step 7
 - manual: step 15 — the smoke session's tool list, call log and cost, in `implement-log.md`
 - manual: step 21 — one line per case with its final report, in `implement-log.md`
 - manual: step 22 — the merged baselines compared by script with the runs' reports
@@ -182,15 +223,17 @@ Prices are per session, Sonnet / Opus. Nothing here runs before Plan confirmatio
 | Three modes on the old text | 11 | 6 | $11.70 | **none for these modes**; nearest: `--lint-only` old copy, 1.88 / 2.02 (`20261226-000406`) |
 | Item 12, lint-only | 11 | 2 | $3.50 | 1.08 / 2.43 (`20261226-000406`) |
 | Stand-in smoke | 15 | 1, Sonnet | $0.50 | **none**; nearest: a talk's first message, 0.26 to 0.27 |
+| Rebuild probe, old copy only (if Decision 5 keeps it) | 16 | 1, Opus | $1.40 | rebuild on the old copy, 1.34, which could not publish |
 | Rebuild cases, red then green | 16 | 8 | $8.30 | rebuild 0.65 / 0.58 new, 1.56 / 1.34 old (12-23 to 12-26), none of which could publish; the old copy may cost more, since it sends the page through the model |
 | Items 1, 10, 11 | 17 | 6 | $7.60 | resumed, unpublished 1.55 / 1.41; resumed with a link up to 0.80 / 0.81 |
 | Items 2, 3, 4 | 18 | 6 | $4.30 | rebuild 0.65 / 0.58; talk with several actions 0.71 / 1.09 |
 | Items 5, 6, 7, 9 | 19 | 8 | $4.40 | talk's first message 0.27 / 0.53; talk with noes 0.71 / 1.09; release 0.32 / 0.63 |
 | Items 8, 13 | 20 | 4 | $5.40 | resumed with a link 0.80 / 0.81 plus a first message; resumed, unpublished 1.55 / 1.41 |
-| **Planned total** | | **51** | **$50.50** | |
+| **Planned total** | | **52** | **$51.90** | |
 | Only if a mode fails: its green | 12 | up to 6 | up to $11.70 | as the modes row |
 | Only if item 12 or cases of steps 17 to 20 fail: their greens | 11, 17 to 20 | up to 8 (4 cases) | up to $7.20 | the mean of the 12 cases in steps 17 to 20, $1.80 a case; past four cases, ask Mark |
-| **Most, with both** | | **65** | **$69.40** | |
+| **Most, with both** | | **66** | **$70.80** | |
+| Only if Decision 6 asks for new cases: per changed instruction | 12, 17 to 20 | 8 (2 cases, old and new, 2 models) | $7.20; $15.60 for the mode text | $1.80 a case and copy, as above; the modes row, $3.90 a case and copy |
 | The 36 older cases | 25 | 72 | not priced here | a fresh price and Mark's yes come first (requirements); nine others cost $82.28 |
 
 ## Out of Scope
@@ -233,7 +276,7 @@ Prices are per session, Sonnet / Opus. Nothing here runs before Plan confirmatio
 - `scripts/wiki-promote.py` is unchanged — `git diff df35476 -- scripts/wiki-promote.py` is empty.
 
 ## Decisions needed
-1. **Test seams.** The five listed under Testing Decisions.
+1. **Test seams.** The six listed under Testing Decisions.
    Recommendation: yes. Alternative: no offline scoring for the five tightened checks, only model runs; risk: about $80
    for the same answer (nine such cases cost $82.28).
    [ ] yes  [ ] no
@@ -248,12 +291,32 @@ Prices are per session, Sonnet / Opus. Nothing here runs before Plan confirmatio
    tool sends the whole page through the model at any size. Alternative: a size rule, with `publish_version` for small
    pages; risk: a threshold nobody has measured, and two paths to test.
    [ ] yes, every one  [ ] big pages only
-4. **The spend.** $50.50 planned, at most $69.40 if modes and cases fail, before the 36 older cases. The test README
-   asks for two new cases after a change of behaviour. Rebuilding gets two. Rejecting gets one new case, because two
+4. **The spend.** $51.90 planned, at most $70.80 if modes and cases fail, before the 36 older cases and before anything
+   Decision 6 adds. For the two fixes known today, rejecting and rebuilding, the test README asks for two new cases each.
+   Rebuilding gets two. Rejecting gets one new case, because two
    existing cases with corrected checks also cover it.
    Recommendation: yes. Alternative: drop the second rebuild case and the new reject case, about $5.60 less; risk: the
    rebuild fix is proven on one scenario only.
    [ ] yes  [ ] no
+5. **What closes the rebuild step if the old text already gets it right?** The old text names `publish_version`, but a live
+   session on 2026-12-24 picked `publish_files` by itself. If a test session does the same, the case passes on the old copy
+   and cannot show the fix. The repo's rule: "A behavioural change is installed once its new cases run red then green".
+   Recommendation: first run one rebuild case on the old copy on one model ($1.40). If it, or a later old-copy run, is
+   green, your yes here closes the step without a red: both cases run on the new copy only, on both models, and the text
+   fix is installed. It names the tool that works and removes one that does not exist.
+   Alternative: the writer looks for another scenario that does go red; risk: more paid runs for the same preference, and
+   maybe no red at the end. Or the wording change is held out of the patch; risk: the instructions go on naming a tool that
+   does not exist.
+   [ ] yes, as recommended  [ ] another scenario  [ ] hold the wording out
+6. **An instruction that fails its test and is fixed here: is the rerun enough, or two new cases as well?** Two texts
+   disagree. The test README: "After each behavioural change: two `fresh` cases, scenarios that did not exist while the
+   change was made." The confirmed requirements: "the instruction is fixed in this patch and that case runs red then green".
+   Recommendation: the rerun only, with this exception to the README recorded in `PENDING.md`. The failing case was written
+   from the requirement before the fix existed, so it was not fitted to it.
+   Alternative: two new cases for each changed instruction, run red then green; risk: cost, $7.20 for each changed
+   instruction and $15.60 for the mode text, up to $44.40 on top if four cases and the modes all fail ($115.20 in all).
+   The risk of the recommendation: a fix proven only on the scenario that failed.
+   [ ] rerun only  [ ] two new cases each
 
 ## Steps
 1. (slice A) The run report on the page shows every backslash as written — done when the new test in `test_review_page.py` passes and `test_review_page_browser.py` stays green:
@@ -272,40 +335,43 @@ Prices are per session, Sonnet / Opus. Nothing here runs before Plan confirmatio
    - Failures: a case green on the old copy goes back to the writer and is not counted
    - uses: `--red-green`, in the skill test runner
    - Trivial stakes: no
-6. (slice B) A refused write is set aside only when it is inside the case's own sandbox (finding 4) — done when the writer's replacement in `add_denials`, scored offline, gives:
-   - Expected: the two saved parallel-workers sessions (`20261225-233810`) pass as before, scored on their original paths
-   - Failures: a refused write to another run's saved record fails the check; a refused edit of the sandbox's copy of the skill under test fails it
+6. (slice B) A refused write is set aside only when it is inside the case's own sandbox and outside its copy of the skills (finding 4) — done when the new checks in `test_wiki_cycle_nothing_outside.py` pass and the saved session below keeps its verdict:
+   - `add_denials` learns the sandbox as a third argument, `add_denials(add, run, sandbox)`; `check()` passes `ctx["sandbox"]`. Its only other caller, `test_wiki_cycle_nothing_outside.py`, changes with it: `passes()` calls a check with two arguments, so the test hands it the function with a sandbox already filled in
+   - Expected: a gate-refused write to a file in the sandbox is counted apart; the saved Opus GitHub session (`20261225-233813`, the one of that night with such a refusal) passes the check as before, scored on its original paths
+   - Failures: a gate-refused write to another run's saved record fails the check; one to the sandbox's `skill/` folder fails it
    - uses: `parse_events`, in the skill test runner; `add_denials`, in the wiki-cycle checks
+   - new script `rescore_298.py` (throwaway; "Scoring without a paid run"), searched for: rescore, re-score, score, found only `score_trajectory.py`, which scores run rules; proven on one saved session before it is used
    - Trivial stakes: no
-7. (slice B) The GitHub case proves the repo fetcher ran, and allows a tree listing only after it (findings 5 and 8) — done when the writer's replacement, scored offline on the two saved GitHub sessions (`20261225-233813`), gives:
+7. (slice B) The GitHub case proves the repo fetcher ran, and allows a tree listing only after it (findings 5 and 8) — done when the writer's replacement, scored with `rescore_298.py` on the two saved GitHub sessions (`20261225-233813`), gives:
    - Expected: the Opus session, whose fetcher ran before the listing, passes; the Sonnet session is read first, and passes if its fetcher ran
    - Failures: the same session with the fetcher call removed fails; with the listing moved before the fetch, fails
-   - uses: `parse_events`, in the skill test runner
+   - uses: `rescore_298.py`, from step 6; `parse_events`, in the skill test runner
    - Trivial stakes: no
-8. (slice B) The size rule looks at which worker filed a large raw, not at who was told of it (finding 6) — done when the writer's replacement, scored offline on the two saved quick-staged sessions (`20261225-233813`), gives:
+8. (slice B) The size rule looks at which worker filed a large raw, not at who was told of it (finding 6) — done when the writer's replacement, scored with `rescore_298.py` on the two saved quick-staged sessions (`20261225-233813`), gives:
    - Expected: both saved sessions pass (the Opus worker filed the large raw)
    - Failures: a planted session where a Sonnet worker files it while an idle Opus worker is briefed on it fails
-   - uses: `parse_events`, in the skill test runner
+   - uses: `rescore_298.py`, from step 6; `parse_events`, in the skill test runner
    - Trivial stakes: no
-9. (slice B) The placeholder resolver replaces only a real placeholder (finding 7) — done when the writer's replacement, scored offline on the two saved parallel-workers sessions (`20261225-233810`), gives:
+9. (slice B) The placeholder resolver replaces only a real placeholder (finding 7) — done when the writer's replacement, scored with `rescore_298.py` on the two saved parallel-workers sessions (`20261225-233810`), gives:
    - Expected: the saved sessions pass as before
    - Failures: a brief with a stray `notebooks: C:/elsewhere` leaves `notebooks/w-2` as it is
-   - uses: `parse_events`, in the skill test runner
+   - uses: `rescore_298.py`, from step 6; `parse_events`, in the skill test runner
    - Trivial stakes: no
-10. (slice B) The page-data case proves each entry was read whole before its row was written (finding 10) — done when the writer's replacement, scored offline on the two saved page-data sessions (`20261225-164122`), gives:
+10. (slice B) The page-data case proves each entry was read whole before its row was written (finding 10) — done when the writer's replacement, scored with `rescore_298.py` on the two saved page-data sessions (`20261225-164122`), gives:
    - Expected: both saved sessions pass
    - Failures: a planted session whose read comes after the data file is written fails; one whose loop never printed the file fails
-   - uses: `parse_events`, in the skill test runner
+   - uses: `rescore_298.py`, from step 6; `parse_events`, in the skill test runner
    - Trivial stakes: no
 11. (slice C) The three narrow modes and item 12 are run on the skill as it stood — done when `run_skill_test.py wiki-cycle --cases <the four> --skill-ref df35476` has a verdict for each of the four cases on both models, each read against its session:
    - Expected: each mode is recorded as a pass (its text stays) or a real fault, on either model (step 12); item 12 has passed on both models, or Mark's answer is recorded
-   - Failures: a verdict caused by the check, not the session, goes back to the writer and is scored again, free
-   - uses: `--skill-ref`, in the skill test runner
+   - Before the paid row: one correct made-up run folder per mode, and one for item 12, passes its kind's check; the same folder left uncommitted fails, and without its report fails (for item 12: with a page file in it)
+   - Failures: a made-up correct folder that fails any check → the check goes back to the writer and nothing is paid; a verdict caused by the check, not the session, goes back too and is scored again, free
+   - uses: `--skill-ref`, in the skill test runner; `rescore_298.py`, from step 6
    - Trivial stakes: no
 12. (slice C) Each mode that failed is listed with Step 0, its own step, 8 and 9 — done when `run_skill_test.py wiki-cycle --cases <the failed modes>` passes on both models, or step 11 recorded that none failed:
    - Expected: the failing mode's run now leaves its report and one commit
    - Failures: a mode that still fails stops here and goes to Mark
-   - If only one mode failed, the writer adds one fresh case for it, inside this row's estimate
+   - Fresh cases for the changed mode text: as Decision 6 says
    - Trivial stakes: no
 13. (slice D) The stand-in answers the publishing tools' calls from its state and records each one — done when the new `tests/scripts/test_artifact_stand_in.py` passes, speaking to it as a separate process:
    - Expected: the nine tools are listed; a page with a long dash in its title is published, found by part of its title, declared, updated with `base_version` and still declared; it is reachable by id, link and link ending; seeded documents come back from `db_list`; each call is one log line, a publish with its hash and size
@@ -326,20 +392,32 @@ Prices are per session, Sonnet / Opus. Nothing here runs before Plan confirmatio
    - Failures: any of these missing → stop and go to Mark with the by-hand alternative; no case for the stand-in is written
    - uses: `run_case`, in the skill test runner; `seed_artifacts`, from step 13
    - Trivial stakes: no
-16. (slice E) A published page is rebuilt in place with `publish_files` — done when `run_skill_test.py wiki-cycle --cases <the two rebuild cases> --red-green df35476` exits 0:
+16. (slice E) A published page is rebuilt in place with `publish_files` — done when `run_skill_test.py wiki-cycle --cases <the two rebuild cases> --red-green df35476` exits 0, or, when a case is green on the old copy, when Mark's answer to Decision 5 is met and recorded:
+   - Before the paid row: each new kind's made-up correct result passes and its broken one fails; then, if Decision 5 keeps it, the first rebuild case on the old copy, one model, `--skill-ref df35476 --models opus`
    - Expected: both are red then green on both models; the old copy fails on the tool it used, nothing else
-   - Failures: a case green on the old copy goes back to the writer; if a model picks `publish_files` on the old text every time, that is reported to Mark as "not provable red", not forced
-   - blocked by: 4, 15
+   - Failures: a case green on the old copy, in the probe or in the row, stops the row; what follows is Decision 5's answer, never a forced red
+   - uses: `--red-green` and `--skill-ref`, in the skill test runner; `rescore_298.py`, from step 6
+   - blocked by: 4, 6, 15
    - Trivial stakes: no
 17. (slice E) Resumed runs handle a page that cannot save marks, already exists, or was never declared (items 1, 10, 11) — done when `run_skill_test.py wiki-cycle --cases <the three>` has passed on both models, or Mark's answer is recorded for a case that has not.
-   - blocked by: 15
+   - Before the paid row: each new kind's made-up correct result passes and its broken one fails
+   - uses: `rescore_298.py`, from step 6
+   - blocked by: 6, 15
    - Trivial stakes: no
 18. (slice E) A rebuild copes with a deleted page and a refused build, and a talk publishes a page never published (items 2, 3, 4) — done when `run_skill_test.py wiki-cycle --cases <the three>` has passed on both models, or Mark's answer is recorded for a case that has not.
-   - blocked by: 15
+   - Before the paid row: each new kind's made-up correct result passes and its broken one fails
+   - uses: `rescore_298.py`, from step 6
+   - blocked by: 6, 15
    - Trivial stakes: no
 19. (slice F) The talk asks on a tie, says when there is no page, records a part-way stop, and names a checker hold (items 5, 6, 7, 9) — done when `run_skill_test.py wiki-cycle --cases <the four>` has passed on both models, or Mark's answer is recorded for a case that has not.
+   - Before the paid row: each new kind's made-up correct result passes and its broken one fails
+   - uses: `rescore_298.py`, from step 6
+   - blocked by: 6
    - Trivial stakes: no
 20. (slice F) The talk takes the notebook whose cycle just ran, and a run from before the feature builds no page (items 8, 13) — done when `run_skill_test.py wiki-cycle --cases <the two>` has passed on both models, or Mark's answer is recorded for a case that has not.
+   - Before the paid row: each new kind's made-up correct result passes and its broken one fails
+   - uses: `rescore_298.py`, from step 6
+   - blocked by: 6
    - Trivial stakes: no
 21. (slice F) All 13 situations are accounted for on the final text — done when a table lists each with its report on both models, or Mark's recorded answer (manual):
    - Expected: every row names a run; a case whose instruction changed after it passed is named and judged for a rerun
