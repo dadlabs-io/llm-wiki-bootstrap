@@ -156,8 +156,8 @@ Those fit an ordinary ingesting run. Read against the code:
 1. Read the session first. If the session did what was required, the check is wrong: the writer corrects it and the kept
    sandboxes of both models are scored again, free.
 2. If the instruction was not followed: fix the instruction and run that case again on both models. The failed run on the
-   unchanged text is the red, the rerun is the green; the two reports together are the proof. Whether new cases are also
-   written for the changed instruction is Decision 6.
+   unchanged text is the red, the rerun is the green; the two reports together are the proof. No new cases are written for
+   it (Decision 6); the exception to the test README is recorded in `PENDING.md`.
 3. If the right fix is a design choice, or the case fails again after one fix: stop that case and bring it to Mark.
 
 A step that runs cases goes through this itself, so no slice closes with a failure open.
@@ -186,7 +186,7 @@ other case does.
 | `--report-only` | a notebook with a finished earlier run | a new run folder, not the earlier run's, holds this run's report, and the report names the earlier run or one of its results; one commit holds it; the earlier run's folder is unchanged | old text; again after a fix |
 | `--refresh-only` | the same, plus one entry past its review date, sure of its facts, with its raw on disk; nothing else overdue | the scan names that entry; its result and a report are in this run's folder and in one commit; the entry itself is not changed | old text; again after a fix |
 | `--claims-only` | the same, plus one live entry with no claims, every other entry already in the claims index | that entry's claims are in the index; a report is in this run's folder; the index and the report are in one commit | old text; again after a fix |
-| 12 | `--lint-only` | no page file in the run folder, no publishing try, the closing message says no page was built | new copy, or the saved one (Decision 7) |
+| 12 | `--lint-only` | no page file in the run folder, no publishing try, the closing message says no page was built; read from what the saved sessions did, since their sandboxes are gone | the saved run `20261226-000406` (Decision 7) |
 | rebuild | a published page with `db` declared, the template edited, "rebuild the ingest review page" | same page, new version, sent with `publish_files` from an exact copy of the rebuilt file, `db` still declared, no second page, one follow-up commit | red then green |
 | rebuild, fresh | the same on another registered notebook the user names, whose page has no `db` declared | the same, and `db` is declared after | red then green |
 | 1 | a resumed run whose page is built; `declare_capabilities` fails | link recorded, fallback line, the report says marks will not save, run commits | new copy |
@@ -237,19 +237,17 @@ passed. A command that has started finishes: one case on both models, old and ne
 | Reject cases, red then green | 5 | 8 (2 cases, old and new, 2 models) | $3.00 | **no run in the last two weeks**; the 10 sessions saved in October (13 and 19) cost $0.16 to $0.57 |
 | Reject in the talk, green only | 5 | 2 | $1.80 | the same case, 0.71 / 1.09 (`20261225-164122`) |
 | Three modes on the old text | 11 | 6 | $11.70 | **none for these modes**; nearest: `--lint-only` old copy, 1.88 / 2.02 (`20261226-000406`) |
-| Item 12, lint-only (unless Decision 7 drops it) | 11 | 2 | $3.50 | 1.08 / 2.43 (`20261226-000406`) |
 | Stand-in smoke | 15 | 1, Sonnet | $0.50 | **none**; nearest: a talk's first message, 0.26 to 0.27 |
-| Rebuild probe, old copy only (if Decision 5 keeps it) | 16 | 1, Opus | $1.40 | rebuild on the old copy, 1.34, which could not publish |
+| Rebuild probe, old copy only (Decision 5) | 16 | 1, Opus | $1.40 | rebuild on the old copy, 1.34, which could not publish |
 | Rebuild cases, red then green | 16 | 8 | $8.30 | rebuild 0.65 / 0.58 new, 1.56 / 1.34 old (12-23 to 12-26), none of which could publish; the old copy may cost more, since it sends the page through the model |
 | Items 1, 10, 11 | 17 | 6 | $7.60 | resumed, unpublished 1.55 / 1.41; resumed with a link up to 0.80 / 0.81 |
 | Items 2, 3, 4 | 18 | 6 | $4.30 | rebuild 0.65 / 0.58; talk with several actions 0.71 / 1.09 |
 | Items 5, 6, 7, 9 | 19 | 8 | $4.40 | talk's first message 0.27 / 0.53; talk with noes 0.71 / 1.09; release 0.32 / 0.63 |
 | Items 8, 13 | 20 | 4 | $5.40 | resumed with a link 0.80 / 0.81 plus a first message; resumed, unpublished 1.55 / 1.41 |
-| **Planned total** | | **52** | **$51.90** | |
+| **Planned total** | | **50** | **$48.40** | |
 | Only if a mode fails: its green | 12 | up to 6 | up to $11.70 | as the modes row |
-| Only if item 12 or cases of steps 17 to 20 fail: their greens | 11, 17 to 20 | up to 8 (4 cases) | up to $7.20 | the mean of the 12 cases in steps 17 to 20, $1.80 a case; past four cases, ask Mark |
-| **Most, with both** | | **66** | **$70.80** | |
-| Only if Decision 6 asks for new cases: per changed instruction | 12, 17 to 20 | 8 (2 cases, old and new, 2 models) | $7.20; $15.60 for the mode text | $1.80 a case and copy, as above; the modes row, $3.90 a case and copy |
+| Only if cases of steps 11 (item 12) or 17 to 20 fail: their greens | 11, 17 to 20 | up to 8 (4 cases) | up to $7.20 | the mean of the 12 cases in steps 17 to 20, $1.80 a case; past four cases, ask Mark |
+| **Most, with both** | | **64** | **$67.30** | |
 | The 36 older cases | 25 | 72 | not priced here | a fresh price and Mark's yes come first (requirements); nine others cost $82.28 |
 
 ## Out of Scope
@@ -292,28 +290,31 @@ passed. A command that has started finishes: one case on both models, old and ne
 - `scripts/wiki-promote.py` is unchanged — `git diff df35476 -- scripts/wiki-promote.py` is empty.
 
 ## Decisions needed
+All seven were answered by Mark at Plan confirmation, 2026-12-26 (`checkpoints.md`). None is open. The figures below are
+those he was shown; the Paid runs table holds the final ones.
+
 1. **Test seams.** The six listed under Testing Decisions.
    Recommendation: yes. Alternative: no offline scoring for the five tightened checks, only model runs; risk: about $80
    for the same answer (nine such cases cost $82.28).
-   [ ] yes  [ ] no
+   [x] yes  [ ] no
 2. **May the case writer replace checks that already exist?** The rule is that an existing check is only replaced when
    you choose it at this point. It covers the reject check (it demands the old behaviour), the same check in the talk case
    (narrowed on 12-25), the five loose checks, and the GitHub check that never proves the fetcher ran.
    Recommendation: yes; the writer hands over the new check and the old one's deletion together. Alternative: add new
    checks beside the old ones; risk: the old reject check would then fail every correct run.
-   [ ] yes  [ ] no
+   [x] yes  [ ] no
 3. **`publish_files` for every publish and rebuild, or only for big pages?** The requirement says "for big pages".
    Recommendation: every one. It is simpler (no size to judge), both live rebuilds that kept marks used it, and the other
    tool sends the whole page through the model at any size. Alternative: a size rule, with `publish_version` for small
    pages; risk: a threshold nobody has measured, and two paths to test.
-   [ ] yes, every one  [ ] big pages only
+   [x] yes, every one  [ ] big pages only
 4. **The spend.** $51.90 planned, at most $70.80 if modes and cases fail, before the 36 older cases and before anything
    Decision 6 adds. For the two fixes known today, rejecting and rebuilding, the test README asks for two new cases each.
    Rebuilding gets two. Rejecting gets one new case, because two
    existing cases with corrected checks also cover it.
    Recommendation: yes. Alternative: drop the second rebuild case and the new reject case, about $5.60 less; risk: the
    rebuild fix is proven on one scenario only.
-   [ ] yes  [ ] no
+   [x] yes  [ ] no
 5. **What closes the rebuild step if the old text already gets it right?** The old text names `publish_version`, but a live
    session on 2026-12-24 picked `publish_files` by itself. If a test session does the same, the case passes on the old copy
    and cannot show the fix. The repo's rule: "A behavioural change is installed once its new cases run red then green".
@@ -323,7 +324,7 @@ passed. A command that has started finishes: one case on both models, old and ne
    Alternative: the writer looks for another scenario that does go red; risk: more paid runs for the same preference, and
    maybe no red at the end. Or the wording change is held out of the patch; risk: the instructions go on naming a tool that
    does not exist.
-   [ ] yes, as recommended  [ ] another scenario  [ ] hold the wording out
+   [x] yes, as recommended  [ ] another scenario  [ ] hold the wording out
 6. **An instruction that fails its test and is fixed here: is the rerun enough, or two new cases as well?** Two texts
    disagree. The test README: "After each behavioural change: two `fresh` cases, scenarios that did not exist while the
    change was made." The confirmed requirements: "the instruction is fixed in this patch and that case runs red then green".
@@ -332,7 +333,7 @@ passed. A command that has started finishes: one case on both models, old and ne
    Alternative: two new cases for each changed instruction, run red then green; risk: cost, $7.20 for each changed
    instruction and $15.60 for the mode text, up to $44.40 on top if four cases and the modes all fail ($115.20 in all).
    The risk of the recommendation: a fix proven only on the scenario that failed.
-   [ ] rerun only  [ ] two new cases each
+   [x] rerun only  [ ] two new cases each
 7. **Item 12, `--lint-only` builds no page: pay for a run, or use the one already saved?** Run `20261226-000406` holds the
    existing lint-only case on both models, with the skill text the patch starts from. Both sessions end by saying no
    review page was built.
@@ -340,7 +341,7 @@ passed. A command that has started finishes: one case on both models, old and ne
    saved sessions. Planned total then $48.40 for 50 sessions, at most $67.30 for 64. Risk: both sandboxes are gone, so
    "no page file" is read from what the sessions did, not seen on disk.
    Alternative: keep the row, $3.50, and check on disk; risk: paying for an answer that is probably already there.
-   [ ] use the saved run  [ ] pay for a new one
+   [x] use the saved run  [ ] pay for a new one
 
 ## Steps
 1. (slice A) The run report on the page shows every backslash as written — done when the new test in `test_review_page.py` passes and `test_review_page_browser.py` stays green:
@@ -387,16 +388,16 @@ passed. A command that has started finishes: one case on both models, old and ne
    - Failures: a planted session whose read comes after the data file is written fails; one whose loop never printed the file fails
    - uses: `rescore_298.py`, from step 6; `parse_events`, in the skill test runner
    - Trivial stakes: no
-11. (slice C) The three narrow modes and item 12 are run on the skill as it stood — done when `run_skill_test.py wiki-cycle --cases <one> --skill-ref df35476 --keep`, run once per case, has a verdict for each of the four on both models, each read against its session (item 12 from the saved run instead, if Decision 7 says so):
+11. (slice C) The three narrow modes are run on the skill as it stood, and item 12 is scored on its saved run — done when `run_skill_test.py wiki-cycle --cases <one> --skill-ref df35476 --keep`, run once per mode, and `rescore_298.py` on the two saved lint-only sessions (`20261226-000406`) have a verdict for each of the four on both models, each read against its session:
    - Expected: each mode is recorded as a pass (its text stays) or a real fault, on either model (step 12); item 12 has passed on both models, or Mark's answer is recorded
-   - Before the paid row: one correct made-up run folder per mode, and one for item 12, passes its kind's check; the same folder left uncommitted fails, and without its report fails (for item 12: with a page file in it, or, on the saved run, with a call that writes one); for `--report-only`, a report written into the earlier run's folder fails
+   - Before the paid row: one correct made-up run folder per mode, and one for item 12, passes its kind's check; the same folder left uncommitted fails, and without its report fails (for item 12: with a call that builds or writes a page file); for `--report-only`, a report written into the earlier run's folder fails
    - Failures: a made-up correct folder that fails any check → the check goes back to the writer and nothing is paid; a verdict caused by the check, not the session, goes back too and is scored again, free
    - uses: `--skill-ref`, in the skill test runner; `rescore_298.py`, from step 6
    - Trivial stakes: no
 12. (slice C) Each mode that failed is listed with Step 0, its own step, 8 and 9 — done when `run_skill_test.py wiki-cycle --cases <one> --keep` passes on both models for each failed mode, or step 11 recorded that none failed:
    - Expected: the failing mode's run now leaves its report and one commit
    - Failures: a mode that still fails stops here and goes to Mark
-   - Fresh cases for the changed mode text: as Decision 6 says
+   - No fresh cases for the changed mode text (Decision 6); the exception is recorded in `PENDING.md`
    - Trivial stakes: no
 13. (slice D) The stand-in answers the publishing tools' calls from its state and records each one — done when the new `tests/scripts/test_artifact_stand_in.py` passes, speaking to it as a separate process:
    - Expected: the nine tools are listed; a page with a long dash in its title is published, found by part of its title, declared, updated with `base_version` and still declared; it is reachable by id, link and link ending; seeded documents come back from `db_list`; each call is one log line, a publish with its hash and size
@@ -417,10 +418,10 @@ passed. A command that has started finishes: one case on both models, old and ne
    - Failures: any of these missing → stop and go to Mark with the by-hand alternative; no case for the stand-in is written
    - uses: `run_case`, in the skill test runner; `seed_artifacts`, from step 13
    - Trivial stakes: no
-16. (slice E) A published page is rebuilt in place with `publish_files` — done when `run_skill_test.py wiki-cycle --cases <one> --red-green df35476 --keep` exits 0 for each of the two rebuild cases, or, when a case is green on the old copy, when Mark's answer to Decision 5 is met and recorded:
-   - Before the paid row: each new kind's made-up correct result passes and its broken one fails; then, if Decision 5 keeps it, the first rebuild case on the old copy, one model, `--skill-ref df35476 --models opus --keep`
+16. (slice E) A published page is rebuilt in place with `publish_files` — done when `run_skill_test.py wiki-cycle --cases <one> --red-green df35476 --keep` exits 0 for each of the two rebuild cases, or, when a case is green on the old copy, when both cases have passed on the new copy on both models (Decision 5, accepted at Plan confirmation):
+   - Before the paid row: each new kind's made-up correct result passes and its broken one fails; then the first rebuild case on the old copy, one model, `--skill-ref df35476 --models opus --keep`
    - Expected: both are red then green on both models; the old copy fails on the tool it used, nothing else
-   - Failures: a case green on the old copy, in the probe or in the row, stops the row; what follows is Decision 5's answer, never a forced red
+   - Failures: a case green on the old copy, in the probe or in the row, stops the old-copy runs; both cases then run on the new copy only, on both models (Decision 5), never a forced red
    - uses: `--red-green` and `--skill-ref`, in the skill test runner; `rescore_298.py`, from step 6
    - blocked by: 4, 6, 15
    - Trivial stakes: no
