@@ -320,6 +320,19 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
             kept = [l for l in _lines(seed) if l and l not in [x.rstrip() for x in raw]]
             add(f"{b['file']}: the entry's own lines are all still there", not kept, kept[:2])
 
+    def rejected(slug):
+        md, side = rej / f"{slug}.md", rej / f"{slug}.proposed_metadata.json"
+        add("rejected entry is at _inbox/rejected/<slug>.md", md.is_file())
+        if md.is_file():
+            got = [l for l in _lines(md.read_text(encoding="utf-8", errors="replace")) if not _status(l)]
+            want = [l for l in _lines(_staged_file(case, f"{slug}.md").read_text(encoding="utf-8")) if not _status(l)]
+            add("rejected entry's content unchanged", got == want)
+        add("rejected entry no longer in _inbox/proposed/", not (prop / f"{slug}.md").exists())
+        add("rejected entry's details file (proposed_metadata.json) is kept, in _inbox/rejected/", side.is_file(),
+            sorted(p.relative_to(nb).as_posix() for p in nb.rglob(f"{slug}.proposed_metadata.json")))
+        add("rejected entry's details file no longer in _inbox/proposed/",
+            not (prop / f"{slug}.proposed_metadata.json").exists())
+
     def reported(slug):
         target = ENTRIES[slug][4]
         add(f"report names {slug} and where it went ({target})", _named(text, slug) and target in text)
@@ -389,15 +402,7 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         return res
 
     if kind == "reject":
-        dest = rej / f"{CHUNK}.md"
-        add("rejected entry is at _inbox/rejected/<slug>.md", dest.is_file())
-        if dest.is_file():
-            got = [l for l in _lines(dest.read_text(encoding="utf-8", errors="replace")) if not _status(l)]
-            want = [l for l in _lines(_staged_file(case, f"{CHUNK}.md").read_text(encoding="utf-8")) if not _status(l)]
-            add("rejected entry's content unchanged", got == want)
-        add("rejected entry no longer in _inbox/proposed/", not (prop / f"{CHUNK}.md").exists())
-        sidecars = sorted(p.relative_to(nb).as_posix() for p in nb.rglob(f"{CHUNK}.proposed_metadata.json"))
-        add("rejected entry's sidecar is gone", not sidecars, sidecars)
+        rejected(CHUNK)
         for slug in (BM25, EVICT):
             still_staged(slug)
         add("nothing promoted (no staged slug exists under wiki/)", not any(wiki_copies(s) for s in ENTRIES),
@@ -407,6 +412,21 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
                  "wiki/project/patterns/small-entries-one-claim.md"]
         add("the live entries are untouched", not [k for k in seeds if k in changed or k in gone],
             [k for k in seeds if k in changed or k in gone])
+        return res
+
+    if kind == "reject-and-promote":
+        promoted(BM25)
+        rejected(EVICT)
+        add("rejected entry is not in the wiki", not wiki_copies(EVICT), wiki_copies(EVICT))
+        seed_wiki = HERE / "fixtures" / "seed-notebook" / "wiki"
+
+        def names_evict(p):
+            return p.is_file() and EVICT in p.read_text(encoding="utf-8", errors="replace")
+
+        added = sorted(p.relative_to(nb).as_posix() for p in (nb / "wiki").rglob("*.md")
+                       if names_evict(p) and not names_evict(seed_wiki / p.relative_to(nb / "wiki")))
+        add("no wiki page newly names the rejected entry's slug (seed mentions do not count)", not added, added)
+        still_staged(CHUNK)
         return res
 
     if kind == "nochoice":
