@@ -29,3 +29,14 @@ Final spend after answer 7: $48.40 planned for 50 sessions, at most $67.30 for 6
 Load-bearing? Yes for the spend and for what closes the rebuild step; the rest confirmed the plan as written.
 
 Size: full — unchanged
+
+## Docs — 2026-12-26
+
+- Written, before any code: `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `wiki-seed/user-guide.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `tests/skills/README.md`, `tests/skills/PENDING.md`, `CHANGELOG.md`.
+- docs: no notebook commit, so no hash and no prior HEAD. The three `wiki:` entries of `## Docs` were not written in this pass: the plan writes them at the final docs pass, after the install (step 27).
+- `--report-only`, `--refresh-only` and `--claims-only`: their lines in both usage pages were left as they are; the revisit after slice C changes the line of each mode whose text changed.
+- `PENDING.md` and `CHANGELOG.md` claim no result for #298. The revisits fill in run ids, verdicts, costs, case ids and any mode that changed.
+
+## Plan order corrected — 2026-12-26
+
+A plan error the docs step found, fixed by the session: steps 26 (install) and 27 (the three wiki pages) were the wrong way round. Verify's docs layer needs the wiki pages' commit, and the install waits for verify. Step 27 now runs before verify, and step 26 is a finish step. What is built, tested or paid for does not change; Mark is told in the next report.

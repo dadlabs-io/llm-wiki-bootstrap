@@ -102,6 +102,18 @@ Write the bar, the work it runs on and n in the decision before the run, run bot
 4. A suite run by `_jsonl_cases.py` (the improver, writing-skill-suggestions) also asks a Sonnet judge YES/NO questions about the session's reply, the majority of up to three calls. The judge states what settles the question first and gives its answer alone on the last line, and only that line is read (2026-10-13: told to answer in one word, it wrote "NO" followed by a sentence meaning yes, and the first word was taken).
 5. `check.py` checks each step by what it leaves behind, never by parsing commands (models batch commands in loops): files created, frontmatter, the real entry gate (`_entry_checks.py`), links that resolve, sidecars, searches counted from the search helper's own log (each case's searches carry its own `WIKI_QMD_CALLER`), the filing script's footer on the entry, and the model's printed `Scores:` line.
 
+## The stand-in publishing tool
+
+`/wiki-cycle` publishes its review page with Claude's artifact tools, which a headless session does not have and every wiki-cycle case is denied. A case that needs them (a page rebuilt in place, a page that was deleted, a tool that fails) gets a stand-in: a small local tool server, `skilltest-artifacts`, that offers tools with the same names and argument names, answers from a file and records every call (task #298). It is used only by the tests, never shipped or installed.
+
+- **Switch it on** with `"artifacts": true` in the case. The key does nothing else; a case without it runs with the same command line as before.
+- **Set the scene** in the case's fixture with `seed_artifacts()`: the pages that already exist, each with its declared capabilities and saved marks, and any tool that must fail, with its message. A recorded link whose page is not seeded is a deleted page. The state is emptied before each such case.
+- **Read what happened:** the runner saves the call log beside the event stream as `<case>.artifact-calls.jsonl`, and gives the checks the calls as `run["artifact_calls"]` and the pages as they ended as `run["artifact_state"]`. Each call has its tool, arguments, answer and whether it worked; a published page also has the hash and size of the bytes sent, so a check can prove that the published copy is the built file.
+- **Nothing reaches claude.ai.** The stand-in has no network code, the session is started with the stand-in as its only configured tool server, the real artifact tools stay denied, and `add_nothing_outside` still fails any case in which a real one went through. The links it returns are text only.
+- **What a pass does not show:** anything the real tools do differently. Two things are assumed, not seen in a recorded real call: that every tool accepts a page's link as well as its id, and the wording of a "not found" answer.
+
+The signatures are in the code: `seed_artifacts()` and the stand-in's own tool list.
+
 ## Run checks: what the session did on the way
 
 A pass on the output can hide a skipped step: a file the skill says to read, never opened, or a step it forbids, taken and undone (task #99, from agentic-design's WN-S7). A suite with `<skill>/trajectory_rules.py` lists the skill's own read-first and never rules, each quoting its line in the skill; `_trajectory.py` checks them on the run's tool calls (a refused call never counts), and the runner adds them to every case as `run: <rule>`. `score_trajectory.py <skill> [--since <stamp>]` scores the rules over every saved run in `.results/` at no model cost: use it on a new rule before it joins the suite, and keep a rule with false alarms at `"in_suite": False` until they are fixed. wiki-update, wiki-cycle and wrap-up have rules (2026-10-12).

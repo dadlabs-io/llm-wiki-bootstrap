@@ -276,7 +276,7 @@ passed. A command that has started finishes: one case on both models, old and ne
 - `tests/skills/README.md` — the stand-in publishing tool: what it is for, the `"artifacts": true` key, `seed_artifacts()`, where the call log lands, and that it never reaches claude.ai. Signatures stay in the code; the README points to them.
 - `tests/skills/PENDING.md` — the #290 row no longer contradicts itself; new rows for #298 on wiki-cycle and wiki-promote name their runs and what is not covered.
 - `CHANGELOG.md` — one entry: the reject step, the backslash, the publishing tool's name, any mode that changed, the 13 tests.
-- `wiki:project/architecture/30-the-research-cycle.md` — written at the final docs pass, after the install: the open items at lines 176 and 178 to 180 are closed or say what was found, the mode paragraph matches the skill, Step 8.5's text names `publish_files`.
+- `wiki:project/architecture/30-the-research-cycle.md` — written at the final docs pass, before verify, as the behaviour will be once installed: the open items at lines 176 and 178 to 180 are closed or say what was found, the mode paragraph matches the skill, Step 8.5's text names `publish_files`.
 - `wiki:project/architecture/50-quality-and-promotion.md` — same pass: rejecting keeps the details file, by hand as by script.
 - `wiki:project/architecture/95-testing-the-skills.md` — same pass: the suite has a stand-in for the publishing tools and what it can and cannot show.
 
@@ -461,8 +461,9 @@ those he was shown; the Paid runs table holds the final ones.
    - Trivial stakes: no
 26. (slice G) The patch is installed with one refresh — done when `uv run python scripts/new-wiki.py --mode status` says installed and current, the global toolset included, and the toolset's changes are committed in the notebooks repository by path (manual).
    - Failures: the status names anything stale → it is not called installed
-   - blocked by: 21, 22, 23, 24, 25, the review and verify stages, and Mark's go
+   - finish: this step runs after verify
+   - blocked by: 21, 22, 23, 24, 25, 27, the review and verify stages, and Mark's go
    - Trivial stakes: no
-27. (slice G) The three living pages describe the installed behaviour — done when each `wiki:` entry of `## Docs` is read against the change and the pages are committed in the notebook (manual).
-   - blocked by: 26
+27. (slice G) The three living pages describe the behaviour as it will be once installed — done when each `wiki:` entry of `## Docs` is read against the change and the pages are committed in the notebook under this run's name (manual). Runs before verify and before step 26, since verify's docs layer needs that commit.
+   - blocked by: 21, 24, 25
    - Trivial stakes: yes — wording only

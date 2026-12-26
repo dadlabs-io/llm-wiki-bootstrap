@@ -36,7 +36,7 @@ Runs a notebook's research pipeline end to end: gather new sources, give each on
 | Review page, when something was ingested | ✓ | ✓ | ✓ | — | ✓ |
 | Report, one commit | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-`--lint-only` rebuilds the backlink blocks, indexes and map, then runs the mechanical lint (`--semantic` adds the semantic pass). The rebuild always runs just before the lint, so the lint's check of every backlink block against the real links shows what the rebuild left wrong; a page it still lists goes in the report's Needs you. `--claims-only` runs the claims step, `--refresh-only` the overdue scan, and `--report-only` rebuilds the report from the last run. Modifiers: `<notebook>` (another registered notebook), `--direct`, `--no-confirm-discovery` (no discovery pause, for unattended runs), `--since <hours>`, `--resume <cycle_id>`, `--all-topics`, and `--lint-all` (below).
+`--lint-only` rebuilds the backlink blocks, indexes and map, then runs the mechanical lint (`--semantic` adds the semantic pass), and ends with its report and its one commit. The rebuild always runs just before the lint, so the lint's check of every backlink block against the real links shows what the rebuild left wrong; a page it still lists goes in the report's Needs you. `--claims-only` runs the claims step, `--refresh-only` the overdue scan, and `--report-only` rebuilds the report from the last run. Modifiers: `<notebook>` (another registered notebook), `--direct`, `--no-confirm-discovery` (no discovery pause, for unattended runs), `--since <hours>`, `--resume <cycle_id>`, `--all-topics`, and `--lint-all` (below).
 
 ## The steps you will notice
 
