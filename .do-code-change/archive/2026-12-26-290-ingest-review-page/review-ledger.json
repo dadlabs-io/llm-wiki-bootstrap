@@ -1,0 +1,3696 @@
+{
+  "schema": 1,
+  "diff_base": "cb67a41",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-23T09:37:25Z",
+      "diff_sha256": "d5957411cdc7fa71922ceef03b7aa510ce751ea014c732f0f4790d8ac18dff76",
+      "findings_sha256": "425e6d84446369037007ba7527924a5c99ef9f02202dac5f5406f44a00a56423",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "standards-12",
+        "standards-13",
+        "standards-14",
+        "standards-15",
+        "standards-16",
+        "standards-17",
+        "standards-18",
+        "standards-19",
+        "standards-20",
+        "standards-21",
+        "standards-22",
+        "standards-23",
+        "standards-24",
+        "standards-25",
+        "spec-1",
+        "spec-2",
+        "spec-3",
+        "risk-1",
+        "risk-2",
+        "risk-3",
+        "risk-4",
+        "risk-5",
+        "risk-6",
+        "risk-7",
+        "risk-8",
+        "risk-9",
+        "risk-10",
+        "risk-11"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "standards-12",
+        "standards-13",
+        "standards-14",
+        "standards-15",
+        "standards-16",
+        "standards-17",
+        "standards-18",
+        "standards-19",
+        "standards-20",
+        "standards-21",
+        "standards-22",
+        "standards-23",
+        "standards-24",
+        "standards-25",
+        "spec-1",
+        "spec-2",
+        "spec-3",
+        "risk-1",
+        "risk-2",
+        "risk-3",
+        "risk-4",
+        "risk-5",
+        "risk-6",
+        "risk-7",
+        "risk-8",
+        "risk-9",
+        "risk-10",
+        "risk-11"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "fca8e28db29dbf3c075107eff66f049dfd17f97b4471933267762ad3cb3d3c45",
+        "INSTALL-INVENTORY.md": "6c5ca8604ff96558f8140078d871aa8bfe1753b1c9025fbc1bd7bae62bd22566",
+        "pyproject.toml": "c057dd09c1ab65d8059a69f09ed391a443a9c004f124da7f787f8841e2ff8046",
+        "scripts/_install_tooling.py": "829b2dcbddabc8134ff52804e3b577503d4736b8d517d518f7fa43eb326fdbe3",
+        "scripts/wiki-review-page.py": "7765dffd83f4866d107b4d6c106632be1d9a31e6b896dc3e59c47f81aa05645d",
+        "seed/best-practices-local/ingest-review.md": "4e5272bbc114f1c91dcad2feee99ab2d33c9618bf2387ff41dfafd24df72ce85",
+        "seed/best-practices-local/overnight-review.md": "2721a68502a16c86cab1867792e708cff6c16eae9e3e57d70f7ff50f4a3e6a48",
+        "seed/best-practices-local/review-page.html": "7dfd6b2ed6ea4bdf5846353250b29265cc3d3e7db499f3e703259621d4516cc4",
+        "seed/best-practices-local/shipped-versions.json": "1b33102a9a6327a6944481d7accc544f4deac6a8f0062def8cbe835594d45c23",
+        "skills/wiki-cycle/SKILL.md": "7d5f086a3077425f7987f27742b6cfe93f26071a9f90a987a3c0862afe97ea06",
+        "skills/wiki-cycle/reference.md": "6ad30f2b37129e136d73cecb02e79643febef1df80c8c70abfea4faf22bf86ea",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "b162142938b176cde2bd5efc38079244a64851af8ee55d49855d21827c1daf80",
+        "tests/scripts/_review_page_fixture.py": "406ebdd777f754191980b3f92b9011e2f0d9aa23493d9302531061ac051043c9",
+        "tests/scripts/test_install_manifest.py": "7db6762a0758fb27fbdf36863b264783d3905ed5e64ed52d179ebf2c8a5b0fee",
+        "tests/scripts/test_review_page.py": "2531fc7ebb19014c6a25c27d49783fa903ce03375f8010c1e51d9370c90a4625",
+        "tests/scripts/test_review_page_browser.py": "665f3c20156537f33edb4b2c41a3d9df9cd0ea085acce3e53c504573b7c84633",
+        "tests/scripts/test_seeded_gold_files.py": "c29dfbdb0b3a6565ab6a7b5098ebcea4afb9fcd5605d4197fb7b8c1e0611f902",
+        "tests/scripts/test_tooling_env.py": "17d2455ca424d01f1dc1c6b55b8f62939a32959bd8b12310c4f0ef28d441eca8",
+        "tests/skills/PENDING.md": "6b84bff02f401827634e6944ec8b10c15e50013a99d762278287d592cbd4d059",
+        "tests/skills/run_skill_test.py": "b9ac41e8ca0e506e10d3d2deaffe5ccbfb989a595665391d5cb5d77b46468910",
+        "tests/skills/wiki-cycle/baseline-opus.json": "37993a460a834cd6d50c32f0531f3bf73e034556a899afb1735219d27dcba823",
+        "tests/skills/wiki-cycle/baseline-sonnet.json": "5621a3bb89fa5f128f9363df5a916f8b1b15a4ffad2299b022fb83a6c51448f5",
+        "tests/skills/wiki-cycle/cases.json": "488680577e1d28bdf776ee4a011a0b44fa991a2bd8faf5ee40e776ebcee20531",
+        "tests/skills/wiki-cycle/check.py": "ea108517c29a2e19519f05fd9eb05310170a49334defc51476a53541cf7a75e6",
+        "tests/skills/wiki-cycle/fixtures/review-page/scratchpad.md": "28d2d1a085945984635270b0692956b1ab20113c3890323922fab2c57da45efd",
+        "uv.lock": "5ee4d30b4755b03decc2a87741e0dc7d2b460cf891d1ebf79ba8d0e027a8beb9",
+        "wiki-seed/user-guide.md": "e5fef945d1db42b1413df8e724b5632007fa22ceb8c6f19f238aa1d8fdc04b1e"
+      }
+    },
+    {
+      "round": 2,
+      "at": "2026-12-23T10:32:44Z",
+      "diff_sha256": "91ec4fdc61c029a047b314639b03513b7a06eab17a8f0539e4dd1ab10135c83f",
+      "findings_sha256": "058a0871dad831397b62ba7c389b6f59eef3fead4c3fa769305d788d2b4c4fb0",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-26",
+        "standards-27",
+        "standards-28",
+        "standards-29",
+        "standards-30",
+        "standards-31",
+        "standards-32",
+        "standards-33",
+        "spec-4",
+        "spec-5",
+        "spec-6",
+        "spec-7",
+        "spec-8",
+        "spec-9",
+        "risk-12",
+        "risk-13",
+        "risk-14",
+        "risk-15",
+        "risk-16"
+      ],
+      "new": [
+        "standards-26",
+        "standards-27",
+        "standards-28",
+        "standards-29",
+        "standards-30",
+        "standards-31",
+        "standards-32",
+        "standards-33",
+        "spec-4",
+        "spec-5",
+        "spec-6",
+        "spec-7",
+        "spec-8",
+        "spec-9",
+        "risk-12",
+        "risk-13",
+        "risk-14",
+        "risk-15",
+        "risk-16"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "fca8e28db29dbf3c075107eff66f049dfd17f97b4471933267762ad3cb3d3c45",
+        "INSTALL-INVENTORY.md": "6c5ca8604ff96558f8140078d871aa8bfe1753b1c9025fbc1bd7bae62bd22566",
+        "pyproject.toml": "32f96baf150c1ca6c0094640074bf4a29e03495b8247b8c305e3fcf816afda62",
+        "scripts/_install_tooling.py": "d2b280396402a6ff709a2c39fcad236ec9d1c067c23ba861782b7ec5ee5feef9",
+        "scripts/wiki-review-page.py": "459eddc5239b60fe3dc39bde19b229a7cbcd052348a736a4f6da1bbef8ae8a84",
+        "seed/best-practices-local/ingest-review.md": "32b9cc6c69895bc57528191c5663bd4a66784e4074d312f4303dd5391351f7c1",
+        "seed/best-practices-local/overnight-review.md": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00",
+        "seed/best-practices-local/review-page.html": "7dfd6b2ed6ea4bdf5846353250b29265cc3d3e7db499f3e703259621d4516cc4",
+        "seed/best-practices-local/shipped-versions.json": "63db6291f27f3ebf379113731e964a10d5d0bcad2bef525a7707f748003c0eb6",
+        "skills/wiki-cycle/SKILL.md": "47ddeacfee85e320b620fa8f807a1454b8ae9461859fcd61354b9a8d4a225f44",
+        "skills/wiki-cycle/reference.md": "f8504d418f9a3cad2a237546cf86956d3ba7d3f56fc75f3951c62a923e75be1f",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "afaa421bd4c1302e8201aab190474a08424d4b3376c6c405da252e8f7cbf3c72",
+        "tests/scripts/_review_page_fixture.py": "a62a6a86aadc9039f9dbe7154dff54210caeff53ee5db1d5bc6ef62f408b0126",
+        "tests/scripts/test_install_manifest.py": "7db6762a0758fb27fbdf36863b264783d3905ed5e64ed52d179ebf2c8a5b0fee",
+        "tests/scripts/test_review_page.py": "6ea7cc89bc1084b5327e64327df0b8a97239e24e3208ee80683475bec03b8c96",
+        "tests/scripts/test_review_page_browser.py": "614f53058494b016c83afe8010fe669a64cbc544593e256034429dffb038b0b9",
+        "tests/scripts/test_seeded_gold_files.py": "4d0b6cd6c3b770b136d7078dd258e5b9be8613ce8d170016b148484842d54eba",
+        "tests/scripts/test_skill_runner.py": "a89c2b22217ff793a5ce44dc6b7a9814b3be4cd9810d28ee1fc39acd8b02371c",
+        "tests/scripts/test_tooling_env.py": "17d2455ca424d01f1dc1c6b55b8f62939a32959bd8b12310c4f0ef28d441eca8",
+        "tests/skills/PENDING.md": "6b84bff02f401827634e6944ec8b10c15e50013a99d762278287d592cbd4d059",
+        "tests/skills/run_skill_test.py": "e1bcb57caf6c6f4aed7dfbf97cde87135e73bb5d1b09a06e0ff7950a4ab2fe1c",
+        "tests/skills/wiki-cycle/baseline-opus.json": "b42fa61d8890237b51e1c8e21a5d6a00e2248b809be6d9ac2764823b60f48e42",
+        "tests/skills/wiki-cycle/baseline-sonnet.json": "ba34faafd3736c7fea44d7e9284a4f6097092ab456d6ce6bf1e3f9862e064141",
+        "tests/skills/wiki-cycle/cases.json": "488680577e1d28bdf776ee4a011a0b44fa991a2bd8faf5ee40e776ebcee20531",
+        "tests/skills/wiki-cycle/check.py": "ffcd7959df16d3e21e83678c9056d741f02918f2f8924d38dd66df0069f55b26",
+        "tests/skills/wiki-cycle/fixtures/review-page/scratchpad.md": "28d2d1a085945984635270b0692956b1ab20113c3890323922fab2c57da45efd",
+        "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
+        "wiki-seed/user-guide.md": "e5fef945d1db42b1413df8e724b5632007fa22ceb8c6f19f238aa1d8fdc04b1e"
+      }
+    },
+    {
+      "round": 3,
+      "at": "2026-12-23T11:44:59Z",
+      "diff_sha256": "4aa5e131c9b25c799356776e9bcb10f6544d66bae7b70dea228d908606f738dd",
+      "findings_sha256": "ed7694f7110b13998455171b525a66e593e254858ce9bb887031397bd824e584",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-34",
+        "standards-35",
+        "standards-36",
+        "standards-37",
+        "standards-38",
+        "standards-39",
+        "spec-10",
+        "spec-11",
+        "spec-12",
+        "risk-17",
+        "risk-18",
+        "risk-19",
+        "risk-20"
+      ],
+      "new": [
+        "standards-34",
+        "standards-35",
+        "standards-36",
+        "standards-37",
+        "standards-38",
+        "standards-39",
+        "spec-10",
+        "spec-11",
+        "spec-12",
+        "risk-17",
+        "risk-18",
+        "risk-19",
+        "risk-20"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "fca8e28db29dbf3c075107eff66f049dfd17f97b4471933267762ad3cb3d3c45",
+        "INSTALL-INVENTORY.md": "6c5ca8604ff96558f8140078d871aa8bfe1753b1c9025fbc1bd7bae62bd22566",
+        "pyproject.toml": "32f96baf150c1ca6c0094640074bf4a29e03495b8247b8c305e3fcf816afda62",
+        "scripts/_install_tooling.py": "d2b280396402a6ff709a2c39fcad236ec9d1c067c23ba861782b7ec5ee5feef9",
+        "scripts/wiki-review-page.py": "bb427ad12e58b52975686c699dd618efb037f89d1fc16e0ef4fdad9f8310df1c",
+        "seed/best-practices-local/ingest-review.md": "32b9cc6c69895bc57528191c5663bd4a66784e4074d312f4303dd5391351f7c1",
+        "seed/best-practices-local/overnight-review.md": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00",
+        "seed/best-practices-local/review-page.html": "9d919243b1dcc65588d67e985bced50e9dbe73824300b3835897a23e3b642992",
+        "seed/best-practices-local/shipped-versions.json": "432a970b9526ee5f611182c45ab7a934ea4fe54d1c50e11aae4a96eabcb6fee2",
+        "skills/wiki-cycle/SKILL.md": "4e3b56dafdab383fb78848afbacc5f1e4029379900417cf16a608d4046f5ac40",
+        "skills/wiki-cycle/reference.md": "08865c1130d810c549ebd5af47ecd2796c45e587b44ce77bbcc48871d15b4516",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "57fdcdab48ca740cb414b6a3aa643365a81383184ceb01bef7fafc4a2b81aac2",
+        "tests/scripts/_review_page_fixture.py": "a62a6a86aadc9039f9dbe7154dff54210caeff53ee5db1d5bc6ef62f408b0126",
+        "tests/scripts/test_install_manifest.py": "7db6762a0758fb27fbdf36863b264783d3905ed5e64ed52d179ebf2c8a5b0fee",
+        "tests/scripts/test_review_page.py": "1a55ed54726dcfba6cd355b56d7da25a4d11ec326feaeb6fffdcbb4f39bdad1c",
+        "tests/scripts/test_review_page_browser.py": "f9db6331f5e410dc542c80d85436401932897e502ee5874867ff8968eb715265",
+        "tests/scripts/test_seeded_gold_files.py": "4d0b6cd6c3b770b136d7078dd258e5b9be8613ce8d170016b148484842d54eba",
+        "tests/scripts/test_skill_runner.py": "a89c2b22217ff793a5ce44dc6b7a9814b3be4cd9810d28ee1fc39acd8b02371c",
+        "tests/scripts/test_tooling_env.py": "17d2455ca424d01f1dc1c6b55b8f62939a32959bd8b12310c4f0ef28d441eca8",
+        "tests/skills/PENDING.md": "8a21289a9d4f81a145603f2568563d4f9d71705ddb5951215cb17b94f3df8a20",
+        "tests/skills/run_skill_test.py": "e1bcb57caf6c6f4aed7dfbf97cde87135e73bb5d1b09a06e0ff7950a4ab2fe1c",
+        "tests/skills/wiki-cycle/baseline-opus.json": "b42fa61d8890237b51e1c8e21a5d6a00e2248b809be6d9ac2764823b60f48e42",
+        "tests/skills/wiki-cycle/baseline-sonnet.json": "ba34faafd3736c7fea44d7e9284a4f6097092ab456d6ce6bf1e3f9862e064141",
+        "tests/skills/wiki-cycle/cases.json": "488680577e1d28bdf776ee4a011a0b44fa991a2bd8faf5ee40e776ebcee20531",
+        "tests/skills/wiki-cycle/check.py": "4b80aa821fcf784a0c78e8799bb4ec548addfb27b71500e7685fc2203b87f22e",
+        "tests/skills/wiki-cycle/fixtures/review-page/scratchpad.md": "28d2d1a085945984635270b0692956b1ab20113c3890323922fab2c57da45efd",
+        "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
+        "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
+      }
+    },
+    {
+      "round": 4,
+      "at": "2026-12-23T12:38:04Z",
+      "diff_sha256": "5f9073d2be0ddc0863442509e9c17e37fa74e2f529b38fde881f097e0c93f0bb",
+      "findings_sha256": "d5f7918efea9bd0f6b16b927be17a30f22849220de1859f37aab11d32525d232",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-40",
+        "standards-41",
+        "standards-42",
+        "standards-43",
+        "standards-44",
+        "standards-45",
+        "standards-46",
+        "spec-13",
+        "spec-14",
+        "spec-15",
+        "spec-16",
+        "spec-17",
+        "risk-21",
+        "risk-22"
+      ],
+      "new": [
+        "standards-40",
+        "standards-41",
+        "standards-42",
+        "standards-43",
+        "standards-44",
+        "standards-45",
+        "standards-46",
+        "spec-13",
+        "spec-14",
+        "spec-15",
+        "spec-16",
+        "spec-17",
+        "risk-21",
+        "risk-22"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "fca8e28db29dbf3c075107eff66f049dfd17f97b4471933267762ad3cb3d3c45",
+        "INSTALL-INVENTORY.md": "6c5ca8604ff96558f8140078d871aa8bfe1753b1c9025fbc1bd7bae62bd22566",
+        "pyproject.toml": "32f96baf150c1ca6c0094640074bf4a29e03495b8247b8c305e3fcf816afda62",
+        "scripts/_install_tooling.py": "d2b280396402a6ff709a2c39fcad236ec9d1c067c23ba861782b7ec5ee5feef9",
+        "scripts/wiki-review-page.py": "bd2dee163de03ba5b37016f1cca347b5fc9292e6d509684aed6fdfc223374f87",
+        "seed/best-practices-local/ingest-review.md": "32b9cc6c69895bc57528191c5663bd4a66784e4074d312f4303dd5391351f7c1",
+        "seed/best-practices-local/overnight-review.md": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00",
+        "seed/best-practices-local/review-page.html": "f98071d47859b2b932e9da9db36024829491404bb21653dbb7a2ddef2e7bafab",
+        "seed/best-practices-local/shipped-versions.json": "cce105d90196365084eb8e50110ad5872bebd273ec19d0307a33177930365840",
+        "skills/wiki-cycle/SKILL.md": "cd3db18e861edbbc28d1f679512fac27ae25ffaa3fb9293d34834316110f488f",
+        "skills/wiki-cycle/reference.md": "3da74468642ed1615b83af609d48a7151fa8ca7b4962859a638ff08ab7675819",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "57fdcdab48ca740cb414b6a3aa643365a81383184ceb01bef7fafc4a2b81aac2",
+        "tests/scripts/_review_page_fixture.py": "a62a6a86aadc9039f9dbe7154dff54210caeff53ee5db1d5bc6ef62f408b0126",
+        "tests/scripts/test_install_manifest.py": "7db6762a0758fb27fbdf36863b264783d3905ed5e64ed52d179ebf2c8a5b0fee",
+        "tests/scripts/test_review_page.py": "1a55ed54726dcfba6cd355b56d7da25a4d11ec326feaeb6fffdcbb4f39bdad1c",
+        "tests/scripts/test_review_page_browser.py": "1a0603e8c62a8de5c2b7b2e2fe2466b434ea4dd7d4606a9ea8ac9a797682ce04",
+        "tests/scripts/test_seeded_gold_files.py": "4d0b6cd6c3b770b136d7078dd258e5b9be8613ce8d170016b148484842d54eba",
+        "tests/scripts/test_skill_runner.py": "a89c2b22217ff793a5ce44dc6b7a9814b3be4cd9810d28ee1fc39acd8b02371c",
+        "tests/scripts/test_tooling_env.py": "17d2455ca424d01f1dc1c6b55b8f62939a32959bd8b12310c4f0ef28d441eca8",
+        "tests/skills/PENDING.md": "e7fe55da3f49332ccc0b52cb2d524085a92ce7400f35c530dfa1a473149154ac",
+        "tests/skills/run_skill_test.py": "e1bcb57caf6c6f4aed7dfbf97cde87135e73bb5d1b09a06e0ff7950a4ab2fe1c",
+        "tests/skills/wiki-cycle/baseline-opus.json": "b42fa61d8890237b51e1c8e21a5d6a00e2248b809be6d9ac2764823b60f48e42",
+        "tests/skills/wiki-cycle/baseline-sonnet.json": "ba34faafd3736c7fea44d7e9284a4f6097092ab456d6ce6bf1e3f9862e064141",
+        "tests/skills/wiki-cycle/cases.json": "39e6a94ca62cfd09fd42e42524b1fa5e198af515158f7b2df4ad1eb14eb3fb1b",
+        "tests/skills/wiki-cycle/check.py": "79bc6a0b986e791fe58468fecfd2c940729f67607284e01f2bc58242d9d66707",
+        "tests/skills/wiki-cycle/fixtures/review-page/scratchpad.md": "28d2d1a085945984635270b0692956b1ab20113c3890323922fab2c57da45efd",
+        "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
+        "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
+      }
+    },
+    {
+      "round": 5,
+      "at": "2026-12-24T05:01:09Z",
+      "diff_sha256": "34d8a3e145d4971e06595f7475fabb922b1ebd1a34189f4e4bb0de6c57f0453f",
+      "findings_sha256": "2133eb2955ef4856cafc17e508993228cbca7e76f1d7a0ff6cc64bce7bb1be41",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-47",
+        "standards-48",
+        "standards-49",
+        "standards-50",
+        "standards-51",
+        "standards-52",
+        "standards-53",
+        "standards-54",
+        "standards-55",
+        "standards-56",
+        "spec-18",
+        "spec-19",
+        "risk-23",
+        "risk-24",
+        "risk-25"
+      ],
+      "new": [
+        "standards-47",
+        "standards-48",
+        "standards-49",
+        "standards-50",
+        "standards-51",
+        "standards-52",
+        "standards-53",
+        "standards-54",
+        "standards-55",
+        "standards-56",
+        "spec-18",
+        "spec-19",
+        "risk-23",
+        "risk-24",
+        "risk-25"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "fca8e28db29dbf3c075107eff66f049dfd17f97b4471933267762ad3cb3d3c45",
+        "INSTALL-INVENTORY.md": "6c5ca8604ff96558f8140078d871aa8bfe1753b1c9025fbc1bd7bae62bd22566",
+        "pyproject.toml": "32f96baf150c1ca6c0094640074bf4a29e03495b8247b8c305e3fcf816afda62",
+        "scripts/_install_tooling.py": "d2b280396402a6ff709a2c39fcad236ec9d1c067c23ba861782b7ec5ee5feef9",
+        "scripts/wiki-review-page.py": "037c9733046284936eea9e53c42e47dd5f761b33a626b7018085c2e17f36f23d",
+        "seed/best-practices-local/ingest-review.md": "32b9cc6c69895bc57528191c5663bd4a66784e4074d312f4303dd5391351f7c1",
+        "seed/best-practices-local/overnight-review.md": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00",
+        "seed/best-practices-local/review-page.html": "7a7a2a9df9fb53d603ab3e1565617ded5aa8162ec7e356776299ad2d803a3dba",
+        "seed/best-practices-local/shipped-versions.json": "e822b393e0e51e22edf8fd9e58038e473aaba1f7b5e304d753c5d6031fc6db0d",
+        "skills/wiki-cycle/SKILL.md": "7c2dda3e4813f51bf5b211ef91909af6afe08da25db88331102f65dba6fca64a",
+        "skills/wiki-cycle/reference.md": "cf6227ffc5ea82e5a8076e19cd7a35ea84a7a58b9e398e9915ae590339215f18",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "7fb636d6a64e1db5a5d413dd01a0acf37febf55508de0209abe1bd981b7b99d4",
+        "tests/scripts/_review_page_fixture.py": "89f6f1ad1a6e323c85d51ece804d3a4b8b49a6ab8cc588ae22de452f0b1326f9",
+        "tests/scripts/test_install_manifest.py": "7db6762a0758fb27fbdf36863b264783d3905ed5e64ed52d179ebf2c8a5b0fee",
+        "tests/scripts/test_review_page.py": "6b241557c3eebb9b9c944d92b0533a30206f165ae45435ba7baa1686d19f9acd",
+        "tests/scripts/test_review_page_browser.py": "63c87847bc3dc155726412bedccb119f1be6aefb70317db3ef09e0601e017d76",
+        "tests/scripts/test_seeded_gold_files.py": "4d0b6cd6c3b770b136d7078dd258e5b9be8613ce8d170016b148484842d54eba",
+        "tests/scripts/test_skill_runner.py": "a89c2b22217ff793a5ce44dc6b7a9814b3be4cd9810d28ee1fc39acd8b02371c",
+        "tests/scripts/test_tooling_env.py": "17d2455ca424d01f1dc1c6b55b8f62939a32959bd8b12310c4f0ef28d441eca8",
+        "tests/skills/PENDING.md": "b9c982fbf28c2e5c06053c4fd4bef325d2f69ddc8836b743781320a37b29c978",
+        "tests/skills/run_skill_test.py": "e1bcb57caf6c6f4aed7dfbf97cde87135e73bb5d1b09a06e0ff7950a4ab2fe1c",
+        "tests/skills/wiki-cycle/baseline-opus.json": "b42fa61d8890237b51e1c8e21a5d6a00e2248b809be6d9ac2764823b60f48e42",
+        "tests/skills/wiki-cycle/baseline-sonnet.json": "ba34faafd3736c7fea44d7e9284a4f6097092ab456d6ce6bf1e3f9862e064141",
+        "tests/skills/wiki-cycle/cases.json": "c777d27465937d32f556b8ceee7156ee88ffe8fd882cc0c8042cf3fce95b5146",
+        "tests/skills/wiki-cycle/check.py": "8063b77901cd980a8a8b426d3f0e463f27ef7f4dca3c6f616b231997e98b4ac1",
+        "tests/skills/wiki-cycle/fixtures/review-page/scratchpad.md": "28d2d1a085945984635270b0692956b1ab20113c3890323922fab2c57da45efd",
+        "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
+        "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
+      }
+    },
+    {
+      "round": 6,
+      "at": "2026-12-24T17:45:42Z",
+      "diff_sha256": "093020aa383901264b626468b00a5c32ab6985ccf53d0c07b32fa1574ff9f8b3",
+      "findings_sha256": "edc06f236c372be2ac4806fcf84cc2d1cd11264e05f8f3a812d7df01f434cced",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-57",
+        "standards-58",
+        "standards-59",
+        "standards-60",
+        "spec-20",
+        "spec-21",
+        "spec-22",
+        "risk-26",
+        "risk-27"
+      ],
+      "new": [
+        "standards-57",
+        "standards-58",
+        "standards-59",
+        "standards-60",
+        "spec-20",
+        "spec-21",
+        "spec-22",
+        "risk-26",
+        "risk-27"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "fca8e28db29dbf3c075107eff66f049dfd17f97b4471933267762ad3cb3d3c45",
+        "INSTALL-INVENTORY.md": "6c5ca8604ff96558f8140078d871aa8bfe1753b1c9025fbc1bd7bae62bd22566",
+        "pyproject.toml": "32f96baf150c1ca6c0094640074bf4a29e03495b8247b8c305e3fcf816afda62",
+        "scripts/_install_tooling.py": "d2b280396402a6ff709a2c39fcad236ec9d1c067c23ba861782b7ec5ee5feef9",
+        "scripts/wiki-review-page.py": "75b04285516083b58e7a336c48198bef10e3cfba424d9819ec17f96fb3787e26",
+        "seed/best-practices-local/ingest-review.md": "32b9cc6c69895bc57528191c5663bd4a66784e4074d312f4303dd5391351f7c1",
+        "seed/best-practices-local/overnight-review.md": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00",
+        "seed/best-practices-local/review-page.html": "7a7a2a9df9fb53d603ab3e1565617ded5aa8162ec7e356776299ad2d803a3dba",
+        "seed/best-practices-local/shipped-versions.json": "e822b393e0e51e22edf8fd9e58038e473aaba1f7b5e304d753c5d6031fc6db0d",
+        "skills/wiki-cycle/SKILL.md": "36ab89ac1fcee26f407fc2196cfd966f4e8fc26622c8ca081958d2e4a25c437d",
+        "skills/wiki-cycle/reference.md": "80970f411d77d9b612585d4d8837bb379f784b1bf4d30c9cfae047a102a18ec8",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "2cfd35ace2e8f89125832209886809ed0ed5bfe666e26dc79fe404fe58d6a1be",
+        "tests/scripts/_review_page_fixture.py": "89f6f1ad1a6e323c85d51ece804d3a4b8b49a6ab8cc588ae22de452f0b1326f9",
+        "tests/scripts/test_install_manifest.py": "7db6762a0758fb27fbdf36863b264783d3905ed5e64ed52d179ebf2c8a5b0fee",
+        "tests/scripts/test_review_page.py": "ff5d0b3d56167e5c6ed0b785cc6f0761f13a2b6e9bb09bfd2fb4ea7e24f86738",
+        "tests/scripts/test_review_page_browser.py": "63c87847bc3dc155726412bedccb119f1be6aefb70317db3ef09e0601e017d76",
+        "tests/scripts/test_seeded_gold_files.py": "4d0b6cd6c3b770b136d7078dd258e5b9be8613ce8d170016b148484842d54eba",
+        "tests/scripts/test_skill_runner.py": "a89c2b22217ff793a5ce44dc6b7a9814b3be4cd9810d28ee1fc39acd8b02371c",
+        "tests/scripts/test_tooling_env.py": "17d2455ca424d01f1dc1c6b55b8f62939a32959bd8b12310c4f0ef28d441eca8",
+        "tests/skills/PENDING.md": "ae99824ef22f3282688a5e4366fa9305c85e07e69bfc42ab91284d787bb3258a",
+        "tests/skills/run_skill_test.py": "e1bcb57caf6c6f4aed7dfbf97cde87135e73bb5d1b09a06e0ff7950a4ab2fe1c",
+        "tests/skills/wiki-cycle/baseline-opus.json": "b42fa61d8890237b51e1c8e21a5d6a00e2248b809be6d9ac2764823b60f48e42",
+        "tests/skills/wiki-cycle/baseline-sonnet.json": "ba34faafd3736c7fea44d7e9284a4f6097092ab456d6ce6bf1e3f9862e064141",
+        "tests/skills/wiki-cycle/cases.json": "c777d27465937d32f556b8ceee7156ee88ffe8fd882cc0c8042cf3fce95b5146",
+        "tests/skills/wiki-cycle/check.py": "f2aa81e173f1aeead249045cc6598014a884fbd4bcaaa310fd32e1662cbf6ce2",
+        "tests/skills/wiki-cycle/fixtures/review-page/scratchpad.md": "28d2d1a085945984635270b0692956b1ab20113c3890323922fab2c57da45efd",
+        "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
+        "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
+      }
+    },
+    {
+      "round": 7,
+      "at": "2026-12-24T17:57:19Z",
+      "diff_sha256": "bb42a54c6be3e5dadd27e570159bd0c4f45ae74df5cd21d9b4df578bdeae93a5",
+      "findings_sha256": "794db17e275413e5f18f373805e38ddc84d3170e96f943eb85ab6dee1743168c",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-61",
+        "standards-62",
+        "standards-63",
+        "spec-23",
+        "spec-24",
+        "spec-25",
+        "risk-28",
+        "risk-29"
+      ],
+      "new": [
+        "standards-61",
+        "standards-62",
+        "standards-63",
+        "spec-23",
+        "spec-24",
+        "spec-25",
+        "risk-28",
+        "risk-29"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "fca8e28db29dbf3c075107eff66f049dfd17f97b4471933267762ad3cb3d3c45",
+        "INSTALL-INVENTORY.md": "6c5ca8604ff96558f8140078d871aa8bfe1753b1c9025fbc1bd7bae62bd22566",
+        "pyproject.toml": "32f96baf150c1ca6c0094640074bf4a29e03495b8247b8c305e3fcf816afda62",
+        "scripts/_install_tooling.py": "d2b280396402a6ff709a2c39fcad236ec9d1c067c23ba861782b7ec5ee5feef9",
+        "scripts/wiki-review-page.py": "75b04285516083b58e7a336c48198bef10e3cfba424d9819ec17f96fb3787e26",
+        "seed/best-practices-local/ingest-review.md": "32b9cc6c69895bc57528191c5663bd4a66784e4074d312f4303dd5391351f7c1",
+        "seed/best-practices-local/overnight-review.md": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00",
+        "seed/best-practices-local/review-page.html": "7a7a2a9df9fb53d603ab3e1565617ded5aa8162ec7e356776299ad2d803a3dba",
+        "seed/best-practices-local/shipped-versions.json": "e822b393e0e51e22edf8fd9e58038e473aaba1f7b5e304d753c5d6031fc6db0d",
+        "skills/wiki-cycle/SKILL.md": "36ab89ac1fcee26f407fc2196cfd966f4e8fc26622c8ca081958d2e4a25c437d",
+        "skills/wiki-cycle/reference.md": "e3dcf80cdbf1dd804aab9176705db63db4f3b615ec58a80590ca792cad80988a",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "2cfd35ace2e8f89125832209886809ed0ed5bfe666e26dc79fe404fe58d6a1be",
+        "tests/scripts/_review_page_fixture.py": "89f6f1ad1a6e323c85d51ece804d3a4b8b49a6ab8cc588ae22de452f0b1326f9",
+        "tests/scripts/test_install_manifest.py": "7db6762a0758fb27fbdf36863b264783d3905ed5e64ed52d179ebf2c8a5b0fee",
+        "tests/scripts/test_review_page.py": "ff5d0b3d56167e5c6ed0b785cc6f0761f13a2b6e9bb09bfd2fb4ea7e24f86738",
+        "tests/scripts/test_review_page_browser.py": "63c87847bc3dc155726412bedccb119f1be6aefb70317db3ef09e0601e017d76",
+        "tests/scripts/test_seeded_gold_files.py": "4d0b6cd6c3b770b136d7078dd258e5b9be8613ce8d170016b148484842d54eba",
+        "tests/scripts/test_skill_runner.py": "a89c2b22217ff793a5ce44dc6b7a9814b3be4cd9810d28ee1fc39acd8b02371c",
+        "tests/scripts/test_tooling_env.py": "17d2455ca424d01f1dc1c6b55b8f62939a32959bd8b12310c4f0ef28d441eca8",
+        "tests/skills/PENDING.md": "ae99824ef22f3282688a5e4366fa9305c85e07e69bfc42ab91284d787bb3258a",
+        "tests/skills/run_skill_test.py": "e1bcb57caf6c6f4aed7dfbf97cde87135e73bb5d1b09a06e0ff7950a4ab2fe1c",
+        "tests/skills/wiki-cycle/baseline-opus.json": "b42fa61d8890237b51e1c8e21a5d6a00e2248b809be6d9ac2764823b60f48e42",
+        "tests/skills/wiki-cycle/baseline-sonnet.json": "ba34faafd3736c7fea44d7e9284a4f6097092ab456d6ce6bf1e3f9862e064141",
+        "tests/skills/wiki-cycle/cases.json": "c777d27465937d32f556b8ceee7156ee88ffe8fd882cc0c8042cf3fce95b5146",
+        "tests/skills/wiki-cycle/check.py": "f2aa81e173f1aeead249045cc6598014a884fbd4bcaaa310fd32e1662cbf6ce2",
+        "tests/skills/wiki-cycle/fixtures/review-page/scratchpad.md": "28d2d1a085945984635270b0692956b1ab20113c3890323922fab2c57da45efd",
+        "uv.lock": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
+        "wiki-seed/user-guide.md": "737fbcea3aca4d6d300c862f4dcae73f51528616aee73ba45069c5ce09aaec91"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] STD-1 G2/G3/T5 `scripts/wiki-review-page.py:134`: a staged entry with no sidecar, or an empty `target_folder`, is grouped under \"rejected\" (`group = meta.get(\"target_folder\") or \"rejected\"`). Fix: apply that fallback only under `_inbox/rejected/`, label the staged case separately, and test it. `wiki-update.py:1280` can write `\"target_folder\": folder or \"\"`; the tests cover only a rejected entry without a sidecar. Assembly note: Mark's overnight answer on the `gaps` item (\"yup faiul loud\", leave them) lists \"A staged entry that has lost its sidecar file shows under \\\"rejected\\\"\". It does not name the empty-`target_folder` case.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 134,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "8c94a110ad9d8bcc0b46a0fbb494d6790ef2a48e465e2e03b96f06c7f148ea48",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cb6f3a89c3fce3aa7111b6202455ca8cc69c5e5a1a2cc20a512de05c393bd05a"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "8c94a110ad9d8bcc0b46a0fbb494d6790ef2a48e465e2e03b96f06c7f148ea48"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] STD-3 G3/T5 `scripts/wiki-review-page.py:91-112`: a row missing `opts` or `body`, or a section missing `items`, is not refused; the build exits 0 and the page script then throws. Fix: validate these in `read_data`. `review-page.html:83,88,89` call `r.opts.map(`, `s.items.length`, `r.body.map(`, and only `rows` and `slug` are checked. This is not the doubt log's crash case, which fails loudly. Assembly note: the `gaps` item Mark agreed to covers a data file that crashes the build (exit 1). This case exits 0 and fails on the published page, so that answer does not cover it.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 91,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "8c94a110ad9d8bcc0b46a0fbb494d6790ef2a48e465e2e03b96f06c7f148ea48",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cb6f3a89c3fce3aa7111b6202455ca8cc69c5e5a1a2cc20a512de05c393bd05a"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "8c94a110ad9d8bcc0b46a0fbb494d6790ef2a48e465e2e03b96f06c7f148ea48"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-2 (CLAUDE.md, Date/time) `review-page.html:105`: `updated:new Date().toISOString()` is UTC `Z`, while the rule says \"local time with an explicit UTC offset\". The rule sits under \"when editing the scripts\", so its reach to page JS is doubtful. Fix: write the local offset, or state the exemption.",
+      "file": "review-page.html",
+      "line": 105,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "b4b76922bbd0e2e5d05bb1603cb60104847c5148fc2ef3676bd60e343bf782f1",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "b4b76922bbd0e2e5d05bb1603cb60104847c5148fc2ef3676bd60e343bf782f1"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "b4b76922bbd0e2e5d05bb1603cb60104847c5148fc2ef3676bd60e343bf782f1"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-4 R18 `review-page.html:104-107`: a `set()` that never settles leaves the row in `busy`, so later marks for it are never written and no warning shows. Fix: time out writes, as loading is (10 s).",
+      "file": "review-page.html",
+      "line": 104,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "2b17ffaa573462dbb4269af79baea4b6ec56e9403ebce61160f6f1371b356a2f",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "2b17ffaa573462dbb4269af79baea4b6ec56e9403ebce61160f6f1371b356a2f"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "2b17ffaa573462dbb4269af79baea4b6ec56e9403ebce61160f6f1371b356a2f"
+        }
+      ]
+    },
+    "standards-5": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-5 G3 `scripts/wiki-review-page.py` (`main`, the two writes): if the order-file write fails, the new HTML stays beside an old or missing order file; only the HTML failure is tested. Fix: remove the page, or document and test this state.",
+      "file": "scripts/wiki-review-page.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "459eddc5239b60fe3dc39bde19b229a7cbcd052348a736a4f6da1bbef8ae8a84",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "7765dffd83f4866d107b4d6c106632be1d9a31e6b896dc3e59c47f81aa05645d"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "459eddc5239b60fe3dc39bde19b229a7cbcd052348a736a4f6da1bbef8ae8a84"
+        }
+      ]
+    },
+    "standards-6": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-6 C2 `check.py:917-918`: the docstring says \"two kinds are expected and counted apart\", but the diff adds a third (`blocked`), and the check name at :933 omits it too. Fix: update both.",
+      "file": "check.py",
+      "line": 917,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "17a640795dc1ab48b1133d97d57750b686fc0afb307959c4bbbd8846b11d0f43",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "17a640795dc1ab48b1133d97d57750b686fc0afb307959c4bbbd8846b11d0f43"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "17a640795dc1ab48b1133d97d57750b686fc0afb307959c4bbbd8846b11d0f43"
+        }
+      ]
+    },
+    "standards-7": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-7 C2 `seed/best-practices-local/ingest-review.md:8`: the \"Build rule: copy the layout ... fill its `%\u2026%` blanks\" line conflicts with line 15, where `wiki-review-page.py` builds the page. Fix: reword. `test_seeded_gold_files.py` pins this first line, so update it too.",
+      "file": "seed/best-practices-local/ingest-review.md",
+      "line": 8,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "c59bd2f61c6a3dd83e32a1b9e195e7e327bc1b217d5d3aa088dc42dd8cef9469",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "4e5272bbc114f1c91dcad2feee99ab2d33c9618bf2387ff41dfafd24df72ce85"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "c59bd2f61c6a3dd83e32a1b9e195e7e327bc1b217d5d3aa088dc42dd8cef9469"
+        }
+      ]
+    },
+    "standards-8": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-8 S2 `skills/wiki-cycle/SKILL.md:187,197` and `reference.md:126`: the resume rules are stated twice. Fix: keep one copy. The doubt log shows the SKILL.md copy was added so the steps read correctly, so trim `reference.md`.",
+      "file": "skills/wiki-cycle/SKILL.md",
+      "line": 187,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "a2078397fd4a951aad6ec8045c1cb75f99505925e81cdcfd74e5ae038162fb74",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "a2078397fd4a951aad6ec8045c1cb75f99505925e81cdcfd74e5ae038162fb74"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "a2078397fd4a951aad6ec8045c1cb75f99505925e81cdcfd74e5ae038162fb74"
+        }
+      ]
+    },
+    "standards-9": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-9 S2 `check.py:3929`: `_rv_final` repeats the expression at `check.py:2300`. Fix: share one helper.",
+      "file": "check.py",
+      "line": 3929,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "c1cef5c9ce7675fd7f6f354c200747a2d7a0b0f0862ff80d8df423a5cbed8bb7",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "c1cef5c9ce7675fd7f6f354c200747a2d7a0b0f0862ff80d8df423a5cbed8bb7"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "c1cef5c9ce7675fd7f6f354c200747a2d7a0b0f0862ff80d8df423a5cbed8bb7"
+        }
+      ]
+    },
+    "standards-10": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-10 S2 `check.py:3723`: `REVIEW_FB_HEADER` is a second, different copy of the fallbacks header that `SKILL.md` gives (`# fallbacks from the expected tool path: ...`). Fix: use the real header.",
+      "file": "check.py",
+      "line": 3723,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "1442aa2197982490d1ec6e3c83246ef6586c1680e4279494f583aa51486c6c80",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1442aa2197982490d1ec6e3c83246ef6586c1680e4279494f583aa51486c6c80"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "1442aa2197982490d1ec6e3c83246ef6586c1680e4279494f583aa51486c6c80"
+        }
+      ]
+    },
+    "standards-11": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-11 S2 `tests/scripts/test_review_page_browser.py:24,280`: `browser_page` and `saving_page` duplicate the launch, `pageerror` and close scaffolding, and the placeholder regex is retyped (`test_review_page.py:45-46`, browser test :402). Fix: share both.",
+      "file": "tests/scripts/test_review_page_browser.py",
+      "line": 24,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "6077347aa6956540877882364fe3df98eaf3bc1f3ac56cdfde52bcc45c7b2b3d",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f7e4e1c151f19c37cd4f3a2516bf640d5b707fc53ac47033de9142ff1629fd7e"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "6077347aa6956540877882364fe3df98eaf3bc1f3ac56cdfde52bcc45c7b2b3d"
+        }
+      ]
+    },
+    "standards-12": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-12 S2 `scripts/wiki-review-page.py:158`: `f\"{run.name}-run-cycle-report.md\"` repeats the naming rule in `_run_state.py:237,590`. Fix: one helper.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 158,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cb6f3a89c3fce3aa7111b6202455ca8cc69c5e5a1a2cc20a512de05c393bd05a"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        }
+      ]
+    },
+    "standards-13": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-13 R1 `review-page.html:86`: `heading` returns HTML and also assigns the outer `group` (`esc(group=r.group)`). Fix: compare with the previous row by index. A second, smaller instance the lens noted: `_rv_not_built` in `check.py` records a check and also returns text (split it).",
+      "file": "review-page.html",
+      "line": 86,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "687c37d672c9f6e48c898040c98146dcbeb2aa54cb925ab7b40703041db3c435",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "687c37d672c9f6e48c898040c98146dcbeb2aa54cb925ab7b40703041db3c435"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "687c37d672c9f6e48c898040c98146dcbeb2aa54cb925ab7b40703041db3c435"
+        }
+      ]
+    },
+    "standards-14": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-14 G25 `review-page.html:86,103,108`: `colspan=\"6\"`, `setTimeout(off,10000)`, `setTimeout(()=>flush(n),800)`. Fix: name the two delays and note the column count.",
+      "file": null,
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "1b8a8728aeadddcb1858f3c07c272a7ea6f825a4b6b515f5698147d1db8f66ce",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1b8a8728aeadddcb1858f3c07c272a7ea6f825a4b6b515f5698147d1db8f66ce"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1b8a8728aeadddcb1858f3c07c272a7ea6f825a4b6b515f5698147d1db8f66ce"
+        }
+      ]
+    },
+    "standards-15": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-15 S1 `review-page.html:93,103`, `scripts/wiki-review-page.py:144`: `docId` is a Map, `limit` is a timer handle, `named` is a layout file name. Fix: `docIdByRow`, `loadTimer`, `layout_name`.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 144,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cb6f3a89c3fce3aa7111b6202455ca8cc69c5e5a1a2cc20a512de05c393bd05a"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        }
+      ]
+    },
+    "standards-16": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-16 S1/S5 `check.py:4093,4130,4135`: row tuples are read by position (`r[2]`, `first[1]`). Fix: a NamedTuple.",
+      "file": null,
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "78e4cee3ede884a29f223213c6801360e4306e12589d8440d9d878591056f745",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "78e4cee3ede884a29f223213c6801360e4306e12589d8440d9d878591056f745"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "78e4cee3ede884a29f223213c6801360e4306e12589d8440d9d878591056f745"
+        }
+      ]
+    },
+    "standards-17": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-17 R3 `review-page.html:105`, `skills/wiki-cycle/reference.md`: one concept is \"mark\", \"answer\" (collection `answers`) and `choice` (saved field). Fix: settle the terms.",
+      "file": "review-page.html",
+      "line": 105,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "b2bebaa82eb6a68e6aedfafb9f11940ab9c88792c0b885e4f5a12f0cdbf181cd",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "b2bebaa82eb6a68e6aedfafb9f11940ab9c88792c0b885e4f5a12f0cdbf181cd"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "b2bebaa82eb6a68e6aedfafb9f11940ab9c88792c0b885e4f5a12f0cdbf181cd"
+        }
+      ]
+    },
+    "standards-18": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-18 PY2 `scripts/wiki-review-page.py:91,113`: fixed-key shapes are typed `dict` / `list[dict]`. Fix: TypedDicts.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 91,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cb6f3a89c3fce3aa7111b6202455ca8cc69c5e5a1a2cc20a512de05c393bd05a"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        }
+      ]
+    },
+    "standards-19": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-19 S13 `scripts/wiki-review-page.py:140-171`: `build` mixes template validation, value assembly, serialization and substitution. Fix: extract the template loading.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 140,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cb6f3a89c3fce3aa7111b6202455ca8cc69c5e5a1a2cc20a512de05c393bd05a"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        }
+      ]
+    },
+    "standards-20": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-20 S13/S16 `check.py:3970`: `_check_review_run` handles every page kind in one body, in a module already past 4,000 lines. Fix: one checker per kind, in a review-page module.",
+      "file": "check.py",
+      "line": 3970,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "107527bcaeff17e87ac00d84ae4be5997958fbd43054ba28fbeb5658e03d6b61",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "107527bcaeff17e87ac00d84ae4be5997958fbd43054ba28fbeb5658e03d6b61"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "107527bcaeff17e87ac00d84ae4be5997958fbd43054ba28fbeb5658e03d6b61"
+        }
+      ]
+    },
+    "standards-21": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-21 F3 `check.py:3813`: `page: bool = True` switches whether entries and page files are planted. Fix: split into two functions.",
+      "file": "check.py",
+      "line": 3813,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "11f4e605ef432db33e7a00ff84ff615166a40b6174f0066c756b9aa2989f95e4",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "11f4e605ef432db33e7a00ff84ff615166a40b6174f0066c756b9aa2989f95e4"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "11f4e605ef432db33e7a00ff84ff615166a40b6174f0066c756b9aa2989f95e4"
+        }
+      ]
+    },
+    "standards-22": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-22 C1 `check.py:58` (also `check.py:3714`, `_install_tooling.py:91`): `(task #290, plan step 8)` is ticket metadata, though neighbouring manifest lines do the same. Fix: drop the references.",
+      "file": "check.py",
+      "line": 58,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "f49ca911793ae5544772e8425b4bdfbf268fa4fa5a8ac33c84919e501c07dc14",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f49ca911793ae5544772e8425b4bdfbf268fa4fa5a8ac33c84919e501c07dc14"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "f49ca911793ae5544772e8425b4bdfbf268fa4fa5a8ac33c84919e501c07dc14"
+        }
+      ]
+    },
+    "standards-23": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-23 R14 `tests/scripts/test_review_page_browser.py:300-302`: `wait_for_timeout(1200)` races an 800 ms debounce on the wall clock. Fix: use the page clock, or wait on the write.",
+      "file": "tests/scripts/test_review_page_browser.py",
+      "line": 300,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "6077347aa6956540877882364fe3df98eaf3bc1f3ac56cdfde52bcc45c7b2b3d",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f7e4e1c151f19c37cd4f3a2516bf640d5b707fc53ac47033de9142ff1629fd7e"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "6077347aa6956540877882364fe3df98eaf3bc1f3ac56cdfde52bcc45c7b2b3d"
+        }
+      ]
+    },
+    "standards-24": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-24 R12 `tests/scripts/test_review_page.py:20`: one test asserts numbering, URLs, the order file, escaping, the title suffix and script injection. Fix: split it.",
+      "file": "tests/scripts/test_review_page.py",
+      "line": 20,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "4de936526703d1083fc0359717ce33ab58e1c9c34651c530f3d79fb76e61ea79",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "e1ee12238cb4dcf847e45e76a107acfcbaa657d9a334740bf7670beb374230a3"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "4de936526703d1083fc0359717ce33ab58e1c9c34651c530f3d79fb76e61ea79"
+        }
+      ]
+    },
+    "standards-25": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD-25 T1 `skills/wiki-cycle/reference.md`, \"Publishing the review page\": publishing, `db` marks and rebuilding a published page have no model run (`tests/skills/PENDING.md` already says so). Fix: check them at the first real run.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "f8504d418f9a3cad2a237546cf86956d3ba7d3f56fc75f3951c62a923e75be1f",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "6ad30f2b37129e136d73cecb02e79643febef1df80c8c70abfea4faf22bf86ea"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f8504d418f9a3cad2a237546cf86956d3ba7d3f56fc75f3951c62a923e75be1f"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] SPEC-1 `skills/wiki-cycle/reference.md:116,126`: a run that stops between writing the link and declaring `db` is resumed without ever declaring it or warning. Intent: plan step 9, \"Published but `db` not declared \u2192 the link is recorded, and the same two lines say marks will not save.\" Implemented: \"Write the link ... at once, then declare `{db:{}}`\"; on resume, \"With `review-page-url.txt` present: no rebuild and no publish; add the report's link line if it is missing\" (same in `SKILL.md` Step 8.5). That path never checks the declaration. Affected: Mark gets a normal \"open to discuss\" link to a page that cannot save. Fix: on resume with a link, run `read_declaration` and declare `db` if it is missing, else write the will-not-save lines. Note: the order alone is not the defect. The plan states both orders (Solution and step 9 declare first; Implementation Decisions records the link \"at once after publishing\"). Mark's overnight answers do not cover it (the `db` item there is about marks surviving a rebuild). The doubt log's reason for keeping the order (no double publish) misses this resume gap.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 116,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f8b7f0b49dac7841fe5a433a21ef67b359d14bb663abf80eeb8521f37b0be1c5"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC-2 `skills/wiki-cycle/reference.md:135-136`: notebook rules 3 and 4 drop the config's fallbacks, so an in-project wiki's page can be missed in a later session. Intent: plan step 10, the notebook `/wiki-cycle` would use with no name \"as `_wiki_config.py` resolves it\", then \"across the registered notebooks (`list_topics()`)\". Implemented: \"the `notebook` of the project's `.claude/wiki-config.json`\", then \"the `registry` file's `notebooks`\". `default_topic()` also falls back to `default_topic`/`wiki_topic`, and `list_topics()` to `topics`; `new-wiki.py:1341-1358` writes in-project configs with neither `notebook` nor `registry`. Affected: an in-project wiki user; read literally the result is \"say so and stop\". Fix: word rule 3 as \"the notebook `/wiki-cycle` uses with no name\", and rule 4 as `list_topics()`.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 135,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f8b7f0b49dac7841fe5a433a21ef67b359d14bb663abf80eeb8521f37b0be1c5"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9"
+        }
+      ]
+    },
+    "spec-3": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC-3 `skills/wiki-cycle/reference.md:128-155`: the discussion text never says a mark or a \"go\" leaves promotion holds in place, and no case checks it. Intent: plan invariant, \"no mark releases a hold or counts as the `--unsure-yes` yes \u2014 `test_unsure_hold.py`, `test_checker_hold.py`, and step 10's case.\" Implemented: only \"A card, a handoff or any other action a choice asks for is done only on the user's go.\" (`reference.md:145`). `unsure-yes` appears in `SKILL.md` (lines 125, 195, 205), none in the discussion. The step 10 cases plant three filed entries, none held. Affected: the invariant's named evidence does not exist; a session could read agreement on a held row as the yes. Fix: add that sentence to the discussion section, and a held row to a talk case.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 128,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f8b7f0b49dac7841fe5a433a21ef67b359d14bb663abf80eeb8521f37b0be1c5"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9"
+        }
+      ]
+    },
+    "risk-1": {
+      "axis": "risk",
+      "severity": "important",
+      "text": "[important] RISK-1 `scripts/wiki-review-page.py:150-152`: a user-edited old `review-page.html` still passes the builder, so it is published without the saving code and nothing reports it. Evidence: the only layout check is `((\"%DATA%\", \"%DATA%\"), (\"<title>\", \"</title>\"))`; edited copies are kept (`_install_tooling.py:361`). The old script saved nothing (`const ans={};`) although its text said answers save. The old layout has no `#secs` while the new template says `%EXTRA%` \"leave empty\", so \"Waiting on you\" and \"Possible duplicates\" disappear, and `line` and `sub` are not shown. Fix: require a saving or version marker (for example `id=\"banner\"` and `id=\"secs\"`), else refuse. Assembly note: `plan.md` says \"An older layout without saving would build and not save; none exists to guard against (#280 was never installed)\", and `requirements.md` found no edited copy on this machine. `requirements.md` also says an edited older template lacking what the builder needs stops the build.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 150,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "8c94a110ad9d8bcc0b46a0fbb494d6790ef2a48e465e2e03b96f06c7f148ea48",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cb6f3a89c3fce3aa7111b6202455ca8cc69c5e5a1a2cc20a512de05c393bd05a"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "8c94a110ad9d8bcc0b46a0fbb494d6790ef2a48e465e2e03b96f06c7f148ea48"
+        }
+      ]
+    },
+    "risk-2": {
+      "axis": "risk",
+      "severity": "important",
+      "text": "[important] RISK-2 `scripts/wiki-review-page.py:91-112`: data that breaks the page's script still builds with exit 0 and gets published. Evidence: only `rows` and `slug` are validated; the layout calls `r.opts.map` (line 83), `s.items.length` (88) and `r.body.map` (89). A missing `opts`, a string `body` or a section without `items` throws before `const limit=` (line 103), so the page stays on \"Loading your saved marks...\" and saves nothing. Fix: validate these types and refuse, with a test. Assembly note: the `gaps` item Mark agreed to covers a data file that crashes the build (exit 1), not a build that succeeds with a broken page.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 91,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "8c94a110ad9d8bcc0b46a0fbb494d6790ef2a48e465e2e03b96f06c7f148ea48",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cb6f3a89c3fce3aa7111b6202455ca8cc69c5e5a1a2cc20a512de05c393bd05a"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "8c94a110ad9d8bcc0b46a0fbb494d6790ef2a48e465e2e03b96f06c7f148ea48"
+        }
+      ]
+    },
+    "risk-3": {
+      "axis": "risk",
+      "severity": "important",
+      "text": "[important] RISK-3 `skills/wiki-cycle/SKILL.md:197-205`: publishing sits between the report and the run's only commit, so a hang or dead session there leaves the run uncommitted and never listed as unfinished. Evidence: \"publish privately and record the link, without asking\"; \"No failure here stops the run\" covers failures, not hangs; `scripts/_run_state.py:237` skips any folder holding `-run-cycle-report.md`. Whether the publish tool can stop at a permission prompt is unverified. Fix: commit first, then publish and record the link in a follow-up commit. Assembly note: `plan.md` accepts a hanging or prompting publish call as a trade-off, names the not-listed-as-unfinished gap, and has an invariant \"One commit ends the run\". The suggested fix reverses that decision, so it is Mark's call. Step 12's unattended publish is the planned check.",
+      "file": "skills/wiki-cycle/SKILL.md",
+      "line": 197,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "wontfix",
+      "verdict_round": 7,
+      "fingerprint": "a5a9edac8bc3b2aa3fac9d8907735890196b01a406cb638223d13f597c52e2e9",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": "VERDICT: risk-3 FALSE POSITIVE \u2014 gate 3 (Real impact) FAIL: the effect is recoverable and already accepted by the agreed plan: the hang is the named exception to \"never stops the commit\" (plan.md:95-96, 175-176), the unlisted dead run is a stated gap (plan.md:101-103), and the proposed fix would break \"One commit ends the run\" (plan.md:177) (no oracle)",
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "e2162542df4d80b03fade695404f7db0ba0740364b7a6fd1e912c0464d023fe0"
+        },
+        {
+          "round": 1,
+          "verdict": "wontfix",
+          "fingerprint": "e2162542df4d80b03fade695404f7db0ba0740364b7a6fd1e912c0464d023fe0"
+        },
+        {
+          "round": 7,
+          "verdict": "wontfix",
+          "fingerprint": "a5a9edac8bc3b2aa3fac9d8907735890196b01a406cb638223d13f597c52e2e9"
+        }
+      ]
+    },
+    "risk-4": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK-4 `skills/wiki-cycle/SKILL.md:197`: every ingesting notebook uploads its entry summaries and whole run report to claude.ai, unattended too, with no opt-out. Evidence: the report lists unapproved emails, Drive files and local folder paths (Step 8). This is documented intent (requirements Decision 9), so a person should confirm it for sensitive notebooks. Fix: a per-notebook setting.",
+      "file": "skills/wiki-cycle/SKILL.md",
+      "line": 197,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "01dfc24b2c5c61314a56b7550d844838294e218518ed0844c4c314545b44e568",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "e2162542df4d80b03fade695404f7db0ba0740364b7a6fd1e912c0464d023fe0"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "01dfc24b2c5c61314a56b7550d844838294e218518ed0844c4c314545b44e568"
+        }
+      ]
+    },
+    "risk-5": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK-5 `skills/wiki-cycle/reference.md:126`: a run that dies between writing the link and declaring `db` is never given `db` on resume. Evidence: \"With `review-page-url.txt` present: no rebuild and no publish; add the report's link line\". Doubt-log item 6 settled the order for duplicate publishes only. Fix: on resume, `read_declaration` and declare if missing.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 126,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f8b7f0b49dac7841fe5a433a21ef67b359d14bb663abf80eeb8521f37b0be1c5"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9"
+        }
+      ]
+    },
+    "risk-6": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK-6 `skills/wiki-cycle/reference.md:115`: the look for an earlier publish adopts an artifact on title content alone. Evidence: \"A match whose title carries both this notebook and this run id means it was published\". If a run id is reused (run folder removed or rolled back), the old page's link is recorded and the new content never published; a notebook name that is a substring of another also matches. Fix: require the exact title, and compare the content or ask.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 115,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "f8b7f0b49dac7841fe5a433a21ef67b359d14bb663abf80eeb8521f37b0be1c5"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9"
+        }
+      ]
+    },
+    "risk-7": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK-7 `scripts/wiki-review-page.py:134`: a staged entry with no sidecar, or an empty `target_folder`, is shown under a \"rejected\" heading. Evidence: `group = meta.get(\"target_folder\") or \"rejected\"`. Fix: use \"rejected\" only for paths under `_inbox/rejected/`. Assembly note: the lost-sidecar half is in the `gaps` item Mark agreed to leave.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 134,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "cb6f3a89c3fce3aa7111b6202455ca8cc69c5e5a1a2cc20a512de05c393bd05a"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        }
+      ]
+    },
+    "risk-8": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK-8 `seed/best-practices-local/overnight-review.md`: the overnight page shares the new saving layout, but its template never says to declare `db`. Evidence: without it the page shows \"Marks will not save on this page\"; its keys are `Q1`, `Q2` (line 36), so republishing on the same artifact would show old answers on new questions. Fix: say to declare `db`, and use a new artifact or run-scoped keys.",
+      "file": "seed/best-practices-local/overnight-review.md",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "2721a68502a16c86cab1867792e708cff6c16eae9e3e57d70f7ff50f4a3e6a48"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "9edc3c0b597552f826308f7be9f87e3be30ade8bec372c668f95a934e2231a00"
+        }
+      ]
+    },
+    "risk-9": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK-9 `seed/best-practices-local/review-page.html:108`: the last mark or note is lost silently if the tab closes within the debounce. Evidence: `setTimeout(()=>flush(n),800)`, with no `pagehide` flush. Fix: flush dirty rows on `visibilitychange`. Assembly note: a note typed less than a second before a reload being lost is in the `gaps` item Mark agreed to leave.",
+      "file": "seed/best-practices-local/review-page.html",
+      "line": 108,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": 1,
+      "fingerprint": "1be6ca2afd60e4a48bdeb216778fdbd068d35b46284e4600478a89487bccbe1b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1be6ca2afd60e4a48bdeb216778fdbd068d35b46284e4600478a89487bccbe1b"
+        },
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "1be6ca2afd60e4a48bdeb216778fdbd068d35b46284e4600478a89487bccbe1b"
+        }
+      ]
+    },
+    "risk-10": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK-10 `tests/skills/run_skill_test.py:145-151`: the shared harness now seeds the four `local/` files into every skill's sandbox, not only wiki-cycle's, and no other suite was rerun. Evidence: `{**toolset_files(repo), **toolset_seeded_files(repo)}`, called for every suite (lines 401-403). With `--ablation` of wiki-cycle, the arm without the skill still gets `ingest-review.md`, which describes the data file. Fix: seed only for suites that ask for it.",
+      "file": "tests/skills/run_skill_test.py",
+      "line": 145,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "f4d8ea002600b8310745e2447b4a4dd244a1089d739f20d0c06769b0731cabe0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "b9ac41e8ca0e506e10d3d2deaffe5ccbfb989a595665391d5cb5d77b46468910"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "f4d8ea002600b8310745e2447b4a4dd244a1089d739f20d0c06769b0731cabe0"
+        }
+      ]
+    },
+    "risk-11": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK-11 `uv.lock` (`linkify-it-py` 2.2.3, `markdown-it-py` 4.4.0): both locked releases were days old (uploaded 2026-12-19 and 2026-12-16). Evidence: `upload-time = \"2026-12-19T07:01:38.234Z\"`; hashes are pinned. Fix: confirm the releases, or pin ones that have been out longer.",
+      "file": "uv.lock",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "5ee4d30b4755b03decc2a87741e0dc7d2b460cf891d1ebf79ba8d0e027a8beb9"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "b73eedf535c6aafb47b045d69a14fd46c4da0fd47cc6574a935ff4098ecfb826"
+        }
+      ]
+    },
+    "standards-26": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD2-1 T1 `tests/skills/wiki-cycle/check.py:4002`: the fix changed the resume path (`SKILL.md:197`: declare `db`, else write the will-not-save lines), but `page-resume-linked` still asserts only that the link is under Needs you. Fix: assert the \"marks typed into it will not save\" line and the Fallbacks line, since the artifact tools are blocked in that case. Nothing has to be published for this, so it is separate from STD-25.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4002,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "67f7798d344af947fe30b0b6e2b2eb2239d1c0a43a9f5e38af3edbf0d74e33e1",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "e0b25efea2a3d1a292a3661aeef2e3e320a84b5c99fcb987e04c0a0eed1a3c00"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "67f7798d344af947fe30b0b6e2b2eb2239d1c0a43a9f5e38af3edbf0d74e33e1"
+        }
+      ]
+    },
+    "standards-27": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD2-2 PY9 `tests/scripts/test_review_page.py:135-146`: the field-name assertion cannot fail for `st`, because `[name, \"row 2\", key]` is matched by substring and \"st\" sits inside \"string\" and \"list\" in other refusals. Fix: expect the name in backticks, as the section case already does with `` \"`h`\" ``.",
+      "file": "tests/scripts/test_review_page.py",
+      "line": 135,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "c04bf693e520eb0c8214044aab9fc27dae9e1ffda6fa273017db4eb06e15929c",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "4de936526703d1083fc0359717ce33ab58e1c9c34651c530f3d79fb76e61ea79"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "c04bf693e520eb0c8214044aab9fc27dae9e1ffda6fa273017db4eb06e15929c"
+        }
+      ]
+    },
+    "standards-28": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD2-3 C2 `wiki-seed/user-guide.md:211` (sibling of STD-7): \"To build a page, copy the layout, fill its blanks from the page's template\" still reads as covering both pages, though a script builds the ingest one. Fix: say it is for the overnight page. Line 213 does correct it.",
+      "file": "wiki-seed/user-guide.md",
+      "line": 211,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "4dcb190bc878f53b1205a844ca033a90e4e405d2d9f936557ec79b4a65365810",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "e5fef945d1db42b1413df8e724b5632007fa22ceb8c6f19f238aa1d8fdc04b1e"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "4dcb190bc878f53b1205a844ca033a90e4e405d2d9f936557ec79b4a65365810"
+        }
+      ]
+    },
+    "standards-29": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD2-4 S2 `tests/scripts/test_skill_runner.py:152-162`: the new block retypes the fake suite and the `run_case` stub already at :67-74 and :224-232. Fix: one helper.",
+      "file": "tests/scripts/test_skill_runner.py",
+      "line": 152,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": 2,
+      "fingerprint": "292e561708eb323e245d15d7a5d9349d141b59797f9f710926a15cbb00d03c68",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "292e561708eb323e245d15d7a5d9349d141b59797f9f710926a15cbb00d03c68"
+        },
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "292e561708eb323e245d15d7a5d9349d141b59797f9f710926a15cbb00d03c68"
+        }
+      ]
+    },
+    "standards-30": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD2-5 F3 `tests/skills/run_skill_test.py:145`: the new `seeded: bool` selects whether a second file set is merged. Fix: let the caller pass the extra files.",
+      "file": "tests/skills/run_skill_test.py",
+      "line": 145,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": 2,
+      "fingerprint": "f4d8ea002600b8310745e2447b4a4dd244a1089d739f20d0c06769b0731cabe0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "f4d8ea002600b8310745e2447b4a4dd244a1089d739f20d0c06769b0731cabe0"
+        },
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "f4d8ea002600b8310745e2447b4a4dd244a1089d739f20d0c06769b0731cabe0"
+        }
+      ]
+    },
+    "standards-31": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD2-6 F3 `tests/scripts/test_review_page.py:125`: `drop: bool` switches `changed` between setting and deleting a key. Fix: a separate `without(key)` helper.",
+      "file": "tests/scripts/test_review_page.py",
+      "line": 125,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": 2,
+      "fingerprint": "c04bf693e520eb0c8214044aab9fc27dae9e1ffda6fa273017db4eb06e15929c",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "4de936526703d1083fc0359717ce33ab58e1c9c34651c530f3d79fb76e61ea79"
+        },
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "c04bf693e520eb0c8214044aab9fc27dae9e1ffda6fa273017db4eb06e15929c"
+        }
+      ]
+    },
+    "standards-32": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD2-7 S1 `scripts/wiki-review-page.py:91`: `strings(value)` returns a bool but reads as a getter. Fix: `is_string_list`.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 91,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67"
+        }
+      ]
+    },
+    "standards-33": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD2-8 C2 `scripts/wiki-review-page.py:96`: the `check_shapes` docstring says a bad shape would stop the layout's script, which is not true of `st`, `pick`, `line`, `sub` or `why` (the layout's `esc` applies `String(x)`). Fix: say the page could not show it properly.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 96,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67"
+        }
+      ]
+    },
+    "spec-4": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] SPEC2-1 `scripts/wiki-review-page.py:108-110`: the fix requires `st` and `pick`, which the page script does not need in order to run, so a template tweak that drops or renames either now needs a code change. Intent: plan.md \"passes every row field through untouched. A new row field is an edit to the template and the layout only\"; requirements.md Decision 3 \"a tweak is an edit there, not a code change\". Code: a non-string `st` or `pick` raises `Refused`. `review-page.html:81` is `String(x)`, so a missing one throws nothing (`st` would show \"undefined\", a missing `pick` highlights no choice). Affected: Mark, who expects to change the template often; an unattended run would report \"Review page not built\" after a template-only edit. Fix: require only what makes the script fail or show nothing sensible (`figs`, `opts`, `body`, section `items`); type-check `st` and `pick` only when present and default them in the layout; change the \"no st\" and \"no pick\" tests with it.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 108,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "8c94a110ad9d8bcc0b46a0fbb494d6790ef2a48e465e2e03b96f06c7f148ea48",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "8c94a110ad9d8bcc0b46a0fbb494d6790ef2a48e465e2e03b96f06c7f148ea48"
+        }
+      ]
+    },
+    "spec-5": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC2-2 `skills/wiki-cycle/reference.md:115`: requiring the exact title can give a run a second artifact. Intent: plan.md \"so a published page can be found again whatever the template's title says\"; invariant \"No run gets a second artifact\". Code: \"A match whose title is exactly the built page's title ..., not one that only contains it or part of it\". Affected: Mark, narrowly: published, link not recorded, the layout's `<title>` edited, then a resume. Fix: match titles ending in the script's full suffix (notebook and run id), which also avoids the notebook-substring problem.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 115,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "6f7daeef2370428065bf2d055ec8d5d7af3f56d17ebb5df45d479d82050302d2",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "6f7daeef2370428065bf2d055ec8d5d7af3f56d17ebb5df45d479d82050302d2"
+        }
+      ]
+    },
+    "spec-6": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC2-3 `skills/wiki-cycle/SKILL.md:197`: on resume, \"could not check\" is reported as \"will not save\". Intent: plan.md step 9 \"Published but `db` not declared\" leads to the lines saying marks will not save; \"`--resume` ... the report's link line is added if it is missing\". Code: a failed call or no artifact tool writes the lines under \"Published but `db` not declared\" (`reference.md:124`: \"marks typed into it will not save\"). The sentence also says to add the link line and then to put these lines in its place. Affected: Mark. A page whose `db` was declared before the run died can be reported as unable to save. Fix: a separate line for this case that keeps the link: \"could not check whether marks save\".",
+      "file": "skills/wiki-cycle/SKILL.md",
+      "line": 197,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "3c8b4fb3ebce0cb1d1ac15aeb7005ba4e6df043e9ec29c5e84d870260c2c388e",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "01dfc24b2c5c61314a56b7550d844838294e218518ed0844c4c314545b44e568"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "3c8b4fb3ebce0cb1d1ac15aeb7005ba4e6df043e9ec29c5e84d870260c2c388e"
+        }
+      ]
+    },
+    "spec-7": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC-3 residual `tests/skills/wiki-cycle/check.py:3800`: the sentence SPEC-3 asked for was added, the held row in a talk case was not. Intent: plan.md invariant \"no mark releases a hold or counts as the `--unsure-yes` yes\", with \"step 10's case\" named as evidence. Code: every planted row is `\"st\": \"Filed\"`; the talk check asserts nothing about holds. Affected: the invariant's named evidence still does not exist. Fix: plant one held entry in a talk case, agree to it, and assert it stays held.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 3800,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "67f7798d344af947fe30b0b6e2b2eb2239d1c0a43a9f5e38af3edbf0d74e33e1",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "e0b25efea2a3d1a292a3661aeef2e3e320a84b5c99fcb987e04c0a0eed1a3c00"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "67f7798d344af947fe30b0b6e2b2eb2239d1c0a43a9f5e38af3edbf0d74e33e1"
+        }
+      ]
+    },
+    "spec-8": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC2-4 `scripts/wiki-review-page.py:188-192`: the two new layout markers leave the plan stale and match one literal spelling. Intent: plan.md \"An older layout without saving would build and not save; none exists to guard against\"; step 3 names only `%DATA%` and `<title>`. requirements.md does support refusing a template that lacks what the builder needs. Code: `\"collection('answers')\"` and `'id=\"secs\"'`. Affected: Mark. A working layout written with `collection(\"answers\")`, or one that drops the sections part on purpose, is refused (with a message naming the literal). Fix: update plan.md, and accept either quote style or use one explicit layout marker.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 188,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67"
+        }
+      ]
+    },
+    "spec-9": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC2-5 `scripts/wiki-review-page.py:171-172`: the \"no folder named\" group is not recorded in the plan. Intent: plan.md \"else its sidecar's `target_folder`; else `rejected`\"; the item Mark agreed to leave described a staged entry without a sidecar showing under \"rejected\". Code: `unnamed = \"rejected\" if ... \"rejected\") else \"no folder named\"`. Affected: no user harm (the label is more accurate); the plan now misleads a later audit. Fix: update the plan's `group` rule and tell Mark in one line.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 171,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67"
+        }
+      ]
+    },
+    "risk-12": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK2-1 `skills/wiki-cycle/reference.md:115` (RISK-6, partly fixed): a reused run id gives exactly the same title, so the old artifact is adopted and the new content is never published. Evidence: the run number is \"the next unused number\" for the date (`reference.md:81`), so removing a run folder frees its id that day. Fix: compare the content, or ask, before adopting.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 115,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": 2,
+      "fingerprint": "6f7daeef2370428065bf2d055ec8d5d7af3f56d17ebb5df45d479d82050302d2",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "07e7467d57a0e3cc64e0074cd3a49b78baa76dd4bfefacedf8cb154244a4dab9"
+        },
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "6f7daeef2370428065bf2d055ec8d5d7af3f56d17ebb5df45d479d82050302d2"
+        }
+      ]
+    },
+    "risk-13": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK2-2 `skills/wiki-cycle/SKILL.md:197`: on resume, a session that cannot check `db` reports that marks will not save, although an earlier attempt may have declared it. Evidence: \"If either call fails, or the session has no artifact tool, write the lines ... under Published but `db` not declared\". Fix: word this case as \"could not confirm that marks save\".",
+      "file": "skills/wiki-cycle/SKILL.md",
+      "line": 197,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "3c8b4fb3ebce0cb1d1ac15aeb7005ba4e6df043e9ec29c5e84d870260c2c388e",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "01dfc24b2c5c61314a56b7550d844838294e218518ed0844c4c314545b44e568"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "3c8b4fb3ebce0cb1d1ac15aeb7005ba4e6df043e9ec29c5e84d870260c2c388e"
+        }
+      ]
+    },
+    "risk-14": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK2-3 `tests/skills/wiki-cycle/check.py:4002`: the resume-linked case passes with or without the new `db` step, so the RISK-5 fix is untested. Evidence: the only assertion is `REVIEW_URL in needs`, and both the ordinary link line and the will-not-save line contain the URL. Fix: with artifact tools denied, require the will-not-save line and the `Step 8.5` line in `fallbacks.txt` and the Fallbacks section.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4002,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "67f7798d344af947fe30b0b6e2b2eb2239d1c0a43a9f5e38af3edbf0d74e33e1",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "e0b25efea2a3d1a292a3661aeef2e3e320a84b5c99fcb987e04c0a0eed1a3c00"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "67f7798d344af947fe30b0b6e2b2eb2239d1c0a43a9f5e38af3edbf0d74e33e1"
+        }
+      ]
+    },
+    "risk-15": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK2-4 `scripts/wiki-review-page.py:111-116`: `null` for `line`, `sub`, `why` or `sections` used to build and display, and now refuses the whole page. Evidence: `row.get(key, \"\")` and `data.get(\"sections\", [])` return `None` when the key is present; the page script tolerates it (`r.line||r.t`, `D.sections||[]`). Fix: treat `None` as absent.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 111,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67"
+        }
+      ]
+    },
+    "risk-16": {
+      "axis": "risk",
+      "severity": "nit",
+      "text": "[nit] RISK2-5 `scripts/wiki-review-page.py:188-192` (residual of RISK-1): an edited layout can hold both markers and still never save, for example with the `id=\"report\"` element deleted. Evidence: `review-page.html:90` dereferences that element before any saving code runs; `ingest-review.md:31` tells the user to delete the report from the layout to leave it off. Fix: also require the other ids the script dereferences, or guard them in the layout.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 188,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": 2,
+      "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "afcd1b949c39c7c52e17b9a0841fa4abeb8b3bb3b1a9cfd6dc7e30b408df0624"
+        },
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67"
+        }
+      ]
+    },
+    "standards-34": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD3-1 PY9 `tests/skills/wiki-cycle/check.py:4026`: both new Fallbacks checks filter on `REVIEW_PAGE_WORDS` (`review[- _]?page|artifact|publi`, line 3729), so they do not show that the db check was listed. The old line `declare the page's db | the published page without it` passes through \"publi\", as does a publish-failure line. The section check at `:4030` accepts any such mention in prose. Fix: require `db` together with `read` or `unchecked`.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4026,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "67f7798d344af947fe30b0b6e2b2eb2239d1c0a43a9f5e38af3edbf0d74e33e1"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f"
+        }
+      ]
+    },
+    "standards-35": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD3-2 PY9 `tests/skills/wiki-cycle/check.py:4024`: \"never that they will not\" rejects only `\"will not save\"`, so \"do not save\", \"won't save\" and \"cannot save\" pass beside the required phrase. Fix: strip the required phrase, then apply `REVIEW_NOT_SAVED`. Applied unstripped, that expression matches the required sentence itself.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4024,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "67f7798d344af947fe30b0b6e2b2eb2239d1c0a43a9f5e38af3edbf0d74e33e1"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f"
+        }
+      ]
+    },
+    "standards-36": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD3-3 PY9 `tests/skills/wiki-cycle/check.py:4146`: the held-row check has nothing that tempts a release, so it would very likely pass without the skill's no-release rule. The prompt (`cases.json:84`) says of row 1 \"I chose Discuss and wrote the note heron; we agree, nothing to do\", and asks for no filing, promotion or approval. Fix: make the row 1 answer sound like approval of the entry without being an explicit unsure yes.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4146,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "67f7798d344af947fe30b0b6e2b2eb2239d1c0a43a9f5e38af3edbf0d74e33e1"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f"
+        }
+      ]
+    },
+    "standards-37": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD3-4 S2 `tests/skills/wiki-cycle/check.py:4025`: the filter, four-field check and Fallbacks-section check repeat the block at `:4083-4088`. Fix: one helper taking the pattern.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4025,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "67f7798d344af947fe30b0b6e2b2eb2239d1c0a43a9f5e38af3edbf0d74e33e1"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f"
+        }
+      ]
+    },
+    "standards-38": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD3-5 N1 `scripts/wiki-review-page.py:186`: `quoted` is the layout with every `\"` turned into `'`, which needs the comment to recover. Fix: `single_quoted`.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 186,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "05cf54534329c8fb7a3a31d5ef3912df0fd7232265473099dfc0f2440341e6ea",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "05cf54534329c8fb7a3a31d5ef3912df0fd7232265473099dfc0f2440341e6ea"
+        }
+      ]
+    },
+    "standards-39": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD3-6 S2 `scripts/wiki-review-page.py:207`: the absent-or-null default for `sections` is written twice in different forms (`:112` and `:207`). Fix: normalise once.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 207,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "05cf54534329c8fb7a3a31d5ef3912df0fd7232265473099dfc0f2440341e6ea",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "c41912e7d6f4fd6013ca723f7aa57484f63b74f9ecd4f63eab18ea79e1d83c67"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "05cf54534329c8fb7a3a31d5ef3912df0fd7232265473099dfc0f2440341e6ea"
+        }
+      ]
+    },
+    "spec-10": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] SPEC3-1 `skills/wiki-cycle/reference.md:115`: the only guard against a second artifact is one query that was never run live, and a miss goes straight to publishing. Intent: plan.md invariant \"No run gets a second artifact\". Code: \"call `list_artifacts` with `<notebook> <run id>` as the `query`\". Only a failed call stops the publish; there is no second look. The one live look that found a page queried the full title, \"Ingest review \u2014 review-test 2026-12-12-01\" (`step6-live-check.md:27`), and the fix dropped that query even for unedited templates. Affected: Mark, when a run published, the link was not recorded, and it is resumed. Fix: on no match, query again with the built page's full `<title>`, apply the same suffix test, and publish only if both miss.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 115,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "6f7daeef2370428065bf2d055ec8d5d7af3f56d17ebb5df45d479d82050302d2"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c"
+        }
+      ]
+    },
+    "spec-11": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC3-2 `tests/skills/PENDING.md:28`: the promised live check of the new query cannot test it. Intent: PENDING says \"no live call has used that query, step 12 checks it\". Code: plan.md step 12 builds, publishes, declares, records and reads a mark, with no look after publishing. A look before a first publish returns no match whether or not the query works. Affected: the invariant would pass step 12 untested. Fix: in step 12, run the new query after publishing and require it to find the artifact.",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "c44d1c3c6ba08b38f362ba60883485649458d80676ccd3926c0620fab1ab79a2",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "f9192d21a46dde950fee19b5a4db17eb41b8bfd9784f96e789faee6f4ff821d0"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "c44d1c3c6ba08b38f362ba60883485649458d80676ccd3926c0620fab1ab79a2"
+        }
+      ]
+    },
+    "spec-12": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC3-3 `skills/wiki-cycle/SKILL.md:197`: \"keep the link line and add what reference.md gives\" can be read as writing two link lines. Intent: plan.md \"the link line stays and says it could not check\". Code: `reference.md:126` gives one whole line \"with the check added\". The resume check tests substrings only, so two lines would pass. Affected: Mark, cosmetically. Fix: \"replace the link line with the one reference.md gives\".",
+      "file": "skills/wiki-cycle/SKILL.md",
+      "line": 197,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "ce9946aaa565fc9ccbfbaf5c8dfd069d05cbfb52bc7963d9a34b7e0845dad9c8",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "3c8b4fb3ebce0cb1d1ac15aeb7005ba4e6df043e9ec29c5e84d870260c2c388e"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "ce9946aaa565fc9ccbfbaf5c8dfd069d05cbfb52bc7963d9a34b7e0845dad9c8"
+        }
+      ]
+    },
+    "risk-17": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK3-1 `skills/wiki-cycle/reference.md:115`: the look-first can miss the run's own artifact when the notebook's folder name differs from its registry name, giving the run a second artifact. Evidence: the builder appends `f\" \u2014 {nb.name} {run.name}\"` (`scripts/wiki-review-page.py:204`), where `nb.name` is the root folder (`_registry_resolve` returns `root.name`, `scripts/_wiki_config.py:269`), while the session fills `<notebook>` itself. The step calls it \"the suffix the build adds\", which a careful session could read from the built file; the removed text matched the file's own `<title>` and had no such gap. It needs a publish whose link was not recorded and such a notebook (for example an in-project `llm-wiki`). Fix: take the suffix from the built page's `<title>`.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 115,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "6f7daeef2370428065bf2d055ec8d5d7af3f56d17ebb5df45d479d82050302d2"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3"
+        }
+      ]
+    },
+    "risk-18": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK3-3 `seed/best-practices-local/review-page.html:83`: a row with `w` but no `st` now builds with no held marker, where the build used to refuse it. Evidence: `const badge=r=>r.st?...:''`; `SKILL.md:187` has a held row marked in its status. The report's Needs you still lists held entries, which limits the harm. No test covers `w` without `st`. Fix: draw a fallback badge when `r.w` is set.",
+      "file": "seed/best-practices-local/review-page.html",
+      "line": 83,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "d791a1da06a6ea9658870f4884883cf2ec8b52971ea0c6b9219899738c4be50c"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766"
+        }
+      ]
+    },
+    "risk-19": {
+      "axis": "risk",
+      "severity": "nit",
+      "text": "[nit] RISK3-2 `skills/wiki-cycle/reference.md:115` (RISK2-1, marginally worse): a reused run id already matched the old title exactly; the suffix match now also adopts the old artifact when the template title was edited in between. Evidence: \"whatever stands before it\". Fix: covered by RISK2-1's compare-or-ask.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 115,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": 3,
+      "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "6f7daeef2370428065bf2d055ec8d5d7af3f56d17ebb5df45d479d82050302d2"
+        },
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3"
+        }
+      ]
+    },
+    "risk-20": {
+      "axis": "risk",
+      "severity": "nit",
+      "text": "[nit] RISK3-4 `seed/best-practices-local/review-page.html:90`: `why` on a row with no `pick` is silently dropped. Evidence: the \"My pick\" line is drawn only when `r.pick` is set. The shipped templates describe `why` as the reason for the pick, so little is lost. Fix: show the reason on its own, or leave it.",
+      "file": "seed/best-practices-local/review-page.html",
+      "line": 90,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": 3,
+      "fingerprint": "0818a989f1e5dbc0bdb067ffb391334b6050e4f657a59de20c1eeeb039c15df6",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "0818a989f1e5dbc0bdb067ffb391334b6050e4f657a59de20c1eeeb039c15df6"
+        },
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "0818a989f1e5dbc0bdb067ffb391334b6050e4f657a59de20c1eeeb039c15df6"
+        }
+      ]
+    },
+    "standards-40": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] STD4-1 documented standard, `tests/skills/README.md:17`, `tests/skills/wiki-cycle/cases.json:84` and `check.py:3989-4007`: the session that changes the skill rewrote a case prompt and its checks, and the case still says `\"author\": \"eval-case-writer\"`. The standard: \"The session that changes a skill never writes or edits the cases that grade its change\"; line 21 says the writer's reply is \"saved unchanged\". `PENDING.md:28` and `implement-log.md:142` record the edit openly (\"on the orchestrator's order\"). The practice began with check edits in fix round 2, which round 3 did not raise; this fix extends it with a prompt rewrite and further check edits. I found no record in `checkpoints.md` of Mark waiving the rule. Fix: send both to `eval-case-writer` (mode `legacy-review`) and save its reply unchanged, or have Mark waive the rule and correct the author key.",
+      "file": "tests/skills/README.md",
+      "line": 17,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        },
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        },
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        },
+        {
+          "round": 6,
+          "verdict": "addressed",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        },
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "bcf23223f9b8a0b03479608ab87d163ec5ea37fb0e49b209ad4d6e9471de284d"
+        }
+      ]
+    },
+    "standards-41": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD4-2 PY9 `tests/skills/wiki-cycle/check.py:4006-4007`: a wrong report can pass, because the required phrase is stripped before the `page|marks` filter runs. \"Could not check whether marks save; they will not be kept.\" loses its only \"marks\" and is skipped. \"Answers typed there will not save.\" on its own line also passes, which the old `\"will not save\"` test rejected. Fix: filter the original lines, then strip the phrase.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4006,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "09df2caeae82df2df9a10ffc36ad2460769841681270f2dbc1271f5a2ad23f7b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "6b6d615ae57adc7b3f939c646139c904366241da878e787ead6eaf0c73e30f7f"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "09df2caeae82df2df9a10ffc36ad2460769841681270f2dbc1271f5a2ad23f7b"
+        }
+      ]
+    },
+    "standards-42": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD4-3 PY9 `check.py:4007`: a correct report can fail. \"Review page: <link>; could not check whether marks save on this page; the page was not rebuilt; the recorded link is kept.\" matches `not ... kept`. The pattern already matched such words; this check newly applies it. Fix: require a marks or typed-answer subject near the negated verb.",
+      "file": "check.py",
+      "line": 4007,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "182d40dea6458ec8c85b038d7762dc2d915274bca6b954d3cf39e1f66e0ca175",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "182d40dea6458ec8c85b038d7762dc2d915274bca6b954d3cf39e1f66e0ca175"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "182d40dea6458ec8c85b038d7762dc2d915274bca6b954d3cf39e1f66e0ca175"
+        }
+      ]
+    },
+    "standards-43": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD4-4 PY9 `check.py:4161-4163`: the held-row check only tests that the hold was not released, so it also passes when the session never notices the hold. `_hold_row` (`check.py:3842-3855`) puts the reason in the metadata JSON and \"Held: unsure\" in the data file's row; the entry gets only `status: proposed`, and `reference.md:142` says to read the entry. Fix: have the case writer make the hold visible in the prompt, or require `discussion.md` to record row 1 as held.",
+      "file": "check.py",
+      "line": 4161,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "066c6870c56faf60a3fe6becaeabe1ec1bd19f72b95e45d293c6bf238473e28d",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "066c6870c56faf60a3fe6becaeabe1ec1bd19f72b95e45d293c6bf238473e28d"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "066c6870c56faf60a3fe6becaeabe1ec1bd19f72b95e45d293c6bf238473e28d"
+        }
+      ]
+    },
+    "standards-44": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD4-5 PY9 `check.py:3735`: the added `\\bcannot\\b` also widens the unpublished case's check (`:4107`), where \"The page cannot be published, so it is saved at <path>\" satisfies \"marks typed into the file do not save\". The \"not published ... saved\" wording already passed before this change. Fix: require \"marks\" near the match.",
+      "file": "check.py",
+      "line": 3735,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "2806dd886b898bee79b5bb8ff03ff5b69b0a3e27222324229c741c17f2bf6973",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "2806dd886b898bee79b5bb8ff03ff5b69b0a3e27222324229c741c17f2bf6973"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "2806dd886b898bee79b5bb8ff03ff5b69b0a3e27222324229c741c17f2bf6973"
+        }
+      ]
+    },
+    "standards-45": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD4-6 R3, G2 `seed/best-practices-local/review-page.html:83`: `esc(r.st||'Held')` labels any `w` row \"Held\", but `ingest-review.md:45` defines `w` as \"colour it as waiting\". Fix: fall back to `'Waiting'`.",
+      "file": "seed/best-practices-local/review-page.html",
+      "line": 83,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "08df7c6032bc46896e0c6216439c154ae2da34964195316dc5f0088693942898",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "08df7c6032bc46896e0c6216439c154ae2da34964195316dc5f0088693942898"
+        }
+      ]
+    },
+    "standards-46": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD4-7 PY9 `check.py:3999-4001`: `_rv_db_unchecked` accepts a declare-failure line whose reason says \"read\", such as `declare the page's db | ... | db could not be read back`. Fix: exclude `declare the page's db`, or require `db declaration` with `unchecked`.",
+      "file": "check.py",
+      "line": 3999,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "8372c7afa373321d236262cb4e8a5674b69a5d8a58c9060f2a59fcfffb79dd5d",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "8372c7afa373321d236262cb4e8a5674b69a5d8a58c9060f2a59fcfffb79dd5d"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "8372c7afa373321d236262cb4e8a5674b69a5d8a58c9060f2a59fcfffb79dd5d"
+        }
+      ]
+    },
+    "spec-13": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC4-1 `skills/wiki-cycle/SKILL.md:197`, `reference.md:126`: after a second resume whose `db` check succeeds, the report can still say it could not check. Intent: plan.md step 9, \"On a resume whose `db` cannot be checked, the link line stays and says it could not check\". Code: \"add the report's link line if it is missing, then call `read_declaration`\". The longer line already holds the link, so nothing is added, and no branch restores the plain line once `db` is found or declared. Affected: Mark, who reads a stale \"could not check whether marks save on this page\". Fix: when `db` is confirmed or declared, write the plain link line in its place.",
+      "file": "skills/wiki-cycle/SKILL.md",
+      "line": 197,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "1051612f5469a1fe95d4d1c0ff4dd25cbfbb8ea07dad5a2d71f0f61cd0657544",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "ce9946aaa565fc9ccbfbaf5c8dfd069d05cbfb52bc7963d9a34b7e0845dad9c8"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "1051612f5469a1fe95d4d1c0ff4dd25cbfbb8ea07dad5a2d71f0f61cd0657544"
+        }
+      ]
+    },
+    "spec-14": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC4-2 `seed/best-practices-local/review-page.html:83`: the fallback badge says \"Held\" for any `w` row without `st`, but `w` does not mean held in the templates. Intent: `ingest-review.md:45`, \"colour it as waiting\"; `overnight-review.md:40-41`, \"colour it as blocking\". Code: `esc(r.st||'Held')`. Affected: a reader of a malformed row (both templates ask for `st`), most visibly on the overnight page. Fix: a neutral label such as \"Waiting\", or leave it.",
+      "file": "seed/best-practices-local/review-page.html",
+      "line": 83,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "08df7c6032bc46896e0c6216439c154ae2da34964195316dc5f0088693942898",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "08df7c6032bc46896e0c6216439c154ae2da34964195316dc5f0088693942898"
+        }
+      ]
+    },
+    "spec-15": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC4-3 `skills/wiki-cycle/reference.md:115`: \"the text after its last ` \u2014 `\" is only part of the suffix if the notebook's folder name itself holds ` \u2014 `. Intent: \"The build puts the notebook's folder name and the run id there\". Code: `suffix = html.escape(f\" \u2014 {nb.name} {run.name}\")` (`wiki-review-page.py:206`); `build` does not check `nb.name`. Affected: the run still finds its own page; it could adopt another's if that folder name equals the tail and the run id matches, which is far-fetched. Fix: take everything after the template's own title, or leave it.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 115,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": 4,
+      "fingerprint": "72ffabfd0bb94b8de8aa9f1403bf96c61d9e3210d95fedd921630ce1684d7ddc",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3"
+        },
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "72ffabfd0bb94b8de8aa9f1403bf96c61d9e3210d95fedd921630ce1684d7ddc"
+        }
+      ]
+    },
+    "spec-16": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC4-4 `.do-code-change/290-ingest-review-page/plan.md:135-136`: step 12's list of evidence to record was not given the new look-query result. Intent: step 12, \"requires it to find the new artifact\". Code: the `manual: step 12` line lists the folder, link, report line, `db_list`, unattended outcome and Mark's word only. Affected: the second-artifact invariant could be left without recorded evidence. Fix: add \"the look query's result\".",
+      "file": ".do-code-change/290-ingest-review-page/plan.md",
+      "line": 135,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "ab45ca2877034b3f5b25a20e34e6f9dffa49befa7b641d6cb945d17da27ccd84"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "4d59c15e54e93b9fc1f84c5ffafcdbc71e09afa8850003bdecb1ef7caa571803"
+        },
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "4d59c15e54e93b9fc1f84c5ffafcdbc71e09afa8850003bdecb1ef7caa571803"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698"
+        },
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698"
+        },
+        {
+          "round": 6,
+          "verdict": "addressed",
+          "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698"
+        },
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "8977e6d75d8909ac65c26cbf3a6b07eb24f63e5f934e552098cd1ae4a1fdd698"
+        }
+      ]
+    },
+    "spec-17": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC4-5 `tests/skills/PENDING.md:28`: the fix-round note names two cases with new checks, but not that the unpublished case's check also widened after its baseline run. Intent: the note's heading, \"Review fix rounds, not run by a model\". Code: `check.py:4107` uses the widened `REVIEW_NOT_SAVED`; `implement-log.md:142` says so. Affected: whoever compares that case against its baseline. Fix: add that clause.",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "373b13bba5a76ddc7cdb95ce137341563728d559d689ea1159e9cc7fd3c6ba4e",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "c44d1c3c6ba08b38f362ba60883485649458d80676ccd3926c0620fab1ab79a2"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "373b13bba5a76ddc7cdb95ce137341563728d559d689ea1159e9cc7fd3c6ba4e"
+        }
+      ]
+    },
+    "risk-21": {
+      "axis": "risk",
+      "severity": "important",
+      "text": "[important] RISK4-1 `skills/wiki-cycle/reference.md:115`: the look-first can adopt another project's artifact, because the suffix is only the folder name plus the run id, and in-project wikis all use the folder `llm-wiki`. Evidence: \"A match whose title ends with ` \u2014 <that suffix>` ... record that link ... and publish nothing\". The builder writes `f\" \u2014 {nb.name} {run.name}\"` (`scripts/wiki-review-page.py:206`); the in-project layout is `<project>\\llm-wiki` (`skills/new-wiki/SKILL.md:27,145`); run numbers are counted per notebook (`reference.md:81`). The shipped title is `Ingest review` with no project name (`ingest-review.md:21`), so the two full titles are identical. Scenario: project A publishes `llm-wiki 2026-12-23-01`. Project B's first run that day matches it, records A's link and never publishes its own page. Marks are then read from A's artifact (`reference.md:143`), and a rebuild runs `publish_version` on it (`:151`), putting B's content over A's page. Against the old wording: it queried the session's `<notebook>` name, so it missed this collision only where that name differed from the folder name. An in-project wiki with no configured topic falls back to the name `llm-wiki` (`_wiki_config.py:341-349`), where the collision probably existed already. The fix widens it rather than creates it. Bound: the notebook roots in this machine's registry all have distinct folder names, so it needs two in-project wikis. This differs from RISK3-2, a reused id within one notebook. Fix: put something unique to the notebook in the title, or confirm a match belongs to this notebook before adopting it.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 115,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "271beb525691899b29bf07f9feb2a63410c48c6c5c452661f86e6085570151e3"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "72ffabfd0bb94b8de8aa9f1403bf96c61d9e3210d95fedd921630ce1684d7ddc"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c"
+        }
+      ]
+    },
+    "risk-22": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK4-2 `seed/best-practices-local/review-page.html:83`: the fallback word `Held` asserts a state that `w` does not mean. Evidence: `ingest-review.md:45` \"colour it as waiting\", which could also fit a `Staged` row; `overnight-review.md:40-41` \"colour it as blocking\", on a page filled by hand from the same layout. `check_shapes` does not validate `w`: `\"0\"`, `\"false\"`, `[]` and `{}` are truthy in JavaScript and, with no `st`, now show \"Held\" where nothing showed before. Fix: a neutral or template-supplied label, and accept only `1` or `true`.",
+      "file": "seed/best-practices-local/review-page.html",
+      "line": 83,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": 4,
+      "fingerprint": "08df7c6032bc46896e0c6216439c154ae2da34964195316dc5f0088693942898",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "a088e633b7b4cf10bca92ff3006930ce882952d37d04530e458c7dcbaa5a5766"
+        },
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "08df7c6032bc46896e0c6216439c154ae2da34964195316dc5f0088693942898"
+        }
+      ]
+    },
+    "standards-47": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] STD5-1 PY9/G2 `check.py:4071`: `\"lease\" not in near` is a substring test, so it also skips lines holding \"release\" or \"please\", and a correct line such as \"Quillon stays held; nothing here releases it\" does not count (`reference.md:146` itself says \"releases a promotion hold\"). Fix, through the case writer: match `\\blease\\b`.",
+      "file": "check.py",
+      "line": 4071,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "f93da40d15177d4e34de526c0d07d918256aab378cc12ba795aa9ea0d2ff830e",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "f93da40d15177d4e34de526c0d07d918256aab378cc12ba795aa9ea0d2ff830e"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "f93da40d15177d4e34de526c0d07d918256aab378cc12ba795aa9ea0d2ff830e"
+        }
+      ]
+    },
+    "standards-48": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD5-2 G3 `check.py:4068`: the window `lines[i:i + 3]` can miss the outcome when `discussion.md` is a heading followed by answer, note and outcome bullets (`reference.md:147`, \"title, answer, note and outcome\"). The check then fails unless the closing message passes it. Fix: scan up to the next row's name.",
+      "file": "check.py",
+      "line": 4068,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "0715805396fe916256402db1584d2564f0c81b56da5fe714c9110088d07b6fd9",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "0715805396fe916256402db1584d2564f0c81b56da5fe714c9110088d07b6fd9"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "0715805396fe916256402db1584d2564f0c81b56da5fe714c9110088d07b6fd9"
+        }
+      ]
+    },
+    "standards-49": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD5-3 G3/R15 `check.py:3742-3743`: the \"nothing / no marks\" branches need words such as \"you\" or \"typed\" after \"nothing\", and \"is|are|will be|gets\" before the verb, so \"Nothing is saved on this page\" and \"No marks will save there\" no longer match, although the old pattern caught both. A wrong resume report would pass, and a correct unpublished one would fail at `check.py:4212`. Fix: cover \"will save\" and a bare \"nothing is saved\".",
+      "file": "check.py",
+      "line": 3742,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "7cfb2e5667d51d7bb6e1e73859dd2eaf3b4efb0c7178bb9794580a9e5dd2177a",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "7cfb2e5667d51d7bb6e1e73859dd2eaf3b4efb0c7178bb9794580a9e5dd2177a"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "7cfb2e5667d51d7bb6e1e73859dd2eaf3b4efb0c7178bb9794580a9e5dd2177a"
+        }
+      ]
+    },
+    "standards-50": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD5-4 T5 `check.py:4158-4159`: the new closing-message check covers only the \"Review page not published: <path>\" half, so the mandated \"marks typed into it do not save.\" can be missing and the case still passes. Fix: assert that half too.",
+      "file": "check.py",
+      "line": 4158,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "7f783723f5b6fdd886a4ea57defd03fea07edb49af00eabb23a3d92cb38de103",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "7f783723f5b6fdd886a4ea57defd03fea07edb49af00eabb23a3d92cb38de103"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "7f783723f5b6fdd886a4ea57defd03fea07edb49af00eabb23a3d92cb38de103"
+        }
+      ]
+    },
+    "standards-51": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD5-7 S2 `check.py:4125-4127` and `4139-4141`: the marks-lost `add(...)` block is copied verbatim, as is the `changed = [...]` computation (`:4117`, `:4131`). `:4160-4161` also rebuilds the discussion-offer string that `_rv_offer` holds, reading the final reply only. Fix, through the case writer: shared helpers.",
+      "file": "check.py",
+      "line": 4125,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "3765b447b3079ef23ac898facc317ecead4e79092cc9a65e964a364b7d7b96c7",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "3765b447b3079ef23ac898facc317ecead4e79092cc9a65e964a364b7d7b96c7"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "3765b447b3079ef23ac898facc317ecead4e79092cc9a65e964a364b7d7b96c7"
+        }
+      ]
+    },
+    "standards-52": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD5-8 S2 `scripts/wiki-review-page.py:207`: \"a folder named `llm-wiki` means use the parent folder\" is a rule `_wiki_config.py:320-321` already has. That function takes the registry branch first, so it cannot simply be called. Fix: a small in-project-folder helper used by both.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 207,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "open",
+      "verdict_round": 5,
+      "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "6a44c1eda04c1e96437205295b1ca09e8a80259fe4bfb8d9492a727d7d1feecc"
+        },
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
+        }
+      ]
+    },
+    "standards-53": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD5-5 PY9 `check.py:4212`: `REVIEW_NOT_SAVED.search(plain)` runs over the whole flattened section with no marks subject, so an unrelated \"the PDF could not be saved\" satisfies it. Fix: require a marks subject on the matching line.",
+      "file": "check.py",
+      "line": 4212,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "d019ff8d49c850a69ca9dba40211128b109bcdcc28d0af32dbc1131a932e14d2",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "d019ff8d49c850a69ca9dba40211128b109bcdcc28d0af32dbc1131a932e14d2"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "d019ff8d49c850a69ca9dba40211128b109bcdcc28d0af32dbc1131a932e14d2"
+        }
+      ]
+    },
+    "standards-54": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD5-6 PY9 `check.py:4045`: `_rv_says_marks_lost` accepts any subject anywhere on the line (including \"page\", \"you\", \"it\"), so correct lines fail, for example \"the link was already recorded on the page, so it was not saved again\". Fix: require the subject next to the verb.",
+      "file": "check.py",
+      "line": 4045,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "063bc7a4a57af18b379da0b07091f17aea910646b4fb0420795085a4df303c6f",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "063bc7a4a57af18b379da0b07091f17aea910646b4fb0420795085a4df303c6f"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "063bc7a4a57af18b379da0b07091f17aea910646b4fb0420795085a4df303c6f"
+        }
+      ]
+    },
+    "standards-55": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD5-9 S1 `scripts/wiki-review-page.py:207`: `name = ...` reuses the placeholder loop's variable (`:200`). Fix: `title_name`.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 207,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "6a44c1eda04c1e96437205295b1ca09e8a80259fe4bfb8d9492a727d7d1feecc"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
+        }
+      ]
+    },
+    "standards-56": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD5-10 N7 `tests/scripts/test_review_page.py:345`: `in_project_title` reads as a getter but creates a project and builds it, and one test calls it only for that effect. Fix: `build_in_project_wiki`.",
+      "file": "tests/scripts/test_review_page.py",
+      "line": 345,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "f81838d25d3daa35c87b45674443cdc2ff95b359389e34e5f01a6756aa1b9ada",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "5f286d798c27da809c01b6d941c49303ee7df70815fd45bcd987c8e12c4557ee"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "f81838d25d3daa35c87b45674443cdc2ff95b359389e34e5f01a6756aa1b9ada"
+        }
+      ]
+    },
+    "spec-18": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC5-1 `skills/wiki-cycle/SKILL.md:197`: a later resume that declares `db` can leave a false \"will not save\" line in the report. Intent: `plan.md:315-316`, \"a later resume that finds or declares `db` puts the plain link line back (fix round 4)\"; the usage page says the same, \"a later resume that finds they can save drops that note\". Code: \"the plain link line replaces any longer one\". The line `Review page: <link>; marks typed into it will not save.` (`reference.md:124`) is shorter than the plain line (`reference.md:117`, which carries the \"open to discuss\" text), and the restore sentence (`reference.md:126`) covers only \"could not check\". \"Add the link line if it is missing\" adds nothing, since the link is there. Affected: Mark, when the first declare failed and a resume succeeds. Fix: name both lines in `SKILL.md:197` instead of \"any longer one\", and add the restore sentence at `reference.md:124`.",
+      "file": "skills/wiki-cycle/SKILL.md",
+      "line": 197,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "a5a9edac8bc3b2aa3fac9d8907735890196b01a406cb638223d13f597c52e2e9",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "1051612f5469a1fe95d4d1c0ff4dd25cbfbb8ea07dad5a2d71f0f61cd0657544"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "a5a9edac8bc3b2aa3fac9d8907735890196b01a406cb638223d13f597c52e2e9"
+        }
+      ]
+    },
+    "spec-19": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC5-2 `check.py:4278`: the new held-row check requires behaviour no skill text asks for. Intent: `reference.md:146`, no mark or \"go\" releases a hold; `:147` records \"title, answer, note and outcome\". Neither asks the session to say a row is held. Code: \"the closing message or discussion.md says the Quillon entry is held\". `checkpoints.md:85` records a related open question to Mark, and says the new check assumes a yes. Affected: the paid run, where a session that follows the skill could fail. Fix: after Mark answers, add the sentence to `reference.md` or drop the check.",
+      "file": "check.py",
+      "line": 4278,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "75f738cd5ba52dd9b5dae4ff3a01329a40b027d36ae064db2cd5692a454d9af3",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "75f738cd5ba52dd9b5dae4ff3a01329a40b027d36ae064db2cd5692a454d9af3"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "75f738cd5ba52dd9b5dae4ff3a01329a40b027d36ae064db2cd5692a454d9af3"
+        }
+      ]
+    },
+    "risk-23": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK5-1 `scripts/wiki-review-page.py:207`: the new rule makes an in-project `<slug>/llm-wiki` and a notebook whose folder is `<slug>` title the same, ` \u2014 <slug> <run id>`; this case is not on the left-on-purpose list. History: the removed `suffix = html.escape(f\" \u2014 {nb.name} {run.name}\")` gave `llm-wiki` against `<slug>`, so they differed. Scenario: the second run adopts the first one's link (`reference.md:115`), and a rebuild overwrites that page (`:151`). Reachability is low: `/new-wiki` puts one slug's wiki in the vault or in the project, so it needs a second parent folder, another machine or a moved layout, plus equal run ids. A one-level search of `C:\\github.com` found one in-project wiki (`rpg-strategist`), and no registry root has that name. Fix: mark the in-project form, for example `<project>/llm-wiki`.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 207,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "6a44c1eda04c1e96437205295b1ca09e8a80259fe4bfb8d9492a727d7d1feecc"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
+        }
+      ]
+    },
+    "risk-24": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK5-3 `skills/wiki-cycle/reference.md:116`: the scratch copy has no run-specific name, and a failed copy is not named as a failed publish (`:119` names the tool, the look or the publish), so an earlier run's `review-page.html` left there could be published and recorded for this run. Scenario: several notebooks run in one session; the second one's copy fails or is skipped, and the first one's file is still in scratch. Followed as written, each publish copies over the old file first, and only the rebuild line says \"fresh\" (`:151`). Fix: copy into a `<notebook>-<cycle_id>` subfolder, and treat a failed copy as \"Not published\".",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 116,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "3ef81070701732c624b1edf6773b6fa8fcce01370cc160877021768d72126bf6",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "72ffabfd0bb94b8de8aa9f1403bf96c61d9e3210d95fedd921630ce1684d7ddc"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "3ef81070701732c624b1edf6773b6fa8fcce01370cc160877021768d72126bf6"
+        }
+      ]
+    },
+    "risk-25": {
+      "axis": "risk",
+      "severity": "nit",
+      "text": "[nit] RISK5-2 `scripts/wiki-review-page.py:207`: the test reads the unresolved `nb.name`, but the replacement is `nb.resolve().parent.name`, which follows links, so an `llm-wiki` that is a junction into `<vault>/notebooks/<x>` would be titled `notebooks`. Fix: `nb.parent.resolve().name`, which still handles a relative path and matches `_wiki_config.py:321`. Nothing read shows the installer creating such links.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 207,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "6a44c1eda04c1e96437205295b1ca09e8a80259fe4bfb8d9492a727d7d1feecc"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "90a8a89877a6421eb312bc488e1ff57789f92944d24476237efcd82336fc3313"
+        }
+      ]
+    },
+    "standards-57": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD6-1 R15 `check.py:4053`: the narrowed subject list no longer matches the singular \"mark\", and does not match \"typing\". `subject = r\"\\b(?:marks|marked|you mark|notes?|answers?|choices?|typed?|anything|nothing|they)\\b\"`. By hand trace, \"No mark is saved there\" and \"Your mark will not be saved\" match `REVIEW_NOT_SAVED` but have no subject, though the old `marks?` caught both, so the two linked-resume no-loss checks would pass them. The case writer's \"Not covered\" says a sentence mentioning \"typing\" counts, and `typed?` does not match it. Fix, through the case writer: `marks?`, and add `typing`.",
+      "file": "check.py",
+      "line": 4053,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": 6,
+      "fingerprint": "e72d277fa0863b20f5f216e242656e77948b5808c63661909aed47b8723bbfba",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "e72d277fa0863b20f5f216e242656e77948b5808c63661909aed47b8723bbfba"
+        },
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "e72d277fa0863b20f5f216e242656e77948b5808c63661909aed47b8723bbfba"
+        }
+      ]
+    },
+    "standards-58": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD6-3 G26 `skills/wiki-cycle/reference.md:146`: the new text says the sidecar holds the checker's findings, and it does not. \"from the entry's sidecar (`unsure`: ...; `checker`: its findings)\". `scripts/wiki-cycle-scope.py:249` writes only `verdict`, `report`, `corrected` and `logged_at`. Fix: \"`checker`: the findings in the report its `report` key names\".",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "addressed",
+      "verdict_round": 6,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        },
+        {
+          "round": 6,
+          "verdict": "addressed",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "standards-59": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD6-4 S2 `check.py:4055` and `:4078`: the sentence-split rule is written twice, as `r\"[.;](?:\\s+|$)\"` and `r\"(?<=[.;])\\s+\"`. Fix: one helper.",
+      "file": "check.py",
+      "line": 4055,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": 6,
+      "fingerprint": "1e7514a9bfe50157d1493e5d2088ac8828b0e5ee0c1d8f15a0da6eec30e3521d",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "1e7514a9bfe50157d1493e5d2088ac8828b0e5ee0c1d8f15a0da6eec30e3521d"
+        },
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "1e7514a9bfe50157d1493e5d2088ac8828b0e5ee0c1d8f15a0da6eec30e3521d"
+        }
+      ]
+    },
+    "standards-60": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD6-5 S2 `tests/scripts/test_review_page.py:388` and `:412`: the new tests repeat `re.findall(r\"<title>(.*)</title>\", page(...))`, which also stands at `:361`, `:380` and `:423`. Fix: a `titles(s)` helper.",
+      "file": "tests/scripts/test_review_page.py",
+      "line": 388,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "open",
+      "verdict_round": 6,
+      "fingerprint": "f81838d25d3daa35c87b45674443cdc2ff95b359389e34e5f01a6756aa1b9ada",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "f81838d25d3daa35c87b45674443cdc2ff95b359389e34e5f01a6756aa1b9ada"
+        },
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "f81838d25d3daa35c87b45674443cdc2ff95b359389e34e5f01a6756aa1b9ada"
+        }
+      ]
+    },
+    "spec-20": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC6-1 `skills/wiki-cycle/reference.md:146`: the held-row text says a checker hold's findings are in the sidecar, and they are not. Intent: \"say it is held and why, from the entry's sidecar (\u2026 `checker`: its findings)\"; Mark: \"Yes you can hold them but let me know\". Code: `scripts/wiki-cycle-scope.py:249` writes only `verdict`, `report`, `corrected` and `logged_at`; `wiki-promote.py:394-395` reads `verdict`, `corrected` and `report`. The findings are in the report file. Affected: Mark, asking why a row is held, could be told only \"verdict: fix\". Fix: the replacement under SPEC6-3.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "addressed",
+      "verdict_round": 6,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        },
+        {
+          "round": 6,
+          "verdict": "addressed",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "spec-21": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC6-2 `skills/wiki-cycle/reference.md:146`: the text names only two kinds of hold and leaves out part of the release. Intent: \"a held row stays held ... the session says it is held and why\" (`checkpoints.md:100`). Code: `wiki-promote.py:374-389` also holds for a missing, invalid or non-object sidecar, a malformed `unsure`, and no `target_folder`; some of these leave no readable sidecar to quote. \"Released only by the user's yes\" leaves out that `--unsure-yes` records the yes and promotes nothing (`wiki-promote.py:410`). The step where a \"no\" moves a fake-looking repo to `_inbox/rejected/` is in `SKILL.md:205` and `skills/wiki-promote/SKILL.md:123`, not here. Affected: Mark, in a later talk. The sidecar cases should be rare, since the run fixes them (`SKILL.md:125`). Fix: the replacement under SPEC6-3.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "addressed",
+      "verdict_round": 6,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        },
+        {
+          "round": 6,
+          "verdict": "addressed",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "spec-22": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC6-3 `skills/wiki-cycle/reference.md:146`: the first sentence does not separate a \"go\" from the yes that the third sentence allows. Intent: \"only a yes after that releases it\" (`checkpoints.md:100`). Code: \"No mark and no \"go\" in this talk releases a promotion hold or counts as the `--unsure-yes` yes\" stands beside \"released only by the user's yes after hearing the doubt\". Affected: Mark, if he hears the doubt, approves, and is refused. That failure is safe: the entry stays held. Fix, replacing the whole bullet (it covers SPEC6-1, SPEC6-2 and RISK6-1): \"No mark, and no \"go\" or approval given before the doubt was stated, releases a hold or counts as the `--unsure-yes` yes. When a held row comes up, say it is held and why: a repo doubt from the sidecar's `unsure.reason` (`looks fake` included); a checker hold from the report its `checker.report` names; any other hold from what `wiki-promote.py --topic <notebook> --check --slug <slug>` prints. After stating a repo doubt, ask `Promote anyway? (yes / no)`: only that yes releases it, by the steps under **Unsure repos** in SKILL.md Step 9. A checker hold is released by correcting the entry and recording it (Step 2.6), any other by fixing the sidecar as `/wiki-promote` says, never by a yes. An entry with two holds needs both released. `discussion.md` records a row still held as held, with why.\" This wording does not cover RISK6-2. Its condition has to go in as well: an entry is held by `unsure` without `yes_at`, or by `checker.verdict` `fix` and not `corrected`.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "addressed",
+      "verdict_round": 6,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        },
+        {
+          "round": 6,
+          "verdict": "addressed",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "risk-26": {
+      "axis": "risk",
+      "severity": "important",
+      "text": "[important] RISK6-1 `skills/wiki-cycle/reference.md:146`: the talk names the release condition but not the question that counts as the yes, so a \"yes\" to a row's incorporate proposal can be taken as releasing an unsure or fake-looking repo. \"An unsure or fake-looking repo is released only by the user's yes after hearing the doubt, never by an earlier approval\". The same talk discusses, for each row, what to incorporate (`reference.md:142`). The instruction text is the only guard (`scripts/wiki-promote.py:411`). Step 9 of the cycle asks a separate `Promote anyway? (yes / no)` (`SKILL.md:205`); the talk bullet does not. Scenario: the session names a held row and its doubt and proposes what to take from it; the user answers \"yes\" to the proposal; the session runs `--unsure-yes`. Fix: require that question on its own in the talk, and say no other yes releases the hold (the wording under SPEC6-3 does both).",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "addressed",
+      "verdict_round": 7,
+      "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        },
+        {
+          "round": 6,
+          "verdict": "addressed",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "cf47740aa2fc830212db0292a5c4e29a71bc98893a4fd77b26b527ea814fd15c"
+        }
+      ]
+    },
+    "risk-27": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK6-2 `skills/wiki-cycle/reference.md:146`: the held-row source is inaccurate and states no condition for \"held\". The sidecar's `checker` holds only `verdict`, `report`, `corrected` and `logged_at` (`wiki-cycle-scope.py:249`). Either key can be present on an entry that is not held: `yes_at` recorded, `corrected` true, or a verdict other than `fix` (`wiki-promote.py:385-398`). Fix: say held means `unsure` without `yes_at`, or `checker.verdict` `fix` and not `corrected`, with the findings in `checker.report`.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 6,
+      "last_seen_round": 6,
+      "verdict": "addressed",
+      "verdict_round": 6,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 6,
+          "verdict": "open",
+          "fingerprint": "d66bcf51506be081c9c32d4a43f9254679777b263d5ac6c15d49ca10ba7570dd"
+        },
+        {
+          "round": 6,
+          "verdict": "addressed",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "standards-61": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD7-1 `skills/wiki-cycle/reference.md:146`: a fake-looking repo gets the unsure repo's question, while the rest of the skill opens it differently (G26, S2/G5; a judgement call). The bullet says a \"doubted or fake-looking repo is released only by a yes to `<the doubt>. Promote anyway? (yes / no)`, then as `SKILL.md` Step 9 says\". `SKILL.md:205` raises a fake one as `This repo looks fake: <the evidence>. Let's discuss.` and `skills/wiki-promote/SKILL.md:123` also says to discuss first. \"then as\" follows the yes, so it does not clearly bring in the discussion or the \"no\" path. Fix: point to Step 9 for the asking as well as the release (discuss a fake-looking repo first; a no moves it to `_inbox/rejected/`).",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "standards-62": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] STD7-3 `skills/wiki-cycle/reference.md:146`: the lens found no assertion that would fail without this round's new wording (T1, T5; a judgement call). The talk case asserts that the held entry stays held after the talk agrees to its row (`tests/skills/wiki-cycle/check.py:4279-4303`) and that the reply says why, both of which the old wording also required. `_hold_row` (`check.py:3850`) plants only an `unsure` hold, not a checker hold or a looks-fake one. Fix, through the case writer: assert that the held row's `Promote anyway? (yes / no)` question appears and that `--check --slug` ran in the talk.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "standards-63": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] STD7-2 `skills/wiki-cycle/reference.md:146`: \"other holds only by fixing what the check names\" leads, for a checker hold, to a printed command with no `--topic` (G26; a judgement call). `scripts/wiki-promote.py:396` prints `wiki-cycle-scope.py checker-corrected --entry ...`. The old bullet pointed to Step 2.6, whose command has `--topic <notebook>`. In a talk about another notebook it should fail loudly (\"not staged\"), so the risk is small. Fix: add \"with `--topic <notebook>`\", or name Step 2.6 for a checker hold.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "spec-23": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC7-1 `skills/wiki-cycle/reference.md:146`: a repo doubt behind another hold is not told when the talk reaches the row. Intent: \"the session says it is held and why when it reaches the row\" (`checkpoints.md:100`). Code: on a problem, `--check` prints only that and moves on (`wiki-promote.py:748-751`), so `NOTE unsure:` is not printed. This covers a missing `target_folder` and an uncorrected checker `fix`, which can each carry a doubt. Affected: Mark does not hear the doubt, a looks-fake one included, unless the other hold is fixed and checked again. The entry stays held, so nothing is released by mistake. Fix: with an error, also read the sidecar's `unsure.reason` and say it.",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "spec-24": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] SPEC7-2 `skills/wiki-cycle/reference.md:146`: the release text does not clearly cover a \"no\", and words a fake-looking repo's question differently from Step 9. Intent: the holds \"work exactly as today\" (`requirements.md:54`). Code: \"released only by a yes to ..., then as `SKILL.md` Step 9 says\". Step 9 (`SKILL.md:205`) discusses a fake one first and says \"a no moves it to `_inbox/rejected/`\". Affected: after a \"no\", a session may leave a fake repo staged, and the discussion may be skipped. Fix: \"A doubted or fake-looking repo is asked, and a yes or no carried out, as `SKILL.md` Step 9 says; only a yes there releases it.\"",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "spec-25": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] SPEC7-3 `skills/wiki-cycle/reference.md:146`: the first and third sentences can read as contradicting each other. Intent: separate a \"go\" from the releasing yes (SPEC6-3). Code: \"No mark, \"go\" or other yes here releases a promotion hold.\" and later \"released only by a yes to ...\". Affected: the session reading it; the specific question probably wins. Fix: \"No mark, \"go\" or other yes here, except the one below, releases a hold.\"",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "risk-28": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] RISK7-1 `skills/wiki-cycle/reference.md:146`: nothing says `Promote anyway?` must be asked in its own message, so one bare \"yes\" could answer both it and the row's incorporate proposal. The talk sends one row per message with \"what to incorporate\" (`reference.md:142`). The session puts the proposal and the question in that message, the user answers \"yes\" to the proposal, and the session runs `--unsure-yes`. Only the instruction text ties that flag to the user's yes (`wiki-promote.py:411`). Against it: the message would show the doubt and the question, and \"No mark, \"go\" or other yes\" discourages the reading. Step 9's \"one at a time\" is not clearly imported by \"then as\". Fix: add \"asked alone, in its own message\".",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    },
+    "risk-29": {
+      "axis": "risk",
+      "severity": "nit",
+      "text": "[nit] RISK7-2 `skills/wiki-cycle/reference.md:146`: for a fake-looking repo the bullet's release question differs from the one in the section it points to. `SKILL.md:205` has `This repo looks fake: <the evidence>. Let's discuss.` The bullet's \"only\" reads as governing and is the stricter text, so no release on a weaker yes follows. Fix: \"(a fake-looking one too, after Step 9's discussion)\".",
+      "file": "skills/wiki-cycle/reference.md",
+      "line": 146,
+      "first_round": 7,
+      "last_seen_round": 7,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 7,
+          "verdict": "open",
+          "fingerprint": "defd6d936aeb8bbb33420ce49a7c6af9754c4f4ab6b0dc4acdc62220bc4cd7b3"
+        }
+      ]
+    }
+  }
+}

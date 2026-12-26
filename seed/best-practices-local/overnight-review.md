@@ -12,6 +12,9 @@ Build rule: copy the layout named above (`review-page.html`), fill its `%…%` b
 What the morning page after an overnight run fills in. Each question the run stopped on gets an answer and a note; its
 background sits below the table, with a link back. The page ends with what was done and what was not.
 
+When you publish it, use a new artifact for each run (its rows save under `Q1`, `Q2`, so an earlier run's artifact
+would show old answers on new questions) and declare `{db:{}}`, which lets the page save the marks.
+
 | Blank | Fill |
 |---|---|
 | `%PROJECT%` | the project's name |
@@ -23,6 +26,7 @@ background sits below the table, with a link back. The page ends with what was d
 | `%TABLEHEAD%` | `Questions for you` |
 | `%COLT%` | `Question` |
 | `%EXTRA%` | the sections after the table: `Done overnight` (what was built, tested, reviewed, filed) and `Not done, and why`, each `<h2>` heading and a `<ul class="list">` |
+| `%REPORT%` | leave empty |
 | `%DATA%` | the object below |
 
 ## The data

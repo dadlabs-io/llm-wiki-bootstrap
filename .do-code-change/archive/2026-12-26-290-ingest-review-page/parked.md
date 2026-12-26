@@ -1,0 +1,3 @@
+- Whether a single `/wiki-update` or a `/wrap-up` should ever feed a discussion page (today excluded; does not change #290).
+- Recent real cycle runs write update.json with a `staged` slug list, not the contract's `queued[].slug` (agentic-design 2026-11-26-01/02, 2026-12-12-01/02; found while planning): should Step 2 be held to the cycle step return format? (outside #290: the page does not read update.json)
+- scripts/_install_tooling.py:637 uses `e` inside a lambda after its except block ends (ruff F821): calling that lambda would raise NameError. Seen in fix round 3 (2026-12-23); the line is the same at cb67a41, so it predates #290 and is outside its scope.

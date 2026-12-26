@@ -28,6 +28,10 @@ RULES = [
      # fixed 2026-10-23: the script may sit in a shell variable (S="uv run ... wiki-cycle-scope.py --topic t"; $S models ...)
      "before": (r"wiki-cycle-scope\.py[\"']?" + _SCOPE_OPTS + _SCOPE_MODELS
                 + r"|(?:^|[\s;&(])\$?(\w+)=\\?[\"']?[^;&|\n]*?wiki-cycle-scope\.py.*?\$\{?\1\}?"
+                + _SCOPE_OPTS + _SCOPE_MODELS
+                # or a shell function that passes its arguments on as the subcommand: w(){ ...scope.py --topic t "$@"; }; w models
+                + r"|(?:^|[\s;&(])(?:function\s+)?(?P<fn>\w+)\s*\(\)\s*\{(?:\$\{[^{}]*\}|[^{}])*?wiki-cycle-scope\.py[\"']?"
+                + _SCOPE_OPTS + r"\s+[\"']?\$\{?[@*]\}?(?:\$\{[^{}]*\}|[^{}])*\}.*?[\n;&|(][ \t]*(?:(?:do|then)[ \t]+)?(?P=fn)"
                 + _SCOPE_OPTS + _SCOPE_MODELS),
      "before_tool": ["Bash", "PowerShell"],
      "action": r".", "tool": ["Agent", "Task"]},

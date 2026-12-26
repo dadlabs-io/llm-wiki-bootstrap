@@ -142,13 +142,14 @@ def render_without(skill: str, ref: str | None, dest: Path, repo: Path = REPO) -
     return dest
 
 
-def build_toolset(root: Path, repo: Path = REPO, without: str | None = None) -> Path:
-    """The sandbox's global toolset: the repo's files as an install lays them out (toolset_files()),
-    added beside whatever the suite already put there (e.g. another pack's usage pages). ``without``
-    names a skill whose own usage page is left out (--ablation: the page carries its walkthrough)."""
+def build_toolset(root: Path, repo: Path = REPO, without: str | None = None, seeded: bool = False) -> Path:
+    """The sandbox's global toolset: the repo's files as an install lays them out (toolset_files()), added beside
+    whatever the suite already put there (e.g. another pack's usage pages). ``seeded`` adds the seeded local/ files
+    (a suite asks with SEEDED_LOCAL). ``without`` names a skill whose own usage page is left out (--ablation: the
+    page carries its walkthrough)."""
     sys.path.insert(0, str(REPO / "scripts"))
-    from _install_tooling import toolset_files
-    for rel, src in toolset_files(repo).items():
+    from _install_tooling import toolset_files, toolset_seeded_files
+    for rel, src in {**toolset_files(repo), **(toolset_seeded_files(repo) if seeded else {})}.items():
         if without and src.parent.name == "wiki-seed" and src.parent.parent.name == without \
                 and src.parent.parent.parent.name == "skills":
             continue
@@ -397,10 +398,8 @@ def run_model(model: str, cases: list[dict], args, check, stamp_dir: Path, tools
     ctx["repo_root"] = repo
     ctx["toolset"] = Path(ctx.get("toolset") or ctx["sandbox"] / "global-toolset")
     if ctx["toolset"].resolve().is_relative_to(Path(ctx["sandbox"]).resolve()):  # never write outside the sandbox
-        if without:
-            build_toolset(ctx["toolset"], repo, without=args.skill)
-        else:
-            build_toolset(ctx["toolset"], repo)
+        build_toolset(ctx["toolset"], repo, without=args.skill if without else None,
+                      seeded=getattr(check, "SEEDED_LOCAL", False))
     repl = {TOOLSET_PLACEHOLDER: ctx["toolset"].as_posix(),
             **(check.render_replacements(ctx) if hasattr(check, "render_replacements") else {})}
     if without:

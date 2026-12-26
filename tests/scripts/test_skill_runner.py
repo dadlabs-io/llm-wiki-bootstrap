@@ -143,6 +143,34 @@ with tempfile.TemporaryDirectory() as td:
     check("without: the skill's own usage page is left out of the toolset", "wiki-lint.md" not in pages)
     check("without: other skills' usage pages stay", "wiki-search.md" in pages, sorted(pages)[:10])
 
+# ── the toolset's seeded local/ files go only into a suite that asks for them ──────
+SEEDED = ("colours.md", "ingest-review.md", "overnight-review.md", "review-page.html")
+for asks in (False, True):
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        (tmp / "sandbox-m").mkdir()
+        fake = types.SimpleNamespace(
+            setup=lambda model, sandbox, repo: {"sandbox": sandbox, "project": sandbox, "skill_dir": sandbox / "skill" / "s"},
+            snapshot=lambda ctx: {}, check=lambda case, b, a, run, ctx: [{"name": "x", "ok": True, "detail": ""}],
+            teardown=lambda ctx: None)
+        if asks:
+            fake.SEEDED_LOCAL = True
+        saved = rst.run_case, rst.render_skill
+        rst.run_case = lambda case, model, ctx, check, out, tools, timeout: {
+            "result": {"num_turns": 1, "total_cost_usd": 0.0}, "wall_s": 1.0, "tool_errors": 0, "stderr_tail": "",
+            "tool_calls": [], "text": ""}
+        rst.render_skill = lambda *a, **k: None
+        args = types.SimpleNamespace(skill="s", skill_ref=None, effort=None, timeout=10, keep=True, today=TODAY)
+        try:
+            rst.run_model("m", [{"id": "z"}], args, fake, tmp, [])
+        finally:
+            rst.run_case, rst.render_skill = saved
+        local = tmp / "sandbox-m" / "global-toolset" / "wiki" / "best-practices" / "local"
+        got = [n for n in SEEDED if (local / n).is_file()]
+        check(f"seeded local files, suite {'asking' if asks else 'not asking'}", got == (list(SEEDED) if asks else []), got)
+suite = rst.load_check("wiki-cycle")
+check("the wiki-cycle suite asks for them", getattr(suite, "SEEDED_LOCAL", False) is True)
+
 call = lambda name, **inp: {"name": name, "input": inp}  # noqa: E731
 esc = rst.escapes({"tool_calls": [
     call("Read", file_path="C:/Users/x/.claude/skills/s/SKILL.md"),

@@ -61,7 +61,11 @@ Created at Step 0 as `<run-folder>/scratchpad.md` and updated after every phase;
 ### Phase 6: Claims (scope N)
 ### Phase 6.5: Best-practices synthesis
 ### Phase 7: Refresh scan
+### Phase 7.5: Review page data
+- **Status**: … · **Rows**: N (ingested N)
 ### Phase 8: Report
+### Phase 8.5: Review page
+- **Status**: … · **Built**: yes | no (<why>) · **Published**: <link> | no (<why>)
 ### Phase 9: Commit
 - **Status**: pending
 
@@ -103,6 +107,51 @@ The one `<cwd>/.claude/wiki-config.json` names (`notebook` + `registry`), resolv
 ## Morning review, after an unattended run
 
 The user asks "what did we load?" or "morning report": show the run's report (`/wiki-report` reads the step JSONs), then `/wiki-promote --review` for the staged entries (approve → `wiki/`, reject → `_inbox/rejected/`), including any the checker held with its report beside it. This is human review #2: the cycle did the work, the morning is the approval pass.
+
+## Publishing the review page
+
+Step 8.5, after the page is built. The artifact tools are the session's own (`guide`, `list_artifacts`, `publish`, `declare_capabilities`, `read_declaration`, `publish_version`, `db_list`); a session may have none.
+
+1. **Look first**, so a run never gets a second artifact: take the suffix from the built `review-page.html`'s own `<title>`, the text after its last ` — ` as displayed (`&amp;` is `&`). The build puts the notebook's folder name (for an in-project `llm-wiki`, the project folder's name, a space and `llm-wiki`) and the run id there, and that name may not be the one you call the notebook. Call `list_artifacts` with that suffix as the `query`; the query matches part of a title, so this one query is enough. A match whose title ends with ` — <that suffix>`, whatever stands before it, so that an edited template still finds it, means it was published and the link was not recorded: record that link, declare `{db:{}}` if it is not declared, and publish nothing. If this call fails, publish nothing and treat it as a failed publish.
+2. **Publish**: the tools' `guide` first (and `describe_capabilities`, for the page's `db`), then copy `review-page.html` unchanged into a subfolder `<notebook>-<cycle_id>` of your session's scratch folder (the publish tool may refuse the run folder) and publish that copy as a private artifact. A copy that fails means the page is not published. Write the link, alone on one line, to `<run-folder>/review-page-url.txt` at once, then declare `{db:{}}`, which lets the page save the user's marks.
+3. **Report**: add one line to ⚠️ Needs you, `Review page: <link> (open to discuss: "go through the <notebook> ingest review")`.
+
+**Not published** (no artifact tool, or the look, the copy or the publish fails):
+1. Add to `fallbacks.txt` (write its header line first if the file is missing), and to the Decisions log, `Step 8.5 | publish the review page as a private artifact | the built file only | <why>`.
+2. Edit the report: the line in its Fallbacks section, in that section's own form (it then no longer reads `none`), and in ⚠️ Needs you `Review page not published: <full path of review-page.html>; marks typed into it do not save.`
+3. Run the build command again, so the file holds the corrected report.
+
+**Published but `db` not declared** (declaring it failed): the link stays recorded. Add `Step 8.5 | declare the page's db | the published page without it | <why>` to `fallbacks.txt`, the Decisions log and the report's Fallbacks section, and in ⚠️ Needs you `Review page: <link>; marks typed into it will not save.` A later resume that finds or declares `db` puts step 3's plain link line back in its place.
+
+**`db` could not be checked** (`read_declaration` fails, or the session has no artifact tool): the link stays recorded, and this line replaces its link line in ⚠️ Needs you: `Review page: <link> (open to discuss: "go through the <notebook> ingest review"); could not check whether marks save on this page.` Add `Step 8.5 | read the review page's db declaration | the recorded link, unchecked | <why>` to `fallbacks.txt` (write its header line first if the file is missing), the Decisions log and the report's Fallbacks section. Build nothing. A later resume that finds or declares `db` puts step 3's plain link line back in its place.
+
+## Post-ingest discussion
+
+The user asks to go through the ingest review. Start no cycle and make no run folder.
+
+**Which notebook**, the first that applies:
+1. the one the user names;
+2. the one whose cycle ran in this session;
+3. the notebook `/wiki-cycle` uses with no name;
+4. when that notebook has no run with a page, or none resolves: the run with a page, across every notebook `list_topics()` (in the scripts' `_wiki_config.py`) returns, whose run folder was modified last. A tie: name both and ask.
+
+**The run**: the one named, else that notebook's latest run folder under `_inbox/reports/` holding `review-page.html`. No registered notebook has one: say so and stop.
+
+**The talk**:
+- The first message names the notebook and the run id.
+- Rows go in `review-page-order.txt`'s order, one per message, then wait: what we learned (read the entry: `wiki/`, `_inbox/proposed/` or `_inbox/rejected/`) and what to incorporate, shaped by the user's mark and note on that row.
+- Marks: `db_list` on the artifact recorded in `review-page-url.txt`, collection `answers`, one document per row under its slug. When they cannot be read (no tool, or the call fails), say so and ask for them; never treat the rows as unanswered.
+- A page never published: publish the built file first, as above.
+- A card, a handoff or any other action a choice asks for is done only on the user's go.
+- No mark, "go" or other yes here releases a promotion hold. For a row in `_inbox/proposed/`, run `wiki-promote.py --topic <notebook> --check --slug <slug>`: an error or `NOTE unsure:` line means held, and why (a checker hold: read its report). Say so. A doubted or fake-looking repo is released only by a yes to `<the doubt>. Promote anyway? (yes / no)`, asked alone in its own message (a fake-looking one after Step 9's talk); carry out the yes or the no as `SKILL.md` Step 9 says. Other holds are released only by fixing what the check names (then check again). `discussion.md` records a row still held, and why.
+- At the end, write `<run-folder>/discussion.md`: each row's title, answer, note and outcome. Stopped part way: the rows talked through, and the rest named. Then one follow-up commit of that notebook's path only.
+
+**Rebuild** (when the user asks, for example after editing the template): run Step 8.5's build command again.
+- Any exit but 0: leave the published page as it is and say why, with the script's last line.
+- A recorded link: `read_declaration`, then `publish_version` with `base_version` on that artifact, from a fresh scratch copy as in "Publishing the review page", then check `db` is still declared, declaring it if not (when the declare fails, the lines under **Published but `db` not declared**; when the check itself cannot be made, say you could not check whether marks save on this page). Never a new artifact.
+- It cannot be published (no artifact tool, or the copy or the publish fails): the file is rebuilt and the link unchanged; say the published copy is the old one and that its row numbers may differ (name rows by title).
+- The recorded artifact no longer exists: say so and ask before publishing a new one.
+- Then one follow-up commit of that notebook's path only.
 
 ## Parallel work
 

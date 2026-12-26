@@ -29,6 +29,15 @@ def check(name: str, ok: bool, detail: object = ""):
     results.append((bool(ok), name + (f"  [{detail}]" if not ok and detail != "" else "")))
 
 
+def test_the_review_page_builder_is_installed(installed: set, folder: Path):
+    """The other checks compare written with listed, so a script left out of TRAVEL_SCRIPTS would pass them."""
+    want = folder / "wiki-review-page.py"
+    check("test_the_review_page_builder_is_installed: wiki-review-page.py is written and listed",
+          want.is_file() and want.resolve().as_posix() in installed, want)
+    check("test_the_review_page_builder_is_installed: the installed copy is the package's script",
+          want.is_file() and want.read_bytes() == (ROOT / "scripts" / want.name).read_bytes(), want)
+
+
 with tempfile.TemporaryDirectory() as tmp:
     td = Path(tmp)
     skills, scripts, agents = td / "skills", td / "wiki-scripts", td / "agents"
@@ -57,7 +66,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check("it lists every file the install wrote: scripts, env files, skills, agents", on_disk == listed,
           (len(on_disk), len(listed), sorted(on_disk ^ listed)[:5]))
     check("each file carries a sha256", all(len(e.get("sha256", "")) == 64 for e in data.get("files", [])))
-    check("it lists the .venv folder", (scripts / ".venv").resolve().as_posix() in data.get("dirs", []))
+    test_the_review_page_builder_is_installed(listed, scripts)
+    check("it lists the .venv folder",(scripts / ".venv").resolve().as_posix() in data.get("dirs", []))
     check("no hook entries for a non-global install", data.get("hooks") == [], data.get("hooks"))
     check("it names what an uninstall never touches", any("toolset" in x for x in data.get("left_on_uninstall", [])))
 

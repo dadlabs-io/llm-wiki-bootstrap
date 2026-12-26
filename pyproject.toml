@@ -17,6 +17,9 @@ dependencies = [
     "ctranslate2>=4.6",  # imported directly: the CUDA device count
     "av>=15,<16",
     "playwright>=1.55",
+    # pinned to releases at least 14 days old when added (2026-12-23)
+    "markdown-it-py==4.3.0",
+    "linkify-it-py==2.2.0",
 ]
 
 [project.optional-dependencies]

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "slug": "290-ingest-review-page",
+  "branch": "features/290-ingest-review-page",
+  "fixed_point": "cb67a41",
+  "head_at_finish": "39fb72c",
+  "outcome": "success",
+  "outcome_note": "success with one named exception: the coverage layer is a FAIL for 13 situations no test covers, which Mark put on one backlog card, #298 (Discord, 2026-12-25: \"One backlog card with these 13 make sense.\"). The other coverage items verify round 3 listed were settled on 2026-12-26 (checkpoints.md, 'Step 12, the last live checks').",
+  "size": "full",
+  "size_moved_to_full": "full from the start, never moved",
+  "finishing_decision": {
+    "option": "merge to main, push, install",
+    "recorded_in": "checkpoints.md, 'Finishing decision - 2026-12-26'",
+    "tags": ["code-change", "skills", "wiki-cycle", "global-toolset"],
+    "revises": "2026-12-21-280-review-page-templates (the ingest page's wording, choices and layout)"
+  },
+  "stages": [
+    {"step": "clarify and requirements confirmation", "end": "2026-12-22T16:51:01-05:00", "commit": "e850f42"},
+    {"step": "plan", "end": "2026-12-22T17:06:24-05:00", "commits": ["c802d25", "cfc8144"]},
+    {"step": "red-team", "end": "2026-12-22T17:18:36-05:00", "commit": "0a80661"},
+    {"step": "plan confirmation", "end": "2026-12-22T19:48:52-05:00", "commit": "6a1c037"},
+    {"step": "implement, steps 1-11", "end": "2026-12-23T04:25:10-05:00", "commits": ["c549fb9", "8059453", "3589b62", "c0dd8a8", "594b599", "303e9f3"]},
+    {"step": "review", "rounds": 7, "ends": {"1": "ce54e36", "2": "c11ca6c", "3": "9a4282d", "4": "004ae1b", "5": "92a5a59", "6": "c65a9cd", "7": "0017338"}},
+    {"step": "fix rounds", "count": 6, "commits": ["d70b5aa", "732b877", "efa2aca", "40afb54", "63895ee", "7b081ce", "95513d2"]},
+    {"step": "verify", "passes": 3, "ends": {"1": "FAIL on coverage and bar unmoved (154ca2c)", "2": "FAIL on coverage (8caed5c)", "3": "FAIL on coverage (a6a37e2)"}},
+    {"step": "step 12, the last live checks", "end": "2026-12-26T10:37:01-05:00", "commit": "39fb72c"}
+  ],
+  "retries": {
+    "review_rounds": 7,
+    "ceiling": 3,
+    "ceiling_exhausted": true,
+    "ceiling_answer": "continue manually (Mark, 2026-12-23: \"run another 2-3 rounds\")",
+    "fix_rounds": 6,
+    "verify_passes": 3,
+    "verify_fail_causes": {"coverage": 3, "bar-unmoved": 1}
+  },
+  "gates": {
+    "pre_verify": "halt at the ceiling after round 4; Mark chose to continue; no blocking finding open after round 7",
+    "pre_finish": "coverage named FAIL accepted by Mark (#298); every other layer PASS, tests-bite off by the project's on-demand setting"
+  },
+  "run_budget_status": [
+    "minutes: 696 of 960 active minutes used, 264 left (5586 on the wall clock; a gap over 10 minutes is a wait, not counted)",
+    "turns: 2448 of 2600 used (main session 856 across 2 sessions, sub-agents 1592), 152 left",
+    "cost: $85.61 of $120.00 used, $34.39 left (estimated at API list prices as of 2026-10-06)",
+    "cost leaves out 321 call(s) on claude-opus-5-6, 1104 call(s) on claude-sonnet-5-6: that model is not in model-prices.json",
+    "run-budget: exit 0 - every cap that stops the run has room left"
+  ],
+  "parked": "parked.md, 3 lines",
+  "carried": "#298 (13 untested situations) and the small findings of verify round 3, in one patch; #297 (the talk through rows 3 to 24)"
+}
