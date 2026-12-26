@@ -258,3 +258,14 @@ Mark asked for the full list of the 21 untested situations, whether to fix or te
 - Limit seen: `publish_version` sends the whole page through the model. This one was 15 KB; the 2026-12-23-01 page is 279 KB, where `publish_files` (used for both earlier rebuilds) is the practical tool. The text names only `publish_version`: for the patch.
 - New small finding, for the patch: in the page's report, a Windows path loses the backslash before `_inbox` (`cycletest_inbox`): Markdown reads `\_` as an escape.
 - Open: Mark's yes to merge, push and install, asked in the terminal and by DM, knowing that unattended runs only save the page as a file.
+
+## Finishing decision — 2026-12-26
+
+**Merge to main, push, install.** Asked, after both live checks were reported: "can I merge the review page change to main, push it to GitHub, and install it for all your projects?" He had been told that unattended runs only save the page as a file. Mark verbatim, in the terminal: "yes".
+
+- Evidence: `verification-result.md` (verify round 3): every layer PASS, tests-bite off by the project's on-demand setting, and one named FAIL. No code has changed since that round (`git diff e7bce04 HEAD` outside `.do-code-change/` is empty).
+- **The named FAIL, coverage:** 13 situations have no test. His approval: "One backlog card with these 13 make sense." (Discord, 2026-12-25; card #298.) The four other items that round listed: the rebuild through `publish_version` and the headless run were done on 2026-12-26, a mark shaping a talk rests on his word that rows 1 and 2 were discussed, and his word on the step is this "yes".
+- Review: 7 rounds, 117 findings: 78 addressed, 1 wontfix (important, refuted by fp-check), 38 open, none of them blocking (26 suggestions, 12 nits).
+- Tags, picked by the session (Mark, 2026-12-20: pick them and tell him): code-change, skills, wiki-cycle, global-toolset. Revises an earlier recorded change: 280-review-page-templates, for the ingest page's wording, choices and layout.
+- Parked: 3 lines in `parked.md` (a single `/wiki-update` feeding a page; `update.json`'s slug list against the step contract; a lambda in `_install_tooling.py:637` that would raise NameError).
+- The install brings in this change and #280, nothing else.
