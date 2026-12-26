@@ -9,6 +9,14 @@
 
 ---
 
+## 2026-12-26
+
+### Installed 2026-12-26: the ingest review page (tasks #280 and #290)
+- **What**: one install of the seeded `local/` files (#280) and the review page a cycle builds after it ingests (#290). Both entries below are now installed.
+- **Also**: `/wiki-cycle --lint-only` now ends with its report and its commit; it was described as Steps 0, 3 and 8, so it stopped uncommitted.
+- **Proven**: `new-wiki.py --mode status` installed and current, the global toolset included (7 pages replaced, 4 files seeded); the four changed scripts byte-identical to their installed copies (`cmp`); the installed builder rebuilt a real run's page (24 rows) byte for byte.
+- **Known gaps**: 13 rare situations have no test (task #298). An unattended `claude -p` cycle has no artifact tool on Mark's PC, so it keeps the page as a file and says so.
+
 ## 2026-12-23
 
 ### A cycle that ingests builds a review page to talk through (task #290)
@@ -16,7 +24,7 @@
 - **What**: `/wiki-cycle` writes `review-page-data.txt` (Step 7.5, from the toolset's `local/ingest-review.md`, read every run), builds the page with the new `wiki-review-page.py` (Step 8.5), publishes it as a private artifact and puts the link in the report's Needs you; "go through the ingest review" discusses it, and Mark can ask for a rebuild (same link, never a second artifact). A failed build or publish never stops a run.
 - **Dependencies**: `markdown-it-py`, `linkify-it-py`.
 - **Tests**: `test_review_page.py`, `test_review_page_browser.py`; the new `wiki-cycle` model cases; a hand mutation pass on the script.
-- **Migration**: none to run now; prepared on `features/290-ingest-review-page`, not merged, not installed.
+- **Migration**: none to run now; installed 2026-12-26 with #280 (see above).
 
 ## 2026-12-20
 
@@ -24,7 +32,7 @@
 - **Why**: the ingest review and overnight pages (Mark, 2026-12-16) need a layout and a colours page the user may tweak; the install could only ship toolset files it replaces on every refresh.
 - **What**: four gold files in `seed/best-practices-local/` (`colours.md`, `review-page.html` with a `%C:<role>%` placeholder for every colour, `ingest-review.md`, `overnight-review.md`) and `shipped-versions.json`, the fingerprint of every version shipped. A refresh creates a missing file, replaces a copy that matches an older shipped version, and keeps any other as `edited, kept: <file>` (status stays `current`), never writing it. Under each kept file the install prints three choices with their commands (it asks nothing and reads no input; a Claude session that ran it asks the user one file at a time): `new-wiki.py --phase docs --overwrite-local <file>` takes the gold over the edited copy, saving it as `<file>.bak`; `--save-shipped <file>` writes the gold beside it as `<stem>.shipped<ext>`; or ignore it. Both write through a temp file and one `os.replace`, so a copy is never left half-written; a failure names the file, the OS error and any file left behind (exit 1). No choices are printed while the list has a problem. Printed by `print_summary` (so `--mode tooling`, Phase B and `wiki-upgrade.py` show them) and `phase_docs`. A broken list is reported in `problems` and makes `--check` and a refresh exit 1. Code: `toolset_seeded_files`, `_text_fingerprint`, `_shipped_versions`, `overwrite_seeded_file`, `save_shipped_copy`, `edited_file_choices`, `edited_file_notes` (with `edited_kept_lines`, `problem_lines`, `_complete_toolset`), `shipped_copy_name`, `_same_text`, `SEEDED_FILE_NAMES` and the `ToolsetStatus`, `ToolsetRefresh` and `FailedOp` typed dicts in `_install_tooling.py`; `_overwrite_local`, `_save_shipped`, `_seeded_target`, `_temp_files`, `_write_failed` in `new-wiki.py`. Trade-offs: an uppercase-hex entry, a BOM or deep nesting in the list reads as broken; a list with no entry for a seeded name keeps that file's older copies.
 - **Tests**: `test_seeded_local_files.py`, `test_seeded_gold_files.py`; three `test_global_toolset.py` tests now expect the four seeded files among the failed operations when `local/` cannot be written (agreed with Mark at plan confirmation).
-- **Migration**: none to run now; prepared on `features/280-review-page-templates`, not merged, not installed.
+- **Migration**: none to run now; installed 2026-12-26 with #290 (see above).
 
 ## 2026-12-04
 
