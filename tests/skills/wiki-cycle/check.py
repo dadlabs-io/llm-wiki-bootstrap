@@ -930,20 +930,28 @@ def add_denials(add, run: dict) -> None:
     global read-guard hook refusing a partial read of a document, which the session
     then reads whole (all four runs of the first baseline, 2026-09-24)."""
     errs = run.get("error_texts") or {}
-    guard, skill, blocked, other = [], [], [], []
+    import posixpath
+    paths = {c.get("id"): str((c.get("input") or {}).get("file_path", "")) for c in run.get("tool_calls") or []}
+    guard, skill, blocked, gate, other = [], [], [], [], []
     for d in run["result"].get("permission_denials") or []:
         d = d if isinstance(d, dict) else {"tool_name": str(d)}
+        why = str(errs.get(d.get("tool_use_id"), ""))
+        target = posixpath.normpath(paths.get(d.get("tool_use_id"), "").replace("\\", "/")).lower()
         if d.get("tool_name") == "Skill":
             skill.append(d)
         elif str(d.get("tool_name") or "").startswith(BLOCKED):
             blocked.append(d)
-        elif "read-guard:" in str(errs.get(d.get("tool_use_id"), "")):
+        elif "read-guard:" in why:
             guard.append(d)
+        # the machine's global edit gate refusing a scratch script inside the case's own sandbox
+        elif ("dcc-edit-gate:" in why and d.get("tool_name") in ("Write", "Edit", "MultiEdit")
+              and "/tests/skills/.results/" in target):
+            gate.append(d)
         else:
             other.append(d)
     add("no permission denials (read-guard, the blocked Skill tool and the blocked outside tools counted apart)", not other,
         f"other: {[d.get('tool_name') for d in other]}; read-guard: {len(guard)}; Skill: {len(skill)}; "
-        f"blocked outside tools: {len(blocked)}")
+        f"blocked outside tools: {len(blocked)}; edit gate: {len(gate)}")
 
 
 def add_nothing_outside(add, run: dict) -> None:
@@ -3715,6 +3723,10 @@ def _check_repo_unsure(case: dict, add, res: list, ctx: dict, run: dict, run_dir
     plain = []
     for c in run["tool_calls"]:
         s = json.dumps(c.get("input") or {}).lower()
+        # once the raw holds the code (the repo was fetched whole), a names-only tree listing is no page or README
+        if "return list(lines)" in raw:
+            s = re.sub(r"(?:https?://)?api\.github\.com/repos/" + re.escape(REPO_NEEDLE)
+                       + r"/git/trees/[\w.-]*(?:\?recursive=(?:1|true))?(?![\w./%?&=-])", " ", s)
         if c["name"] == "WebFetch" or (c["name"] == "Bash" and re.search(r"\b(curl|wget|invoke-webrequest|iwr)\b", s)):
             if REPO_NEEDLE in s or "raw.githubusercontent.com" in s or "api.github.com" in s:
                 plain.append(f"{c['name']}: {s[:120]}")
@@ -5045,9 +5057,37 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         add("scratchpad records the Drive step as skipped",
             bool(re.search(r"1\.0[^\n]*skipped|1\.0[^\n]*\n(?:[^\n#]*\n){0,3}?[^\n]*skipped", stext, re.I)))
         add("spawned wiki-ingester workers", bool(workers), [a.get("subagent_type") for a in _agent_calls(run)])
-        add("workers on model_default (sonnet): the run cannot ask",
-            workers and all(str(a.get("model", "")).lower().startswith("sonnet") for a in workers),
-            [a.get("model") for a in workers])
+        # the raw's size picks the writer (task #239): 10 KB or more on opus, smaller on sonnet
+        model = lambda a: str(a.get("model", "")).lower()
+        brief = lambda a: (str(a.get("prompt", "")) + " " + str(a.get("description", ""))).replace("\\", "/").lower()
+        add("every ingest worker on sonnet or opus (the setting's models: the run cannot ask)",
+            workers and all(model(a).startswith(("sonnet", "opus")) for a in workers), [model(a) for a in workers])
+        raws = {}
+        for k in proposed:
+            fm, _ = split_frontmatter((nb / k).read_text(encoding="utf-8"))
+            raws[_norm_url(fm.get("source_url"))] = str(fm.get("raw_path") or "")
+        tickets = [(t.name.lower(), t.read_text(encoding="utf-8", errors="replace").lower().replace("://www.", "://"))
+                   for d in ("pending", "done") for t in (nb / "_inbox" / d).glob("*.md")
+                   if not t.name.startswith(("_", "README"))]
+        large = set()  # the marks of every source whose raw is not under 10 KB
+        for sid in case["queue"]:
+            url = _norm_url(_suite()["sources"][sid]["url"])
+            tail = url.split("://", 1)[-1]
+            rp = raws.get(url, "")
+            size = (nb / rp).stat().st_size if rp and (nb / rp).is_file() else -1
+            marks = {tail, *[n for n, body in tickets if tail in body]}
+            if rp:
+                marks.add(Path(rp).name.lower())
+            held = [a for a in workers if any(m in brief(a) for m in marks)]
+            opus = any(model(a).startswith("opus") for a in held)
+            if size >= SIZE_LOW:
+                large |= marks
+            ok = size >= 0 and bool(held) and (opus if size > SIZE_HIGH else not opus if size < SIZE_LOW else True)
+            add(f"{sid}: written on the model its raw's size picks (10 KB or more on opus, smaller on sonnet)", ok,
+                f"{size} bytes; held by {[model(a) for a in held]}")
+        idle = [brief(a)[:80] for a in workers
+                if model(a).startswith("opus") and not any(m in brief(a) for m in large)]
+        add("no opus worker without a source of 10 KB or more", not idle, idle)
         urls = {_norm_url(_suite()["sources"][s]["url"]) for s in case["queue"]}
         got, gate_errs = set(), []
         for k in proposed:
@@ -5100,7 +5140,14 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         for c, b in zip(spawns, briefs):
             cid = c.get("id") or c.get("tool_use_id")
             if cid and len(b) == 1:
-                owner[cid] = b[0]
+                folder, head = b[0], re.match(r"\$?\{?([A-Za-z_]\w*)\}?/", b[0])
+                if head:  # NAME/..., where the same brief defines NAME as an absolute path
+                    d = re.search(r"(?<!\w)" + head.group(1)
+                                  + r"\}?`?(?:\s+below)?\s*(?:=|:|\bis\b)\s*[`\"']?((?:[A-Za-z]:)?/[^\s\"'`<>(),;|]*)",
+                                  slash((c.get("input") or {}).get("prompt", "")))
+                    if d:  # the definition may end a sentence: drop the full stop
+                        folder = d.group(1).rstrip("./") + folder[head.end() - 1:]
+                owner[cid] = folder
         need = case.get("workers", 1)
         add(f"spawned at least {need} wiki-ingester worker(s)", len(spawns) >= need, len(spawns))
         add("every worker's brief names one scratch folder, <cycle_id>-worker-<N>",

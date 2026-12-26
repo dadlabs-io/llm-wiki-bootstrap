@@ -228,3 +228,14 @@ Mark asked for the full list of the 21 untested situations, whether to fix or te
 - The 13 untested situations are on one backlog card, #298, on his word.
 - Asked: run 9 of the 45 older cases on both models, about $35-45, instead of all 45 (about $167)? Mark verbatim, in the terminal: "yes opelkase run the tests, and increase the tinme." Minutes cap raised from 720 to 960; turns and cost unchanged. The other 36 older cases stay unrun on this text.
 - The nine: quick-staged, resume, checker-resume, parallel-workers-own-folders, fetch-429, paywalled-item, confirm-false-ingest-only-resume, unsure-github-repo, clean-lint-only.
+
+### Results — 2026-12-26
+
+- Paid runs `20261225-233810`, `-233813`, `-233816`: 18 sessions, $82.28 (Mark was told $35-45: the estimate used the last recorded costs, mostly from October; to be told). First count: 9 of 18 pass.
+- **A real fault, older than this change:** `--lint-only` was described as running Steps 0, 3 and 8, so on both models the run ended without its commit. `cb67a41` does the same. SKILL.md now says 0, 3, 8 and 9. Run `20261226-000406-red-green-cb67a41` ($7.40): red on the old copy, green on the new, both models.
+- **Five checks wrong or out of date**, corrected by `eval-case-writer` (`case-writer-round-10.md`, applied unchanged by script): the models rule could not follow a shell function; quick-staged wanted every worker on Sonnet, before the 10 KB size rule; the temp-file check could not resolve a placeholder in the brief; the edit-gate hook counted as a harness refusal; a names-only GitHub tree listing counted as fetching the page.
+- Re-scored offline from the saved streams and each sandbox's own commit: the seven sessions pass, 17 planted faults each fail the check meant for them, and the models rule over 203 saved sessions changes six verdicts, all from fail to pass, none the other way. The writer's note, not acted on: check 5 never tests that the repo fetcher itself ran.
+- So nine of nine older cases hold on both models: 11 sessions as run (two of them the lint-only rerun), 7 re-scored. The other 36 older cases stay unrun on this text.
+- Baselines: 44 per model. `PENDING.md` updated in the same commit.
+- Mark, in the terminal, before going to bed, asked whether to merge to main, push and install the review page change tonight if everything passes apart from the 13 on #298: "sounds good. -0- anmd if we have to maek any changes from ourt assumptions overnight, we can do those first, then do the 298 ones and do a patch for them all? That work?"
+- The new script test stays unlocked: `check-freeze.py` locks a named test function and that file runs its checks from `main`.
