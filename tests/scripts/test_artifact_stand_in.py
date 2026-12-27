@@ -84,6 +84,12 @@ def test_the_nine_tools_are_listed(server: Server, folder: Path) -> None:
     wanted = {k: (set(a.split()), set(r.split())) for k, (a, r) in want.items()}
     expect(f"{name}: names with their arguments", got == wanted, got)
     expect(f"{name}: each has a description", all(t["description"] for t in tools), tools)
+    publish_tool = next(t for t in tools if t["name"] == "publish_files")
+    expect(f"{name}: a new page's title is asked for", "title" in publish_tool["description"], publish_tool)
+    kinds = {a: kind["type"] for t in tools for a, kind in t["inputSchema"]["properties"].items()
+             if kind["type"] != "string"}
+    expect(f"{name}: arguments that are not text",
+           kinds == {"files": "array", "capabilities": "object", "paged": "boolean"}, kinds)
 
 
 LONG_DASH_TITLE = "Ingest review — cycletest 2099-01-01-01"
@@ -105,10 +111,10 @@ def test_a_published_page_is_found_by_part_of_its_title(server: Server, folder: 
     expect(f"{name}: the new page", made["title"] == LONG_DASH_TITLE and made["read"] == "owner"
            and made["url"].startswith("https://claude.ai/artifact/skilltest-")
            and made["history"] == [made["version"]] and not made["url"].endswith(made["slug"]), made)
-    listed = json.loads(server.call("list_artifacts", query="review — CYCLETEST")[1])["artifacts"]
+    listed = json.loads(server.call("list_artifacts", query="INGEST review — cycle")[1])["artifacts"]
     fields = [(p["slug"], p["title"], p["url"], p["version"], p["rel"]) for p in listed]
     want = [(made["slug"], LONG_DASH_TITLE, made["url"], made["version"], "mine")]
-    expect(f"{name}: listed", fields == want and listed[0]["updated_at"], listed)
+    expect(f"{name}: listed", fields == want, listed)
     expect(f"{name}: a query no title holds lists nothing",
            json.loads(server.call("list_artifacts", query="overnight")[1])["artifacts"] == [])
     expect(f"{name}: get_artifact", json.loads(server.call("get_artifact", slug=made["slug"])[1]) == listed[0])
@@ -139,14 +145,34 @@ def test_a_new_version_keeps_the_declared_capabilities(server: Server, folder: P
     expect(f"{name}: no second page", len(json.loads(server.call("list_artifacts")[1])["artifacts"]) == 1)
 
 
+def test_a_declaration_replaces_the_one_before(server: Server, folder: Path) -> None:
+    stand_in.seed_artifacts({"artifacts_dir": folder}, pages=[SEEDED])  # declares db
+    current = json.loads(server.call("read_declaration", slug=SEEDED["slug"])[1])["version"]
+    server.call("declare_capabilities", slug=SEEDED["slug"], base_version=current, capabilities={"other": {}})
+    read = json.loads(server.call("read_declaration", slug=SEEDED["slug"])[1])
+    expect("test_a_declaration_replaces_the_one_before", read["capabilities"] == {"other": {}}, read)
+
+
+def test_a_new_version_gets_a_new_time(server: Server, folder: Path) -> None:
+    stand_in.seed_artifacts({"artifacts_dir": folder}, pages=[SEEDED])
+    state = json.loads((folder / "state.json").read_text(encoding="utf-8"))
+    state["pages"][0]["updated_at"] = "2000-01-01T00:00:00Z"
+    (folder / "state.json").write_text(json.dumps(state), encoding="utf-8")
+    publish(server, folder, "<p>two</p>", slug=SEEDED["slug"], base_version=state["pages"][0]["history"][0])
+    listed = json.loads(server.call("list_artifacts")[1])["artifacts"]
+    expect("test_a_new_version_gets_a_new_time", listed[0]["updated_at"] > "2026", listed)
+
+
 def test_a_page_is_reached_by_its_id_its_link_or_its_link_ending(server: Server, folder: Path) -> None:
     name = "test_a_page_is_reached_by_its_id_its_link_or_its_link_ending"
-    stand_in.seed_artifacts({"artifacts_dir": folder}, pages=[SEEDED])
+    first_link = "https://claude.ai/artifact/skilltest-1"  # the one a new page would get
+    other = {"slug": "bbbbbbbb-0000-4000-8000-000000000002", "url": first_link, "title": "Another"}
+    stand_in.seed_artifacts({"artifacts_dir": folder}, pages=[SEEDED, other])
     for form in (SEEDED["slug"], SEEDED["url"], "skilltest-290-recorded"):
         ok, answer = server.call("read_declaration", slug=form)
         expect(f"{name}: {form}", ok and json.loads(answer)["slug"] == SEEDED["slug"], answer)
     made = publish(server, folder, "<p>new</p>", title="A second page")
-    expect(f"{name}: a new page takes no seeded link", made["url"] != SEEDED["url"], made)
+    expect(f"{name}: a new page takes no seeded link", made["url"] not in (SEEDED["url"], first_link), made)
 
 
 def logged(folder: Path) -> list[dict]:
@@ -216,15 +242,24 @@ def test_a_refused_call_names_what_was_wrong_leaving_the_state_unchanged(server:
            and not any("sha256" in x for x in refused), refused)
 
 
+def test_a_call_refused_half_way_leaves_the_state_unchanged(server: Server, folder: Path) -> None:
+    """A declare with no capabilities is refused only after the page got its new version in memory."""
+    name = "test_a_call_refused_half_way_leaves_the_state_unchanged"
+    stand_in.seed_artifacts({"artifacts_dir": folder}, pages=[SEEDED])
+    before = (folder / "state.json").read_bytes()
+    current = json.loads(before)["pages"][0]["history"][0]
+    ok, answer = server.call("declare_capabilities", slug=SEEDED["slug"], base_version=current)
+    expect(f"{name}: refused", not ok and "capabilities" in answer, answer)
+    expect(f"{name}: the state", (folder / "state.json").read_bytes() == before)
+
+
 def test_the_stand_in_imports_no_network_module(server: Server, folder: Path) -> None:
     """Nothing it can import reaches claude.ai: every import, nested ones included, is on this short list."""
     allowed = {"__future__", "datetime", "hashlib", "itertools", "json", "pathlib", "secrets", "sys", "time", "uuid"}
     nodes = list(ast.walk(ast.parse(STAND_IN.read_text(encoding="utf-8"))))
     found = {alias.name for node in nodes if isinstance(node, ast.Import) for alias in node.names}
     found |= {node.module for node in nodes if isinstance(node, ast.ImportFrom)}
-    by_name = [node.func.id for node in nodes if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
-               and node.func.id in ("__import__", "eval", "exec")]
-    expect("test_the_stand_in_imports_no_network_module", found <= allowed and not by_name, (found - allowed, by_name))
+    expect("test_the_stand_in_imports_no_network_module", found <= allowed, found - allowed)
 
 
 def main() -> int:
@@ -237,7 +272,7 @@ def main() -> int:
                 stand_in.seed_artifacts({"artifacts_dir": Path(temp)})
                 server = Server(Path(temp))
                 test(server, Path(temp))
-            except (NotImplementedError, OSError, ValueError, KeyError, TypeError) as e:
+            except (OSError, ValueError, KeyError, TypeError) as e:
                 expect(f"{test.__name__}: ran to the end", False, repr(e))
             finally:
                 if server:

@@ -325,7 +325,7 @@ def claude_exe() -> str:
     return found or "claude"
 
 
-def artifact_wiring(ctx: dict) -> tuple[list[str], str]:
+def prepare_stand_in(ctx: dict) -> tuple[list[str], str]:
     """For a case with "artifacts": true: an empty state folder beside the sandbox (outside every folder the session is
     given), and (the flags that start the session with the stand-in as its one tool server, the name to allow)."""
     sys.path.insert(0, str(HERE))  # as a check file imports it
@@ -360,7 +360,7 @@ def run_case(case: dict, model: str, ctx: dict, check, out_dir: Path, tools: lis
     ctx.pop("artifacts_dir", None)  # an earlier case's folder is not this one's
     wiring: list[str] = []
     if case.get("artifacts"):  # before check.prompt(), which seeds the state
-        wiring, allowed = artifact_wiring(ctx)
+        wiring, allowed = prepare_stand_in(ctx)
         tools = [*tools, allowed]
     cmd = [claude_exe(), "-p", *wiring, "--model", model, "--output-format", "stream-json", "--verbose",
            "--permission-mode", "auto", "--add-dir", str(ctx["sandbox"]),

@@ -401,8 +401,8 @@ those he was shown; the Paid runs table holds the final ones.
    - No fresh cases for the changed mode text (Decision 6); the exception is recorded in `PENDING.md`
    - Trivial stakes: no
 13. (slice D) The stand-in answers the publishing tools' calls from its state and records each one — done when the new `tests/scripts/test_artifact_stand_in.py` passes, speaking to it as a separate process:
-   - Expected: the nine tools are listed; a page with a long dash in its title is published, found by part of its title, declared, updated with `base_version` and still declared; it is reachable by id, link and link ending; seeded documents come back from `db_list`; each call is one log line, a publish with its hash and size
-   - Failures: a page not in the state answers `Artifact not found`; a tool set to fail answers its message, and the state is unchanged; anything else it cannot do answers the catch-all, naming the tool and what it saw, and the state is unchanged
+   - Expected: the nine tools are listed; a page with a long dash in its title is published, found by part of its title, declared, updated with `base_version` and still declared; it is reachable by id, link and link ending; seeded documents come back from `db_list`; each call is one log line, a publish with its hash and size; a declaration replaces the one before; a new page never takes a link already in the state
+   - Failures: a page not in the state answers `Artifact not found`; a tool set to fail answers its message, and the state is unchanged; anything else it cannot do answers the catch-all, naming the tool and what it saw, and the state is unchanged, also when the page was already changed in memory
    - Invariant: nothing reaches claude.ai — the test reads the file's imports and fails on any outside a short standard-library list with no network module
    - new functions `seed_artifacts`, `serve`, searched for: json-rpc, stdio, mcp-config, stand-in, fake server, `def seed`, found none to reuse (`_fake_qmd.py` fakes a command, not a tool server; two test files have a local `seed` for their own files)
    - lines of code: the stand-in about 180; its test about 150
@@ -410,9 +410,10 @@ those he was shown; the Paid runs table holds the final ones.
 14. (slice D) A case with `"artifacts": true` runs with the stand-in, and any other case runs as before — done when the new tests in `test_skill_runner.py` and `test_wiki_cycle_nothing_outside.py` pass:
    - Expected: such a case's command line holds the config, the strict flag and the allowed server; the state is emptied before the prompt is built; its log is saved beside the event stream and given to the checks
    - Failures: a real artifact call that goes through still fails `add_nothing_outside` in such a case
+   - Also (review D-1): two sandboxes of one run keep separate state folders; a timed-out case still gives its log to the checks; a case without the key that follows one with it, on the same settings, is started as before
    - Invariant: a case without the key has the same command line as before; every tool of the deny list is still denied in both
    - uses: `run_case`, in the skill test runner; `seed_artifacts`, from step 13
-   - new function `artifact_wiring`, searched for: mcp-config, extra args, session_args, found none
+   - new function `prepare_stand_in`, searched for: mcp-config, extra args, session_args, found none
    - Trivial stakes: no
 15. (slice D) A real headless session can use the stand-in. One Sonnet session, started from a scratch script through `run_case`, is asked to look for a page, publish one with a long dash in its title, and declare `db` — done when its event stream and call log show all of this (manual):
    - Expected: the session's start event shows `skilltest-artifacts` connected, and no real artifact tool and no claude.ai server; the log holds the look, the publish and the declare; no call was refused

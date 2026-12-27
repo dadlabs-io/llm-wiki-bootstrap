@@ -247,3 +247,7 @@ See `fix-round-C-1.md`. Three blocking findings; the case writer corrected the c
 - Steps 13 and 14 by a `developer` instance, read by the session before anything was paid. The stand-in is 206 lines (plan about 180), its test 251 (plan about 150): the extra is the client that talks to it over its pipes, and one test per planned outcome.
 - `rescore.py.txt` now looks for the runner's own folder name, `<sandbox>-artifacts`; the old search would have found the old copy's folder too.
 - Step 15, one Sonnet session through `run_case` (`smoke-slice-D.py.txt`), $0.09 against $0.50 estimated: 9 of 9 checks. Its start event lists one tool server, `skilltest-artifacts`, connected, and no real artifact tool. Its log holds a look, a publish (the file's exact bytes, a long dash in the title) and a declare of `db`; no call was refused. In order: `list_artifacts`, `describe_capabilities`, `publish_files`, `declare_capabilities`. Run total $18.92.
+
+### Fix round D-1
+
+15 of 19 suggestions and nits taken; the review had nothing blocking. The stand-in is still 206 lines; its test is now 286 and the new shared helper `_fake_session.py` about 30. The skill `tdd-implementation` was followed from the text already in the session, not loaded again.

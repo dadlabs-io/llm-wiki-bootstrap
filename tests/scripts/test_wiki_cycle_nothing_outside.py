@@ -21,6 +21,8 @@ import tempfile
 import types
 from pathlib import Path
 
+from _fake_session import run_case_faked
+
 SKILLS = Path(__file__).resolve().parents[1] / "skills"
 RECORDS = SKILLS / ".results" / "wiki-cycle"
 SANDBOX = RECORDS / "20990101-000000" / "sandbox-m"
@@ -124,24 +126,12 @@ def test_a_gate_refused_write_to_the_repository_scripts_fails(runner, suite) -> 
 
 def command_line(runner, suite, case: dict | None = None) -> list[str]:
     """The arguments run_case starts a session with."""
-    seen: list[list[str]] = []
-
-    def stand_in(cmd, **_):
-        seen.append(cmd)
-        return types.SimpleNamespace(stderr="", returncode=0)
-
     check = types.SimpleNamespace(DISALLOWED_TOOLS=suite.DISALLOWED_TOOLS, prompt=lambda case, ctx: "")
-    real = runner.subprocess
-    runner.subprocess = types.SimpleNamespace(run=stand_in, PIPE=real.PIPE, TimeoutExpired=real.TimeoutExpired)
-    try:
-        with tempfile.TemporaryDirectory() as folder:
-            sandbox = Path(folder) / "sandbox-m"  # the stand-in's folder goes beside it
-            sandbox.mkdir()
-            ctx = {"sandbox": sandbox, "project": sandbox, "repo_root": folder}
-            runner.run_case(case or {"id": "x"}, "m", ctx, check, Path(folder), ["Read"], 5)
-    finally:
-        runner.subprocess = real
-    return seen[0]
+    with tempfile.TemporaryDirectory() as folder:
+        sandbox = Path(folder) / "sandbox-m"  # the stand-in's folder goes beside it
+        sandbox.mkdir()
+        ctx = {"sandbox": sandbox, "project": sandbox, "repo_root": folder}
+        return run_case_faked(runner, case or {"id": "x"}, ctx, check, Path(folder), ["Read"])[0]
 
 
 def test_every_blocked_tool_is_denied_in_a_stand_in_case(runner, suite) -> None:

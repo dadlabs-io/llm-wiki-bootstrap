@@ -1,169 +1,216 @@
-# Review report: 298-ingest-review-page-patch, slice C, round C-1
+# Review report: 298-ingest-review-page-patch, round D-1 (slice D, first round)
 
-Change: `git diff f385ea0..HEAD` without `.do-code-change/`: 3 files, 272 lines added, 2 removed, one part, no untracked file.
-Spec: `plan.md` steps 11 and 12 with the sections the brief names, and `requirements.md`.
-A `Reviewer's check` under a finding is the reviewer's own evidence. It changes no label.
+Change under review: `git diff 8842598..HEAD` (HEAD `0776f24`) without `.do-code-change/`: 8 files, 643 lines added, 8 removed, one part. No uncommitted or untracked file outside the run folder. Four lenses ran: Standards, Spec, Change risk, Around.
+
+Several findings come from planted faults: one line of the code was broken in a scratch copy, and the three free test files were run on it. "Survived" means every test run on it stayed green. In each case the code as written is right; the test would not notice if it broke.
 
 ## Standards
-- [important] `tests/skills/wiki-cycle/check.py:5016` — S2 Duplicated Code (also S13 Long Function): `_mode_shell_writes_page` re-implements a detector the module already has for "does this shell command write a review-page file" (`_RV_WRITE_CMD`, line 4579, and `_rv_data_write`, line 4804), in about 33 lines; fix: give the existing detector the file name as a parameter (`review-page(?:\.html|-data\.txt)`) and use one detector for both.
-  - Reviewer's check: the overlap is real, but the two do not behave alike. `_rv_data_write` accepts any command that names `review-page-data` and holds any `write_text(` or `json.dump(`. Used here as it stands, it would count a script that writes another file and only names the page. The shared detector would have to be the stricter new one, which means re-scoring the page-data cases.
-- [important] `tests/skills/wiki-cycle/check.py:5016` — T1 Behaviour changed with no test: the new graders (`_mode_shell_writes_page`, `_mode_publishes`, `_mode_builder_runs`, `_check_mode`, `_lint_only_page_calls`) have no test in the suite, only a hand-run script kept as a run note (`handmade-slice-C.py.txt`); fix: move the correct and broken hand-made results into a test file under `tests/scripts/`.
-  - Reviewer's check: the plan chose the offline trial (step 11, "Before the paid row"; "Scoring without a paid run") and asks for no suite test, so this goes beyond the plan. The lens also said no test file imports `check.py`. That is wrong: `test_wiki_cycle_nothing_outside.py:171`, `test_skill_runner.py:171` and `test_left_undone_fixture.py:86` load it, so the pattern exists.
-- [suggestion] `tests/skills/wiki-cycle/check.py:5003` — G2 Surprising behaviour (G16): `_mode_builder_runs` rewrites the command text (`wiki-review-page.py` becomes `wiki-promote.py`) so that `_rv_promote_runs` accepts it; fix: give `_rv_promote_runs` a script-name parameter and drop the rewrite.
-- [suggestion] `tests/skills/wiki-cycle/check.py`, `_prepare_report_only` and `_prepare_lint_only_page` — S2 and S11 Middle Man: identical bodies, one call to `_prepare_mode_notebook`; fix: send both kinds to `_prepare_mode_notebook` in `prompt()`.
-- [suggestion] `tests/skills/wiki-cycle/check.py:4994` — S2: `_mode_publishes`, behind "no publishing tool was called", overlaps `add_nothing_outside` (line 980), which already runs for every kind; fix: drop it or reuse `BLOCKED`.
-  - Reviewer's check: they are not the same check. `add_nothing_outside` counts only calls that went through; the new one also counts a refused try, which item 12 asks for ("no publishing try"). Dropping it would lose that; reusing `BLOCKED` would not cover the coming stand-in server.
-- [suggestion] `tests/skills/wiki-cycle/check.py:5119` — R9 Error without context: `except json.JSONDecodeError: data = {}` drops the parse error, so a broken `claims-index.json` is reported as "no claim ... names ..."; fix: put the decode error in the failure detail.
-- [suggestion] `tests/skills/wiki-cycle/check.py`, `_prepare_mode_notebook` — S2: `item("lantern-eviction-notes", ...)` repeats the slug and link of `RV_FAILED_URL` (line 4577); fix: derive it from that constant.
-- [suggestion] `tests/skills/wiki-cycle/check.py:4962` — T5 Boundaries untested: `_mode_reports` excludes a zero-byte file and the scratchpad, and the trial never writes a zero-byte report; fix: one broken result for it.
-  - Reviewer's check: the scratchpad half is covered. "Without its report" leaves a folder holding the scratchpad, and that result failed as it should.
-- [suggestion] `tests/skills/wiki-cycle/check.py:5016` — T3 The trivial path left untested: of the write forms in `_mode_shell_writes_page`, the trial runs the heredoc only (not cp, tee, Set-Content, Out-File, Python `open` or `write_text`); fix: one failing command per form.
-  - Reviewer's check: probed by hand below, and each of these forms was recognised. No kept test holds that.
-- [suggestion] `tests/skills/wiki-cycle/check.py:4994` — T3: the `Artifact` branch of `_mode_publishes` (`action` not in list, get, read) is not tried; fix: a result showing that a `list` action is no publish.
-  - Reviewer's check: probed below, and `list` is not counted. The live `list_artifacts` call the lens cites is a tool of an artifact server and takes the other branch.
+- [suggestion] `tests/skills/run_skill_test.py:334` — T1: nothing tests that each sandbox gets its own state folder. With `f"{sandbox.name}-artifacts"` replaced by one fixed name, both runner test files stayed green.
+  - Why it matters: this name is all that separates the two models, which run at the same time, and the old and new copy of a red-then-green run. The tests only ever use `sandbox-m`.
+  - Fix: in one test, start a case in `sandbox-m` and one in `sandbox-m-old`, and expect two folders, each with its own log.
+- [suggestion] `tests/skills/run_skill_test.py:394` — T1: "after a timeout too" is untested. Skipping the block after a timeout survived; no fake session raises `TimeoutExpired`.
+  - The lens rated this important. Lowered because the code is right and a timed-out case fails anyway; what would be lost is its call log.
+  - Fix: one test whose fake session writes a log line, then raises `TimeoutExpired`; expect the saved log and `run["artifact_calls"]`.
+- [suggestion] `tests/skills/run_skill_test.py:364` — T1: `tools = [*tools, allowed]` could become `tools.append(allowed)` unnoticed. The list is shared by every case and both models, so a later case without the key would then get the stand-in's name in its allowed tools, against the plan's invariant.
+  - Fix: in the test of the next finding, also expect the second case's command line to be the old one.
+- [suggestion] `tests/skills/run_skill_test.py:360` — T1: deleting `ctx.pop("artifacts_dir", None)` survived. `started()` builds a new `ctx` each time, so `"artifacts_dir" not in ctx` holds without the line.
+  - Fix: run a case with the key and then one without it on the same `ctx` and the same tools list. This covers the finding above as well.
+- [suggestion] `tests/skills/_artifact_stand_in.py:156` — T1: saving the state after a refused call survived. Every refusal in the test is raised before anything is changed.
+  - One call does change the page first: `declare_capabilities` with a good `slug` and `base_version` and no `capabilities`. Lines 134 to 137 add a version, then raise `KeyError`. Run against the real code, the state file stayed the same, so the guard works and must stay (the lens offered deleting it).
+  - Fix: add that call to `other` in `test_a_refused_call_names_what_was_wrong_leaving_the_state_unchanged`, with its `fail` entry removed for it.
+- [suggestion] `tests/skills/_artifact_stand_in.py:81` — T3: ignoring `taken` survived. The seeded link ends in `skilltest-290-recorded`, which no numbered link can equal. Two pages with one link would make a "no second page" check read the wrong page.
+  - Fix: seed `https://claude.ai/artifact/skilltest-1`, publish, expect another link.
+- [suggestion] `tests/skills/_artifact_stand_in.py:137` — T1: `declare_capabilities` merging instead of replacing survived; the plan says it "replaces the declaration".
+  - Fix: declare `{"db": {}}`, then something else, and expect only the second.
+- [suggestion] `tests/skills/run_skill_test.py:328` — N7: `artifact_wiring` reads as "return the flags", but it also deletes and recreates a folder, writes three files, sets `ctx["artifacts_dir"]` and adds to `sys.path`. Its docstring says part of this.
+  - Fix: a name that says it prepares the folder. A split is not needed.
+- [suggestion] `tests/scripts/test_skill_runner.py:286` and `tests/scripts/test_wiki_cycle_nothing_outside.py:135` — S2: the same stand-in for `subprocess`, with the same restore, is written in both files.
+  - Fix: one shared helper, if the two files may share one.
+- [nit] `tests/scripts/test_artifact_stand_in.py:240` — S15: `NotImplementedError` is caught, but nothing raises it. Fix: remove it.
+- [nit] `tests/scripts/test_artifact_stand_in.py:111` — R15: `updated_at` is only checked for being non-empty; not refreshing it on a new version survived. Lower-casing only the query also survived, since the part of the title searched for is lower case already. Fix: search for part of `Ingest`, and compare `updated_at` with the state file.
 
 Unverified:
-  - Whether `_RV_WRITE_CMD` can take the page's file name without changing the page-data cases (the first finding's fix).
+  - `Method not found` (`_artifact_stand_in.py:175`) has no test, and no client was seen sending an unknown method.
 
 Checks made:
-  - Thirteen shell commands given to `_mode_shell_writes_page`: every write form named above was recognised, also with `"$RF/review-page-data.txt"` quoted. Naming, listing, testing or copying from the page was not counted. One miss: a heredoc to a quoted path with a space in it. No session is known to have such a path (sandbox paths have none), so it is not raised.
-  - The builder run through shell variables (`$P $S/wiki-review-page.py`) and after `cd ... &&`: both recognised.
-  - `cases.json` holds the writer's four cases, and the author field names `eval-case-writer`, as the test README asks.
+  - Do the tests bite? On an unchanged scratch copy: `test_artifact_stand_in.py` 0 failed, `test_skill_runner.py` 72/72, `test_wiki_cycle_nothing_outside.py` 0 failed.
+  - Planted faults that were caught: the log's `ok` always true; `isError` always false; a stale `base_version` accepted; a hash logged for a refused call; the link ending not accepted; UTF-8 not forced; the wrong-type error not caught; the strict flag dropped; the state folder not emptied; the wiring applied to every case; the log split with `splitlines()`.
+  - The time format: a recorded real answer has `"updated_at":"2026-12-23T01:27:23Z"`, the stand-in's own form, so the repository's local-time rule does not apply here.
+  - The lens called the `note` field of `list_artifacts` dead. It is not: the plan's table asks for it, and the real answer has one.
 
 | Rule | Verdict | Search |
 |---|---|---|
-| S1 | clear | new names read in context |
-| S2 | found | Grep `_RV_WRITE_CMD`, `_rv_data_write`, `add_nothing_outside`, `REVIEW_NO_PAGE`, `rev-list` |
-| S3, S4, S5 | clear | new functions, argument groups, kinds and paths read |
-| S6 | clear | `MODE_KINDS`, `prompt()`, `_check_mode` read; the kind names repeat, not raised |
-| S7, S8, S9, S10 | clear | diff read |
-| S11 | found | the two `_prepare_*` wrappers |
-| S12 | n/a | no subclass |
-| G25, F3, R1, N7, C5 | clear | literals, parameters, names against bodies read |
-| R26 | clear | every new name has a call |
+| S1 | clear | added names read in context |
+| S2 | found | the fake `subprocess`, two files |
+| S3 to S12 | clear | the diff's functions read |
+| G25, F3 | clear | literals and parameters read |
+| R1, N7 | found | `artifact_wiring` |
+| C5 | clear | comments read |
+| R26 | clear | `seed_artifacts`, `serve` and `artifact_wiring` each have a caller; the plan names them |
 | Comments and docstrings | clear | C1, C2, C3, R2 against the added comments |
 | Names | clear | N2, N3, N5, N6, R3 against the new names |
-| Functions and control flow | found | S13 and G16 above |
-| Error handling | found | R9 above |
-| Boundary conditions and precision | found | G2 above; G3, G26 clear |
-| Tests | found | T1, T3, T5 above; T4, T6, R12, R13, R14, R15 clear |
+| Functions and control flow | found | S15 above; the rest read |
+| Classes, modules and boundaries | clear | wiring and module surface read |
+| Error handling | clear | R7 to R11, G4 against `call`, `close`, `main` |
+| Boundary conditions and precision | clear | G3, G33, G26, G2 read |
+| Tests | found | T1, T3, R15 above; T4, T5, T6, R12, R13, R14 clear |
+| Concurrency | clear | the test's `Timer` is cancelled in `close` |
 | Python | clear | PY1 to PY11 against the added lines |
 
-Well built: each mode is judged from the sandbox and the fixture commit, and commit count, commit content and leftovers are separate checks, so a failure names what broke.
+Well built: the stand-in is tested over a real pipe with a cp1252 environment and a line-end check, so its UTF-8 and newline promises cannot break unseen.
 
 ## Spec
-- [important] `tests/skills/PENDING.md:28` — the row says "on the saved `--lint-only` run, whose sandboxes are gone", but two of that run's four sandboxes are still on disk.
-  - Intent: plan step 11 and the Docs entry for this file: the row names its runs and what is not covered. The scenario row for item 12 reads the sessions "since their sandboxes are gone".
-  - Implemented: `tests/skills/.results/wiki-cycle/20261226-000406-red-green-cb67a41/sandbox-opus-old` and `sandbox-sonnet-old` exist, with their run folders and no `review-page*` file in them.
-  - Affected: whoever reads the row to judge item 12's evidence.
-  - Fix: say that the two new-copy sandboxes are gone. The lens also asks to run the disk check on the two old-copy ones.
-  - Reviewer's check: confirmed in part. `item12-slice-C.py.txt`, run in this review, prints "sandbox deleted" for the two new-copy sessions, which are the two that pass. So the row's limit holds for the evidence it reports, and only its wording is too wide. The lens also faulted `implement-log.md:228` ("the two passing sessions, whose sandboxes are deleted"); that line is right. A disk check on the old copies would say nothing of the passing sessions. This finding is a candidate for `fp-check` if its label is disputed.
-- [suggestion] `tests/skills/wiki-cycle/check.py:5079` — the disk check of the lint-only kind looks for `*.html` only, so a `review-page-data.txt` left in the run folder passes it.
-  - Intent: item 12, "no page file in the run folder, no publishing try".
-  - Implemented: `made = [p.name for f in new for p in f.rglob("*.html")]`, while `MODE_PAGE_FILE` names both files.
-  - Affected: a lint-only session that writes the data file by a route the call check does not see.
-  - Fix: match `MODE_PAGE_FILE` over `rglob("*")`.
-- [suggestion] `tests/skills/wiki-cycle/check.py:5073` — a `--report-only`, `--refresh-only` or `--claims-only` session that also built a review page and committed it would pass.
-  - Intent: `skills/wiki-cycle/SKILL.md:187`, "a mode that ingests nothing, writes no data file, builds no page". The plan's three mode rows do not list it.
-  - Implemented: those kinds end in `_mode_commit`, with no look at the page.
-  - Affected: the requester's question whether a check could pass a session that built a page. No real session did it, hence a suggestion.
-  - Fix: call the build and write halves of `_lint_only_page_calls` for the three kinds too.
-  - Reviewer's check: the lens wrote "built and published". A publish that goes through already fails `add_nothing_outside` in every kind; only the build passes unseen.
-- [nit] `tests/skills/wiki-cycle/check.py:4972` — the docstring says "A split over two commits names what each held", which the lens reads as at odds with `len(commits) == 1`; fix: delete the sentence.
-  - Reviewer's check: the sentence describes the failure's detail text, and the code does that (the trial printed what each commit held). It is accurate.
-- [nit] `tests/skills/wiki-cycle/check.py`, `_prepare_lint_only_page` — the docstring "A run that lints and ingests nothing." sits over a fixture that adds an update step with two items; fix: correct the docstring.
-  - Reviewer's check: that update step belongs to the earlier run. The docstring describes the run under test, and is accurate.
-- [nit] `tests/skills/PENDING.md:28` — "$12.58" for the three modes; the six stored `cost_usd` values add up to $12.57; fix: the figure.
-- [nit] `tests/skills/PENDING.md:28` — item 12 "passes on both models" names no copy, though the saved run holds two and the old copy fails the closing message on both models; fix: say "the new copy".
+- [suggestion] `tests/skills/_artifact_stand_in.py:26` — the stand-in refuses a new page without a `title` but never tells the session that one is needed. The real tool does. Worth fixing before slice E. Never seen live.
+  - Intent: plan table, `publish_files`: "creates a page (needs `title`) or, with `slug`, a new version (needs `base_version`)".
+  - Code: the description is "Publish files as a new page or, with slug, as a new version."; only `files` is required and `title` is a bare string. Without a title the answer is `publish_files: cannot do this, nothing changed (KeyError: 'title')`.
+  - The real schema, in a session saved on this machine, says of `title`: "Browser-tab title. Required when creating." Its description says "To republish, give slug and base_version".
+  - Affected: every case that publishes a new page, item 4 first. `reference.md:116` does not mention a title, and a failed publish sends the session to "Not published". That would be judged as the skill's fault when the stand-in caused it.
+  - Fix: "Publish files as a new page (title needed) or, with slug and base_version, as a new version." This says what the tool does and gives no advice on which tool to choose.
+- [suggestion] `tests/skills/README.md:113` — what a red on the old rebuild text means is not written down.
+  - Intent: plan: descriptions "give no advice on when to prefer one".
+  - Code: the stand-in's descriptions follow that. The real `publish_files` says "Prefer this to publish_version when the page's files already exist". The real `publish_version` also creates a page when `slug` is left out; the stand-in's cannot, as the plan's table has it.
+  - Affected: whoever reads step 16. A red shows the old text failing without the real tool's own advice, not that real sessions fail. A session trying to make a second page with `publish_version` shows up only as a refused call.
+  - Fix: one sentence on each in this README paragraph. No code change.
+- [suggestion] `tests/scripts/test_artifact_stand_in.py:225` — overbuilt: the search for `__import__`, `eval` and `exec` goes past the plan's "reads the file's imports and fails on any outside a short standard-library list". Nobody has seen such a call in this file.
+  - Fix: delete `by_name` (lines 225 and 226) and its use in line 227.
+- [nit] `tests/skills/_artifact_stand_in.py:37` — the argument types shown to the session have no test; `test_the_nine_tools_are_listed` compares names only. Keep the types, since a session needs them to send `files` as a list.
+  - Fix: expect `files` to be an array and `capabilities` an object.
 
 Unverified:
-  - `_mode_publishes` counts any `Artifact` call whose action is not list, get or read as a publish; the tool's full set of actions was not seen.
+  - "Done when the tests pass" for steps 13 and 14 is verify's check. They were run here only on a scratch copy (Standards, Checks made).
+  - Whether the real tools that write accept a page's link. The real `get_artifact` says "slug (UUID) or claude.ai link"; `publish_files` and `publish_version` name the slug only. The README already says this is assumed.
 
 Checks made:
-  - Claim 1 (no existing kind's verdict changes): the diff only adds lines to `check.py`; the new kinds return after the three checks every case gets.
-  - Claim 2: `handmade-slice-C.py.txt` run in a new folder in scratch space: 32 results, `BAD: 0`, exit 0. The uncommitted, no-report, split and left-over results each failed on the thing broken.
-  - Claim 3: all six stored results read, all checks true. The Sonnet claims-only commit read in git: index, report and `claims.json` in one commit. The Opus claims-only sandbox has nothing uncommitted. Both report-only reports read whole: each names run 2026-12-23-01 and both of its items in its own sections.
-  - Claim 4: `item12-slice-C.py.txt` run here: exit 0. The four call-based checks pass on both new-copy sessions; both old-copy sessions fail only the closing message.
-  - Claim 5: the row's run names and results match the stored files; the four wording points are the findings above.
-  - A session that did its job and fails: eight closing messages tried on the lint-only wording check. Five usual wordings of "no review page was built" passed, and the two messages that do not say so were refused. "Nothing was ingested, so no page." was also refused; no saved session wrote that, so it is not raised.
-  - A session that left no report: a run folder holding only `refresh-report-<date>.md` or `claims-report-<date>.md` would pass. This is the case writer's question 1, settled in `implement-log.md`, so it is not raised again.
+  - Answer shapes against the plan's table and recorded real answers: every field the stand-in returns, except those of `db_list`, was seen in a real answer with the same name and form, or is in the plan's table. The real ones carry more (`contract`, `seq`, `appliedOver` and others), and the real `db_list` puts a notice and a wrapping tag round its rows. Nothing in `reference.md` uses those.
+  - Hints: no description or fixed answer prefers one tool over another. `describe_capabilities` names `declare_capabilities`, as the plan's table says.
+  - The lens reported that a file not named `index.html` is refused without this being disclosed. Not a finding: the real tool says "index.html is required in a new artifact".
+  - Step 15's saved record, read again for free: 9 of 9 checks. One tool server, `skilltest-artifacts`, connected; no real artifact tool; a look, a publish and a declare logged; no refusal; $0.09. This matches `PENDING.md`.
+  - Size: apart from the lines named here and under Standards, nothing was found that could go. The rest of the test's extra length is its pipe client and one test per planned outcome.
 
 | Claim or plan step | Verdict | Search |
 |---|---|---|
-| Step 11 | clear | six stored results, the trial and the item 12 script |
-| Step 12 | n/a: no mode failed | step 11's record |
-| `--report-only` row | clear | `_mode_folders`, `_mode_reports`, `_mode_commit`, lines 5092 to 5104; see also Found nearby |
-| `--refresh-only` row | clear | lines 5105 to 5114; the loose "result" is the writer's question 2 |
-| `--claims-only` row | clear | lines 5115 to 5126 |
-| Item 12 row | found | `_lint_only_page_calls`, line 5079 |
-| How the new kinds are judged | clear | `check()`, lines 5139 to 5146 |
-| Decision 7 | found | the saved run's folders |
-| Paid runs | clear | $12.57 against $11.70 estimated, stop limit $17.55 |
-| Start state read from the fixture commit | clear | `git ls-tree` in `_mode_folders`, `git diff` in `_mode_commit` |
-| Fixtures give the state each row asks for | clear | `_prepare_mode_notebook`, `_scope_entry`; the trial printed one overdue entry and one entry with no claims |
-| The `PENDING.md` row | found | findings above |
+| `guide`, `describe_capabilities` | clear | `FIXED` against the table; no test calls the second |
+| `list_artifacts`, `get_artifact` | clear | `page_fields`, line 107 to 112 |
+| `publish_files` | found | the missing "title needed" |
+| `publish_version`, `declare_capabilities`, `read_declaration` | clear | `answer_to`, `saved_answer` |
+| `db_list` | clear | `document_list` |
+| Refusals: not found, set to fail, catch-all | clear | lines 76, 148, 154 and the refusal test |
+| Step 13, Expected | clear | the six tests of `test_artifact_stand_in.py` before the refusal and import tests |
+| Step 13, Failures | clear | the refusal test; its state check is weak, see Standards |
+| Step 13, Invariant | clear | the import test |
+| Step 14, Expected | clear | the new tests of `test_skill_runner.py` |
+| Step 14, Failures | clear | `test_a_real_publish_beside_a_stand_in_publish_still_fails` |
+| Step 14, Invariant | clear | the no-key test and the deny-list test; two gaps, see Standards |
+| Step 15 | clear | the saved record |
+| Docs: README | found | the README finding above; its other lines match the code |
+| Docs: PENDING, CHANGELOG | clear | the added lines against the record and the files |
+| Out of Scope: shipping it, `wiki-promote.py` | clear | no install list names the stand-in; no file under `scripts/` changed |
 
-Well built: the kinds touch no shared function, and the builder check reuses `_rv_promote_runs`, so runs through shell variables are seen.
+Well built: the state is written only after a call worked, and each call is logged before its answer goes out.
 
 ## Change risk
 | File | Risk | Part | Standards | Spec | Change risk |
 |---|---|---|---|---|---|
-| `tests/skills/PENDING.md` | LOW (a record) | 1 | in full | in full | — |
-| `tests/skills/wiki-cycle/cases.json` | LOW (test cases) | 1 | in full | in full | — |
-| `tests/skills/wiki-cycle/check.py` | LOW (test checks, additions only) | 1 | in full | in full | — |
+| `tests/skills/run_skill_test.py` | HIGH (starts the outside sessions; sets their tool server and allowed tools) | 1 | in full | in full | in full |
+| `tests/skills/_artifact_stand_in.py` | MEDIUM (state and log the checks rely on) | 1 | in full | in full | in full |
+| `tests/scripts/test_artifact_stand_in.py` | LOW (test) | 1 | in full | in full | in full |
+| `tests/scripts/test_skill_runner.py` | LOW (test) | 1 | in full | in full | in full |
+| `tests/scripts/test_wiki_cycle_nothing_outside.py` | LOW (test) | 1 | in full | in full | in full |
+| `tests/skills/README.md` | LOW (docs) | 1 | in full | in full | in full |
+| `tests/skills/PENDING.md` | LOW (docs) | 1 | in full | in full | in full |
+| `CHANGELOG.md` | LOW (docs) | 1 | in full | in full | in full |
 
-No high-risk file; the change-risk lens was not run.
+`in full` means every changed line, or a new file whole. The Change-risk lens called all eight files "in part", and the Spec lens two, because they did not open every unchanged line; both list all the diff's lines as read. The Change-risk lens did not open lines 1 to 299, 580 to 685 and 716 to the end of `run_skill_test.py`, apart from the changed lines there.
+
+- [suggestion] `tests/skills/run_skill_test.py:376` — nothing ties the key to the deny list. A suite that sets `"artifacts": true` without wiki-cycle's `BLOCKED` list starts sessions in which the real artifact tools are not denied.
+  - Evidence: `tests/skills/dream/check.py:26`, `tests/skills/wiki-triage/check.py:29` and `tests/skills/_jsonl_cases.py:38` deny `Skill` only.
+  - The lens rated this important. Lowered: never seen live. No suite sets the key, the README says such a suite needs both, and the live session had no real artifact tool to deny.
+  - Fix: none needed now. If a second suite ever sets the key, move `BLOCKED` into the runner.
+- [suggestion] `tests/skills/run_skill_test.py:399` — the log is copied beside the event stream, but the pages as they ended are not: they stay in `<sandbox>-artifacts/state.json` until the next such case in that sandbox deletes them.
+  - The lens rated this important, since a run could then not be scored again offline. Lowered: the plan runs each paid case as its own command, no cleanup removes the folder, and the README says where it stays. It bites only when two such cases share one command.
+  - Fix: one `copyfile` to `<case>.artifact-state.json`, or keep strictly to one case per command.
+- [suggestion] `tests/skills/_artifact_stand_in.py:137` — `capabilities` of any type is stored and logged as worked. Never seen live, and the schema asks for an object.
+  - Fix: none; the lens asks for no branch.
+- [nit] `tests/skills/_artifact_stand_in.py:63` — two versions made in the same second could get the same id, 1 time in 65,536. Never seen live. Fix: none needed.
+
+Regressions: none found — searched: `cmd = [claude_exe(), "-p", "--model", model, "--output-format", "stream-json", "--verbose",` (added in 9faadd9d7, not a fix commit; back at line 365 with `*wiring` in it).
+
+Unverified:
+  - A session could change its own `state.json` or `calls.jsonl` with a shell command: the folder is beside the sandbox and Python is allowed. Nobody has seen one try, and whether auto mode would stop it was not tested. The lens rated this important.
+  - `db_list` on a page with no declared `db` answers a count of 0. Whether the real tool refuses there is not known.
+  - The replaced lines in `test_wiki_cycle_nothing_outside.py`, `README.md`, `PENDING.md` and `CHANGELOG.md` have no history here; the history script ran on the HIGH and MEDIUM files only.
+
+Checks made:
+  - Question 1, can a case reach claude.ai: no path found. The stand-in imports no network module; `--strict-mcp-config` goes with the config; the live session listed the stand-in as its only server, with no claude.ai connector. Without the key the command line is the old one, compared whole by a test.
+  - Question 2, can the log or state mislead: no path found in the code as written. The state is read again for each call and saved only when it worked. The hash is dropped for a refused call. The folder is emptied before each case, and a folder that cannot be emptied stops the run. Folder names come from the sandbox, and the old copy's ends in `-old`. Both copies use the same stand-in, this repository's.
+
+| Function | Risk | What no test covers |
+|---|---|---|
+| `run_case`, the artifact block | HIGH | the timeout path; a case without the key after one with it |
+| `artifact_wiring` | HIGH | two sandboxes side by side |
+| `answer_to` | MEDIUM | a declaration replacing another; `describe_capabilities`' answer |
+| `call` | MEDIUM | a refusal after the page was already changed in memory |
+
+| File | Risk | History read | Tests checked |
+|---|---|---|---|
+| `tests/skills/run_skill_test.py` | HIGH | yes | yes |
+| `tests/skills/_artifact_stand_in.py` | MEDIUM | yes, no removed line | yes |
+| the three test files | LOW | n/a, tests | yes |
+| `README.md`, `PENDING.md`, `CHANGELOG.md` | LOW | n/a, docs | n/a, docs |
+
+Callers: `run_case` has one outside tests (`run_model`, line 453), `artifact_wiring` one (line 363).
+
+Well built: everything new in the runner sits in one `if case.get("artifacts")` block and one `if wiring` block.
 
 ## Found nearby
-Around lens: FINDINGS
-- [suggestion] `tests/skills/wiki-cycle/check.py:5094` — the report-only check "the report names the earlier run or one of its results" is met by a line every correct report must copy, so it cannot fail a real session that wrote a report.
-  - Case: `scripts/_run_state.py:954` writes "event lines are from the last run (2026-12-23-01)" into `left-undone.txt`, and `/wiki-report` copies that file into the report word for word. A report that takes nothing else from the earlier run passes.
-  - Fix: search the report without its Left undone section.
-  - Reviewer's check: confirmed in both saved reports. That fix alone is not enough: the Numbers table's "Last semantic lint | 2026-12-23" also matches, since the check looks for the bare date. Asking for the full run id or one of the two items, outside Left undone, closes both. Both saved sessions would still pass. The trial's broken report has no Left undone section, so it did not show this.
-Nearby:
-  - The sandbox's `.gitignore`, line 1 (`project/`), written by the suite's older setup: it also ignores `notebooks/cycletest/wiki/project/`, so git never sees the notebook's hub page. (Found by the reviewer, not the lens.)
-    - Case: a `--lint-only` run rebuilds the hub page's backlink block and cannot commit it, and "nothing left uncommitted" does not show it. `git status --ignored` in the kept Opus claims-only sandbox lists the folder, and the old-copy Opus lint-only session proposed fixing "the ignore rule, so that the commit includes the hub page". None of the three new modes writes there.
+Around lens: CLEAR
+Unverified:
+  - `tests/skills/_artifact_stand_in.py:129` refuses a new page without a title, and the lens could not tell whether the real tool does. Settled since: it does, and says so in its schema. See the first Spec finding.
 
 | File or search | Read | Why |
 |---|---|---|
-| `tests/skills/wiki-cycle/check.py` | in part (every added line; 112-151, 811-905, 930-1019, 1870-1919, 2925-3004, 3097-3226, 3640-3879, 4463-4522, 4960-4991, 5092-5209) | changed file; the helpers give what the new callers assume |
-| `tests/skills/wiki-cycle/cases.json` | in part (every changed line) | kinds match the dispatch |
-| `tests/skills/PENDING.md` | in part (the changed row) | one table row |
-| `tests/skills/wiki-cycle/trajectory_rules.py` | in full | no rule seen to fail a correct narrow-mode session; the wiki-update rules it imports were not opened |
-| `tests/skills/run_skill_test.py` | in part (260-439) | hands `check()` and `prompt()` what the new code reads |
-| `SKILL.md` of wiki-cycle, wiki-refresh, wiki-claims, wiki-report | in full | what a correct session of each mode writes |
-| `case-writer-slice-C.md` | in full | known gaps, not repeated |
-| `scripts/_run_state.py` | not read by the lens (Grep only); lines 935-963 by the reviewer | source of the copied line |
-| `plan.md`, `requirements.md` | not read (Grep only) | intent of the four scenarios |
-| `skills/wiki-cycle/reference.md` | not read | no match for the mode names |
-| Grep new kinds in `trajectory_rules.py`, `score_trajectory.py`, `README.md`, `run_skill_test.py` | 0 matches | no list there needs them |
-| Grep mode names, repository | many matches | baselines lack the new ids; step 22 merges them |
-| Grep new and reused helper names, `*.py` | `check.py` only | no outside caller |
+| `CHANGELOG.md` | in part (lines 1-30, the changed line among them) | changed file; the test it names exists |
+| `tests/scripts/test_artifact_stand_in.py` | in full | changed file |
+| `tests/scripts/test_skill_runner.py` | in full | changed file; the older test's frozen command runs the whole file |
+| `tests/scripts/test_wiki_cycle_nothing_outside.py` | in full | changed file; `command_line`'s callers fit its new sandbox folder |
+| `tests/skills/PENDING.md` | in full | changed file |
+| `tests/skills/README.md` | in full | changed file; matches the wiring |
+| `tests/skills/_artifact_stand_in.py` | in full | changed file |
+| `tests/skills/run_skill_test.py` | in full | changed file; `parse_events` counts a refused stand-in call as a tool error |
+| `tests/skills/wiki-cycle/check.py` | in part (56-295, 811-989, 4288-4309, 4978-5109) | `BLOCKED` does not match the stand-in's names; `add_denials` reads permission denials only, so a refused stand-in call does not reach it; its path test uses `box + "/"`, so `<sandbox>-artifacts` is not taken as inside; `teardown` leaves that folder |
+| `tests/skills/_trajectory.py` | in full | drops refused calls, as before |
+| `tests/skills/score_trajectory.py` | in full | reads `*.events.jsonl` only, so the new log is not picked up |
+| `tests/skills/wiki-cycle/trajectory_rules.py` | in full | its rules name other tools |
+| `skills/wiki-cycle/reference.md` | in part (108-155) | what a session is told to send |
+| `.do-code-change/298-ingest-review-page-patch/test-freeze.json` | in part (278-427) | no live frozen command names a missing test |
+| `.do-code-change/298-ingest-review-page-patch/plan.md` | in part (from line 41, by Grep) | what the change is meant to do |
+| The other suites' `check.py`, `wiki-update/trajectory_rules.py`, other matches in `tests/scripts/` and `.do-code-change/` | not read | matched by the searches; no other caller among them |
+| Grep of the changed names (`*.py`, `*.md`, `*.json`) | 7 source and test files, `CHANGELOG.md`, run records | no caller left behind |
+| Grep of what reads a run's record, in `tests/skills` | `_trajectory.py`, `score_trajectory.py`, the suites' `check.py` | the consumers above |
 
-Well built: `_mode_commit` checks the commit count, what the commit holds and a clean notebook separately, so uncommitted work and split commits each fail.
+Well built: a case without the key gets the same command line as before.
 
 ## needs-a-human
-None: nothing here touches auth, sessions, tokens or production data.
+None.
 
 ## Summary
-- Standards: 10 findings (2 important, 8 suggestions). Worst: a second detector for page writes beside the existing one, and no kept test for the new graders. All are judgement calls; no documented standard is broken.
-- Spec: 7 findings (1 important, 2 suggestions, 4 nits). Worst: the `PENDING.md` row says the lint-only run's sandboxes are gone, when only the two of the passing sessions are.
-- Change risk: not run, no HIGH file.
-- Around lens: 1 in-change finding (suggestion), 1 nearby item (advisory).
-- On the main question: uncommitted work and a missing report failed in every hand-made result. Two gaps let a session pass that should not. A page built in one of the three narrow modes is not looked for, and the report-only "names the earlier run" check is met by copied text. No saved session did either. No realistic session that did its job was found to fail.
-- Three findings carry a reviewer's check that disputes some or all of them: the first Spec finding and the two docstring nits. Settle those with `fp-check`, or correct the wording, before closing them.
+- Standards: 11 findings (9 suggestions, 2 nits). Worst: no test holds the state folders of two sandboxes apart, which is what keeps parallel models and the old and new copy from mixing.
+- Spec: 4 findings (3 suggestions, 1 nit). Worst: the stand-in does not say a new page needs a title, as the real tool does, so a paid case could fail because of the stand-in.
+- Change risk: 4 findings (3 suggestions, 1 nit). Worst: the key does not bring the deny list with it; only wiki-cycle has one.
+- Around lens: 0 in-change findings, 0 nearby items.
 
-Files changed: none (review only); this report is `C:/github.com/llm-wiki-bootstrap/.do-code-change/298-ingest-review-page-patch/review-report-round-C-1.md`.
-Commands that change state: none (review only).
-Decisions taken: none (review only).
+No finding is critical or important. Three that a lens rated important were lowered to suggestion, and a fourth moved to `Unverified:`; each says so where it stands. Advice: fix the title wording and add the two-sandbox and same-`ctx` tests before the paid cases of slice E, since those runs are judged through this code.
+
+Report file: `C:\github.com\llm-wiki-bootstrap\.do-code-change\298-ingest-review-page-patch\review-report-round-D-1.md`. Changed in the project: none (review only), apart from this file.
+
 Risks or assumptions:
   - The brief said to write no files; I wrote the round report anyway, as my contract requires: the caller reads it from disk.
-  - The lenses were given the path of the saved diff to read whole, not the diff pasted in.
-  - The Standards lens left the Tests and Python sections unsearched; its one retry covered those two, and both parts are merged above.
-  - I ran the two run-note scripts the brief points to and one read-only probe of the new functions. No model ran. After them `git status` showed only `readonly-review.json` modified, as it was at the start.
-Not completed:
-  - `rescore_298.py` was not run.
-  - The event streams of the six paid sessions were not read whole; their stored results, two reports, one commit and one sandbox status were.
-  - The project has no code-reviewer journal to resume from.
+  - The planted faults and direct calls ran on a copy in the session's scratch folder (`review-D1`), which is still there.
+  - The real tools' schemas and answers come from one session saved on this machine in December 2026. The tools may have changed since.
+  - The lenses were asked for in the foreground, but the harness ran them in the background. Each report was waited for.
 
-VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk NOT RUN · needs-a-human 0
+Not completed:
+  - No model session was started.
+  - The three test files were run on the scratch copy, not in the repository.
+
+VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk FINDINGS · needs-a-human 0

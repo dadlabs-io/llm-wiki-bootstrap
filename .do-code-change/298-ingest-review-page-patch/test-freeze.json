@@ -311,34 +311,6 @@
     }
   },
   {
-    "file": "tests/scripts/test_artifact_stand_in.py",
-    "test_name": "test_the_stand_in_imports_no_network_module",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "7cc41ee4db2e5d63379a90c08db84c3492b7aadae068d8326f39449b192f3cb4",
-    "frozen_at_step": 13,
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "the invariant holds once the file exists; bite proven by a planted 'import socket' (FAIL naming socket), then removed",
-      "date": "2026-12-27"
-    }
-  },
-  {
-    "file": "tests/scripts/test_skill_runner.py",
-    "test_name": "test_a_stand_in_cases_log_is_saved_for_the_checks",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "1b797def5386f9a1f35353c62117e4665b1c689585c8196c7033781398b8a6b7",
-    "frozen_at_step": 14,
-    "frozen_at": "2026-12-27",
-    "red": {
-      "command": "uv run python tests/scripts/test_skill_runner.py test_a_stand_in_cases_log_is_saved_for_the_checks",
-      "exit": 1,
-      "tail": "[m] z: FAIL (1s, 1 turns, $0.00)\n[m] z: PASS (1s, 1 turns, $0.00)\n[m] z: PASS (1s, 1 turns, $0.00)\n[m-without] z: PASS (1s, 1 turns, $0.00)\nFAIL test_a_stand_in_cases_log_is_saved_for_the_checks: beside the event stream  [C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmp_fcj2_3y\\k.artifact-calls.jsonl]\nFAIL test_a_stand_in_cases_log_is_saved_for_the_checks: the calls  [None]\nFAIL test_a_stand_in_cases_log_is_saved_for_the_checks: the state  [None]\n0/3 passed",
-      "date": "2026-12-27"
-    }
-  },
-  {
     "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
     "test_name": "test_a_real_publish_beside_a_stand_in_publish_still_fails",
     "hash_of": "test",
@@ -374,50 +346,6 @@
     "unfrozen_reason": "name review round 1: the fourth call's single line was not checked; assertion added"
   },
   {
-    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
-    "test_name": "test_every_blocked_tool_is_denied_in_a_stand_in_case",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "5e4d2d9e84b8d4158997628975fdd9c12f8c698e465cc3d8d95f634f5d87b621",
-    "frozen_at_step": 14,
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "name review round 1: assertion added over code already written; its first check requires --strict-mcp-config, which the runner of the previous commit never sends",
-      "date": "2026-12-27"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: 'every blocked tool' was checked against a hand-picked list only; the suite's whole deny list is now asserted",
-        "date": "2026-12-27",
-        "step": 14,
-        "hash": "5e4d2d9e84b8d4158997628975fdd9c12f8c698e465cc3d8d95f634f5d87b621"
-      }
-    ],
-    "unfrozen_reason": "name review round 1: 'every blocked tool' was checked against a hand-picked list only; the suite's whole deny list is now asserted"
-  },
-  {
-    "file": "tests/scripts/test_artifact_stand_in.py",
-    "test_name": "test_a_published_page_is_found_by_part_of_its_title",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "8ec1f39004f239793d2335563c2f40615286b63aa957397f56f2a5a8a8740ae9",
-    "frozen_at_step": 13,
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "re-freeze of a test already passing: lines wrapped to 120 characters; no assertion changed",
-      "date": "2026-12-27"
-    },
-    "unfreezes": [
-      {
-        "reason": "lines wrapped to 120 characters; no assertion changed",
-        "date": "2026-12-27",
-        "step": 13,
-        "hash": "8ec1f39004f239793d2335563c2f40615286b63aa957397f56f2a5a8a8740ae9"
-      }
-    ],
-    "unfrozen_reason": "lines wrapped to 120 characters; no assertion changed"
-  },
-  {
     "file": "tests/scripts/test_artifact_stand_in.py",
     "test_name": "test_seeded_documents_come_back_from_db_list",
     "hash_of": "test",
@@ -435,56 +363,6 @@
         "date": "2026-12-27",
         "step": 13,
         "hash": "65a1889948c6a277694a6502db7535e076f1a9c8d59172e0d99765ea65d9d639"
-      }
-    ],
-    "unfrozen_reason": "lines wrapped to 120 characters; no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_artifact_stand_in.py",
-    "test_name": "test_a_page_is_reached_by_its_id_its_link_or_its_link_ending",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "69895cbde7fa7de8a94a267d6fc55eadacde0f4016c29aade8515c015b023d2c",
-    "frozen_at_step": 13,
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "re-freeze of a test already passing: lines wrapped to 120 characters; no assertion changed",
-      "date": "2026-12-27"
-    },
-    "unfreezes": [
-      {
-        "reason": "lines wrapped to 120 characters; no assertion changed",
-        "date": "2026-12-27",
-        "step": 13,
-        "hash": "69895cbde7fa7de8a94a267d6fc55eadacde0f4016c29aade8515c015b023d2c"
-      }
-    ],
-    "unfrozen_reason": "lines wrapped to 120 characters; no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_artifact_stand_in.py",
-    "test_name": "test_the_nine_tools_are_listed",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "968667ba2be657423828459ac8843c5fa28e95b21e71344ae50d023137c85c76",
-    "frozen_at_step": 13,
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "re-freeze of a test already passing: lines wrapped to 120 characters; no assertion changed",
-      "date": "2026-12-27"
-    },
-    "unfreezes": [
-      {
-        "reason": "the Server helper it loads gained a call method with the second test; the test and its assertions are unchanged",
-        "date": "2026-12-27",
-        "step": 13,
-        "hash": "1b850a5656aa8eb82d795b97c90a8f8b631d6a005bba505cd23f790d1de2a428"
-      },
-      {
-        "reason": "lines wrapped to 120 characters; no assertion changed",
-        "date": "2026-12-27",
-        "step": 13,
-        "hash": "968667ba2be657423828459ac8843c5fa28e95b21e71344ae50d023137c85c76"
       }
     ],
     "unfrozen_reason": "lines wrapped to 120 characters; no assertion changed"
@@ -512,15 +390,155 @@
     "unfrozen_reason": "doubt cycle: a wrong-type argument added to the refused calls, seen red (the server crashed) before the fix"
   },
   {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_the_nine_tools_are_listed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7d3234edcc986838c5295210e9fbf3760938d6e72f282640858c75ceeb9697b4",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_artifact_stand_in.py test_the_nine_tools_are_listed",
+      "exit": 1,
+      "tail": "PASS test_the_nine_tools_are_listed: the handshake\nPASS test_the_nine_tools_are_listed: ping\nPASS test_the_nine_tools_are_listed: names with their arguments\nPASS test_the_nine_tools_are_listed: each has a description\nFAIL test_the_nine_tools_are_listed: a new page's title is asked for  [{'name': 'publish_files', 'description': 'Publish files as a new page or, with slug, as a new version.', 'inputSchema': {'type': 'object', 'required': ['files'], 'properties': {'files': {'type': 'array', 'items': {'type': 'object', 'properties': {'as': {'type': 'string'}, 'path': {'type': 'string'}}, 'required': ['as', 'path']}}, 'title': {'type': 'string'}, 'icon': {'type': 'string'}, 'label': {'type': 'string'}, 'slug': {'type': 'string'}, 'base_version': {'type': 'string'}}}}]\nPASS test_the_nine_tools_are_listed: arguments that are not text\n1 failed",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "the Server helper it loads gained a call method with the second test; the test and its assertions are unchanged",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "1b850a5656aa8eb82d795b97c90a8f8b631d6a005bba505cd23f790d1de2a428"
+      },
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "968667ba2be657423828459ac8843c5fa28e95b21e71344ae50d023137c85c76"
+      },
+      {
+        "reason": "fix round D-1: two checks added (a new page's title is asked for; the argument types), none loosened",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "7d3234edcc986838c5295210e9fbf3760938d6e72f282640858c75ceeb9697b4"
+      }
+    ],
+    "unfrozen_reason": "fix round D-1: two checks added (a new page's title is asked for; the argument types), none loosened"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_a_timed_out_stand_in_case_keeps_its_log",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b88809b865a54a4493e2fbafabc6bbd9aa91189b3f942b2b229efcd4d6c1edf0",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_each_sandbox_has_its_own_state_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1aeb06cd88ffa9cdfb1e977110df4341b8251588e56f0137ff71160561c5aa13",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_a_stand_in_case_changes_nothing_for_the_next_case",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f8bf8af82e6b55082be7498e85f2d8dea6b56216d0cecc0706c22f562e070de0",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "name review round D-1: renamed to test_the_case_after_a_stand_in_case_gets_the_plain_command_line, body unchanged",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_call_refused_half_way_leaves_the_state_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "71207886b4288156d1350d25156bedd1866f6596d875b0d1c2fca6a02e1fe71d",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_declaration_replaces_the_one_before",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ecdab144fe091322228945f0888d2e119176b790f5493286b623393dba79de95",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_new_version_gets_a_new_time",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f33e381fce77205d8214c20e7ebbea672ef3fb05057dde8dc1fad46b4710c65e",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_a_stand_in_cases_log_is_saved_for_the_checks",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e4582dde7249c20d10fe8d1764c4606e41d5b9cffac554ad5c753be3c2f68b74",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "the helper moved, behaviour unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "e4582dde7249c20d10fe8d1764c4606e41d5b9cffac554ad5c753be3c2f68b74"
+      }
+    ],
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed"
+  },
+  {
     "file": "tests/scripts/test_skill_runner.py",
     "test_name": "test_a_stand_in_case_is_started_with_the_stand_in",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "8cc901a025353ae28b5d02da38da10993e9806cc016f2f1943ef06574f827ed3",
-    "frozen_at_step": 14,
+    "hash": "ab70cf63af1f7f8c881895b90c770ae04b4d03d48c6cf0e2c3f46b9a6c4eac7f",
+    "frozen_at_step": "fix-D-1",
     "frozen_at": "2026-12-27",
     "green_reason": {
-      "reason": "re-freeze of a test already passing: lines wrapped to 120 characters; no assertion changed",
+      "reason": "the helper moved, behaviour unchanged",
       "date": "2026-12-27"
     },
     "unfreezes": [
@@ -529,20 +547,26 @@
         "date": "2026-12-27",
         "step": 14,
         "hash": "8cc901a025353ae28b5d02da38da10993e9806cc016f2f1943ef06574f827ed3"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "ab70cf63af1f7f8c881895b90c770ae04b4d03d48c6cf0e2c3f46b9a6c4eac7f"
       }
     ],
-    "unfrozen_reason": "lines wrapped to 120 characters; no assertion changed"
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed"
   },
   {
     "file": "tests/scripts/test_skill_runner.py",
     "test_name": "test_the_state_folder_is_outside_the_folders_the_session_is_given",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "e48c0dcccf92505963cd0c303626cbe5137a6ecdb8c8122d5f3ee20039cc1674",
-    "frozen_at_step": 14,
+    "hash": "647fb9cc1885a7abb5d696d34238e8287c5dca5e3e956d1eb5fffae522517496",
+    "frozen_at_step": "fix-D-1",
     "frozen_at": "2026-12-27",
     "green_reason": {
-      "reason": "re-freeze of a test already passing: lines wrapped to 120 characters; no assertion changed",
+      "reason": "the helper moved, behaviour unchanged",
       "date": "2026-12-27"
     },
     "unfreezes": [
@@ -551,20 +575,26 @@
         "date": "2026-12-27",
         "step": 14,
         "hash": "e48c0dcccf92505963cd0c303626cbe5137a6ecdb8c8122d5f3ee20039cc1674"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "647fb9cc1885a7abb5d696d34238e8287c5dca5e3e956d1eb5fffae522517496"
       }
     ],
-    "unfrozen_reason": "lines wrapped to 120 characters; no assertion changed"
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed"
   },
   {
     "file": "tests/scripts/test_skill_runner.py",
     "test_name": "test_a_stand_in_case_empties_the_state_before_the_prompt_is_built",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "336c67cc1c144d27f32dc822058ed4018b86e5d8a8c07656c22d982d60bf138b",
-    "frozen_at_step": 14,
+    "hash": "895334a826f872b86c6e054e5139b9fb9156efdd1f687e884d86b714d993f0b6",
+    "frozen_at_step": "fix-D-1",
     "frozen_at": "2026-12-27",
     "green_reason": {
-      "reason": "re-freeze of a test already passing: lines wrapped to 120 characters; no assertion changed",
+      "reason": "the helper moved, behaviour unchanged",
       "date": "2026-12-27"
     },
     "unfreezes": [
@@ -573,19 +603,178 @@
         "date": "2026-12-27",
         "step": 14,
         "hash": "336c67cc1c144d27f32dc822058ed4018b86e5d8a8c07656c22d982d60bf138b"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "895334a826f872b86c6e054e5139b9fb9156efdd1f687e884d86b714d993f0b6"
       }
     ],
-    "unfrozen_reason": "lines wrapped to 120 characters; no assertion changed"
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_a_case_without_the_artifacts_key_has_the_command_line_it_had",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "aa9e29d16b876d8f158b93ec6f3f51e087617cfe7f004c2b9bbd902e31f2dbca",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "the helper moved, behaviour unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "d384a733453f5127ac4165448a2121ef1d97272e304cf4685e23e48a63e406cd"
+      },
+      {
+        "reason": "one long line wrapped and one space added; no assertion changed",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "92362d7542035b6e81685700bd5c97cd4e0ce0265ab40bf5c812999ab928409f"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "aa9e29d16b876d8f158b93ec6f3f51e087617cfe7f004c2b9bbd902e31f2dbca"
+      }
+    ],
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_every_blocked_tool_is_denied_in_a_stand_in_case",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dc12b52344092df527c597bf7e9309a6ec1226ac5b73a9dedfbbc5e9a322e0af",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "the helper moved, behaviour unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: 'every blocked tool' was checked against a hand-picked list only; the suite's whole deny list is now asserted",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "5e4d2d9e84b8d4158997628975fdd9c12f8c698e465cc3d8d95f634f5d87b621"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "dc12b52344092df527c597bf7e9309a6ec1226ac5b73a9dedfbbc5e9a322e0af"
+      }
+    ],
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_the_stand_in_imports_no_network_module",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0b7d06ee7167e98adc2fb2aa651460ac7bb5588402d439975ad1427c2062196d",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "one search removed, the import list unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review D-1, spec-12: the search for eval, exec and __import__ went past the plan and nobody has seen one",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "0b7d06ee7167e98adc2fb2aa651460ac7bb5588402d439975ad1427c2062196d"
+      }
+    ],
+    "unfrozen_reason": "review D-1, spec-12: the search for eval, exec and __import__ went past the plan and nobody has seen one"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_published_page_is_found_by_part_of_its_title",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3c517693d90e7e3549820c70586ec0d299275bc6ad37c6211109e3af91d7e6f7",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "8ec1f39004f239793d2335563c2f40615286b63aa957397f56f2a5a8a8740ae9"
+      },
+      {
+        "reason": "review D-1, standards-24: the query now has capitals in the title's place; the weak time check is its own test, test_a_new_version_gets_a_new_time",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "3c517693d90e7e3549820c70586ec0d299275bc6ad37c6211109e3af91d7e6f7"
+      }
+    ],
+    "unfrozen_reason": "review D-1, standards-24: the query now has capitals in the title's place; the weak time check is its own test, test_a_new_version_gets_a_new_time"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_page_is_reached_by_its_id_its_link_or_its_link_ending",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8485a68d3859ffcceb74f99acf8e10530c3e1bf3b9ad954e432003e44e5425ac",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "69895cbde7fa7de8a94a267d6fc55eadacde0f4016c29aade8515c015b023d2c"
+      },
+      {
+        "reason": "review D-1, standards-19: a seeded page now holds the link a new page would get",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "8485a68d3859ffcceb74f99acf8e10530c3e1bf3b9ad954e432003e44e5425ac"
+      }
+    ],
+    "unfrozen_reason": "review D-1, standards-19: a seeded page now holds the link a new page would get"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_the_case_after_a_stand_in_case_gets_the_plain_command_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4ef935670acf7c24f45b3868965d9c242f82a3e1e10fe0a984043dd8e14a969d",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt under its earlier name",
+      "date": "2026-12-27"
+    }
   },
   {
     "file": "tests/scripts/test_skill_runner.py",
     "test_name": "seeded local files",
     "hash_of": "file",
-    "hash": "5b9944418c6358b5af13c13569b037a324df4cb43202b9f9388e68f5c52567f3",
-    "frozen_at_step": 14,
+    "hash": "618ce9b18fb4a07b83222410b378093bfd198371aa07b4de8c487caec585dabc",
+    "frozen_at_step": "fix-D-1",
     "frozen_at": "2026-12-27",
     "green_reason": {
-      "reason": "only the layout changed",
+      "reason": "one test in the file renamed",
       "date": "2026-12-27"
     },
     "unfreezes": [
@@ -624,36 +813,20 @@
         "date": "2026-12-27",
         "step": 14,
         "hash": "5b9944418c6358b5af13c13569b037a324df4cb43202b9f9388e68f5c52567f3"
-      }
-    ],
-    "unfrozen_reason": "one long line wrapped and one space added; no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_skill_runner.py",
-    "test_name": "test_a_case_without_the_artifacts_key_has_the_command_line_it_had",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "92362d7542035b6e81685700bd5c97cd4e0ce0265ab40bf5c812999ab928409f",
-    "frozen_at_step": 14,
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "only the layout changed",
-      "date": "2026-12-27"
-    },
-    "unfreezes": [
-      {
-        "reason": "lines wrapped to 120 characters; no assertion changed",
-        "date": "2026-12-27",
-        "step": 14,
-        "hash": "d384a733453f5127ac4165448a2121ef1d97272e304cf4685e23e48a63e406cd"
       },
       {
-        "reason": "one long line wrapped and one space added; no assertion changed",
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
         "date": "2026-12-27",
-        "step": 14,
-        "hash": "92362d7542035b6e81685700bd5c97cd4e0ce0265ab40bf5c812999ab928409f"
+        "step": "fix-D-1",
+        "hash": "5bca5b15c6e08d9095e033ae79626bf74b5061095560692be97bacb8e05206c5"
+      },
+      {
+        "reason": "name review D-1: another test in the file renamed; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "618ce9b18fb4a07b83222410b378093bfd198371aa07b4de8c487caec585dabc"
       }
     ],
-    "unfrozen_reason": "one long line wrapped and one space added; no assertion changed"
+    "unfrozen_reason": "name review D-1: another test in the file renamed; no assertion changed"
   }
 ]

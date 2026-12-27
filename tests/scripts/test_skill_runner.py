@@ -17,6 +17,8 @@ import tempfile
 import types
 from pathlib import Path
 
+from _fake_session import run_case_faked
+
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("rst", ROOT / "tests" / "skills" / "run_skill_test.py")
 rst = importlib.util.module_from_spec(spec)
@@ -267,29 +269,25 @@ test_outputs_hold_only_successful_calls_text()
 
 
 # ── a case that uses the stand-in publishing tool (#298) ─────────────────────
-def started(tmp: Path, case: dict, prompt=None, session=None) -> tuple:
-    """run_case with `claude` replaced, ``session(ctx)`` being what the session does: (argv, cwd, run, ctx)."""
-    sandbox = tmp / "sandbox-m"
-    (sandbox / "project").mkdir(parents=True, exist_ok=True)
-    ctx = {"sandbox": sandbox, "project": sandbox / "project", "repo_root": tmp / "repo"}
-    seen = {}
-
-    def fake_run(cmd, **kwargs):
-        seen.update(cmd=cmd, cwd=kwargs["cwd"])
-        if session:
-            session(ctx)
-        return types.SimpleNamespace(stderr="")
-
+def started(tmp: Path, case: dict, prompt=None, session=None, sandbox: str = "sandbox-m", ctx: dict | None = None,
+            tools: list[str] | None = None) -> tuple:
+    """One case on a sandbox under tmp, ``session(ctx)`` being what the session does: (argv, cwd, run, ctx). Pass an
+    earlier case's ctx and tools to run the next case of the same model."""
+    folder = tmp / sandbox
+    (folder / "project").mkdir(parents=True, exist_ok=True)
+    if ctx is None:
+        ctx = {"sandbox": folder, "project": folder / "project", "repo_root": tmp / "repo"}
     suite = types.SimpleNamespace(DISALLOWED_TOOLS=["Skill", "mcp__claude-artifacts"],
                                   prompt=prompt or (lambda case, ctx: ""))
-    real = rst.subprocess, rst.claude_exe
-    rst.subprocess = types.SimpleNamespace(run=fake_run, PIPE=subprocess.PIPE, TimeoutExpired=subprocess.TimeoutExpired)
-    rst.claude_exe = lambda: "claude"
-    try:
-        run = rst.run_case(case, "m", ctx, suite, tmp, ["Read"], 5)
-    finally:
-        rst.subprocess, rst.claude_exe = real
-    return seen["cmd"], seen["cwd"], run, ctx
+    cmd, cwd, run = run_case_faked(rst, case, ctx, suite, tmp, ["Read"] if tools is None else tools, session)
+    return cmd, cwd, run, ctx
+
+
+def logs(*calls: dict):
+    """A session that leaves these calls in the stand-in's log."""
+    import json
+    lines = "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in calls)
+    return lambda ctx: (ctx["artifacts_dir"] / "calls.jsonl").write_bytes(lines.encode("utf-8"))
 
 
 def test_a_stand_in_case_is_started_with_the_stand_in():
@@ -346,22 +344,55 @@ def test_a_stand_in_case_empties_the_state_before_the_prompt_is_built():
 
 
 def test_a_stand_in_cases_log_is_saved_for_the_checks():
-    import json
     name = "test_a_stand_in_cases_log_is_saved_for_the_checks"
     calls = [{"tool": "guide", "answer": "a\u2028b — c"}, {"tool": "get_artifact", "ok": False}]
-
-    def session(ctx):
-        lines = "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in calls)
-        (ctx["artifacts_dir"] / "calls.jsonl").write_bytes(lines.encode("utf-8"))
-
     with tempfile.TemporaryDirectory() as td:
-        run = started(Path(td), {"id": "k", "artifacts": True}, session=session)[2]
+        run = started(Path(td), {"id": "k", "artifacts": True}, session=logs(*calls))[2]
         saved = Path(td) / "k.artifact-calls.jsonl"
         check(f"{name}: beside the event stream",
               saved.is_file() and saved.read_bytes() == (Path(td) / "sandbox-m-artifacts" / "calls.jsonl").read_bytes()
               and (Path(td) / "k.events.jsonl").is_file(), saved)
         check(f"{name}: the calls", run.get("artifact_calls") == calls, run.get("artifact_calls"))
         check(f"{name}: the state", run.get("artifact_state") == {"pages": [], "fail": {}}, run.get("artifact_state"))
+
+
+def test_a_timed_out_stand_in_case_keeps_its_log():
+    name = "test_a_timed_out_stand_in_case_keeps_its_log"
+    calls = [{"tool": "guide", "ok": True}]
+
+    def session(ctx):
+        logs(*calls)(ctx)
+        raise subprocess.TimeoutExpired("claude", 5)
+
+    with tempfile.TemporaryDirectory() as td:
+        run = started(Path(td), {"id": "k", "artifacts": True}, session=session)[2]
+        check(f"{name}: it timed out", "timed out" in run["stderr_tail"], run["stderr_tail"])
+        check(f"{name}: the calls", run.get("artifact_calls") == calls, run.get("artifact_calls"))
+        check(f"{name}: beside the event stream", (Path(td) / "k.artifact-calls.jsonl").is_file())
+
+
+def test_each_sandbox_has_its_own_state_folder():
+    import json
+    name = "test_each_sandbox_has_its_own_state_folder"
+    with tempfile.TemporaryDirectory() as td:
+        folders = {}
+        for box in ("sandbox-m", "sandbox-m-old"):  # a red-then-green run's new and old copy
+            ctx = started(Path(td), {"id": "k", "artifacts": True}, session=logs({"tool": box}), sandbox=box)[3]
+            folders[box] = ctx["artifacts_dir"]
+        kept = {box: json.loads((folder / "calls.jsonl").read_text(encoding="utf-8"))["tool"]
+                for box, folder in folders.items()}
+        check(name, kept == {"sandbox-m": "sandbox-m", "sandbox-m-old": "sandbox-m-old"}, (folders, kept))
+
+
+def test_the_case_after_a_stand_in_case_gets_the_plain_command_line():
+    name = "test_the_case_after_a_stand_in_case_gets_the_plain_command_line"
+    with tempfile.TemporaryDirectory() as td:
+        tools = ["Read"]
+        before = started(Path(td), {"id": "k"}, tools=tools)[0]
+        ctx = started(Path(td), {"id": "k", "artifacts": True}, tools=tools)[3]
+        after, _cwd, run, ctx = started(Path(td), {"id": "k"}, ctx=ctx, tools=tools)
+        check(f"{name}: the command line", after == before, after)
+        check(f"{name}: no folder and no calls handed on", "artifacts_dir" not in ctx and "artifact_calls" not in run, ctx)
 
 
 def test_a_case_without_the_artifacts_key_has_the_command_line_it_had():
@@ -383,6 +414,9 @@ for test in (test_a_stand_in_case_is_started_with_the_stand_in,
              test_the_state_folder_is_outside_the_folders_the_session_is_given,
              test_a_stand_in_case_empties_the_state_before_the_prompt_is_built,
              test_a_stand_in_cases_log_is_saved_for_the_checks,
+             test_a_timed_out_stand_in_case_keeps_its_log,
+             test_each_sandbox_has_its_own_state_folder,
+             test_the_case_after_a_stand_in_case_gets_the_plain_command_line,
              test_a_case_without_the_artifacts_key_has_the_command_line_it_had):
     if not sys.argv[1:] or test.__name__ in sys.argv[1:]:
         test()

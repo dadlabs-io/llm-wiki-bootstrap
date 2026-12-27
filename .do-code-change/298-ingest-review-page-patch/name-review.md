@@ -74,3 +74,11 @@ One `doubt-reviewer`, briefed with `check-freeze.py names` output and the contra
 - `test_every_blocked_tool_is_denied_in_a_stand_in_case`: **over-claims** (a hand-picked list only). Assertion on the
   suite's whole deny list added, name kept, re-frozen.
 - The other six: OK. Its note that nothing consumes `check`/`expect` in the printed sources: each file's own end does.
+
+## Fix round D-1
+
+One `doubt-reviewer`, briefed with `check-freeze.py names` output for the round's 16 tests and the contract. (A first one was sent before the file was in place and read nothing.)
+
+- `test_a_stand_in_case_changes_nothing_for_the_next_case`: **over-claims** ("changes nothing"; the command line, the folder key and the calls are checked, not the disk). Renamed `test_the_case_after_a_stand_in_case_gets_the_plain_command_line`, body unchanged; the old name retired.
+- The other 15: OK. Its note on `test_every_blocked_tool_is_denied_in_a_stand_in_case`: the list it compares with is the suite's own, outside what it was shown.
+- "seeded local files": `NOT CHECKED` (not a function).

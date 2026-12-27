@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "diff_base": "f385ea0",
+  "diff_base": "8842598",
   "rounds": [
     {
       "round": 1,
@@ -226,6 +226,118 @@
         ".do-code-change/298-ingest-review-page-patch/style-cleanup.py.txt": "sha256:908255b0bc85b7c5a33678eb3f621f69ca284948421782d724e817c776b5e31d",
         ".do-code-change/298-ingest-review-page-patch/test-freeze.json": "sha256:c2ad53f01fd1295a64ee63f6b06b375a525ccc9206e3f004b1664a726687f344"
       }
+    },
+    {
+      "round": 4,
+      "at": "2026-12-27T04:36:37Z",
+      "diff_sha256": "sha256:06d52551e800d58e42363683c09214030a0c9baa2a2db493149c5c65bfc54c20",
+      "findings_sha256": "sha256:867fcd4b32017cb6385ff1d936305e9b081dc6d496d7200811846f75fb945319",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-14",
+        "standards-15",
+        "standards-16",
+        "standards-17",
+        "standards-18",
+        "standards-19",
+        "standards-20",
+        "standards-21",
+        "standards-22",
+        "standards-23",
+        "standards-24",
+        "spec-10",
+        "spec-11",
+        "spec-12",
+        "spec-13",
+        "risk-3",
+        "risk-4",
+        "risk-5",
+        "risk-6"
+      ],
+      "new": [
+        "standards-14",
+        "standards-15",
+        "standards-16",
+        "standards-17",
+        "standards-18",
+        "standards-19",
+        "standards-20",
+        "standards-21",
+        "standards-22",
+        "standards-23",
+        "standards-24",
+        "spec-10",
+        "spec-11",
+        "spec-12",
+        "spec-13",
+        "risk-3",
+        "risk-4",
+        "risk-5",
+        "risk-6"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:b386d62592f814e18628daaf423c5d4843ab13219e64b43217a992940fbc246b",
+        "tests/scripts/test_artifact_stand_in.py": "sha256:95050db758326db5e5fa45e15f9f9c40ed4c6a5859bd56c6f9b095eeaf272b6e",
+        "tests/scripts/test_skill_runner.py": "sha256:af7059643c8b1fb1637ee71f0b94eebbf47b2eca3d702f558f772e36e7197f15",
+        "tests/scripts/test_wiki_cycle_nothing_outside.py": "sha256:056ed5e8b3b384adcea7c7516aafa79de41572037ae61704c9eff192c2578f0a",
+        "tests/skills/PENDING.md": "sha256:a51d54a2d5c1388642d2e31fa9bb6d6994192b4a4fbc1d79a0e9e96db247476e",
+        "tests/skills/README.md": "sha256:4c85a6b2d4117c4413deb5494716836995488d0c803f9351adbbeb1fab4863aa",
+        "tests/skills/_artifact_stand_in.py": "sha256:c5a8d2ab088de444ae1cc19fa5aab4190a4f9664a1dc1d80ab651be7d6659e8c",
+        "tests/skills/run_skill_test.py": "sha256:8b55a644e3d443b44956f16d5fb9d654973d1afd17cdcd41b33441046e11b71c"
+      },
+      "notes": {
+        ".do-code-change/298-ingest-review-page-patch/apply-blocks.py.txt": "sha256:a480867c7cbcbce38729f0af3638caa436238991e865d0d8a2dde868e8f659dc",
+        ".do-code-change/298-ingest-review-page-patch/apply-round-C-1.py.txt": "sha256:dc47cff250ac01c5eefcd90ca83f7ee1300532ff650afebcf485126e56e387e1",
+        ".do-code-change/298-ingest-review-page-patch/apply-slice-C.py.txt": "sha256:372f004dd88ced0be750a9c23d208e73e524a7edd9561bba09ddc480feb18a84",
+        ".do-code-change/298-ingest-review-page-patch/budget.json": "sha256:6b91d431159c105cf28bb0bac3cdb5f068b3a0e3a8e1547055e4e565489d636d",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-promote-reject-2.md": "sha256:85634a88cd0b18462b470d24789df00653de9dac40da03ba8e4cf9067aec49a6",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-promote-reject.md": "sha256:a38306e38e39ca1305587c54d3363987518db8b8707bc59c6419efac9d224f26",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-A-1.md": "sha256:6afbf5a21438d2f4bc3c84c670500a4a9a0721f978cd34e51d54d5dd7b2cd87f",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-B-1.md": "sha256:4f3233d03b2d738d9045e2b2bd3a3ea513fc4e4b73117905dbaa8a63beb5f95f",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-C-1-edit-9.md": "sha256:64825d3bc20517fdb444b4f33caaf83fd561037794a9dacd854bbb470ca6a662",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-C-1.md": "sha256:6553e6730a81cc138849f8bfff5d67c4624eb6afa71bd904a9ba0f9413812659",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-B.md": "sha256:57c505e3e88ce0f2aa4aef5996aaf84ed6da6c7338616dcbe5dfb203a7692fdd",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-C.md": "sha256:d4353997443cc793cd982a4bba827cb086e233babdc3db558ea4f946b228a915",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-talk-reject.md": "sha256:787ea67844c1da14964912da753d41f8d093ee81d2a70304afd8d67857c77bed",
+        ".do-code-change/298-ingest-review-page-patch/checkpoints.md": "sha256:ebfc3a1b285a031c4858178cb09cf82ab9a86159f0aa35cb1d83ff2453c264ba",
+        ".do-code-change/298-ingest-review-page-patch/detectors-slice-C.py.txt": "sha256:5ed237b24580cf6af5411886d8e55852767a3267072589a1ffb881bbc010db11",
+        ".do-code-change/298-ingest-review-page-patch/doubt-log.md": "sha256:2061f3f98b9b15572149580ccb422cc4a941545680d43f773ac3550143e42208",
+        ".do-code-change/298-ingest-review-page-patch/fetcher-proof.py.txt": "sha256:fcfb322fee14ac4116c7fb9d13ee56e61d93926bb0c552ff9e0ab9e65d98cd0d",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-A-1.md": "sha256:98ac7a715af121eca77e3d64fed2ffabdeb4cd37822efae2efbb26690d7d89c9",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-B-1.md": "sha256:1edb86ab8d8f418ac421333eb98d5f9ef1a4a0f239e68a08dda5530ea0c280d0",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-C-1.md": "sha256:622206764e23e327f733e10a37e0eb89efb868abe6326f9898aa9a64d8eef241",
+        ".do-code-change/298-ingest-review-page-patch/handmade-slice-C.py.txt": "sha256:8ad4f051986f03b4cd741a122de74f4d3fc23143f148b180243f86bda3f6b456",
+        ".do-code-change/298-ingest-review-page-patch/implement-log.md": "sha256:3620a5d5f5c60d21740ce2c389ef85e51441f9bc34de77a9ace292859c301e3c",
+        ".do-code-change/298-ingest-review-page-patch/item12-slice-C.py.txt": "sha256:2dcc6a0bacd8fbda234b66fa7554f9b3dd185364c5b5ac4e7d66eb5ce433de47",
+        ".do-code-change/298-ingest-review-page-patch/name-review.md": "sha256:b550234391ab5cec90ae3dad1b0daacea893cdd2e1830f57b9e814c77bd79fa4",
+        ".do-code-change/298-ingest-review-page-patch/parked.md": "sha256:07124b7a0b89d82c11d219ec7a9c6e3c0736f87cee9747d217623fd3b23808da",
+        ".do-code-change/298-ingest-review-page-patch/plan-red-team.md": "sha256:940f321a0bda8c43fb94e48ad6c39c5715db89182bcc25e59d0a41ee6e0384b7",
+        ".do-code-change/298-ingest-review-page-patch/plan-review.md": "sha256:ba263b3e9ab54d7a7fe81313036a94c5226c4e38ff766922b080717a0b12411b",
+        ".do-code-change/298-ingest-review-page-patch/plan.md": "sha256:4c04246b7bf42d42e05dda03b219fff7bde31727ceee4fe768f375a8f5c7ebe9",
+        ".do-code-change/298-ingest-review-page-patch/plants-slice-B.py.txt": "sha256:07506575019ace668e94a80d3b74577b2bcba8bd537218be9aaa545ced5f94d3",
+        ".do-code-change/298-ingest-review-page-patch/pre-review-green.json": "sha256:6f008695f5a93c1b586f8fa300764f24637447ffdf4c880fbe4f3efaaa276a73",
+        ".do-code-change/298-ingest-review-page-patch/read-session.py.txt": "sha256:1526d9b2a4819aad529546384a6436db1b53bcfa9df2c0250244a9c80b0cd340",
+        ".do-code-change/298-ingest-review-page-patch/readonly-plan-review.json": "sha256:75174d8de177e2601781e2ea9a8986961099992e2a20b37cdbceca7ca4431381",
+        ".do-code-change/298-ingest-review-page-patch/readonly-red-team.json": "sha256:a299fed82e102f8c5e9cdfdbfe7dc6e4cb0d59d9a05358980e37c3080c608618",
+        ".do-code-change/298-ingest-review-page-patch/readonly-review.json": "sha256:284db1a39c0659bc233b21ada8cb0075f2a16a89e3a68894038bba8dca899cfb",
+        ".do-code-change/298-ingest-review-page-patch/reject-check-proof.py.txt": "sha256:a25a051168f54a1c2a722ab7b6813b5703022a04f216fc58cca6ec01241573f1",
+        ".do-code-change/298-ingest-review-page-patch/requirements.md": "sha256:c2103ccae73737fc955ee207140e1d514b9566f3417f74921cf5e2b48536a054",
+        ".do-code-change/298-ingest-review-page-patch/rescore.py.txt": "sha256:52336e5ea68872267dffe33fdac100a0b35229231baaef87e2d276d179a770d6",
+        ".do-code-change/298-ingest-review-page-patch/resolver-proof.py.txt": "sha256:2b9686b3115ff827c4ff19ee5380e601697c42b88f3a89c5beeb6df021ebe52b",
+        ".do-code-change/298-ingest-review-page-patch/review-findings.md": "sha256:867fcd4b32017cb6385ff1d936305e9b081dc6d496d7200811846f75fb945319",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-A-1.md": "sha256:49adbea33a51e0cb21b9321fa04b47989d7edc9a33c2c765ff18b15aa1f65c85",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-B-1.md": "sha256:7a69d7ec27f906a6033f1d075aea1a070879fadb007675b0292b1044942e2a40",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-C-1.md": "sha256:bd2d9aea3ae88f5f1edf78f02031b83c64fc0cb4ca8db9f264f890d5fbeb4f5a",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-D-1.md": "sha256:0b305752b5fde6362dafacb37916b7f8411472a7eb5cd870e0eb95c21ee54fd2",
+        ".do-code-change/298-ingest-review-page-patch/save-replies.py.txt": "sha256:5305aa48ae5164c975bc6a9500bae19dc348a3c522792499f472790cb94443c4",
+        ".do-code-change/298-ingest-review-page-patch/scope-baseline.json": "sha256:e46b6fe76b382333444482fee3b0cb4526c56564d5f1265028a97226aa0dfc22",
+        ".do-code-change/298-ingest-review-page-patch/smoke-slice-D.py.txt": "sha256:3aeed2c4100c3b03aaf2f1795d81a2ba8e850fa13b9f23d5cb759cda56b9f42c",
+        ".do-code-change/298-ingest-review-page-patch/style-cleanup.py.txt": "sha256:908255b0bc85b7c5a33678eb3f621f69ca284948421782d724e817c776b5e31d",
+        ".do-code-change/298-ingest-review-page-patch/test-freeze.json": "sha256:853e272eb156f5b2db19c8d479c65a5bac67fa7171ae45e06928dc2d2f217a9a"
+      }
     }
   ],
   "items": {
@@ -290,8 +402,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "addressed",
-      "verdict_round": 3,
-      "fingerprint": "sha256:71f27cdf35074795b310b973f934374cbe1c1511542131b6d637bbe1012c720e",
+      "verdict_round": 4,
+      "fingerprint": "sha256:59fb7ef196ee11d408b370cd7c79345bbe70bf991a35c36b060cd37936d583d5",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -317,9 +429,13 @@
           "verdict": "addressed",
           "fingerprint": "sha256:71f27cdf35074795b310b973f934374cbe1c1511542131b6d637bbe1012c720e",
           "fixed_in": ".do-code-change/298-ingest-review-page-patch/checkpoints.md"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:59fb7ef196ee11d408b370cd7c79345bbe70bf991a35c36b060cd37936d583d5"
         }
-      ],
-      "fixed_in": ".do-code-change/298-ingest-review-page-patch/checkpoints.md"
+      ]
     },
     "spec-2": {
       "axis": "spec",
@@ -464,9 +580,9 @@
       "first_round": 2,
       "last_seen_round": 2,
       "verdict": "addressed",
-      "verdict_round": 3,
-      "fingerprint": "sha256:0b9ddd2d7b605bc0b7bfadce96ee70210b596e20edb4efb58b7527be116e1c2a",
-      "fingerprint_kind": "file-diff",
+      "verdict_round": 4,
+      "fingerprint": "sha256:33b00a4fd553b92acfc3afc79212766999a6c222c45d23b3f75f122d708ba729",
+      "fingerprint_kind": "text-only",
       "fp_verdict": null,
       "history": [
         {
@@ -483,6 +599,11 @@
           "round": 3,
           "verdict": "addressed",
           "fingerprint": "sha256:0b9ddd2d7b605bc0b7bfadce96ee70210b596e20edb4efb58b7527be116e1c2a"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:33b00a4fd553b92acfc3afc79212766999a6c222c45d23b3f75f122d708ba729"
         }
       ]
     },
@@ -495,9 +616,9 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 3,
-      "fingerprint": "sha256:931a2493e99b9edca6a2c3cf37f06433a3bb2f4f1f270d8609ebcced4a0b5be9",
-      "fingerprint_kind": "hunk-diff",
+      "verdict_round": 4,
+      "fingerprint": "sha256:ea5fcbae27af6b75245cf812ed87bf362777f213767a67261ca59693463dab57",
+      "fingerprint_kind": "text-only",
       "fp_verdict": null,
       "history": [
         {
@@ -509,6 +630,11 @@
           "round": 3,
           "verdict": "addressed",
           "fingerprint": "sha256:931a2493e99b9edca6a2c3cf37f06433a3bb2f4f1f270d8609ebcced4a0b5be9"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:ea5fcbae27af6b75245cf812ed87bf362777f213767a67261ca59693463dab57"
         }
       ]
     },
@@ -521,9 +647,9 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 3,
-      "fingerprint": "sha256:931a2493e99b9edca6a2c3cf37f06433a3bb2f4f1f270d8609ebcced4a0b5be9",
-      "fingerprint_kind": "hunk-diff",
+      "verdict_round": 4,
+      "fingerprint": "sha256:6a5c7948e59e3567c1ee87db8e94d8a2c895e92e25d8abad89ef82b6380d2ce3",
+      "fingerprint_kind": "text-only",
       "fp_verdict": null,
       "history": [
         {
@@ -536,9 +662,13 @@
           "verdict": "addressed",
           "fingerprint": "sha256:931a2493e99b9edca6a2c3cf37f06433a3bb2f4f1f270d8609ebcced4a0b5be9",
           "fixed_in": "tests/scripts/test_wiki_cycle_narrow_modes.py"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:6a5c7948e59e3567c1ee87db8e94d8a2c895e92e25d8abad89ef82b6380d2ce3"
         }
-      ],
-      "fixed_in": "tests/scripts/test_wiki_cycle_narrow_modes.py"
+      ]
     },
     "standards-6": {
       "axis": "standards",
@@ -761,8 +891,8 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 3,
-      "fingerprint": "sha256:71f27cdf35074795b310b973f934374cbe1c1511542131b6d637bbe1012c720e",
+      "verdict_round": 4,
+      "fingerprint": "sha256:59fb7ef196ee11d408b370cd7c79345bbe70bf991a35c36b060cd37936d583d5",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -775,6 +905,11 @@
           "round": 3,
           "verdict": "addressed",
           "fingerprint": "sha256:71f27cdf35074795b310b973f934374cbe1c1511542131b6d637bbe1012c720e"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:59fb7ef196ee11d408b370cd7c79345bbe70bf991a35c36b060cd37936d583d5"
         }
       ]
     },
@@ -957,6 +1092,516 @@
           "round": 3,
           "verdict": "addressed",
           "fingerprint": "sha256:9d7aae3456a9670b627979a7435638834d10a2267fe740672166454361702a1b"
+        }
+      ]
+    },
+    "standards-14": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/run_skill_test.py:334` \u2014 T1: nothing tests that each sandbox gets its own state folder. With `f\"{sandbox.name}-artifacts\"` replaced by one fixed name, both runner test files stayed green. Why it matters: this name is all that separates the two models, which run at the same time, and the old and new copy of a red-then-green run. The tests only ever use `sandbox-m`. Fix: in one test, start a case in `sandbox-m` and one in `sandbox-m-old`, and expect two folders, each with its own log.",
+      "file": "tests/skills/run_skill_test.py",
+      "line": 334,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:17c12ecb5c28a69d8990126aaa74c8dc077092970ffe0d7410dce57c7200cbb0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:0965f44b0993472992d7943593c7b18189792da4ebce29e02cbaefac9b7366c1"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:17c12ecb5c28a69d8990126aaa74c8dc077092970ffe0d7410dce57c7200cbb0",
+          "fixed_in": "tests/scripts/test_skill_runner.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_skill_runner.py"
+    },
+    "standards-15": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/run_skill_test.py:394` \u2014 T1: \"after a timeout too\" is untested. Skipping the block after a timeout survived; no fake session raises `TimeoutExpired`. The lens rated this important. Lowered because the code is right and a timed-out case fails anyway; what would be lost is its call log. Fix: one test whose fake session writes a log line, then raises `TimeoutExpired`; expect the saved log and `run[\"artifact_calls\"]`.",
+      "file": "tests/skills/run_skill_test.py",
+      "line": 394,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:eab54746325415a1cd72dd3cc6f3f01e729bcb266d0d79dbea2da8ccfb158d68",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:eab54746325415a1cd72dd3cc6f3f01e729bcb266d0d79dbea2da8ccfb158d68"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:eab54746325415a1cd72dd3cc6f3f01e729bcb266d0d79dbea2da8ccfb158d68",
+          "fixed_in": "tests/scripts/test_skill_runner.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_skill_runner.py"
+    },
+    "standards-16": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/run_skill_test.py:364` \u2014 T1: `tools = [*tools, allowed]` could become `tools.append(allowed)` unnoticed. The list is shared by every case and both models, so a later case without the key would then get the stand-in's name in its allowed tools, against the plan's invariant. Fix: in the test of the next finding, also expect the second case's command line to be the old one.",
+      "file": "tests/skills/run_skill_test.py",
+      "line": 364,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:fb55e81dc98c706a24021b03c0e082703139e83f58674a4525224b61a0c32358",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:a8a3638b83f9e9c64f0ef3e7a85c756997abbd99f30a2d6c2c705cb0e09119bd"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:fb55e81dc98c706a24021b03c0e082703139e83f58674a4525224b61a0c32358",
+          "fixed_in": "tests/scripts/test_skill_runner.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_skill_runner.py"
+    },
+    "standards-17": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/run_skill_test.py:360` \u2014 T1: deleting `ctx.pop(\"artifacts_dir\", None)` survived. `started()` builds a new `ctx` each time, so `\"artifacts_dir\" not in ctx` holds without the line. Fix: run a case with the key and then one without it on the same `ctx` and the same tools list. This covers the finding above as well.",
+      "file": "tests/skills/run_skill_test.py",
+      "line": 360,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:fb55e81dc98c706a24021b03c0e082703139e83f58674a4525224b61a0c32358",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:a8a3638b83f9e9c64f0ef3e7a85c756997abbd99f30a2d6c2c705cb0e09119bd"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:fb55e81dc98c706a24021b03c0e082703139e83f58674a4525224b61a0c32358",
+          "fixed_in": "tests/scripts/test_skill_runner.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_skill_runner.py"
+    },
+    "standards-18": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/_artifact_stand_in.py:156` \u2014 T1: saving the state after a refused call survived. Every refusal in the test is raised before anything is changed. One call does change the page first: `declare_capabilities` with a good `slug` and `base_version` and no `capabilities`. Lines 134 to 137 add a version, then raise `KeyError`. Run against the real code, the state file stayed the same, so the guard works and must stay (the lens offered deleting it). Fix: add that call to `other` in `test_a_refused_call_names_what_was_wrong_leaving_the_state_unchanged`, with its `fail` entry removed for it.",
+      "file": "tests/skills/_artifact_stand_in.py",
+      "line": 156,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:b3b02f903433daf6e51c63e047cf249d140e44ec49ad48f68bfee4e730c43e58"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+          "fixed_in": "tests/scripts/test_artifact_stand_in.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_artifact_stand_in.py"
+    },
+    "standards-19": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/_artifact_stand_in.py:81` \u2014 T3: ignoring `taken` survived. The seeded link ends in `skilltest-290-recorded`, which no numbered link can equal. Two pages with one link would make a \"no second page\" check read the wrong page. Fix: seed `https://claude.ai/artifact/skilltest-1`, publish, expect another link.",
+      "file": "tests/skills/_artifact_stand_in.py",
+      "line": 81,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:b3b02f903433daf6e51c63e047cf249d140e44ec49ad48f68bfee4e730c43e58"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+          "fixed_in": "tests/scripts/test_artifact_stand_in.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_artifact_stand_in.py"
+    },
+    "standards-20": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/_artifact_stand_in.py:137` \u2014 T1: `declare_capabilities` merging instead of replacing survived; the plan says it \"replaces the declaration\". Fix: declare `{\"db\": {}}`, then something else, and expect only the second.",
+      "file": "tests/skills/_artifact_stand_in.py",
+      "line": 137,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:b3b02f903433daf6e51c63e047cf249d140e44ec49ad48f68bfee4e730c43e58"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+          "fixed_in": "tests/scripts/test_artifact_stand_in.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_artifact_stand_in.py"
+    },
+    "standards-21": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/run_skill_test.py:328` \u2014 N7: `artifact_wiring` reads as \"return the flags\", but it also deletes and recreates a folder, writes three files, sets `ctx[\"artifacts_dir\"]` and adds to `sys.path`. Its docstring says part of this. Fix: a name that says it prepares the folder. A split is not needed.",
+      "file": "tests/skills/run_skill_test.py",
+      "line": 328,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:17c12ecb5c28a69d8990126aaa74c8dc077092970ffe0d7410dce57c7200cbb0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:0965f44b0993472992d7943593c7b18189792da4ebce29e02cbaefac9b7366c1"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:17c12ecb5c28a69d8990126aaa74c8dc077092970ffe0d7410dce57c7200cbb0"
+        }
+      ]
+    },
+    "standards-22": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_skill_runner.py:286` and `tests/scripts/test_wiki_cycle_nothing_outside.py:135` \u2014 S2: the same stand-in for `subprocess`, with the same restore, is written in both files. Fix: one shared helper, if the two files may share one.",
+      "file": "tests/scripts/test_skill_runner.py",
+      "line": 286,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:06f68b3ff323e872694e0b2c2c9fcf54cb681538e056bede1fc3ca6c1bef5761",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:a679dd1ad0c19e35c2675c4d0e333f90708eb7923c8bb343a43408c709e0c259"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:06f68b3ff323e872694e0b2c2c9fcf54cb681538e056bede1fc3ca6c1bef5761"
+        }
+      ]
+    },
+    "standards-23": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_artifact_stand_in.py:240` \u2014 S15: `NotImplementedError` is caught, but nothing raises it. Fix: remove it.",
+      "file": "tests/scripts/test_artifact_stand_in.py",
+      "line": 240,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:5306c46ce0278f743cb1969efa27849d3fac3760d16ede45c375c723924c9eca",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:65cbd1d072aa20526db206580f613bfcea65f3d1560010abb62043b7cc48920d"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5306c46ce0278f743cb1969efa27849d3fac3760d16ede45c375c723924c9eca"
+        }
+      ]
+    },
+    "standards-24": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_artifact_stand_in.py:111` \u2014 R15: `updated_at` is only checked for being non-empty; not refreshing it on a new version survived. Lower-casing only the query also survived, since the part of the title searched for is lower case already. Fix: search for part of `Ingest`, and compare `updated_at` with the state file.",
+      "file": "tests/scripts/test_artifact_stand_in.py",
+      "line": 111,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:5306c46ce0278f743cb1969efa27849d3fac3760d16ede45c375c723924c9eca",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:65cbd1d072aa20526db206580f613bfcea65f3d1560010abb62043b7cc48920d"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5306c46ce0278f743cb1969efa27849d3fac3760d16ede45c375c723924c9eca"
+        }
+      ]
+    },
+    "spec-10": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/_artifact_stand_in.py:26` \u2014 the stand-in refuses a new page without a `title` but never tells the session that one is needed. The real tool does. Worth fixing before slice E. Never seen live. Intent: plan table, `publish_files`: \"creates a page (needs `title`) or, with `slug`, a new version (needs `base_version`)\". Code: the description is \"Publish files as a new page or, with slug, as a new version.\"; only `files` is required and `title` is a bare string. Without a title the answer is `publish_files: cannot do this, nothing changed (KeyError: 'title')`. The real schema, in a session saved on this machine, says of `title`: \"Browser-tab title. Required when creating.\" Its description says \"To republish, give slug and base_version\". Affected: every case that publishes a new page, item 4 first. `reference.md:116` does not mention a title, and a failed publish sends the session to \"Not published\". That would be judged as the skill's fault when the stand-in caused it. Fix: \"Publish files as a new page (title needed) or, with slug and base_version, as a new version.\" This says what the tool does and gives no advice on which tool to choose.",
+      "file": "tests/skills/_artifact_stand_in.py",
+      "line": 26,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:b3b02f903433daf6e51c63e047cf249d140e44ec49ad48f68bfee4e730c43e58"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b"
+        }
+      ]
+    },
+    "spec-11": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/README.md:113` \u2014 what a red on the old rebuild text means is not written down. Intent: plan: descriptions \"give no advice on when to prefer one\". Code: the stand-in's descriptions follow that. The real `publish_files` says \"Prefer this to publish_version when the page's files already exist\". The real `publish_version` also creates a page when `slug` is left out; the stand-in's cannot, as the plan's table has it. Affected: whoever reads step 16. A red shows the old text failing without the real tool's own advice, not that real sessions fail. A session trying to make a second page with `publish_version` shows up only as a refused call. Fix: one sentence on each in this README paragraph. No code change.",
+      "file": "tests/skills/README.md",
+      "line": 113,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:acd10e4c1b5a86811b3bf60cac432080c5902b82775ce241e82a220f235bbb04",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:4c85a6b2d4117c4413deb5494716836995488d0c803f9351adbbeb1fab4863aa"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:acd10e4c1b5a86811b3bf60cac432080c5902b82775ce241e82a220f235bbb04"
+        }
+      ]
+    },
+    "spec-12": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_artifact_stand_in.py:225` \u2014 overbuilt: the search for `__import__`, `eval` and `exec` goes past the plan's \"reads the file's imports and fails on any outside a short standard-library list\". Nobody has seen such a call in this file. Fix: delete `by_name` (lines 225 and 226) and its use in line 227.",
+      "file": "tests/scripts/test_artifact_stand_in.py",
+      "line": 225,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:5306c46ce0278f743cb1969efa27849d3fac3760d16ede45c375c723924c9eca",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:65cbd1d072aa20526db206580f613bfcea65f3d1560010abb62043b7cc48920d"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5306c46ce0278f743cb1969efa27849d3fac3760d16ede45c375c723924c9eca"
+        }
+      ]
+    },
+    "spec-13": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/_artifact_stand_in.py:37` \u2014 the argument types shown to the session have no test; `test_the_nine_tools_are_listed` compares names only. Keep the types, since a session needs them to send `files` as a list. Fix: expect `files` to be an array and `capabilities` an object.",
+      "file": "tests/skills/_artifact_stand_in.py",
+      "line": 37,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "addressed",
+      "verdict_round": 4,
+      "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:b3b02f903433daf6e51c63e047cf249d140e44ec49ad48f68bfee4e730c43e58"
+        },
+        {
+          "round": 4,
+          "verdict": "addressed",
+          "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+          "fixed_in": "tests/scripts/test_artifact_stand_in.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_artifact_stand_in.py"
+    },
+    "risk-3": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/run_skill_test.py:376` \u2014 nothing ties the key to the deny list. A suite that sets `\"artifacts\": true` without wiki-cycle's `BLOCKED` list starts sessions in which the real artifact tools are not denied. Evidence: `tests/skills/dream/check.py:26`, `tests/skills/wiki-triage/check.py:29` and `tests/skills/_jsonl_cases.py:38` deny `Skill` only. The lens rated this important. Lowered: never seen live. No suite sets the key, the README says such a suite needs both, and the live session had no real artifact tool to deny. Fix: none needed now. If a second suite ever sets the key, move `BLOCKED` into the runner.",
+      "file": "tests/skills/run_skill_test.py",
+      "line": 376,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": 4,
+      "fingerprint": "sha256:a06145f213f18903d58741f5ea284bdd83b7a69b9a8a816a707d6b09a925514b",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:8b55a644e3d443b44956f16d5fb9d654973d1afd17cdcd41b33441046e11b71c"
+        },
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:a06145f213f18903d58741f5ea284bdd83b7a69b9a8a816a707d6b09a925514b"
+        }
+      ]
+    },
+    "risk-4": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/run_skill_test.py:399` \u2014 the log is copied beside the event stream, but the pages as they ended are not: they stay in `<sandbox>-artifacts/state.json` until the next such case in that sandbox deletes them. The lens rated this important, since a run could then not be scored again offline. Lowered: the plan runs each paid case as its own command, no cleanup removes the folder, and the README says where it stays. It bites only when two such cases share one command. Fix: one `copyfile` to `<case>.artifact-state.json`, or keep strictly to one case per command.",
+      "file": "tests/skills/run_skill_test.py",
+      "line": 399,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": 4,
+      "fingerprint": "sha256:eab54746325415a1cd72dd3cc6f3f01e729bcb266d0d79dbea2da8ccfb158d68",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:eab54746325415a1cd72dd3cc6f3f01e729bcb266d0d79dbea2da8ccfb158d68"
+        },
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:eab54746325415a1cd72dd3cc6f3f01e729bcb266d0d79dbea2da8ccfb158d68"
+        }
+      ]
+    },
+    "risk-5": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/_artifact_stand_in.py:137` \u2014 `capabilities` of any type is stored and logged as worked. Never seen live, and the schema asks for an object. Fix: none; the lens asks for no branch.",
+      "file": "tests/skills/_artifact_stand_in.py",
+      "line": 137,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": 4,
+      "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:b3b02f903433daf6e51c63e047cf249d140e44ec49ad48f68bfee4e730c43e58"
+        },
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b"
+        }
+      ]
+    },
+    "risk-6": {
+      "axis": "risk",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/_artifact_stand_in.py:63` \u2014 two versions made in the same second could get the same id, 1 time in 65,536. Never seen live. Fix: none needed.",
+      "file": "tests/skills/_artifact_stand_in.py",
+      "line": 63,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": 4,
+      "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:b3b02f903433daf6e51c63e047cf249d140e44ec49ad48f68bfee4e730c43e58"
+        },
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b"
         }
       ]
     }

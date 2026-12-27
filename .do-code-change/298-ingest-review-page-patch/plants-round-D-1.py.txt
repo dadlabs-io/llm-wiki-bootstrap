@@ -1,0 +1,44 @@
+"""Fix round D-1: each fault planted alone in a copy of the repo must fail the test named beside it. No model run.
+
+    uv run python <this file> <the copy's root>
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(sys.argv[1])
+RUNNER, SERVER = ROOT / "tests/skills/run_skill_test.py", ROOT / "tests/skills/_artifact_stand_in.py"
+PLANTS = [
+    (RUNNER, 'f"{sandbox.name}-artifacts"', '"sandbox-m-artifacts"', "test_skill_runner", "test_each_sandbox_has_its_own_state_folder"),
+    (RUNNER, "    if wiring:  # after a timeout too", '    if wiring and "timed out" not in stderr:', "test_skill_runner", "test_a_timed_out_stand_in_case_keeps_its_log"),
+    (RUNNER, "tools = [*tools, allowed]", "tools.append(allowed)", "test_skill_runner", "test_the_case_after_a_stand_in_case_gets_the_plain_command_line"),
+    (RUNNER, '    ctx.pop("artifacts_dir", None)', "    pass", "test_skill_runner", "test_the_case_after_a_stand_in_case_gets_the_plain_command_line"),
+    (SERVER, "    if ok:\n        (folder", "    if True:\n        (folder", "test_artifact_stand_in", "test_a_call_refused_half_way_leaves_the_state_unchanged"),
+    (SERVER, 'if f"{LINK}{n}" not in taken', "if taken is not None", "test_artifact_stand_in", "test_a_page_is_reached_by_its_id_its_link_or_its_link_ending"),
+    (SERVER, 'page["capabilities"] = args["capabilities"]', 'page["capabilities"].update(args["capabilities"])', "test_artifact_stand_in", "test_a_declaration_replaces_the_one_before"),
+    (SERVER, '*page["history"]], updated_at=now(),', '*page["history"]],', "test_artifact_stand_in", "test_a_new_version_gets_a_new_time"),
+    (SERVER, 'if query in p["title"].casefold()', 'if query in p["title"]', "test_artifact_stand_in", "test_a_published_page_is_found_by_part_of_its_title"),
+    (SERVER, '"files": {"type": "array"', '"files": {"type": "string"', "test_artifact_stand_in", "test_the_nine_tools_are_listed"),
+]
+
+
+def run(script: str, test: str) -> bool:
+    done = subprocess.run([sys.executable, str(ROOT / "tests/scripts" / f"{script}.py"), test], capture_output=True,
+                          text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+    return done.returncode == 0
+
+
+bad = 0
+for path, old, new, script, test in PLANTS:
+    text = path.read_bytes().decode("utf-8")
+    plain = text.replace("\r\n", "\n")
+    assert plain.count(old) == 1, (path.name, plain.count(old), old)
+    clean = run(script, test)
+    path.write_bytes(plain.replace(old, new).encode("utf-8"))
+    try:
+        caught = not run(script, test)
+    finally:
+        path.write_bytes(text.encode("utf-8"))
+    bad += not (clean and caught)
+    print("OK  " if clean and caught else "BAD ", test, "| clean passes:", clean, "| fault caught:", caught, "|", new.strip()[:60])
+sys.exit(1 if bad else 0)
