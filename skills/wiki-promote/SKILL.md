@@ -107,10 +107,10 @@ If the user says "reject" or "delete" for an entry:
 
 ```bash
 mv <topic>/_inbox/proposed/<slug>.md <topic>/_inbox/rejected/<slug>.md
-rm <topic>/_inbox/proposed/<slug>.proposed_metadata.json
+mv <topic>/_inbox/proposed/<slug>.proposed_metadata.json <topic>/_inbox/rejected/
 ```
 
-Create `_inbox/rejected/` if it doesn't exist. Rejected entries are kept (not deleted) for audit trail.
+Create `_inbox/rejected/` if it doesn't exist. The entry and its sidecar are both kept (not deleted) for audit trail.
 
 ## If the metadata file is missing, broken, or names no folder
 

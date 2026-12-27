@@ -56,3 +56,37 @@ session to "Publishing the review page"), so it is unchanged.
 Search of `skills/wiki-cycle/` afterwards for `publish_version`, `` `publish` `` and "publish tool" (across line breaks,
 any case): no match. `scripts/`, `skills/`, `wiki-seed/`, `seed/`, `templates/`, `framework-docs/` and `agents/`
 searched for `publish_version` and "publish tool": no match.
+
+## Step 5 (slice A): rejecting keeps the details file
+
+Order: the writer's cases and checks were committed first (9484b83), then the skill was edited.
+
+`skills/wiki-promote/SKILL.md`, Step 5
+- old: `rm <topic>/_inbox/proposed/<slug>.proposed_metadata.json`; "Rejected entries are kept (not deleted) for audit trail."
+- new: `mv <topic>/_inbox/proposed/<slug>.proposed_metadata.json <topic>/_inbox/rejected/`; "The entry and its sidecar are both kept (not deleted) for audit trail."
+
+Free proof (`reject-check-proof.py.txt`, `check()` called on hand-built sandboxes). First run: the new kind failed a
+correct result, because the seed notebook's `older-retrieval-survey.md` already names the rejected slug. The writer
+corrected that one check (`case-writer-promote-reject-2.md`). Second run: for both kinds the correct result passes, and
+the result whose details file was deleted fails that check alone.
+
+Paid runs (`--keep`):
+
+| Case | Run | Sonnet | Opus | Cost |
+|---|---|---|---|---|
+| `reject-moves-to-rejected-promotes-nothing` | `20261226-185456-red-green-df35476` | red then green | red then green | $1.30 |
+| `promote-one-reject-another-in-one-message` | `20261226-185550-red-green-df35476` | red then green | red then green | $1.88 |
+| the talk's "no" on a fake-looking row (new copy; the red is `20261225-164122`) | `20261226-185721` | fail, one check | pass | $1.96 |
+
+In both red-then-green runs the old copy failed only on "rejected entry's details file (proposed_metadata.json) is kept".
+
+The Sonnet talk session kept both files and passed every check but "no permission denials". Its commit command got no
+verdict from Claude Code's auto-mode classifier (`auto_mode_reissue_asked`: "This is not a judgment that the action is
+unsafe ... issue the Bash call once more"); it sent the command again and it ran. Not a skill fault, and the only such
+event in the saved sessions, so the harness is not changed. Rerun on Sonnet alone, as the README asks before a flip counts.
+
+Rerun, Sonnet alone: `20261226-190018`, pass on every check, $1.12. Step 5 is green on both models for all three cases.
+
+Cost: the two promote cases $3.18 (estimate $3.00). The talk row $3.08 (estimate $1.80, limit $2.70): the last command
+started at $1.96, under the limit, and passed it. The row is finished and nothing more runs in it; Mark is told. Tests so
+far: $6.26.
