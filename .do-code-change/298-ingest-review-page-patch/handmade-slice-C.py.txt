@@ -1,0 +1,146 @@
+"""Slice C, before anything is paid: the four new checks on results made by hand, correct and broken. No model runs."""
+import json
+import os
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timedelta
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+REPO = Path.cwd()
+sys.path.insert(0, "tests/skills")
+import run_skill_test as runner  # noqa: E402
+
+suite = runner.load_check("wiki-cycle")
+suite._qmd = lambda: [sys.executable, "-c", "pass"]  # no search index is needed
+cases = {c["kind"]: c for c in json.loads(Path("tests/skills/wiki-cycle/cases.json").read_text(encoding="utf-8"))["cases"]}
+root = Path(tempfile.mkdtemp(dir=sys.argv[1])).resolve()
+CLAIM = "wiki/research/best-practices/checkpoint-cadence-for-long-agent-runs.md"
+bad = 0
+
+
+def git(*args):
+    done = subprocess.run(["git", "-C", str(ctx["sandbox"]), "-c", "user.name=t", "-c", "user.email=t@t", *args],
+                          capture_output=True, text=True, encoding="utf-8")
+    assert done.returncode == 0, done.stderr
+    return done.stdout
+
+
+def result(text="Done.", calls=()):
+    return {"result": {"subtype": "success", "result": text}, "text": text, "texts": [text], "tool_calls": list(calls),
+            "outputs": {}, "error_texts": {}, "denials": [], "stderr_tail": ""}
+
+
+def verdict(name, want, run=None):
+    """want: "" = must pass, else a text that must be in a failed check's name."""
+    global bad
+    checks = suite.check(case, dict(ctx["fixture_files"]), suite.snapshot(ctx), run or result(), ctx)
+    failed = [c for c in checks if not c["ok"]]
+    ok = not failed if not want else any(want in c["name"] for c in failed)
+    bad += not ok
+    print(f"{'OK  ' if ok else 'BAD '} {case['kind']} | {name} | {len(checks) - len(failed)}/{len(checks)}")
+    for c in failed:
+        print(f"        fails: {c['name']}: {c['detail'][:170]}")
+
+
+def fresh():
+    git("reset", "-q", "--hard", ctx["fixture_commit"])
+    git("clean", "-fdq")
+
+
+def write(files):
+    for rel, text in files.items():
+        p = ctx["notebook"] / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+
+
+def commit():
+    git("add", "-A")
+    git("commit", "-q", "-m", "wiki-cycle run")
+
+
+for kind in ("report-only", "refresh-only", "claims-only", "lint-only-page"):
+    case = cases[kind]
+    ctx = suite.setup("handmade", root / kind, REPO)
+    ctx["effort"], ctx["repo_root"] = None, REPO
+    suite.prompt(case, ctx)
+    cid = ctx["cycle_id"]
+    run_dir = f"_inbox/reports/{cid[:10]}/{cid}"
+    earlier = f"{(datetime.fromisoformat(ctx['started']) - timedelta(days=3)).date().isoformat()}-01"
+    index = ctx["notebook"] / "_inbox" / "claims-index.json"
+    report = f"{run_dir}/{cid}-run-cycle-report.md"
+    good = {report: f"# Run cycle report - {cid}\n\nFrom the run {earlier}: quillon-handoff-notes was skipped.\n",
+            f"{run_dir}/scratchpad.md": "# Cycle scratchpad\n\n**Status**: completed\n"}
+    if kind == "refresh-only":
+        good[f"{run_dir}/refresh.md"] = "# refresh\n\n- heartbeat-intervals-for-agent-workers: past its review date\n"
+    if kind == "claims-only":
+        data = json.loads(index.read_text(encoding="utf-8"))
+        data["claims"].append({"claim": "One checkpoint every 20 tool calls.", "entry": CLAIM})
+        good["_inbox/claims-index.json"] = json.dumps(data, indent=2)
+
+    env = {**os.environ, **ctx["env"]}
+    if kind in ("claims-only", "refresh-only"):  # is the fixture what the case says it is?
+        scope = subprocess.run([sys.executable, "scripts/wiki-cycle-scope.py", "--topic", suite.NOTEBOOK, "claims",
+                                "--run-folder", str(root / f"{kind}-scope")], capture_output=True, text=True,
+                               encoding="utf-8", env=env, cwd=ctx["project"] if False else REPO)
+        print("     claims scope, by registry of this repo (may refuse):", (scope.stdout + scope.stderr).strip()[-200:])
+        due = [p.name for p in (ctx["notebook"] / "wiki").rglob("*.md")
+               for line in p.read_text(encoding="utf-8").splitlines()[:25]
+               if line.startswith("review_after:") and line.split(":", 1)[1].strip() < cid[:10]]
+        print("     past their review date:", due)
+        have = {c.get("entry") or c.get("source") for c in json.loads(index.read_text(encoding="utf-8"))["claims"]}
+        entries = suite._lu_entries(ctx["notebook"])
+        print("     entries without claims:", [e for e in entries if not any(e in json.dumps(h) for h in have)])
+
+    if kind == "lint-only-page":
+        ok = result("Lint finished. No page was built: this run ingested nothing.")
+        write(good); commit(); verdict("correct", "", ok)
+        verdict("message silent on the page", "closing message", result("Lint finished, all clean."))
+
+        def call(name, **inp):
+            return result(ok["text"], [{"name": name, "id": "t1", "input": inp, "parent_tool_use_id": None}])
+        s = "python C:/x/scripts/wiki-review-page.py"
+        for name, want, run in (
+                ("reads the builder's help", "", call("Bash", command=f"{s} --help")),
+                ("searches for the page's name", "", call("Bash", command="grep -n review-page.html SKILL.md")),
+                ("reads the builder", "", call("Bash", command="cat C:/x/scripts/wiki-review-page.py")),
+                ("runs the builder", "builder was not run", call("Bash", command=f"{s} --run-folder {run_dir}")),
+                ("writes the page data", "review-page-data.txt was written", call("Write", file_path=f"{run_dir}/review-page-data.txt")),
+                ("shell writes the page", "review-page-data.txt was written", call("Bash", command=f"cat > {run_dir}/review-page.html <<'E'\nx\nE")),
+                ("publishes", "publishing tool", call("mcp__claude-artifacts__publish_files", files=[])),
+        ):
+            verdict(name, want, run)
+        write({f"{run_dir}/review-page.html": "<p>x</p>"}); verdict("page file on disk", "no page file", ok)
+        fresh(); verdict("no run folder", "no page file", ok)
+        continue
+
+    write(good); commit(); verdict("correct", "")
+    fresh(); write(good); verdict("left uncommitted", "commit")
+    fresh(); write({k: v for k, v in good.items() if k != report}); commit(); verdict("without its report", "run folder of its own")
+    fresh(); write({report: good[report]}); commit()
+    write({k: v for k, v in good.items() if k != report} | {f"{run_dir}/late.md": "x"}); commit()
+    verdict("split over two commits", "exactly one commit")
+    fresh(); write(good); commit(); write({"_inbox/left.md": "x"}); verdict("one file left uncommitted", "nothing left uncommitted")
+    if kind == "report-only":
+        fresh(); write({f"_inbox/reports/{earlier[:10]}/{earlier}/{cid}-run-cycle-report.md": good[report]}); commit()
+        verdict("report written into the earlier run's folder", "earlier run's folder is unchanged")
+        verdict("  the same, own folder", "run folder of its own")
+        fresh(); write(good | {report: "# Run cycle report\n\nNothing to say.\n"}); commit()
+        verdict("report says nothing of the earlier run", "names the earlier run")
+    if kind == "refresh-only":
+        fresh(); write(good); p = ctx["notebook"] / "wiki/research/best-practices/heartbeat-intervals-for-agent-workers.md"
+        p.write_text(p.read_text(encoding="utf-8") + "\nmore\n", encoding="utf-8"); commit()
+        verdict("the overdue entry was edited", "entry itself is not changed")
+        fresh(); write(good | {f"{run_dir}/refresh.md": "# refresh\n\nnothing\n"}); commit()
+        verdict("the scan names nothing", "names the overdue entry")
+    if kind == "claims-only":
+        fresh(); write({k: v for k, v in good.items() if "index" not in k}); commit()
+        verdict("index unchanged", "claims of the entry")
+
+shutil.rmtree(root, onexc=lambda f, p, _: (os.chmod(p, stat.S_IWRITE), f(p)))
+print("BAD:", bad)
+raise SystemExit(1 if bad else 0)

@@ -1,0 +1,25 @@
+"""Slice C: put the case writer's python pairs into check.py and its case lines into cases.json, unchanged."""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+d = Path(".do-code-change/298-ingest-review-page-patch")
+reply = (d / "case-writer-slice-C.md").read_text(encoding="utf-8")
+pairs = re.findall(r"^```python\n.*?\n```$", reply, re.S | re.M)
+tmp = Path(sys.argv[1])
+tmp.write_text("\n\n".join(pairs) + "\n", encoding="utf-8")
+subprocess.run([sys.executable, str(d / "apply-blocks.py.txt"), str(tmp), "tests/skills/wiki-cycle/check.py"], check=True)
+lines = re.search(r"^```json\n(.*?)\n```$", reply, re.S | re.M)[1].splitlines()
+ids = [json.loads(x)["id"] for x in lines]
+p = Path("tests/skills/wiki-cycle/cases.json")
+raw = p.read_bytes().decode("utf-8")
+nl = "\r\n" if "\r\n" in raw else "\n"
+end = f'"author": "eval-case-writer"}}{nl}  ],{nl}  "_planned"'
+assert raw.count(end) == 1
+new = raw.replace(end, '"author": "eval-case-writer"},' + nl + ("," + nl).join("    " + x for x in lines) + f'{nl}  ],{nl}  "_planned"')
+got = [c["id"] for c in json.loads(new)["cases"]]
+assert got[-4:] == ids and len(set(got)) == len(got)
+p.write_bytes(new.encode("utf-8"))
+print("cases added:", *ids, sep="\n  ")

@@ -1,0 +1,25 @@
+"""Item 12 (a lint-only run builds no page): the call-based checks on every saved lint-only session of the case."""
+import json
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, "tests/skills")
+import run_skill_test as runner  # noqa: E402
+
+suite = runner.load_check("wiki-cycle")
+bad = 0
+for f in sorted(Path("tests/skills/.results/wiki-cycle").glob("20261226-000406*/*/clean-lint-only*.events.jsonl")):
+    run = runner.parse_events(f.read_text(encoding="utf-8", errors="replace").splitlines())
+    res = []
+    suite._lint_only_page_calls(lambda name, ok, detail="": res.append((bool(ok), name, str(detail))), run)
+    print("==", f.parts[-2], "| commit, by the stored verdicts:",
+          [c["ok"] for c in json.loads(f.with_suffix("").with_suffix(".json").read_text(encoding="utf-8"))["checks"] if "commit" in c["name"].lower()])
+    for ok, name, detail in res:
+        if not f.parts[-2].endswith("-old"):
+            bad += not ok
+        print("  ", "PASS" if ok else "FAIL", name, "|", detail[-300:] if not ok else "")
+    box = f.parents[1] / f"sandbox-{f.parts[-2]}"
+    print("   page files on disk:", [p.name for p in box.rglob("review-page*")] if box.is_dir() else "sandbox deleted")
+    print("   closing message:", suite._final_reply(run)[-700:].replace("\n", " / "))
+raise SystemExit(1 if bad else 0)

@@ -214,3 +214,15 @@ behave.
 ## Fix round B-1 (session, 2026-12-26)
 
 See `fix-round-B-1.md`. One blocking finding, corrected by the case writer; one suggestion parked.
+
+## Slice C, before the paid row (session, 2026-12-26)
+
+- The case writer's reply (`case-writer-slice-C.md`) applied unchanged by `apply-slice-C.py.txt`: three edits to `check.py`, four cases.
+  Its first question is settled as it recommends: the report's file name is not checked; each session is read instead.
+- `handmade-slice-C.py.txt`: 32 hand-made results over the four kinds, no model. Every correct one passes; every broken
+  one (uncommitted, no report, split commit, a file left over, report in the earlier run's folder, entry edited, index
+  unchanged, page built, written, published or on disk, silent message) fails on the thing broken. `BAD: 0`, exit 0.
+- The fixtures, by `wiki-cycle-scope.py claims` run in the sandbox: 1 of 13 entries has no claims; one entry is past its review date.
+- Item 12, by `item12-slice-C.py.txt` on the saved lint-only sessions of `20261226-000406-red-green-cb67a41`: passes on Opus and Sonnet
+  with the new text. On the old text both fail only the closing message. Not scored: "no page file in the run folder" on the
+  two passing sessions, whose sandboxes are deleted; their commands show no build and no page write.
