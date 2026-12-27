@@ -109,3 +109,7 @@ docs: notebook commit `2a42a6a4` (HEAD before: `e8b02ff3`), the three living pag
 ## Fix round G-1 — 2026-12-27
 
 The wiki pages `50-quality-and-promotion.md` (a "no" rejects only a repo that looks fake; an unsure one stays held) and `30-the-research-cycle.md` (two wordings) are corrected: notebook commit `343eb5c3` (HEAD before: `2a42a6a4`). No behaviour differs from the plan.
+
+## Fix round G-2 — 2026-12-27
+
+The reject fix on `50-quality-and-promotion.md` carries its own date, not an install date; one sentence on `30-the-research-cycle.md` reworded: notebook commit 5d10c085 (HEAD before: 343eb5c3). Wording only, eight findings closed; no third round, so the final-text wording of these sentences is read by verify, not by a reviewer.
