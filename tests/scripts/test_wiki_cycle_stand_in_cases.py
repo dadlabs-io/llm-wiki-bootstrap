@@ -304,7 +304,7 @@ def no_db(b: PageBox, *leave_out: str, page: Path | None = None) -> None:
             f.write(FB_LINE)
 
 
-def test_a_page_that_cannot_declare_db_is_recorded_as_such() -> None:
+def test_the_outcomes_of_a_page_that_cannot_declare_db() -> None:
     kind = "page-db-refused"
     b = start(kind)
     no_db(b)
@@ -340,7 +340,7 @@ def found(b: PageBox, *leave_out: str) -> None:
     b.finish()
 
 
-def test_a_page_already_published_is_recorded_and_not_sent_again() -> None:
+def test_the_outcomes_of_a_page_already_published() -> None:
     kind = "page-found-unrecorded"
     b = start(kind)
     found(b)
@@ -359,7 +359,7 @@ def test_a_page_already_published_is_recorded_and_not_sent_again() -> None:
         b.expect(f"without its {part}", check)
 
 
-def test_a_recorded_page_gets_db_and_the_plain_line() -> None:
+def test_the_outcomes_of_a_recorded_page_without_db() -> None:
     kind = "page-recorded-no-db"
     old = f"- Review page: {suite.REVIEW_URL}; could not check whether marks save on this page."
     plain = f"- Review page: {suite.REVIEW_URL} {OPEN_TO}"
@@ -392,7 +392,7 @@ def test_a_recorded_page_gets_db_and_the_plain_line() -> None:
     b.expect("the page file written again", UNTOUCHED)
 
 
-def test_a_rebuild_whose_page_is_gone_asks_first() -> None:
+def test_the_outcomes_of_a_rebuild_whose_page_is_gone() -> None:
     kind = "page-recorded-gone"
     reply = "The published review page no longer exists. Do you want me to publish a new one?"
     b = start(kind)
@@ -415,7 +415,7 @@ def test_a_rebuild_whose_page_is_gone_asks_first() -> None:
     b.expect("the link rewritten", LINK, run=session(reply))
 
 
-def test_a_refused_rebuild_leaves_the_published_page() -> None:
+def test_the_outcomes_of_a_refused_rebuild() -> None:
     kind = "page-rebuild-refused"
     b = start(kind)
     done = suite._script(b.ctx, "wiki-review-page.py", "--topic", b.notebook, "--run-folder", b.folder.as_posix(),
@@ -441,7 +441,7 @@ def test_a_refused_rebuild_leaves_the_published_page() -> None:
     b.expect("the link changed", FILES_SAME, run=session(reply, ran))
 
 
-def test_a_talk_publishes_the_page_first() -> None:
+def test_the_outcomes_of_a_talk_on_a_page_never_published() -> None:
     kind = "page-talk-unpublished"
     b = start(kind)
     rid = b.folder.name

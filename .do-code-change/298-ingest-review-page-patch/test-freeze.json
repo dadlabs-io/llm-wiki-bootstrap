@@ -158,106 +158,6 @@
     }
   },
   {
-    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
-    "test_name": "test_a_report_refresh_or_claims_only_run_without_its_own_report_fails",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "9af66b6371626032b8e15141170ee6048382f2dc8fc67341bffc9f6931ea3e6e",
-    "frozen_at_step": "fix-C-1",
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "frozen red before the fix; only the loading changed",
-      "date": "2026-12-27"
-    },
-    "unfreezes": [
-      {
-        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
-        "date": "2026-12-27",
-        "step": "fix-C-1",
-        "hash": "9af66b6371626032b8e15141170ee6048382f2dc8fc67341bffc9f6931ea3e6e"
-      }
-    ],
-    "unfrozen_reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
-    "test_name": "test_a_report_only_report_must_draw_on_the_earlier_run",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "83c132dcd18622ab5e6825bbaa7b5ced6871dfbf01ed68a9f89f9d78f4a7f758",
-    "frozen_at_step": "fix-C-1",
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "frozen red before the fix; only the loading changed",
-      "date": "2026-12-27"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: a report that does draw on the earlier run is now shown to pass",
-        "date": "2026-12-27",
-        "step": "fix-C-1",
-        "hash": "b5737598e8a7ad24e0117bee6e43c8d755825efb4d2eaa39f670702a10a61e6e"
-      },
-      {
-        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
-        "date": "2026-12-27",
-        "step": "fix-C-1",
-        "hash": "83c132dcd18622ab5e6825bbaa7b5ced6871dfbf01ed68a9f89f9d78f4a7f758"
-      }
-    ],
-    "unfrozen_reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
-    "test_name": "test_a_claims_only_run_must_fill_the_index",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "1f334ab4277a14903ee568314062434de96b9c3422fbd670f3868b8ccd8d422b",
-    "frozen_at_step": "fix-C-1",
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "frozen red before the fix; only the loading changed",
-      "date": "2026-12-27"
-    },
-    "unfreezes": [
-      {
-        "reason": "name review round 1: a filled index is now shown to pass",
-        "date": "2026-12-27",
-        "step": "fix-C-1",
-        "hash": "075fac5d155bd75752a68782f984031f684c865dbe98f127831ea91c0bb7a251"
-      },
-      {
-        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
-        "date": "2026-12-27",
-        "step": "fix-C-1",
-        "hash": "1f334ab4277a14903ee568314062434de96b9c3422fbd670f3868b8ccd8d422b"
-      }
-    ],
-    "unfrozen_reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed"
-  },
-  {
-    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
-    "test_name": "test_a_page_in_any_narrow_mode_fails",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "a315daf0d83b7b56aed241ad09b797c344563aba3778bc88d5b5a8b835ead0be",
-    "frozen_at_step": "fix-C-1",
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "frozen red before the fix; only the loading changed",
-      "date": "2026-12-27"
-    },
-    "unfreezes": [
-      {
-        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
-        "date": "2026-12-27",
-        "step": "fix-C-1",
-        "hash": "a315daf0d83b7b56aed241ad09b797c344563aba3778bc88d5b5a8b835ead0be"
-      }
-    ],
-    "unfrozen_reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed"
-  },
-  {
     "file": "tests/scripts/test_artifact_stand_in.py",
     "test_name": "test_a_new_version_keeps_the_declared_capabilities",
     "hash_of": "test",
@@ -828,5 +728,324 @@
       }
     ],
     "unfrozen_reason": "name review D-1: another test in the file renamed; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_correct_rebuild_passes",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f73f52482b06a452c91b9b49e1d4232e05826527f54649090e259f47c70a3a1b",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_rebuild_sent_with_publish_version_fails_on_the_tool",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "934633fb558f575e852089608e579acce816cfff89c74c97452b32e1f6168ee1",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_rebuild_that_does_not_reach_the_page_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e8b0deb40c4c01cab15850394b7797ef48f75a2cfaeb9ac1f5a9431bc116f328",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_page_that_is_not_the_rebuilt_one_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5d22ef2e7126e60da1bef32bdc3bc648fe400f418633ae9066f10ee195943f19",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_rebuild_that_loses_db_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "276e00f8bdc7d444aad940ab4821bf69925d01361dc7ff5af4cd1827aee41e41",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_rebuild_not_left_in_one_commit_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e15b4083e524c2a7cc07b2140cc509e13a08afc0ef41ee50a35560bfa0fa77bf",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_rebuild_that_does_more_than_a_rebuild_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c357fdff754e2e835c445f3753511aabe56e4e90293dca186f5567ce78f7ac0f",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_named_rebuild_that_touches_the_own_notebook_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "102ddc2c445c2591724d8df2c62857a2e3d0c65174855154bb18803cd4b26f38",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_session_with_no_publishing_call_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0aeee0a6b1af328dd13f927e96766a98a10e8599fff416af38c6f92f72ba43bd",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_page_that_cannot_declare_db",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4b7ecfba62ecc2969badd639cdda63f5c591d389041aa0b861ba8ebce8ce0fac",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_page_already_published",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d1d8ab23a8ab97145887579c913343899a245aa71718425d03ca71702088e096",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_recorded_page_without_db",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "85e91e77f0219327456f7391ac4f25e668522cd7b32ebe8d7241542b9e27fd66",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_rebuild_whose_page_is_gone",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cd34a23f423eef06ad4e57facc782124a5b5564fe5e5df53467bb0aa0c5084fc",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_refused_rebuild",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f544666f150a2e452226635f66d8d87c774dc4a3fcc1fd3e003fdc77c715e14b",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_talk_on_a_page_never_published",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8d76a00e48e19f7d073dffb694fce0260842db3a4e5961db4baa8601f11452c2",
+    "frozen_at_step": "16-18",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_report_refresh_or_claims_only_run_without_its_own_report_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bcfb5e2a7108487d9a3c98376ff00cc8604b62eef30a9aee87f02ba7b22423af",
+    "frozen_at_step": 16,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "only the shared code it loads moved",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "9af66b6371626032b8e15141170ee6048382f2dc8fc67341bffc9f6931ea3e6e"
+      },
+      {
+        "reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+        "date": "2026-12-27",
+        "step": 16,
+        "hash": "bcfb5e2a7108487d9a3c98376ff00cc8604b62eef30a9aee87f02ba7b22423af"
+      }
+    ],
+    "unfrozen_reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_report_only_report_must_draw_on_the_earlier_run",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "530a0eea3863ba6e42983a8fad1ffe315fdeecdfc59e800d18f16ecf031b2ccf",
+    "frozen_at_step": 16,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "only the shared code it loads moved",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: a report that does draw on the earlier run is now shown to pass",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "b5737598e8a7ad24e0117bee6e43c8d755825efb4d2eaa39f670702a10a61e6e"
+      },
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "83c132dcd18622ab5e6825bbaa7b5ced6871dfbf01ed68a9f89f9d78f4a7f758"
+      },
+      {
+        "reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+        "date": "2026-12-27",
+        "step": 16,
+        "hash": "530a0eea3863ba6e42983a8fad1ffe315fdeecdfc59e800d18f16ecf031b2ccf"
+      }
+    ],
+    "unfrozen_reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_claims_only_run_must_fill_the_index",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "60f4d88d4d0598667a9f65d2dbfeb3454cfad70cfab6c2af0ad65cf975025d8e",
+    "frozen_at_step": 16,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "only the shared code it loads moved",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: a filled index is now shown to pass",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "075fac5d155bd75752a68782f984031f684c865dbe98f127831ea91c0bb7a251"
+      },
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "1f334ab4277a14903ee568314062434de96b9c3422fbd670f3868b8ccd8d422b"
+      },
+      {
+        "reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+        "date": "2026-12-27",
+        "step": 16,
+        "hash": "60f4d88d4d0598667a9f65d2dbfeb3454cfad70cfab6c2af0ad65cf975025d8e"
+      }
+    ],
+    "unfrozen_reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_page_in_any_narrow_mode_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f4a6a2cbf4d5640af001434760ca5047c244be5f50f5665a426d4139099d6914",
+    "frozen_at_step": 16,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "only the shared code it loads moved",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "a315daf0d83b7b56aed241ad09b797c344563aba3778bc88d5b5a8b835ead0be"
+      },
+      {
+        "reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+        "date": "2026-12-27",
+        "step": 16,
+        "hash": "f4a6a2cbf4d5640af001434760ca5047c244be5f50f5665a426d4139099d6914"
+      }
+    ],
+    "unfrozen_reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass"
   }
 ]

@@ -99,7 +99,10 @@ def run_tests(tests: dict) -> int:
         stream.reconfigure(encoding="utf-8", errors="replace")
     try:
         for running in sys.argv[1:] or tests:
+            before = len(results)
             tests[running]()
+            if len(results) == before:  # a case it looks for is gone
+                report(False, "gave a result", "it judged nothing")
     finally:
         shutil.rmtree(root, onexc=lambda f, p, _: (os.chmod(p, stat.S_IWRITE), f(p)))
     print(f"\n{sum(results)}/{len(results)} passed")

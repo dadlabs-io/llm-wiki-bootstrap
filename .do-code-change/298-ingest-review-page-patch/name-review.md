@@ -82,3 +82,7 @@ One `doubt-reviewer`, briefed with `check-freeze.py names` output for the round'
 - `test_a_stand_in_case_changes_nothing_for_the_next_case`: **over-claims** ("changes nothing"; the command line, the folder key and the calls are checked, not the disk). Renamed `test_the_case_after_a_stand_in_case_gets_the_plain_command_line`, body unchanged; the old name retired.
 - The other 15: OK. Its note on `test_every_blocked_tool_is_denied_in_a_stand_in_case`: the list it compares with is the suite's own, outside what it was shown.
 - "seeded local files": `NOT CHECKED` (not a function).
+
+## Steps 16-18: test_wiki_cycle_stand_in_cases.py — 2026-12-27
+
+One `doubt-reviewer` on the `names` output of the 15 tests. 13 OK, none over-claims. Two CANNOT JUDGE (`test_the_outcomes_of_a_recorded_page_without_db`, `test_the_outcomes_of_a_rebuild_whose_page_is_gone`): it could not see that a check named in `expect` is one that must fail; `expect_failing` in `_cycle_case_box.py` says so, and both names say only "outcomes". Its caveat, that a test whose case is gone passes with nothing judged, is taken: `run_tests` now fails a test that gives no result.
