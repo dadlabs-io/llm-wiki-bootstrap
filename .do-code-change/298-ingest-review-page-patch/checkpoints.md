@@ -62,3 +62,7 @@ Re-read against the build: `CHANGELOG.md`, `skills/wiki-cycle/wiki-seed/wiki-cyc
 ## Docs revisit, slice C — 2026-12-26
 
 Re-read against the build: `CHANGELOG.md`, `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `wiki-seed/user-guide.md`, `tests/skills/PENDING.md`, `tests/skills/README.md`. Differences: none in behaviour. No mode's text changed, so the lines on `--report-only`, `--refresh-only` and `--claims-only` stay as they are. `PENDING.md`'s #298 wiki-cycle row now names the three modes' runs, their cost and item 12's offline score. No notebook page was touched, so no hash and no prior HEAD.
+
+## Plan step 11 amended, fix round C-1 — 2026-12-26
+
+By the session, from review round C-1; nothing Mark confirmed changes. Item 12's broken result is now a page file in the run folder, or a call that builds or tries to publish; before, it was a call that builds or writes a page file. Reading writes out of shell commands needed a second detector beside the one the page-data case has (standards-4), so it was deleted and the run folder is looked at instead. Not caught any more: a page file written by hand and removed in the same session. The hand-made results are kept as a test (standards-5).

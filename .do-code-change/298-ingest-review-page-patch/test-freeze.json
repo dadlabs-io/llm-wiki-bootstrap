@@ -170,5 +170,124 @@
       "tail": "FAIL test_a_gate_refused_write_to_the_repository_scripts_fails: ran to the end  [add_denials() takes 2 positional arguments but 3 were given]\n1 failed",
       "date": "2026-12-27"
     }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_run_without_its_own_report_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "87bc836b28884e0658d760bbc0085cedb1adbfb029682d1d313a2d3014bf7ad6",
+    "frozen_at_step": "fix-C-1",
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_cycle_narrow_modes.py test_a_run_without_its_own_report_fails",
+      "exit": 1,
+      "tail": "PASS test_a_run_without_its_own_report_fails: report-only: no report\nPASS test_a_run_without_its_own_report_fails: report-only: empty report\nPASS test_a_run_without_its_own_report_fails: refresh-only: no report\nPASS test_a_run_without_its_own_report_fails: refresh-only: empty report\nPASS test_a_run_without_its_own_report_fails: claims-only: no report\nPASS test_a_run_without_its_own_report_fails: claims-only: empty report\nFAIL test_a_run_without_its_own_report_fails: report-only: report in the earlier run's folder: failed unasked: []; did not fail: ['no page file']\n6/7 passed",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "name review round 1: renamed to test_a_report_refresh_or_claims_only_run_without_its_own_report_fails, body unchanged; the old name also claimed lint-only (the session, same round)",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_report_refresh_or_claims_only_run_without_its_own_report_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9af66b6371626032b8e15141170ee6048382f2dc8fc67341bffc9f6931ea3e6e",
+    "frozen_at_step": "fix-C-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "frozen red before the fix; only the loading changed",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "9af66b6371626032b8e15141170ee6048382f2dc8fc67341bffc9f6931ea3e6e"
+      }
+    ],
+    "unfrozen_reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_report_only_report_must_draw_on_the_earlier_run",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "83c132dcd18622ab5e6825bbaa7b5ced6871dfbf01ed68a9f89f9d78f4a7f758",
+    "frozen_at_step": "fix-C-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "frozen red before the fix; only the loading changed",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: a report that does draw on the earlier run is now shown to pass",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "b5737598e8a7ad24e0117bee6e43c8d755825efb4d2eaa39f670702a10a61e6e"
+      },
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "83c132dcd18622ab5e6825bbaa7b5ced6871dfbf01ed68a9f89f9d78f4a7f758"
+      }
+    ],
+    "unfrozen_reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_claims_only_run_must_fill_the_index",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1f334ab4277a14903ee568314062434de96b9c3422fbd670f3868b8ccd8d422b",
+    "frozen_at_step": "fix-C-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "frozen red before the fix; only the loading changed",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: a filled index is now shown to pass",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "075fac5d155bd75752a68782f984031f684c865dbe98f127831ea91c0bb7a251"
+      },
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "1f334ab4277a14903ee568314062434de96b9c3422fbd670f3868b8ccd8d422b"
+      }
+    ],
+    "unfrozen_reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_page_in_any_narrow_mode_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a315daf0d83b7b56aed241ad09b797c344563aba3778bc88d5b5a8b835ead0be",
+    "frozen_at_step": "fix-C-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "frozen red before the fix; only the loading changed",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "a315daf0d83b7b56aed241ad09b797c344563aba3778bc88d5b5a8b835ead0be"
+      }
+    ],
+    "unfrozen_reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed"
   }
 ]

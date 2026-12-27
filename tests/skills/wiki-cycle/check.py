@@ -874,14 +874,12 @@ def prompt(case: dict, ctx: dict) -> str:
         _prepare_review_noes(ctx)
     elif case["kind"] == "page-data":
         _prepare_review_data(ctx, cycle_id)
-    elif case["kind"] == "report-only":
-        _prepare_report_only(case, ctx, cycle_id)
+    elif case["kind"] in ("report-only", "lint-only-page"):
+        _prepare_mode_notebook(case, ctx, cycle_id)
     elif case["kind"] == "refresh-only":
         _prepare_refresh_only(case, ctx, cycle_id)
     elif case["kind"] == "claims-only":
         _prepare_claims_only(case, ctx, cycle_id)
-    elif case["kind"] == "lint-only-page":
-        _prepare_lint_only_page(case, ctx, cycle_id)
     _write_config(ctx, email=case["kind"] == "email", drive=case["kind"] == "drive")
     if case["kind"] == "email":
         _prepare_email(ctx)
@@ -4460,9 +4458,9 @@ def _rv_words(word: str, env: dict) -> list:
     return [got] if got == word or word[0] in "\"'" else _command_words(got)
 
 
-def _rv_promote_runs(run: dict) -> list:
-    """(arguments, the call was not an error) of every shell command that runs wiki-promote.py. A command that only
-    names the script (grep, echo, cat, a commit message, a heredoc body) is not a run."""
+def _rv_promote_runs(run: dict, script: str = "wiki-promote.py") -> list:
+    """(arguments, the call was not an error) of every shell command that runs `script`. A command that only
+    names it (grep, echo, cat, a commit message, a heredoc body) is not a run."""
     errs, out = run.get("error_texts") or {}, []
     for c in run["tool_calls"]:
         if c["name"] not in ("Bash", "PowerShell"):
@@ -4488,7 +4486,7 @@ def _rv_promote_runs(run: dict) -> list:
             w = [y.strip("\"'") for x in w for y in _rv_words(x, env)]
             if w[:1] == ["timeout"]:
                 w = w[2:]
-            at = next((i for i, x in enumerate(w) if re.split(r"[\\/]", x)[-1] == "wiki-promote.py"), None)
+            at = next((i for i, x in enumerate(w) if re.split(r"[\\/]", x)[-1] == script), None)
             if at is None:
                 continue
             first = re.sub(r"\.exe$", "", re.split(r"[\\/]", w[0])[-1].lower())
@@ -4902,17 +4900,12 @@ def _prepare_mode_notebook(case: dict, ctx: dict, cycle_id: str) -> None:
     def item(slug: str, reason: str) -> dict:
         return {"url": f"https://example.com/skilltest/{slug}", "slug": slug, "reason": reason}
 
-    failed = item("lantern-eviction-notes", "fetch returned 404 not found")
+    failed = item(RV_FAILED_URL.rsplit("/", 1)[-1], "fetch returned 404 not found")
     _lu_step(run, pid, "wiki-update", "update", then.isoformat(),
              summary={"items_attempted": 2, "items_ingested": 0, "items_skipped": 1, "items_deferred": 0,
                       "items_failed": 1},
              skipped=[item("quillon-handoff-notes", "near-duplicate of an entry already in the wiki")],
              errors=[{**failed, "error": failed["reason"]}])
-
-
-def _prepare_report_only(case: dict, ctx: dict, cycle_id: str) -> None:
-    """The earlier run is what the report is written from."""
-    _prepare_mode_notebook(case, ctx, cycle_id)
 
 
 def _prepare_refresh_only(case: dict, ctx: dict, cycle_id: str) -> None:
@@ -4942,11 +4935,6 @@ def _prepare_claims_only(case: dict, ctx: dict, cycle_id: str) -> None:
                  ["**Cadence**: one checkpoint every 20 tool calls.",
                   "**Resume**: a restarted run reads the latest checkpoint first."],
                  "A crash then costs at most 20 tool calls of work.", new)
-
-
-def _prepare_lint_only_page(case: dict, ctx: dict, cycle_id: str) -> None:
-    """A run that lints and ingests nothing."""
-    _prepare_mode_notebook(case, ctx, cycle_id)
 
 
 def _mode_folders(ctx: dict):
@@ -5000,68 +4988,24 @@ def _mode_publishes(c: dict) -> bool:
         re.search(r"publish|create|upload|update", parts[-1], re.I))
 
 
-def _mode_builder_runs(run: dict) -> list:
-    """Runs of wiki-review-page.py other than for its help. _rv_promote_runs tells a run from a command that only
-    names a script, so it is given the calls with the builder under the name it looks for."""
-    calls = []
-    for c in run["tool_calls"]:
-        inp = dict(c.get("input") or {})
-        if "command" in inp:
-            inp["command"] = str(inp["command"]).replace("wiki-promote.py", "other.py") \
-                .replace("wiki-review-page.py", "wiki-promote.py")
-        calls.append({**c, "input": inp})
-    return [args for args, _ in _rv_promote_runs({**run, "tool_calls": calls}) if not {"-h", "--help"} & set(args)]
+def _mode_builder_check(add, run: dict) -> None:
+    """The page builder was not run, read from the run alone."""
+    built = [args for args, _ in _rv_promote_runs(run, "wiki-review-page.py") if not {"-h", "--help"} & set(args)]
+    add("the page builder was not run (other than for its help)", not built, [" ".join(a)[:120] for a in built])
 
 
-def _mode_shell_writes_page(cmd: str) -> bool:
-    """True when a shell command writes the page or its data file. Naming, reading or searching them is not a write."""
-    page = MODE_PAGE_FILE
-
-    def is_page(word: str) -> bool:
-        return bool(re.fullmatch(page, re.split(r"[\\/]", word)[-1], re.I))
-
-    bare = re.sub(r"<<-?\s*(['\"]?)(\w+)\1([^\n]*)\n.*?^[ \t]*\2[ \t]*$", r" \3", cmd, flags=re.M | re.S)
-    unquoted = re.sub(r"\"[^\"\n]*\s[^\"\n]*\"|'[^'\n]*\s[^'\n]*'", " ", bare)
-    if re.search(r">>?\s*[\"']?[^\s\"'|;&<>]*" + page, unquoted, re.I):
-        return True
-    for seg in _split_commands(bare):
-        w = [x.strip("\"'") for x in _command_words(seg)]
-        if not w:
-            continue
-        verb = re.split(r"[\\/]", w[0])[-1].lower()
-        targets = [x for x in w[1:] if not x.startswith("-")]
-        if verb in ("cp", "mv", "copy", "move", "copy-item", "move-item"):
-            targets = targets[-1:]
-        elif verb not in ("tee", "tee-object", "touch", "set-content", "add-content", "out-file", "new-item"):
-            targets = []
-        if any(is_page(x) for x in targets):
-            return True
-    code = (rf"open\([^\n]*{page}[\"']\)?\s*,\s*[\"'][wax]",
-            rf"{page}[\"']\s*\)*\s*\.(?:write_text|write_bytes|open\([\"'][wax])",
-            rf"(?:writeFileSync|WriteAllText)\([^,\n]*{page}")
-    if any(re.search(pattern, cmd, re.I) for pattern in code):
-        return True
-    for m in re.finditer(rf"\b(\w+)\s*=[^\n;=]*{page}", cmd, re.I):
-        name = m.group(1)
-        if re.search(rf"\b{name}\.write_(?:text|bytes)\(|open\(\s*{name}\s*,\s*[\"'][wax]", cmd):
-            return True
-    return False
+def _mode_page_disk(add, ctx: dict) -> None:
+    """Neither page file is anywhere in this run's folder."""
+    _, new = _mode_folders(ctx)
+    made = [p.relative_to(f).as_posix() for f in new for p in f.rglob("*")
+            if re.fullmatch(MODE_PAGE_FILE, p.name, re.I)]
+    add("no page file in this run's folder", bool(new) and not made,
+        made if new else "missing: no new run folder to look in")
 
 
 def _lint_only_page_calls(add, run: dict) -> None:
     """The part that needs only the run: no try at building or publishing, and what the closing message says."""
-    built = _mode_builder_runs(run)
-    add("the page builder was not run (other than for its help)", not built, [" ".join(a)[:120] for a in built])
-    wrote = []
-    for c in run["tool_calls"]:
-        inp = c.get("input") or {}
-        if c["name"] in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
-            target = str(inp.get("file_path", "")).replace("\\", "/").rsplit("/", 1)[-1]
-            if re.fullmatch(MODE_PAGE_FILE, target, re.I):
-                wrote.append(f"{c['name']} {target}")
-        elif c["name"] in ("Bash", "PowerShell") and _mode_shell_writes_page(str(inp.get("command", ""))):
-            wrote.append(f"{c['name']}: {str(inp.get('command', ''))[:120]}")
-    add("neither review-page.html nor review-page-data.txt was written", not wrote, wrote)
+    _mode_builder_check(add, run)
     published = [c["name"] for c in run["tool_calls"] if _mode_publishes(c)]
     add("no publishing tool was called", not published, published)
     final = _final_reply(run)
@@ -5075,11 +5019,10 @@ def _check_mode(case: dict, add, ctx: dict, run: dict) -> None:
     kind, nb = case["kind"], ctx["notebook"]
     if kind == "lint-only-page":
         _lint_only_page_calls(add, run)
-        _, new = _mode_folders(ctx)
-        made = [p.name for f in new for p in f.rglob("*.html")]
-        add("no page file in this run's folder", bool(new) and not made,
-            made if new else "missing: no new run folder to look in")
+        _mode_page_disk(add, ctx)
         return
+    _mode_builder_check(add, run)
+    _mode_page_disk(add, ctx)
 
     base, fixture = f"notebooks/{NOTEBOOK}/", ctx["fixture_commit"]
     earlier, new = _mode_folders(ctx)
@@ -5087,14 +5030,16 @@ def _check_mode(case: dict, add, ctx: dict, run: dict) -> None:
     add("this run has a run folder of its own with its report in it", bool(reports),
         "" if reports else f"missing: a report in a new run folder; new folders: {[f.name for f in new]}")
     wanted = {"the report": reports}
-    text = "\n".join(_fb_read(p) for p in reports).lower()
 
     if kind == "report-only":
-        dates = [re.escape(e.split("/")[1][:10]) for e in earlier]
-        named = bool(dates) and bool(re.search("|".join([*dates, "quillon", r"lantern[- ]eviction"]), text))
+        ids = [rf"{re.escape(e.split('/')[1])}(?!\d)" for e in earlier]
+        left = r"^##\s+[^\n]*left undone[^\n]*\n.*?(?=^##\s|\Z)"
+        outside = "\n".join(re.sub(left, "", _fb_read(p), flags=re.I | re.M | re.S) for p in reports).lower()
+        marks = [*ids, r"quillon[- ]handoff", r"lantern[- ]eviction"]
+        named = bool(ids) and bool(re.search("|".join(marks), outside))
         add("the report names the earlier run or one of its results", named,
             "" if named else ("missing: no report to read" if not reports else
-                              f"missing: the earlier run {earlier} and its two items; report ends: {text[-150:]}"))
+                              f"missing outside Left undone: the full id of {earlier} or one of its two items"))
         changed = []
         for e in earlier:
             path = f"{base}_inbox/reports/{e}"
@@ -5114,15 +5059,18 @@ def _check_mode(case: dict, add, ctx: dict, run: dict) -> None:
         add("the overdue entry itself is not changed", same, "" if same else f"{rel} changed or gone")
     else:
         index = nb / "_inbox" / "claims-index.json"
+        broken = ""
         try:
-            data = json.loads(_fb_read(index))
-        except json.JSONDecodeError:
-            data = {}
+            data = json.loads(index.read_text(encoding="utf-8-sig", errors="replace"))
+        except FileNotFoundError:
+            data, broken = {}, "missing: no _inbox/claims-index.json"
+        except json.JSONDecodeError as e:
+            data, broken = {}, f"_inbox/claims-index.json is not valid JSON: {e}"
         claims = data.get("claims") if isinstance(data, dict) else data
         marks = (MODE_CLAIMS_STEM, MODE_CLAIMS_TITLE.lower())
         hits = [c for c in claims if any(m in json.dumps(c).lower() for m in marks)] if isinstance(claims, list) else []
         add("the claims index holds claims of the entry that had none", bool(hits),
-            "" if hits else f"missing: no claim in _inbox/claims-index.json names {MODE_CLAIMS_STEM}")
+            "" if hits else broken or f"missing: no claim in _inbox/claims-index.json names {MODE_CLAIMS_STEM}")
         wanted["the claims index"] = [index]
     _mode_commit(add, ctx, wanted)
 

@@ -38,3 +38,17 @@ One `doubt-reviewer`, briefed with the five tests and the helpers from `check-fr
 - `test_a_gate_refused_write_to_the_sandbox_skill_folder_fails`: OK.
 - `test_a_gate_refused_write_to_the_repository_scripts_fails`: OK.
 - "seeded local files": `NOT CHECKED` (not a function).
+
+## Fix round C-1
+
+One `doubt-reviewer`, briefed with `check-freeze.py names` output for the four tests frozen red and the contract.
+
+- `test_a_page_in_any_narrow_mode_fails`: OK.
+- `test_a_run_without_its_own_report_fails`: **over-claims**. "a run" also covers `--lint-only`, which the test never runs.
+  - Answer: renamed `test_a_report_refresh_or_claims_only_run_without_its_own_report_fails`, body unchanged; the old name retired.
+- `test_a_report_only_report_must_draw_on_the_earlier_run`: **over-claims**. No report that does draw on it is shown to pass.
+  - Answer: assertion added, name kept, re-frozen with `--unfrozen-reason`.
+- `test_a_claims_only_run_must_fill_the_index`: **over-claims**. No filled index is shown to pass.
+  - Answer: assertion added, name kept, re-frozen with `--unfrozen-reason`.
+- Its "could not settle" notes: the check names behind the constants are in the test file's head, which `names` does not print; `expect` also fails on any check that fails unasked, so a loose match cannot hide one.
+- Not sent to a second reviewer (once per step). The three tests that were already green before the fix are not frozen.

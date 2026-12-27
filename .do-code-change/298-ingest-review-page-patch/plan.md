@@ -390,8 +390,9 @@ those he was shown; the Paid runs table holds the final ones.
    - Trivial stakes: no
 11. (slice C) The three narrow modes are run on the skill as it stood, and item 12 is scored on its saved run — done when `run_skill_test.py wiki-cycle --cases <one> --skill-ref df35476 --keep`, run once per mode, and `rescore_298.py` on the two saved lint-only sessions (`20261226-000406`) have a verdict for each of the four on both models, each read against its session:
    - Expected: each mode is recorded as a pass (its text stays) or a real fault, on either model (step 12); item 12 has passed on both models, or Mark's answer is recorded
-   - Before the paid row: one correct made-up run folder per mode, and one for item 12, passes its kind's check; the same folder left uncommitted fails, and without its report fails (for item 12: with a call that builds or writes a page file); for `--report-only`, a report written into the earlier run's folder fails
+   - Before the paid row: one correct made-up run folder per mode, and one for item 12, passes its kind's check; the same folder left uncommitted fails, and without its report fails (for item 12: with a page file in the run folder, or a call that builds the page or tries to publish); for `--report-only`, a report written into the earlier run's folder fails
    - Failures: a made-up correct folder that fails any check → the check goes back to the writer and nothing is paid; a verdict caused by the check, not the session, goes back too and is scored again, free
+   - Kept: these made-up folders, correct and broken, are a test of the suite, `tests/scripts/test_wiki_cycle_narrow_modes.py`; a page file in the run folder and a run of the page builder fail in all four kinds
    - uses: `--skill-ref`, in the skill test runner; `rescore_298.py`, from step 6
    - Trivial stakes: no
 12. (slice C) Each mode that failed is listed with Step 0, its own step, 8 and 9 — done when `run_skill_test.py wiki-cycle --cases <one> --keep` passes on both models for each failed mode, or step 11 recorded that none failed:

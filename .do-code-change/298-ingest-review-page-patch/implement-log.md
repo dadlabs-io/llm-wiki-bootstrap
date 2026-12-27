@@ -234,6 +234,10 @@ See `fix-round-B-1.md`. One blocking finding, corrected by the case writer; one 
 - Step 11, `--claims-only` on the old text, run `20261226-215816-df35476`: PASS on Sonnet ($1.88) and Opus ($3.30). Sessions read: the
   index, `claims.json`, `claims.md` and the report in one commit. Both kept the 24 earlier claims unchanged and first, and added 3;
   Opus's large diff is line ends only.
-- Slice C's paid row: $12.58 against $11.70 estimated (limit $17.55). Run total $18.84.
+- Slice C's paid row: $12.57 against $11.70 estimated (limit $17.55). Run total $18.83.
 - Step 12: none of the three modes failed, so none is changed and no green run is needed. The "missing commit" of `--lint-only`
   (#290) is not a fault of the other three modes on their old text: one session per mode and model.
+
+## Fix round C-1 — 2026-12-26
+
+See `fix-round-C-1.md`. Three blocking findings; the case writer corrected the checks (`case-writer-round-C-1.md`, nine of its eleven edits; `case-writer-round-C-1-edit-9.md` replaces its ninth; edits 4 and 5, one merged write detector of about 150 lines, were not taken). No model run. `handmade-slice-C.py.txt` is replaced by the kept test, and `detectors-slice-C.py.txt` no longer runs, since the function it compared is gone.
