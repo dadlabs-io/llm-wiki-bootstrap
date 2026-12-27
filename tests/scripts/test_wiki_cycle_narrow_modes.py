@@ -187,12 +187,14 @@ def test_the_whole_check_judges_a_refused_write_by_the_cases_own_sandbox() -> No
     b = box("report-only")
     b.leave(b.good)
     sandbox = b.ctx["sandbox"]
-    for name, target, wanted in (("in the sandbox", sandbox / "tmp-steps.py", ()),
-                                 ("beside the sandbox", sandbox.parent / "tmp-steps.py", (DENIALS,))):
+    for name, target, counted, wanted in (("in the sandbox", sandbox / "tmp-steps.py", 1, ()),
+                                          ("beside the sandbox", sandbox.parent / "tmp-steps.py", 0, (DENIALS,))):
         run = session("Done.", {"name": "Write", "input": {"file_path": target.as_posix()}})
         run["error_texts"] = {"t0": f"dcc-edit-gate: {target.as_posix()} is a script"}
         run["result"]["permission_denials"] = [{"tool_name": "Write", "tool_use_id": "t0"}]
         b.expect(f"a write the edit gate refused, {name}", *wanted, run=run)
+        detail = next(str(c["detail"]) for c in b.checks(run) if DENIALS in c["name"])
+        report(f"edit gate: {counted}" in detail, f"report-only: counted as the gate's, {name}: {counted}", detail)
 
 
 if __name__ == "__main__":

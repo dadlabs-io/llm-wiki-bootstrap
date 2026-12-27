@@ -1447,12 +1447,21 @@
     "test_name": "test_the_whole_check_judges_a_refused_write_by_the_cases_own_sandbox",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "c0e8a8147943f5bf393ebcc6f4b300d04dfc309d6f5ca9149d6b8ca5a5e2c75c",
+    "hash": "6ef9b05ea8eddde33fd669cfe3821309ed943e677f9b16d26e21394704464261",
     "frozen_at_step": "verify-1",
     "frozen_at": "2026-12-27",
     "green_reason": {
-      "reason": "covers code that already worked (check() handing add_denials the case's sandbox); in an export of HEAD it fails with each of three wrong folders planted there: another folder, the sandbox's parent, the project folder",
+      "reason": "covers code that already worked (check() handing add_denials the case's sandbox); in an export of HEAD it fails with each of three wrong folders planted there, and with the count dropped",
       "date": "2026-12-27"
-    }
+    },
+    "unfreezes": [
+      {
+        "reason": "review V-1 (standards-69): one assertion added, the count of the gate's refusals; none loosened",
+        "date": "2026-12-27",
+        "step": "verify-1",
+        "hash": "6ef9b05ea8eddde33fd669cfe3821309ed943e677f9b16d26e21394704464261"
+      }
+    ],
+    "unfrozen_reason": "review V-1 (standards-69): one assertion added, the count of the gate's refusals; none loosened"
   }
 ]

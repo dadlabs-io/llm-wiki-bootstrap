@@ -117,3 +117,7 @@ The reject fix on `50-quality-and-promotion.md` carries its own date, not an ins
 ## Docs reader, before verify — 2026-12-27
 
 `95-testing-the-skills.md` gave an old check count for `test_skill_runner.py` (57, now 78): corrected, notebook commit `6a8ccaa5` (HEAD before: `5d10c085`). `docs-check.py` exits 1 on six lines holding the ordinary word "hits", because a nested helper of that name left `tests/skills/wiki-cycle/check.py`; none of the six means the helper. Not argued past: a named FAIL, put to Mark after verify.
+
+## Docs check on the word "hits": accepted by Mark — 2026-12-27
+
+Asked on Discord whether the failed "removed names" check on the word "hits" is accepted as a false alarm, for this change only, after an explanation of what the helper did and what its removal causes. Mark, 18:59Z: "Yeah the change you are saying is good. Is that implemented or are you doing or do we create a card for it?" Told that this is taken as the OK and will be recorded so unless he meant something else; Mark, 19:00Z: "Perfect. Send them the suggestion." So `docs-check.py`'s exit 1 on the six lines `docs-flagged.md`'s run lists stays a named FAIL, approved. The fix of the script went to agent-builder as a skill suggestion the same day.
