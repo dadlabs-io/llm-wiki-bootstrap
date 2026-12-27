@@ -74,7 +74,7 @@ You have **two checkpoints**: after discovery and email, the session marks every
 | `--ingest-only` | Triage and ingest what is already queued; no gathering. |
 | `--discover-only` | Gather and write the checklist, then stop. |
 | `--prompt-for-urls` | You paste URLs; they are ingested. |
-| `--lint-only [--semantic]` | The mechanical lint (plus the semantic pass). |
+| `--lint-only [--semantic]` | The mechanical lint (plus the semantic pass), then its report and its commit. |
 | `--claims-only` · `--refresh-only` · `--report-only` | One step on its own. |
 
 Modifiers: `<notebook>` (another registered notebook), `--direct` (file into `wiki/` as the workers go, overriding `confirm_before_promote` for that run), `--no-confirm-discovery` (no discovery pause, for unattended runs; email still waits for you), `--resume <cycle_id>`, `--since <hours>`, `--all-topics`, `--lint-all`. The [`wiki-cycle`](./skills/wiki-cycle.md) page has each step and when it skips itself.

@@ -1,0 +1,36 @@
+"""plants-slice-F.py.txt <pass|fail>: run every talk test with every check forced one way; each test must then fail.
+
+The tests named in FIXTURE_ONLY read the starting state and no check, so they cannot notice.
+Run from the repo root: uv run python <this file> pass
+"""
+import contextlib
+import io
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd() / "tests" / "scripts"))
+sys.dont_write_bytecode = True
+import _cycle_case_box as box
+import test_wiki_cycle_talk_cases as t
+
+FIXTURE_ONLY = ("test_the_tie_has_two_runs_of_one_time_outside_the_own_notebook",
+                "test_the_own_page_runs_folder_is_newer_than_the_interrupted_run",
+                "test_the_held_entry_has_an_open_fix_verdict",
+                "test_a_reset_removes_the_registered_notebooks")
+real, forced = t.suite.check, sys.argv[1] == "pass"
+t.suite.check = lambda *a: [{**c, "ok": forced} for c in real(*a)]
+missed = []
+with tempfile.TemporaryDirectory(prefix="cycle-plants-", ignore_cleanup_errors=True) as own:
+    box.root = Path(own).resolve()
+    for name, test in [(n, f) for n, f in vars(t).items() if n.startswith("test_") and callable(f)]:
+        if name in FIXTURE_ONLY:
+            continue
+        box.results.clear()
+        with contextlib.redirect_stdout(io.StringIO()):
+            test()
+        if all(box.results):
+            missed.append(name)
+        print(f"{name}: {box.results.count(False)} of {len(box.results)} results judged wrong")
+print("tests that did not notice:", missed)
+sys.exit(1 if missed else 0)

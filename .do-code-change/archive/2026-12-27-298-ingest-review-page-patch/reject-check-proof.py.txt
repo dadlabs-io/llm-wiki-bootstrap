@@ -1,0 +1,65 @@
+"""Free proof of wiki-promote's reject checks (plan step 5): check() called on hand-built sandboxes, no model run.
+
+uv run python reject-check-proof.py.txt <repo> <empty scratch folder>
+"""
+import importlib.util
+import json
+import shutil
+import sys
+from pathlib import Path
+
+repo, scratch = Path(sys.argv[1]), Path(sys.argv[2])
+suite = repo / "tests/skills/wiki-promote"
+spec = importlib.util.spec_from_file_location("promote_check", suite / "check.py")
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+CASES = {c["id"]: c for c in json.loads((suite / "cases.json").read_text(encoding="utf-8"))["cases"]}
+KEPT = "rejected entry's details file (proposed_metadata.json) is kept, in _inbox/rejected/"
+
+
+def promote_by_hand(nb: Path, slug: str) -> None:
+    staged, target = nb / "_inbox/proposed", mod.ENTRIES[slug][4]
+    side = json.loads((staged / f"{slug}.proposed_metadata.json").read_text(encoding="utf-8"))
+    lines = (staged / f"{slug}.md").read_text(encoding="utf-8").split("\n")
+    dest = nb / "wiki" / target / f"{slug}.md"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("\n".join(l for l in lines if not mod._status(l)), encoding="utf-8")
+    for link in side["suggested_backlinks"]:
+        page = nb / "wiki" / link["file"]
+        text = page.read_text(encoding="utf-8").split("\n")
+        at = next(i for i, l in enumerate(text) if l.lower().startswith("## related"))
+        text.insert(at + 1, f"- [{link['link_text']}]({slug}.md)")
+        page.write_text("\n".join(text), encoding="utf-8")
+    (staged / f"{slug}.md").unlink()
+    (staged / f"{slug}.proposed_metadata.json").unlink()
+
+
+def failures(case_id: str, reject: str, promote: str | None, keep: bool) -> list[str]:
+    case = CASES[case_id]
+    nb = scratch / f"{case['kind']}-{'kept' if keep else 'deleted'}" / "nb"
+    shutil.copytree(suite / "fixtures/seed-notebook", nb)
+    shutil.copytree(suite / "fixtures/staged" / case["staged"], nb / "_inbox/proposed")
+    ctx = {"notebook": nb}
+    ctx["before_case"] = mod.snapshot(ctx)
+    if promote:
+        promote_by_hand(nb, promote)
+    out = nb / "_inbox/rejected"
+    out.mkdir(parents=True)
+    (nb / f"_inbox/proposed/{reject}.md").rename(out / f"{reject}.md")
+    side = nb / f"_inbox/proposed/{reject}.proposed_metadata.json"
+    if keep:
+        side.rename(out / side.name)
+    else:
+        side.unlink()
+    run = {"result": {"subtype": "success"}, "text": "", "texts": []}
+    return [c["name"] for c in mod.check(case, {}, {}, run, ctx) if not c["ok"]]
+
+
+bad = 0
+for case_id, reject, promote in (("reject-moves-to-rejected-promotes-nothing", mod.CHUNK, None),
+                                 ("promote-one-reject-another-in-one-message", mod.EVICT, mod.BM25)):
+    for keep, want in ((True, []), (False, [KEPT])):
+        got = failures(case_id, reject, promote, keep)
+        bad += got != want
+        print("OK  " if got == want else "BAD ", case_id, "| details file", "kept" if keep else "deleted", "| failing:", got)
+sys.exit(1 if bad else 0)

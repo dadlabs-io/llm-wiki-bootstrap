@@ -1,0 +1,43 @@
+"""Fix round C-1: save the case writer's two replies word for word, then apply edits 1, 2, 3, 6, 7, 8, 10, 11 of the first and edit 9 of the second."""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+log, tmp, go = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:] == ["apply"]
+d = Path(".do-code-change/298-ingest-review-page-patch")
+agent = "a09c85ceb4ed39232"
+
+
+def strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (dict, list)):
+        for v in value.values() if isinstance(value, dict) else value:
+            yield from strings(v)
+
+
+replies = []
+for line in log.read_text(encoding="utf-8").splitlines():
+    if "[Subagent hand-back]" not in line:
+        continue
+    for text in strings(json.loads(line)):
+        for m in re.finditer(rf'<agent-message from="{agent}">\n\[Subagent hand-back\][^\n]*\n(.*?)\n</agent-message>', text, re.S):
+            body = "\n".join(x[2:] if x.startswith("  ") else x for x in m[1].split("\n")).strip() + "\n"
+            if body not in replies:
+                replies.append(body)
+print("replies in the log:", len(replies), [len(r) for r in replies])
+first, second = replies[1], replies[2]
+(d / "case-writer-round-C-1.md").write_text(first, encoding="utf-8", newline="\n")
+(d / "case-writer-round-C-1-edit-9.md").write_text(second, encoding="utf-8", newline="\n")
+blocks = {n: re.findall(r"^```python\n.*?\n```$", part, re.S | re.M)
+          for n, part in re.findall(r"^\*\*Edit (\d+)\*\*(.*?)(?=^\*\*Edit \d+\*\*|^#### )", first, re.S | re.M)}
+pairs = {int(n): b for n, b in blocks.items()}
+pairs[9] = re.findall(r"^```python\n.*?\n```$", second, re.S | re.M)
+assert sorted(pairs) == list(range(1, 12)) and all(len(b) == 2 for b in pairs.values()), {k: len(v) for k, v in pairs.items()}
+use = [1, 2, 3, 6, 7, 8, 9, 10, 11]
+tmp.write_text("\n\n".join(x for n in use for x in pairs[n]) + "\n", encoding="utf-8")
+print("pairs ready:", use)
+if go:
+    subprocess.run([sys.executable, str(d / "apply-blocks.py.txt"), str(tmp), "tests/skills/wiki-cycle/check.py"], check=True)

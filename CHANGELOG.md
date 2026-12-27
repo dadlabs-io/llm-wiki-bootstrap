@@ -11,6 +11,17 @@
 
 ## 2026-12-26
 
+### The ingest review page: small faults fixed, and a test for each of the 13 untested situations (task #298)
+- **Why**: the review page (#290) shipped with a few small faults, and with 13 situations its instructions cover but no test had run.
+- **What**:
+  - **Rejecting keeps the sidecar.** `/wiki-promote` Step 5 moves `<slug>.proposed_metadata.json` to `_inbox/rejected/` with the entry; it told the session to delete it, while `wiki-promote.py` already kept it. A "no" to a fake-looking repo in the review talk follows the same step.
+  - **Backslashes stay.** The run report on the page shows every backslash as written (`cycletest\_inbox` lost its own): `report_html` in `wiki-review-page.py` turns off Markdown's `escape` rule. One exception: `\|` in a table cell still shows `|`, since that is how a table writes a bar. A report line ending in a backslash shows it and no longer makes a line break.
+  - **The publishing tool's name.** `/wiki-cycle`'s reference names `publish_files` for every publish and every rebuild (a rebuild with `slug` and `base_version`). It named a tool `publish`, which does not exist, and `publish_version`, which works but sends the whole page through the model.
+  - **A page that cannot save marks says so itself.** When the page has just been published and declaring its `db` fails, `/wiki-cycle` corrects the report, builds the page again and sends it to the same link; the published page used to keep the report from before the failure, `Fallbacks: none` (Mark, 2026-12-27).
+  - **The usage pages** say that `--lint-only` ends with its report and its commit.
+- **Tests**: `test_review_page.py` (the backslash); a stand-in for the publishing tools, used only by the skill tests (`tests/skills/README.md`), with `test_artifact_stand_in.py`; model cases for rejecting, for rebuilding a published page, for `--report-only`, `--refresh-only` and `--claims-only`, and for the 13 situations; five loose wiki-cycle checks tightened; `test_wiki_cycle_narrow_modes.py`, `test_wiki_cycle_stand_in_cases.py` and `test_wiki_cycle_talk_cases.py` try the checks of the narrow modes, of the cases with the stand-in and of the talk and resume cases on hand-made results, no model run. Runs and what they do not cover: `tests/skills/PENDING.md`.
+- **Migration**: re-run the refresh. Sidecars deleted by an earlier reject are not restored.
+
 ### Installed 2026-12-26: the ingest review page (tasks #280 and #290)
 - **What**: one install of the seeded `local/` files (#280) and the review page a cycle builds after it ingests (#290). Both entries below are now installed.
 - **Also**: `/wiki-cycle --lint-only` now ends with its report and its commit; it was described as Steps 0, 3 and 8, so it stopped uncommitted.

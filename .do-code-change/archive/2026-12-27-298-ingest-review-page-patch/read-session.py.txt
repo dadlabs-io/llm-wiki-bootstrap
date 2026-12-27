@@ -1,0 +1,29 @@
+"""Print what each session of the newest (or a named) wiki-cycle run did: verdicts, commands, last message, commits."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, "tests/skills")
+import run_skill_test as r  # noqa: E402
+
+base = Path("tests/skills/.results/wiki-cycle")
+R = base / sys.argv[1] if len(sys.argv) > 1 else sorted(p for p in base.iterdir() if p.is_dir())[-1]
+print(R)
+for d in sorted(p for p in R.iterdir() if p.is_dir() and list(p.glob("*.events.jsonl"))):
+    for f in d.glob("*.events.jsonl"):
+        run = r.parse_events(f.read_text(encoding="utf-8", errors="replace").splitlines())
+        print("=====", d.name, "| cost", run["result"].get("total_cost_usd"), "| calls", len(run["tool_calls"]))
+        stored = f.with_suffix("").with_suffix(".json")
+        for c in json.loads(stored.read_text(encoding="utf-8"))["checks"]:
+            print("  ", "PASS" if c["ok"] else "FAIL", c["name"], "" if c["ok"] else "| " + str(c["detail"]))
+        for c in run["tool_calls"]:
+            i = c.get("input") or {}
+            text = str(i.get("command") or i.get("file_path") or i).replace(str((R / f"sandbox-{d.name}").resolve()).replace("\\", "/"), "$SB")
+            print(" -", c["name"], text[:260].replace("\n", " / "))
+        print("LAST MESSAGE:", str(run["result"].get("result"))[-1800:])
+        s = R / f"sandbox-{d.name}"
+        fx = subprocess.run(["git", "-C", str(s), "log", "--format=%h", "--grep=^fixture: ", "-1"], capture_output=True, text=True).stdout.strip()
+        for a in (["log", "--stat=140", "--format=COMMIT %h %s", f"{fx}..HEAD"], ["--no-optional-locks", "status", "--short"]):
+            print(subprocess.run(["git", "-C", str(s), *a], capture_output=True, text=True, encoding="utf-8").stdout)

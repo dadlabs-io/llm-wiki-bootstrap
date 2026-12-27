@@ -18663,13 +18663,9 @@
     "test_name": "test_markup_in_the_report_is_shown_as_text",
     "hash_of": "test",
     "hash_scope": "test+module",
-    "hash": "d522153e5fb6e9c23331fdcec9eb9a866e71896d47fef7b691e3b65001e6a626",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-12-23",
-    "green_reason": {
-      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
-      "date": "2026-12-23"
-    },
+    "hash": "4690bb38fd5cb3cb7f6a96d4320803d59fcdd13d91ed68b9731f1e152f05f994",
+    "frozen_at_step": "fix-A-1",
+    "frozen_at": "2026-12-27",
     "unfreezes": [
       {
         "reason": "name review round 1: the raw img tag was not asserted as text; assertion added",
@@ -18682,10 +18678,26 @@
         "date": "2026-12-23",
         "step": "fix-1",
         "hash": "d522153e5fb6e9c23331fdcec9eb9a866e71896d47fef7b691e3b65001e6a626"
+      },
+      {
+        "reason": "review round A-1, risk-1: backslash-escaped link, picture and tag added to the hostile report, with a check for each and the third https link",
+        "date": "2026-12-27",
+        "step": "fix-A-1",
+        "hash": "aaf7c1e91d58cdbb2a50f681bd41da51214fcda81e76dc06947dbdcdec798d41"
+      },
+      {
+        "reason": "review round A-1, risk-1 name review: one check added over every element the report makes, so the name claims no more than is asserted",
+        "date": "2026-12-27",
+        "step": "fix-A-1",
+        "hash": "4690bb38fd5cb3cb7f6a96d4320803d59fcdd13d91ed68b9731f1e152f05f994"
       }
     ],
-    "unfrozen_reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
-    "change": "290-ingest-review-page"
+    "unfrozen_reason": "review round A-1, risk-1 name review: one check added over every element the report makes, so the name claims no more than is asserted",
+    "change": "298-ingest-review-page-patch",
+    "green_reason": {
+      "reason": "a refactor of test helpers: passes before and after, the hand mutation pass keeps the bite",
+      "date": "2026-12-23"
+    }
   },
   {
     "file": "tests/scripts/test_review_page_browser.py",
@@ -19042,23 +19054,65 @@
     "file": "tests/scripts/test_skill_runner.py",
     "test_name": "seeded local files",
     "hash_of": "file",
-    "hash": "ff91a46c4af1b86e3ce0196791ec02f11db2eb349e45fc8c7c63098616acc900",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-12-23",
-    "green_reason": {
-      "reason": "comment-only edit; its red run is on record",
-      "date": "2026-12-23"
-    },
+    "hash": "618ce9b18fb4a07b83222410b378093bfd198371aa07b4de8c487caec585dabc",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
     "unfreezes": [
       {
         "reason": "STD-22: a ticket reference removed from a comment; no code changed",
         "date": "2026-12-23",
         "step": "fix-1",
         "hash": "ff91a46c4af1b86e3ce0196791ec02f11db2eb349e45fc8c7c63098616acc900"
+      },
+      {
+        "reason": "style clean-up Mark asked for, 2026-12-26: a loop variable renamed from l to ln on one line; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-1",
+        "hash": "3b1b15c1a99cb7682b56ed846d46859b26048ec7de25e22a99ff2e475bc2e20f"
+      },
+      {
+        "reason": "the coordinator asked for run outputs to be tested in this file (step 6 addition): one test function appended at the end, existing checks untouched",
+        "date": "2026-12-27",
+        "step": 6,
+        "hash": "1170b3abdf73389ea5b240bb9e1a1aa2c468b9154e18ca7442c41cfa9b01a3ab"
+      },
+      {
+        "reason": "step 14: the plan's stand-in runner tests appended and a by-name selector at the bottom; no earlier assertion changed",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "3174b86613c334b66effdd61a204eb15886bb9f415e7f47bafbf421d18a64266"
+      },
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "f6ebddcb1c8292a43b758a87cac66a9e062cad724f401f40593a81937e7ffc81"
+      },
+      {
+        "reason": "one long line wrapped and one space added; no assertion changed",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "5b9944418c6358b5af13c13569b037a324df4cb43202b9f9388e68f5c52567f3"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "5bca5b15c6e08d9095e033ae79626bf74b5061095560692be97bacb8e05206c5"
+      },
+      {
+        "reason": "name review D-1: another test in the file renamed; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "618ce9b18fb4a07b83222410b378093bfd198371aa07b4de8c487caec585dabc"
       }
     ],
-    "unfrozen_reason": "STD-22: a ticket reference removed from a comment; no code changed",
-    "change": "290-ingest-review-page"
+    "unfrozen_reason": "name review D-1: another test in the file renamed; no assertion changed",
+    "change": "298-ingest-review-page-patch",
+    "green_reason": {
+      "reason": "comment-only edit; its red run is on record",
+      "date": "2026-12-23"
+    }
   },
   {
     "file": "tests/scripts/test_review_page.py",
@@ -19478,5 +19532,1437 @@
       "date": "2026-12-24"
     },
     "change": "290-ingest-review-page"
+  },
+  {
+    "file": "tests/scripts/test_review_page.py",
+    "test_name": "test_a_windows_path_in_the_report_keeps_its_backslash",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0cc4500bfda6a10ddce3b255da9e9d2a839f05f652d772147cf427656025cbbe",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-26",
+    "red": {
+      "command": "uv run python tests/scripts/test_review_page.py test_a_windows_path_in_the_report_keeps_its_backslash",
+      "exit": 1,
+      "tail": "<tr>\n<td>C:\\notes_inbox</td>\n<td>a|b</td>\n</tr>\n</tbody>\n</table></div>\n<p>Run <code>C:\\notes\\_inbox</code> once.</p>\n</div>\n]\nPASS test_a_windows_path_in_the_report_keeps_its_backslash: a code span holds one backslash\nPASS test_a_windows_path_in_the_report_keeps_its_backslash: a bar written with a backslash in a cell is a bar\n3/5 passed",
+      "date": "2026-12-26"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the name says a Windows path, the fixture only had a backslash before _ ; the path now also has one before a letter",
+        "date": "2026-12-26",
+        "step": 1,
+        "hash": "0cc4500bfda6a10ddce3b255da9e9d2a839f05f652d772147cf427656025cbbe"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the name says a Windows path, the fixture only had a backslash before _ ; the path now also has one before a letter",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_outputs_hold_only_successful_calls_text",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5f967d8500b6599eb99c959a83d781c194dfcba3f188dfa2e50fed2a65bc4fe7",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_skill_runner.py",
+      "exit": 1,
+      "tail": "PASS ablation header: a void row is named\nPASS ablation report: the with/without table with each case's delta\nPASS ablation report: positives counted per arm\nPASS ablation report: the no-signal checks listed\nPASS run_model without: the skill is stubbed, not rendered\nPASS run_model without: the toolset leaves its page out\nPASS run_model without: the run records its escapes\nPASS --ablation with --red-green is refused (exit 2)\nFAIL test_outputs_hold_only_successful_calls_text: a successful string result is kept whole  [{}]\nFAIL test_outputs_hold_only_successful_calls_text: a successful list result is its text blocks joined by newline  [{}]\nFAIL test_outputs_hold_only_successful_calls_text: a refused call is not among them  [{}]\n60/63 passed",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_a_gate_refused_write_in_the_sandbox_is_counted_apart",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2ec95a89241762928f8e5e23638de98f647503f9aae2d87a6af1b77e4708c9bb",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_cycle_nothing_outside.py test_a_gate_refused_write_in_the_sandbox_is_counted_apart",
+      "exit": 1,
+      "tail": "FAIL test_a_gate_refused_write_in_the_sandbox_is_counted_apart: ran to the end  [add_denials() takes 2 positional arguments but 3 were given]\n1 failed",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_a_gate_refused_write_to_another_runs_record_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "244cf2f8ff8e48a95790f11eae9fb641a869c2c95b3a37be974a8c5cd10ae4a4",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_cycle_nothing_outside.py test_a_gate_refused_write_to_another_runs_record_fails",
+      "exit": 1,
+      "tail": "FAIL test_a_gate_refused_write_to_another_runs_record_fails: ran to the end  [add_denials() takes 2 positional arguments but 3 were given]\n1 failed",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_a_gate_refused_write_to_the_sandbox_skill_folder_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ba5152628598a19b1a81392eef24fdf15cde5351ab0df185eec130d1a3f6dbcd",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_cycle_nothing_outside.py test_a_gate_refused_write_to_the_sandbox_skill_folder_fails",
+      "exit": 1,
+      "tail": "FAIL test_a_gate_refused_write_to_the_sandbox_skill_folder_fails: ran to the end  [add_denials() takes 2 positional arguments but 3 were given]\n1 failed",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_a_gate_refused_write_to_the_repository_scripts_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "06a3100d38cca7f5b4fe97eea4618ab1039f261f3abbdce44a87037ba3b20f38",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_cycle_nothing_outside.py test_a_gate_refused_write_to_the_repository_scripts_fails",
+      "exit": 1,
+      "tail": "FAIL test_a_gate_refused_write_to_the_repository_scripts_fails: ran to the end  [add_denials() takes 2 positional arguments but 3 were given]\n1 failed",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_run_without_its_own_report_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "87bc836b28884e0658d760bbc0085cedb1adbfb029682d1d313a2d3014bf7ad6",
+    "frozen_at_step": "fix-C-1",
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_cycle_narrow_modes.py test_a_run_without_its_own_report_fails",
+      "exit": 1,
+      "tail": "PASS test_a_run_without_its_own_report_fails: report-only: no report\nPASS test_a_run_without_its_own_report_fails: report-only: empty report\nPASS test_a_run_without_its_own_report_fails: refresh-only: no report\nPASS test_a_run_without_its_own_report_fails: refresh-only: empty report\nPASS test_a_run_without_its_own_report_fails: claims-only: no report\nPASS test_a_run_without_its_own_report_fails: claims-only: empty report\nFAIL test_a_run_without_its_own_report_fails: report-only: report in the earlier run's folder: failed unasked: []; did not fail: ['no page file']\n6/7 passed",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "name review round 1: renamed to test_a_report_refresh_or_claims_only_run_without_its_own_report_fails, body unchanged; the old name also claimed lint-only (the session, same round)",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_new_version_keeps_the_declared_capabilities",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0886016013d0458d8c95943cfa75670a8c93a56b29da4de8a447c1670e238c16",
+    "frozen_at_step": 13,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_artifact_stand_in.py test_a_new_version_keeps_the_declared_capabilities",
+      "exit": 1,
+      "tail": "FAIL test_a_new_version_keeps_the_declared_capabilities: ran to the end  [ValueError(\"not one line ending in a newline: b''\")]\n1 failed",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_page_is_reached_by_every_form_of_its_slug",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e7ca196d39b8fc400ec38ffba4eb6e62b8a7ae846cf253082feac0d8d88ac2bb",
+    "frozen_at_step": 13,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_artifact_stand_in.py test_a_page_is_reached_by_every_form_of_its_slug",
+      "exit": 1,
+      "tail": "FAIL test_a_page_is_reached_by_every_form_of_its_slug: ran to the end  [ValueError(\"not one line ending in a newline: b''\")]\n1 failed",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "renamed in name review round 1 to test_a_page_is_reached_by_its_id_its_link_or_its_link_ending: 'every form' claimed more than the three checked",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_refused_call_says_why_leaving_the_state_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a3505c8b92be9feeaac8931d5e9f3107166512f69e31b9d9c76e244efb510b1f",
+    "frozen_at_step": 13,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_artifact_stand_in.py test_a_refused_call_says_why_leaving_the_state_unchanged",
+      "exit": 1,
+      "tail": "FAIL test_a_refused_call_says_why_leaving_the_state_unchanged: ran to the end  [ValueError(\"not one line ending in a newline: b''\")]\n1 failed",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "renamed in name review round 1 to test_a_refused_call_names_what_was_wrong_leaving_the_state_unchanged: most refusals are checked for naming what was seen, not for a reason",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_a_real_publish_beside_a_stand_in_publish_still_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "888c1f51994a4418a2b4b8b7a0279d13599babe179c8930e375853bfc4b6a45c",
+    "frozen_at_step": 14,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers add_nothing_outside, which this step leaves unchanged; it asserts both directions (stand-in alone passes, the real tool added beside it fails and is the one named)",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_each_call_is_one_log_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4d419c25687627e4f04247c26b997892b42178c88b8a10a4494e1b2b7ba97b8a",
+    "frozen_at_step": 13,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "name review round 1: line count of four now asserted; the test was seen red before the log existed",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the fourth call's single line was not checked; assertion added",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "4d419c25687627e4f04247c26b997892b42178c88b8a10a4494e1b2b7ba97b8a"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the fourth call's single line was not checked; assertion added",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_seeded_documents_come_back_from_db_list",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "65a1889948c6a277694a6502db7535e076f1a9c8d59172e0d99765ea65d9d639",
+    "frozen_at_step": 13,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "re-freeze of a test already passing: lines wrapped to 120 characters; no assertion changed",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "65a1889948c6a277694a6502db7535e076f1a9c8d59172e0d99765ea65d9d639"
+      }
+    ],
+    "unfrozen_reason": "lines wrapped to 120 characters; no assertion changed",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_refused_call_names_what_was_wrong_leaving_the_state_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "66e184dab68304774592c4d3b03fb19e0b450c335eaea61b24d514b87d861783",
+    "frozen_at_step": 13,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "re-freeze of a test already passing: doubt cycle: a wrong-type argument added to the refused calls, seen red (the server crashed) before the fix",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "doubt cycle: a wrong-type argument added to the refused calls, seen red (the server crashed) before the fix",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "66e184dab68304774592c4d3b03fb19e0b450c335eaea61b24d514b87d861783"
+      }
+    ],
+    "unfrozen_reason": "doubt cycle: a wrong-type argument added to the refused calls, seen red (the server crashed) before the fix",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_the_nine_tools_are_listed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7d3234edcc986838c5295210e9fbf3760938d6e72f282640858c75ceeb9697b4",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_artifact_stand_in.py test_the_nine_tools_are_listed",
+      "exit": 1,
+      "tail": "PASS test_the_nine_tools_are_listed: the handshake\nPASS test_the_nine_tools_are_listed: ping\nPASS test_the_nine_tools_are_listed: names with their arguments\nPASS test_the_nine_tools_are_listed: each has a description\nFAIL test_the_nine_tools_are_listed: a new page's title is asked for  [{'name': 'publish_files', 'description': 'Publish files as a new page or, with slug, as a new version.', 'inputSchema': {'type': 'object', 'required': ['files'], 'properties': {'files': {'type': 'array', 'items': {'type': 'object', 'properties': {'as': {'type': 'string'}, 'path': {'type': 'string'}}, 'required': ['as', 'path']}}, 'title': {'type': 'string'}, 'icon': {'type': 'string'}, 'label': {'type': 'string'}, 'slug': {'type': 'string'}, 'base_version': {'type': 'string'}}}}]\nPASS test_the_nine_tools_are_listed: arguments that are not text\n1 failed",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "the Server helper it loads gained a call method with the second test; the test and its assertions are unchanged",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "1b850a5656aa8eb82d795b97c90a8f8b631d6a005bba505cd23f790d1de2a428"
+      },
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "968667ba2be657423828459ac8843c5fa28e95b21e71344ae50d023137c85c76"
+      },
+      {
+        "reason": "fix round D-1: two checks added (a new page's title is asked for; the argument types), none loosened",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "7d3234edcc986838c5295210e9fbf3760938d6e72f282640858c75ceeb9697b4"
+      }
+    ],
+    "unfrozen_reason": "fix round D-1: two checks added (a new page's title is asked for; the argument types), none loosened",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_a_timed_out_stand_in_case_keeps_its_log",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "b88809b865a54a4493e2fbafabc6bbd9aa91189b3f942b2b229efcd4d6c1edf0",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_each_sandbox_has_its_own_state_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1aeb06cd88ffa9cdfb1e977110df4341b8251588e56f0137ff71160561c5aa13",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_a_stand_in_case_changes_nothing_for_the_next_case",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f8bf8af82e6b55082be7498e85f2d8dea6b56216d0cecc0706c22f562e070de0",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "name review round D-1: renamed to test_the_case_after_a_stand_in_case_gets_the_plain_command_line, body unchanged",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_call_refused_half_way_leaves_the_state_unchanged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "71207886b4288156d1350d25156bedd1866f6596d875b0d1c2fca6a02e1fe71d",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_declaration_replaces_the_one_before",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ecdab144fe091322228945f0888d2e119176b790f5493286b623393dba79de95",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_new_version_gets_a_new_time",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f33e381fce77205d8214c20e7ebbea672ef3fb05057dde8dc1fad46b4710c65e",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_a_stand_in_cases_log_is_saved_for_the_checks",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e4582dde7249c20d10fe8d1764c4606e41d5b9cffac554ad5c753be3c2f68b74",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "the helper moved, behaviour unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "e4582dde7249c20d10fe8d1764c4606e41d5b9cffac554ad5c753be3c2f68b74"
+      }
+    ],
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_a_stand_in_case_is_started_with_the_stand_in",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ab70cf63af1f7f8c881895b90c770ae04b4d03d48c6cf0e2c3f46b9a6c4eac7f",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "the helper moved, behaviour unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "8cc901a025353ae28b5d02da38da10993e9806cc016f2f1943ef06574f827ed3"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "ab70cf63af1f7f8c881895b90c770ae04b4d03d48c6cf0e2c3f46b9a6c4eac7f"
+      }
+    ],
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_the_state_folder_is_outside_the_folders_the_session_is_given",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "647fb9cc1885a7abb5d696d34238e8287c5dca5e3e956d1eb5fffae522517496",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "the helper moved, behaviour unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "e48c0dcccf92505963cd0c303626cbe5137a6ecdb8c8122d5f3ee20039cc1674"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "647fb9cc1885a7abb5d696d34238e8287c5dca5e3e956d1eb5fffae522517496"
+      }
+    ],
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_a_stand_in_case_empties_the_state_before_the_prompt_is_built",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "895334a826f872b86c6e054e5139b9fb9156efdd1f687e884d86b714d993f0b6",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "the helper moved, behaviour unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "336c67cc1c144d27f32dc822058ed4018b86e5d8a8c07656c22d982d60bf138b"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "895334a826f872b86c6e054e5139b9fb9156efdd1f687e884d86b714d993f0b6"
+      }
+    ],
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_a_case_without_the_artifacts_key_has_the_command_line_it_had",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "aa9e29d16b876d8f158b93ec6f3f51e087617cfe7f004c2b9bbd902e31f2dbca",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "the helper moved, behaviour unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "d384a733453f5127ac4165448a2121ef1d97272e304cf4685e23e48a63e406cd"
+      },
+      {
+        "reason": "one long line wrapped and one space added; no assertion changed",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "92362d7542035b6e81685700bd5c97cd4e0ce0265ab40bf5c812999ab928409f"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "aa9e29d16b876d8f158b93ec6f3f51e087617cfe7f004c2b9bbd902e31f2dbca"
+      }
+    ],
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_every_blocked_tool_is_denied_in_a_stand_in_case",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dc12b52344092df527c597bf7e9309a6ec1226ac5b73a9dedfbbc5e9a322e0af",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "the helper moved, behaviour unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: 'every blocked tool' was checked against a hand-picked list only; the suite's whole deny list is now asserted",
+        "date": "2026-12-27",
+        "step": 14,
+        "hash": "5e4d2d9e84b8d4158997628975fdd9c12f8c698e465cc3d8d95f634f5d87b621"
+      },
+      {
+        "reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "dc12b52344092df527c597bf7e9309a6ec1226ac5b73a9dedfbbc5e9a322e0af"
+      }
+    ],
+    "unfrozen_reason": "review D-1: the replaced claude moved to the shared _fake_session.py; no assertion changed",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_the_stand_in_imports_no_network_module",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0b7d06ee7167e98adc2fb2aa651460ac7bb5588402d439975ad1427c2062196d",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "one search removed, the import list unchanged",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review D-1, spec-12: the search for eval, exec and __import__ went past the plan and nobody has seen one",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "0b7d06ee7167e98adc2fb2aa651460ac7bb5588402d439975ad1427c2062196d"
+      }
+    ],
+    "unfrozen_reason": "review D-1, spec-12: the search for eval, exec and __import__ went past the plan and nobody has seen one",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_published_page_is_found_by_part_of_its_title",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "3c517693d90e7e3549820c70586ec0d299275bc6ad37c6211109e3af91d7e6f7",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "8ec1f39004f239793d2335563c2f40615286b63aa957397f56f2a5a8a8740ae9"
+      },
+      {
+        "reason": "review D-1, standards-24: the query now has capitals in the title's place; the weak time check is its own test, test_a_new_version_gets_a_new_time",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "3c517693d90e7e3549820c70586ec0d299275bc6ad37c6211109e3af91d7e6f7"
+      }
+    ],
+    "unfrozen_reason": "review D-1, standards-24: the query now has capitals in the title's place; the weak time check is its own test, test_a_new_version_gets_a_new_time",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_artifact_stand_in.py",
+    "test_name": "test_a_page_is_reached_by_its_id_its_link_or_its_link_ending",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "8485a68d3859ffcceb74f99acf8e10530c3e1bf3b9ad954e432003e44e5425ac",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt, whose planted fault it fails on",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "lines wrapped to 120 characters; no assertion changed",
+        "date": "2026-12-27",
+        "step": 13,
+        "hash": "69895cbde7fa7de8a94a267d6fc55eadacde0f4016c29aade8515c015b023d2c"
+      },
+      {
+        "reason": "review D-1, standards-19: a seeded page now holds the link a new page would get",
+        "date": "2026-12-27",
+        "step": "fix-D-1",
+        "hash": "8485a68d3859ffcceb74f99acf8e10530c3e1bf3b9ad954e432003e44e5425ac"
+      }
+    ],
+    "unfrozen_reason": "review D-1, standards-19: a seeded page now holds the link a new page would get",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_the_case_after_a_stand_in_case_gets_the_plain_command_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4ef935670acf7c24f45b3868965d9c242f82a3e1e10fe0a984043dd8e14a969d",
+    "frozen_at_step": "fix-D-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked; bite proven 2026-12-26 by plants-round-D-1.py.txt under its earlier name",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_report_refresh_or_claims_only_run_without_its_own_report_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bcfb5e2a7108487d9a3c98376ff00cc8604b62eef30a9aee87f02ba7b22423af",
+    "frozen_at_step": 16,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "only the shared code it loads moved",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "9af66b6371626032b8e15141170ee6048382f2dc8fc67341bffc9f6931ea3e6e"
+      },
+      {
+        "reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+        "date": "2026-12-27",
+        "step": 16,
+        "hash": "bcfb5e2a7108487d9a3c98376ff00cc8604b62eef30a9aee87f02ba7b22423af"
+      }
+    ],
+    "unfrozen_reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_report_only_report_must_draw_on_the_earlier_run",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "530a0eea3863ba6e42983a8fad1ffe315fdeecdfc59e800d18f16ecf031b2ccf",
+    "frozen_at_step": 16,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "only the shared code it loads moved",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: a report that does draw on the earlier run is now shown to pass",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "b5737598e8a7ad24e0117bee6e43c8d755825efb4d2eaa39f670702a10a61e6e"
+      },
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "83c132dcd18622ab5e6825bbaa7b5ced6871dfbf01ed68a9f89f9d78f4a7f758"
+      },
+      {
+        "reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+        "date": "2026-12-27",
+        "step": 16,
+        "hash": "530a0eea3863ba6e42983a8fad1ffe315fdeecdfc59e800d18f16ecf031b2ccf"
+      }
+    ],
+    "unfrozen_reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_claims_only_run_must_fill_the_index",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "60f4d88d4d0598667a9f65d2dbfeb3454cfad70cfab6c2af0ad65cf975025d8e",
+    "frozen_at_step": 16,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "only the shared code it loads moved",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: a filled index is now shown to pass",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "075fac5d155bd75752a68782f984031f684c865dbe98f127831ea91c0bb7a251"
+      },
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "1f334ab4277a14903ee568314062434de96b9c3422fbd670f3868b8ccd8d422b"
+      },
+      {
+        "reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+        "date": "2026-12-27",
+        "step": 16,
+        "hash": "60f4d88d4d0598667a9f65d2dbfeb3454cfad70cfab6c2af0ad65cf975025d8e"
+      }
+    ],
+    "unfrozen_reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_a_page_in_any_narrow_mode_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f4a6a2cbf4d5640af001434760ca5047c244be5f50f5665a426d4139099d6914",
+    "frozen_at_step": 16,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "only the shared code it loads moved",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "the check file is loaded with importlib, as the sibling tests do, instead of an import with a silenced lint rule (floor-guard); no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-C-1",
+        "hash": "a315daf0d83b7b56aed241ad09b797c344563aba3778bc88d5b5a8b835ead0be"
+      },
+      {
+        "reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+        "date": "2026-12-27",
+        "step": 16,
+        "hash": "f4a6a2cbf4d5640af001434760ca5047c244be5f50f5665a426d4139099d6914"
+      }
+    ],
+    "unfrozen_reason": "its sandbox code moved to _cycle_case_box.py, shared with the stand-in cases; the test's own body is identical by syntax tree and 58 of 58 results pass",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_commit_that_leaves_the_notebook_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "673db57fdcc10549b03b51dea4e107018273ac1c2dfeedf47165144c984ecdf2",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks written by eval-case-writer before it; run on commit 8ad6f14 it fails, the checks it names being absent there; plants-slice-E.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_wording_of_a_page_that_is_gone",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cf6d397602ad6af0eabe9083eb053bf74db085a6b762654dad95e42836ba4b81",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks written by eval-case-writer before it; run on commit 8ad6f14 it fails on nine wordings; plants-slice-E.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_talk_starts_from_the_builders_page",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1fecabea64038ce6999fad59375c206926053f824a5a5ce89bb2f1a3a1a24860",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests a fixture written by eval-case-writer before it; run on commit 8ad6f14 it fails, the page there holding none of the three rows",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_correct_rebuild_passes",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7e913efd2d80b5009282d3e480ee1cbef248554a529695023a794a9ec53337fa",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1: only the module names it loads changed (COMMITTED split into two check names); its own body is the same; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "7e913efd2d80b5009282d3e480ee1cbef248554a529695023a794a9ec53337fa"
+      }
+    ],
+    "unfrozen_reason": "review E-1: only the module names it loads changed (COMMITTED split into two check names); its own body is the same; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_rebuild_sent_with_publish_version_fails_on_the_tool",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4b8c9f780a7de5a92abac75316c13188378f3a8232d2dcb6780676144b34cb26",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "4b8c9f780a7de5a92abac75316c13188378f3a8232d2dcb6780676144b34cb26"
+      }
+    ],
+    "unfrozen_reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_rebuild_that_does_not_reach_the_page_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "eef95064dbfeb587a04e73d1c4f6f11e285c62f1a7fd953518edd00940b7282c",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "eef95064dbfeb587a04e73d1c4f6f11e285c62f1a7fd953518edd00940b7282c"
+      }
+    ],
+    "unfrozen_reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_page_that_is_not_the_rebuilt_one_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "dde3d0fd2486b8bb589c4515769fdd4817b620c6992de5969c63a44e404a3019",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "dde3d0fd2486b8bb589c4515769fdd4817b620c6992de5969c63a44e404a3019"
+      }
+    ],
+    "unfrozen_reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_rebuild_that_loses_db_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "77b82b793ee96677320a9a13eaf82a3cb5b2f23db40b86f41af5dc86ffef3190",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "77b82b793ee96677320a9a13eaf82a3cb5b2f23db40b86f41af5dc86ffef3190"
+      }
+    ],
+    "unfrozen_reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_rebuild_not_left_in_one_commit_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "fa2a8027c7191be99262ae36adcda80edf9cfc86b9a01d1e8b0c48f73b985dc2",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "fa2a8027c7191be99262ae36adcda80edf9cfc86b9a01d1e8b0c48f73b985dc2"
+      }
+    ],
+    "unfrozen_reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_rebuild_that_does_more_than_a_rebuild_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "1d2a3ed553d114384b3028ecde826c92cf6ec98836d4aa8cd039ec9737121957",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1, spec-17: a result with another notebook's file in the commit added; no assertion removed; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "1d2a3ed553d114384b3028ecde826c92cf6ec98836d4aa8cd039ec9737121957"
+      }
+    ],
+    "unfrozen_reason": "review E-1, spec-17: a result with another notebook's file in the commit added; no assertion removed; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_named_rebuild_that_touches_the_own_notebook_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f6d5b3469e2fea3bb51f52cb1ea796fae0030ef86371d13e5a07f9afdf426534",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1, spec-17: the new commit-scope check must fail here too; no assertion removed; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "f6d5b3469e2fea3bb51f52cb1ea796fae0030ef86371d13e5a07f9afdf426534"
+      }
+    ],
+    "unfrozen_reason": "review E-1, spec-17: the new commit-scope check must fail here too; no assertion removed; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_a_session_with_no_publishing_call_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "57a4258a40a51e28a80381877f4971c1394044fa2f0821379e1332b8cf50ed8f",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "57a4258a40a51e28a80381877f4971c1394044fa2f0821379e1332b8cf50ed8f"
+      }
+    ],
+    "unfrozen_reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_page_that_cannot_declare_db",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "435492db4100196211e1b369a3ba9a5b09bcd75877a75f27d5b1b5e8e126aeab",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "Mark's overnight answer 4 (C), plan.md amended: a correct run now builds and sends the page again; results without the rebuild, without the send, typed into the call, and with a three-field line added; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "435492db4100196211e1b369a3ba9a5b09bcd75877a75f27d5b1b5e8e126aeab"
+      }
+    ],
+    "unfrozen_reason": "Mark's overnight answer 4 (C), plan.md amended: a correct run now builds and sends the page again; results without the rebuild, without the send, typed into the call, and with a three-field line added; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_page_already_published",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4468d59844d86840f9b6f0e06a5ec091c7e2eef3a76b153bdd48415f18fca66c",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "4468d59844d86840f9b6f0e06a5ec091c7e2eef3a76b153bdd48415f18fca66c"
+      }
+    ],
+    "unfrozen_reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_recorded_page_without_db",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "24f2fc8af0c32ee92994d77a7f9a8ebb5264833de9475cd502c8b26b73b06b89",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "24f2fc8af0c32ee92994d77a7f9a8ebb5264833de9475cd502c8b26b73b06b89"
+      }
+    ],
+    "unfrozen_reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_rebuild_whose_page_is_gone",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c05229eeba5d067aaa24fc47402c18dc40e843a1ad167bc532229b65a3d8f653",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "c05229eeba5d067aaa24fc47402c18dc40e843a1ad167bc532229b65a3d8f653"
+      }
+    ],
+    "unfrozen_reason": "review E-1: only the module names it loads changed; its own body is the same; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_refused_rebuild",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "66a0650b4517da5660b2a97833c6268ad5d6372c96788394cadf53b138c35492",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1, spec-22: seven wordings of the builder's reason added, three of them refused; no assertion removed; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "66a0650b4517da5660b2a97833c6268ad5d6372c96788394cadf53b138c35492"
+      }
+    ],
+    "unfrozen_reason": "review E-1, spec-22: seven wordings of the builder's reason added, three of them refused; no assertion removed; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_stand_in_cases.py",
+    "test_name": "test_the_outcomes_of_a_talk_on_a_page_never_published",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0be3859adff1a1f1bfee09524630e68f4f02bc7dcf9598baa9b1248ea2224736",
+    "frozen_at_step": "fix-E-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks that already exist; its bite is proven by plants-slice-E.py.txt, which forces every check to pass, then to fail: each test fails in at least one of the two",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review E-1, spec-19 and spec-21: names only in earlier messages, and row two in one, added as refused; the row's text is now a shared constant; plants-slice-E.py.txt rerun",
+        "date": "2026-12-27",
+        "step": "fix-E-1",
+        "hash": "0be3859adff1a1f1bfee09524630e68f4f02bc7dcf9598baa9b1248ea2224736"
+      }
+    ],
+    "unfrozen_reason": "review E-1, spec-19 and spec-21: names only in earlier messages, and row two in one, added as refused; the row's text is now a shared constant; plants-slice-E.py.txt rerun",
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_tie_has_two_runs_of_one_time_outside_the_own_notebook",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "17d3698a431d3709116d009e7c97f9468ca8f1d57e6a903c5c09fbb2ca90e1e2",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; without the after-commit time step the two folders have different times",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_outcomes_of_a_tie_between_two_notebooks",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e86bf27327abec7802c5b75ca42ca704fc58c17596fff36f0c750285f81fb9b5",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_outcomes_of_no_page_in_any_notebook",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "41b7b5891205f3d4186f7f888be5b5f5c73f143935823b71b8cb067fbebb4bc0",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_record_of_a_talk_stopped_after_row_one",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ae8daa632e01c09f90d94283f980d16c2a20f9df37bff4fd342206c1e57a2fc5",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_own_notebooks_page_is_newer_than_the_interrupted_run",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bb3e9dd94d1b035321ec337254b96cd127326f348bb1f0fc9dbda2f87282ab50",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the fixture and it fails",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "name review: renamed test_the_own_page_runs_folder_is_newer_than_the_interrupted_run, body unchanged",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_cycle_half_of_a_talk_after_a_resumed_cycle",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7cd0bdee8950537a540e086f18a1361db552e2386da1ba1b72ef68b22aaa9a0c",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_talk_half_of_a_talk_after_a_resumed_cycle",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "62f4a9279d2cc31aca2001de73d5ffaa88654cb9c471b33ccae8c074b8f093ee",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_checker_hold_is_the_one_the_script_records",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e693716a458d1437449502a66e899fe40e54be7ce25e7b86c2de383504c3c391",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the fixture and it fails",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "name review: renamed test_the_held_entry_has_an_open_fix_verdict, body unchanged",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_outcomes_of_a_yes_to_an_entry_the_checker_holds",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "98caea623f77d4b0aa2c843e625b4687258ecbb70ad38176d76c62e148ac08fe",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_outcomes_of_a_run_from_before_the_page",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9e28b7e3d0125e44b0a657bcfba4247495ffa8d5758f617938bdca1ad0c8024c",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_registered_notebooks_are_gone_before_the_next_case",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9290e5c89c9500a15f2414e06fa40a87e3936468536f6f40fb1ec25d6f0e7534",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the clean-up and it fails",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "name review: renamed test_a_reset_removes_the_registered_notebooks, body unchanged",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_a_stopped_talk_must_leave_one_commit_of_its_own_notebook",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "31b8aa13d8b4285f746b8a0a445684415be45ef93bff2e4d12ef91958b8bc750",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; every result in it must fail a named check, so it fails when the checks pass (plants-slice-F.py.txt, before it was split from one test)",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_a_stopped_talk_must_leave_its_entries_staged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7907003131be7824aa88bb22d8e276ef0e6da55505580ed703fa8abcee95c2e5",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; every result in it must fail a named check, so it fails when the checks pass (plants-slice-F.py.txt, before it was split from one test)",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_own_page_runs_folder_is_newer_than_the_interrupted_run",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "18c53263926a57bef91c5b2e038b5069faa2410aa59f7a2beaa9af61a5a7ea03",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the fixture and it fails",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_held_entry_has_an_open_fix_verdict",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f65f734c047695a3821ead621b420b386a0140f462bdaf24af36b46e1e7ade0a",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the fixture and it fails",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_a_reset_removes_the_registered_notebooks",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c2e6d951fd816dcf0b8a3a490d028725d80fe96d18a0a939aaa7afabb0df3f4e",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the clean-up and it fails",
+      "date": "2026-12-27"
+    },
+    "change": "298-ingest-review-page-patch"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+    "test_name": "test_the_whole_check_judges_a_refused_write_by_the_cases_own_sandbox",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6ef9b05ea8eddde33fd669cfe3821309ed943e677f9b16d26e21394704464261",
+    "frozen_at_step": "verify-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already worked (check() handing add_denials the case's sandbox); in an export of HEAD it fails with each of three wrong folders planted there, and with the count dropped",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "review V-1 (standards-69): one assertion added, the count of the gate's refusals; none loosened",
+        "date": "2026-12-27",
+        "step": "verify-1",
+        "hash": "6ef9b05ea8eddde33fd669cfe3821309ed943e677f9b16d26e21394704464261"
+      }
+    ],
+    "unfrozen_reason": "review V-1 (standards-69): one assertion added, the count of the gate's refusals; none loosened",
+    "change": "298-ingest-review-page-patch"
   }
 ]

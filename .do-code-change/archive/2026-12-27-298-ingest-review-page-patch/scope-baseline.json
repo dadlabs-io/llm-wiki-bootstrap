@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-26T23:47:18Z",
+  "repo_root": "C:/github.com/llm-wiki-bootstrap",
+  "baseline_sha": "e41e7bfbce56b65b38eaa701a4102b6f0293025c",
+  "head_at_capture": "e41e7bfbce56b65b38eaa701a4102b6f0293025c",
+  "tree_was_clean": true,
+  "untracked_at_baseline": {},
+  "untracked_capped": false,
+  "artifact_dir": ".do-code-change/298-ingest-review-page-patch"
+}

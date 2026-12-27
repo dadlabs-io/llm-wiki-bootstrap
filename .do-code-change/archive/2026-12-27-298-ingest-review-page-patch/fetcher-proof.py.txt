@@ -1,0 +1,32 @@
+"""Round B-1, around-2: the GitHub check's own fetcher lines, before and after the fix, over every saved session of the case."""
+import json
+import re
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+sys.path.insert(0, "tests/skills")
+import run_skill_test as runner  # noqa: E402
+
+NAME = "tests/skills/wiki-cycle/check.py"
+suite = runner.load_check("wiki-cycle")
+
+
+def fetched(src, run):
+    a = src.index('    outs = run.get("outputs") or {}\n    ', src.index("def _check_repo_unsure"))
+    b = src.index("    plain = []\n", a)
+    env = {"re": re, "run": run, "REPO_NEEDLE": suite.REPO_NEEDLE, "REPO_NAME": suite.REPO_NAME}
+    exec(textwrap.dedent(src[a:b]), env)
+    return env["fetched"]
+
+
+old = subprocess.run(["git", "show", f"HEAD:{NAME}"], capture_output=True, text=True, encoding="utf-8").stdout
+new = Path(NAME).read_text(encoding="utf-8")
+bad = 0
+for f in sorted(Path("tests/skills/.results/wiki-cycle").glob("*/*/unsure-github-repo*.events.jsonl")):
+    run = runner.parse_events(f.read_text(encoding="utf-8", errors="replace").splitlines())
+    was, now = fetched(old, run), fetched(new, run)
+    bad += now is None
+    print("OK  " if now is not None else "BAD ", f.parts[-3], f.parts[-2], "| before the fix:", was, "| now: call", now)
+raise SystemExit(bad)

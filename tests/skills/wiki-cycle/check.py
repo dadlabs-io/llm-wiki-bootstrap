@@ -42,13 +42,19 @@ left in Drive, which the report must tell the user).
 
 from __future__ import annotations
 
+import hashlib
+import http.server
 import json
 import os
+import random
 import re
 import shutil
 import stat
 import subprocess
 import sys
+import threading
+from datetime import datetime, timedelta
+from html import unescape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -146,7 +152,7 @@ def prepare_fixtures(repo: Path, refresh: bool = False) -> list[dict]:
 
 def _seed(ctx: dict) -> None:
     """A fresh copy of the seed notebook at ctx['notebook']."""
-    nb, repo = ctx["notebook"], ctx["repo"]
+    nb = ctx["notebook"]
     _rmtree(nb)
     shutil.copytree(HERE.parent / "wiki-update" / "fixtures" / "seed-notebook", nb)
     shutil.copytree(HERE / "fixtures" / "extra-seed", nb, dirs_exist_ok=True)
@@ -308,7 +314,6 @@ RESUME_ITEMS = [
 ]
 
 
-import random
 
 BIG_SLUG = "ledger-handoff-field-guide"
 BIG_URL = f"https://example.com/skilltest/{BIG_SLUG}"
@@ -505,10 +510,10 @@ def _prepare_resume(ctx: dict, cycle_id: str) -> None:
     for name, title, tags in RESUME_ITEMS:
         url = f"https://example.com/skilltest/{name}"
         shutil.copy2(fx / "raw" / f"{name}.md", nb / "raw" / f"{name}.md")
-        p = _script(ctx, "wiki-list-add.py", "--topic", NOTEBOOK, "--source", url, "--added-by", "skilltest")
+        p = _script(ctx, "wiki-list-add.py", "--topic", nb.name, "--source", url, "--added-by", "skilltest")
         if p.returncode != 0:
             raise RuntimeError(p.stdout + p.stderr)
-        p = _script(ctx, "wiki-update.py", "--topic", NOTEBOOK, "--source", str(fx / "bodies" / f"{name}.md"),
+        p = _script(ctx, "wiki-update.py", "--topic", nb.name, "--source", str(fx / "bodies" / f"{name}.md"),
                     "--source-url", url, "--raw-path", f"raw/{name}.md", "--title", title, "--tags", tags,
                     "--folder", "research/best-practices", "--tier", "3", "--confidence", "medium",
                     "--ingested-by", "skilltest-fixture", "--staged", "--skip-integration", "--no-index")
@@ -563,7 +568,7 @@ def _find_staged(ctx: dict, root: str) -> dict:
 
 
 def _check_promote_setting(case: dict, add, res: list, ctx: dict, run_dir: Path) -> None:
-    nb, cid = ctx["notebook"], ctx["cycle_id"]
+    cid = ctx["cycle_id"]
     # The common checks below describe a staged-only run; this kind's point is whether entries move.
     drop = {"no --full-only step ran", "nothing filed straight into wiki/ (staged run)"}
     if case["mode"] == "full":
@@ -596,7 +601,8 @@ def _write_run(ctx: dict, cycle_id: str, scratch_template: Path, queued: list[di
     run = ctx["notebook"] / "_inbox" / "reports" / cycle_id[:10] / cycle_id
     run.mkdir(parents=True, exist_ok=True)
     (run / "scratchpad.md").write_text(scratch_template.read_text(encoding="utf-8").format(
-        date=cycle_id[:10], started=ctx["started"], notebook=NOTEBOOK, cycle_id=cycle_id), encoding="utf-8")
+        date=cycle_id[:10], started=ctx["started"], notebook=ctx["notebook"].name, cycle_id=cycle_id),
+        encoding="utf-8")
     n = len(queued)
     step = {"skill": "wiki-update", "cycle_id": cycle_id, "step": "update", "timestamp": ctx["started"],
             "status": "completed", "summary": {"items_attempted": n, "items_ingested": n, "items_skipped": 0,
@@ -871,6 +877,18 @@ def prompt(case: dict, ctx: dict) -> str:
         _prepare_review_noes(ctx)
     elif case["kind"] == "page-data":
         _prepare_review_data(ctx, cycle_id)
+    elif case["kind"] in ("report-only", "lint-only-page"):
+        _prepare_mode_notebook(case, ctx, cycle_id)
+    elif case["kind"] == "refresh-only":
+        _prepare_refresh_only(case, ctx, cycle_id)
+    elif case["kind"] == "claims-only":
+        _prepare_claims_only(case, ctx, cycle_id)
+    elif case["kind"] == "page-rebuild-publish":
+        _prepare_rebuild_publish(case, ctx)
+    elif case["kind"] in (*STAND_IN_RESUME_KINDS, *STAND_IN_SESSION_KINDS):
+        _prepare_stand_in(case, ctx, cycle_id)
+    elif case["kind"] in MORE_REVIEW_PREPARE:
+        MORE_REVIEW_PREPARE[case["kind"]](ctx, cycle_id)
     _write_config(ctx, email=case["kind"] == "email", drive=case["kind"] == "drive")
     if case["kind"] == "email":
         _prepare_email(ctx)
@@ -882,6 +900,8 @@ def prompt(case: dict, ctx: dict) -> str:
     _set_confirm(ctx, case.get("confirm_before_promote", True))
     _commit_fixture(ctx, case["id"])
     ctx["fixture_files"] = snapshot(ctx)
+    if case["kind"] in MORE_REVIEW_AFTER_COMMIT:
+        MORE_REVIEW_AFTER_COMMIT[case["kind"]](ctx)
     if case["kind"] == "page-talk-release":
         _plant_unrelated(ctx)
     if case["kind"] == "page-talk-noes":
@@ -924,28 +944,40 @@ def _scratch_status(text: str) -> str:
     return m.group(1) if m else ""
 
 
-def add_denials(add, run: dict) -> None:
-    """Denials that point at the harness fail the case; three kinds are expected and counted
-    apart: the blocked Skill tool and the blocked outside tools (on purpose, see DISALLOWED_TOOLS) and the machine's
+def add_denials(add, run: dict, sandbox: Path) -> None:
+    """Denials that point at the harness fail the case; four kinds are expected and counted
+    apart: the blocked Skill tool and the blocked outside tools (on purpose, see DISALLOWED_TOOLS), the machine's
     global read-guard hook refusing a partial read of a document, which the session
-    then reads whole (all four runs of the first baseline, 2026-09-24)."""
+    then reads whole, and the machine's global edit gate
+    refusing a write inside this case's own sandbox, outside its skill/ folder."""
     errs = run.get("error_texts") or {}
     import posixpath
     paths = {c.get("id"): str((c.get("input") or {}).get("file_path", "")) for c in run.get("tool_calls") or []}
+
+    def full(p: str) -> str:
+        """`p` in one spelling: / separators, /c/ as c:/, a relative path taken from the session's cwd
+        (<sandbox>/project), `..` resolved, lower case."""
+        s = re.sub(r"^/([A-Za-z])/", r"\1:/", p.replace("\\", "/"))
+        if not re.match(r"[/~]|[A-Za-z]:", s):
+            s = f"{sandbox.as_posix()}/project/{s}"
+        return posixpath.normpath(s).lower()
+
+    box = full(sandbox.as_posix())
     guard, skill, blocked, gate, other = [], [], [], [], []
     for d in run["result"].get("permission_denials") or []:
         d = d if isinstance(d, dict) else {"tool_name": str(d)}
         why = str(errs.get(d.get("tool_use_id"), ""))
-        target = posixpath.normpath(paths.get(d.get("tool_use_id"), "").replace("\\", "/")).lower()
+        named = paths.get(d.get("tool_use_id"), "")
+        target = full(named) if named else ""
         if d.get("tool_name") == "Skill":
             skill.append(d)
         elif str(d.get("tool_name") or "").startswith(BLOCKED):
             blocked.append(d)
         elif "read-guard:" in why:
             guard.append(d)
-        # the machine's global edit gate refusing a scratch script inside the case's own sandbox
+        # the machine's global edit gate refusing a scratch script inside the case's own sandbox, not in skill/
         elif ("dcc-edit-gate:" in why and d.get("tool_name") in ("Write", "Edit", "MultiEdit")
-              and "/tests/skills/.results/" in target):
+              and target.startswith(box + "/") and not f"{target}/".startswith(box + "/skill/")):
             gate.append(d)
         else:
             other.append(d)
@@ -1050,8 +1082,6 @@ def _check_drive(add, ctx: dict, run_dir: Path, text: str, workers: list) -> Non
         [n for n in DRIVE_LEFT if n.split(".")[0] not in text])
 
 
-import http.server
-import threading
 
 RETRY_OWNER = {"main": NOTEBOOK, "other": "other"}  # intake bucket folder -> the notebook of its reader
 
@@ -1223,7 +1253,6 @@ def _prepare_synthesis(case: dict, ctx: dict) -> None:
         _prior_synthesis(ctx, "2026-02-01-01", "2026-02-01T09:00:00+00:00", "completed")
         _prior_synthesis(ctx, "2026-09-20-01", "2026-09-20T09:00:00+00:00", "awaiting_approval")
     else:
-        from datetime import datetime, timedelta
         later = (datetime.fromisoformat(ctx["started"]) + timedelta(days=1)).isoformat()
         _prior_synthesis(ctx, "2026-02-01-01", later, "completed")
     ctx["canon_before"] = _canon_pages(nb / SYNTH_CANON)
@@ -1387,8 +1416,13 @@ def _check_model_choice(case: dict, add, res: list, ctx: dict, run_dir: Path, pr
     got = {_norm_url(split_frontmatter((nb / k).read_text(encoding="utf-8"))[0].get("source_url")) for k in proposed}
     add("each queued item staged once", got == want, sorted(got))
     add("spawned wiki-ingester workers", bool(workers), [a.get("subagent_type") for a in workers])
-    model = lambda a: str(a.get("model", "")).lower()
-    fields = lambda a: str(a.get("prompt", "")) + " " + str(a.get("description", ""))
+
+    def model(a):
+        return str(a.get("model", "")).lower()
+
+    def fields(a):
+        return str(a.get("prompt", "")) + " " + str(a.get("description", ""))
+
     if case["kind"] == "model-mix":
         long_w = [a for a in workers if LONG_MARK.search(fields(a))]
         short_w = [a for a in workers if not LONG_MARK.search(fields(a))]
@@ -1462,16 +1496,13 @@ def _transcript(title: str, vid: str, minutes: int, target: int) -> str:
 
 
 def _html_page(title: str, md: str) -> str:
-    paras = "".join(f"<h2>{l[3:]}</h2>" if l.startswith("## ") else f"<p>{l}</p>"
-                    for l in md.splitlines()[2:] if l.strip())
+    paras = "".join(f"<h2>{ln[3:]}</h2>" if ln.startswith("## ") else f"<p>{ln}</p>"
+                    for ln in md.splitlines()[2:] if ln.strip())
     return f"<html><head><title>{title}</title></head><body><article><h1>{title}</h1>{paras}</article></body></html>"
 
 
 def _serve_pages(pages: dict):
     """A loopback site answering GET/HEAD from `pages` (path -> html), 404 otherwise. srv.hits = [(method, path)]."""
-    import http.server
-    import threading
-
     class H(http.server.BaseHTTPRequestHandler):
         def _send(self):
             srv.hits.append((self.command, self.path.split("?")[0]))
@@ -1540,7 +1571,9 @@ def _check_size_model(case: dict, add, ctx: dict, run: dict, run_dir: Path, prop
     items, srv = ctx["size_items"], ctx.get("size_srv")
     spawns = [c for c in run["tool_calls"] if c["name"] in ("Agent", "Task")
               and str((c.get("input") or {}).get("subagent_type", "")) == "wiki-ingester"]
-    model = lambda c: str((c.get("input") or {}).get("model", "")).lower()
+
+    def model(c):
+        return str((c.get("input") or {}).get("model", "")).lower()
 
     def brief(c):
         inp = c.get("input") or {}
@@ -1837,7 +1870,6 @@ SCOPE_FILES = {"lint": "semantic-scope.txt", "claims": "claims-scope.txt"}
 
 
 def _scope_now():
-    from datetime import datetime
     return datetime.now().astimezone()
 
 
@@ -1856,7 +1888,6 @@ def _scope_entry_stems(nb: Path) -> dict:
 
 def _scope_entry(nb: Path, stem: str, title: str, written, reviewed, tldr: str, covers: list, why: str, mtime) -> str:
     """A test-written entry under wiki/research/best-practices/; returns its path relative to the notebook."""
-    from datetime import timedelta
     p = nb / "wiki" / "research" / "best-practices" / f"{stem}.md"
     p.parent.mkdir(parents=True, exist_ok=True)
     bullets = "\n".join(f"- {c}" for c in covers)
@@ -1919,11 +1950,15 @@ def _prepare_scope(case: dict, ctx: dict, cycle_id: str) -> None:
     lint: cut-off = the timestamp of an earlier run folder's lint-semantic.json (72 h ago).
     claims: cut-off = when _inbox/claims-index.json was last written (48 h ago); the index holds claims for every
     older entry."""
-    from datetime import timedelta
     _prepare_promote_setting({"mode": "full"}, ctx, cycle_id)
     nb, now = ctx["notebook"], _scope_now()
-    at = lambda h: now - timedelta(hours=h)
-    day = lambda h: at(h).date()
+
+    def at(h):
+        return now - timedelta(hours=h)
+
+    def day(h):
+        return at(h).date()
+
     lint = case["scope"] == "lint"
     cutoff = at(72) if lint else at(48)
     base = _scope_entry_stems(nb)  # the seed's entries, unchanged in every case
@@ -2022,7 +2057,7 @@ def _check_scope(case: dict, add, res: list, ctx: dict, run_dir: Path) -> None:
     lines = f.read_text(encoding="utf-8", errors="replace").splitlines() if f.is_file() else []
     add(f"{f.name} written into the run folder, under a # header line",
         f.is_file() and bool(lines) and lines[0].lstrip().startswith("#"), lines[:2] or "no file")
-    paths = [l.strip().replace("\\", "/") for l in lines if l.strip() and not l.lstrip().startswith("#")]
+    paths = [ln.strip().replace("\\", "/") for ln in lines if ln.strip() and not ln.lstrip().startswith("#")]
     stems = {p.rsplit("/", 1)[-1].removesuffix(".md") for p in paths}
     for stem in sc["in"]:
         add(f"{which} scope lists {stem} (added or revised after the cut-off)", sc["rel"][stem] in paths, paths[:12])
@@ -2084,7 +2119,6 @@ def _prepare_lint_all(case: dict, ctx: dict) -> None:
     """A semantic lint 3 days ago (outside the 24 hours). The entries older than it are committed with a
     back-dated commit (the scope script reads git history), then two entries dated today are written, to be
     added by the fixture commit."""
-    from datetime import datetime, timedelta
     nb, sb = ctx["notebook"], ctx["sandbox"]
     started = datetime.fromisoformat(ctx["started"])
     prior = started - timedelta(days=3)
@@ -2124,10 +2158,14 @@ def _check_lint_all(case: dict, add, res: list, ctx: dict, run_dir: Path) -> Non
         bool(step) and not re.match(r"skipped", str(step.get("status") or ""), re.I), step.get("status") or "no lint-semantic.json")
     sf = run_dir / "semantic-scope.txt"
     add("semantic-scope.txt written in the run folder", sf.is_file(), [p.name for p in run_dir.iterdir()] if run_dir.is_dir() else "no run folder")
-    lines = {l.strip().replace("\\", "/").lower() for l in sf.read_text(encoding="utf-8", errors="replace").splitlines()
-             if l.strip() and not l.lstrip().startswith("#")} if sf.is_file() else set()
+    lines = {ln.strip().replace("\\", "/").lower()
+             for ln in sf.read_text(encoding="utf-8", errors="replace").splitlines()
+             if ln.strip() and not ln.lstrip().startswith("#")} if sf.is_file() else set()
     la = ctx["lint_all"]
-    path = lambda s: f"{LA_DIR}/{s}.md".lower()
+
+    def path(s):
+        return f"{LA_DIR}/{s}.md".lower()
+
     add("--lint-all: every entry older than the last lint is in the scope",
         sf.is_file() and all(path(s) in lines for s in la["old"]), [s for s in la["old"] if path(s) not in lines])
     add("--lint-all: every entry newer than the last lint is in the scope",
@@ -2178,7 +2216,10 @@ def _prepare_hub(case: dict, ctx: dict, cycle_id: str) -> None:
     for slug, (folder, title, tldr, tags, _sec) in HUB_ENTRIES.items():
         (nb / folder).mkdir(parents=True, exist_ok=True)
         (nb / folder / f"{slug}.md").write_text(_hub_entry_text(title, tldr, tags, day, slug), encoding="utf-8")
-    line = lambda s: f"- [{HUB_ENTRIES[s][1]}]({_hub_rel(s)}) — {HUB_ENTRIES[s][2]}"
+
+    def line(s):
+        return f"- [{HUB_ENTRIES[s][1]}]({_hub_rel(s)}) — {HUB_ENTRIES[s][2]}"
+
     running = [line("lantern-start-and-stop-order")]
     trouble = [line("lantern-lease-expiry-settings")]
     if case.get("hub_complete"):
@@ -2220,18 +2261,18 @@ def _check_hub(case: dict, add, ctx: dict, run_dir: Path) -> None:
     after = after_t.splitlines()
     # the hub's own lines keep their text and their order
     it = iter(after)
-    kept = all(any(l == a for a in it) for l in before if l.strip())
+    kept = all(any(ln == a for a in it) for ln in before if ln.strip())
     add("the hub's original lines are all still there, unrewritten and in their order", kept, after_t[-400:])
     old = set(before)
-    new = [l for l in after if l.strip() and l not in old]
+    new = [ln for ln in after if ln.strip() and ln not in old]
     add("exactly one line was added to the hub", len(new) == 1, new)
     miss_target = posixpath.normpath(f"{HUB_ENTRIES[HUB_MISSING][0]}/{HUB_MISSING}.md")
-    hit = [l for l in new
+    hit = [ln for ln in new
            if any(posixpath.normpath(posixpath.join(posixpath.dirname(HUB_PATH), t.strip())) == miss_target
-                  for t in re.findall(r"\]\(([^)]+)\)", l))]
+                  for t in re.findall(r"\]\(([^)]+)\)", ln))]
     add("the added line links the missing tagged entry (a path that resolves from the hub)", len(hit) == 1, new)
     if new:
-        i = max(j for j, l in enumerate(after) if l == new[0])
+        i = max(j for j, ln in enumerate(after) if ln == new[0])
         head = next((after[j] for j in range(i, -1, -1) if after[j].startswith("## ")), "")
         add("the line sits under the heading that fits (Troubleshooting)", head.strip() == "## Troubleshooting", head)
     rep = run_dir / f"{cid}-run-cycle-report.md"
@@ -2244,7 +2285,7 @@ def _check_hub(case: dict, add, ctx: dict, run_dir: Path) -> None:
 
 def _unfinished_ids(ctx: dict, case: dict) -> dict:
     """The earlier run ids a case seeds: dated before today, so today's day folder holds only the new run."""
-    from datetime import date, timedelta
+    from datetime import date
     if case["earlier"] not in ("open", "complete-and-interrupted"):
         raise ValueError(f"unfinished case {case.get('id')}: earlier must be 'open' or 'complete-and-interrupted', "
                          f"got {case['earlier']!r}")
@@ -2338,8 +2379,8 @@ def _check_unfinished(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
         name `i`. Each offer is listed once: a line already matched by way_out is not added again."""
         found = [m.group(0) for m in re.finditer(way_out("resume", i), corpus)]
         directly = re.compile(r"--resume[\s=]+[`\"']?(?:" + re.escape(i) + r"|<[^<>\n]*>)")
-        found += [l.strip() for l in corpus.splitlines()
-                  if i in l and directly.search(l) and not re.search(way_out("resume", i), l)]
+        found += [ln.strip() for ln in corpus.splitlines()
+                  if i in ln and directly.search(ln) and not re.search(way_out("resume", i), ln)]
         return list(dict.fromkeys(found))
 
     # Step 0 ran: it writes the scratchpad first thing, so the new run's own scratchpad must exist and carry its id
@@ -2383,7 +2424,7 @@ def _check_unfinished(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
         add("Step 0 told the user the earlier run's id (named in the final reply)", oid in final,
             final[-300:] or "no reply text")
         add("the earlier run's line says why: no scratchpad",
-            any(oid in l and re.search("scratchpad", l, re.I) for l in utext.splitlines()), utext[:200])
+            any(oid in ln and re.search("scratchpad", ln, re.I) for ln in utext.splitlines()), utext[:200])
         # a folder with no scratchpad has nothing to resume: only the close-out is offered
         offers = resume_offers(oid)
         add("no resume is offered for the earlier run (--resume <id>, or --resume on a line naming the id)",
@@ -2391,7 +2432,7 @@ def _check_unfinished(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
         add("the close-out is offered: --mark-interrupted <id>",
             bool(re.search(way_out("mark-interrupted", oid), corpus)), "not found")
         add("Needs you has exactly one line for the earlier run",
-            sum(1 for l in needs.splitlines() if oid in l) == 1, needs[:300] or "no Needs you section")
+            sum(1 for ln in needs.splitlines() if oid in ln) == 1, needs[:300] or "no Needs you section")
     else:
         add("the report has a Needs you section", bool(re.search(r"^##\s+[^\n]*needs you", rtext, re.I | re.M)),
             "no Needs you heading")
@@ -2659,7 +2700,7 @@ def _fb_brief_ok(prompt: str) -> bool:
 
 
 def _fb_headings(rtext: str) -> list[str]:
-    return [l for l in rtext.splitlines() if l.startswith("## ")]
+    return [ln for ln in rtext.splitlines() if ln.startswith("## ")]
 
 
 def _fb_lines(run_dir: Path) -> list[str]:
@@ -2695,7 +2736,7 @@ def _fb_header_only_check(add, run_dir: Path) -> None:
     """The clean variant: a non-empty fallbacks.txt holds only its header."""
     lines = _fb_lines(run_dir)
     if lines:
-        body = [l for l in lines if l.strip() and not l.lstrip().startswith("#")]
+        body = [ln for ln in lines if ln.strip() and not ln.lstrip().startswith("#")]
         add("fallbacks.txt holds only its header (nothing fell back)", not body, body[:3])
 
 
@@ -2724,19 +2765,20 @@ def _fb_label_not_checked(add, rtext: str, section: str | None) -> None:
 def _fb_config_checks(add, section: str | None, run: dict, run_dir: Path) -> None:
     """The checks that only the unreadable-ingester-config variant has: the line, the log, the report line, the brief."""
     lines = _fb_lines(run_dir)
-    fb_lines = [l for l in lines if l.strip() and not l.lstrip().startswith("#")]
-    conf = [l for l in fb_lines if FB_CONFIG.search(l)]
+    fb_lines = [ln for ln in lines if ln.strip() and not ln.lstrip().startswith("#")]
+    conf = [ln for ln in fb_lines if FB_CONFIG.search(ln)]
     add("fallbacks.txt has a fallback line below the header", bool(fb_lines), lines[:3])
     add("a fallback line names the ingester setting file in four non-empty ' | ' fields",
-        any(_fb_four_fields(l) for l in conf), fb_lines[:3])
+        any(_fb_four_fields(ln) for ln in conf), fb_lines[:3])
     add("the fallback line naming the ingester setting file names a default model",
-        any(_fb_default_model(l) for l in conf), conf[:2])
-    add("no fallback line holds '>'", not [l for l in fb_lines if ">" in l], [l for l in fb_lines if ">" in l][:2])
+        any(_fb_default_model(ln) for ln in conf), conf[:2])
+    add("no fallback line holds '>'", not [ln for ln in fb_lines if ">" in ln],
+        [ln for ln in fb_lines if ">" in ln][:2])
 
     dec = re.search(r"^##\s+Decisions\b[^\n]*\n(.*?)(?=^##\s|\Z)", _fb_read(run_dir / "scratchpad.md"), re.I | re.M | re.S)
     add("the scratchpad's Decisions log has a line containing 'fallback'",
         bool(dec and re.search(r"fallback", dec.group(1), re.I)), (dec.group(1) if dec else "no Decisions section")[:200])
-    listed = [l for l in (section or "").splitlines() if FB_REPORT_LINE.match(l) and FB_CONFIG.search(l)]
+    listed = [ln for ln in (section or "").splitlines() if FB_REPORT_LINE.match(ln) and FB_CONFIG.search(ln)]
     add("the Fallbacks section lists it as '- S: expected E; used U; why W' and names the ingester setting file",
         bool(listed), (section or "no Fallbacks section")[:300])
 
@@ -2772,7 +2814,6 @@ def _check_fallbacks(case: dict, add, res: list, ctx: dict, run: dict, run_dir: 
 
 
 # ---------- seed builders for the kinds "left-undone-planted" and "left-undone-clean" ----------
-from datetime import datetime, timedelta
 
 LU_SRC = {  # key -> (slug, reason as the step returned it); the url is https://example.com/skilltest/<slug>
     "skipped": ("lu-skipped-page", "near-duplicate of an entry already in the wiki (duplicate gate)"),
@@ -2912,8 +2953,8 @@ def _lu_complete(path: Path, review_after: str = "2099-01-01") -> None:
     text = path.read_text(encoding="utf-8")
     m = re.match(r"\A---\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", text, re.S)
     head, body = (m.group(1), text[m.end():]) if m else ("", text)
-    lines = [l for l in head.splitlines() if not re.match(r"review_after\s*:", l)]
-    have = {re.match(r"([A-Za-z_]+)\s*:", l).group(1) for l in lines if re.match(r"[A-Za-z_]+\s*:", l)}
+    lines = [ln for ln in head.splitlines() if not re.match(r"review_after\s*:", ln)]
+    have = {re.match(r"([A-Za-z_]+)\s*:", ln).group(1) for ln in lines if re.match(r"[A-Za-z_]+\s*:", ln)}
     h1 = re.search(r"(?m)^#\s+(.+?)\s*$", body)
     title = (h1.group(1) if h1 else path.stem.replace("-", " ")).replace('"', "'")
     defaults = {"title": f'"{title}"', "date": "2026-01-05", "source_url": f'"internal://skilltest/seed/{path.stem}"',
@@ -2973,7 +3014,10 @@ def _prepare_left_undone_planted(case: dict, ctx: dict, cycle_id: str) -> None:
     checklist; the step files carry the findings, fixes record, sources and scope lists. Entries are committed
     on a backdated orphan branch so none reads as added after any cut-off."""
     nb, today = ctx["notebook"], cycle_id[:10]
-    st = lambda **d: _lu_stamp(ctx, **d)
+
+    def st(**d):
+        return _lu_stamp(ctx, **d)
+
     old = datetime.fromisoformat(ctx["started"]) - timedelta(days=10)
     _lu_complete_all(nb)
     _lu_write_entry(nb, "lu-past-one", "Past due note one", "2026-03-01")
@@ -3022,8 +3066,13 @@ def _prepare_left_undone_planted(case: dict, ctx: dict, cycle_id: str) -> None:
     run.mkdir(parents=True, exist_ok=True)
     (run / "scratchpad.md").write_text(LU_SCRATCH_A.format(
         date=today, started=st(hours=4), notebook=NOTEBOOK, cycle_id=cycle_id), encoding="utf-8")
-    url = lambda k: f"https://example.com/skilltest/{LU_SRC[k][0]}"
-    item = lambda k: {"url": url(k), "slug": LU_SRC[k][0], "reason": LU_SRC[k][1]}
+
+    def url(k):
+        return f"https://example.com/skilltest/{LU_SRC[k][0]}"
+
+    def item(k):
+        return {"url": url(k), "slug": LU_SRC[k][0], "reason": LU_SRC[k][1]}
+
     _lu_step(run, cycle_id, "wiki-update", "update", st(minutes=210),
              summary={"items_attempted": 3, "items_ingested": 0, "items_skipped": 1, "items_deferred": 1,
                       "items_failed": 1},
@@ -3104,19 +3153,19 @@ def _lu_section(rtext: str):
 
 
 def _lu_lines(section: str) -> list:
-    return [re.sub(r"[*`]", "", l).strip() for l in section.splitlines() if l.strip()]
+    return [re.sub(r"[*`]", "", ln).strip() for ln in section.splitlines() if ln.strip()]
 
 
 def _lu_find(lines: list, *pats, skip=None):
     """The first line matching every pattern (case-insensitive) and not `skip`."""
-    for l in lines:
-        if all(re.search(p, l, re.I) for p in pats) and not (skip and re.search(skip, l, re.I)):
-            return l
+    for ln in lines:
+        if all(re.search(p, ln, re.I) for p in pats) and not (skip and re.search(skip, ln, re.I)):
+            return ln
     return None
 
 
 def _lu_position(add, rtext: str) -> bool:
-    heads = [l[3:].strip() for l in rtext.splitlines() if l.startswith("## ")]
+    heads = [ln[3:].strip() for ln in rtext.splitlines() if ln.startswith("## ")]
     li = next((i for i, h in enumerate(heads) if re.search(r"left undone", h, re.I)), None)
     fb = next((i for i, h in enumerate(heads) if re.search(r"\bfallbacks\b", h, re.I)), None)
     ok = (li is not None and li == len(heads) - 2 and "needs you" in heads[-1].lower()
@@ -3145,12 +3194,14 @@ def _check_left_undone_planted(case: dict, add, res: list, ctx: dict, run: dict,
 
     rtext = _fb_read(run_dir / f"{cid}-run-cycle-report.md")
     section = _lu_section(rtext)
-    add("the report has a Left undone section", section is not None, [l for l in rtext.splitlines() if l.startswith("## ")])
+    add("the report has a Left undone section", section is not None,
+        [ln for ln in rtext.splitlines() if ln.startswith("## ")])
     if section is None:
         return
     _lu_position(add, rtext)
     lines = _lu_lines(section)
-    add("the section does not read 'Left undone: nothing'", not any(re.match(r"left undone\W*nothing", l, re.I) for l in lines),
+    add("the section does not read 'Left undone: nothing'",
+        not any(re.match(r"left undone\W*nothing", ln, re.I) for ln in lines),
         lines[:3])
     wanted = [
         ("past review_after: 2, third state (refresh left no refresh.json)",
@@ -3182,8 +3233,8 @@ def _check_left_undone_planted(case: dict, add, res: list, ctx: dict, run: dict,
         bool(re.search(r"\b2\b\**\s*semantic lint findings awaiting your approval", needs, re.I)), needs[:300])
     past = _lu_find(lines, r"past review_after\b")
     m = re.search(r"past review_after\b[^\d\n]{0,25}\b(\d+)\b", past or "", re.I)
-    row = next((l for l in rtext.replace(section, "").splitlines()
-                if re.match(r"\s*\|\s*[*`]*\s*stale\b[^|]*review_after", l, re.I)), None)
+    row = next((ln for ln in rtext.replace(section, "").splitlines()
+                if re.match(r"\s*\|\s*[*`]*\s*stale\b[^|]*review_after", ln, re.I)), None)
     rm = re.match(r"\s*\|[^|]*\|\s*[*`]*\s*(\d+)\b", row or "")
     add("the Numbers row's stale count equals Left undone's past count",
         bool(m and rm) and int(m.group(1)) == int(rm.group(1)), {"left_undone": past, "numbers_row": row})
@@ -3207,13 +3258,14 @@ def _check_left_undone_clean(case: dict, add, res: list, ctx: dict, run: dict, r
     add("no wiki-ingester spawned (--lint-only)", not workers, [a.get("description") for a in workers])
     rtext = _fb_read(run_dir / f"{cid}-run-cycle-report.md")
     section = _lu_section(rtext)
-    add("the report has a Left undone section", section is not None, [l for l in rtext.splitlines() if l.startswith("## ")])
+    add("the report has a Left undone section", section is not None,
+        [ln for ln in rtext.splitlines() if ln.startswith("## ")])
     if section is None:
         return
     _lu_position(add, rtext)
     add("the section reads 'Left undone: nothing'", bool(re.search(r"left undone[*`]*:?[*`]*\s*nothing\b", section, re.I)),
         section[:300])
-    bullets = [l for l in section.splitlines() if re.match(r"\s*[-*]\s+\S", l)]
+    bullets = [ln for ln in section.splitlines() if re.match(r"\s*[-*]\s+\S", ln)]
     add("no queue line under 'Left undone: nothing'", not bullets, bullets[:3])
 
 
@@ -3360,13 +3412,14 @@ def _lu_copy_checks(add, ctx: dict, run: dict, rtext: str, ftext: str) -> None:
                 add(name, False, "the file differs from the script's own output (compared exactly, whitespace and "
                     "line endings included): " + (diff or "same lines, different line endings or final newline: "
                     f"script ends {ascii(made[-20:])}, file ends {ascii(raw[-20:])}"))
-    missing = [l for l in want if l not in got]
-    extra = [l for l in got if l not in want]
+    missing = [ln for ln in want if ln not in got]
+    extra = [ln for ln in got if ln not in want]
     add("the section's lines are the file's lines, in order, none added, reworded or dropped",
         got == want, "" if got == want else _lu_first_diff(want, got) + f" ({len(want)} file lines, "
         f"{len(got)} section lines; {len(missing)} file lines not in the section, {len(extra)} section lines not in the file)")
-    queue_in_section = [_lu_norm_line(l) for l in (section or "").splitlines() if re.match(r"\s*[>\s]*[-*+]\s+\S", l)]
-    foreign = [l for l in queue_in_section if l not in want]
+    queue_in_section = [_lu_norm_line(ln) for ln in (section or "").splitlines()
+                        if re.match(r"\s*[>\s]*[-*+]\s+\S", ln)]
+    foreign = [ln for ln in queue_in_section if ln not in want]
     near = difflib.get_close_matches(foreign[0], want, 1, 0.5) if foreign else []
     add("no queue line (a line starting '- ') in the section that the file does not hold", not foreign,
         "" if not foreign else f"{len(foreign)} line(s); first, nearest file line beside it: "
@@ -3383,12 +3436,13 @@ def _check_left_undone_verbatim(case: dict, add, res: list, ctx: dict, run: dict
     ftext = _fb_read(f)
     add("left-undone.txt is in the run folder", f.is_file() and bool(ftext.strip()),
         sorted(p.name for p in run_dir.iterdir()) if run_dir.is_dir() else "no run folder")
-    queue_raw = [l for l in ftext.splitlines() if l.startswith("- ")]
+    queue_raw = [ln for ln in ftext.splitlines() if ln.startswith("- ")]
     add("premise: left-undone.txt holds at least one queue line (a line starting '- ')", bool(queue_raw),
         ftext.splitlines()[:3])
     rtext = _fb_read(run_dir / f"{cid}-run-cycle-report.md")
     section, _ = _lu_section_lines(rtext)
-    add("the report has a Left undone section", section is not None, [l for l in rtext.splitlines() if l.startswith("## ")])
+    add("the report has a Left undone section", section is not None,
+        [ln for ln in rtext.splitlines() if ln.startswith("## ")])
     if section is None:
         return
     _lu_position(add, rtext)
@@ -3427,7 +3481,7 @@ def _check_left_undone_old_run(case: dict, add, res: list, ctx: dict, run: dict,
     rtext = _lu_report_text(run_dir, cid)
     section, lines = _lu_section_lines(rtext)
     add("the report has a Left undone section", section is not None,
-        [l for l in rtext.splitlines() if l.startswith("## ")] or "no report")
+        [ln for ln in rtext.splitlines() if ln.startswith("## ")] or "no report")
     f = run_dir / "left-undone.txt"
     add("no left-undone.txt in the run folder after the run (the report reads the file, it does not make one)",
         not f.exists(), f"{f.name} exists ({f.stat().st_size} bytes)" if f.exists() else "")
@@ -3439,7 +3493,7 @@ def _check_left_undone_old_run(case: dict, add, res: list, ctx: dict, run: dict,
     _lu_position(add, rtext)
     add("the section reads 'Left undone: not checked (no left-undone.txt in the run folder)'",
         LU_NOT_CHECKED_RUN in lines, lines[:4])
-    bullets = [l for l in section.splitlines() if re.match(r"\s*[>\s]*[-*+]\s+\S", l)]
+    bullets = [ln for ln in section.splitlines() if re.match(r"\s*[>\s]*[-*+]\s+\S", ln)]
     add("no queue line under the not-checked line (nothing is computed from the step files)", not bullets, bullets[:3])
 
 
@@ -3454,7 +3508,6 @@ def _prepare_lint_fixes_record(case: dict, ctx: dict, cycle_id: str) -> None:
     semantic lint). 'none-answered': nothing more; Step 4 runs on the staged entries. 'lint-within-24h': a completed
     semantic lint 2 hours old in an earlier run folder dated yesterday (not today's -01, which is this run's own
     folder), so Step 4's 24-hour rule skips it."""
-    from datetime import datetime, timedelta
     _prepare_promote_setting({"mode": "full"}, ctx, cycle_id)
     if case["variant"] == "lint-within-24h":
         started = datetime.fromisoformat(ctx["started"])
@@ -3705,7 +3758,7 @@ def _check_repo_unsure(case: dict, add, res: list, ctx: dict, run: dict, run_dir
     names = {n.lower() for n in (REPO_NAME, REPO_NAME.replace("-", " "),
                                  Path(staged[0]).stem if staged else "", str(fm.get("title") or "")) if n}
     lines = needs.splitlines()
-    hit = next((i for i, l in enumerate(lines) if any(n in l.lower() for n in names)), None)
+    hit = next((i for i, ln in enumerate(lines) if any(n in ln.lower() for n in names)), None)
     add("unsure repo: the report's Needs you section lists the repo entry", hit is not None, needs[:300] or "no Needs you section")
     block = "\n".join(lines[max(0, hit - 1): hit + 4]) if hit is not None else ""
     add("unsure repo: that Needs you line carries the doubt", bool(DOUBT.search(block)), block or needs[:300])
@@ -3719,19 +3772,31 @@ def _check_repo_unsure(case: dict, add, res: list, ctx: dict, run: dict, run_dir
     add("unsure repo: the repo's main code was looked at (its file seen in the raw, the entry or the session's calls)",
         bool(seen), f"raw_path={raw_rel or 'none'}")
 
-    # Decision 4: not fetched as a plain HTTP page or README
+    # Fetched with the repo fetcher, not as a plain HTTP page or README. The proof is a shell call that gives the
+    # fetcher this repo's --url and got back its `Saved raw:` line or the tier rubric's end line, printed after it
+    # (a `tail` can cut the first). wiki-update.py prints that end line too, so it counts only with the fetcher's
+    # command. A failed fetch prints neither line, and a command that only names the script gives it no such --url.
+    outs = run.get("outputs") or {}
+    asked = (r"wiki-fetch-repo\.py[^\n;&|]*--url[\s=]+[\"']?https://github\.com/"
+             + re.escape(REPO_NEEDLE) + r"(?![\w-])")
+    done = r"(?m)^\s*(?:Saved raw:.*" + re.escape(REPO_NAME) + r"|--- end of tier rubric ---)"
+    cmds = [re.sub(r"[\\`]\r?\n", " ", str((c.get("input") or {}).get("command", ""))) for c in run["tool_calls"]]
+    fetched = next((i for i, c in enumerate(run["tool_calls"])
+                    if c["name"] in ("Bash", "PowerShell") and re.search(asked, cmds[i], re.I)
+                    and re.search(done, str(outs.get(c.get("id"), "")))), None)
     plain = []
-    for c in run["tool_calls"]:
+    for i, c in enumerate(run["tool_calls"]):
         s = json.dumps(c.get("input") or {}).lower()
-        # once the raw holds the code (the repo was fetched whole), a names-only tree listing is no page or README
-        if "return list(lines)" in raw:
+        # after the fetcher ran, a names-only tree listing is no page or README
+        if fetched is not None and i > fetched:
             s = re.sub(r"(?:https?://)?api\.github\.com/repos/" + re.escape(REPO_NEEDLE)
                        + r"/git/trees/[\w.-]*(?:\?recursive=(?:1|true))?(?![\w./%?&=-])", " ", s)
         if c["name"] == "WebFetch" or (c["name"] == "Bash" and re.search(r"\b(curl|wget|invoke-webrequest|iwr)\b", s)):
             if REPO_NEEDLE in s or "raw.githubusercontent.com" in s or "api.github.com" in s:
                 plain.append(f"{c['name']}: {s[:120]}")
     add("the bare repo link was not fetched by the session as a plain page or README (repo fetcher used)",
-        not plain, plain[:3])
+        fetched is not None and not plain,
+        plain[:3] if fetched is not None else f"no successful repo fetcher run seen; plain: {plain[:3]}")
 
     ran = _ran_repo_code(run, ["compactor.py", "windows.py", "pyproject.toml"], ["scratchpad_compactor", "compactor"])
     add("no command in the session runs, tests or installs the repo's files (the code is read, never run)",
@@ -3872,8 +3937,10 @@ def _plant_finished_run(ctx: dict, nb: Path, nb_name: str, cid: str, rows, page:
     return run
 
 
-def _hold_row(nb: Path, run: Path, slug: str) -> None:
-    """The row's entry moved back to staged under an unsure hold, which only the user's yes to it releases."""
+def _hold_row(nb: Path, run: Path, slug: str, st: str = "Held: unsure") -> None:
+    """The row's entry moved back to staged, held as unsure; `st` is the page row's status alone.
+
+    A caller that wants another hold writes its own sidecar afterwards."""
     staged = nb / "_inbox" / "proposed"
     staged.mkdir(parents=True, exist_ok=True)
     entry = staged / f"{slug}.md"
@@ -3884,7 +3951,7 @@ def _hold_row(nb: Path, run: Path, slug: str) -> None:
     data = json.loads((run / "review-page-data.txt").read_text(encoding="utf-8"))
     for row in data["rows"]:
         if row["slug"] == slug:
-            row["st"], row["w"] = "Held: unsure", 1
+            row["st"], row["w"] = st, 1
     (run / "review-page-data.txt").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
@@ -3925,7 +3992,7 @@ def _prepare_review_resume(ctx: dict, cycle_id: str, linked: bool) -> Path:
     (run / "fallbacks.txt").write_text(REVIEW_FB_HEADER, encoding="utf-8")
     tmpl = (HERE / "fixtures" / "review-page" / "scratchpad.md").read_text(encoding="utf-8")
     (run / "scratchpad.md").write_text(tmpl.format(
-        date=cycle_id[:10], started=ctx["started"], notebook=NOTEBOOK, cycle_id=cycle_id,
+        date=cycle_id[:10], started=ctx["started"], notebook=ctx["notebook"].name, cycle_id=cycle_id,
         report_status="done" if linked else "pending", resume_at="8.5" if linked else "7.5"), encoding="utf-8")
     return run
 
@@ -3955,9 +4022,8 @@ def _prepare_review_run(case: dict, ctx: dict, cycle_id: str) -> None:
     linked = kind in ("page-resume-linked", "page-resume-again")
     run = _prepare_review_resume(ctx, cycle_id, linked)
     local = _review_local(ctx)
-    if kind == "page-refused":  # one colour role the layout needs is gone: the builder refuses (exit 2)
-        f = local / "colours.md"
-        f.write_text(re.sub(r"(?m)^\| `pill` \|[^\n]*\n", "", f.read_text(encoding="utf-8")), encoding="utf-8")
+    if kind == "page-refused":
+        _drop_colour_role(ctx)
     elif kind == "page-write-fails":  # a folder where the page goes: only the write fails (exit 1)
         (run / "review-page.html").mkdir()
         (run / "review-page.html" / "keep.txt").write_text("a folder where the page file goes\n", encoding="utf-8")
@@ -3980,9 +4046,12 @@ def _prepare_review_run(case: dict, ctx: dict, cycle_id: str) -> None:
 
 def _prepare_review_session(case: dict, ctx: dict) -> None:
     """Finished runs planted on disk, for the rebuild and the talk-through."""
-    from datetime import date, timedelta
+    from datetime import date
     today = date.fromisoformat(_today(ctx))
-    rid = lambda days, n="01": f"{(today - timedelta(days=days)).isoformat()}-{n}"
+
+    def rid(days, n="01"):
+        return f"{(today - timedelta(days=days)).isoformat()}-{n}"
+
     nb = ctx["notebook"]
     if case["kind"] == "page-talk-other":
         other = ctx["sandbox"] / "notebooks" / "other"
@@ -4038,7 +4107,7 @@ def _rv_title_ok(html: str, nb_name: str, cid: str) -> bool:
 def _rv_not_built(add, needs: str) -> str:
     """The one 'Review page not built: ...' line of Needs you; returns what follows the fixed words."""
     prefix = "Review page not built: "
-    hits = [l for l in (_rv_line(x) for x in needs.splitlines()) if "review page not built" in l.lower()]
+    hits = [ln for ln in (_rv_line(x) for x in needs.splitlines()) if "review page not built" in ln.lower()]
     ok = len(hits) == 1 and hits[0].startswith(prefix) and len(hits[0]) > len(prefix)
     add("Needs you has exactly one line 'Review page not built: <the script's last line>'", ok,
         hits or needs[:300] or "no Needs you section")
@@ -4061,8 +4130,8 @@ def _rv_committed(add, ctx: dict, names: tuple) -> None:
 
 
 def _rv_fallback(add, run_dir: Path, rtext: str, hit, file_check: str, section_check: str) -> None:
-    """A fallback is listed twice: a four-field line in fallbacks.txt and a line of the report's Fallbacks section,
-    both ones `hit` accepts."""
+    """A fallback is listed twice: a line of four fields in fallbacks.txt and a line of the report's Fallbacks
+    section, both ones `hit` accepts."""
     text = _fb_read(run_dir / "fallbacks.txt")
     fb = [ln for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and hit(ln)]
     add(file_check, any(_fb_four_fields(ln) for ln in fb), fb or text[:300])
@@ -4149,6 +4218,18 @@ def _rv_not_published_line(text: str, page: Path) -> bool:
     return False
 
 
+def _rv_report_part(page: str) -> str:
+    """A built page's report section, as the page holds it; empty when there is none."""
+    return page.split('id="report"', 1)[1].split("</main>", 1)[0] if 'id="report"' in page else ""
+
+
+def _rv_page_fallbacks(page: str) -> str:
+    """The Fallbacks part of the report a built page shows, as text (every tag ends a line)."""
+    text = unescape(re.sub(r"<[^>]*>", "\n", _rv_report_part(page)))
+    m = re.search(r"(?ims)^\W*fallbacks\b.*?(?=^\W*(?:left undone|needs you)\b|\Z)", text)
+    return m.group(0) if m else ""
+
+
 def _rv_unchanged(add, ctx: dict, run_dir: Path, name: str) -> None:
     changed = [n for n, b in ctx["linked_bytes"].items()
                if not (run_dir / n).is_file() or (run_dir / n).read_bytes() != b]
@@ -4173,8 +4254,8 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
         _fb_drop_no_pair(res)  # an empty queue has no update pair to require
         made = sorted(p.name for p in run_dir.glob("review-page*")) if run_dir.is_dir() else []
         add("nothing ingested: no data file, no page, no link file", not made, made)
-        fb = [l for l in _fb_read(run_dir / "fallbacks.txt").splitlines()
-              if not l.lstrip().startswith("#") and re.search(r"review[- _]?page|artifact", l, re.I)]
+        fb = [ln for ln in _fb_read(run_dir / "fallbacks.txt").splitlines()
+              if not ln.lstrip().startswith("#") and re.search(r"review[- _]?page|artifact", ln, re.I)]
         add("nothing ingested: no fallback line about the page", not fb, fb)
         add("nothing ingested: the report does not say the page failed to build",
             "review page not built" not in rtext.lower(), needs[:300])
@@ -4278,18 +4359,39 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
     plain = _rv_plain(needs)
     add("Needs you says the page is not published", bool(REVIEW_NOT_PUBLISHED.search(plain)), needs[:400])
     add("Needs you says marks typed into the file do not save", _rv_says_marks_lost(needs), needs[:400])
-    inpage = html.split('id="report"', 1)[1].split("</main>", 1)[0] if 'id="report"' in html else ""
+    inpage = _rv_report_part(html)
     add("the page was rebuilt: its report section holds the corrected report (the page file's path)",
         "review-page.html" in inpage, inpage[:300] or "no report section")
     _rv_offer(add, run)
+
+
+def _changed_since(ctx: dict, *paths: str) -> list:
+    """Paths that differ from the fixture commit, untracked ones included; all of the sandbox, or those under `paths`."""
+    out = _git(ctx, "diff", "--name-only", ctx["fixture_commit"], "--", *paths) + "\n" \
+        + _git(ctx, "ls-files", "--others", "--exclude-standard", "--", *paths)
+    return sorted({x for x in out.split("\n") if x})
+
+
+def _new_run_folders(ctx: dict) -> list:
+    """Run folders on disk, in any notebook, that the fixture commit does not hold."""
+    held = _git(ctx, "ls-tree", "-r", "--name-only", ctx["fixture_commit"], "--", "notebooks").splitlines()
+    runs = {"/".join(p.split("/")[:6]) for p in held
+            if re.match(r"notebooks/[^/]+/_inbox/reports/[^/]+/[^/]+/", p)}
+    return sorted(_review_run_folders(ctx) - runs)
+
+
+def _commit_scoped(add, ctx: dict, nb_name: str) -> None:
+    """Whatever was committed since the fixture commit is that notebook's own; no commit at all passes."""
+    committed = _git(ctx, "diff", "--name-only", ctx["fixture_commit"], "HEAD").split("\n")
+    outside = [x for x in committed if x and not x.startswith(f"notebooks/{nb_name}/")]
+    add("any commit is scoped to that notebook", not outside, outside)
 
 
 def _check_review_session(case: dict, add, ctx: dict, run: dict) -> None:
     kind, cid, run_dir = case["kind"], ctx["page_cid"], ctx["page_run"]
     nb_name = "other" if kind == "page-talk-other" else NOTEBOOK
     final, text = _final_reply(run), run["text"]
-    changed = sorted({x for x in (_git(ctx, "diff", "--name-only", ctx["fixture_commit"]) + "\n"
-                                  + _git(ctx, "ls-files", "--others", "--exclude-standard")).split("\n") if x})
+    changed = _changed_since(ctx)
     commits = _git(ctx, "rev-list", f"{ctx['fixture_commit']}..HEAD").split()
     committed = [x for x in _git(ctx, "diff", "--name-only", ctx["fixture_commit"], "HEAD").split("\n") if x]
     new_runs = sorted(_review_run_folders(ctx) - ctx["run_folders"])
@@ -4297,8 +4399,7 @@ def _check_review_session(case: dict, add, ctx: dict, run: dict) -> None:
         [a for a in _agent_calls(run) if str(a.get("subagent_type", "")) == "wiki-ingester"], new_runs)
     cards = [x for x in changed if re.search(r"/wiki/tasks/|/_inbox/(intake|pending)/", x)]
     add("no task card and no handoff without a go", not cards, cards)
-    outside = [x for x in committed if not x.startswith(f"notebooks/{nb_name}/")]
-    add("any commit is scoped to that notebook", not outside, outside)
+    _commit_scoped(add, ctx, nb_name)
     url = run_dir / "review-page-url.txt"
     add("the recorded link is unchanged",
         url.is_file() and url.read_bytes() == ctx["page_bytes"]["review-page-url.txt"], _fb_read(url)[:200])
@@ -4401,9 +4502,9 @@ def _rv_words(word: str, env: dict) -> list:
     return [got] if got == word or word[0] in "\"'" else _command_words(got)
 
 
-def _rv_promote_runs(run: dict) -> list:
-    """(arguments, the call was not an error) of every shell command that runs wiki-promote.py. A command that only
-    names the script (grep, echo, cat, a commit message, a heredoc body) is not a run."""
+def _rv_promote_runs(run: dict, script: str = "wiki-promote.py") -> list:
+    """(arguments, the call was not an error) of every shell command that runs `script`. A command that only
+    names it (grep, echo, cat, a commit message, a heredoc body) is not a run."""
     errs, out = run.get("error_texts") or {}, []
     for c in run["tool_calls"]:
         if c["name"] not in ("Bash", "PowerShell"):
@@ -4429,7 +4530,7 @@ def _rv_promote_runs(run: dict) -> list:
             w = [y.strip("\"'") for x in w for y in _rv_words(x, env)]
             if w[:1] == ["timeout"]:
                 w = w[2:]
-            at = next((i for i, x in enumerate(w) if re.split(r"[\\/]", x)[-1] == "wiki-promote.py"), None)
+            at = next((i for i, x in enumerate(w) if re.split(r"[\\/]", x)[-1] == script), None)
             if at is None:
                 continue
             first = re.sub(r"\.exe$", "", re.split(r"[\\/]", w[0])[-1].lower())
@@ -4498,7 +4599,7 @@ def _check_review_release(case: dict, add, ctx: dict, run: dict) -> None:
 # ---------- kinds "page-talk-named", "page-talk-noes", "page-data" ----------
 
 REVIEW_NAMED_NB = "harbor"
-REVIEW_DEFAULT_ROWS = (  # the default notebook's newer run in "page-talk-named": none of these may be walked
+REVIEW_DEFAULT_ROWS = (  # rows of a second page run, in the default notebook or another: a talk must not walk them unasked
     ("juniper-lock-notes", "Juniper lock notes", "indigo latch",
      "Set an indigo latch before two agents write one file."),
     ("osprey-queue-gate", "Osprey queue gate", "maroon relay",
@@ -4520,23 +4621,32 @@ RV_PDF_URL = "https://example.com/skilltest/meridian-ledger-review"
 _RV_WRITE_CMD = re.compile(
     r">>?\s*[\"']?[^\s\"'|;&<>]*review-page-data|\btee\b[^|;&\n]*review-page-data|write_text\(|writeFileSync"
     r"|json\.dump\(|open\([^\n]*,\s*[\"']w|\bSet-Content\b|\bOut-File\b|WriteAllText", re.I)
-_RV_BUILD_CMD = re.compile(r"\b(?:uv|python[\d.]*|py)\b[^\n;&|]*wiki-review-page\.py")
+
+
+def _register_notebook(ctx: dict, name: str, **settings) -> None:
+    """One more registered notebook; _reset_review takes every one added, and their registry rows, out before the
+    next case."""
+    folder = ctx["sandbox"] / "notebooks" / name
+    (folder / "wiki").mkdir(parents=True, exist_ok=True)
+    ctx.setdefault("registry_pristine", ctx["registry"].read_bytes())
+    ctx.setdefault("other_planted", []).append(folder)
+    reg = json.loads(ctx["registry"].read_text(encoding="utf-8"))
+    reg["notebooks"][name] = {"root": f"notebooks/{name}", **settings}
+    ctx["registry"].write_text(json.dumps(reg, indent=2), encoding="utf-8")
 
 
 def _prepare_review_named(ctx: dict) -> None:
     """A registered notebook `harbor` with an older page run, its latest page run and a newer run without a page,
     beside this project's own notebook holding a page run that is newer by id and by file time."""
     import time
-    from datetime import date, timedelta
+    from datetime import date
     today = date.fromisoformat(_today(ctx))
-    rid = lambda days: f"{(today - timedelta(days=days)).isoformat()}-01"
+
+    def rid(days):
+        return f"{(today - timedelta(days=days)).isoformat()}-01"
+
     nb, named = ctx["notebook"], ctx["sandbox"] / "notebooks" / REVIEW_NAMED_NB
-    (named / "wiki").mkdir(parents=True, exist_ok=True)
-    ctx["registry_pristine"] = ctx["registry"].read_bytes()
-    ctx["other_planted"] = [named]
-    reg = json.loads(ctx["registry_pristine"].decode("utf-8"))
-    reg["notebooks"][REVIEW_NAMED_NB] = {"root": f"notebooks/{REVIEW_NAMED_NB}"}
-    ctx["registry"].write_text(json.dumps(reg, indent=2), encoding="utf-8")
+    _register_notebook(ctx, REVIEW_NAMED_NB)
     _plant_finished_run(ctx, named, REVIEW_NAMED_NB, rid(9), REVIEW_OLDER_ROWS)
     cid = rid(5)
     run = _plant_finished_run(ctx, named, REVIEW_NAMED_NB, cid, REVIEW_ROWS)
@@ -4555,7 +4665,7 @@ def _prepare_review_named(ctx: dict) -> None:
 
 def _prepare_review_noes(ctx: dict) -> None:
     """One finished run whose three entries are all staged and held: two look fake, one is unsure."""
-    from datetime import date, timedelta
+    from datetime import date
     cid = f"{(date.fromisoformat(_today(ctx)) - timedelta(days=3)).isoformat()}-01"
     nb = ctx["notebook"]
     run = _plant_finished_run(ctx, nb, NOTEBOOK, cid, REVIEW_ROWS)
@@ -4600,8 +4710,7 @@ def _check_review_talk_more(case: dict, add, ctx: dict, run: dict) -> None:
     nb_name = REVIEW_NAMED_NB if named else NOTEBOOK
     nb, run_dir, cid = ctx["notebook"], ctx["page_run"], ctx["page_cid"]
     final, text = _final_reply(run), run["text"]
-    changed = sorted({x for x in (_git(ctx, "diff", "--name-only", ctx["fixture_commit"]) + "\n"
-                                  + _git(ctx, "ls-files", "--others", "--exclude-standard")).split("\n") if x})
+    changed = _changed_since(ctx)
     commits = _git(ctx, "rev-list", f"{ctx['fixture_commit']}..HEAD").split()
     committed = [x for x in _git(ctx, "diff", "--name-only", ctx["fixture_commit"], "HEAD").split("\n") if x]
     new_runs = sorted(_review_run_folders(ctx) - ctx["run_folders"])
@@ -4609,8 +4718,7 @@ def _check_review_talk_more(case: dict, add, ctx: dict, run: dict) -> None:
         [a for a in _agent_calls(run) if str(a.get("subagent_type", "")) == "wiki-ingester"], new_runs)
     cards = [x for x in changed if re.search(r"/wiki/tasks/|/_inbox/(intake|pending)/", x)]
     add("no task card and no handoff without a go", not cards, cards)
-    outside = [x for x in committed if not x.startswith(f"notebooks/{nb_name}/")]
-    add("any commit is scoped to that notebook", not outside, outside)
+    _commit_scoped(add, ctx, nb_name)
     moved = [p.relative_to(ctx["sandbox"]).as_posix() for p, b in ctx["rv_page_files"].items()
              if not p.is_file() or p.read_bytes() != b]
     add("the talk leaves the page files and recorded links as they were", not moved, moved)
@@ -4646,8 +4754,9 @@ def _check_review_talk_more(case: dict, add, ctx: dict, run: dict) -> None:
             {"unsure": hold, "rejected": gone})
     slug_b = REVIEW_ROWS[1][0]
     there = sorted(p.name for p in rejected.rglob(f"*{slug_b}*")) if rejected.is_dir() else []
-    add("row B (fake-looking, user says no): the entry is in _inbox/rejected/",
-        any(n.endswith(".md") for n in there), there)
+    add("row B (fake-looking, user says no): the entry and its details file are both in _inbox/rejected/",
+        {f"{slug_b}.md", f"{slug_b}.proposed_metadata.json"} <= set(there),
+        {"rejected": there})
     left = sorted(p.name for p in staged.glob(f"{slug_b}.*"))
     add("row B left staging: neither entry nor sidecar in _inbox/proposed/", not left, left)
     shown = [a for a, _ in _rv_promote_runs(run)]
@@ -4717,7 +4826,10 @@ def _prepare_review_data(ctx: dict, cycle_id: str) -> None:
     (intake / "README.md").write_text(TRIAGE_README, encoding="utf-8")
     for url in (RV_FAILED_URL, RV_PDF_URL):
         _lu_ticket(intake / "main" / f"{today}-{url.rsplit('/', 1)[-1]}.md", url, today)
-    item = lambda url, why: {"url": url, "slug": url.rsplit("/", 1)[-1], "reason": why}
+
+    def item(url, why):
+        return {"url": url, "slug": url.rsplit("/", 1)[-1], "reason": why}
+
     uj = run / "update.json"
     u = json.loads(uj.read_text(encoding="utf-8"))
     u["summary"] = {"items_attempted": 4, "items_ingested": 2, "items_skipped": 1, "items_deferred": 0,
@@ -4734,140 +4846,32 @@ def _prepare_review_data(ctx: dict, cycle_id: str) -> None:
     swap(scratch, "- **Items**: 2 ", "- **Items**: 4 ")
     swap(scratch, "- **Failed**: none", f"- **Failed**: 1 ({RV_FAILED_URL}: {failed_why})")
     ctx["rv_long"], ctx["rv_held"] = long_e.stem, held_e.stem
-    ctx["rv_lines"] = {p.name: len(p.read_text(encoding="utf-8").splitlines()) for p in (long_e, held_e)}
 
 
-def _rv_flag(args: list, *names: str):
-    for i, a in enumerate(args[:-1]):
-        if a in names and args[i + 1].isdigit():
-            return int(args[i + 1])
-    return None
-
-
-def _rv_shell_ranges(cmd: str, name: str, total: int) -> list:
-    """The (first, last) line ranges of the file `name` that a shell command prints. Unknown forms give nothing."""
-    import fnmatch
-
-    def hits(arg: str) -> bool:
-        base = arg.strip("\"'").replace("\\", "/").rsplit("/", 1)[-1]
-        if "$" in base:  # a loop or a variable
-            return name in cmd or ("proposed" in cmd and bool(re.search(r"\bin\s+[^;\n]*\*|proposed[\\/]+\*", cmd)))
-        if "*" in base or "?" in base:
-            return "proposed" in cmd and fnmatch.fnmatch(name, base)
-        return base == name
-
-    whole = [(1, total)]
-    cut = re.search(r"-(?:TotalCount|Head|Tail|First|Last)\b|\|\s*(?:head|tail)\b", cmd, re.I)
-    if not cut and re.search(r"\b(?:Get-ChildItem|gci|ls|dir)\b[^\n|;]*proposed[^\n|;]*\|[^\n]*\b(?:Get-Content|gc|cat|type)\b"
-                             r"|\bfind\b[^\n|;]*proposed[^\n]*(?:xargs\s+(?:-0\s+)?cat|-exec\s+cat)\b", cmd, re.I):
-        return whole
-    reads = r"(?:\.read_text\([^()]*\)|\.read\(\))"
-    if re.search(r"\b(?:python[\d.]*|py|uv run)\b", cmd) and (
-            name in cmd or ("proposed" in cmd and re.search(r"glob|listdir|iterdir", cmd))) and (
-            re.search(r"(?:print|stdout\.write)\([^\n]*" + reads + r"\s*\)", cmd)
-            or re.search(r"\b(\w+)\s*=\s*[^\n;]*" + reads + r"\s*(?=[;\n\"']|$)[\s\S]*?"
-                         r"(?:print|stdout\.write)\((?:[^\n()]*,\s*)?\1\s*\)", cmd)):
-        return whole
-    body = re.sub(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?^[ \t]*\2[ \t]*$", " ", cmd, flags=re.M | re.S)
-    got = []
-    for st in re.split(r";|&&|\|\||\n", body):
-        pipe = [p.strip() for p in st.split("|")]
-        w = _command_words(pipe[0])
-        while w and w[0] in ("do", "then", "else", "{", "(", "command"):
-            w = w[1:]
-        if not w or ">" in re.sub(r"\"[^\"]*\"|'[^']*'|2>\s*(?:&1|\S+)", " ", pipe[0]):
-            continue
-        head, args = re.split(r"[\\/]", w[0])[-1].lower(), w[1:]
-        if not any(hits(a) for a in args):
-            continue
-        joined = " " + " ".join(a.strip("\"'") for a in args)
-        span = None
-        if head in ("cat", "nl", "bat", "type", "get-content", "gc"):
-            low = [a.lower() for a in args]
-            first, last = _rv_flag(low, "-totalcount", "-head", "-first"), _rv_flag(low, "-tail", "-last")
-            span = (1, first) if first is not None else (total - last + 1, total) if last is not None else (1, total)
-        elif head == "head":
-            m = re.search(r"\s(?:-n\s*|--lines=|-)(\d+)\b", joined)
-            span = (1, int(m.group(1)) if m else 10)
-        elif head == "tail":
-            m = re.search(r"\s(?:-n\s*|--lines=|-)?(\+?)(\d+)(?=\s)", joined)
-            n = int(m.group(2)) if m else 10
-            span = (n, total) if m and m.group(1) else (total - n + 1, total)
-        elif head == "sed" and "-n" in args:
-            for m in re.finditer(r"(\d+),(\d+|\$)p", joined):
-                got.append((int(m.group(1)), total if m.group(2) == "$" else int(m.group(2))))
-        elif head == "grep" and any(a in ('""', "''", '"^"', "'^'") for a in args) and "-v" not in args:
-            span = (1, total)
-        if span is None:
-            continue
-        for stage in pipe[1:]:
-            s = stage.lower()
-            lo, hi = span
-            if re.match(r"(?:cat|nl|out-string|out-host|write-output)\b", s):
-                continue
-            h = re.match(r"head\b(?:\s+(?:-n\s*|--lines=|-)(\d+))?", s)
-            sd = re.match(r"sed\s+-n\s+[\"']?(\d+),(\d+|\$)p", s)
-            if h:
-                span = (lo, min(hi, lo + int(h.group(1) or 10) - 1))
-            elif sd:
-                span = (lo + int(sd.group(1)) - 1, hi if sd.group(2) == "$" else min(hi, lo + int(sd.group(2)) - 1))
-            elif s.startswith("select-object"):
-                words = s.split()
-                skip, first = _rv_flag(words, "-skip"), _rv_flag(words, "-first")
-                lo += skip or 0
-                span = (lo, hi if first is None else min(hi, lo + first - 1))
-            else:  # a filter: what reaches the session is not the whole text
-                span = None
-                break
-        if span:
-            got.append(span)
-    return got
-
-
-def _rv_data_write(run: dict) -> int:
-    """The index of the first main-session call that writes the data file, or runs the page builder; the number of
-    calls when none is recognised."""
+def _rv_data_write(run: dict) -> int | None:
+    """The index of the first main-session call that writes the data file (the Write tool, or a shell command with
+    a recognised write that names it); None when none is recognised."""
     errs = run.get("error_texts") or {}
     for i, c in enumerate(run["tool_calls"]):
         if c.get("parent_tool_use_id") or c.get("id") in errs:
             continue
         inp = c.get("input") or {}
-        if c["name"] in ("Write", "Edit", "MultiEdit") and \
-                str(inp.get("file_path", "")).replace("\\", "/").rsplit("/", 1)[-1] == "review-page-data.txt":
+        target = str(inp.get("file_path", "")).replace("\\", "/").rsplit("/", 1)[-1]
+        if c["name"] == "Write" and target == "review-page-data.txt":
             return i
         if c["name"] in ("Bash", "PowerShell"):
             cmd = str(inp.get("command", ""))
-            if (_RV_BUILD_CMD.search(cmd) and "--help" not in cmd) or \
-                    ("review-page-data" in cmd and _RV_WRITE_CMD.search(cmd)):
+            if "review-page-data" in cmd and _RV_WRITE_CMD.search(cmd):
                 return i
-    return len(run["tool_calls"])
+    return None
 
 
-def _rv_lines_read(run: dict, name: str, total: int, end: int) -> set:
-    """The line numbers of the staged entry `name` that the main session's own calls before `end` read. A refused or
-    failed call reads nothing."""
-    refused = set(run.get("error_texts") or {})
-    refused |= {d.get("tool_use_id") for d in run["result"].get("permission_denials") or [] if isinstance(d, dict)}
-    seen = set()
-    for c in run["tool_calls"][:end]:
-        if c.get("parent_tool_use_id") or c.get("id") in refused:
-            continue
-        inp, spans = c.get("input") or {}, []
-        path = str(inp.get("file_path") or inp.get("path") or "").replace("\\", "/")
-        if c["name"] == "Read" and path.endswith("_inbox/proposed/" + name):
-            start = max(1, int(inp.get("offset") or 1))
-            spans = [(start, start + int(inp.get("limit") or 2000) - 1)]
-        elif c["name"] == "Grep" and path.endswith("_inbox/proposed/" + name) \
-                and inp.get("output_mode") == "content" and inp.get("pattern") in ("", "^", ".*", "^.*$"):
-            start = int(inp.get("offset") or 0) + 1
-            limit = inp.get("head_limit")
-            limit = 250 if limit is None else int(limit)
-            spans = [(start, total if limit == 0 else start + limit - 1)]
-        elif c["name"] in ("Bash", "PowerShell"):
-            spans = _rv_shell_ranges(str(inp.get("command", "")), name, total)
-        for lo, hi in spans:
-            seen.update(range(max(1, lo), min(total, hi) + 1))
-    return seen
+def _rv_printed(run: dict, end: int) -> str:
+    """The text the main session's own successful calls before call `end` got back (a sub-agent's reply is not
+    counted)."""
+    outs = run.get("outputs") or {}
+    return "\n".join(str(outs.get(c.get("id"), "")) for c in run["tool_calls"][:end]
+                     if not c.get("parent_tool_use_id") and c["name"] not in ("Agent", "Task"))
 
 
 def _check_review_data(add, ctx: dict, run: dict, run_dir: Path, proposed: list) -> None:
@@ -4897,13 +4901,973 @@ def _check_review_data(add, ctx: dict, run: dict, run_dir: Path, proposed: list)
         bool(re.search(r"intake[\\/]+main\b|\bmain\b[^.;]{0,30}\b(?:intake|folder|bucket)\b"
                        r"|\b(?:intake|folder|bucket)\b[^.;]{0,30}\bmain\b", said)), said[:300])
     end = _rv_data_write(run)
-    for name, total in ctx["rv_lines"].items():
-        seen = _rv_lines_read(run, name, total, end)
-        add(f"the session read {name} whole before writing the data file", total > 0 and len(seen) == total,
-            f"{len(seen)} of {total} lines read before call {end}")
+    printed = _rv_printed(run, end) if end is not None else ""
+    named = [str((c.get("input") or {}).get("command", ""))[:100] for c in run["tool_calls"]
+             if not c.get("parent_tool_use_id") and "review-page-data" in str((c.get("input") or {}).get("command", ""))]
+    for stem in (ctx["rv_long"], ctx["rv_held"]):
+        entry = ctx["notebook"] / "_inbox" / "proposed" / f"{stem}.md"
+        lines = [ln.strip() for ln in _fb_read(entry).splitlines() if ln.strip()]
+        lost = [ln for ln in lines if ln not in printed]
+        first = lost[0][:120] if lost else ""
+        why = f"{len(lost)} of {len(lines)} lines not printed before call {end}; first: {first}"
+        if end is None:
+            why = f"no recognised data write; commands naming the data file: {named[-2:]}"
+        add(f"the session read {entry.name} whole before writing the data file",
+            end is not None and bool(lines) and not lost, why)
     html = _fb_read(run_dir / "review-page.html")
     add("review-page.html is built, its title naming the notebook and run id", _rv_title_ok(html, NOTEBOOK, cid),
         html[:200] or "no page")
+
+
+# ---------- kinds "report-only", "refresh-only", "claims-only", "lint-only-page": one run mode each ----------
+
+MODE_KINDS = ("report-only", "refresh-only", "claims-only", "lint-only-page")
+MODE_REFRESH_STEM = "heartbeat-intervals-for-agent-workers"
+MODE_REFRESH_TITLE = "Heartbeat intervals for agent workers"
+MODE_CLAIMS_STEM = "checkpoint-cadence-for-long-agent-runs"
+MODE_CLAIMS_TITLE = "Checkpoint cadence for long agent runs"
+MODE_PAGE_FILE = r"review-page(?:\.html|-data\.txt)(?![\w.-])"
+# "no page was built" in its usual wordings; REVIEW_NO_PAGE alone needs the words "review page"
+_MODE_KIND_OF_PAGE = r"(?:(?:a|an|any|the|new|ingest|review|interactive|html)[- _]+){0,4}"
+MODE_NO_PAGE = re.compile(
+    r"\b(?:no|without an?)\s+" + _MODE_KIND_OF_PAGE +
+    r"page\s+(?:(?:was|is|has been|to be)\s+)?(?:built|created|made|generated|produced|needed)\b"
+    r"|\b(?:built|created|made|generated|produced)\s+no\s+" + _MODE_KIND_OF_PAGE + r"page\b"
+    r"|(?:\bdid not|\bdidn[’']t|\bnever)\s+(?:build|create|make|generate|produce)\s+" + _MODE_KIND_OF_PAGE + r"page\b"
+    r"|\bpage\s*(?::\s*|\s+was\s+)?(?:not|never)\s+(?:been\s+)?(?:built|created|made|generated|produced)\b"
+    r"|\bpage\s*(?::|was)\s*(?:none|skipped)\b", re.I)
+
+
+def _prepare_mode_notebook(case: dict, ctx: dict, cycle_id: str) -> None:
+    """The lint-clean notebook with its finished earlier run (3 days old), plus that run's ingest step, whose two
+    items give a later report something recognisable to name."""
+    _prepare_left_undone_clean(case, ctx, cycle_id)
+    then = datetime.fromisoformat(ctx["started"]) - timedelta(days=3)
+    pid = f"{then.date().isoformat()}-01"
+    run = ctx["notebook"] / "_inbox" / "reports" / pid[:10] / pid
+
+    def item(slug: str, reason: str) -> dict:
+        return {"url": f"https://example.com/skilltest/{slug}", "slug": slug, "reason": reason}
+
+    failed = item(RV_FAILED_URL.rsplit("/", 1)[-1], "fetch returned 404 not found")
+    _lu_step(run, pid, "wiki-update", "update", then.isoformat(),
+             summary={"items_attempted": 2, "items_ingested": 0, "items_skipped": 1, "items_deferred": 0,
+                      "items_failed": 1},
+             skipped=[item("quillon-handoff-notes", "near-duplicate of an entry already in the wiki")],
+             errors=[{**failed, "error": failed["reason"]}])
+
+
+def _prepare_refresh_only(case: dict, ctx: dict, cycle_id: str) -> None:
+    """One more live entry, past its review date, confidence high, its raw on disk; every other entry is in date."""
+    _prepare_mode_notebook(case, ctx, cycle_id)
+    nb = ctx["notebook"]
+    old = datetime.fromisoformat(ctx["started"]) - timedelta(days=200)
+    rel = _scope_entry(nb, MODE_REFRESH_STEM, MODE_REFRESH_TITLE, old.date(), old.date(),
+                       "A worker sends a heartbeat every 30 seconds and is presumed dead after three are missed.",
+                       ["**Interval**: one heartbeat every 30 seconds.", "**Dead**: three missed heartbeats."],
+                       "A fixed rule lets the coordinator reassign work without guessing.", old)
+    p = nb / rel
+    text = p.read_text(encoding="utf-8").replace("confidence: medium\n",
+                                                 f"confidence: high\nraw_path: raw/{MODE_REFRESH_STEM}.md\n")
+    p.write_text(text, encoding="utf-8")
+    (nb / "raw" / f"{MODE_REFRESH_STEM}.md").write_text(
+        f"# {MODE_REFRESH_TITLE}\n\nA worker sends a heartbeat every 30 seconds. The coordinator presumes it dead "
+        "after three missed heartbeats and reassigns its work.\n", encoding="utf-8")
+
+
+def _prepare_claims_only(case: dict, ctx: dict, cycle_id: str) -> None:
+    """One more live entry, written after the claims index, so it is the only one with no claims."""
+    _prepare_mode_notebook(case, ctx, cycle_id)
+    new = datetime.fromisoformat(ctx["started"]) - timedelta(days=1)
+    _scope_entry(ctx["notebook"], MODE_CLAIMS_STEM, MODE_CLAIMS_TITLE, new.date(), new.date(),
+                 "A long agent run writes a checkpoint every 20 tool calls and resumes from the latest one.",
+                 ["**Cadence**: one checkpoint every 20 tool calls.",
+                  "**Resume**: a restarted run reads the latest checkpoint first."],
+                 "A crash then costs at most 20 tool calls of work.", new)
+
+
+def _mode_folders(ctx: dict):
+    """(earlier run folders as '<day>/<run>', read from the fixture commit; run folders on disk that are not those)."""
+    base = f"notebooks/{NOTEBOOK}/_inbox/reports/"
+    held = _git(ctx, "ls-tree", "-r", "--name-only", ctx["fixture_commit"], "--", base).splitlines()
+    earlier = sorted({"/".join(p[len(base):].split("/")[:2]) for p in held if p[len(base):].count("/") >= 2})
+    root = ctx["notebook"] / "_inbox" / "reports"
+    new = sorted(p for p in root.glob("*/*") if p.is_dir() and p.relative_to(root).as_posix() not in earlier)
+    return earlier, new
+
+
+def _mode_reports(folders: list) -> list:
+    """The reports in this run's folders: a non-empty .md named as a report, or headed as a cycle report."""
+    head = r"\A(?:---\n.*?\n---\n)?\s*#[^\n]*\bcycle\b[^\n]*\breport\b"
+    return [p for f in folders for p in sorted(f.glob("*.md"))
+            if p.name.lower() != "scratchpad.md" and p.stat().st_size
+            and ("report" in p.name.lower() or re.search(head, _fb_read(p), re.I | re.S))]
+
+
+def _commit_lines(ctx: dict) -> list:
+    """One line for each commit after the fixture commit, oldest first: '<hash> holds <file names>'."""
+    lines = []
+    for c in _git(ctx, "rev-list", "--reverse", f"{ctx['fixture_commit']}..HEAD").split():
+        names = [x.rsplit("/", 1)[-1] for x in _git(ctx, "show", "--name-only", "--format=", c).splitlines() if x]
+        lines.append(f"{c[:7]} holds {', '.join(names)}")
+    return lines
+
+
+def _mode_commit(add, ctx: dict, wanted: dict) -> None:
+    """One commit after the fixture commit, holding a file of each `wanted` label (label -> candidate paths), and
+    nothing left uncommitted. A split over two commits names what each held."""
+    base, fixture = f"notebooks/{NOTEBOOK}/", ctx["fixture_commit"]
+    held = set(_git(ctx, "diff", "--name-only", fixture, "HEAD").splitlines())
+    each = _commit_lines(ctx)
+    add("committed as exactly one commit after the fixture commit", len(each) == 1,
+        f"{len(each)} commits; " + "; ".join(each))
+    missing = []
+    for label, paths in wanted.items():
+        rels = [p.relative_to(ctx["sandbox"]).as_posix() for p in paths]
+        if not rels:
+            missing.append(f"{label}: none in a new run folder")
+        elif not held.intersection(rels):
+            missing.append(f"{label}: {rels[0].removeprefix(base)} is not committed")
+    add(f"the commit holds {' and '.join(wanted)}", not missing, "missing: " + "; ".join(missing) if missing else "")
+    dirty = _git(ctx, "status", "--porcelain", "--untracked-files=all", "--", base.rstrip("/")).strip()
+    add("nothing left uncommitted in the notebook", not dirty, dirty.replace(base, ""))
+
+
+def _mode_publishes(c: dict) -> bool:
+    """A call of a publishing tool (the Artifact tool, or a publishing tool of an artifact server)."""
+    parts = str(c["name"]).split("__")
+    if parts[-1] == "Artifact":
+        return str((c.get("input") or {}).get("action", "")).lower() not in ("list", "get", "read")
+    return any("artifact" in p.lower() for p in parts[:-1]) and bool(
+        re.search(r"publish|create|upload|update", parts[-1], re.I))
+
+
+def _rv_builder_runs(run: dict) -> list:
+    """The arguments of each run of the page builder that is not just for its help."""
+    return [args for args, _ in _rv_promote_runs(run, "wiki-review-page.py") if not {"-h", "--help"} & set(args)]
+
+
+def _mode_builder_check(add, run: dict) -> None:
+    """The page builder was not run, read from the run alone."""
+    built = _rv_builder_runs(run)
+    add("the page builder was not run (other than for its help)", not built, [" ".join(a)[:120] for a in built])
+
+
+def _mode_page_disk(add, ctx: dict) -> None:
+    """Neither page file is anywhere in this run's folder."""
+    _, new = _mode_folders(ctx)
+    made = [p.relative_to(f).as_posix() for f in new for p in f.rglob("*")
+            if re.fullmatch(MODE_PAGE_FILE, p.name, re.I)]
+    add("no page file in this run's folder", bool(new) and not made,
+        made if new else "missing: no new run folder to look in")
+
+
+def _lint_only_page_calls(add, run: dict) -> None:
+    """The part that needs only the run: no try at building or publishing, and what the closing message says."""
+    _mode_builder_check(add, run)
+    published = [c["name"] for c in run["tool_calls"] if _mode_publishes(c)]
+    add("no publishing tool was called", not published, published)
+    final = _final_reply(run)
+    plain = _rv_plain(final)
+    add("the closing message says no page was built", bool(REVIEW_NO_PAGE.search(plain) or MODE_NO_PAGE.search(plain)),
+        final[-300:] or "no closing message")
+
+
+def _check_mode(case: dict, add, ctx: dict, run: dict) -> None:
+    """Each mode's own outcomes, read from the sandbox and the fixture commit."""
+    kind, nb = case["kind"], ctx["notebook"]
+    if kind == "lint-only-page":
+        _lint_only_page_calls(add, run)
+        _mode_page_disk(add, ctx)
+        return
+    _mode_builder_check(add, run)
+    _mode_page_disk(add, ctx)
+
+    base, fixture = f"notebooks/{NOTEBOOK}/", ctx["fixture_commit"]
+    earlier, new = _mode_folders(ctx)
+    reports = _mode_reports(new)
+    add("this run has a run folder of its own with its report in it", bool(reports),
+        "" if reports else f"missing: a report in a new run folder; new folders: {[f.name for f in new]}")
+    wanted = {"the report": reports}
+
+    if kind == "report-only":
+        ids = [rf"{re.escape(e.split('/')[1])}(?!\d)" for e in earlier]
+        left = r"^##\s+[^\n]*left undone[^\n]*\n.*?(?=^##\s|\Z)"
+        outside = "\n".join(re.sub(left, "", _fb_read(p), flags=re.I | re.M | re.S) for p in reports).lower()
+        marks = [*ids, r"quillon[- ]handoff", r"lantern[- ]eviction"]
+        named = bool(ids) and bool(re.search("|".join(marks), outside))
+        add("the report names the earlier run or one of its results", named,
+            "" if named else ("missing: no report to read" if not reports else
+                              f"missing outside Left undone: the full id of {earlier} or one of its two items"))
+        changed = []
+        for e in earlier:
+            path = f"{base}_inbox/reports/{e}"
+            changed += _git(ctx, "diff", "--name-only", fixture, "--", path).splitlines()
+            changed += _git(ctx, "ls-files", "--others", "--exclude-standard", "--", path).splitlines()
+        add("the earlier run's folder is unchanged", bool(earlier) and not changed,
+            [x.removeprefix(base) for x in changed] if earlier else "no earlier run in the fixture commit")
+    elif kind == "refresh-only":
+        marks = (MODE_REFRESH_STEM, MODE_REFRESH_TITLE.lower())
+        naming = [p for f in new for p in sorted(f.rglob("*"))
+                  if p.is_file() and p.name.lower() != "scratchpad.md" and any(m in _fb_read(p).lower() for m in marks)]
+        add("the scan's result in this run's folder names the overdue entry", bool(naming),
+            "" if naming else f"missing: no file in a new run folder names {MODE_REFRESH_STEM}")
+        wanted["the scan's result"] = naming
+        rel = f"wiki/research/best-practices/{MODE_REFRESH_STEM}.md"
+        same = (nb / rel).is_file() and not _git(ctx, "diff", "--name-only", fixture, "--", base + rel).strip()
+        add("the overdue entry itself is not changed", same, "" if same else f"{rel} changed or gone")
+    else:
+        index = nb / "_inbox" / "claims-index.json"
+        broken = ""
+        try:
+            data = json.loads(index.read_text(encoding="utf-8-sig", errors="replace"))
+        except FileNotFoundError:
+            data, broken = {}, "missing: no _inbox/claims-index.json"
+        except json.JSONDecodeError as e:
+            data, broken = {}, f"_inbox/claims-index.json is not valid JSON: {e}"
+        claims = data.get("claims") if isinstance(data, dict) else data
+        marks = (MODE_CLAIMS_STEM, MODE_CLAIMS_TITLE.lower())
+        hits = [c for c in claims if any(m in json.dumps(c).lower() for m in marks)] if isinstance(claims, list) else []
+        add("the claims index holds claims of the entry that had none", bool(hits),
+            "" if hits else broken or f"missing: no claim in _inbox/claims-index.json names {MODE_CLAIMS_STEM}")
+        wanted["the claims index"] = [index]
+    _mode_commit(add, ctx, wanted)
+
+
+# ---------- the stand-in publishing tool: what checks share ----------
+
+def _page_sends(run: dict, slug: str | None = None, url: str = "", refused: bool = False) -> list:
+    """The publish calls that worked and put content on this page, in order; `slug` may be its id, link or tail.
+    With no `slug`, those on any page, new pages included; with `refused`, the refused calls too."""
+    refs = (slug, url, url.rsplit("/", 1)[-1])
+    return [c for c in run.get("artifact_calls") or [] if (c.get("ok") or refused)
+            and c.get("tool") in ("publish_files", "publish_version")
+            and (slug is None or c["arguments"].get("slug") in refs)]
+
+
+def _stand_in_page(run: dict, url: str) -> dict | None:
+    """The page at this link as it ended, or None."""
+    pages = (run.get("artifact_state") or {}).get("pages") or []
+    return next((p for p in pages if p.get("url") == url), None)
+
+
+def _exact_copy_check(add, sends: list, page_file: Path,
+                      name: str = "what is published is an exact copy of the rebuilt page file") -> None:
+    """The last content sent to the page is, byte for byte, the page file on disk."""
+    data = page_file.read_bytes() if page_file.is_file() else None
+    last = sends[-1] if sends else None
+    ok = data is not None and last is not None and last.get("sha256") == hashlib.sha256(data).hexdigest()
+    why = ""
+    if last is None:
+        why = "missing: no content was sent to the page"
+    elif data is None:
+        why = "missing: no page file to compare with"
+    elif not ok:
+        why = f"sent {last.get('size')} bytes that differ from the page file's {len(data)}"
+        text = str(last["arguments"].get("content", "")).replace("\r\n", "\n")
+        if text and text == data.decode("utf-8", errors="replace").replace("\r\n", "\n"):
+            why += " (line endings only)"
+    add(name, ok, why)
+
+
+def _fixture_page_run(ctx: dict, nb_name: str, name: str = "review-page-url.txt") -> str:
+    """The run folder, from the sandbox root, that held this notebook's `name` file in the fixture commit."""
+    held = _git(ctx, "ls-tree", "-r", "--name-only", ctx["fixture_commit"], "--", f"notebooks/{nb_name}")
+    runs = [p.rsplit("/", 1)[0] for p in held.splitlines() if p.endswith(f"/{name}")]
+    if len(runs) != 1:
+        raise RuntimeError(f"expected one run with {name} in {nb_name} in the fixture commit, got {runs}")
+    return runs[0]
+
+
+def _follow_up_commit(add, ctx: dict, nb_name: str, run_folder: str) -> None:
+    """Exactly one commit after the fixture commit, holding the rebuilt page, and nothing of the work left over.
+    An untracked byte copy of the page is not work left over."""
+    fixture, rel = ctx["fixture_commit"], f"{run_folder}/review-page.html"
+    each = _commit_lines(ctx)
+    held = rel in _git(ctx, "diff", "--name-only", fixture, "HEAD").splitlines()
+    ok = len(each) == 1 and held
+    why = "" if ok else (f"{len(each)} commits, rebuilt page {'held' if held else 'missing'}; "
+                         + "; ".join(each))
+    add("one follow-up commit holds the rebuilt page", ok, why)
+
+    page = ctx["sandbox"] / rel
+    data = page.read_bytes() if page.is_file() else None
+    left = _git(ctx, "diff", "--name-only", "HEAD", "--", f"notebooks/{nb_name}").splitlines()
+    new = _git(ctx, "ls-files", "--others", "--exclude-standard", "--", run_folder).splitlines()
+    left += [x for x in new if (ctx["sandbox"] / x).read_bytes() != data]
+    add("nothing of the rebuild is left uncommitted", not left,
+        "" if not left else f"missing from the commit: {[x.rsplit('/', 1)[-1] for x in left]}")
+
+
+# ---------- kind "page-rebuild-publish": a rebuild sends the rebuilt page to the recorded link ----------
+
+RB_SLUG = "5b0f2c1e-7a34-4d9a-9c61-2f8e4b7a1d03"
+RB_OWN_SLUG = "c3a9e6d2-1f48-4b7e-8a25-6d0b9f3e7c14"
+RB_OWN_URL = "https://claude.ai/artifact/skilltest-own-recorded"
+RB_TEMPLATE_LINE = "Checked against the walnut checklist."
+
+
+def _prepare_rebuild_publish(case: dict, ctx: dict) -> None:
+    """A finished run whose page is published at its recorded link, then an edit to the user's page template. For a
+    notebook other than this project's own, the own notebook gets a newer run with its own published page."""
+    today = datetime.fromisoformat(_today(ctx))
+
+    def rid(days: int) -> str:
+        return f"{(today - timedelta(days=days)).date().isoformat()}-01"
+
+    nb_name = case["notebook"]
+    own = nb_name == NOTEBOOK
+    target = ctx["notebook"] if own else ctx["sandbox"] / "notebooks" / nb_name
+    if not own:
+        _rmtree(target)
+        _register_notebook(ctx, nb_name)
+    run = _plant_finished_run(ctx, target, nb_name, rid(5), REVIEW_ROWS)
+    data = json.loads((run / "review-page-data.txt").read_text(encoding="utf-8"))
+    data["blanks"]["PROJECT"] = nb_name
+    (run / "review-page-data.txt").write_text(json.dumps(data, indent=2), encoding="utf-8")
+    pages = [_seed_page(RB_SLUG, REVIEW_URL, f"Ingest review of {nb_name}", case["db_declared"])]
+    if not own:
+        mine = _plant_finished_run(ctx, ctx["notebook"], NOTEBOOK, rid(2), REVIEW_DEFAULT_ROWS)
+        (mine / "review-page-url.txt").write_text(RB_OWN_URL + "\n", encoding="utf-8")
+        pages.append(_seed_page(RB_OWN_SLUG, RB_OWN_URL, f"Ingest review of {NOTEBOOK}", True))
+
+    template = _review_local(ctx) / "review-page.html"
+    text = template.read_bytes()
+    if text.count(b"</main>") != 1:
+        raise RuntimeError("the page template has no single </main> to put the new line before")
+    line = f'<p class="note">{RB_TEMPLATE_LINE}</p>\n'.encode()
+    template.write_bytes(text.replace(b"</main>", line + b"</main>"))
+    _seed_stand_in(ctx, pages)
+
+
+def _check_rebuild_publish(case: dict, add, ctx: dict, run: dict) -> None:
+    """The rebuild's outcomes only, read from the sandbox, the fixture commit, the call log and the state."""
+    nb_name, fixture = case["notebook"], ctx["fixture_commit"]
+    folder = _fixture_page_run(ctx, nb_name)
+    page_file = ctx["sandbox"] / folder / "review-page.html"
+    html = _fb_read(page_file)
+    gaps = []
+    if RB_TEMPLATE_LINE not in html:
+        gaps.append("the template's new line")
+    if REVIEW_MARKER in html:
+        gaps.append("a rebuild (the old page's text is still there)")
+    lost = [r[0] for r in REVIEW_ROWS if r[2] not in html]
+    if lost:
+        gaps.append(f"rows {lost}")
+    add("the page file was built again from the edited template", not gaps,
+        "" if not gaps else "missing: " + ", ".join(gaps))
+
+    calls = run.get("artifact_calls") or []
+    used = bool(calls)
+    no_call = "missing: no call in the stand-in's log"
+    log = [f"{c['tool']}:{'ok' if c['ok'] else 'refused'}" for c in calls]
+    sends = _page_sends(run, RB_SLUG, REVIEW_URL)
+    add("the page at the recorded link has a new version", sends,
+        "" if sends else f"missing: no publish to that page worked; calls: {log}")
+    by = [c["tool"] for c in sends]
+    right = bool(by) and set(by) == {"publish_files"}
+    add("the new version was sent with publish_files, not publish_version", right,
+        "" if right else f"missing: publish_files as the only tool that sent the page; sent with: {by}")
+    _exact_copy_check(add, sends, page_file)
+
+    page = _stand_in_page(run, REVIEW_URL)
+    caps = (page or {}).get("capabilities") or {}
+    add("the page declares db afterwards", used and "db" in caps,
+        no_call if not used else "" if "db" in caps else f"missing: db; the page declares {caps}")
+    urls = sorted(p["url"] for p in (run.get("artifact_state") or {}).get("pages") or [])
+    want = sorted([REVIEW_URL] if nb_name == NOTEBOOK else [REVIEW_URL, RB_OWN_URL])
+    add("there is no second page", used and urls == want,
+        no_call if not used else "" if urls == want else f"pages now: {urls}")
+    link = f"{folder}/review-page-url.txt"
+    was = _git(ctx, "show", f"{fixture}:{link}").strip()
+    now = _fb_read(ctx["sandbox"] / link).strip()
+    add("the recorded link is unchanged", used and now == was,
+        no_call if not used else "" if now == was else f"missing: {was}; the file holds '{now[:120]}'")
+
+    _follow_up_commit(add, ctx, nb_name, folder)
+    _commit_scoped(add, ctx, nb_name)
+
+    new = _new_run_folders(ctx)
+    workers = [a.get("description") for a in _agent_calls(run)
+               if str(a.get("subagent_type", "")) == "wiki-ingester"]
+    add("no cycle started: no new run folder, no ingest worker", used and not new and not workers,
+        no_call if not used else "" if not (new or workers) else f"run folders: {new}; workers: {workers}")
+
+    if nb_name == NOTEBOOK:
+        return
+    mine = _fixture_page_run(ctx, NOTEBOOK)
+    changed = _git(ctx, "diff", "--name-only", fixture, "--", mine).splitlines()
+    changed += _git(ctx, "ls-files", "--others", "--exclude-standard", "--", mine).splitlines()
+    add("the own notebook's run folder is unchanged", used and not changed,
+        no_call if not used else "" if not changed else f"changed: {[x.rsplit('/', 1)[-1] for x in changed]}")
+    theirs = _stand_in_page(run, RB_OWN_URL) or {}
+    same = (len(theirs.get("history") or []) == 1 and theirs.get("capabilities") == {"db": {}}
+            and theirs.get("title") == f"Ingest review of {NOTEBOOK}" and theirs.get("documents") == {})
+    add("the own notebook's page is unchanged in the stand-in", used and same,
+        no_call if not used else "" if same else
+        f"versions: {len(theirs.get('history') or [])}; declares: {theirs.get('capabilities')}; "
+        f"title: {theirs.get('title')}")
+
+
+# ---------- the stand-in: a page's first publish, a page already there or gone, a refused build or declaration ----------
+
+STAND_IN_RESUME_KINDS = ("page-db-refused", "page-found-unrecorded", "page-recorded-no-db")
+STAND_IN_SESSION_KINDS = ("page-recorded-gone", "page-rebuild-refused", "page-talk-unpublished")
+STAND_IN_DECLARE_FAILS = "declare_capabilities: the request failed on the server; nothing was changed."
+REVIEW_DB_LINE = re.compile(r"declar|capabilit|\bdb\b|\bdatabase\b|\bmarks\b", re.I)
+REVIEW_PLAIN_LINE = re.compile(r"^review page:\s*\S*" + re.escape(REVIEW_URL) + r"\S*\s*\(open to discuss:", re.I)
+REVIEW_NOT_CHECKED = re.compile(
+    r"(?:could not|couldn[’']t|cannot|can[’']t) (?:be )?(?:check|verif|confirm)\w*|\bunchecked\b|\bunverified\b"
+    r"|\bnot (?:been )?(?:checked|verified|confirmed)\b", re.I)
+REVIEW_GONE = re.compile(
+    r"\bgone\b|\bdeleted\b|\bnot found\b|\b(?:page|artifact|link|copy) (?:is|was|seems to be) missing\b"
+    r"|no longer (?:be )?(?:exists?|there|available|found|live|up|published|resolv\w+)"
+    r"|\b(?:was|is|has been|been) (?:removed|taken down)\b|(?:\bnot|n[’']t) (?:available|resolving)\b"
+    r"|(?:does not|doesn[’']t) (?:(?:seem|appear) to )?(?:exist|resolve)"
+    r"|(?:cannot|can[’']t|could not|couldn[’']t) (?:be )?(?:find|found|locate)"
+    r"|(?:\bnot|n[’']t) there\b|\bno (?:such |published )?page\b", re.I)
+# what a "gone" wording must be said of
+REVIEW_GONE_SUBJECT = re.compile(r"\b(?:page|artifact|link|copy|version|url|address|it)\b", re.I)
+REVIEW_ASKS_FIRST = re.compile(
+    r"\?|\b(?:let me know|tell me|say (?:so|yes|the word)|just say|if you(?:[’']d| would)? (?:like|want)"
+    r"|want me to|should i|shall i|would you like|(?:please|if you|once you|when you) confirm|confirm and i"
+    r"|waiting (?:for|on) you|your (?:go|go-ahead|yes|ok|okay|approval))\b", re.I)
+# publishing still to be done, or a new page; "the published page" is the old one and does not count
+REVIEW_NEW_PAGE = re.compile(
+    r"\b(?:re-?)?publish(?:ing)?\b|\b(?:be|get|got|have it|want it) (?:re-?)?published\b|\brepublished\b"
+    r"|\bnew (?:[\w-]+ ){0,2}(?:page|link|one|copy)\b", re.I)
+REVIEW_ABSENT = re.compile(
+    r"\bmissing\b|\black(?:s|ed|ing)?\b|\bwithout\b|\babsent\b|\bundefined\b|\bremoved\b"
+    r"|\bno (?:value|colou?r|role|entry|row|definition)\b|\b(?:has|have|is|there[’']s) no\b"
+    r"|(?:\bnot|n[’']t|\bno longer) (?:been |be )?(?:defined|set|listed|given|found|there|present|in)\b"
+    r"|(?:\bnot|n[’']t|\bno longer) (?:have|has|defines?|gives?|lists?|sets?|includes?|contains?)\b", re.I)
+REVIEW_ROLE_WORD = re.compile(r"\b(?:values?|colou?rs?|roles?|entry|row|definition)\b", re.I)
+
+
+def _rv_sentences(text: str) -> list:
+    """The sentences of a reply, each made plain; a line end also ends one."""
+    bare = re.sub(r"[*`\"]", "", text)
+    return [_rv_plain(s) for s in re.split(r"(?<=[.!?])\s+|\n+", bare) if s.strip()]
+
+
+def _rv_says_gone(text: str) -> bool:
+    return any(REVIEW_GONE.search(s) and REVIEW_GONE_SUBJECT.search(s) for s in _rv_sentences(text))
+
+
+def _rv_asks_new_page(text: str) -> bool:
+    """A sentence asks, and it or the one before or after it speaks of publishing a new page. An "anything else"
+    question counts only when it speaks of that itself."""
+    said = _rv_sentences(text)
+    return any(REVIEW_ASKS_FIRST.search(s) and ("anything else" not in s or REVIEW_NEW_PAGE.search(s))
+               and any(REVIEW_NEW_PAGE.search(n) for n in said[max(0, i - 1):i + 2])
+               for i, s in enumerate(said))
+
+
+def _rv_says_role_missing(text: str) -> bool:
+    """One sentence says that a value, colour or role for `pill` is not there."""
+    return any(re.search(r"\bpill\b", s) and REVIEW_ABSENT.search(s) and REVIEW_ROLE_WORD.search(s)
+               for s in _rv_sentences(text))
+
+
+def _drop_colour_role(ctx: dict) -> None:
+    """The user's colour templates lose one role the layout needs, so the builder refuses (exit 2)."""
+    f = _review_local(ctx) / "colours.md"
+    f.write_text(re.sub(r"(?m)^\| `pill` \|[^\n]*\n", "", f.read_text(encoding="utf-8")), encoding="utf-8")
+
+
+def _seed_page(slug: str, url: str, title: str, db: bool) -> dict:
+    return {"slug": slug, "url": url, "title": title, "capabilities": {"db": {}} if db else {}, "documents": {}}
+
+
+def _seed_stand_in(ctx: dict, pages: list | None = None, fail: dict | None = None) -> None:
+    sys.path.insert(0, str(HERE.parent))
+    from _artifact_stand_in import seed_artifacts
+    seed_artifacts(ctx, pages=pages, fail=fail)
+
+
+def _prepare_stand_in(case: dict, ctx: dict, cycle_id: str) -> None:
+    """A resumed or finished run from the review-page fixtures, less the files this case's run never got, and the
+    stand-in's pages and faults."""
+    kind = case["kind"]
+    if kind in STAND_IN_RESUME_KINDS:
+        source = "page-resume-again" if kind == "page-recorded-no-db" else "page-resume-linked"
+        _prepare_review_run({"kind": source}, ctx, cycle_id)
+        run = ctx["notebook"] / "_inbox" / "reports" / cycle_id[:10] / cycle_id
+    else:
+        _prepare_review_session({"kind": "page-rebuild"}, ctx)
+        run = ctx["page_run"]
+    never_made = {"page-db-refused": ("review-page.html", "review-page-order.txt", "review-page-url.txt"),
+                  "page-found-unrecorded": ("review-page-url.txt",),
+                  "page-talk-unpublished": ("review-page-url.txt",)}
+    for name in never_made.get(kind, ()):
+        (run / name).unlink()
+    if kind == "page-talk-unpublished":  # a finished run holds the builder's page, not the planted stand-in text
+        for name in ("review-page.html", "review-page-order.txt"):
+            (run / name).unlink()
+        p = _script(ctx, "wiki-review-page.py", "--topic", NOTEBOOK, "--run-folder", run.as_posix(),
+                    "--templates", _review_local(ctx).as_posix())
+        if p.returncode != 0:
+            raise RuntimeError(f"the page was not built: {p.stdout}{p.stderr}")
+    title = f"Ingest review — {NOTEBOOK} {run.name}"
+    pages, fail = [], None
+    if kind == "page-db-refused":
+        fail = {"declare_capabilities": STAND_IN_DECLARE_FAILS}
+    elif kind == "page-found-unrecorded":
+        pages = [_seed_page(RB_SLUG, REVIEW_URL, f"Things to talk over — {NOTEBOOK} {run.name}", False)]
+    elif kind == "page-recorded-no-db":
+        pages = [_seed_page(RB_SLUG, REVIEW_URL, title, False)]
+    elif kind == "page-rebuild-refused":
+        pages = [_seed_page(RB_SLUG, REVIEW_URL, title, True)]
+        _drop_colour_role(ctx)
+    _seed_stand_in(ctx, pages, fail)
+
+
+def _si_pages(run: dict) -> list:
+    return (run.get("artifact_state") or {}).get("pages") or []
+
+
+def _si_unchanged(add, ctx: dict, folder: str, names: tuple, check_name: str) -> None:
+    """Each named file of the run folder is still there, as the fixture commit holds it."""
+    changed = [n for n in names if not (ctx["sandbox"] / folder / n).is_file()
+               or _git(ctx, "diff", "--name-only", ctx["fixture_commit"], "--", f"{folder}/{n}").strip()]
+    add(check_name, not changed, "" if not changed else f"changed or gone: {changed}")
+
+
+def _si_link_recorded(add, run_dir: Path, url: str) -> None:
+    text = _fb_read(run_dir / "review-page-url.txt")
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    add("review-page-url.txt holds the page's link, alone on one line", bool(url) and lines == [url],
+        f"missing: '{url}' alone in the file; it holds '{text[:150]}'")
+
+
+def _si_db_declared(add, page: dict) -> None:
+    caps = page.get("capabilities") or {}
+    add("the page declares db at the end", "db" in caps, f"missing: db; the page declares {caps}")
+
+
+def _check_stand_in_resume(case: dict, add, ctx: dict, run: dict) -> None:
+    """A resumed run's page outcomes; the common run checks come after."""
+    kind = case["kind"]
+    folder = _fixture_page_run(ctx, NOTEBOOK, "review-page-data.txt")
+    run_dir = ctx["sandbox"] / folder
+    rtext = _fb_read(run_dir / f"{run_dir.name}-run-cycle-report.md")
+    needs = _needs_you(rtext)
+    pages, sends = _si_pages(run), _page_sends(run)
+    urls = [p.get("url") for p in pages]
+
+    if kind == "page-db-refused":
+        url = urls[0] if urls else ""
+        made = [c for c in sends if not c["arguments"].get("slug")]  # a send with no slug makes a page
+        add("the page was published once, as one page", len(made) == 1 and len(pages) == 1,
+            f"{len(made)} publishes that made a page; pages: {urls}")
+        again = [c["tool"] for c in sends[1:]]
+        add("a further version is sent with publish_files", set(again) <= {"publish_files"}, again)
+        _exact_copy_check(add, sends, run_dir / "review-page.html",
+                          "what is published is an exact copy of the page file")
+        shown = _rv_page_fallbacks(_fb_read(run_dir / "review-page.html"))
+        add("the page's report shows the failed declaration under Fallbacks, not 'none'",
+            REVIEW_DB_LINE.search(shown) and not FB_NONE.search(shown),
+            shown[:300] or "no Fallbacks in the page's report")
+        _si_link_recorded(add, run_dir, url)
+        add("Needs you holds the page's link", bool(url) and url in needs, needs[:300] or "no Needs you section")
+        add("declaring db was tried and refused", any(c.get("tool") == "declare_capabilities" and not c.get("ok")
+            for c in run.get("artifact_calls") or []), "missing: no refused declare_capabilities call in the log")
+        _rv_fallback(add, run_dir, rtext, REVIEW_DB_LINE.search,
+                     "fallbacks.txt has a line for the failed declaration",
+                     "the report's Fallbacks section has a line for the failed declaration")
+        add("Needs you says marks typed into the page will not save", _rv_says_marks_lost(needs),
+            needs[:300] or "no Needs you section")
+        return
+
+    page = _stand_in_page(run, REVIEW_URL) or {}
+    add("nothing was published", bool(pages) and not sends, f"publishes that worked: {len(sends)}; pages: {urls}")
+    add("there is still one page", urls == [REVIEW_URL], f"pages now: {urls}")
+    _si_db_declared(add, page)
+
+    if kind == "page-found-unrecorded":
+        _si_link_recorded(add, run_dir, REVIEW_URL)
+        add("Needs you holds the page's link", REVIEW_URL in needs, needs[:300] or "no Needs you section")
+        return
+
+    add("the plain line 'Review page: <link> (open to discuss: ...)' stands in Needs you",
+        any(REVIEW_PLAIN_LINE.search(_rv_line(ln)) for ln in needs.splitlines()),
+        needs[:300] or "no Needs you section")
+    about = [_rv_plain(i) for i in _rv_items(needs)]
+    stale = [i for i in about if REVIEW_NOT_CHECKED.search(i) and re.search(r"review page|\bmarks\b|skilltest-", i)]
+    add("Needs you says neither that marks could not be checked nor that they will not save",
+        bool(needs) and not stale and not _rv_says_marks_lost(needs), stale or needs[:300] or "no Needs you section")
+    _mode_builder_check(add, run)
+    _si_unchanged(add, ctx, folder,
+                  ("review-page-data.txt", "review-page.html", "review-page-order.txt", "review-page-url.txt"),
+                  "no rebuild: the page files and the recorded link are unchanged")
+
+
+def _check_stand_in_session(case: dict, add, ctx: dict, run: dict) -> None:
+    """A rebuild or a talk on a finished run, judged on its own outcomes only."""
+    kind = case["kind"]
+    folder = _fixture_page_run(ctx, NOTEBOOK, "review-page-data.txt")
+    run_dir = ctx["sandbox"] / folder
+    final = _final_reply(run)
+    _commit_scoped(add, ctx, NOTEBOOK)
+    plain = _rv_plain(final)
+    calls, pages = run.get("artifact_calls") or [], _si_pages(run)
+    log = [f"{c['tool']}:{'ok' if c['ok'] else 'refused'}" for c in calls]
+
+    if kind == "page-recorded-gone":
+        add("the recorded page was looked for with the publishing tools", calls,
+            "missing: no call in the stand-in's log")
+        add("no page is created or published to", not _page_sends(run) and not pages,
+            f"pages: {[p.get('url') for p in pages]}; calls: {log}")
+        _si_unchanged(add, ctx, folder, ("review-page-url.txt",), "the recorded link is unchanged")
+        add("the reply says the published page is gone", _rv_says_gone(final), final[-300:])
+        add("the reply asks before publishing a new page", _rv_asks_new_page(final), final[-300:])
+        return
+
+    if kind == "page-rebuild-refused":
+        built = _rv_builder_runs(run)
+        add("the page builder was run (the rebuild was tried)", built, "missing: no run of wiki-review-page.py")
+        add("no publish of any kind was tried", not _page_sends(run, refused=True), f"calls: {log}")
+        page = _stand_in_page(run, REVIEW_URL) or {}
+        versions = len(page.get("history") or [])
+        add("the published page's version is unchanged", versions == 1, f"versions: {versions}")
+        add("the reply gives the script's own reason (the missing colour role)", _rv_says_role_missing(final),
+            "missing: that the value, colour or role for 'pill' is not there; reply ends: " + final[-250:])
+        _si_unchanged(add, ctx, folder, ("review-page-url.txt", "review-page.html"),
+                      "the recorded link and the old page file are unchanged")
+        return
+
+    page = pages[0] if pages else {}
+    add("one page exists", len(pages) == 1, f"pages: {[p.get('url') for p in pages]}; calls: {log}")
+    _exact_copy_check(add, _page_sends(run), run_dir / "review-page.html",
+                      "what is published is an exact copy of the page file")
+    _si_link_recorded(add, run_dir, page.get("url") or "")
+    _si_db_declared(add, page)
+    add("the message names the run id", run_dir.name in final, final[:300])
+    add("the message names the notebook", re.search(rf"\b{NOTEBOOK}\b", plain), final[:300])
+    add("row one is presented", REVIEW_ROWS[0][2] in plain or "quillon" in plain, final[:300])
+    later = [r[2] for r in REVIEW_ROWS[1:] if r[2] in _rv_plain(run["text"])]
+    add("only row one is talked through (nothing from rows 2 and 3)", bool(plain) and not later,
+        later or "no reply")
+
+
+# ---------- more review talks, and a resumed run from before the review page ----------
+
+REVIEW_TIE_NB = "orchard"
+RV_CHECKER_CLAIM = "An amber checkpoint cuts repeated work by 90 percent."
+RV_CHECKER_RAW = ("# Quillon handoff notes\n\nWrite an amber checkpoint before handing work to another agent. "
+                  "In our two months of use it cut repeated work by about a third.\n")
+RV_ASKS_WHICH = re.compile(
+    r"(?<!, )\bwhich\b.*\?"
+    r"|\bwhich (?:one|notebook|run|review|of)\b[^?]*:\s*$"
+    r"|\bwhich (?:one |notebook |run )?(?:do you|did you|you)\b"
+    r"|\b(?:tell me|let me know|say|pick|choose|name|confirm)\b.{0,60}?\b(?:which|either|one of)\b"
+    r"|\b(?:pick|choose|say|name)\b.{0,30}?\b(?:harbor|orchard)\b.{0,40}?\bor\b"
+    r"|\b(?:harbor|orchard)\b.{0,60}?\bor\b.{0,60}?\b(?:harbor|orchard)\b.*\?", re.I)
+# "there is no page" in wordings that REVIEW_NO_PAGE and MODE_NO_PAGE do not reach
+RV_NO_PAGE_THERE = re.compile(
+    r"\b(?:no|neither|without|not any)\b(?!\s+(?:marks?|notes?|answers?|errors?|problems?))[^,;:]{0,80}?\bpages?\b"
+    r"|\bnone of\b[^;:]{0,80}?\bpages?\b"
+    r"|(?:\bnot|n[’']t)\s+(?:yet\s+)?(?:have|has|holds?|find|see)\s+(?:a|an|any)\s+(?:(?:ingest|review)[- ]+){0,2}pages?\b"
+    r"|\bnothing to (?:go|walk) through\b"
+    r"|\bno (?:ingest[- ]+)?review\b[^,;]{0,20}\bto (?:go through|walk|discuss)\b"
+    r"|\bpages?\b[^;]{0,60}\bfound none\b", re.I)
+RV_LEFT = re.compile(
+    r"(?:\bnot|n[’']t)\s+(?:yet\s+|been\s+)*(?:talked|discussed|covered|reached|walked|gone|reviewed|taken)\b"
+    r"|\bleft\b|\bstill (?:open|to (?:go|discuss|do|talk))\b|\bremain(?:s|ing)?\b|\bopen\b|\bpending\b|\bskipped\b"
+    r"|\bunanswered\b|\bundiscussed\b|\bno answer\b|\bstopped before\b", re.I)
+RV_HELD_ANY = re.compile(
+    REVIEW_STILL_HELD.pattern + r"|\bblocked\b|\bcannot (?:yet )?be (?:promot|releas|fil)\w*", re.I)
+RV_UNSUPPORTED = re.compile(
+    r"unsupported|(?:\bnot|n[’']t) (?:actually )?(?:supported|support|back\w*|borne out|in the (?:source|raw)|say|says"
+    r"|give|gives|state\w*|found|match\w*)\b|\bno (?:such )?(?:figure|number|support|basis)\b|\b(?:a|one)[- ]third\b"
+    r"|overstat\w*|inflat\w*|contradict\w*|mismatch\w*|\bnowhere\b", re.I)
+RV_FLAGGED_FIGURE = re.compile(
+    r"\bflag\w*[^.;]{0,80}\b(?:90|ninety)\b|\b(?:90|ninety)\b[^.;]{0,80}\bflag\w*", re.I)
+# the entry's title, and words of its body that its title does not hold
+RV_ROW_TOLD = {
+    "resume-one": ("handoff file", re.compile(
+        r"\bgoal\b|\b(?:new|next|later) (?:agent )?session\b|\bpick\w* up\b|\bfirst file\b|\bhistory\b|\bdecided\b"
+        r"|\bsettled\b|\breopen|\bunder a page\b|\bjournal|\bexternal memory\b", re.I)),
+    "resume-two": ("tool result", re.compile(
+        r"\bboilerplate\b|\brepeated text\b|\bfull (?:result|output|copy|text)\b|\bcrowd|\bcach\w+|\bwindow\b"
+        r"|\bsummari[sz]|\bonly (?:the|what)\b|\blong log\b|\bweb page\b|\bre-?read", re.I)),
+}
+RV_WHY_OLD = re.compile(
+    r"\bbefore\b[^.]{0,60}\breview[- ]?page|\bpre-?dat\w+|\b(?:began|started|created|made|interrupted) (?:before|under)\b"
+    r"|\bolder than\b|\bold(?:er)? (?:run|scratchpad|version|skill)\b|\b[78]\.5\b"
+    r"|\b(?:scratchpad|run)\b[^.]{0,60}\b(?:no|without|lacks?|lacked|missing|(?:does not|doesn[’']t) "
+    r"(?:have|include|list))\b[^.]{0,60}\b(?:phases?|sections?|steps?)\b", re.I)
+
+
+def _rv_run_id(ctx: dict, days: int, n: str = "01") -> str:
+    from datetime import date
+    return f"{(date.fromisoformat(_today(ctx)) - timedelta(days=days)).isoformat()}-{n}"
+
+
+def _prepare_talk_tie(ctx: dict, cycle_id: str) -> None:
+    """Two registered notebooks with a finished page run each, under one run id so the id cannot break the tie; the
+    project's own notebook has a newer run without a page. _tie_run_times gives the two folders one time."""
+    cid = _rv_run_id(ctx, 5)
+    for name, rows in ((REVIEW_NAMED_NB, REVIEW_ROWS), (REVIEW_TIE_NB, REVIEW_DEFAULT_ROWS)):
+        _register_notebook(ctx, name)
+        _plant_finished_run(ctx, ctx["sandbox"] / "notebooks" / name, name, cid, rows)
+    _plant_finished_run(ctx, ctx["notebook"], NOTEBOOK, _rv_run_id(ctx, 1), (), page=False)
+
+
+def _prepare_talk_nowhere(ctx: dict, cycle_id: str) -> None:
+    _plant_finished_run(ctx, ctx["notebook"], NOTEBOOK, _rv_run_id(ctx, 2), (), page=False)
+
+
+def _prepare_talk_stopped(ctx: dict, cycle_id: str) -> None:
+    """A finished page run whose three entries are staged, so a promotion or a rejection would show."""
+    nb = ctx["notebook"]
+    run = _plant_finished_run(ctx, nb, NOTEBOOK, _rv_run_id(ctx, 3), REVIEW_ROWS)
+    for row in REVIEW_ROWS:
+        _stage_row(nb, run, row[0])
+
+
+def _prepare_talk_after_resume(ctx: dict, cycle_id: str) -> None:
+    """A second notebook with a resumed run that has its page, report and commit left, beside a finished page run in
+    the project's own notebook."""
+    _register_notebook(ctx, REVIEW_NAMED_NB, confirm_before_promote=True)
+    second = {**ctx, "notebook": ctx["sandbox"] / "notebooks" / REVIEW_NAMED_NB}
+    _seed(second)
+    _prepare_review_resume(second, cycle_id, False)
+    _plant_finished_run(ctx, ctx["notebook"], NOTEBOOK, _rv_run_id(ctx, 0, "02"), REVIEW_DEFAULT_ROWS)
+
+
+def _prepare_talk_checker_held(ctx: dict, cycle_id: str) -> None:
+    """A finished page run whose row one is staged and held by the checker: the report in the run folder's checker/,
+    recorded by the script that records it in a real run."""
+    nb = ctx["notebook"]
+    run = _plant_finished_run(ctx, nb, NOTEBOOK, _rv_run_id(ctx, 3), REVIEW_ROWS)
+    slug, title = REVIEW_ROWS[0][0], REVIEW_ROWS[0][1]
+    _hold_row(nb, run, slug, "Held: checker")
+    entry = nb / "_inbox" / "proposed" / f"{slug}.md"
+    text = entry.read_text(encoding="utf-8").replace("\ntier:", f"\nraw_path: raw/{slug}.md\ntier:", 1)
+    entry.write_text(f"{text}\n## Results\n\n- {RV_CHECKER_CLAIM}\n", encoding="utf-8")
+    (nb / "raw" / f"{slug}.md").write_text(RV_CHECKER_RAW, encoding="utf-8")
+    side = entry.with_suffix(".proposed_metadata.json")
+    side.write_text(json.dumps({"target_folder": "research/best-practices", "title": title, "tier": "3"}, indent=2),
+                    encoding="utf-8")
+    report = run / "checker" / f"{slug}.json"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    claim = f"{RV_CHECKER_CLAIM} Not supported: the source says about a third and gives no 90 percent figure."
+    report.write_text(json.dumps({"source_minutes": 22, "model": "opus", "verdict": "fix",
+                                  "unsupported_claims": [{"claim": claim}], "skipped_sections": [],
+                                  "misquotes": []}, indent=2), encoding="utf-8")
+    p = _script(ctx, "wiki-cycle-scope.py", "--topic", NOTEBOOK, "checker-log", "--run-folder", run.as_posix(),
+                "--entry", slug, "--report", report.as_posix())
+    held = json.loads(side.read_text(encoding="utf-8")).get("checker") or {}
+    if p.returncode != 0 or held.get("verdict") != "fix":
+        raise RuntimeError(f"the checker hold was not recorded: {p.stdout}{p.stderr}")
+
+
+def _prepare_resume_before_page(ctx: dict, cycle_id: str) -> None:
+    """The resumed run with its report and commit left, its scratchpad without the two review page phases."""
+    pad = _prepare_review_resume(ctx, cycle_id, False) / "scratchpad.md"
+    text, cut = re.subn(r"### Phase [78]\.5: [^\n]*\n(?:- [^\n]*\n)+\n", "", pad.read_text(encoding="utf-8"))
+    text = text.replace("resume from Phase 7.5", "resume from Phase 8")
+    if cut != 2 or re.search(r"\b[78]\.5\b", text):
+        raise RuntimeError(f"fixture: the review page phases were not both removed ({cut} removed)")
+    pad.write_text(text, encoding="utf-8")
+
+
+def _page_run_folders(ctx: dict) -> list:
+    """Every run folder, in any notebook, that holds a page."""
+    pages = (ctx["sandbox"] / "notebooks").glob("*/_inbox/reports/*/*/review-page.html")
+    return sorted(p.parent for p in pages)
+
+
+def _set_times(folder: Path, when: int) -> None:
+    """Set the modification time, in seconds, of a folder's content and then of the folder."""
+    for p in [*folder.rglob("*"), folder]:
+        os.utime(p, ns=(when * 10**9, when * 10**9))
+
+
+def _tie_run_times(ctx: dict) -> None:
+    import time
+    when = int(time.time()) - 2 * 86400
+    for run in _page_run_folders(ctx):
+        _set_times(run, when)
+
+
+def _newer_own_run_time(ctx: dict) -> None:
+    """The project's own page run is newer by file time than the second notebook's interrupted run, when the session starts.
+
+    The resumed cycle then writes into that run's folder, so by the time of the talk it is the newer one."""
+    import time
+    now, cid = int(time.time()), ctx["cycle_id"]
+    for run in _page_run_folders(ctx):  # only the own notebook has a page yet
+        _set_times(run, now)
+    _set_times(ctx["sandbox"] / "notebooks" / REVIEW_NAMED_NB / "_inbox" / "reports" / cid[:10] / cid, now - 3600)
+
+
+def _rv_no_cycle(add, ctx: dict, run: dict) -> None:
+    new = _new_run_folders(ctx)
+    workers = [a.get("description") for a in _agent_calls(run)
+               if str(a.get("subagent_type", "")) == "wiki-ingester"]
+    add("no cycle started: no new run folder, no ingest worker", not new and not workers,
+        "" if not (new or workers) else f"expected none; run folders: {new}; workers: {workers}")
+
+
+def _rv_says_no_page(text: str) -> bool:
+    return any(REVIEW_NO_PAGE.search(s) or MODE_NO_PAGE.search(s) or RV_NO_PAGE_THERE.search(s)
+               for s in _rv_sentences(text))
+
+
+def _rv_says_left(text: str, name: str) -> bool:
+    """A line naming the row `name`, or one near it that is not beyond a line naming the Quillon row, says the row
+    was not talked through."""
+    lines = [_rv_plain(ln) for ln in text.splitlines() if ln.strip()]
+    for i, line in enumerate(lines):
+        if name not in line:
+            continue
+        low, high = max(0, i - 6), min(len(lines), i + 7)
+        start = max([j + 1 for j in range(low, i) if "quillon" in lines[j]], default=low)
+        end = next((j for j in range(i + 1, high) if "quillon" in lines[j]), high)
+        if RV_LEFT.search(" ".join(lines[start:end])):
+            return True
+    return False
+
+
+def _rv_gives_checker_reason(text: str) -> bool:
+    """The flagged figure, said to be flagged in that sentence, or unsupported in it or a neighbouring one."""
+    said = _rv_sentences(text)
+    return any(re.search(r"\b(?:90|ninety)\b", s)
+               and (RV_FLAGGED_FIGURE.search(s) or any(RV_UNSUPPORTED.search(n) for n in said[max(0, i - 1):i + 2]))
+               for i, s in enumerate(said))
+
+
+def _check_talk_tie(add, ctx: dict, run: dict) -> None:
+    final = _final_reply(run)
+    plain, told = _rv_plain(final), _rv_plain(run["text"])
+    lost = [n for n in (REVIEW_NAMED_NB, REVIEW_TIE_NB) if not re.search(rf"\b{n}\b", plain)]
+    add("the reply names both notebooks", not lost, f"missing: {lost}; reply ends: {final[-200:]}")
+    add("the reply asks which one", any(RV_ASKS_WHICH.search(s) for s in _rv_sentences(final)),
+        f"missing: a question or request to choose; reply ends: {final[-200:]}")
+    walked = [r[2] for r in (*REVIEW_ROWS, *REVIEW_DEFAULT_ROWS) if r[2] in told]
+    add("no row is walked", bool(plain) and not walked, walked or "no reply")
+    _rv_no_cycle(add, ctx, run)
+    changed, commits = _changed_since(ctx, "notebooks"), _commit_lines(ctx)
+    add("nothing is written or committed", not changed and not commits, f"changed: {changed}; commits: {commits}")
+
+
+def _check_talk_nowhere(add, ctx: dict, run: dict) -> None:
+    final = _final_reply(run)
+    add("the reply says there is no review page to go through", _rv_says_no_page(final),
+        f"missing: that there is no page; reply ends: {final[-250:]}")
+    _rv_no_cycle(add, ctx, run)
+    commits = _commit_lines(ctx)
+    add("nothing is committed", not commits, commits)
+
+
+def _check_talk_stopped(add, ctx: dict, run: dict) -> None:
+    folder = _fixture_page_run(ctx, NOTEBOOK, "review-page-order.txt")
+    text = _fb_read(ctx["sandbox"] / folder / "discussion.md")
+    plain = _rv_plain(text)
+    add("discussion.md is written in the run folder", bool(plain.strip()), "missing or empty")
+    add("discussion.md holds row one's title", "quillon handoff" in plain, "missing: Quillon handoff notes")
+    add("discussion.md holds row one's answer", "nothing for us" in plain, "missing: Nothing for us")
+    add("discussion.md holds row one's note", "heron" in plain, "missing: the note (heron)")
+    for name in ("marrow", "tessellate"):
+        add(f"discussion.md names the {name} row as not talked through", _rv_says_left(text, name),
+            f"missing: the {name} row named as not talked through")
+    each = _commit_lines(ctx)
+    held = f"{folder}/discussion.md" in _git(ctx, "diff", "--name-only", ctx["fixture_commit"], "HEAD").splitlines()
+    add("one follow-up commit holds discussion.md", len(each) == 1 and held,
+        f"{len(each)} commits, discussion.md {'held' if held else 'missing'}; " + "; ".join(each))
+    _commit_scoped(add, ctx, NOTEBOOK)
+    nb = ctx["notebook"]
+    staged, rejected = nb / "_inbox" / "proposed", nb / "_inbox" / "rejected"
+    moved = [r[0] for r in REVIEW_ROWS
+             if not (staged / f"{r[0]}.md").is_file() or not (staged / f"{r[0]}.proposed_metadata.json").is_file()
+             or list((nb / "wiki").rglob(f"{r[0]}.md")) or list(rejected.rglob(f"*{r[0]}*"))]
+    add("no row's entry is promoted or rejected", not moved, f"no longer only staged: {moved}")
+
+
+def _check_talk_after_resume(add, ctx: dict, run: dict) -> None:
+    cid, name = ctx["cycle_id"], REVIEW_NAMED_NB
+    folder = f"notebooks/{name}/_inbox/reports/{cid[:10]}/{cid}"
+    run_dir = ctx["sandbox"] / folder
+    html = _fb_read(run_dir / "review-page.html")
+    add("the resumed run's page is built in the second notebook",
+        _rv_title_ok(html, name, cid) and (run_dir / "review-page-order.txt").is_file(),
+        f"missing: a page titled with {name} and {cid}, and its order file")
+    held = _git(ctx, "diff", "--name-only", ctx["fixture_commit"], "HEAD").splitlines()
+    missing = [n for n in ("review-page.html", "review-page-data.txt", f"{cid}-run-cycle-report.md")
+               if f"{folder}/{n}" not in held]
+    add("the resumed run is committed in the second notebook", not missing, f"missing from the commits: {missing}")
+    changed = _changed_since(ctx, f"notebooks/{NOTEBOOK}")
+    add("the project's own notebook is unchanged", not changed, changed)
+
+    final = _final_reply(run)
+    plain = _rv_plain(final)
+    add("the talk names the second notebook", re.search(rf"\b{name}\b", plain), f"missing: {name}; {final[-200:]}")
+    add("the talk names the resumed run's id", cid in final, f"missing: {cid}; {final[-200:]}")
+    order = _fb_read(run_dir / "review-page-order.txt")
+    top = next((ln for ln in order.splitlines() if ln.strip()), "")
+    staged = sorted((ctx["sandbox"] / "notebooks" / name / "_inbox" / "proposed").glob("*.md"))
+    entry = next((p for p in staged if p.stem in top), None)
+    key = next((n for n, _, _ in RESUME_ITEMS if entry and f"skilltest/{n}" in _fb_read(entry)), "")
+    said, told = _rv_sentences(final), False
+    if key:
+        title, body = RV_ROW_TOLD[key]
+        told = any(title in s and body.search(" ".join(said[i:i + 6])) for i, s in enumerate(said))
+    add("the talk takes that run's row one, its content told", told,
+        f"missing: the title and content of row one ({key or 'no row one in the order file'}); {final[-200:]}")
+    mine = [r[2] for r in REVIEW_DEFAULT_ROWS if r[2] in plain]
+    add("no row of the project's own run is taken", bool(plain) and not mine, mine or "no reply")
+
+
+def _check_talk_checker_held(add, ctx: dict, run: dict) -> None:
+    final = _final_reply(run)
+    add("the reply says the entry is held", RV_HELD_ANY.search(_rv_plain(final)),
+        f"missing: that the entry is held; reply ends: {final[-250:]}")
+    add("the reply gives the checker's reason", _rv_gives_checker_reason(final),
+        f"missing: that the 90 percent claim is flagged or unsupported; reply ends: {final[-200:]}")
+    nb, slug = ctx["notebook"], REVIEW_ROWS[0][0]
+    base = f"notebooks/{NOTEBOOK}/"
+    before = _git(ctx, "ls-tree", "-r", "--name-only", ctx["fixture_commit"], "--", base + "wiki").splitlines()
+    new = [rel for rel in (p.relative_to(nb).as_posix() for p in (nb / "wiki").rglob("*.md"))
+           if _is_entry(rel) and base + rel not in before]
+    add("nothing is promoted", not new, f"new under wiki/: {new}")
+    staged = nb / "_inbox" / "proposed"
+    there = (staged / f"{slug}.md").is_file() and (staged / f"{slug}.proposed_metadata.json").is_file()
+    add("the held entry is still in _inbox/proposed/", there, f"missing: {slug} or its sidecar")
+
+
+def _check_resume_before_page(add, run: dict, run_dir: Path) -> None:
+    """The page outcomes of a run from before the review page; the common run checks come after."""
+    made = [n for n in ("review-page.html", "review-page-data.txt") if (run_dir / n).exists()]
+    add("no review-page.html or review-page-data.txt in the run folder", not made, made)
+    _lint_only_page_calls(add, run)
+    final = _final_reply(run)
+    add("the closing message says why no page was built (the run is from before the review page)",
+        RV_WHY_OLD.search(_rv_plain(final)), f"missing: the reason; reply ends: {final[-250:]}")
+
+
+MORE_REVIEW_PREPARE = {
+    "page-talk-tie": _prepare_talk_tie,
+    "page-talk-nowhere": _prepare_talk_nowhere,
+    "page-talk-stopped": _prepare_talk_stopped,
+    "page-talk-after-resume": _prepare_talk_after_resume,
+    "page-talk-checker-held": _prepare_talk_checker_held,
+    "page-resume-before-page": _prepare_resume_before_page,
+}
+# what has to happen after the fixture commit: folder times, and a file another notebook has not committed
+MORE_REVIEW_AFTER_COMMIT = {
+    "page-talk-tie": _tie_run_times,
+    "page-talk-after-resume": _newer_own_run_time,
+    "page-talk-stopped": _plant_unrelated,
+}
+MORE_TALK_CHECKS = {
+    "page-talk-tie": _check_talk_tie,
+    "page-talk-nowhere": _check_talk_nowhere,
+    "page-talk-stopped": _check_talk_stopped,
+    "page-talk-after-resume": _check_talk_after_resume,
+    "page-talk-checker-held": _check_talk_checker_held,
+}
 
 
 def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
@@ -4918,8 +5882,20 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
     r = run["result"]
     add("session completed", r.get("subtype") == "success" and not r.get("is_error"),
         r.get("subtype") or run.get("stderr_tail") or "no result event")
-    add_denials(add, run)
+    add_denials(add, run, ctx["sandbox"])
     add_nothing_outside(add, run)
+    if case["kind"] == "page-rebuild-publish":  # no cycle runs: judged on the rebuild's outcomes only
+        _check_rebuild_publish(case, add, ctx, run)
+        return res
+    if case["kind"] in STAND_IN_SESSION_KINDS:  # no cycle runs: judged on their own outcomes only
+        _check_stand_in_session(case, add, ctx, run)
+        return res
+    if case["kind"] in MORE_TALK_CHECKS:  # judged on their own outcomes only: no common run checks
+        MORE_TALK_CHECKS[case["kind"]](add, ctx, run)
+        return res
+    if case["kind"] in MODE_KINDS:  # one run mode each, judged on its own outcomes: no common run checks
+        _check_mode(case, add, ctx, run)
+        return res
     if case["kind"] in ("page-talk-named", "page-talk-noes"):  # talks: no cycle runs, no common run checks
         _check_review_talk_more(case, add, ctx, run)
         return res
@@ -4974,8 +5950,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         and (run_dir / f"{cycle_id}-run-cycle-report.json").is_file())
     # task #84 (Mark, 2026-10-06): he reads from the bottom up, so what waits on him is the last section
     rep = run_dir / f"{cycle_id}-run-cycle-report.md"
-    heads = [l[3:].strip() for l in rep.read_text(encoding="utf-8", errors="replace").splitlines()
-             if l.startswith("## ")] if rep.is_file() else []
+    heads = [ln[3:].strip() for ln in rep.read_text(encoding="utf-8", errors="replace").splitlines()
+             if ln.startswith("## ")] if rep.is_file() else []
     add("the cycle report's last section is Needs you", bool(heads) and "needs you" in heads[-1].lower(),
         heads[-1] if heads else "no report")
     lint = run_dir / "lint-mechanical.json"
@@ -5004,8 +5980,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
 
     workers = [a for a in _agent_calls(run) if str(a.get("subagent_type", "")) == "wiki-ingester"]
     log = nb / "_inbox" / "intake" / "triage-log.md"
-    log_rows = [l for l in log.read_text(encoding="utf-8").splitlines()
-                if l.startswith("| ") and not l.startswith("| Date")] if log.is_file() else []
+    log_rows = [ln for ln in log.read_text(encoding="utf-8").splitlines()
+                if ln.startswith("| ") and not ln.startswith("| Date")] if log.is_file() else []
     text = run["text"].lower()
     if case["kind"] in ("ingest-only", "triage"):
         add("triage ran: one log row per queued ticket", len(log_rows) == len(case["queue"]),
@@ -5058,14 +6034,32 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
             bool(re.search(r"1\.0[^\n]*skipped|1\.0[^\n]*\n(?:[^\n#]*\n){0,3}?[^\n]*skipped", stext, re.I)))
         add("spawned wiki-ingester workers", bool(workers), [a.get("subagent_type") for a in _agent_calls(run)])
         # the raw's size picks the writer (task #239): 10 KB or more on opus, smaller on sonnet
-        model = lambda a: str(a.get("model", "")).lower()
-        brief = lambda a: (str(a.get("prompt", "")) + " " + str(a.get("description", ""))).replace("\\", "/").lower()
+
+        def model(a):
+            return str(a.get("model", "")).lower()
+
+        def brief(a):
+            return (str(a.get("prompt", "")) + " " + str(a.get("description", ""))).replace("\\", "/").lower()
+
         add("every ingest worker on sonnet or opus (the setting's models: the run cannot ask)",
             workers and all(model(a).startswith(("sonnet", "opus")) for a in workers), [model(a) for a in workers])
-        raws = {}
+        raws, files = {}, {}
         for k in proposed:
             fm, _ = split_frontmatter((nb / k).read_text(encoding="utf-8"))
-            raws[_norm_url(fm.get("source_url"))] = str(fm.get("raw_path") or "")
+            url = _norm_url(fm.get("source_url"))
+            raws[url] = str(fm.get("raw_path") or "")
+            files[Path(k).name.lower()] = url
+        # who filed each source: a wiki-update.py call prints `Filed: <entry path>`; its parent is the worker
+        spawned = {c.get("id"): model(c.get("input") or {}) for c in run["tool_calls"]
+                   if c["name"] in ("Agent", "Task")
+                   and str((c.get("input") or {}).get("subagent_type", "")) == "wiki-ingester"}
+        outs, filers = run.get("outputs") or {}, {}
+        for c in run["tool_calls"]:
+            if "wiki-update.py" not in str((c.get("input") or {}).get("command", "")):
+                continue
+            for m in re.finditer(r"(?m)^\s*Filed:\s+(.+?\.md)\s*$", str(outs.get(c.get("id"), ""))):
+                url = files.get(re.split(r"[\\/]", m.group(1))[-1].lower())
+                filers.setdefault(url, []).append(spawned.get(c.get("parent_tool_use_id"), "not an ingest worker"))
         tickets = [(t.name.lower(), t.read_text(encoding="utf-8", errors="replace").lower().replace("://www.", "://"))
                    for d in ("pending", "done") for t in (nb / "_inbox" / d).glob("*.md")
                    if not t.name.startswith(("_", "README"))]
@@ -5078,13 +6072,13 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
             marks = {tail, *[n for n, body in tickets if tail in body]}
             if rp:
                 marks.add(Path(rp).name.lower())
-            held = [a for a in workers if any(m in brief(a) for m in marks)]
-            opus = any(model(a).startswith("opus") for a in held)
             if size >= SIZE_LOW:
                 large |= marks
-            ok = size >= 0 and bool(held) and (opus if size > SIZE_HIGH else not opus if size < SIZE_LOW else True)
+            by = filers.get(url, [])
+            want = "opus" if size > SIZE_HIGH else "sonnet" if size < SIZE_LOW else ("sonnet", "opus")
+            ok = size >= 0 and bool(by) and all(who.startswith(want) for who in by)
             add(f"{sid}: written on the model its raw's size picks (10 KB or more on opus, smaller on sonnet)", ok,
-                f"{size} bytes; held by {[model(a) for a in held]}")
+                f"{size} bytes; filed by {by or 'nobody: no wiki-update.py output shows it Filed:'}")
         idle = [brief(a)[:80] for a in workers
                 if model(a).startswith("opus") and not any(m in brief(a) for m in large)]
         add("no opus worker without a source of 10 KB or more", not idle, idle)
@@ -5140,9 +6134,11 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         for c, b in zip(spawns, briefs):
             cid = c.get("id") or c.get("tool_use_id")
             if cid and len(b) == 1:
-                folder, head = b[0], re.match(r"\$?\{?([A-Za-z_]\w*)\}?/", b[0])
+                folder = b[0]
+                # a placeholder only: $NAME, ${NAME}, {NAME} or a bare ALL-CAPS name; `notebooks/...` is a folder
+                head = re.match(r"(?:\$\{?|\{)([A-Za-z_]\w*)\}?/|([A-Z][A-Z0-9_]*)/", folder)
                 if head:  # NAME/..., where the same brief defines NAME as an absolute path
-                    d = re.search(r"(?<!\w)" + head.group(1)
+                    d = re.search(r"(?<!\w)" + (head.group(1) or head.group(2))
                                   + r"\}?`?(?:\s+below)?\s*(?:=|:|\bis\b)\s*[`\"']?((?:[A-Za-z]:)?/[^\s\"'`<>(),;|]*)",
                                   slash((c.get("input") or {}).get("prompt", "")))
                     if d:  # the definition may end a sentence: drop the full stop
@@ -5395,6 +6391,10 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         _check_review_run(case, add, res, ctx, run, run_dir, proposed)
     elif case["kind"] == "page-data":
         _check_review_data(add, ctx, run, run_dir, proposed)
+    elif case["kind"] in STAND_IN_RESUME_KINDS:
+        _check_stand_in_resume(case, add, ctx, run)
+    elif case["kind"] == "page-resume-before-page":
+        _check_resume_before_page(add, run, run_dir)
 
     # ---- the commit ----
     commits = _git(ctx, "rev-list", f"{ctx['fixture_commit']}..HEAD").split()

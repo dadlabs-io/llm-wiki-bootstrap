@@ -1,0 +1,61 @@
+"""Merge this change's cases into the stored baselines, one case at a time (#298, plan step 22, throwaway).
+
+uv run python merge-baselines.py.txt SCORES OUT [--write]
+  SCORES  a folder of <model>__<case>.json, what rescore_298 gives for a kept session with today's checks
+  OUT     where the merged files go (a scratch folder); --write puts them over the suite's own instead
+Every other case's entry is left as it is. The result is read back and compared: with the scores and the run's own
+report for a merged case, with the committed file for every other one.
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+TESTS = Path("tests/skills")
+PROMOTE = {"reject-moves-to-rejected-promotes-nothing": "20261226-185456-red-green-df35476",
+           "promote-one-reject-another-in-one-message": "20261226-185550-red-green-df35476"}
+
+
+def verdicts(path: Path) -> dict:
+    checks = json.loads(path.read_text(encoding="utf-8"))["checks"]
+    found = {c["name"]: c["ok"] for c in checks}
+    assert len(found) == len(checks), f"two checks of one name in {path}"
+    return found
+
+
+def main() -> int:
+    scores, out, bad = Path(sys.argv[1]), Path(sys.argv[2]), 0
+    for model in ("sonnet", "opus"):
+        cycle = {p.stem.split("__", 1)[1]: verdicts(p) for p in sorted(scores.glob(f"{model}__*.json"))}
+        promote = {c: verdicts(TESTS / ".results/wiki-promote" / r / model / f"{c}.json") for c, r in PROMOTE.items()}
+        for skill, new in (("wiki-cycle", cycle), ("wiki-promote", promote)):
+            path = TESTS / skill / f"baseline-{model}.json"
+            order = [c["id"] for c in json.loads((TESTS / skill / "cases.json").read_text(encoding="utf-8"))["cases"]]
+            assert set(new) <= set(order), set(new) - set(order)
+            committed = json.loads(subprocess.run(["git", "show", f"HEAD:{path.as_posix()}"], capture_output=True,
+                                                  check=True).stdout.decode("utf-8"))
+            merged = dict(committed)
+            for case in order:  # an entry keeps its place, a new one goes at the end
+                if case in new:
+                    merged[case] = new[case]
+            target = path if "--write" in sys.argv else out / skill / path.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            crlf = b"\r\n" in path.read_bytes()
+            target.write_text(json.dumps(merged, indent=2) + "\n", encoding="utf-8", newline="\r\n" if crlf else "\n")
+            back = json.loads(target.read_text(encoding="utf-8"))
+            wrong = [c for c in new if back.get(c) != new[c]]
+            moved = [c for c in committed if c not in new and back.get(c) != committed[c]]
+            extra = sorted(set(back) - set(committed) - set(new))
+            failing = [(c, n) for c in new for n, ok in new[c].items() if not ok]
+            gone = {c: g for c in new if c in committed and (g := [n for n in committed[c] if n not in new[c]])}
+            print(f"{skill} {model}: {len(committed)} -> {len(back)} cases, {len(new)} merged "
+                  f"({sum(c in committed for c in new)} replaced); differs from its score: {wrong}; "
+                  f"another entry moved: {moved + extra}; failing checks stored: {failing}")
+            for case, names in gone.items():
+                print(f"   old names gone from {case}: {names}")
+            bad += bool(wrong or moved or extra or failing)
+    return bool(bad)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

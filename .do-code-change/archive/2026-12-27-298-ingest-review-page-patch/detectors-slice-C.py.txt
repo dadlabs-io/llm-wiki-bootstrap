@@ -1,0 +1,39 @@
+"""Round C-1, standards-4: the old and the new page-write detector side by side on every saved wiki-cycle session."""
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, "tests/skills")
+import run_skill_test as runner  # noqa: E402
+
+suite = runner.load_check("wiki-cycle")
+same = differ = 0
+for f in sorted(Path("tests/skills/.results/wiki-cycle").glob("*/*/*.events.jsonl")):
+    text = f.read_text(encoding="utf-8", errors="replace")
+    if "review-page-data" not in text:
+        continue
+    run = runner.parse_events(text.splitlines())
+    errs = run.get("error_texts") or {}
+    old = suite._rv_data_write(run)
+    new = None
+    for i, c in enumerate(run["tool_calls"]):
+        if c.get("parent_tool_use_id") or c.get("id") in errs:
+            continue
+        inp = c.get("input") or {}
+        if c["name"] == "Write" and str(inp.get("file_path", "")).replace("\\", "/").endswith("/review-page-data.txt"):
+            new = i
+            break
+        cmd = str(inp.get("command", ""))
+        if c["name"] in ("Bash", "PowerShell") and "review-page-data" in cmd and suite._mode_shell_writes_page(cmd):
+            new = i
+            break
+    if old == new:
+        same += 1
+        continue
+    differ += 1
+    print("DIFFER", f.parts[-3], f.parts[-2], f.stem[:60], "| old", old, "| new", new)
+    for i in {x for x in (old, new) if x is not None}:
+        cmd = str((run["tool_calls"][i].get("input") or {}).get("command", ""))
+        lines = [ln.strip()[:200] for ln in cmd.splitlines() if "review-page" in ln or "write_text" in ln or "json.dump(" in ln or "open(" in ln]
+        print("    call", i, "|", " / ".join(lines)[:700])
+print("same", same, "differ", differ)

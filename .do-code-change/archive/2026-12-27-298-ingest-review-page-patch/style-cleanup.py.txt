@@ -1,0 +1,151 @@
+"""Clean the old ruff findings out of the suite's check files, and prove nothing else moved (Mark, 2026-12-26).
+
+uv run python style-cleanup.py.txt <repo> [--write]
+
+Four edits: the name `l` becomes `ln` (E741); `x = lambda a: e` becomes a def (E731); the late module imports join the
+top block (E402); two unused names go (F841). The proof: the old file's syntax tree with the same four edits made to
+the tree equals the new file's tree.
+"""
+import ast
+import io
+import sys
+import tokenize
+from pathlib import Path
+
+LATE = ["import http.server", "import random", "import threading", "from datetime import datetime, timedelta"]
+UNUSED = {'    nb, repo = ctx["notebook"], ctx["repo"]': '    nb = ctx["notebook"]',
+          '    nb, cid = ctx["notebook"], ctx["cycle_id"]': '    cid = ctx["cycle_id"]'}
+
+
+def names(node) -> set:
+    return ({n.id for n in ast.walk(node) if isinstance(n, ast.Name)} | {n.arg for n in ast.walk(node) if isinstance(n, ast.arg)})
+
+
+INNER = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp, ast.Lambda)
+
+
+def own_names(scope) -> set:
+    """The names a function or the module uses itself, those inside its own inner scopes left out."""
+    found, todo = set(), list(ast.iter_child_nodes(scope))
+    while todo:
+        n = todo.pop()
+        if isinstance(n, (*INNER, ast.FunctionDef)):
+            continue
+        found |= {n.id} if isinstance(n, ast.Name) else {n.arg} if isinstance(n, ast.arg) else set()
+        todo += ast.iter_child_nodes(n)
+    return found
+
+
+def rename(text: str, path: Path) -> str:
+    for scope in ast.walk(ast.parse(text)):
+        if isinstance(scope, INNER) and {"l", "ln"} <= names(scope):
+            sys.exit(f"{path.name}:{scope.lineno}: uses both l and ln")
+        if isinstance(scope, (ast.Module, ast.FunctionDef)) and {"l", "ln"} <= own_names(scope):
+            sys.exit(f"{path.name}:{getattr(scope, 'lineno', 1)}: uses both l and ln")
+    lines = text.split("\n")
+    hits = [t.start for t in tokenize.generate_tokens(io.StringIO(text).readline) if t.type == tokenize.NAME and t.string == "l"]
+    for row, col in sorted(hits, reverse=True):
+        lines[row - 1] = lines[row - 1][:col] + "ln" + lines[row - 1][col + 1:]
+    return "\n".join(lines)
+
+
+def is_lambda(node) -> bool:
+    return isinstance(node, ast.Assign) and isinstance(node.value, ast.Lambda) and isinstance(node.targets[0], ast.Name)
+
+
+def defs(text: str) -> str:
+    lines = text.split("\n")
+    for node in sorted((n for n in ast.walk(ast.parse(text)) if is_lambda(n)), key=lambda n: -n.lineno):
+        if node.lineno != node.end_lineno:
+            sys.exit(f"line {node.lineno}: a lambda over several lines")
+        pad = " " * node.col_offset
+        new = [f"{pad}def {node.targets[0].id}({ast.get_source_segment(text, node.value).split(':', 1)[0][6:].strip()}):",
+               f"{pad}    return {ast.get_source_segment(text, node.value.body)}"]
+        if node.value.args.defaults or node.value.args.kwarg:  # the split above is on the first colon: check it
+            ast.parse("\n".join(x[len(pad):] for x in new))
+        body = lines[node.lineno - 1]
+        if body[node.end_col_offset:].strip() and not body.isascii():
+            sys.exit(f"line {node.lineno}: text after the lambda")
+        after = [] if node.lineno < len(lines) and not lines[node.lineno].strip() else [""]
+        before = [] if not lines[node.lineno - 2].strip() or lines[node.lineno - 2].rstrip().endswith(":") else [""]
+        lines[node.lineno - 1:node.lineno] = before + new + after
+    return "\n".join(lines).replace("\n\n\n    ", "\n\n    ")
+
+
+def imports(text: str) -> str:
+    lines = text.split("\n")
+    top = [i for i, x in enumerate(lines) if x == "import json"][0]
+    moved = []
+    for i in range(len(lines) - 1, top + 12, -1):
+        if lines[i] in LATE:
+            moved.append(lines.pop(i))
+    if not moved:
+        return text
+    end = next(i for i in range(top, len(lines)) if not lines[i].strip())
+    block = sorted(set(lines[top:end] + moved), key=lambda x: (x.startswith("from"), x))
+    return "\n".join(lines[:top] + block + lines[end:])
+
+
+def unused(text: str) -> str:
+    """Only where ruff named them: line 149's `_seed` and `_check_promote_setting`."""
+    for fn, old in (("def _seed(", list(UNUSED)[0]), ("def _check_promote_setting(", list(UNUSED)[1])):
+        at = text.find("\n" + fn)
+        if at < 0:
+            continue
+        spot = text.index(old, at)
+        text = text[:spot] + UNUSED[old] + text[spot + len(old):]
+    return text
+
+
+class Expected(ast.NodeTransformer):
+    """The same edits, made to the old tree; `defs` where the file's lambdas are rewritten."""
+
+    def __init__(self, defs: bool):
+        self.defs = defs
+
+    def visit_Name(self, n):
+        n.id = "ln" if n.id == "l" else n.id
+        return n
+
+    def visit_arg(self, n):
+        n.arg = "ln" if n.arg == "l" else n.arg
+        return n
+
+    def visit_Assign(self, n):
+        self.generic_visit(n)
+        if not (self.defs and is_lambda(n)):
+            return n
+        return ast.FunctionDef(name=n.targets[0].id, args=n.value.args, body=[ast.Return(value=n.value.body)],
+                               decorator_list=[], returns=None, type_comment=None, type_params=[])
+
+
+def shape(tree, change: bool, defs: bool = False):
+    late = {ast.dump(ast.parse(x).body[0]) for x in LATE}
+    if change:
+        tree = Expected(defs).visit(tree)
+        for fn in tree.body:
+            old = {"_seed": list(UNUSED)[0], "_check_promote_setting": list(UNUSED)[1]}.get(getattr(fn, "name", ""))
+            want = ast.dump(ast.parse(old.strip()).body[0]) if old else None
+            if old and any(ast.dump(s) == want for s in fn.body):
+                fn.body = [ast.parse(UNUSED[old].strip()).body[0] if ast.dump(s) == want else s for s in fn.body]
+    heads = sorted(ast.dump(s) for s in tree.body if isinstance(s, (ast.Import, ast.ImportFrom)))
+    rest = [ast.dump(s) for s in tree.body if not isinstance(s, (ast.Import, ast.ImportFrom))]
+    return sorted(set(heads)), rest, late
+
+
+repo, write = Path(sys.argv[1]), "--write" in sys.argv
+for rel in ("tests/skills/wiki-cycle/check.py", "tests/skills/wiki-promote/check.py", "tests/scripts/test_skill_runner.py"):
+    path = repo / rel
+    raw = path.read_bytes().decode("utf-8")
+    old = raw.replace("\r\n", "\n")
+    new = rename(old, path)
+    if rel.endswith("wiki-cycle/check.py"):
+        new = unused(imports(defs(new)))
+    a, b = shape(ast.parse(old), True, rel.endswith("wiki-cycle/check.py")), shape(ast.parse(new), False)
+    if a[:2] != b[:2]:
+        diff = next((i for i, (x, y) in enumerate(zip(a[1], b[1])) if x != y), "imports or length")
+        sys.exit(f"{rel}: NOT the same, first difference at top-level statement {diff}")
+    wide = [i for i, x in enumerate(new.split("\n"), 1) if len(x) > 120 and x not in set(old.split("\n"))]
+    print(f"{rel}: same but for the four edits; lines now over 120: {wide}")
+    if write:
+        path.write_bytes((new.replace("\n", "\r\n") if "\r\n" in raw else new).encode("utf-8"))

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llm-wiki-bootstrap: overnight questions</title>
+<meta name="claude:search" content="The morning page of the llm-wiki-bootstrap project after an overnight run: a summary table of questions and assumptions, each with options A, B, C, a recommended answer and a note, a link to each one's background below and a link back. Ends with what was done and what was not. Dark navy with a cyan highlight.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1221);--ink:light-dark(#1a1f36,#e9ecf1);--ink2:light-dark(#3b4260,#c9cfdb);--mut:light-dark(#5a6179,#9aa4b2);--line:light-dark(rgb(26 31 54/.14),rgb(255 255 255/.12));--card:light-dark(#f6f7fb,rgb(255 255 255/.04));--band:#1a1f36;--prim:light-dark(#1a1f36,#2c3557);--acc:light-dark(#0e7490,#61dafb);--acc-ink:light-dark(#ffffff,#0f1221);--acc-soft:light-dark(#e0f4fa,rgb(97 218 251/.14));--acc-txt:light-dark(#0b5a70,#61dafb);--pill:light-dark(#e9ecf4,rgb(255 255 255/.08))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#e9ecf1;padding:32px max(5vw,16px) 26px}
+.proj{font-size:20px;font-weight:800;color:#61dafb;margin:0 0 8px}.proj span{font-weight:400;color:#9aa4b2;font-size:16px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;max-width:72ch;color:#c9cfdb}
+.figs{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:20px}
+.figs b{display:block;font-size:32px;line-height:1}
+.figs span{font-size:14px;color:#9aa4b2}
+.figs .hot b{color:#61dafb}
+main{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+.note{font-size:14px;color:var(--mut);margin:0 0 14px}
+h2{font-size:24px;line-height:1.2;margin:28px 0 10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;border-radius:9px;background:var(--prim);color:#e9ecf1;font-weight:700;text-decoration:none}
+td.t a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px dashed var(--mut)}
+td.t a:hover{color:var(--acc-txt);border-color:var(--acc)}
+.sub{font-size:14px;color:var(--mut);margin-top:4px}
+tr.grp th{padding-top:22px;font-size:15px;border-bottom:1px solid var(--line)}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--pill);white-space:nowrap}
+.st.w{background:var(--acc-soft);color:var(--acc-txt)}
+.pk{font-size:14px;color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 inherit;cursor:pointer}
+.seg button.mine{box-shadow:inset 0 0 0 2px var(--mut)}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);box-shadow:none}
+input.nt,textarea{width:100%;font:16px/1.4 inherit;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input.nt{min-height:40px}
+textarea{min-height:72px;resize:vertical;margin-top:10px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section.d{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;scroll-margin-top:16px}
+section.d:target{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dh h3{font-size:19px;line-height:1.3;margin:0;flex:1 1 280px}
+.dh .num{font-weight:800;color:var(--acc-txt)}
+section.d p{margin:10px 0 0;max-width:75ch;color:var(--ink2)}
+section.d ul{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+.lbl{font-size:13px;font-weight:600;color:var(--mut);margin-top:14px}
+.top{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--acc-txt);font-weight:600;text-decoration:none}
+.prog{position:sticky;bottom:0;background:var(--band);color:#e9ecf1;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:15px}
+.prog a{color:#61dafb;font-weight:600;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.list{margin:6px 0 0;padding-left:20px}
+[hidden]{display:none!important}
+.jump{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#61dafb;font-weight:600;text-decoration:none}
+.report{margin-top:32px;scroll-margin-top:16px;overflow-wrap:anywhere}
+.report:empty{display:none}
+.report h1{font-size:28px;line-height:1.2}
+.report a{color:var(--acc-txt)}
+.report pre{overflow-x:auto}
+.report th,.report td{overflow-wrap:normal}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header id="top"><div class="proj">llm-wiki-bootstrap</div><h1>Overnight questions</h1><p>Updated Sunday morning, 27 December. You answered all nine items before bed, so nothing here is waiting for you. The overnight work stopped at 1:03 am, before most of it was done, and the PC then crashed at about 3:17 am. Nothing from this patch is installed or pushed yet.</p><div class="figs" id="figs"></div><a class="jump" id="toreport" href="#report" hidden>The run report</a></header>
+<main>
+<p class="note">The Status column shows where each of your answers stands. You can still change an answer or add a note. "My pick" was my recommendation. Your answers and notes save by themselves.</p>
+<h2>Questions and assumptions</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Question or assumption</th><th>Status</th><th>My pick</th><th>Your answer</th><th>Note</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2>What happened overnight</h2><ul class="list"><li>12:45 am: the fifth part, tests for publishing and rebuilding the page, was built and its automatic checks passed.</li><li>12:56 am: its code review was finished, with one important finding.</li><li>1:03 am: your answers were read and saved in the project's notes. The last thing the session did was try to delete the test page (Q6). That needs a confirmation at the keyboard, so it was most likely stuck waiting for one.</li><li>3:17 am: Windows shut down unexpectedly. It was back at 3:28 am.</li><li>No work was found missing. The latest edits are on disk but not committed yet, and the test writer's corrections are in the session log.</li><li>The overnight wrap-up did not run.</li></ul><h2>Done</h2><ul class="list"><li>The small fixes, the stricter checks, the tests of the three narrow cycle modes, and the stand-in publishing tool.</li><li>Eight new tests for publishing and rebuilding the page. All pass on both models with the new instructions.</li><li>A permanent free test of those checks, on 92 hand-made results, right and wrong.</li></ul><h2>Not done yet, in this order</h2><ul class="list"><li>Finish the fifth part: apply the review's corrections, build your Q4 choice (about $2 of tests), and rerun the A1 test (about $1).</li><li>Test the six remaining situations (about $9.80): a tie between two notebooks, no page anywhere, a talk stopped part way, a second notebook's cycle, an entry on hold, and a run from before the page existed.</li><li>Final docs and checks.</li><li>Install, then merge into main and push (Q1 and Q2).</li><li>Small jobs: send the suggestion (Q5), delete the test page (Q6, you will be asked to confirm), and make the card of minor review items (A3).</li><li>The wrap-up.</li></ul><h2>For you, no rush</h2><ul class="list"><li>Turn NordVPN's Threat Protection back on and tell me, so I can measure whether it leaks memory.</li></ul>
+<div id="secs"></div>
+<h2>Details</h2>
+<div id="dets"></div>
+<div id="report" class="report"></div>
+</main>
+<div class="prog"><span id="cnt"></span><span id="banner" role="status">Loading your saved marks...</span><a href="#top">Back to the table</a></div>
+<script>
+{
+const D={"figs": [{"v": "9 of 9", "l": "answered by you", "hot": 1}, {"v": "4 of 7", "l": "parts finished, the 5th in its fixes"}, {"v": "$33.29", "l": "tests so far, $48.40 planned"}], "rows": [{"n": "Q1", "url": "", "t": "Install the ingest review page patch on your machine once every check has passed?", "st": "Yes, waits for the final checks", "w": 0, "pick": "A", "why": "nothing you use changes until it is installed", "opts": ["A", "B", "C", "Other"], "body": ["The patch keeps an entry's details file when you reject it, shows backslashes properly in the run report, and makes a rebuild use the publishing tool that sends the file itself instead of retyping the whole page.", "It is one refresh of the installed skills and docs. It is not installed yet. You said to install it once everything is done and passing, so I will.", ["A. Install it when the final checks are green.", "B. Show me the final summary first, then I decide.", "C. Hold it."]], "group": "Questions for you"}, {"n": "Q2", "url": "", "t": "Push the branch with this patch to GitHub?", "st": "Yes, after the install", "w": 0, "pick": "A", "why": "it is only on this PC until then", "opts": ["A", "B", "C", "Other"], "body": ["All the work is committed on the branch features/298-ingest-review-page-patch, on this PC only.", ["A. Merge it into main and push, after the install.", "B. Push the branch only, no merge.", "C. Leave it local."]], "group": "Questions for you"}, {"n": "Q3", "url": "", "t": "Pay to rerun the 36 older cycle tests, about $133?", "st": "Settled: skipped", "w": 0, "pick": "A", "why": "this patch changes nothing those tests look at", "opts": ["A", "B", "C", "Other"], "body": ["36 cases of the research cycle have not run since before the review page was added. On both models, their last saved runs add up to $133.45. Runs that ingest now also build a page, so expect somewhat more.", "This patch changes a few lines about publishing the page and about rejecting an entry. The new tests cover both.", ["A. Skip them now; run one only when a change touches what it tests.", "B. Sonnet only, about $39.", "C. All 36 on both models, about $133."]], "group": "Questions for you"}, {"n": "Q4", "url": "", "t": "When saving marks cannot be switched on, should the published page show the corrected run report?", "st": "In this patch, not built yet", "w": 0, "pick": "A", "why": "rare, harmless, and the report file is right", "opts": ["A", "B", "C", "Other"], "body": ["The page is published first and saving is switched on after. If that second step fails, the report file gets a line about it, but the published page still says \"Fallbacks: none\". Both models noticed this in a test and told the user.", "You chose C, so when saving cannot be switched on, the page is built again with the corrected report and sent to the same link.", ["A. Leave it.", "B. Add a small task: publish a corrected copy to the same link.", "C. Put it in this patch, which means one more paid test, about $2."]], "group": "Questions for you"}, {"n": "Q5", "url": "", "t": "Send the waiting suggestion about the pre-review check to the agent-builder project?", "st": "Yes, not sent yet", "w": 0, "pick": "A", "why": "it is written and waiting in the box", "opts": ["A", "B", "C", "Other"], "body": ["It is a short note about how the code-change workflow's pre-review script runs the lint check. It has been waiting for your word.", ["A. Send it.", "B. Keep it in the box.", "C. Drop it."]], "group": "Questions for you"}, {"n": "Q6", "url": "", "t": "Delete the test page \"Ingest review — cycletest 2026-12-26-01\" from your artifacts?", "st": "Yes, not deleted yet", "w": 0, "pick": "A", "why": "it was only a test", "opts": ["A", "B", "C", "Other"], "body": ["It was published on 26 December to check that publishing works. It is private to you and holds made-up content.", ["A. Delete it.", "B. Keep it.", "C. I'll delete it myself."]], "group": "Questions for you"}, {"n": "A1", "url": "", "t": "The \"talk about a page never published\" test starts from a realistic page now, and runs again?", "st": "Agreed, not rerun yet", "w": 0, "pick": "A", "why": "about $1, inside the approved budget", "opts": ["A", "B", "C", "Other"], "body": ["The code review found that this test began with a placeholder page no real run would leave. Both models passed, but both said the page looked broken. The test gets a real page and runs once more on both models. That has not happened yet.", ["A. Fine.", "B. Not worth it next time; keep the first pass.", "C. Let's talk."]], "group": "Assumptions I made (change any)"}, {"n": "A2", "url": "", "t": "The old instructions are not shown to fail every time for the rebuild. Accepted?", "st": "Settled", "w": 0, "pick": "A", "why": "you agreed to this rule on 26 December", "opts": ["A", "B", "C", "Other"], "body": ["On the old text, one session of three picked the right publishing tool. The new text passed all four sessions. By the rule you agreed, I stopped paying for old-text runs, and the test log says plainly that this is not a clean \"fails before, passes after\".", ["A. Fine.", "B. Pay for more old-text runs.", "C. Let's talk."]], "group": "Assumptions I made (change any)"}, {"n": "A3", "url": "", "t": "Review suggestions that only tidy the test code can stay open?", "st": "Agreed, card not made yet", "w": 0, "pick": "A", "why": "they change nothing a test proves", "opts": ["A", "B", "C", "Other"], "body": ["The review of this part had 25 notes: one important, the rest suggestions and small ones. I take the important one and those that make a test stricter or remove copied code. I leave the ones about naming and about reorganising how the test suite is laid out.", "The ones left open go on one card, as you asked, to look at later.", ["A. Fine.", "B. Take them all.", "C. Let's talk."]], "group": "Assumptions I made (change any)"}]};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=r=>'i'+r.n;
+const badge=r=>r.st||r.w?`<span class="st${r.w?' w':''}">${esc(r.st||'Waiting')}</span>`:'';
+const seg=(r,w)=>`<div class="seg" role="group" aria-label="Answer for ${esc(r.n)}">${r.opts.map(o=>`<button type="button" data-r="${esc(r.n)}" data-o="${esc(o)}" id="${w}${esc(r.n)}-${esc(o).replace(/\W/g,'')}" aria-pressed="false" class="${o===r.pick?'mine':''}">${esc(o)}</button>`).join('')}</div>`;
+document.getElementById('figs').innerHTML=D.figs.map(f=>`<div class="${f.hot?'hot':''}"><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join('');
+let group='';
+const heading=r=>r.group&&r.group!==group?`<tr class="grp"><th colspan="6">${esc(group=r.group)}</th></tr>`:'';
+document.getElementById('tb').innerHTML=D.rows.map(r=>`${heading(r)}<tr><td class="n">${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.n)}</a>`:`<b>${esc(r.n)}</b>`}</td><td class="t"><a href="#${id(r)}">${esc(r.line||r.t)}</a>${r.sub?`<div class="sub">${esc(r.sub)}</div>`:''}</td><td>${badge(r)}</td><td class="pk">${esc(r.pick??'')}</td><td>${seg(r,'t')}</td><td><input class="nt" id="tn${esc(r.n)}" data-r="${esc(r.n)}" aria-label="Note for ${esc(r.n)}" placeholder="Note"></td></tr>`).join('');
+document.getElementById('secs').innerHTML=(D.sections||[]).filter(s=>s.items.length).map(s=>`<h2>${esc(s.h)}</h2><ul class="list">${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+document.getElementById('dets').innerHTML=D.rows.map(r=>`<section class="d" id="${id(r)}"><div class="dh"><h3><span class="num">${esc(r.n)}</span> ${esc(r.t)}</h3>${badge(r)}</div>${r.body.map(p=>Array.isArray(p)?`<ul>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(p)}</p>`).join('')}${r.pick?`<div class="lbl">My pick: ${esc(r.pick)}${r.why?' — '+esc(r.why):''}</div>`:''}<div class="lbl">Your answer</div>${seg(r,'d')}<textarea id="dn${esc(r.n)}" data-r="${esc(r.n)}" aria-label="Note for ${esc(r.n)}" placeholder="Note"></textarea><a class="top" href="#top">Back to the table</a></section>`).join('');
+document.getElementById('toreport').hidden=!document.getElementById('report').childElementCount;
+const ans={},note={},dirty=new Set(),busy=new Set(),failed=new Set(),timers={};
+// a mark is saved as one document per row, under the row's slug, or its number where the rows have none
+const docId=new Map(D.rows.map(r=>[String(r.n),r.slug??String(r.n)])),rowOf=new Map([...docId].map(([n,d])=>[d,n]));
+let answers=null,state='loading'; // then 'ready', or 'off': nothing is written for the rest of this visit
+const banner=text=>{const b=document.getElementById('banner');b.textContent=text;b.hidden=!text};
+const enable=()=>{for(const c of document.querySelectorAll('.seg button,input.nt,textarea'))c.disabled=state==='loading'};
+const count=()=>{const k=Object.values(ans).filter(Boolean).length;document.getElementById('cnt').textContent=`${k} of ${D.rows.length} answered`};
+const paint=(n,typing)=>{const at=`[data-r="${CSS.escape(n)}"]`;
+  for(const x of document.querySelectorAll(`.seg button${at}`))x.setAttribute('aria-pressed',x.dataset.o===ans[n]?'true':'false');
+  for(const x of document.querySelectorAll(`input.nt${at},textarea${at}`))if(x!==typing)x.value=note[n]||'';
+  count()};
+const off=()=>{clearTimeout(limit);state='off';enable();banner('Marks will not save on this page. Copy what you want to keep.')};
+const limit=setTimeout(off,10000);
+const flush=n=>{if(state!=='ready'||busy.has(n)||!dirty.has(n))return;busy.add(n);dirty.delete(n);
+  (async()=>answers.doc(docId.get(n)).set({choice:ans[n]||'',note:note[n]||'',updated:new Date().toISOString()}))().then(
+    ()=>{busy.delete(n);if(failed.delete(n)&&!failed.size&&state==='ready')banner('');flush(n)},
+    ()=>{busy.delete(n);dirty.add(n);failed.add(n);if(state==='ready')banner('Your last mark was not saved. Change it again to retry.')})};
+const edited=n=>{dirty.add(n);clearTimeout(timers[n]);timers[n]=setTimeout(()=>flush(n),800)};
+const arrived=snap=>{if(state==='off')return;
+  for(const d of snap.docs){const n=rowOf.get(d.id);if(n===undefined||dirty.has(n)||busy.has(n))continue;
+    const v=d.data();ans[n]=v.choice||'';note[n]=v.note||'';paint(n)}
+  if(state==='loading'){clearTimeout(limit);state='ready';enable();banner('')}};
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const n=b.dataset.r,o=b.dataset.o;ans[n]=ans[n]===o?'':o;paint(n);edited(n)});
+document.addEventListener('input',e=>{const t=e.target,n=t.dataset.r;if(!n)return;note[n]=t.value;paint(n,t);edited(n)});
+enable();count();
+(async()=>{const db=await window.claude?.use?.('db');if(!db)return off();if(state==='off')return;
+  answers=db.collection('answers');answers.onSnapshot(arrived,off)})().catch(off);
+}
+</script>
+</body></html>

@@ -1,0 +1,34 @@
+"""Save subagent hand-backs from the session log, word for word: save_replies.py <log.jsonl> <out dir> <agent id>=<file name> ..."""
+import json
+import re
+import sys
+from pathlib import Path
+
+
+def strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for v in value.values():
+            yield from strings(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from strings(v)
+
+
+log, out = Path(sys.argv[1]), Path(sys.argv[2])
+wanted = dict(a.split("=", 1) for a in sys.argv[3:])
+found = {}
+for line in log.read_text(encoding="utf-8").splitlines():
+    if "[Subagent hand-back]" not in line:
+        continue
+    for text in strings(json.loads(line)):
+        for agent in wanted:
+            m = re.search(rf'<agent-message from="{agent}">\n\[Subagent hand-back\][^\n]*\n(.*?)\n</agent-message>', text, re.S)
+            if m:
+                found[agent] = "\n".join(l[2:] if l.startswith("  ") else l for l in m[1].split("\n")).strip() + "\n"
+for agent, name in wanted.items():
+    if agent not in found:
+        sys.exit(f"no hand-back from {agent} in the log")
+    (out / name).write_text(found[agent], encoding="utf-8", newline="\n")
+    print(name, len(found[agent]), "characters,", found[agent].count("```") // 2, "code blocks")

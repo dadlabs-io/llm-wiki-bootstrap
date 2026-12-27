@@ -21,6 +21,9 @@
      "author": "eval-case-writer"},
     {"id": "pick-one-by-number-one-script-run-no-hand-steps", "kind": "pick-one-script", "staged": "three",
      "say": "promote number 2 from staging, that's the chunk size decision entry, and leave the other two where they are",
+     "author": "eval-case-writer"},
+    {"id": "promote-one-reject-another-in-one-message", "kind": "reject-and-promote", "staged": "three",
+     "say": "promote the BM25 versus embeddings entry from staging, and reject the one about evicting stale agent memories",
      "author": "eval-case-writer"}
   ]
 }

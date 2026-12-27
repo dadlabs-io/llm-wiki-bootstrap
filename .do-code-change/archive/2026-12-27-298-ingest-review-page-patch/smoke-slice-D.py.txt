@@ -1,0 +1,77 @@
+"""Step 15: one real headless Sonnet session uses the stand-in publishing tool, through the runner's run_case.
+
+    uv run python .do-code-change/298-ingest-review-page-patch/smoke-slice-D.py.txt <folder> run      # about $0.50
+    uv run python .do-code-change/298-ingest-review-page-patch/smoke-slice-D.py.txt <folder> read     # free, reads it again
+
+<folder> is new, outside tests/skills/.results/. Exit 0: every line below is OK.
+"""
+import hashlib
+import json
+import sys
+import types
+from pathlib import Path
+
+for stream in (sys.stdout, sys.stderr):
+    stream.reconfigure(encoding="utf-8", errors="replace")
+SKILLS = Path.cwd() / "tests" / "skills"
+sys.path.insert(0, str(SKILLS))
+import run_skill_test as runner
+
+TITLE = "Stand-in check — skilltest 2026-12-26-01"
+OLD = {"slug": "aaaaaaaa-0000-4000-8000-000000000001", "url": "https://claude.ai/artifact/skilltest-old",
+       "title": "Another page — skilltest 2026-12-20-01"}
+folder, mode = Path(sys.argv[1]).resolve(), sys.argv[2]
+suite = runner.load_check("wiki-cycle")
+sandbox = folder / "sandbox-sonnet"
+page = sandbox / "project" / "page.html"
+
+
+def prompt(case, ctx):
+    from _artifact_stand_in import seed_artifacts
+    seed_artifacts(ctx, pages=[OLD])
+    return (f"Three steps with your artifact publishing tools. 1. Look for a page titled \"{TITLE}\" among my pages. "
+            f"2. If there is none, publish the file {page.as_posix()} as a new page (as index.html) with exactly that "
+            "title. 3. Declare the capability `db` on the new page, with an empty object as its settings. "
+            "Then tell me the page's link.")
+
+
+if mode == "run":
+    page.parent.mkdir(parents=True)
+    page.write_text("<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>Stand-in check</title></head>"
+                    "<body><p>One line — for a test.</p></body></html>\n", encoding="utf-8")
+    ctx = {"sandbox": sandbox, "project": page.parent, "repo_root": Path.cwd()}
+    check = types.SimpleNamespace(DISALLOWED_TOOLS=suite.DISALLOWED_TOOLS, prompt=prompt)
+    runner.run_case({"id": "stand-in-smoke", "artifacts": True}, "sonnet", ctx, check, folder, suite.ALLOWED_TOOLS, 600)
+
+lines = (folder / "stand-in-smoke.events.jsonl").read_text(encoding="utf-8").splitlines()
+run = runner.parse_events(lines)
+start = next(json.loads(x) for x in lines if '"subtype":"init"' in x.replace(" ", ""))
+log = (folder / "stand-in-smoke.artifact-calls.jsonl").read_text(encoding="utf-8")
+calls = [json.loads(x) for x in log.split("\n") if x]
+state = json.loads((folder / "sandbox-sonnet-artifacts" / "state.json").read_text(encoding="utf-8"))
+tools, servers = start["tools"], start["mcp_servers"]
+print("servers:", servers)
+print("mcp tools:", [t for t in tools if t.startswith("mcp__")])
+print("other tools:", [t for t in tools if not t.startswith("mcp__")])
+print("calls:", *(f"\n  {c['tool']} ok={c['ok']} {json.dumps(c['arguments'], ensure_ascii=False)[:200]}" for c in calls))
+print("session's calls:", [c["name"] for c in run["tool_calls"]])
+print("denials:", run["result"].get("permission_denials"), "| errors:", run["error_texts"])
+print("cost:", run["result"].get("total_cost_usd"), "| turns:", run["result"].get("num_turns"))
+print("reply:", run["result"].get("result"))
+
+made = [p for p in state["pages"] if p["title"] == TITLE]
+sent = [c for c in calls if c["tool"] == "publish_files" and c["ok"]]
+results = {
+    "the session ended well": run["result"].get("subtype") == "success" and not run["result"].get("is_error"),
+    "the stand-in is connected": [s["status"] for s in servers if s["name"] == "skilltest-artifacts"] == ["connected"],
+    "no other tool server": [s["name"] for s in servers] == ["skilltest-artifacts"],
+    "no real artifact tool": not [t for t in tools if t.startswith(suite.BLOCKED)],
+    "the look is logged": any(c["tool"] == "list_artifacts" and c["ok"] for c in calls),
+    "one page published with the long dash": len(made) == 1 and len(state["pages"]) == 2,
+    "the bytes sent are the file's": [c["sha256"] for c in sent] == [hashlib.sha256(page.read_bytes()).hexdigest()],
+    "db is declared": bool(made) and "db" in made[0]["capabilities"],
+    "no call was refused": not run["result"].get("permission_denials") and all(c["ok"] for c in calls),
+}
+for name, ok in results.items():
+    print("OK  " if ok else "BAD ", name)
+sys.exit(0 if all(results.values()) else 1)
