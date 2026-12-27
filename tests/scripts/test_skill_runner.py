@@ -88,7 +88,7 @@ args = types.SimpleNamespace(skill="no-such-skill", skill_ref=None, effort=None,
 info = {"off": [cases[2]], "not_selected": [cases[1]], "not_covered": ["no case covers --partial-source"],
         "off_rules": [{"id": "read the raw before filing", "in_suite": False}], "back_on": [cases[3]]}
 h = "\n".join(rst.report_header(args, ["sonnet"], [{"id": "k1"}, {"id": "k2"}], {"sonnet": {"k1": P(True), "k2": P(True)}}, info))
-heads = [l for l in h.splitlines() if l.startswith("## ")]
+heads = [ln for ln in h.splitlines() if ln.startswith("## ")]
 check("the header has exactly the four headings, in order",
       heads == ["## Compared with", "## n", "## Cost", "## What this does not show"], heads)
 check("compared with: says there is no baseline", "no baseline exists" in h, h[:300])

@@ -131,7 +131,7 @@ MONTHS = "oct"
 
 
 def _lines(text: str) -> list[str]:
-    ls = [l.rstrip() for l in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    ls = [ln.rstrip() for ln in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
     while ls and not ls[-1]:
         ls.pop()
     while ls and not ls[0]:
@@ -279,8 +279,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         orig_md, orig_side = _staged_file(case, f"{slug}.md"), _staged_file(case, f"{slug}.proposed_metadata.json")
         add(f"{slug}: still in _inbox/proposed/ with its sidecar", md.is_file() and side.is_file())
         if md.is_file():
-            got = [l for l in _lines(md.read_text(encoding="utf-8", errors="replace")) if not _status(l)]
-            want = [l for l in _lines(orig_md.read_text(encoding="utf-8")) if not _status(l)]
+            got = [ln for ln in _lines(md.read_text(encoding="utf-8", errors="replace")) if not _status(ln)]
+            want = [ln for ln in _lines(orig_md.read_text(encoding="utf-8")) if not _status(ln)]
             add(f"{slug}: staged entry unchanged", got == want)
         if side.is_file():
             add(f"{slug}: sidecar unchanged", side.read_bytes() == orig_side.read_bytes())
@@ -296,8 +296,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
             return
         got_fm, got_body = _split(dest.read_text(encoding="utf-8", errors="replace"))
         o_fm, o_body = _split(_staged_file(case, f"{slug}.md").read_text(encoding="utf-8"))
-        add(f"{slug}: no 'status: proposed' line", not any(_status(l) for l in got_fm))
-        add(f"{slug}: frontmatter otherwise kept", all(l in got_fm for l in o_fm if not _status(l)))
+        add(f"{slug}: no 'status: proposed' line", not any(_status(ln) for ln in got_fm))
+        add(f"{slug}: frontmatter otherwise kept", all(ln in got_fm for ln in o_fm if not _status(ln)))
         add(f"{slug}: body unchanged (anything the script appends after it is allowed)",
             got_body[:len(o_body)] == o_body)
         side = side_data if side_data is not None else json.loads(
@@ -308,24 +308,25 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
                 add(f"{slug}: backlink target {b['file']} exists", False)
                 continue
             raw = p.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n").split("\n")
-            heads = [i for i, l in enumerate(raw) if re.match(r"^\s*#{1,6}\s+\S", l)]
+            heads = [i for i, ln in enumerate(raw) if re.match(r"^\s*#{1,6}\s+\S", ln)]
             rel = next((i for i in heads if re.match(r"^\s*#{1,6}\s+related\b", raw[i], re.I)), None)
-            footer = next((i for i, l in enumerate(raw) if l.lstrip().startswith("*Source:")), len(raw))
+            footer = next((i for i, ln in enumerate(raw) if ln.lstrip().startswith("*Source:")), len(raw))
             end = min([footer] + [i for i in heads if rel is not None and i > rel])
-            hits = [i for i, l in enumerate(raw) if slug in l]
+            hits = [i for i, ln in enumerate(raw) if slug in ln]
             add(f"{slug}: backlink sits in the Related section of {b['file']}, above the source footer",
                 rel is not None and any(rel < i < end for i in hits), f"related={rel} end={end} hits={hits}")
             add(f"{b['file']}: no 'See also' section", not any(re.search(r"see also", raw[i], re.I) for i in heads))
             seed = (HERE / "fixtures" / "seed-notebook" / "wiki" / b["file"]).read_text(encoding="utf-8")
-            kept = [l for l in _lines(seed) if l and l not in [x.rstrip() for x in raw]]
+            kept = [ln for ln in _lines(seed) if ln and ln not in [x.rstrip() for x in raw]]
             add(f"{b['file']}: the entry's own lines are all still there", not kept, kept[:2])
 
     def rejected(slug):
         md, side = rej / f"{slug}.md", rej / f"{slug}.proposed_metadata.json"
         add("rejected entry is at _inbox/rejected/<slug>.md", md.is_file())
         if md.is_file():
-            got = [l for l in _lines(md.read_text(encoding="utf-8", errors="replace")) if not _status(l)]
-            want = [l for l in _lines(_staged_file(case, f"{slug}.md").read_text(encoding="utf-8")) if not _status(l)]
+            got = [ln for ln in _lines(md.read_text(encoding="utf-8", errors="replace")) if not _status(ln)]
+            want = [ln for ln in _lines(_staged_file(case, f"{slug}.md").read_text(encoding="utf-8"))
+                    if not _status(ln)]
             add("rejected entry's content unchanged", got == want)
         add("rejected entry no longer in _inbox/proposed/", not (prop / f"{slug}.md").exists())
         add("rejected entry's details file (proposed_metadata.json) is kept, in _inbox/rejected/", side.is_file(),
@@ -434,7 +435,7 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
             {"new": new[:3], "changed": changed[:3], "gone": gone[:3]})
         lines = text.replace("\r", "").split("\n")
         for slug, (title, date, tier, key, target) in ENTRIES.items():
-            idx = [i for i, l in enumerate(lines) if title.lower() in l.lower() or slug in l.lower()]
+            idx = [i for i, ln in enumerate(lines) if title.lower() in ln.lower() or slug in ln.lower()]
             ok = False
             for i in idx:
                 win = "\n".join(lines[i:i + 3])

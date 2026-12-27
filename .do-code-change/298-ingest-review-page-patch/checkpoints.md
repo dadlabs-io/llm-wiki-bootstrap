@@ -44,3 +44,9 @@ A plan error the docs step found, fixed by the session: steps 26 (install) and 2
 ## Docs revisit, slice A — 2026-12-26
 
 Re-read against the build: `CHANGELOG.md`, `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `wiki-seed/user-guide.md`, `tests/skills/PENDING.md`, `tests/skills/README.md`. Differences: none in behaviour. `PENDING.md`'s two #298 rows now name slice A's runs, verdicts, costs and the new case. The README's stand-in section describes slice D, not built yet. No notebook page was touched.
+
+## Style check before review — 2026-12-26
+
+Pre-review's ruff check was red on 75 findings in `tests/skills/wiki-cycle/check.py` (63) and `tests/skills/wiki-promote/check.py` (12), the same 75 as at df35476. Asked: allow the old ones for this patch, or clean up first. Mark: "Clean up all 75 first", then: "I think itszs a good use of time now to cleam this up.. it will pay off in the long term".
+
+Done by the session with `style-cleanup.py.txt`: the variable `l` renamed `ln`, 15 lambdas made functions, four late imports moved up, two unused names removed; one more `l` in `tests/scripts/test_skill_runner.py`, which slice D edits. Each file's syntax tree equals the old one with those edits made to it; eight lines over 120 wrapped, tree unchanged. ruff: 0 findings. `test_skill_runner.py` 60/60, `test_wiki_cycle_nothing_outside.py` 0 failed, `test_left_undone_fixture.py` every check passed, `reject-check-proof.py.txt` 4 of 4. No check's rule or name changed.

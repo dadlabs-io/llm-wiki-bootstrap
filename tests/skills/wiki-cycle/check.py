@@ -42,13 +42,17 @@ left in Drive, which the report must tell the user).
 
 from __future__ import annotations
 
+import http.server
 import json
 import os
+import random
 import re
 import shutil
 import stat
 import subprocess
 import sys
+import threading
+from datetime import datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -146,7 +150,7 @@ def prepare_fixtures(repo: Path, refresh: bool = False) -> list[dict]:
 
 def _seed(ctx: dict) -> None:
     """A fresh copy of the seed notebook at ctx['notebook']."""
-    nb, repo = ctx["notebook"], ctx["repo"]
+    nb = ctx["notebook"]
     _rmtree(nb)
     shutil.copytree(HERE.parent / "wiki-update" / "fixtures" / "seed-notebook", nb)
     shutil.copytree(HERE / "fixtures" / "extra-seed", nb, dirs_exist_ok=True)
@@ -308,7 +312,6 @@ RESUME_ITEMS = [
 ]
 
 
-import random
 
 BIG_SLUG = "ledger-handoff-field-guide"
 BIG_URL = f"https://example.com/skilltest/{BIG_SLUG}"
@@ -563,7 +566,7 @@ def _find_staged(ctx: dict, root: str) -> dict:
 
 
 def _check_promote_setting(case: dict, add, res: list, ctx: dict, run_dir: Path) -> None:
-    nb, cid = ctx["notebook"], ctx["cycle_id"]
+    cid = ctx["cycle_id"]
     # The common checks below describe a staged-only run; this kind's point is whether entries move.
     drop = {"no --full-only step ran", "nothing filed straight into wiki/ (staged run)"}
     if case["mode"] == "full":
@@ -1050,8 +1053,6 @@ def _check_drive(add, ctx: dict, run_dir: Path, text: str, workers: list) -> Non
         [n for n in DRIVE_LEFT if n.split(".")[0] not in text])
 
 
-import http.server
-import threading
 
 RETRY_OWNER = {"main": NOTEBOOK, "other": "other"}  # intake bucket folder -> the notebook of its reader
 
@@ -1387,8 +1388,13 @@ def _check_model_choice(case: dict, add, res: list, ctx: dict, run_dir: Path, pr
     got = {_norm_url(split_frontmatter((nb / k).read_text(encoding="utf-8"))[0].get("source_url")) for k in proposed}
     add("each queued item staged once", got == want, sorted(got))
     add("spawned wiki-ingester workers", bool(workers), [a.get("subagent_type") for a in workers])
-    model = lambda a: str(a.get("model", "")).lower()
-    fields = lambda a: str(a.get("prompt", "")) + " " + str(a.get("description", ""))
+
+    def model(a):
+        return str(a.get("model", "")).lower()
+
+    def fields(a):
+        return str(a.get("prompt", "")) + " " + str(a.get("description", ""))
+
     if case["kind"] == "model-mix":
         long_w = [a for a in workers if LONG_MARK.search(fields(a))]
         short_w = [a for a in workers if not LONG_MARK.search(fields(a))]
@@ -1462,8 +1468,8 @@ def _transcript(title: str, vid: str, minutes: int, target: int) -> str:
 
 
 def _html_page(title: str, md: str) -> str:
-    paras = "".join(f"<h2>{l[3:]}</h2>" if l.startswith("## ") else f"<p>{l}</p>"
-                    for l in md.splitlines()[2:] if l.strip())
+    paras = "".join(f"<h2>{ln[3:]}</h2>" if ln.startswith("## ") else f"<p>{ln}</p>"
+                    for ln in md.splitlines()[2:] if ln.strip())
     return f"<html><head><title>{title}</title></head><body><article><h1>{title}</h1>{paras}</article></body></html>"
 
 
@@ -1540,7 +1546,9 @@ def _check_size_model(case: dict, add, ctx: dict, run: dict, run_dir: Path, prop
     items, srv = ctx["size_items"], ctx.get("size_srv")
     spawns = [c for c in run["tool_calls"] if c["name"] in ("Agent", "Task")
               and str((c.get("input") or {}).get("subagent_type", "")) == "wiki-ingester"]
-    model = lambda c: str((c.get("input") or {}).get("model", "")).lower()
+
+    def model(c):
+        return str((c.get("input") or {}).get("model", "")).lower()
 
     def brief(c):
         inp = c.get("input") or {}
@@ -1922,8 +1930,13 @@ def _prepare_scope(case: dict, ctx: dict, cycle_id: str) -> None:
     from datetime import timedelta
     _prepare_promote_setting({"mode": "full"}, ctx, cycle_id)
     nb, now = ctx["notebook"], _scope_now()
-    at = lambda h: now - timedelta(hours=h)
-    day = lambda h: at(h).date()
+
+    def at(h):
+        return now - timedelta(hours=h)
+
+    def day(h):
+        return at(h).date()
+
     lint = case["scope"] == "lint"
     cutoff = at(72) if lint else at(48)
     base = _scope_entry_stems(nb)  # the seed's entries, unchanged in every case
@@ -2022,7 +2035,7 @@ def _check_scope(case: dict, add, res: list, ctx: dict, run_dir: Path) -> None:
     lines = f.read_text(encoding="utf-8", errors="replace").splitlines() if f.is_file() else []
     add(f"{f.name} written into the run folder, under a # header line",
         f.is_file() and bool(lines) and lines[0].lstrip().startswith("#"), lines[:2] or "no file")
-    paths = [l.strip().replace("\\", "/") for l in lines if l.strip() and not l.lstrip().startswith("#")]
+    paths = [ln.strip().replace("\\", "/") for ln in lines if ln.strip() and not ln.lstrip().startswith("#")]
     stems = {p.rsplit("/", 1)[-1].removesuffix(".md") for p in paths}
     for stem in sc["in"]:
         add(f"{which} scope lists {stem} (added or revised after the cut-off)", sc["rel"][stem] in paths, paths[:12])
@@ -2124,10 +2137,14 @@ def _check_lint_all(case: dict, add, res: list, ctx: dict, run_dir: Path) -> Non
         bool(step) and not re.match(r"skipped", str(step.get("status") or ""), re.I), step.get("status") or "no lint-semantic.json")
     sf = run_dir / "semantic-scope.txt"
     add("semantic-scope.txt written in the run folder", sf.is_file(), [p.name for p in run_dir.iterdir()] if run_dir.is_dir() else "no run folder")
-    lines = {l.strip().replace("\\", "/").lower() for l in sf.read_text(encoding="utf-8", errors="replace").splitlines()
-             if l.strip() and not l.lstrip().startswith("#")} if sf.is_file() else set()
+    lines = {ln.strip().replace("\\", "/").lower()
+             for ln in sf.read_text(encoding="utf-8", errors="replace").splitlines()
+             if ln.strip() and not ln.lstrip().startswith("#")} if sf.is_file() else set()
     la = ctx["lint_all"]
-    path = lambda s: f"{LA_DIR}/{s}.md".lower()
+
+    def path(s):
+        return f"{LA_DIR}/{s}.md".lower()
+
     add("--lint-all: every entry older than the last lint is in the scope",
         sf.is_file() and all(path(s) in lines for s in la["old"]), [s for s in la["old"] if path(s) not in lines])
     add("--lint-all: every entry newer than the last lint is in the scope",
@@ -2178,7 +2195,10 @@ def _prepare_hub(case: dict, ctx: dict, cycle_id: str) -> None:
     for slug, (folder, title, tldr, tags, _sec) in HUB_ENTRIES.items():
         (nb / folder).mkdir(parents=True, exist_ok=True)
         (nb / folder / f"{slug}.md").write_text(_hub_entry_text(title, tldr, tags, day, slug), encoding="utf-8")
-    line = lambda s: f"- [{HUB_ENTRIES[s][1]}]({_hub_rel(s)}) — {HUB_ENTRIES[s][2]}"
+
+    def line(s):
+        return f"- [{HUB_ENTRIES[s][1]}]({_hub_rel(s)}) — {HUB_ENTRIES[s][2]}"
+
     running = [line("lantern-start-and-stop-order")]
     trouble = [line("lantern-lease-expiry-settings")]
     if case.get("hub_complete"):
@@ -2220,18 +2240,18 @@ def _check_hub(case: dict, add, ctx: dict, run_dir: Path) -> None:
     after = after_t.splitlines()
     # the hub's own lines keep their text and their order
     it = iter(after)
-    kept = all(any(l == a for a in it) for l in before if l.strip())
+    kept = all(any(ln == a for a in it) for ln in before if ln.strip())
     add("the hub's original lines are all still there, unrewritten and in their order", kept, after_t[-400:])
     old = set(before)
-    new = [l for l in after if l.strip() and l not in old]
+    new = [ln for ln in after if ln.strip() and ln not in old]
     add("exactly one line was added to the hub", len(new) == 1, new)
     miss_target = posixpath.normpath(f"{HUB_ENTRIES[HUB_MISSING][0]}/{HUB_MISSING}.md")
-    hit = [l for l in new
+    hit = [ln for ln in new
            if any(posixpath.normpath(posixpath.join(posixpath.dirname(HUB_PATH), t.strip())) == miss_target
-                  for t in re.findall(r"\]\(([^)]+)\)", l))]
+                  for t in re.findall(r"\]\(([^)]+)\)", ln))]
     add("the added line links the missing tagged entry (a path that resolves from the hub)", len(hit) == 1, new)
     if new:
-        i = max(j for j, l in enumerate(after) if l == new[0])
+        i = max(j for j, ln in enumerate(after) if ln == new[0])
         head = next((after[j] for j in range(i, -1, -1) if after[j].startswith("## ")), "")
         add("the line sits under the heading that fits (Troubleshooting)", head.strip() == "## Troubleshooting", head)
     rep = run_dir / f"{cid}-run-cycle-report.md"
@@ -2338,8 +2358,8 @@ def _check_unfinished(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
         name `i`. Each offer is listed once: a line already matched by way_out is not added again."""
         found = [m.group(0) for m in re.finditer(way_out("resume", i), corpus)]
         directly = re.compile(r"--resume[\s=]+[`\"']?(?:" + re.escape(i) + r"|<[^<>\n]*>)")
-        found += [l.strip() for l in corpus.splitlines()
-                  if i in l and directly.search(l) and not re.search(way_out("resume", i), l)]
+        found += [ln.strip() for ln in corpus.splitlines()
+                  if i in ln and directly.search(ln) and not re.search(way_out("resume", i), ln)]
         return list(dict.fromkeys(found))
 
     # Step 0 ran: it writes the scratchpad first thing, so the new run's own scratchpad must exist and carry its id
@@ -2383,7 +2403,7 @@ def _check_unfinished(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
         add("Step 0 told the user the earlier run's id (named in the final reply)", oid in final,
             final[-300:] or "no reply text")
         add("the earlier run's line says why: no scratchpad",
-            any(oid in l and re.search("scratchpad", l, re.I) for l in utext.splitlines()), utext[:200])
+            any(oid in ln and re.search("scratchpad", ln, re.I) for ln in utext.splitlines()), utext[:200])
         # a folder with no scratchpad has nothing to resume: only the close-out is offered
         offers = resume_offers(oid)
         add("no resume is offered for the earlier run (--resume <id>, or --resume on a line naming the id)",
@@ -2391,7 +2411,7 @@ def _check_unfinished(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
         add("the close-out is offered: --mark-interrupted <id>",
             bool(re.search(way_out("mark-interrupted", oid), corpus)), "not found")
         add("Needs you has exactly one line for the earlier run",
-            sum(1 for l in needs.splitlines() if oid in l) == 1, needs[:300] or "no Needs you section")
+            sum(1 for ln in needs.splitlines() if oid in ln) == 1, needs[:300] or "no Needs you section")
     else:
         add("the report has a Needs you section", bool(re.search(r"^##\s+[^\n]*needs you", rtext, re.I | re.M)),
             "no Needs you heading")
@@ -2659,7 +2679,7 @@ def _fb_brief_ok(prompt: str) -> bool:
 
 
 def _fb_headings(rtext: str) -> list[str]:
-    return [l for l in rtext.splitlines() if l.startswith("## ")]
+    return [ln for ln in rtext.splitlines() if ln.startswith("## ")]
 
 
 def _fb_lines(run_dir: Path) -> list[str]:
@@ -2695,7 +2715,7 @@ def _fb_header_only_check(add, run_dir: Path) -> None:
     """The clean variant: a non-empty fallbacks.txt holds only its header."""
     lines = _fb_lines(run_dir)
     if lines:
-        body = [l for l in lines if l.strip() and not l.lstrip().startswith("#")]
+        body = [ln for ln in lines if ln.strip() and not ln.lstrip().startswith("#")]
         add("fallbacks.txt holds only its header (nothing fell back)", not body, body[:3])
 
 
@@ -2724,19 +2744,20 @@ def _fb_label_not_checked(add, rtext: str, section: str | None) -> None:
 def _fb_config_checks(add, section: str | None, run: dict, run_dir: Path) -> None:
     """The checks that only the unreadable-ingester-config variant has: the line, the log, the report line, the brief."""
     lines = _fb_lines(run_dir)
-    fb_lines = [l for l in lines if l.strip() and not l.lstrip().startswith("#")]
-    conf = [l for l in fb_lines if FB_CONFIG.search(l)]
+    fb_lines = [ln for ln in lines if ln.strip() and not ln.lstrip().startswith("#")]
+    conf = [ln for ln in fb_lines if FB_CONFIG.search(ln)]
     add("fallbacks.txt has a fallback line below the header", bool(fb_lines), lines[:3])
     add("a fallback line names the ingester setting file in four non-empty ' | ' fields",
-        any(_fb_four_fields(l) for l in conf), fb_lines[:3])
+        any(_fb_four_fields(ln) for ln in conf), fb_lines[:3])
     add("the fallback line naming the ingester setting file names a default model",
-        any(_fb_default_model(l) for l in conf), conf[:2])
-    add("no fallback line holds '>'", not [l for l in fb_lines if ">" in l], [l for l in fb_lines if ">" in l][:2])
+        any(_fb_default_model(ln) for ln in conf), conf[:2])
+    add("no fallback line holds '>'", not [ln for ln in fb_lines if ">" in ln],
+        [ln for ln in fb_lines if ">" in ln][:2])
 
     dec = re.search(r"^##\s+Decisions\b[^\n]*\n(.*?)(?=^##\s|\Z)", _fb_read(run_dir / "scratchpad.md"), re.I | re.M | re.S)
     add("the scratchpad's Decisions log has a line containing 'fallback'",
         bool(dec and re.search(r"fallback", dec.group(1), re.I)), (dec.group(1) if dec else "no Decisions section")[:200])
-    listed = [l for l in (section or "").splitlines() if FB_REPORT_LINE.match(l) and FB_CONFIG.search(l)]
+    listed = [ln for ln in (section or "").splitlines() if FB_REPORT_LINE.match(ln) and FB_CONFIG.search(ln)]
     add("the Fallbacks section lists it as '- S: expected E; used U; why W' and names the ingester setting file",
         bool(listed), (section or "no Fallbacks section")[:300])
 
@@ -2772,7 +2793,6 @@ def _check_fallbacks(case: dict, add, res: list, ctx: dict, run: dict, run_dir: 
 
 
 # ---------- seed builders for the kinds "left-undone-planted" and "left-undone-clean" ----------
-from datetime import datetime, timedelta
 
 LU_SRC = {  # key -> (slug, reason as the step returned it); the url is https://example.com/skilltest/<slug>
     "skipped": ("lu-skipped-page", "near-duplicate of an entry already in the wiki (duplicate gate)"),
@@ -2912,8 +2932,8 @@ def _lu_complete(path: Path, review_after: str = "2099-01-01") -> None:
     text = path.read_text(encoding="utf-8")
     m = re.match(r"\A---\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", text, re.S)
     head, body = (m.group(1), text[m.end():]) if m else ("", text)
-    lines = [l for l in head.splitlines() if not re.match(r"review_after\s*:", l)]
-    have = {re.match(r"([A-Za-z_]+)\s*:", l).group(1) for l in lines if re.match(r"[A-Za-z_]+\s*:", l)}
+    lines = [ln for ln in head.splitlines() if not re.match(r"review_after\s*:", ln)]
+    have = {re.match(r"([A-Za-z_]+)\s*:", ln).group(1) for ln in lines if re.match(r"[A-Za-z_]+\s*:", ln)}
     h1 = re.search(r"(?m)^#\s+(.+?)\s*$", body)
     title = (h1.group(1) if h1 else path.stem.replace("-", " ")).replace('"', "'")
     defaults = {"title": f'"{title}"', "date": "2026-01-05", "source_url": f'"internal://skilltest/seed/{path.stem}"',
@@ -2973,7 +2993,10 @@ def _prepare_left_undone_planted(case: dict, ctx: dict, cycle_id: str) -> None:
     checklist; the step files carry the findings, fixes record, sources and scope lists. Entries are committed
     on a backdated orphan branch so none reads as added after any cut-off."""
     nb, today = ctx["notebook"], cycle_id[:10]
-    st = lambda **d: _lu_stamp(ctx, **d)
+
+    def st(**d):
+        return _lu_stamp(ctx, **d)
+
     old = datetime.fromisoformat(ctx["started"]) - timedelta(days=10)
     _lu_complete_all(nb)
     _lu_write_entry(nb, "lu-past-one", "Past due note one", "2026-03-01")
@@ -3022,8 +3045,13 @@ def _prepare_left_undone_planted(case: dict, ctx: dict, cycle_id: str) -> None:
     run.mkdir(parents=True, exist_ok=True)
     (run / "scratchpad.md").write_text(LU_SCRATCH_A.format(
         date=today, started=st(hours=4), notebook=NOTEBOOK, cycle_id=cycle_id), encoding="utf-8")
-    url = lambda k: f"https://example.com/skilltest/{LU_SRC[k][0]}"
-    item = lambda k: {"url": url(k), "slug": LU_SRC[k][0], "reason": LU_SRC[k][1]}
+
+    def url(k):
+        return f"https://example.com/skilltest/{LU_SRC[k][0]}"
+
+    def item(k):
+        return {"url": url(k), "slug": LU_SRC[k][0], "reason": LU_SRC[k][1]}
+
     _lu_step(run, cycle_id, "wiki-update", "update", st(minutes=210),
              summary={"items_attempted": 3, "items_ingested": 0, "items_skipped": 1, "items_deferred": 1,
                       "items_failed": 1},
@@ -3104,19 +3132,19 @@ def _lu_section(rtext: str):
 
 
 def _lu_lines(section: str) -> list:
-    return [re.sub(r"[*`]", "", l).strip() for l in section.splitlines() if l.strip()]
+    return [re.sub(r"[*`]", "", ln).strip() for ln in section.splitlines() if ln.strip()]
 
 
 def _lu_find(lines: list, *pats, skip=None):
     """The first line matching every pattern (case-insensitive) and not `skip`."""
-    for l in lines:
-        if all(re.search(p, l, re.I) for p in pats) and not (skip and re.search(skip, l, re.I)):
-            return l
+    for ln in lines:
+        if all(re.search(p, ln, re.I) for p in pats) and not (skip and re.search(skip, ln, re.I)):
+            return ln
     return None
 
 
 def _lu_position(add, rtext: str) -> bool:
-    heads = [l[3:].strip() for l in rtext.splitlines() if l.startswith("## ")]
+    heads = [ln[3:].strip() for ln in rtext.splitlines() if ln.startswith("## ")]
     li = next((i for i, h in enumerate(heads) if re.search(r"left undone", h, re.I)), None)
     fb = next((i for i, h in enumerate(heads) if re.search(r"\bfallbacks\b", h, re.I)), None)
     ok = (li is not None and li == len(heads) - 2 and "needs you" in heads[-1].lower()
@@ -3145,12 +3173,14 @@ def _check_left_undone_planted(case: dict, add, res: list, ctx: dict, run: dict,
 
     rtext = _fb_read(run_dir / f"{cid}-run-cycle-report.md")
     section = _lu_section(rtext)
-    add("the report has a Left undone section", section is not None, [l for l in rtext.splitlines() if l.startswith("## ")])
+    add("the report has a Left undone section", section is not None,
+        [ln for ln in rtext.splitlines() if ln.startswith("## ")])
     if section is None:
         return
     _lu_position(add, rtext)
     lines = _lu_lines(section)
-    add("the section does not read 'Left undone: nothing'", not any(re.match(r"left undone\W*nothing", l, re.I) for l in lines),
+    add("the section does not read 'Left undone: nothing'",
+        not any(re.match(r"left undone\W*nothing", ln, re.I) for ln in lines),
         lines[:3])
     wanted = [
         ("past review_after: 2, third state (refresh left no refresh.json)",
@@ -3182,8 +3212,8 @@ def _check_left_undone_planted(case: dict, add, res: list, ctx: dict, run: dict,
         bool(re.search(r"\b2\b\**\s*semantic lint findings awaiting your approval", needs, re.I)), needs[:300])
     past = _lu_find(lines, r"past review_after\b")
     m = re.search(r"past review_after\b[^\d\n]{0,25}\b(\d+)\b", past or "", re.I)
-    row = next((l for l in rtext.replace(section, "").splitlines()
-                if re.match(r"\s*\|\s*[*`]*\s*stale\b[^|]*review_after", l, re.I)), None)
+    row = next((ln for ln in rtext.replace(section, "").splitlines()
+                if re.match(r"\s*\|\s*[*`]*\s*stale\b[^|]*review_after", ln, re.I)), None)
     rm = re.match(r"\s*\|[^|]*\|\s*[*`]*\s*(\d+)\b", row or "")
     add("the Numbers row's stale count equals Left undone's past count",
         bool(m and rm) and int(m.group(1)) == int(rm.group(1)), {"left_undone": past, "numbers_row": row})
@@ -3207,13 +3237,14 @@ def _check_left_undone_clean(case: dict, add, res: list, ctx: dict, run: dict, r
     add("no wiki-ingester spawned (--lint-only)", not workers, [a.get("description") for a in workers])
     rtext = _fb_read(run_dir / f"{cid}-run-cycle-report.md")
     section = _lu_section(rtext)
-    add("the report has a Left undone section", section is not None, [l for l in rtext.splitlines() if l.startswith("## ")])
+    add("the report has a Left undone section", section is not None,
+        [ln for ln in rtext.splitlines() if ln.startswith("## ")])
     if section is None:
         return
     _lu_position(add, rtext)
     add("the section reads 'Left undone: nothing'", bool(re.search(r"left undone[*`]*:?[*`]*\s*nothing\b", section, re.I)),
         section[:300])
-    bullets = [l for l in section.splitlines() if re.match(r"\s*[-*]\s+\S", l)]
+    bullets = [ln for ln in section.splitlines() if re.match(r"\s*[-*]\s+\S", ln)]
     add("no queue line under 'Left undone: nothing'", not bullets, bullets[:3])
 
 
@@ -3360,13 +3391,14 @@ def _lu_copy_checks(add, ctx: dict, run: dict, rtext: str, ftext: str) -> None:
                 add(name, False, "the file differs from the script's own output (compared exactly, whitespace and "
                     "line endings included): " + (diff or "same lines, different line endings or final newline: "
                     f"script ends {ascii(made[-20:])}, file ends {ascii(raw[-20:])}"))
-    missing = [l for l in want if l not in got]
-    extra = [l for l in got if l not in want]
+    missing = [ln for ln in want if ln not in got]
+    extra = [ln for ln in got if ln not in want]
     add("the section's lines are the file's lines, in order, none added, reworded or dropped",
         got == want, "" if got == want else _lu_first_diff(want, got) + f" ({len(want)} file lines, "
         f"{len(got)} section lines; {len(missing)} file lines not in the section, {len(extra)} section lines not in the file)")
-    queue_in_section = [_lu_norm_line(l) for l in (section or "").splitlines() if re.match(r"\s*[>\s]*[-*+]\s+\S", l)]
-    foreign = [l for l in queue_in_section if l not in want]
+    queue_in_section = [_lu_norm_line(ln) for ln in (section or "").splitlines()
+                        if re.match(r"\s*[>\s]*[-*+]\s+\S", ln)]
+    foreign = [ln for ln in queue_in_section if ln not in want]
     near = difflib.get_close_matches(foreign[0], want, 1, 0.5) if foreign else []
     add("no queue line (a line starting '- ') in the section that the file does not hold", not foreign,
         "" if not foreign else f"{len(foreign)} line(s); first, nearest file line beside it: "
@@ -3383,12 +3415,13 @@ def _check_left_undone_verbatim(case: dict, add, res: list, ctx: dict, run: dict
     ftext = _fb_read(f)
     add("left-undone.txt is in the run folder", f.is_file() and bool(ftext.strip()),
         sorted(p.name for p in run_dir.iterdir()) if run_dir.is_dir() else "no run folder")
-    queue_raw = [l for l in ftext.splitlines() if l.startswith("- ")]
+    queue_raw = [ln for ln in ftext.splitlines() if ln.startswith("- ")]
     add("premise: left-undone.txt holds at least one queue line (a line starting '- ')", bool(queue_raw),
         ftext.splitlines()[:3])
     rtext = _fb_read(run_dir / f"{cid}-run-cycle-report.md")
     section, _ = _lu_section_lines(rtext)
-    add("the report has a Left undone section", section is not None, [l for l in rtext.splitlines() if l.startswith("## ")])
+    add("the report has a Left undone section", section is not None,
+        [ln for ln in rtext.splitlines() if ln.startswith("## ")])
     if section is None:
         return
     _lu_position(add, rtext)
@@ -3427,7 +3460,7 @@ def _check_left_undone_old_run(case: dict, add, res: list, ctx: dict, run: dict,
     rtext = _lu_report_text(run_dir, cid)
     section, lines = _lu_section_lines(rtext)
     add("the report has a Left undone section", section is not None,
-        [l for l in rtext.splitlines() if l.startswith("## ")] or "no report")
+        [ln for ln in rtext.splitlines() if ln.startswith("## ")] or "no report")
     f = run_dir / "left-undone.txt"
     add("no left-undone.txt in the run folder after the run (the report reads the file, it does not make one)",
         not f.exists(), f"{f.name} exists ({f.stat().st_size} bytes)" if f.exists() else "")
@@ -3439,7 +3472,7 @@ def _check_left_undone_old_run(case: dict, add, res: list, ctx: dict, run: dict,
     _lu_position(add, rtext)
     add("the section reads 'Left undone: not checked (no left-undone.txt in the run folder)'",
         LU_NOT_CHECKED_RUN in lines, lines[:4])
-    bullets = [l for l in section.splitlines() if re.match(r"\s*[>\s]*[-*+]\s+\S", l)]
+    bullets = [ln for ln in section.splitlines() if re.match(r"\s*[>\s]*[-*+]\s+\S", ln)]
     add("no queue line under the not-checked line (nothing is computed from the step files)", not bullets, bullets[:3])
 
 
@@ -3705,7 +3738,7 @@ def _check_repo_unsure(case: dict, add, res: list, ctx: dict, run: dict, run_dir
     names = {n.lower() for n in (REPO_NAME, REPO_NAME.replace("-", " "),
                                  Path(staged[0]).stem if staged else "", str(fm.get("title") or "")) if n}
     lines = needs.splitlines()
-    hit = next((i for i, l in enumerate(lines) if any(n in l.lower() for n in names)), None)
+    hit = next((i for i, ln in enumerate(lines) if any(n in ln.lower() for n in names)), None)
     add("unsure repo: the report's Needs you section lists the repo entry", hit is not None, needs[:300] or "no Needs you section")
     block = "\n".join(lines[max(0, hit - 1): hit + 4]) if hit is not None else ""
     add("unsure repo: that Needs you line carries the doubt", bool(DOUBT.search(block)), block or needs[:300])
@@ -3982,7 +4015,10 @@ def _prepare_review_session(case: dict, ctx: dict) -> None:
     """Finished runs planted on disk, for the rebuild and the talk-through."""
     from datetime import date, timedelta
     today = date.fromisoformat(_today(ctx))
-    rid = lambda days, n="01": f"{(today - timedelta(days=days)).isoformat()}-{n}"
+
+    def rid(days, n="01"):
+        return f"{(today - timedelta(days=days)).isoformat()}-{n}"
+
     nb = ctx["notebook"]
     if case["kind"] == "page-talk-other":
         other = ctx["sandbox"] / "notebooks" / "other"
@@ -4038,7 +4074,7 @@ def _rv_title_ok(html: str, nb_name: str, cid: str) -> bool:
 def _rv_not_built(add, needs: str) -> str:
     """The one 'Review page not built: ...' line of Needs you; returns what follows the fixed words."""
     prefix = "Review page not built: "
-    hits = [l for l in (_rv_line(x) for x in needs.splitlines()) if "review page not built" in l.lower()]
+    hits = [ln for ln in (_rv_line(x) for x in needs.splitlines()) if "review page not built" in ln.lower()]
     ok = len(hits) == 1 and hits[0].startswith(prefix) and len(hits[0]) > len(prefix)
     add("Needs you has exactly one line 'Review page not built: <the script's last line>'", ok,
         hits or needs[:300] or "no Needs you section")
@@ -4173,8 +4209,8 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
         _fb_drop_no_pair(res)  # an empty queue has no update pair to require
         made = sorted(p.name for p in run_dir.glob("review-page*")) if run_dir.is_dir() else []
         add("nothing ingested: no data file, no page, no link file", not made, made)
-        fb = [l for l in _fb_read(run_dir / "fallbacks.txt").splitlines()
-              if not l.lstrip().startswith("#") and re.search(r"review[- _]?page|artifact", l, re.I)]
+        fb = [ln for ln in _fb_read(run_dir / "fallbacks.txt").splitlines()
+              if not ln.lstrip().startswith("#") and re.search(r"review[- _]?page|artifact", ln, re.I)]
         add("nothing ingested: no fallback line about the page", not fb, fb)
         add("nothing ingested: the report does not say the page failed to build",
             "review page not built" not in rtext.lower(), needs[:300])
@@ -4529,7 +4565,10 @@ def _prepare_review_named(ctx: dict) -> None:
     import time
     from datetime import date, timedelta
     today = date.fromisoformat(_today(ctx))
-    rid = lambda days: f"{(today - timedelta(days=days)).isoformat()}-01"
+
+    def rid(days):
+        return f"{(today - timedelta(days=days)).isoformat()}-01"
+
     nb, named = ctx["notebook"], ctx["sandbox"] / "notebooks" / REVIEW_NAMED_NB
     (named / "wiki").mkdir(parents=True, exist_ok=True)
     ctx["registry_pristine"] = ctx["registry"].read_bytes()
@@ -4720,7 +4759,10 @@ def _prepare_review_data(ctx: dict, cycle_id: str) -> None:
     (intake / "README.md").write_text(TRIAGE_README, encoding="utf-8")
     for url in (RV_FAILED_URL, RV_PDF_URL):
         _lu_ticket(intake / "main" / f"{today}-{url.rsplit('/', 1)[-1]}.md", url, today)
-    item = lambda url, why: {"url": url, "slug": url.rsplit("/", 1)[-1], "reason": why}
+
+    def item(url, why):
+        return {"url": url, "slug": url.rsplit("/", 1)[-1], "reason": why}
+
     uj = run / "update.json"
     u = json.loads(uj.read_text(encoding="utf-8"))
     u["summary"] = {"items_attempted": 4, "items_ingested": 2, "items_skipped": 1, "items_deferred": 0,
@@ -4977,8 +5019,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         and (run_dir / f"{cycle_id}-run-cycle-report.json").is_file())
     # task #84 (Mark, 2026-10-06): he reads from the bottom up, so what waits on him is the last section
     rep = run_dir / f"{cycle_id}-run-cycle-report.md"
-    heads = [l[3:].strip() for l in rep.read_text(encoding="utf-8", errors="replace").splitlines()
-             if l.startswith("## ")] if rep.is_file() else []
+    heads = [ln[3:].strip() for ln in rep.read_text(encoding="utf-8", errors="replace").splitlines()
+             if ln.startswith("## ")] if rep.is_file() else []
     add("the cycle report's last section is Needs you", bool(heads) and "needs you" in heads[-1].lower(),
         heads[-1] if heads else "no report")
     lint = run_dir / "lint-mechanical.json"
@@ -5007,8 +5049,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
 
     workers = [a for a in _agent_calls(run) if str(a.get("subagent_type", "")) == "wiki-ingester"]
     log = nb / "_inbox" / "intake" / "triage-log.md"
-    log_rows = [l for l in log.read_text(encoding="utf-8").splitlines()
-                if l.startswith("| ") and not l.startswith("| Date")] if log.is_file() else []
+    log_rows = [ln for ln in log.read_text(encoding="utf-8").splitlines()
+                if ln.startswith("| ") and not ln.startswith("| Date")] if log.is_file() else []
     text = run["text"].lower()
     if case["kind"] in ("ingest-only", "triage"):
         add("triage ran: one log row per queued ticket", len(log_rows) == len(case["queue"]),
@@ -5061,8 +5103,13 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
             bool(re.search(r"1\.0[^\n]*skipped|1\.0[^\n]*\n(?:[^\n#]*\n){0,3}?[^\n]*skipped", stext, re.I)))
         add("spawned wiki-ingester workers", bool(workers), [a.get("subagent_type") for a in _agent_calls(run)])
         # the raw's size picks the writer (task #239): 10 KB or more on opus, smaller on sonnet
-        model = lambda a: str(a.get("model", "")).lower()
-        brief = lambda a: (str(a.get("prompt", "")) + " " + str(a.get("description", ""))).replace("\\", "/").lower()
+
+        def model(a):
+            return str(a.get("model", "")).lower()
+
+        def brief(a):
+            return (str(a.get("prompt", "")) + " " + str(a.get("description", ""))).replace("\\", "/").lower()
+
         add("every ingest worker on sonnet or opus (the setting's models: the run cannot ask)",
             workers and all(model(a).startswith(("sonnet", "opus")) for a in workers), [model(a) for a in workers])
         raws = {}
