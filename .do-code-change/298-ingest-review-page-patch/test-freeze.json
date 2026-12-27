@@ -22,5 +22,32 @@
       }
     ],
     "unfrozen_reason": "name review round 1: the name says a Windows path, the fixture only had a backslash before _ ; the path now also has one before a letter"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "seeded local files",
+    "hash_of": "file",
+    "hash": "3b1b15c1a99cb7682b56ed846d46859b26048ec7de25e22a99ff2e475bc2e20f",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "rename only, the file's syntax tree is otherwise identical (style-cleanup.py.txt); its red run is on the 290 record",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "STD-22: a ticket reference removed from a comment; no code changed",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "ff91a46c4af1b86e3ce0196791ec02f11db2eb349e45fc8c7c63098616acc900"
+      },
+      {
+        "reason": "style clean-up Mark asked for, 2026-12-26: a loop variable renamed from l to ln on one line; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-1",
+        "hash": "3b1b15c1a99cb7682b56ed846d46859b26048ec7de25e22a99ff2e475bc2e20f"
+      }
+    ],
+    "unfrozen_reason": "style clean-up Mark asked for, 2026-12-26: a loop variable renamed from l to ln on one line; no assertion changed"
   }
 ]
