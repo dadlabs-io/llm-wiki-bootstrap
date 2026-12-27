@@ -105,3 +105,7 @@ By the session; nothing Mark confirmed changes. Every merged wiki-cycle case is 
 Re-read: `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `wiki-seed/user-guide.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `tests/skills/README.md`, `tests/skills/PENDING.md`, `CHANGELOG.md`. One difference: `PENDING.md` did not yet name the merged baselines, added. Step 25 is closed by Mark's answer above (skip the 36 older cases).
 
 docs: notebook commit `2a42a6a4` (HEAD before: `e8b02ff3`), the three living pages `30-the-research-cycle.md`, `50-quality-and-promotion.md`, `95-testing-the-skills.md`.
+
+## Fix round G-1 — 2026-12-27
+
+The wiki pages `50-quality-and-promotion.md` (a "no" rejects only a repo that looks fake; an unsure one stays held) and `30-the-research-cycle.md` (two wordings) are corrected: notebook commit `343eb5c3` (HEAD before: `2a42a6a4`). No behaviour differs from the plan.

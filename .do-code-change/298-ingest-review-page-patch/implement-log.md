@@ -317,7 +317,7 @@ Each passes on both models, one session per model.
 - The two rebuild cases of step 16 (`20261227-000410`, `20261227-000729`) read the old Rebuild bullet, which the edit changed. The changed part is for a declaration that fails: in the first `db` was already declared, in the second the declaration works. No rerun.
 - The three narrow modes (`20261226-214959`, `-215350`, `-215816`) and the talk with a "no" on a fake row (`20261226-185721`, `-190018`) publish and declare nothing. No rerun.
 
-A script compared the two edited passages in every kept sandbox of this change with the final file: the runs above are all those that read an older wording, item 12 aside, whose new-copy sandboxes are gone. The runs for items 1, 5, 6, 7, 8, 9 and 13 have the final wording, on both models.
+A script compared the two edited passages in every kept sandbox of this change with the final file: the runs above are the passing ones that read an older wording, item 12 aside, whose new-copy sandboxes are gone. Three more read one: `20261227-001633` and `20261227-002342`, the first runs of items 1 and 4, replaced by `-111733` and `-111333`, and the probe `20261227-000206`, which ran the old text on purpose. The runs for items 1, 5, 6, 7, 8, 9 and 13 have the final wording, on both models.
 
 ### Fix round F-1
 
