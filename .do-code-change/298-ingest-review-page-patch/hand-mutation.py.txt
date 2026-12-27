@@ -1,0 +1,32 @@
+"""Hand mutation of the page builder's changed line (#298, plan step 23): each mutant must fail a review-page test.
+It works in an export of HEAD, never in the repository.
+
+uv run python hand-mutation.py.txt EXPORT
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+script = root / "scripts" / "wiki-review-page.py"
+LINE = 'md.disable(["image", "escape"])'
+MUTANTS = {"unchanged": LINE, "escape rule left on": 'md.disable(["image"])', "image rule left on": 'md.disable(["escape"])'}
+source = script.read_bytes()
+assert source.count(LINE.encode()) == 1
+bad = 0
+for name, line in MUTANTS.items():
+    script.write_bytes(source.replace(LINE.encode(), line.encode()))
+    codes = []
+    for test in ("test_review_page.py", "test_review_page_browser.py"):
+        done = subprocess.run(["uv", "run", "python", f"tests/scripts/{test}"], cwd=root, capture_output=True,
+                              text=True, encoding="utf-8", errors="replace", timeout=400)
+        codes.append(done.returncode)
+        print(f"{name} | {test} | exit {done.returncode}")
+        for ln in (done.stdout + done.stderr).splitlines():
+            if "FAIL" in ln or "Error" in ln or "passed" in ln:
+                print("   ", ln[:230])
+    ok = not any(codes) if name == "unchanged" else any(codes)
+    bad += not ok
+    print(f"  -> {'as expected' if ok else 'NOT AS EXPECTED'}")
+script.write_bytes(source)
+sys.exit(bool(bad))

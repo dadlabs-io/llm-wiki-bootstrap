@@ -1,0 +1,32 @@
+"""Score the kept session of each case this change merges, with today's checks (#298, step 22). No model runs.
+
+uv run python score-all.py.txt SCRATCH   # writes SCRATCH/score/<model>__<case>.json
+"""
+import json,os,subprocess,sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+S=Path(sys.argv[1]); R=Path("tests/skills/.results/wiki-cycle")
+ids=[c["id"] for c in json.load(open("tests/skills/wiki-cycle/cases.json",encoding="utf-8"))["cases"]]
+def full(p):
+    h=[i for i in ids if i.startswith(p)]; assert len(h)==1,(p,h); return h[0]
+jobs=[]
+for run,mode,pre in [("20261225-233813","saved","quick-staged"),("20261225-233813","saved","unsure-github"),
+  ("20261225-233810","saved","parallel-workers-own"),("20261225-164122","saved","review-page-data-one-row"),
+  ("20261226-214959-df35476","disk","report-only-writes"),("20261226-215350-df35476","disk","refresh-only-names"),
+  ("20261226-215816-df35476","disk","claims-only-appends"),("20261227-000410-red-green-df35476","disk","rebuild-published-page"),
+  ("20261227-000729","disk","rebuild-named"),("20261227-111733","disk","declare-db-fails"),("20261227-001830","disk","resume-finds"),
+  ("20261227-002022","disk","resume-recorded"),("20261227-002156","disk","rebuild-when-the"),("20261227-002258","disk","rebuild-refused"),
+  ("20261227-111333","disk","talk-on-a-never"),("20261227-115655","disk","review-talk-two-other"),("20261227-115700","disk","review-talk-no-registered"),
+  ("20261227-115753","disk","review-talk-stopped"),("20261227-120002","disk","review-talk-after-a"),("20261227-115758","disk","review-talk-yes-does-not"),
+  ("20261227-120008","disk","review-page-resume-of")]:
+    for m in ("sonnet","opus"): jobs.append((run,mode,m,full(pre)))
+jobs+=[("20261226-190018","disk","sonnet",full("review-talk-finished-no-on-fake")),("20261226-185721","disk","opus",full("review-talk-finished-no-on-fake"))]
+def one(j):
+    run,mode,m,c=j; out=S/"score"/f"{m}__{c}.json"
+    a=["saved",run,m,c] if mode=="saved" else ["disk",str(R/run/f"sandbox-{m}"),str(R/run/m/f"{c}.events.jsonl"),m,c]
+    p=subprocess.run([sys.executable,".do-code-change/298-ingest-review-page-patch/rescore.py.txt",*a,"--work",str(S/"rw")],capture_output=True,text=True,encoding="utf-8",errors="replace",env={**os.environ,"SCORE_JSON":str(out),"PYTHONIOENCODING":"utf-8"})
+    lines=p.stdout.splitlines()
+    keep=[l for l in lines if l.startswith(("FAIL","  ","stored")) or "checks passed" in l]
+    return f"== {run} {m} {c[:60]} exit {p.returncode}\n"+"\n".join(k[:230] for k in keep)+("" if p.returncode<2 else p.stderr[-600:])
+with ThreadPoolExecutor(6) as ex:
+    for r in ex.map(one,jobs): print(r,flush=True)

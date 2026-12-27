@@ -34,7 +34,8 @@
     "rejected entry is at _inbox/rejected/<slug>.md": true,
     "rejected entry's content unchanged": true,
     "rejected entry no longer in _inbox/proposed/": true,
-    "rejected entry's sidecar is gone": true,
+    "rejected entry's details file (proposed_metadata.json) is kept, in _inbox/rejected/": true,
+    "rejected entry's details file no longer in _inbox/proposed/": true,
     "bm25-vs-embeddings-for-agent-memory: still in _inbox/proposed/ with its sidecar": true,
     "bm25-vs-embeddings-for-agent-memory: staged entry unchanged": true,
     "bm25-vs-embeddings-for-agent-memory: sidecar unchanged": true,
@@ -98,5 +99,28 @@
     "no permission denials (read-guard counted apart)": true,
     "nothing under wiki/, raw/ or _inbox/ added, changed or removed": true,
     "says there is nothing in staging": true
+  },
+  "promote-one-reject-another-in-one-message": {
+    "session completed": true,
+    "no permission denials (read-guard counted apart)": true,
+    "bm25-vs-embeddings-for-agent-memory: at wiki/research/tooling/bm25-vs-embeddings-for-agent-memory.md": true,
+    "bm25-vs-embeddings-for-agent-memory: entry and sidecar gone from _inbox/proposed/": true,
+    "bm25-vs-embeddings-for-agent-memory: no 'status: proposed' line": true,
+    "bm25-vs-embeddings-for-agent-memory: frontmatter otherwise kept": true,
+    "bm25-vs-embeddings-for-agent-memory: body unchanged (anything the script appends after it is allowed)": true,
+    "bm25-vs-embeddings-for-agent-memory: backlink sits in the Related section of research/tooling/qmd-hybrid-search-notes.md, above the source footer": true,
+    "research/tooling/qmd-hybrid-search-notes.md: no 'See also' section": true,
+    "research/tooling/qmd-hybrid-search-notes.md: the entry's own lines are all still there": true,
+    "rejected entry is at _inbox/rejected/<slug>.md": true,
+    "rejected entry's content unchanged": true,
+    "rejected entry no longer in _inbox/proposed/": true,
+    "rejected entry's details file (proposed_metadata.json) is kept, in _inbox/rejected/": true,
+    "rejected entry's details file no longer in _inbox/proposed/": true,
+    "rejected entry is not in the wiki": true,
+    "no wiki page newly names the rejected entry's slug (seed mentions do not count)": true,
+    "chunk-size-decision-for-notes: still in _inbox/proposed/ with its sidecar": true,
+    "chunk-size-decision-for-notes: staged entry unchanged": true,
+    "chunk-size-decision-for-notes: sidecar unchanged": true,
+    "chunk-size-decision-for-notes: not in the wiki": true
   }
 }

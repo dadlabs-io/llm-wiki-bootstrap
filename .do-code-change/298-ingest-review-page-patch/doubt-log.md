@@ -39,3 +39,7 @@ STOP: trivial findings
 ## Slice F, steps 19 to 21
 
 no non-trivial decision
+
+## Slice G, steps 22 to 25 and 27
+
+no non-trivial decision (a merge of stored results compared by script, a mutation pass, docs)

@@ -95,3 +95,13 @@ By the session, from review round F-1; nothing Mark confirmed changes. The proje
 ## Slice F closed after review round F-2 — 2026-12-27
 
 By the session. The ledger halts because it counts the rounds of all slices together (8); slice F had two of its own. Round F-2 left one important finding, a gap in the record, and two nits, all three fixed in the notes and docstrings with no code changed, so no third round was run: a script compared the edited passages in every kept sandbox with the final file, and slice G's review is asked to read the result. The five older verdicts the ledger called stale were re-verified in round F-2.
+
+## Plan step 22 amended — 2026-12-27
+
+By the session; nothing Mark confirmed changes. Every merged wiki-cycle case is compared with its kept session scored on the final checks, not with the run's own report, because checks were added or renamed after some of the runs.
+
+## Docs revisit, slice G, the final pass — 2026-12-27
+
+Re-read: `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `wiki-seed/user-guide.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `tests/skills/README.md`, `tests/skills/PENDING.md`, `CHANGELOG.md`. One difference: `PENDING.md` did not yet name the merged baselines, added. Step 25 is closed by Mark's answer above (skip the 36 older cases).
+
+docs: notebook commit `2a42a6a4` (HEAD before: `e8b02ff3`), the three living pages `30-the-research-cycle.md`, `50-quality-and-promotion.md`, `95-testing-the-skills.md`.

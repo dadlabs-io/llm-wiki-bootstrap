@@ -19,7 +19,7 @@ Both take:
   --work DIR        where the clones go; --keep leaves them there
 
 Exit 0: every check passed. 1: a check failed. 2: the session could not be scored.
-It never writes into tests/skills/.results/.
+It never writes into tests/skills/.results/. With SCORE_JSON set, the checks are also written to that file.
 """
 from __future__ import annotations
 
@@ -157,6 +157,9 @@ def rebuild_ctx(suite, case: dict, sandbox: Path, fixture: str, work: Path) -> d
                              for n in ("review-page.html", "review-page-order.txt", "review-page-url.txt")
                              if f"{run}/{n}" in tracked}
 
+    if case["kind"] == "page-talk-noes":
+        ctx["rv_page_files"] = {ctx["page_run"] / n: b for n, b in ctx["page_bytes"].items()}
+
     if case["kind"] == "page-data":
         staged = [p for p in tracked if p.startswith(prefix + "_inbox/proposed/") and p.endswith(".md")
                   and not p.rsplit("/", 1)[-1].startswith("_")]
@@ -261,6 +264,8 @@ def score(args: argparse.Namespace, work: Path) -> int:
         raise CannotScore(f"check() raised KeyError {e}; a ctx key this script does not rebuild?") from e
     checks += runner.trajectory_checks("wiki-cycle", original_run, datetime.now().strftime("%Y-%m-%d"))
 
+    if os.environ.get("SCORE_JSON"):
+        Path(os.environ["SCORE_JSON"]).write_text(json.dumps({"checks": checks}, default=str), encoding="utf-8")
     same = subprocess.run(["git", "-C", str(REPO), "diff", "--quiet", "HEAD", "--", "tests/skills/wiki-cycle/check.py"])
     failed = [c for c in checks if not c["ok"]]
     print(f"case: {args.case}\nmodel: {args.model}")

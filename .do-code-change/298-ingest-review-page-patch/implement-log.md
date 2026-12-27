@@ -322,3 +322,19 @@ A script compared the two edited passages in every kept sandbox of this change w
 ### Fix round F-1
 
 See `fix-round-F-1.md`. No paid run.
+
+## Slice G
+
+**Step 22, the stored baselines.** `score-all.py.txt` scored the kept session of each of the 22 wiki-cycle cases on both models with the final checks: 44 of 44 pass. `merge-baselines.py.txt` put those entries in, and the two wiki-promote cases from their runs' reports, then read the files back: 44 to 62 cases and 5 to 6 per model, no entry differs from its score, no other entry moved, no failing check stored. Old names that went: the "one run folder" check of quick-staged and parallel-workers (it carries the run's date), "row B ... the entry is in _inbox/rejected/", and wiki-promote's "rejected entry's sidecar is gone". The scores come from the final checks and not from the reports, because checks were added or renamed after some runs (plan step 22 amended). `rescore.py.txt` gained the starting page files of the talk with a "no" on a fake row, which it could not rebuild, and an option to write the checks to a file.
+
+**Step 23, the page builder's changed line** (`md.disable(["image", "escape"])`), mutated in an export of HEAD (`hand-mutation.py.txt`):
+
+| Line | `test_review_page.py` | `test_review_page_browser.py` |
+|---|---|---|
+| unchanged | 150/150 | 123/123 |
+| the `escape` rule left on | fails, 148/150 (the backslash in plain text and in a table cell) | fails, 120/123 |
+| the `image` rule left on | 150/150 | fails, 119/123 (a picture appears) |
+
+**Step 24, the docs.** Each `## Docs` entry of this repository was read against `git diff df35476`: the two usage lines on `--lint-only`, the reject line, the page that cannot save marks, the README's stand-in section and the changelog entry say what was built. None was changed; `PENDING.md` gained the baselines.
+
+**Step 25, the 36 older cases.** Closed by Mark's answer of 2026-12-27: skip them (`checkpoints.md`, morning page answers).
