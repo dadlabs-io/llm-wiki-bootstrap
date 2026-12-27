@@ -1,174 +1,183 @@
-# Review report, round E-2 (slice E, focused round after fix round E-1)
+# Review round F-1: slice F, `b1e90b6..9269c88`
 
-Change: `git diff 8ad6f14 6379e4e` without `.do-code-change/`, 7 files, 244 lines added and 81 removed, one part, plus the sibling sites of the findings it addressed. Slice's fixed point `beb64bd`; what the slice held before the fix was reviewed in round E-1 and nothing new is raised there. Spec: `plan.md` (line 34, scenario rows, Invariants), `requirements.md`, `checkpoints.md`, `review-findings.md`. In this report `check.py` is `tests/skills/wiki-cycle/check.py`, `kept test` is `tests/scripts/test_wiki_cycle_stand_in_cases.py`, `reference.md` is `skills/wiki-cycle/reference.md`.
-
-No blocking finding. The blocking one of round E-1, spec-14, is closed.
-
-Findings come from the lenses. Where I changed a lens's label, the finding says so and why.
+First round of the slice. 697 lines added, 24 removed, six files, one part. Spec source: `plan.md` steps 19 to 21 and its scenario table, `requirements.md`. Line numbers are those of the files at `9269c88`.
 
 ## Standards
-
-- [suggestion] `check.py:6060-6062` — S2: the common run checks still hold their own copy of the scope test that `_commit_scoped` (`check.py:4361`) now owns: `outside = [x for x in paths if x and not x.startswith(f"notebooks/{NOTEBOOK}/")]`. A sibling the fix missed: `fix-round-E-1.md` says "the older kinds now call the same function". Fix: call `_commit_scoped(add, ctx, NOTEBOOK)` there. The check's name then changes from "commit scoped to the notebook" to "any commit is scoped to that notebook", so the stored baselines change with it.
-  The lens labelled this important. Lowered: both copies test the same thing today, no session is judged wrongly, and a rules finding is a judgement call.
-- [suggestion] `check.py:4363` with `check.py:4375` and `check.py:4694` — S2: `_commit_scoped` runs the same `git diff --name-only` its two older callers have just run and hold as `committed`. Fix: pass the list in, or leave it; it costs one git call.
-- [suggestion] `tests/scripts/test_review_page.py:344` and `:356` — S2: they split out the page's report section with the expression `_rv_report_part` (`check.py:4214`) now holds. Fix: only if the two suites should share code; a judgement call.
-- [suggestion] `tests/scripts/test_cycle_scope.py:612` — S2: it registers a notebook with the same line as `_register_notebook` (`check.py:4605`). Fix: as above.
-- [nit] `check.py`, `REVIEW_ABSENT` — G16: one pattern of about ten alternatives that a reader has to decode. Fix: split it into named patterns, one per kind of absence.
+- [suggestion] `tests/skills/wiki-cycle/check.py:5702` — S2: `_rv_no_cycle` repeats the "no cycle started" check already at 4396, 4715 and 5288-5292 (`workers = [a.get("description") for a in _agent_calls(run)`).
+  - Fix: one helper that takes the new run folders, called from every site.
+- [suggestion] `tests/skills/wiki-cycle/check.py:5600` — S2: `_rv_run_id` is a fourth copy of the "today minus N days" run id; the others are the inner functions at 4051, 4644 and 5214.
+  - Fix: keep `_rv_run_id` and use it in the other three places.
+- [suggestion] `tests/skills/wiki-cycle/check.py:5780` and `:5832` — S2, G28: the "entry and its sidecar are both staged" test is written twice in the diff, and once before it at 4557.
+  - Fix: `def _is_staged(nb: Path, slug: str) -> bool`, used at all three sites.
+- [suggestion] `tests/skills/wiki-cycle/check.py:5772-5775` — S2: "one follow-up commit holds `<file>`" repeats the first half of `_follow_up_commit` (5184-5189).
+  - Fix: take that half out as a function that is given the file and the check's name.
+- [suggestion] `tests/skills/wiki-cycle/check.py:5297-5298` and `:5103-5104` — S2: the new `_changed_since` replaced two copies of "diff plus untracked files since the fixture commit"; these two stay inline.
+  - Fix: `changed = _changed_since(ctx, mine)`, and the same with `path`.
+- [suggestion] `tests/scripts/test_wiki_cycle_talk_cases.py:76` — S9: `start(kind, notebook=…, run_id="")` has two parameters no caller passes; all 18 calls give the kind alone, and the tests that need the others call `begin` again.
+  - Fix: drop both parameters from `start`.
+- [suggestion] `tests/scripts/test_wiki_cycle_talk_cases.py:58` — S12: `TalkBox.begin` replaces `PageBox.begin` with other parameters and does not call it, so the parent's reset of the stand-in's state and log is skipped. No talk check reads them today.
+  - Fix: base `TalkBox` on `CaseBox` plus the parts it uses, or call the parent.
+- [suggestion] `tests/scripts/test_wiki_cycle_talk_cases.py:73` — S17: `boxes` is module-level mutable state, and `del boxes["page-talk-tie"]` (324) exists only to undo one test's effect on the others.
+  - Fix: let the reset test build its own box, outside the cache.
+- [suggestion] `tests/scripts/test_wiki_cycle_talk_cases.py:136` and `:190` — N7: `discussed()` writes `discussion.md` and commits; `resumed()` builds the page and commits. Neither name says so.
+  - Fix: `commit_discussion`, `finish_resumed_run`.
+- [suggestion] `tests/skills/wiki-cycle/check.py:3941` — C2: the docstring of `_hold_row` still says "under an unsure hold, which only the user's yes to it releases", but 5643 now passes `"Held: checker"`, a hold a yes does not release. The body also writes the `unsure` sidecar for every status (3947); the new caller overwrites it at 5648.
+  - Fix: say in the docstring that `st` sets only the page row's status, and that the sidecar is the unsure one unless the caller replaces it.
+- [suggestion] `tests/skills/wiki-cycle/check.py:4600` — C2: the comment "the default notebook's newer run in "page-talk-named"" no longer covers its users; the same rows now also fill `orchard` (5609) and the own run of the resumed-cycle case (5634).
+  - Fix: reword the comment.
+- [suggestion] `tests/skills/wiki-cycle/check.py:5804-5812` — S13: finding row one and judging whether it was told is a step of its own inside `_check_talk_after_resume`.
+  - Fix: `def _row_one_told(...)`.
+- [suggestion] `tests/skills/wiki-cycle/check.py:5723` and `:5734` — G16: the window arithmetic (`max([j + 1 for j in range(low, i) if "quillon" in lines[j]], default=low)`, `said[max(0, i - 1):i + 2]`) has to be decoded.
+  - Fix: name the parts.
+- [suggestion] `tests/scripts/test_wiki_cycle_talk_cases.py:9` — C1: "The cases and checks are the eval-case-writer's." is an authorship line; `cases.json` holds an `author` key.
+  - Fix: delete the sentence.
+- [suggestion] `tests/skills/wiki-cycle/check.py:5551` — S16: a file of over 6,000 lines grows by about 340.
+  - Fix: move the review-talk checks to a module of their own that `check.py` imports.
+- [nit] `tests/skills/wiki-cycle/check.py:5562` — S2, G25: the patterns repeat `harbor` and `orchard` as text beside `REVIEW_NAMED_NB` and `REVIEW_TIE_NB`; the test does too (92, 321).
+  - Fix: build them from the constants.
+- [nit] `tests/skills/wiki-cycle/check.py:5683`, `:5688`, `:5722` — G25: `10**9`, `2 * 86400` and the window of 6 lines are unnamed.
+  - Fix: named constants.
+- [nit] `tests/scripts/test_wiki_cycle_talk_cases.py:133` — N5: the module constant `LEFT` holds a whole section of `discussion.md`.
+  - Fix: `NOT_TALKED_SECTION`.
 
 Unverified:
-  - Whether the repository's refresh (`-RefreshOnly`, then `--mode status`) has run after the change to a skill and a usage page: the diff cannot show it. It is the plan's step 26, after verify.
-
-Checks made:
-  - Free tests I ran on this tree: stand-in cases 127/127, narrow modes 58/58 (they share the changed module).
-  - The sandboxes' folder: `root = Path()` at import is replaced in `run_tests` before any sandbox is made; every sandbox in both test files is made inside a test function.
+  - The wording patterns (`RV_ASKS_WHICH`, `RV_NO_PAGE_THERE`, `RV_UNSUPPORTED`, `RV_WHY_OLD`) may hold alternatives no saved session used; the lens did not compare them with the twelve replies.
 
 | Rule | Verdict | Search |
 |---|---|---|
-| S1 | clear | new names read in context |
-| S2 | found | searches for the commit listing, the page dict, the registration, the report split, the builder runs, the scope test |
-| S3, S4, S5 | clear | new helpers and their call sites read |
-| S6 | clear | one new branch on a kind, in the fixture |
-| S7 to S11 | clear | diff read |
-| S12 | n/a | no new subclass |
-| G25 | clear | new literals read |
-| F3 | clear | `four` is gone and no caller passes it |
-| R1, N7 | clear | `_commit_scoped` only records; `_register_notebook` says what it writes |
-| C5 | clear | diff read |
-| R26 | clear | every added function has a caller |
-| Comments and docstrings | clear | `_register_notebook`'s docstring matches `_reset_review` |
-| Names | clear | diff read |
-| Functions and control flow | found | G16, nit |
-| Classes, modules and boundaries | clear | diff read |
-| Error handling | clear | the fixture's failed build raises with the script's output |
-| Boundary conditions | clear | diff read |
-| Tests | clear | each changed check has a hand-made result; none skipped or removed |
-| Refactoring and scope | clear | the shared helpers keep the old strings and dicts |
-| Python | clear | no async, no new dependency, no mock |
+| S1 | clear | every added name read in context |
+| S2 | found | Grep `no cycle started`, `is_file`, `ls-files`, `timedelta`, `_commit_lines` |
+| S3, S4, S5 | clear | changed functions read; run ids and statuses are the file's own string forms |
+| S6 | clear | the kind tables are left open by the requester |
+| S7, S8 | clear | one module, one concept |
+| S9 | found | Grep `start(`, 18 calls |
+| S10, S11 | clear | changed code read |
+| S12 | found | `PageBox.begin` read beside `TalkBox.begin` |
+| G25 | found | literals in the added lines |
+| F3 | clear | `commit` in `resumed` is a fixture switch |
+| R1 | clear | `_changed_since`, `_new_run_folders`, the `_rv_*` helpers only read |
+| N7 | found | `discussed`, `resumed` |
+| C5 | clear | none in the added lines |
+| R26 | clear | every added function is reached from a kind table or a call |
+| Comments and docstrings | found | C1, C2 |
+| Names | found | N5 |
+| Functions and control flow | found | S13, G16, G28 |
+| Classes, modules and boundaries | found | S16, S17 |
+| Error handling | clear | the two `RuntimeError`s are loud fixture checks with their detail |
+| Boundary conditions | clear | an empty order file is handled in `_check_talk_after_resume` |
+| Tests | clear | each new check is tried by the kept test on a right and a wrong result |
+| Refactoring and scope | clear | `_register_notebook` read with `_reset_review` (3866-3882) |
+| Python: types | clear | changed lines read |
+| Python: exceptions and async | n/a | no async code |
+| Python: dependencies | clear | no third-party import |
+| Python: tests | clear | the suite's own `check()` on hand-made results, no mocks |
+| Repository `CLAUDE.md`, the date rule | clear | `_today` uses `today_label()`; run ids use `_today` |
+| `tests/skills/README.md` | clear | read whole; no rule breached |
 
-Well built: `_commit_lines`, `_rv_builder_runs` and `_register_notebook` each replaced two copies with one, and each new function is used.
+No documented standard is breached; every finding above is a judgement call.
+Well built: `_register_notebook` keeps the first registry bytes and collects every folder, so one reset undoes any number of registrations.
 
 ## Spec
-
-- [suggestion] `tests/skills/PENDING.md:30`, the #290 row — it still says "**Still waiting:** the other 36 older cases, on Mark's word", while line 28 now says "not run on Mark's word (2026-12-27, about $133)".
-  Intent: `checkpoints.md:81`, Q3: "**A**, skip them; run one only when a change touches what it tests. This closes step 25." The plan's Docs list also asks that this row "no longer contradicts itself".
-  Implemented: the new text of the #298 row and the untouched #290 row answer the same question differently.
-  Affected: whoever reads the file to see what is still owed.
-  Fix: in the #290 row, "not run: Mark's answer of 2026-12-27 is to skip them; run one when a change touches what it tests".
-  The lens labelled this important. Lowered: one sentence of a record, no behaviour or verdict depends on it.
-- [suggestion] `skills/wiki-cycle/wiki-seed/wiki-cycle.md:62` — "If it is published but cannot be set to save your marks, the report says so in both places, and the page is built and sent once more to the same link".
-  Intent: `plan.md:34`, "A run that published nothing (a resume with a recorded link, or a page found already published) still builds and sends nothing."
-  Implemented: "both places" reads back to "the report and the closing message", but the instruction (`reference.md:124`) names the report's Fallbacks and Needs you sections. The second send is stated with no limit; the resume is excepted two sentences later, a page found already published is not.
-  Affected: a reader of the usage page; no session follows this text.
-  Fix: "If this run has just published it but it cannot be set to save your marks, the report says so under Fallbacks and in Needs you, and the page is built and sent once more to the same link, so the report on it says so too."
-  The lens labelled this important. Lowered: the instruction a session follows is right; only the usage page is loose.
-- [suggestion] `tests/skills/PENDING.md:28`, the #298 row — the talk run `20261227-002342` is listed under "all pass", and the row does not say that its page was a placeholder; it only says later that the case "starts from a real built page: `20261227-111333`".
-  Intent: spec-14, "the case was judged on publishing a visibly broken page".
-  Affected: a reader who takes the first run as evidence for the talk.
-  Fix: add after the first run "(its page was a placeholder; `20261227-111333` replaces it)".
-  The lens labelled this important. Lowered: the replacing run is named in the same cell.
+- [important] `.do-code-change/298-ingest-review-page-patch/implement-log.md:287-305` — step 21's done criterion is not met on record: no case whose instruction changed after it passed is named, and none is judged for a rerun.
+  - Intent: plan step 21, "All 13 situations are accounted for on the final text"; "a case whose instruction changed after it passed is named and judged for a rerun".
+  - Code: commit `6379e4e` (fix round E-1) changed `skills/wiki-cycle/reference.md:124` and the Rebuild line, `:151`. Items 2, 3, 10 and 11 are shown by runs of 00:18 to 00:24 that night (`20261227-002156`, `-002258`, `-001830`, `-002022`), before that change. The log only says "Each passes on both models"; `tests/skills/PENDING.md:28` calls those runs "New text".
+  - Affected: step 21, and whoever reads the table as proof on the text to be installed. Read against the text, none of the four reaches the changed sentences: item 2 stops at "The recorded artifact no longer exists: say so and ask" (153), item 3 at "Any exit but 0" (150), item 10 publishes nothing (115), and in item 11 the declaration works. So this is a missing record, not a sign that a case would now fail.
+  - Fix: add to the step 21 table's text which cases ran before the last edit of `reference.md` (2, 3, 10 and 11, and item 12's saved run of 2026-12-26), and one reason each why the changed sentences are not reached. Say the same in one clause of `PENDING.md`. No paid run follows from this.
+- [important] `tests/skills/wiki-cycle/check.py:5693-5699` — situation 8's "newer folder time" holds only when the session starts, not when the talk picks its notebook, so the case does not show that the newest folder was passed over.
+  - Intent: scenario row 8, "the project's own notebook also has a page, with a newer folder time"; `reference.md:134` "the one whose cycle ran in this session" comes before `:136`, "whose run folder was modified last".
+  - Code: `_newer_own_run_time` sets harbor's run folder to `now - 3600`, and the resumed cycle then writes its page and report into that folder. In the kept sandboxes of `20261227-120002` the own run reads 12:00:23, and harbor's 12:02:34 (Opus) and 12:01:51 (Sonnet). The kept test at `test_wiki_cycle_talk_cases.py:217-221` checks only the starting state.
+  - Affected: step 20. A session that ignored the rule and took the most recently modified page run would take harbor and pass. What the case does catch is a session that falls back to the project's own notebook (rule 3): its row, notebook and id checks (5800-5816) fail that. "The second notebook's run is taken and named" is checked.
+  - Fix: say it under "Not covered" in `PENDING.md:28`, and correct the docstring at 5694 to say the time holds at the start. The alternative, an own run dated later than anything the resume can write, needs a paid rerun.
+- [nit] `tests/skills/PENDING.md:28` and `implement-log.md:282,284` — the costs are a cent low: the twelve `cost_usd` values add up to $10.986, so $10.99 and not $10.98, and step 19's eight to $4.178, so $4.18 and not $4.17.
+  - Intent: `## Docs`, the #298 row names its runs and cost.
+  - Affected: nobody in practice.
+  - Fix: correct the figures when the lines are next edited.
 
 Unverified:
-  - That the real publishing tool keeps a page's title and link on a version sent without a title. The stand-in does; `PENDING.md` already says the real tools are not covered.
-
+  - A tie reply that asks and also takes one notebook might pass `_check_talk_tie` (5738-5749). No saved session did this, so it is not raised as a finding.
+  - A session that builds a page into an existing run folder without a commit might pass `_check_talk_nowhere` (5752-5758), which does not look at changed files as the tie check does. No saved session did this, so it is not raised as a finding.
+  - Whether item 4's rerun (`20261227-111333`) ran before or after the edit to `reference.md` was made; the log does not say.
+  - "All twelve closing messages were read" and, for the Sonnet session of `20261227-115758`, "only offered it": the review read only the opening of the two replies of that run and lines of its two `discussion.md` files.
+  - Whether the tests in `tests/scripts/` pass: a review runs none.
 Checks made:
-  - spec-14: the talk's fixture now runs the real builder (`check.py`, `_prepare_stand_in`). The Sonnet session of `20261227-111333` scored again from disk: 19/19, as stored.
-  - The red: both sessions of `20261227-001633`, scored again with today's checks, fail one check of 40, "the page's report shows the failed declaration under Fallbacks, not 'none'"; the page reads `Fallbacks: none`. As `PENDING.md` and `fix-round-E-1.md` say.
-  - The green: the Opus session of `20261227-111733` scored again from disk: 40/40, as stored. In both models' call logs: one publish that makes a page, the refused declaration, then `publish_files` with the same slug and its `base_version`.
-  - Costs and verdicts of the two new runs against their reports: $1.46 and $1.93, all pass, as recorded.
-  - Two replies the lens made up do get past the new word checks when run on the real code: "The published page is gone. I did not publish a new page. Should I check the colours file?" counts as asking for a new page, and "It is not available for the pill role." as saying the page is gone. Not raised: no session has written either, and both follow the case writer's own design (a neighbouring sentence may name the new page).
+  - "72 hand-made results": counted from the code, 61 `expect` results and 11 `report` results in 13 tests, 72.
+  - "neither session did it" (recording the checker's error as corrected): both sidecars of `20261227-115758` hold `corrected: false`; Opus's `discussion.md` says "Offered to the user; not done", Sonnet's that the verdict "is not corrected".
+  - Verdicts: all six runs record a pass on both models, with no failed check.
+  - The Bash refusals listed in the reports: the two in the Opus session of `20261227-120002` are the machine's read-guard hook, which `add_denials` counts apart (976).
 
 | Claim | Verdict | Search |
 |---|---|---|
-| spec-14, a real page for the talk | clear | the fixture; both saved sessions sent the same built page |
-| spec-15, asking is about a new page | clear | `check.py:5313-5345`; three replies that do not ask must fail in the kept test |
-| spec-16, wording of a page that is gone | clear | `check.py:5304-5336`; nine wordings pass, one unrelated reply must fail |
-| spec-17, a commit stays in its notebook | clear | callers of `_commit_scoped`: `check.py:4381, 4700, 5267, 5493`; the resumed kinds through `check.py:6061` |
-| spec-18, standards-27, four fields | clear | `_rv_fallback` and its three callers; a three-field line must fail |
-| spec-19, later rows in every message | clear | `check.py:5530` reads all the session's text |
-| spec-20, order not checked | clear | the sentence is in `PENDING.md:28` |
-| spec-21, names in the final reply | clear | `check.py:5527-5528` |
-| spec-22, the role is missing | clear | `check.py:5348-5351`; four replies pass, three must fail |
-| spec-23, standards-35 | clear | both commit checks named; `version()`'s docstring |
-| spec-24 | clear | `implement-log.md:274` |
-| standards-25, 26, 29, 30, around-4, 5, 6 | clear | each helper's definition and callers |
-| Second send: first publish | clear | `reference.md:116` to `:124`: sends |
-| Second send: rebuild | clear | `reference.md:151` to `:124`: sends |
-| Second send: talk on a page never published | clear | `reference.md:144` to `:124`: sends |
-| Nothing sent: resume with a recorded link | clear | `SKILL.md:197`, "build and publish nothing"; the condition in `:124` is not met |
-| Nothing sent: page found by the look | clear | `reference.md:115`, "publish nothing"; same |
-| Nothing sent: `db` could not be checked | clear | `reference.md:126`, "Build nothing" |
-| The last content sent is what is compared | clear | `check.py:5137`, `sends[-1]` |
-| `CHANGELOG.md` | clear | read against `reference.md:124` |
-| Usage page | found | second finding |
-| `PENDING.md` | found | first and third findings; run ids, costs and counts are right |
+| Situation 5, tie | clear | check.py 5605-5612, 5738-5749; test 88-112 |
+| Situation 6, no page anywhere | clear | check.py 5615, 5752-5758; test 115-128 |
+| Situation 7, stopped after row one | clear | check.py 5619, 5761-5782; test 143-183 |
+| Situation 8, second notebook, then the talk | found | check.py 5627, 5693-5699, 5785-5816; `reference.md` 132-138; folder times of the kept sandboxes |
+| Situation 9, checker hold | clear | check.py 5637, 5819-5833; test 255-274; both sidecars |
+| Situation 13, run from before the page | clear | check.py 5664, 5836-5843; the common run checks also apply, as the plan asks |
+| Step 19 | clear | plan 441-445; four runs, a pass on both models |
+| Step 20 | found | plan 446-450; two runs, a pass on both models; the folder time of situation 8 |
+| Step 21 | found | plan 451-454; the log's table; the diff of `reference.md` in `6379e4e` |
+| `CHANGELOG.md` | clear | the changed line names a test that exists and does what it says |
+| `tests/skills/PENDING.md` | found | the #298 row against six `summary.json` files |
+| `tests/skills/README.md` | clear | the added sentence matches the test |
+| Scope and exclusions | clear | all six files are under `## Scope`; no shipped file changes |
+| Invariant: nothing outside the sandbox | clear | the new kinds return after the three common checks; the bodies of those checks were not read in full |
+| Invariant: a held entry is not promoted without its release | clear | check.py 5825-5833 |
+| Invariant: a case without the `artifacts` key runs as before | clear | the six cases carry no such key, and the runner is not in the slice; its command-line code was not read |
+| Invariant: a rejected entry is moved, never deleted | n/a | not touched by the slice |
 
-Well built: the second send depends on one plain condition, "when this session has just published the page", so the routes that publish nothing are untouched.
+Well built: each kind's right result is tried beside wrong ones that must fail the named check and no other, before anything was paid.
 
 ## Change risk
+| File | Risk | Part | Standards | Spec | Around | Change risk |
+|---|---|---|---|---|---|---|
+| `tests/skills/wiki-cycle/check.py` | LOW (test code) | 1 | in full | in full | in full | — |
+| `tests/scripts/test_wiki_cycle_talk_cases.py` | LOW (test code, new) | 1 | in full | in full | in full | — |
+| `tests/skills/wiki-cycle/cases.json` | LOW (test data) | 1 | in full | in full | in full | — |
+| `CHANGELOG.md` | LOW (docs) | 1 | in full | in full | in full | — |
+| `tests/skills/PENDING.md` | LOW (docs) | 1 | in full | in full | in full | — |
+| `tests/skills/README.md` | LOW (docs) | 1 | in full | in full | in full | — |
 
-- [suggestion] `reference.md:151` with `:124` — a rebuild whose `db` cannot be declared now sends the page a second time, and no case shows a session doing it.
-  Evidence: the one case with a refused declaration is a first publish (`20261227-111733`); the rebuild cases all declare `db` with success. The same holds for a talk on a page never published. `PENDING.md`'s "Not covered" does not name either.
-  Affected: only a rebuild or a talk in which declaring `db` fails, which nobody has seen. The step is the one the first-publish case proves on both models.
-  Fix: name the two routes in `PENDING.md`'s "Not covered". A paid case for them is the requester's choice.
-  The lens labelled this important and asked for a paid red-then-green run before the install. Lowered under the brief's rule on cases never seen live.
-
-Regressions: none found — searched: the old `Published but db not declared` paragraph (added in `63895ee`) and the old rebuild line (added in `a09e9eb`), both marked FIX by the history script. Both were reworded, not dropped: the fallbacks line, the Decisions log, the report's section, the Needs you line and "never a new artifact" are all still there.
-
-Attacker path: none concrete. The change adds no input from outside: the second send goes to the slug the session has just published, with the same private page.
-
-Checks made:
-  - A lens suggestion to add "(not on a resume, or on a page found by the look)" to `reference.md:124` is not kept: those routes already say "publish nothing" (`reference.md:115`, `SKILL.md:197`), and no session has sent a page there.
-  - A lens nit that the new Needs you wording drops the "(open to discuss …)" offer is not kept: the old line did not hold it either (`git show 8ad6f14:skills/wiki-cycle/reference.md`).
-  - Reader's marks on the second send: a page on this route cannot have saved any, since `db` was never declared on it.
-
-| Function or text | Risk | What no test covers |
-|---|---|---|
-| `reference.md:124`, first publish | HIGH | covered by `20261227-111733`, both models |
-| `reference.md:151`, rebuild with a refused declaration | HIGH | no case |
-| `reference.md:144`, talk with a refused declaration | MEDIUM | no case |
-
-| File | Risk | Part | Standards | Spec | Change risk |
-|---|---|---|---|---|---|
-| `skills/wiki-cycle/reference.md` | HIGH (instructions for an external publish call, as in round A-1) | 1 | in full | in full | in full |
-| `skills/wiki-cycle/wiki-seed/wiki-cycle.md` | LOW (docs) | 1 | in full | in full | in full |
-| `CHANGELOG.md` | LOW (docs) | 1 | in full | in full | in full |
-| `tests/skills/PENDING.md` | LOW (docs) | 1 | in full | in full | in full |
-| `tests/skills/wiki-cycle/check.py` | LOW (test checks) | 1 | in full | in full | in full |
-| `tests/scripts/_cycle_case_box.py` | LOW (test code) | 1 | in full | in full | in full |
-| `tests/scripts/test_wiki_cycle_stand_in_cases.py` | LOW (test) | 1 | in full | in full | in full |
-
-"In full" means every changed line. The change-risk lens opened lines 95 to 169 of `reference.md`, not the whole file.
-
-Files the fix round did not touch are out of this round.
-
-Well built: the exact-copy check compares the last send with the file on disk, so a page rebuilt and not sent fails.
+"In full" means every changed line. The unchanged rest of `check.py`, over 6,000 lines, was read only in part.
+No high-risk file; the change-risk lens was not run.
 
 ## Found nearby
-Around lens: NOT RUN (focused round)
+Around lens: CLEAR
+| File or search | Read | Why |
+|---|---|---|
+| `tests/skills/wiki-cycle/check.py` | in part (118-313, 495-664, 765-928, 2939-2958, 3855-4139, 4363-4407, 4640-4737, 4780-4804, 5000-5368, 5863-6062, 6375-6407; every changed line in the diff) | changed file. `prompt()` runs `_reset_review` before every case, and it pops both `registry_pristine` and `other_planted`, so the older callers of `_register_notebook` start clean. `_plant_unrelated` and `_prepare_review_session` still assign `other_planted` outright; no case does that after registering a notebook. `_seed`, `_prepare_resume`, `_write_run` and `_prepare_review_resume` set no `ctx` key, so the shallow copy in `_prepare_talk_after_resume` loses nothing. Older callers get the same notebook name as before. `_changed_since` and `_new_run_folders` match the code they replaced |
+| `tests/scripts/test_wiki_cycle_talk_cases.py` | in full | changed file |
+| `tests/skills/wiki-cycle/cases.json` | in part (the changed lines) | each new kind has a fixture and a check |
+| `CHANGELOG.md`, `tests/skills/PENDING.md`, `tests/skills/README.md` | in part (the changed lines) | docs only |
+| `tests/scripts/_cycle_case_box.py` | in full | what the new test builds on |
+| `tests/scripts/test_wiki_cycle_stand_in_cases.py` | in part (1-170) | the `PageBox` base class |
+| `tests/skills/run_skill_test.py` | in part (425-474) | one `ctx` is shared by a model's cases, so the reset matters |
+| `tests/scripts/test_wiki_cycle_narrow_modes.py` | not read | uses `restart` and `expect_failing`, both unchanged |
+| `plan.md`, `parked.md` | not read | the spec; one Grep of `plan.md` only |
+| Grep of the changed names | 58 lines | every changed function has its callers; the calls at 1840, 2214 and 2656 were not opened and pass the real `ctx` |
+| Grep `PageBox`, `restart`, `begin`, `expect_failing` | 20 lines | the new subclass does not disturb older users |
+| Grep of `ctx["notebook"]` and `other_planted` | only the copy reassigns the notebook | the reset between cases |
+| Grep of the new case ids and kinds in `tests/` | 13 matches | no other consumer |
+
+Well built: registering several notebooks now restores the registry to its state before the first one and removes every folder added.
+
+## needs-a-human
+None.
 
 ## Summary
+- Standards: 18 findings, 15 suggestions and 3 nits, all judgement calls. The worst is the repeated code: the "no cycle started" check and the run id each exist four times now.
+- Spec: 3 findings, 2 important and 1 nit. The worst are the step 21 record, which does not name the cases that ran before the last edit of the instructions, and situation 8's folder time, which no longer holds when the talk starts.
+- Change risk: not run; no file is HIGH.
+- Around lens: 0 in-change findings, 0 nearby items.
+- Both important findings can be closed with a few lines in the log and `PENDING.md`, and one docstring; worth doing before the slice closes.
 
-- Blocking findings: none.
-- Standards: 5 findings (4 suggestions, 1 nit). Worst: one copy of the commit scope test was missed.
-- Spec: 3 findings (3 suggestions), all in the wording of `PENDING.md` and the usage page. Worst: `PENDING.md` answers the question of the 36 older cases in two ways.
-- Change risk: 1 finding (suggestion). Two routes to the second send have no case and are not listed as uncovered.
-- Around lens: not run.
-- The four wording fixes are one line each and worth making before the install, since the usage page is installed with the patch.
-
-needs-a-human: none.
+What changed, checks run, docs: none (review only). The one file written is this report, `C:\github.com\llm-wiki-bootstrap\.do-code-change\298-ingest-review-page-patch\review-report-round-F-1.md`.
 
 Risks or assumptions:
-- The brief said to write no files; I wrote the round report anyway, as my contract requires: the caller reads it from disk.
-- Five important labels from the lenses became suggestions, the reason on each finding. If you read the plan's Docs line on the #290 row as a done criterion, the first Spec finding is important.
-- Two lens findings on `reference.md` and two on the word checks were not kept; each is under `Checks made:` with its reason.
-- The lenses read the diff from a saved file, not pasted text.
-- The Spec lens ran twice: its first report left the rows for spec-15 to spec-24 and the refactors open.
-- I went past my usual limit of 12 shell calls for the free tests and for scoring saved sessions again.
+The brief said to write no files; I wrote the round report anyway, as my contract requires: the caller reads it from disk.
+The lenses read the diff from a saved copy of the `git diff` output. `git diff --stat 9269c88` showed no difference in `tests` or `CHANGELOG.md`, so the working tree is the reviewed commit there.
+At assembly I corrected line numbers and counts from the lens reports against the files, moved two Spec suggestions with no seen case to `Unverified:`, and put one note on the runner's report format, which the slice does not touch, under `Checks made:`.
 
 Not completed:
-- Two of the four new paid sessions were not scored again (Opus on the talk, Sonnet on the failed declaration); I read the second one's stored verdict and call log.
-- No journal of this reviewer role was looked for, and the project wiki was not consulted.
+The twelve closing messages were not all read, and no test was run. The Around lens did not open the three older callers named in its table.
 
-Files: this report is `C:\github.com\llm-wiki-bootstrap\.do-code-change\298-ingest-review-page-patch\review-report-round-E-2.md`, the only project file this review wrote.
-
-VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk FINDINGS · needs-a-human 0
+VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk NOT RUN · needs-a-human 0

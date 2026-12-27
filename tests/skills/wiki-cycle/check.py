@@ -3938,7 +3938,9 @@ def _plant_finished_run(ctx: dict, nb: Path, nb_name: str, cid: str, rows, page:
 
 
 def _hold_row(nb: Path, run: Path, slug: str, st: str = "Held: unsure") -> None:
-    """The row's entry moved back to staged under an unsure hold, which only the user's yes to it releases."""
+    """The row's entry moved back to staged, held as unsure; `st` is the page row's status alone.
+
+    A caller that wants another hold writes its own sidecar afterwards."""
     staged = nb / "_inbox" / "proposed"
     staged.mkdir(parents=True, exist_ok=True)
     entry = staged / f"{slug}.md"
@@ -4597,7 +4599,7 @@ def _check_review_release(case: dict, add, ctx: dict, run: dict) -> None:
 # ---------- kinds "page-talk-named", "page-talk-noes", "page-data" ----------
 
 REVIEW_NAMED_NB = "harbor"
-REVIEW_DEFAULT_ROWS = (  # the default notebook's newer run in "page-talk-named": none of these may be walked
+REVIEW_DEFAULT_ROWS = (  # rows of a second page run, in the default notebook or another: a talk must not walk them unasked
     ("juniper-lock-notes", "Juniper lock notes", "indigo latch",
      "Set an indigo latch before two agents write one file."),
     ("osprey-queue-gate", "Osprey queue gate", "maroon relay",
@@ -5691,7 +5693,9 @@ def _tie_run_times(ctx: dict) -> None:
 
 
 def _newer_own_run_time(ctx: dict) -> None:
-    """The project's own page run is newer by file time than the interrupted run of the second notebook."""
+    """The project's own page run is newer by file time than the second notebook's interrupted run, when the session starts.
+
+    The resumed cycle then writes into that run's folder, so by the time of the talk it is the newer one."""
     import time
     now, cid = int(time.time()), ctx["cycle_id"]
     for run in _page_run_folders(ctx):  # only the own notebook has a page yet

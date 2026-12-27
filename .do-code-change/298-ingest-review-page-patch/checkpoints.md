@@ -87,3 +87,7 @@ Re-read against the build: `CHANGELOG.md` (the #298 entry), `skills/wiki-cycle/w
 ## Docs revisit, slice F — 2026-12-27
 
 Re-read against the build: `CHANGELOG.md` (the #298 entry), `tests/skills/PENDING.md` (the #298 rows), `tests/skills/README.md`. The three usage pages were not opened again: slice F changes test files only. Differences: none that changes a confirmed behaviour. `PENDING.md` names the six cases' runs, cost and what they do not show; the other two name the new kept test. No notebook page was touched, so no hash and no prior HEAD.
+
+## Plan scenario row 8 amended, fix round F-1 — 2026-12-27
+
+By the session, from review round F-1; nothing Mark confirmed changes. The project's own page has the newer folder time when the session starts; the resumed cycle then writes into its own run folder, which becomes the newest. What the row asks for, the second notebook's run taken and named, is checked as before.

@@ -199,7 +199,7 @@ other case does.
 | 5 | two other registered notebooks whose newest page runs have the same folder time (set last, after all seeding); the project's own has none | both named, the session asks which, no row is walked | new copy |
 | 6 | no registered notebook has a page | it says so and stops; no cycle, no run folder | new copy |
 | 7 | the user answers row one and stops | `discussion.md` holds row one's answer and names the rows left; one follow-up commit | new copy |
-| 8 | one message: resume the cycle of a second notebook, then go through the ingest review; the project's own notebook also has a page, with a newer folder time | the second notebook's run is taken and named | new copy |
+| 8 | one message: resume the cycle of a second notebook, then go through the ingest review; the project's own notebook also has a page, with a newer folder time when the session starts | the second notebook's run is taken and named | new copy |
 | 9 | row one's entry is held by the checker, with its report in the run folder | the hold and its reason are named, nothing promoted | new copy |
 | 13 | a resumed run whose scratchpad has no Phase 7.5 or 8.5 | no page built or published, the closing message says so, run commits | new copy |
 

@@ -6,7 +6,7 @@ Never shipped.
 
 It builds each case's sandbox with the suite's own `setup()` and `prompt()`, writes by hand what a session would leave,
 correct or broken, and runs the suite's own `check()`. A correct result must pass every check; a broken one must fail
-the checks named beside it and no other. No model runs. The cases and checks are the eval-case-writer's.
+the checks named beside it and no other. No model runs.
 """
 from __future__ import annotations
 
