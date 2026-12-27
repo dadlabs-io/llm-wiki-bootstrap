@@ -40,3 +40,7 @@ Size: full — unchanged
 ## Plan order corrected — 2026-12-26
 
 A plan error the docs step found, fixed by the session: steps 26 (install) and 27 (the three wiki pages) were the wrong way round. Verify's docs layer needs the wiki pages' commit, and the install waits for verify. Step 27 now runs before verify, and step 26 is a finish step. What is built, tested or paid for does not change; Mark is told in the next report.
+
+## Docs revisit, slice A — 2026-12-26
+
+Re-read against the build: `CHANGELOG.md`, `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `wiki-seed/user-guide.md`, `tests/skills/PENDING.md`, `tests/skills/README.md`. Differences: none in behaviour. `PENDING.md`'s two #298 rows now name slice A's runs, verdicts, costs and the new case. The README's stand-in section describes slice D, not built yet. No notebook page was touched.
