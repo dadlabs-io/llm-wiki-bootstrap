@@ -17,3 +17,10 @@ STOP: trivial findings
 ## Fix round C-1 (standards-4, standards-5, spec-3)
 
 no non-trivial decision
+
+## Steps 13 and 14, the stand-in and its wiring
+
+CLAIM: "The stand-in serves a session over its pipes, refuses without crashing or changing the state, and the runner wires it to artifact cases only."
+Cycle 1: an argument of the wrong type raises AttributeError, which the catch-all missed, so the server died — actionable (seen red with `list_artifacts` query 5, then fixed); a nameless or non-object `tools/call` crashes — noise (Claude Code's own client, unseen); the catch-all shows the exception's name, not a plain sentence — contract misread (the plan asks that it names the tool and what it saw); state write and log line are not atomic together — noise (no kill seen mid-write, and a torn state fails loudly); a server outliving a timed-out session could log after the copy — noise (unseen); no check's `prompt()` seeds yet — contract misread (the case writer adds those).
+Cycle 2: a lone surrogate, very deep nesting, or a nameless call crashes — noise (unseen, and each fails loudly); a missing or torn state file — noise (the runner writes it before every such case); `KeyError: 'slug'` says too little — contract misread (it names the tool and the missing argument); U+2028 in the log splits under `splitlines()` — noise (the runner splits on newline alone, pinned by the runner test); a non-string title is stored and breaks later listing — noise (the schema declares a string, unseen).
+STOP: trivial findings

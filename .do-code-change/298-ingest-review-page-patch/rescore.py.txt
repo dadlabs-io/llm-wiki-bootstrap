@@ -14,8 +14,8 @@ Run from the repo root:
 Both take:
   --edit FILE       plant a fault: FILE defines `edit(events) -> events`, over the parsed events on original paths
   --events FILE     (saved only) read this stream instead of the saved one
-  --artifacts DIR   (disk only) the stand-in's folder, with state.json and calls.jsonl; by default the one folder
-                    beside SANDBOX, named after it, that holds either
+  --artifacts DIR   (disk only) the stand-in's folder, with state.json and calls.jsonl; by default
+                    SANDBOX-artifacts, beside it
   --work DIR        where the clones go; --keep leaves them there
 
 Exit 0: every check passed. 1: a check failed. 2: the session could not be scored.
@@ -179,11 +179,8 @@ def rebuild_ctx(suite, case: dict, sandbox: Path, fixture: str, work: Path) -> d
 
 
 def artifacts_beside(sandbox: Path) -> Path | None:
-    found = [p for p in sandbox.parent.glob(sandbox.name + "*")
-             if p != sandbox and ((p / "calls.jsonl").is_file() or (p / "state.json").is_file())]
-    if len(found) > 1:
-        raise CannotScore(f"more than one stand-in folder beside {sandbox}: {found}; name one with --artifacts")
-    return found[0] if found else None
+    folder = sandbox.parent / f"{sandbox.name}-artifacts"  # the runner's name for it
+    return folder if folder.is_dir() else None
 
 
 def score(args: argparse.Namespace, work: Path) -> int:
@@ -243,7 +240,7 @@ def score(args: argparse.Namespace, work: Path) -> int:
         calls = artifacts / "calls.jsonl"
         state = artifacts / "state.json"
         for r in (run, original_run):
-            r["artifact_calls"] = [json.loads(x) for x in calls.read_text(encoding="utf-8").splitlines() if x.strip()] \
+            r["artifact_calls"] = [json.loads(x) for x in calls.read_text(encoding="utf-8").split("\n") if x.strip()] \
                 if calls.is_file() else []
             r["artifact_state"] = json.loads(state.read_text(encoding="utf-8")) if state.is_file() else {}
     elif case.get("artifacts"):

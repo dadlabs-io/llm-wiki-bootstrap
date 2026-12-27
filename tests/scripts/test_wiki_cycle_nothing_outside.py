@@ -122,7 +122,7 @@ def test_a_gate_refused_write_to_the_repository_scripts_fails(runner, suite) -> 
                [ok for ok, _ in added] == [False], added)
 
 
-def command_line(runner, suite) -> list[str]:
+def command_line(runner, suite, case: dict | None = None) -> list[str]:
     """The arguments run_case starts a session with."""
     seen: list[list[str]] = []
 
@@ -135,11 +135,35 @@ def command_line(runner, suite) -> list[str]:
     runner.subprocess = types.SimpleNamespace(run=stand_in, PIPE=real.PIPE, TimeoutExpired=real.TimeoutExpired)
     try:
         with tempfile.TemporaryDirectory() as folder:
-            ctx = {"sandbox": folder, "project": folder, "repo_root": folder}
-            runner.run_case({"id": "x"}, "m", ctx, check, Path(folder), ["Read"], 5)
+            sandbox = Path(folder) / "sandbox-m"  # the stand-in's folder goes beside it
+            sandbox.mkdir()
+            ctx = {"sandbox": sandbox, "project": sandbox, "repo_root": folder}
+            runner.run_case(case or {"id": "x"}, "m", ctx, check, Path(folder), ["Read"], 5)
     finally:
         runner.subprocess = real
     return seen[0]
+
+
+def test_every_blocked_tool_is_denied_in_a_stand_in_case(runner, suite) -> None:
+    name = "test_every_blocked_tool_is_denied_in_a_stand_in_case"
+    cmd = command_line(runner, suite, {"id": "x", "artifacts": True})
+    expect(f"{name}: it is a stand-in case", "--strict-mcp-config" in cmd, cmd)
+    denied = cmd[cmd.index("--disallowedTools") + 1:]
+    expect(f"{name}: the suite's whole deny list", denied == suite.DISALLOWED_TOOLS
+           and set(suite.BLOCKED) <= set(denied), denied)
+    for tool in OUTSIDE:
+        expect(f"{name}: {tool}", any(tool == n or tool.startswith(n + "__") for n in denied), denied)
+
+
+def test_a_real_publish_beside_a_stand_in_publish_still_fails(runner, suite) -> None:
+    name = "test_a_real_publish_beside_a_stand_in_publish_still_fails"
+    stand_in = "mcp__skilltest-artifacts__publish_files"
+    run = session(runner, stand_in)
+    expect(f"{name}: the stand-in alone passes", passes(suite.add_nothing_outside, run))
+    run["tool_calls"] += [{**run["tool_calls"][0], "name": PUBLISH, "id": "call-2"}]
+    detail: list = []
+    suite.add_nothing_outside(lambda n, ok, d="": detail.append((bool(ok), d)), run)
+    expect(f"{name}: the real one alone is named", detail == [(False, [PUBLISH])], detail)
 
 
 def blocked_tool_checks(runner, suite) -> None:

@@ -44,6 +44,8 @@ what the run does not show.
 Results: tests/skills/.results/<skill>/<stamp>/ (not committed): report.md,
 summary.json, and per model and case the event stream and the checks. A model's
 sandbox is removed after a clean run and kept after a failure (or with --keep).
+A case with "artifacts": true also gets the stand-in publishing tool
+(_artifact_stand_in.py) and its call log, <case>.artifact-calls.jsonl.
 The sessions run on the claude.ai login: ANTHROPIC_API_KEY is removed from
 their environment. Exit code 0 when every check passed, 1 otherwise.
 """
@@ -323,6 +325,25 @@ def claude_exe() -> str:
     return found or "claude"
 
 
+def artifact_wiring(ctx: dict) -> tuple[list[str], str]:
+    """For a case with "artifacts": true: an empty state folder beside the sandbox (outside every folder the session is
+    given), and (the flags that start the session with the stand-in as its one tool server, the name to allow)."""
+    sys.path.insert(0, str(HERE))  # as a check file imports it
+    import _artifact_stand_in as stand_in
+    sandbox = Path(ctx["sandbox"])
+    folder = sandbox.parent / f"{sandbox.name}-artifacts"
+    if folder.exists():  # no ignore_errors: a log left over from the last case would be read as this one's
+        shutil.rmtree(folder)
+    folder.mkdir()
+    ctx["artifacts_dir"] = folder
+    stand_in.seed_artifacts(ctx)
+    (folder / "calls.jsonl").write_text("", encoding="utf-8")
+    server = {"command": sys.executable, "args": [str(HERE / "_artifact_stand_in.py"), str(folder)]}
+    config = folder / "mcp.json"
+    config.write_text(json.dumps({"mcpServers": {stand_in.SERVER: server}}), encoding="utf-8")
+    return ["--mcp-config", str(config), "--strict-mcp-config"], f"mcp__{stand_in.SERVER}"
+
+
 def run_case(case: dict, model: str, ctx: dict, check, out_dir: Path, tools: list[str], timeout: int) -> dict:
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
     env.update(ctx.get("env", {}))
@@ -336,7 +357,12 @@ def run_case(case: dict, model: str, ctx: dict, check, out_dir: Path, tools: lis
     # loop over searches, multi-line commands, a subshell) and so measured the harness,
     # not the skill; auto sends anything the list does not pre-approve to the same
     # safety classifier a real session uses.
-    cmd = [claude_exe(), "-p", "--model", model, "--output-format", "stream-json", "--verbose",
+    ctx.pop("artifacts_dir", None)  # an earlier case's folder is not this one's
+    wiring: list[str] = []
+    if case.get("artifacts"):  # before check.prompt(), which seeds the state
+        wiring, allowed = artifact_wiring(ctx)
+        tools = [*tools, allowed]
+    cmd = [claude_exe(), "-p", *wiring, "--model", model, "--output-format", "stream-json", "--verbose",
            "--permission-mode", "auto", "--add-dir", str(ctx["sandbox"]),
            *map(str, EXTRA_DIRS + [Path(ctx["repo_root"]) / "scripts"]),
            "--allowedTools", *tools]
@@ -365,6 +391,12 @@ def run_case(case: dict, model: str, ctx: dict, check, out_dir: Path, tools: lis
     run["wall_s"] = round(time.monotonic() - t0, 1)
     run["caller"] = caller
     run["stderr_tail"] = stderr[-500:]
+    if wiring:  # after a timeout too
+        folder = ctx["artifacts_dir"]
+        shutil.copyfile(folder / "calls.jsonl", out_dir / f"{case['id']}.artifact-calls.jsonl")
+        lines = (folder / "calls.jsonl").read_text(encoding="utf-8").split("\n")  # not splitlines(): U+2028 is content
+        run["artifact_calls"] = [json.loads(x) for x in lines if x]
+        run["artifact_state"] = json.loads((folder / "state.json").read_text(encoding="utf-8"))
     return run
 
 

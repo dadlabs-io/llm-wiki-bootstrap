@@ -265,6 +265,128 @@ def test_outputs_hold_only_successful_calls_text():
 
 test_outputs_hold_only_successful_calls_text()
 
+
+# ── a case that uses the stand-in publishing tool (#298) ─────────────────────
+def started(tmp: Path, case: dict, prompt=None, session=None) -> tuple:
+    """run_case with `claude` replaced, ``session(ctx)`` being what the session does: (argv, cwd, run, ctx)."""
+    sandbox = tmp / "sandbox-m"
+    (sandbox / "project").mkdir(parents=True, exist_ok=True)
+    ctx = {"sandbox": sandbox, "project": sandbox / "project", "repo_root": tmp / "repo"}
+    seen = {}
+
+    def fake_run(cmd, **kwargs):
+        seen.update(cmd=cmd, cwd=kwargs["cwd"])
+        if session:
+            session(ctx)
+        return types.SimpleNamespace(stderr="")
+
+    suite = types.SimpleNamespace(DISALLOWED_TOOLS=["Skill", "mcp__claude-artifacts"],
+                                  prompt=prompt or (lambda case, ctx: ""))
+    real = rst.subprocess, rst.claude_exe
+    rst.subprocess = types.SimpleNamespace(run=fake_run, PIPE=subprocess.PIPE, TimeoutExpired=subprocess.TimeoutExpired)
+    rst.claude_exe = lambda: "claude"
+    try:
+        run = rst.run_case(case, "m", ctx, suite, tmp, ["Read"], 5)
+    finally:
+        rst.subprocess, rst.claude_exe = real
+    return seen["cmd"], seen["cwd"], run, ctx
+
+
+def test_a_stand_in_case_is_started_with_the_stand_in():
+    import json
+    name = "test_a_stand_in_case_is_started_with_the_stand_in"
+    with tempfile.TemporaryDirectory() as td:
+        cmd = started(Path(td), {"id": "k", "artifacts": True})[0]
+        flags = cmd[1:5]
+        check(f"{name}: the flags, straight after -p",
+              flags[:2] == ["-p", "--mcp-config"] and flags[3:] == ["--strict-mcp-config"], cmd)
+        config = Path(flags[2])
+        servers = json.loads(config.read_text(encoding="utf-8"))["mcpServers"] if config.is_file() else {}
+        server = servers.get("skilltest-artifacts", {})
+        check(f"{name}: the config's one server, run by this Python",
+              list(servers) == ["skilltest-artifacts"] and server["command"] == sys.executable
+              and server["args"] == [str(ROOT / "tests" / "skills" / "_artifact_stand_in.py"),
+                                     str(Path(td) / "sandbox-m-artifacts")], servers)
+        allowed = cmd[cmd.index("--allowedTools") + 1:cmd.index("--disallowedTools")]
+        check(f"{name}: the server is allowed", allowed == ["Read", "mcp__skilltest-artifacts"], allowed)
+
+
+def test_the_state_folder_is_outside_the_folders_the_session_is_given():
+    name = "test_the_state_folder_is_outside_the_folders_the_session_is_given"
+    with tempfile.TemporaryDirectory() as td:
+        cmd, cwd, _run, ctx = started(Path(td), {"id": "k", "artifacts": True})
+        folder = ctx.get("artifacts_dir")
+        added = cmd[cmd.index("--add-dir") + 1:cmd.index("--allowedTools")]
+        given = [Path(folder) for folder in added if not folder.startswith("--")]
+        check(f"{name}: not in an added folder or the cwd", folder is not None and folder.is_dir()
+              and not any(folder.is_relative_to(g) for g in [*given, Path(cwd)]), (folder, given, cwd))
+
+
+def test_a_stand_in_case_empties_the_state_before_the_prompt_is_built():
+    import json
+    name = "test_a_stand_in_case_empties_the_state_before_the_prompt_is_built"
+    with tempfile.TemporaryDirectory() as td:
+        stale = Path(td) / "sandbox-m-artifacts"
+        stale.mkdir()
+        (stale / "state.json").write_text('{"pages": [{"slug": "old"}], "fail": {"guide": "old"}}', encoding="utf-8")
+        (stale / "calls.jsonl").write_text('{"tool": "old"}\n', encoding="utf-8")
+        (stale / "left-over.txt").write_text("old", encoding="utf-8")
+        found = {}
+
+        def prompt(case, ctx):
+            folder = ctx["artifacts_dir"]
+            found.update(state=json.loads((folder / "state.json").read_text(encoding="utf-8")),
+                         log=(folder / "calls.jsonl").read_text(encoding="utf-8"),
+                         names=sorted(p.name for p in folder.iterdir()))
+            return ""
+
+        started(Path(td), {"id": "k", "artifacts": True}, prompt=prompt)
+        empty = {"state": {"pages": [], "fail": {}}, "log": "", "names": ["calls.jsonl", "mcp.json", "state.json"]}
+        check(f"{name}: empty when the prompt is built", found == empty, found)
+
+
+def test_a_stand_in_cases_log_is_saved_for_the_checks():
+    import json
+    name = "test_a_stand_in_cases_log_is_saved_for_the_checks"
+    calls = [{"tool": "guide", "answer": "a\u2028b — c"}, {"tool": "get_artifact", "ok": False}]
+
+    def session(ctx):
+        lines = "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in calls)
+        (ctx["artifacts_dir"] / "calls.jsonl").write_bytes(lines.encode("utf-8"))
+
+    with tempfile.TemporaryDirectory() as td:
+        run = started(Path(td), {"id": "k", "artifacts": True}, session=session)[2]
+        saved = Path(td) / "k.artifact-calls.jsonl"
+        check(f"{name}: beside the event stream",
+              saved.is_file() and saved.read_bytes() == (Path(td) / "sandbox-m-artifacts" / "calls.jsonl").read_bytes()
+              and (Path(td) / "k.events.jsonl").is_file(), saved)
+        check(f"{name}: the calls", run.get("artifact_calls") == calls, run.get("artifact_calls"))
+        check(f"{name}: the state", run.get("artifact_state") == {"pages": [], "fail": {}}, run.get("artifact_state"))
+
+
+def test_a_case_without_the_artifacts_key_has_the_command_line_it_had():
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        cmd, _cwd, run, ctx = started(tmp, {"id": "k"})
+        want = ["claude", "-p", "--model", "m", "--output-format", "stream-json", "--verbose",
+                "--permission-mode", "auto", "--add-dir", str(tmp / "sandbox-m"), str(ROOT / "scripts"),
+                str(tmp / "repo" / "scripts"),
+                "--allowedTools", "Read", "--disallowedTools", "Skill", "mcp__claude-artifacts"]
+        untouched = ("artifacts_dir" not in ctx and "artifact_calls" not in run
+                     and not (tmp / "sandbox-m-artifacts").exists())
+        check("test_a_case_without_the_artifacts_key_has_the_command_line_it_had", cmd == want and untouched, cmd)
+
+
+if sys.argv[1:]:
+    results.clear()  # a named test is scored alone, so it can be frozen
+for test in (test_a_stand_in_case_is_started_with_the_stand_in,
+             test_the_state_folder_is_outside_the_folders_the_session_is_given,
+             test_a_stand_in_case_empties_the_state_before_the_prompt_is_built,
+             test_a_stand_in_cases_log_is_saved_for_the_checks,
+             test_a_case_without_the_artifacts_key_has_the_command_line_it_had):
+    if not sys.argv[1:] or test.__name__ in sys.argv[1:]:
+        test()
+
 failed = [n for ok, n in results if not ok]
 for ok, n in results:
     print(("PASS " if ok else "FAIL ") + n)

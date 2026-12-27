@@ -52,3 +52,25 @@ One `doubt-reviewer`, briefed with `check-freeze.py names` output for the four t
   - Answer: assertion added, name kept, re-frozen with `--unfrozen-reason`.
 - Its "could not settle" notes: the check names behind the constants are in the test file's head, which `names` does not print; `expect` also fails on any check that fails unasked, so a loose match cannot hide one.
 - Not sent to a second reviewer (once per step). The three tests that were already green before the fix are not frozen.
+
+## Step 13
+
+One `doubt-reviewer`, briefed with `check-freeze.py names` output and the contract.
+
+- `test_the_nine_tools_are_listed`, `test_a_published_page_is_found_by_part_of_its_title`,
+  `test_a_new_version_keeps_the_declared_capabilities`, `test_seeded_documents_come_back_from_db_list`: OK.
+- `test_a_page_is_reached_by_every_form_of_its_slug`: **over-claims** (three forms only). Renamed
+  `test_a_page_is_reached_by_its_id_its_link_or_its_link_ending`; the old name retired.
+- `test_each_call_is_one_log_line`: **over-claims** (the fourth call's line was not counted). Assertion added, re-frozen.
+- `test_a_refused_call_says_why_leaving_the_state_unchanged`: **over-claims** (most are checked for naming the input,
+  not a reason). Renamed `test_a_refused_call_names_what_was_wrong_leaving_the_state_unchanged`; the old name retired.
+- `test_the_stand_in_imports_no_network_module`: **over-claims** for dynamic imports. Not taken:
+  `importlib.import_module` needs `import importlib`, which is not on the allowed list, so the test fails on it.
+
+## Step 14
+
+One `doubt-reviewer`, briefed with `check-freeze.py names` output and the contract.
+
+- `test_every_blocked_tool_is_denied_in_a_stand_in_case`: **over-claims** (a hand-picked list only). Assertion on the
+  suite's whole deny list added, name kept, re-frozen.
+- The other six: OK. Its note that nothing consumes `check`/`expect` in the printed sources: each file's own end does.
