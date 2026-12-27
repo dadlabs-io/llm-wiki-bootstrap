@@ -35,3 +35,7 @@ CLAIM: "After a failed declare, the published page shows the failure too, at the
 Cycle 1: the paragraph does not say that the Fallbacks line replaces `none`, or that it takes the section's own form — actionable (both added); its Needs you line can stand beside the plain link line — actionable (it now takes its place); a failed second send is not recorded — noise (never seen; the sentence written for it was removed); a rebuild whose declare later works leaves "will not save" — noise (never seen, older than this change; parked); the paragraph is reached from more places than the contract said — contract misread (contract corrected).
 Cycle 2: an earlier "not published" or "could not check" line can stay beside the new one — noise (never seen; one word changed anyway, "any other line about the page"); the rebuild's pointer names only "the lines" — actionable (now "follow"); which `base_version` the second send uses is not spelled out — noise (a stale one is refused loudly; the paid case shows what a session does).
 STOP: trivial findings
+
+## Slice F, steps 19 to 21
+
+no non-trivial decision

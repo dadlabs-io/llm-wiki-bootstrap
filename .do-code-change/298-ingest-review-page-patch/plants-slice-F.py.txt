@@ -15,9 +15,9 @@ import _cycle_case_box as box
 import test_wiki_cycle_talk_cases as t
 
 FIXTURE_ONLY = ("test_the_tie_has_two_runs_of_one_time_outside_the_own_notebook",
-                "test_the_own_notebooks_page_is_newer_than_the_interrupted_run",
-                "test_the_checker_hold_is_the_one_the_script_records",
-                "test_registered_notebooks_are_gone_before_the_next_case")
+                "test_the_own_page_runs_folder_is_newer_than_the_interrupted_run",
+                "test_the_held_entry_has_an_open_fix_verdict",
+                "test_a_reset_removes_the_registered_notebooks")
 real, forced = t.suite.check, sys.argv[1] == "pass"
 t.suite.check = lambda *a: [{**c, "ok": forced} for c in real(*a)]
 missed = []

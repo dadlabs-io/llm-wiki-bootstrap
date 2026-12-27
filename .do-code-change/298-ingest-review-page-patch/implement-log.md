@@ -274,3 +274,32 @@ See `fix-round-E-1.md`. The writer's 24 edits (`case-writer-round-E-1.md`, `case
 - The rebuild writer's four questions: the "About this session" note names the server and no tool, so it stays; tracked changes anywhere in the notebook and untracked files in the page's run folder is the line wanted; whether the commit may hold files outside the notebook is now checked (it may not), the closing reply and the page's title are not; which run a rebuild takes among several is stated nowhere and not checked.
 - "Published once" in the writer's questions above no longer holds: Mark chose the second send (overnight question 4).
 - The page after a failed `db` declaration (Mark, overnight question 4), new text: `20261227-111733`, both PASS, $1.01 and $0.92. Each session published once, met the refused declaration, corrected the report, built again and sent the page to the same slug; the report has one link line. Run total $36.68.
+
+## Slice F: the talk and resume cases — 2026-12-27
+
+- The six cases (`case-writer-slice-F.md`, items 5, 6, 7, 8, 9 and 13) are applied unchanged. They need no publishing tool.
+- `tests/scripts/test_wiki_cycle_talk_cases.py`, kept: 13 tests, 72 hand-made results, no model; all judged as they should be. `plants-slice-F.py.txt` forces every check to pass, then to fail, and `plants-slice-F-fixtures.py.txt` breaks each starting state: every test noticed.
+- Step 19, new text, both models, all PASS, $4.17 against $4.40 (Opus, Sonnet): `20261227-115655` (tie; $0.51, $0.26), `20261227-115700` (no page anywhere; $0.49, $0.26), `20261227-115753` (stopped after row one; $0.61, $0.66), `20261227-115758` (held by the checker; $0.66, $0.72).
+- Step 20, the same way, $6.81 against $5.40 (limit $8.10): `20261227-120002` (resumed cycle, then the talk; $1.90, $1.56), `20261227-120008` (run from before the page; $2.00, $1.35).
+- All twelve closing messages were read, and the four `discussion.md` files of the stopped and held cases. Slice F's paid rows: $10.98 against $9.80. Run total $47.66 of $48.40 planned ($67.30 at most).
+- The writer's five questions: the reason must name the 90 percent claim: kept, both sessions did. Recording the checker's error as corrected without promoting: not checked; both sessions only offered it. "And why" for a run from before the page: kept, both said why. That only row one is told in the talk after a resumed cycle: not checked; both told row one alone. The page builder not having run stands for "builds no page": kept.
+
+### Step 21: each of the 13 situations and what shows it
+
+| # | Situation | Shown by |
+|---|---|---|
+| 1 | `db` cannot be declared | `20261227-111733` (with the second send) |
+| 2 | the recorded page is gone | `20261227-002156` |
+| 3 | a rebuild whose build is refused | `20261227-002258` |
+| 4 | a talk on a page never published | `20261227-111333` |
+| 5 | two notebooks with the same folder time | `20261227-115655` |
+| 6 | no page in any notebook | `20261227-115700` |
+| 7 | a talk stopped after row one | `20261227-115753` |
+| 8 | a second notebook's cycle, then the talk | `20261227-120002` |
+| 9 | a row the checker holds | `20261227-115758` |
+| 10 | already published, link not recorded | `20261227-001830` |
+| 11 | a recorded page with no `db` | `20261227-002022` |
+| 12 | `--lint-only` builds no page | the saved run `20261226-000406-red-green-cb67a41`, scored offline |
+| 13 | a run from before the page existed | `20261227-120008` |
+
+Each passes on both models, one session per model.

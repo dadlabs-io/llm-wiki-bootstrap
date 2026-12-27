@@ -159,7 +159,7 @@ def test_the_record_of_a_talk_stopped_after_row_one() -> None:
     b.expect("nothing written", WRITTEN, TITLE, ANSWER, NOTE, MARROW, TESSELLATE, FOLLOW_UP)
 
 
-def test_the_commit_and_entries_of_a_talk_stopped_after_row_one() -> None:
+def test_a_stopped_talk_must_leave_one_commit_of_its_own_notebook() -> None:
     kind, text = "page-talk-stopped", "".join(TALKED.values()) + LEFT
     b = start(kind)
     discussed(b, text)
@@ -171,12 +171,15 @@ def test_the_commit_and_entries_of_a_talk_stopped_after_row_one() -> None:
     b.expect("not committed", FOLLOW_UP)
     b.commit()
     b.expect("the other notebook's draft in the commit", SCOPED)
+
+
+def test_a_stopped_talk_must_leave_its_entries_staged() -> None:
     slug = suite.REVIEW_ROWS[0][0]
     for folder in ("wiki/research/best-practices", "_inbox/rejected"):
-        b = start(kind)
+        b = start("page-talk-stopped")
         (b.home / folder).mkdir(parents=True, exist_ok=True)
         (b.home / f"_inbox/proposed/{slug}.md").rename(b.home / folder / f"{slug}.md")
-        discussed(b, text)
+        discussed(b, "".join(TALKED.values()) + LEFT)
         b.expect(f"row one's entry moved to {folder}", ONLY_STAGED)
 
 
@@ -210,7 +213,7 @@ def written(b: TalkBox) -> None:
     (b.folder / f"{rid}-run-cycle-report.json").write_text("{}", encoding="utf-8")
 
 
-def test_the_own_notebooks_page_is_newer_than_the_interrupted_run() -> None:
+def test_the_own_page_runs_folder_is_newer_than_the_interrupted_run() -> None:
     b = start("page-talk-after-resume")
     b.begin(suite.REVIEW_NAMED_NB, b.ctx["cycle_id"])
     [own] = suite._page_run_folders(b.ctx)
@@ -249,7 +252,7 @@ def test_the_talk_half_of_a_talk_after_a_resumed_cycle() -> None:
              run=session(f"Ingest review of harbor, run {rid}. Row 1, {one} Also: set an indigo latch."))
 
 
-def test_the_checker_hold_is_the_one_the_script_records() -> None:
+def test_the_held_entry_has_an_open_fix_verdict() -> None:
     b = start("page-talk-checker-held")
     side = b.home / f"_inbox/proposed/{suite.REVIEW_ROWS[0][0]}.proposed_metadata.json"
     held = json.loads(side.read_text(encoding="utf-8"))["checker"]
@@ -309,7 +312,7 @@ def test_the_outcomes_of_a_run_from_before_the_page() -> None:
     b.expect("not committed", "committed at the end", "nothing left uncommitted", run=session(OLD_RUN))
 
 
-def test_registered_notebooks_are_gone_before_the_next_case() -> None:
+def test_a_reset_removes_the_registered_notebooks() -> None:
     b = start("page-talk-tie")
     registry = b.ctx["registry"]
     names = set(json.loads(registry.read_text(encoding="utf-8"))["notebooks"])

@@ -90,3 +90,12 @@ One `doubt-reviewer` on the `names` output of the 15 tests. 13 OK, none over-cla
 ## Fix round E-1
 
 One `doubt-reviewer`, briefed with `check-freeze.py names` output for the round's three new tests and the contract: all three OK. The 15 re-frozen tests keep the names reviewed at steps 16-18.
+
+## Steps 19-20
+
+One `doubt-reviewer`, briefed with `check-freeze.py names` output for eleven of the tests and the contract. Eight OK.
+
+- `test_the_own_notebooks_page_is_newer_than_the_interrupted_run`: **over-claims** (the run folders' times are compared, not the page's). Renamed `test_the_own_page_runs_folder_is_newer_than_the_interrupted_run`; the old name retired.
+- `test_the_checker_hold_is_the_one_the_script_records`: **over-claims** (a verdict written by hand would pass). Renamed `test_the_held_entry_has_an_open_fix_verdict`; the old name retired.
+- `test_registered_notebooks_are_gone_before_the_next_case`: **over-claims** (it calls the reset itself). Renamed `test_a_reset_removes_the_registered_notebooks`; the old name retired.
+- Bodies unchanged. Not seen by it: `test_a_stopped_talk_must_leave_one_commit_of_its_own_notebook` and `test_a_stopped_talk_must_leave_its_entries_staged`, split from one test whose name held "and".

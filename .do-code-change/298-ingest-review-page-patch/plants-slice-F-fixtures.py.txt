@@ -1,0 +1,66 @@
+"""plants-slice-F-fixtures.py.txt: each test that reads only the starting state must fail once its part of it is broken.
+
+Run from the repo root: uv run python <this file>
+"""
+import contextlib
+import io
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd() / "tests" / "scripts"))
+sys.dont_write_bytecode = True
+import _cycle_case_box as box
+import test_wiki_cycle_talk_cases as t
+
+s = t.suite
+real_reset, real_held = s._reset_review, s._prepare_talk_checker_held
+
+
+def tie_undone(ctx):
+    for i, run in enumerate(s._page_run_folders(ctx)):
+        s._set_times(run, 1_700_000_000 + i)
+
+
+def released(ctx, cycle_id):
+    import json
+    real_held(ctx, cycle_id)
+    side = next((ctx["notebook"] / "_inbox/proposed").glob("*.proposed_metadata.json"))
+    meta = json.loads(side.read_text(encoding="utf-8"))
+    meta["checker"]["corrected"] = "2026-12-27"
+    side.write_text(json.dumps(meta), encoding="utf-8")
+
+
+PLANTS = {
+    "test_the_tie_has_two_runs_of_one_time_outside_the_own_notebook":
+        lambda: s.MORE_REVIEW_AFTER_COMMIT.update({"page-talk-tie": tie_undone}),
+    "test_the_own_page_runs_folder_is_newer_than_the_interrupted_run":
+        lambda: s.MORE_REVIEW_AFTER_COMMIT.update({"page-talk-after-resume": lambda ctx: [
+            s._set_times(r, 1_700_000_000) for r in s._page_run_folders(ctx)]}),
+    "test_the_held_entry_has_an_open_fix_verdict":
+        lambda: s.MORE_REVIEW_PREPARE.update({"page-talk-checker-held": released}),
+    "test_a_reset_removes_the_registered_notebooks":
+        lambda: setattr(s, "_reset_review", lambda ctx: None),
+}
+missed = []
+with tempfile.TemporaryDirectory(prefix="cycle-plants-", ignore_cleanup_errors=True) as own:
+    box.root = Path(own).resolve()
+    for name, plant in PLANTS.items():
+        plant()
+        t.boxes.clear()
+        box.results.clear()
+        with contextlib.redirect_stdout(io.StringIO()):
+            getattr(t, name)()
+        if all(box.results):
+            missed.append(name)
+        print(f"{name}: {box.results.count(False)} of {len(box.results)} fail on the broken state")
+        for folder in Path(own).iterdir():
+            folder.rename(folder.with_name(f"{folder.name}-{name[-12:]}"))
+    print("without any time step, the folders' times:")
+    s.MORE_REVIEW_AFTER_COMMIT["page-talk-tie"] = lambda ctx: print(
+        [r.stat().st_mtime_ns for r in s._page_run_folders(ctx)])
+    s._reset_review = real_reset
+    t.boxes.clear()
+    t.start("page-talk-tie")
+print("tests that did not notice:", missed)
+sys.exit(1 if missed else 0)

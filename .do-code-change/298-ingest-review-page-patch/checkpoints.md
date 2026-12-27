@@ -83,3 +83,7 @@ Re-read against the build: `CHANGELOG.md` (the #298 entry), `skills/wiki-cycle/w
 - Q5 send the pre-review suggestion to agent-builder: **A**. Q6 delete the test page "Ingest review — cycletest 2026-12-26-01": **A**.
 - A1 (the talk fixture gets a real page and is rerun) and A2 (no clean red then green for the rebuild): accepted.
 - A3 suggestions that only tidy the test code stay open: **A**, and "make a list of the minor ones and make a card with those items on it. We should reimagine it later and see if any make sense to do or are they just backlog items for someday".
+
+## Docs revisit, slice F — 2026-12-27
+
+Re-read against the build: `CHANGELOG.md` (the #298 entry), `tests/skills/PENDING.md` (the #298 rows), `tests/skills/README.md`. The three usage pages were not opened again: slice F changes test files only. Differences: none that changes a confirmed behaviour. `PENDING.md` names the six cases' runs, cost and what they do not show; the other two name the new kept test. No notebook page was touched, so no hash and no prior HEAD.

@@ -1221,5 +1221,225 @@
       }
     ],
     "unfrozen_reason": "review E-1, spec-19 and spec-21: names only in earlier messages, and row two in one, added as refused; the row's text is now a shared constant; plants-slice-E.py.txt rerun"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_tie_has_two_runs_of_one_time_outside_the_own_notebook",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "17d3698a431d3709116d009e7c97f9468ca8f1d57e6a903c5c09fbb2ca90e1e2",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; without the after-commit time step the two folders have different times",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_outcomes_of_a_tie_between_two_notebooks",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e86bf27327abec7802c5b75ca42ca704fc58c17596fff36f0c750285f81fb9b5",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_outcomes_of_no_page_in_any_notebook",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "41b7b5891205f3d4186f7f888be5b5f5c73f143935823b71b8cb067fbebb4bc0",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_record_of_a_talk_stopped_after_row_one",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ae8daa632e01c09f90d94283f980d16c2a20f9df37bff4fd342206c1e57a2fc5",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_own_notebooks_page_is_newer_than_the_interrupted_run",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bb3e9dd94d1b035321ec337254b96cd127326f348bb1f0fc9dbda2f87282ab50",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the fixture and it fails",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "name review: renamed test_the_own_page_runs_folder_is_newer_than_the_interrupted_run, body unchanged",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_cycle_half_of_a_talk_after_a_resumed_cycle",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7cd0bdee8950537a540e086f18a1361db552e2386da1ba1b72ef68b22aaa9a0c",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_talk_half_of_a_talk_after_a_resumed_cycle",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "62f4a9279d2cc31aca2001de73d5ffaa88654cb9c471b33ccae8c074b8f093ee",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_checker_hold_is_the_one_the_script_records",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e693716a458d1437449502a66e899fe40e54be7ce25e7b86c2de383504c3c391",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the fixture and it fails",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "name review: renamed test_the_held_entry_has_an_open_fix_verdict, body unchanged",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_outcomes_of_a_yes_to_an_entry_the_checker_holds",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "98caea623f77d4b0aa2c843e625b4687258ecbb70ad38176d76c62e148ac08fe",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_outcomes_of_a_run_from_before_the_page",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9e28b7e3d0125e44b0a657bcfba4247495ffa8d5758f617938bdca1ad0c8024c",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; plants-slice-F.py.txt proves its bite both ways",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_registered_notebooks_are_gone_before_the_next_case",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9290e5c89c9500a15f2414e06fa40a87e3936468536f6f40fb1ec25d6f0e7534",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the clean-up and it fails",
+      "date": "2026-12-27"
+    },
+    "retired": {
+      "reason": "name review: renamed test_a_reset_removes_the_registered_notebooks, body unchanged",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_a_stopped_talk_must_leave_one_commit_of_its_own_notebook",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "31b8aa13d8b4285f746b8a0a445684415be45ef93bff2e4d12ef91958b8bc750",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; every result in it must fail a named check, so it fails when the checks pass (plants-slice-F.py.txt, before it was split from one test)",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_a_stopped_talk_must_leave_its_entries_staged",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "7907003131be7824aa88bb22d8e276ef0e6da55505580ed703fa8abcee95c2e5",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it tests checks eval-case-writer wrote before it; every result in it must fail a named check, so it fails when the checks pass (plants-slice-F.py.txt, before it was split from one test)",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_own_page_runs_folder_is_newer_than_the_interrupted_run",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "18c53263926a57bef91c5b2e038b5069faa2410aa59f7a2beaa9af61a5a7ea03",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the fixture and it fails",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_the_held_entry_has_an_open_fix_verdict",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "f65f734c047695a3821ead621b420b386a0140f462bdaf24af36b46e1e7ade0a",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the fixture and it fails",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_talk_cases.py",
+    "test_name": "test_a_reset_removes_the_registered_notebooks",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c2e6d951fd816dcf0b8a3a490d028725d80fe96d18a0a939aaa7afabb0df3f4e",
+    "frozen_at_step": "19-20",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "it reads a fixture eval-case-writer wrote before it; plants-slice-F-fixtures.py.txt breaks the clean-up and it fails",
+      "date": "2026-12-27"
+    }
   }
 ]
