@@ -20,7 +20,7 @@ This reader's first answer had one `no`: wiki:project/architecture/95-testing-th
 | skills/wiki-update/wiki-seed/wiki-update.md | yes | no changed subject |
 | skills/wrap-up/wiki-seed/wrap-up.md | yes | no changed subject |
 | skills/writing-skill-suggestions/wiki-seed/writing-skill-suggestions.md | yes | no changed subject |
-| tests/skills/PENDING.md | yes | rows describe runs that match the diff's cases; run figures not checkable (see doubts) |
+| tests/skills/PENDING.md | yes | rows describe runs that match the diff's cases; the reworded sentence on the four modes' checks matches the test file (a fresh reader, after the added test) |
 | tests/skills/README.md | yes | stand-in section matches the stand-in code and runner |
 | tests/skills/wiki-update/fixtures/repos/.../README.md | yes | fixture text, no changed subject |
 | tests/skills/wrap-up/fixtures/seed-notebook/wiki/README.md | yes | fixture text, no changed subject |
@@ -69,4 +69,6 @@ This reader's first answer had one `no`: wiki:project/architecture/95-testing-th
 | wiki:project/components/wiki-qmd-query-full-search-helper-2026-09-13.md | yes | dated, superseded; the helper change is only a report-html matter |
 | skills/wiki-promote/wiki-seed/wiki-promote.md | yes | reject line now says sidecar moves with the entry, matching the diff |
 
-Content sha: 8f8cb226d19f8c3d2bdc908e1fc6b2dd8cdb6ae4
+After verify's first round, one test was added to `test_wiki_cycle_narrow_modes.py` (`8f8cb22`..`a61fa97`; nothing else outside the run's notes but one phrase of `PENDING.md`). Only `PENDING.md` and `CHANGELOG.md` name that file. The reader above called `PENDING.md` a `no`, reading "The four checks" as a count of the file's tests; the phrase was reworded. It had no tool calls left to read the new wording, so a fresh `doubt-reviewer` judged both pages: `PENDING.md` yes, `CHANGELOG.md` yes. The other 60 rows stand on the reader's word: none of those pages names the file.
+
+Content sha: a61fa97631e18a543678fa9933e5e62807d3c078
