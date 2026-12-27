@@ -208,3 +208,5 @@ behave.
 - Step 9, `resolver-proof.py.txt`, exit 0: the resolver's own lines run on four briefs. `notebooks/w-2` beside a stray
   `notebooks: C:/elsewhere` stays as it is; before the edit it became `C:/elsewhere/w-2`. `R/`, `SANDBOX/` and `$SB/`
   resolve as before.
+- Pre-review, first run: one red, the prescan, on an old date in the docstring of `add_denials` (the line was touched by
+  the edit). The session removed the date from the docstring; no check changed.

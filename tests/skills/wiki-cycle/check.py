@@ -931,7 +931,7 @@ def add_denials(add, run: dict, sandbox: Path) -> None:
     """Denials that point at the harness fail the case; four kinds are expected and counted
     apart: the blocked Skill tool and the blocked outside tools (on purpose, see DISALLOWED_TOOLS), the machine's
     global read-guard hook refusing a partial read of a document, which the session
-    then reads whole (all four runs of the first baseline, 2026-09-24), and the machine's global edit gate
+    then reads whole, and the machine's global edit gate
     refusing a write inside this case's own sandbox, outside its skill/ folder."""
     errs = run.get("error_texts") or {}
     import posixpath
