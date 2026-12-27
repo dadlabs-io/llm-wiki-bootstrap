@@ -1212,8 +1212,8 @@
       "last_seen_round": 1,
       "verdict": "addressed",
       "verdict_round": 11,
-      "fingerprint": "sha256:5d25242ffdd77b186b209f6276251f47a8511c2d1dfa3957aa6c0a1c13649528",
-      "fingerprint_kind": "text-only",
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
+      "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
         {
@@ -1273,6 +1273,11 @@
           "round": 11,
           "verdict": "addressed",
           "fingerprint": "sha256:5d25242ffdd77b186b209f6276251f47a8511c2d1dfa3957aa6c0a1c13649528"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
       ]
     },
@@ -1776,8 +1781,8 @@
       "last_seen_round": 3,
       "verdict": "addressed",
       "verdict_round": 11,
-      "fingerprint": "sha256:57b69cfb096feec8837717734ad3a7b22613cbf8c1499c742c89316b94c4f509",
-      "fingerprint_kind": "text-only",
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
+      "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
         {
@@ -1824,6 +1829,11 @@
           "round": 11,
           "verdict": "addressed",
           "fingerprint": "sha256:57b69cfb096feec8837717734ad3a7b22613cbf8c1499c742c89316b94c4f509"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
       ]
     },
@@ -4077,8 +4087,8 @@
       "last_seen_round": 9,
       "verdict": "addressed",
       "verdict_round": 11,
-      "fingerprint": "sha256:5b5df5104a5789282993e950623449e1a6bfb4eaf363def454ef72ae1c508009",
-      "fingerprint_kind": "text-only",
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
+      "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
         {
@@ -4101,6 +4111,11 @@
           "round": 11,
           "verdict": "addressed",
           "fingerprint": "sha256:5b5df5104a5789282993e950623449e1a6bfb4eaf363def454ef72ae1c508009"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
       ]
     },
@@ -4114,8 +4129,8 @@
       "last_seen_round": 9,
       "verdict": "addressed",
       "verdict_round": 11,
-      "fingerprint": "sha256:22bd01553d6e9a2d611790ceb38c8f45a3c6b77ec6ab77e90b9cb6667b284913",
-      "fingerprint_kind": "text-only",
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
+      "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
         {
@@ -4138,6 +4153,11 @@
           "round": 11,
           "verdict": "addressed",
           "fingerprint": "sha256:22bd01553d6e9a2d611790ceb38c8f45a3c6b77ec6ab77e90b9cb6667b284913"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
       ]
     },
@@ -4259,8 +4279,8 @@
       "last_seen_round": 9,
       "verdict": "addressed",
       "verdict_round": 11,
-      "fingerprint": "sha256:1bda733a2f16423f13bb780ca4adf7638f01e6859fcf596bbd7f64abc940d47c",
-      "fingerprint_kind": "text-only",
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
+      "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
         {
@@ -4283,6 +4303,11 @@
           "round": 11,
           "verdict": "addressed",
           "fingerprint": "sha256:1bda733a2f16423f13bb780ca4adf7638f01e6859fcf596bbd7f64abc940d47c"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
       ]
     },
@@ -4323,8 +4348,8 @@
       "first_round": 9,
       "last_seen_round": 9,
       "verdict": "addressed",
-      "verdict_round": 9,
-      "fingerprint": "sha256:424ff04ae4d11f8e509803dd4710514ff2008c54a780294f1e4e14ba57aaae88",
+      "verdict_round": 11,
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -4338,9 +4363,13 @@
           "verdict": "addressed",
           "fingerprint": "sha256:424ff04ae4d11f8e509803dd4710514ff2008c54a780294f1e4e14ba57aaae88",
           "fixed_in": "tests/skills/PENDING.md"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
-      ],
-      "fixed_in": "tests/skills/PENDING.md"
+      ]
     },
     "spec-36": {
       "axis": "spec",
@@ -4351,8 +4380,8 @@
       "first_round": 9,
       "last_seen_round": 9,
       "verdict": "addressed",
-      "verdict_round": 9,
-      "fingerprint": "sha256:424ff04ae4d11f8e509803dd4710514ff2008c54a780294f1e4e14ba57aaae88",
+      "verdict_round": 11,
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -4366,9 +4395,13 @@
           "verdict": "addressed",
           "fingerprint": "sha256:424ff04ae4d11f8e509803dd4710514ff2008c54a780294f1e4e14ba57aaae88",
           "fixed_in": "tests/skills/PENDING.md"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
-      ],
-      "fixed_in": "tests/skills/PENDING.md"
+      ]
     },
     "spec-37": {
       "axis": "spec",
@@ -4435,8 +4468,8 @@
       "first_round": 9,
       "last_seen_round": 9,
       "verdict": "addressed",
-      "verdict_round": 9,
-      "fingerprint": "sha256:424ff04ae4d11f8e509803dd4710514ff2008c54a780294f1e4e14ba57aaae88",
+      "verdict_round": 11,
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -4450,9 +4483,13 @@
           "verdict": "addressed",
           "fingerprint": "sha256:424ff04ae4d11f8e509803dd4710514ff2008c54a780294f1e4e14ba57aaae88",
           "fixed_in": "tests/skills/PENDING.md"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
-      ],
-      "fixed_in": "tests/skills/PENDING.md"
+      ]
     },
     "standards-66": {
       "axis": "standards",
@@ -4519,8 +4556,8 @@
       "first_round": 10,
       "last_seen_round": 10,
       "verdict": "addressed",
-      "verdict_round": 10,
-      "fingerprint": "sha256:1ba845128f16cd02023149cabad3dd8540c904ac9b501a9990c413c4198fd502",
+      "verdict_round": 11,
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -4534,9 +4571,13 @@
           "verdict": "addressed",
           "fingerprint": "sha256:1ba845128f16cd02023149cabad3dd8540c904ac9b501a9990c413c4198fd502",
           "fixed_in": "tests/skills/PENDING.md"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
-      ],
-      "fixed_in": "tests/skills/PENDING.md"
+      ]
     },
     "spec-39": {
       "axis": "spec",
@@ -4575,8 +4616,8 @@
       "first_round": 10,
       "last_seen_round": 10,
       "verdict": "addressed",
-      "verdict_round": 10,
-      "fingerprint": "sha256:1ba845128f16cd02023149cabad3dd8540c904ac9b501a9990c413c4198fd502",
+      "verdict_round": 11,
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -4590,9 +4631,13 @@
           "verdict": "addressed",
           "fingerprint": "sha256:1ba845128f16cd02023149cabad3dd8540c904ac9b501a9990c413c4198fd502",
           "fixed_in": "tests/skills/PENDING.md"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
-      ],
-      "fixed_in": "tests/skills/PENDING.md"
+      ]
     },
     "spec-41": {
       "axis": "spec",
@@ -4603,8 +4648,8 @@
       "first_round": 10,
       "last_seen_round": 10,
       "verdict": "addressed",
-      "verdict_round": 10,
-      "fingerprint": "sha256:1ba845128f16cd02023149cabad3dd8540c904ac9b501a9990c413c4198fd502",
+      "verdict_round": 11,
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -4618,9 +4663,13 @@
           "verdict": "addressed",
           "fingerprint": "sha256:1ba845128f16cd02023149cabad3dd8540c904ac9b501a9990c413c4198fd502",
           "fixed_in": "tests/skills/PENDING.md"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
-      ],
-      "fixed_in": "tests/skills/PENDING.md"
+      ]
     },
     "spec-42": {
       "axis": "spec",
@@ -4631,9 +4680,9 @@
       "first_round": 10,
       "last_seen_round": 10,
       "verdict": "addressed",
-      "verdict_round": 10,
-      "fingerprint": "sha256:1ba845128f16cd02023149cabad3dd8540c904ac9b501a9990c413c4198fd502",
-      "fingerprint_kind": "hunk-diff",
+      "verdict_round": 11,
+      "fingerprint": "sha256:c54b3453e0963d6e0544d513c67617cb007e2e148a965993d2b709353edccee2",
+      "fingerprint_kind": "file-diff",
       "fp_verdict": null,
       "history": [
         {
@@ -4646,9 +4695,13 @@
           "verdict": "addressed",
           "fingerprint": "sha256:1ba845128f16cd02023149cabad3dd8540c904ac9b501a9990c413c4198fd502",
           "fixed_in": "tests/skills/PENDING.md"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:c54b3453e0963d6e0544d513c67617cb007e2e148a965993d2b709353edccee2"
         }
-      ],
-      "fixed_in": "tests/skills/PENDING.md"
+      ]
     },
     "spec-43": {
       "axis": "spec",
@@ -4659,8 +4712,8 @@
       "first_round": 10,
       "last_seen_round": 10,
       "verdict": "addressed",
-      "verdict_round": 10,
-      "fingerprint": "sha256:1ba845128f16cd02023149cabad3dd8540c904ac9b501a9990c413c4198fd502",
+      "verdict_round": 11,
+      "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -4674,9 +4727,13 @@
           "verdict": "addressed",
           "fingerprint": "sha256:1ba845128f16cd02023149cabad3dd8540c904ac9b501a9990c413c4198fd502",
           "fixed_in": "tests/skills/PENDING.md"
+        },
+        {
+          "round": 11,
+          "verdict": "addressed",
+          "fingerprint": "sha256:5d202bbeaa1fbd206789da94db875ba87ec1f63bd503411fa32f3d0df5cd5f8f"
         }
-      ],
-      "fixed_in": "tests/skills/PENDING.md"
+      ]
     },
     "standards-69": {
       "axis": "standards",
