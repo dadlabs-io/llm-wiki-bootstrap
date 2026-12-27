@@ -125,3 +125,11 @@ Asked on Discord whether the failed "removed names" check on the word "hits" is 
 ## Docs reader after the added test — 2026-12-27
 
 The reader took "The four checks" in `PENDING.md`'s wiki-cycle row for a count of the file's tests; it means the checks of the four narrow modes, and now says so. Wording only.
+
+## Step 26, the install — 2026-12-27
+
+`finish:` step 26, done line met. `new-wiki.py --mode tooling` ran from `e65cea7`; `--mode status` then printed "Global tooling: installed - 20/20 skills, 52/52 scripts, 2/2 agents", toolset `current`, nothing stale. The toolset's three changed pages are committed in the notebooks repository by path: aa3eec35. There is no step 28; the plan ends at 27.
+
+## Finishing decision — 2026-12-27
+
+Merge into main and push, after the install (Mark's page answers Q1 A and Q2 A, above). Verify: `VERDICT: FAIL — docs`, the one named FAIL Mark accepted ("Docs check on the word "hits""), every other layer PASS or off by project setting. Tags, picked by the session as Mark asked (2026-12-20): code-change, skills, wiki-cycle, wiki-promote (new). Revises 2026-12-26-290-ingest-review-page.

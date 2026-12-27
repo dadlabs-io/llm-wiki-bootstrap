@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "slug": "298-ingest-review-page-patch",
+  "branch": "features/298-ingest-review-page-patch",
+  "fixed_point": "df35476",
+  "head_at_finish": "e65cea7",
+  "outcome": "success",
+  "outcome_note": "success with one named exception: docs-check.py counts six ordinary uses of the word \"hits\" as a removed name; Mark accepted it for this change (checkpoints.md, 'Docs check on the word \"hits\": accepted by Mark - 2026-12-27').",
+  "size": "full",
+  "size_moved_to_full": "see checkpoints.md, 'Requirements confirmation'",
+  "finishing_decision": {
+    "option": "install, then merge to main and push",
+    "recorded_in": "checkpoints.md, 'Finishing decision - 2026-12-27'",
+    "tags": [
+      "code-change",
+      "skills",
+      "wiki-cycle",
+      "wiki-promote"
+    ],
+    "revises": "2026-12-26-290-ingest-review-page"
+  },
+  "stages": [
+    {
+      "step": "draft requirements",
+      "end": "2026-12-26T13:41:50-05:00",
+      "commit": "c7c0862"
+    },
+    {
+      "step": "requirements confirmed",
+      "end": "2026-12-26T17:34:04-05:00",
+      "commit": "47f037a"
+    },
+    {
+      "step": "plan",
+      "end": "2026-12-26T17:51:00-05:00",
+      "commit": "c0467e0"
+    },
+    {
+      "step": "red-team, plan errors fixed",
+      "end": "2026-12-26T18:04:17-05:00",
+      "commit": "4e6344c"
+    },
+    {
+      "step": "plan review, plan errors fixed",
+      "end": "2026-12-26T18:25:28-05:00",
+      "commit": "972dd7d"
+    },
+    {
+      "step": "plan confirmed",
+      "end": "2026-12-26T18:40:57-05:00",
+      "commit": "c22e776"
+    },
+    {
+      "step": "docs",
+      "end": "2026-12-26T18:46:09-05:00",
+      "commit": "e41e7bf"
+    },
+    {
+      "step": "implement slice A, steps 1 to 4",
+      "end": "2026-12-26T18:53:28-05:00",
+      "commit": "a09e9eb"
+    },
+    {
+      "step": "reject cases, before the skill edit",
+      "end": "2026-12-26T18:54:50-05:00",
+      "commit": "9484b83"
+    },
+    {
+      "step": "implement slice A, step 5",
+      "end": "2026-12-26T19:02:01-05:00",
+      "commit": "2fcf6e1"
+    },
+    {
+      "step": "docs revisit slice A (PENDING.md; the other five re-read, unchanged)",
+      "end": "2026-12-26T19:02:21-05:00",
+      "commit": "7c9b089"
+    },
+    {
+      "step": "old style findings cleaned up, no check changed",
+      "end": "2026-12-26T19:17:45-05:00",
+      "commit": "f553579"
+    },
+    {
+      "step": "pre-review green, slice A",
+      "end": "2026-12-26T19:22:27-05:00",
+      "commit": "70984db"
+    },
+    {
+      "step": "review round A-1 recorded, wrap-up 2026-12-26",
+      "end": "2026-12-26T20:11:39-05:00",
+      "commit": "3c1a04c"
+    },
+    {
+      "step": "fix round A-1, all seven findings settled",
+      "end": "2026-12-26T20:43:07-05:00",
+      "commit": "0249882"
+    },
+    {
+      "step": "implement slice B, five loose checks tightened",
+      "end": "2026-12-26T21:04:26-05:00",
+      "commit": "7f451e5"
+    },
+    {
+      "step": "docs revisit slice B",
+      "end": "2026-12-26T21:05:54-05:00",
+      "commit": "f9ea570"
+    },
+    {
+      "step": "pre-review green, slice B",
+      "end": "2026-12-26T21:11:40-05:00",
+      "commit": "a4d5ba3"
+    },
+    {
+      "step": "review round B-1 and its fix, slice B closed",
+      "end": "2026-12-26T21:35:22-05:00",
+      "commit": "f385ea0"
+    },
+    {
+      "step": "cases for the narrow modes and the lint-only page",
+      "end": "2026-12-26T21:49:50-05:00",
+      "commit": "5a0932a"
+    },
+    {
+      "step": "implement slice C, no mode needs a fix",
+      "end": "2026-12-26T22:04:34-05:00",
+      "commit": "41a497f"
+    },
+    {
+      "step": "docs revisit slice C",
+      "end": "2026-12-26T22:04:55-05:00",
+      "commit": "4e7de8c"
+    },
+    {
+      "step": "pre-review green, slice C",
+      "end": "2026-12-26T22:11:27-05:00",
+      "commit": "1e5f104"
+    },
+    {
+      "step": "review round C-1",
+      "end": "2026-12-26T22:29:37-05:00",
+      "commit": "c5735ee"
+    },
+    {
+      "step": "fix round C-1, slice C closed",
+      "end": "2026-12-26T23:03:52-05:00",
+      "commit": "8842598"
+    },
+    {
+      "step": "implement slice D, the stand-in publishing tool",
+      "end": "2026-12-26T23:18:35-05:00",
+      "commit": "84f2edf"
+    },
+    {
+      "step": "docs revisit slice D",
+      "end": "2026-12-26T23:19:17-05:00",
+      "commit": "7b1fdc1"
+    },
+    {
+      "step": "pre-review green, slice D",
+      "end": "2026-12-26T23:23:55-05:00",
+      "commit": "0776f24"
+    },
+    {
+      "step": "fix round D-1, slice D closed",
+      "end": "2026-12-26T23:49:37-05:00",
+      "commit": "beb64bd"
+    },
+    {
+      "step": "two rebuild cases and an unpaid trial of their checks",
+      "end": "2026-12-27T00:02:02-05:00",
+      "commit": "6700a51"
+    },
+    {
+      "step": "six stand-in cases, and the rebuild sessions logged",
+      "end": "2026-12-27T00:16:30-05:00",
+      "commit": "ebac3cf"
+    },
+    {
+      "step": "docs revisit slice E",
+      "end": "2026-12-27T00:25:52-05:00",
+      "commit": "e3d7c78"
+    },
+    {
+      "step": "pre-review green, slice E",
+      "end": "2026-12-27T00:45:05-05:00",
+      "commit": "8ad6f14"
+    },
+    {
+      "step": "fix round E-1, and the page sent again after a failed db",
+      "end": "2026-12-27T11:40:07-05:00",
+      "commit": "6379e4e"
+    },
+    {
+      "step": "review round E-2, slice E closed",
+      "end": "2026-12-27T11:56:49-05:00",
+      "commit": "b1e90b6"
+    },
+    {
+      "step": "six talk and resume cases, with an unpaid trial of their checks",
+      "end": "2026-12-27T11:56:52-05:00",
+      "commit": "0d08538"
+    },
+    {
+      "step": "pre-review green, slice F; docs revisit (CHANGELOG, PENDING, tests/skills/README)",
+      "end": "2026-12-27T12:11:58-05:00",
+      "commit": "9269c88"
+    },
+    {
+      "step": "fix round F-1",
+      "end": "2026-12-27T12:32:32-05:00",
+      "commit": "2814ba5"
+    },
+    {
+      "step": "review round F-2 and its fix, slice F closed",
+      "end": "2026-12-27T12:51:20-05:00",
+      "commit": "f279a04"
+    },
+    {
+      "step": "implement slice G, docs revisit (usage pages, README, PENDING, CHANGELOG), pre-review green",
+      "end": "2026-12-27T12:53:49-05:00",
+      "commit": "f237557"
+    },
+    {
+      "step": "review round G-1 and its fix",
+      "end": "2026-12-27T13:09:53-05:00",
+      "commit": "9c5aaf4"
+    },
+    {
+      "step": "review round G-2 and its fix, slice G closed",
+      "end": "2026-12-27T13:18:19-05:00",
+      "commit": "8f8cb22"
+    },
+    {
+      "step": "docs reader, before verify",
+      "end": "2026-12-27T13:24:59-05:00",
+      "commit": "ca9436d"
+    },
+    {
+      "step": "verify round 1, and the one test it asked for",
+      "end": "2026-12-27T13:59:03-05:00",
+      "commit": "57596df"
+    },
+    {
+      "step": "review round V-1 and its fix; Mark accepts the docs-check exception",
+      "end": "2026-12-27T14:09:37-05:00",
+      "commit": "d921849"
+    },
+    {
+      "step": "docs revisit (PENDING), one ambiguous phrase",
+      "end": "2026-12-27T14:10:13-05:00",
+      "commit": "a61fa97"
+    },
+    {
+      "step": "docs reader on the final text, before verify round 2",
+      "end": "2026-12-27T14:11:17-05:00",
+      "commit": "60fb4ef"
+    },
+    {
+      "step": "verify round 2, only the approved docs exception left",
+      "end": "2026-12-27T14:28:42-05:00",
+      "commit": "e65cea7"
+    }
+  ],
+  "retries": {
+    "review_rounds": 11,
+    "note": "rounds counted over all slices; the ledger's cap of 3 is per slice",
+    "verify_passes": 2,
+    "verify_fail_causes": {
+      "coverage": 1,
+      "docs": 2
+    }
+  },
+  "gates": {
+    "pre_verify": "met: no open blocking finding, every verdict current (16 closed, 111 non-blocking)",
+    "pre_finish": "docs named FAIL accepted by Mark; every other layer PASS, tests-bite off by the project's on-demand setting"
+  },
+  "run_budget_status": [
+    "minutes: 602 of 720 active minutes used, 118 left (1618 on the wall clock)",
+    "turns: 1728 of 2200 used, 472 left",
+    "cost: $1.74 of $120.00 used; leaves out the calls on claude-opus-5-6 and claude-sonnet-5-6, which are not in model-prices.json"
+  ],
+  "test_spend": "$47.67 of at most $67.30",
+  "parked": "parked.md",
+  "carried": "the minor review findings left open and parked.md's task-list lines, one backlog card (Mark, 2026-12-27)"
+}
