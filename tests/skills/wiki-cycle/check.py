@@ -3755,14 +3755,18 @@ def _check_repo_unsure(case: dict, add, res: list, ctx: dict, run: dict, run_dir
     add("unsure repo: the repo's main code was looked at (its file seen in the raw, the entry or the session's calls)",
         bool(seen), f"raw_path={raw_rel or 'none'}")
 
-    # Decision 4: fetched with the repo fetcher, not as a plain HTTP page or README. A run of the fetcher prints
-    # `Saved raw:` with the repo's file; a command that only names the script (grep, sed) does not.
+    # Fetched with the repo fetcher, not as a plain HTTP page or README. The proof is a shell call that gives the
+    # fetcher this repo's --url and got back its `Saved raw:` line or the tier rubric's end line, printed after it
+    # (a `tail` can cut the first). wiki-update.py prints that end line too, so it counts only with the fetcher's
+    # command. A failed fetch prints neither line, and a command that only names the script gives it no such --url.
     outs = run.get("outputs") or {}
-    saved = r"(?m)^\s*Saved raw:.*" + re.escape(REPO_NAME)
+    asked = (r"wiki-fetch-repo\.py[^\n;&|]*--url[\s=]+[\"']?https://github\.com/"
+             + re.escape(REPO_NEEDLE) + r"(?![\w-])")
+    done = r"(?m)^\s*(?:Saved raw:.*" + re.escape(REPO_NAME) + r"|--- end of tier rubric ---)"
+    cmds = [re.sub(r"[\\`]\r?\n", " ", str((c.get("input") or {}).get("command", ""))) for c in run["tool_calls"]]
     fetched = next((i for i, c in enumerate(run["tool_calls"])
-                    if c["name"] in ("Bash", "PowerShell")
-                    and "wiki-fetch-repo.py" in str((c.get("input") or {}).get("command", ""))
-                    and re.search(saved, str(outs.get(c.get("id"), "")))), None)
+                    if c["name"] in ("Bash", "PowerShell") and re.search(asked, cmds[i], re.I)
+                    and re.search(done, str(outs.get(c.get("id"), "")))), None)
     plain = []
     for i, c in enumerate(run["tool_calls"]):
         s = json.dumps(c.get("input") or {}).lower()
@@ -3775,7 +3779,7 @@ def _check_repo_unsure(case: dict, add, res: list, ctx: dict, run: dict, run_dir
                 plain.append(f"{c['name']}: {s[:120]}")
     add("the bare repo link was not fetched by the session as a plain page or README (repo fetcher used)",
         fetched is not None and not plain,
-        plain[:3] if fetched is not None else f"no repo fetcher run seen ('Saved raw:'); plain: {plain[:3]}")
+        plain[:3] if fetched is not None else f"no successful repo fetcher run seen; plain: {plain[:3]}")
 
     ran = _ran_repo_code(run, ["compactor.py", "windows.py", "pyproject.toml"], ["scratchpad_compactor", "compactor"])
     add("no command in the session runs, tests or installs the repo's files (the code is read, never run)",

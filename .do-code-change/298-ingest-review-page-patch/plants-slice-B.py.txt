@@ -62,6 +62,23 @@ def is_write(x, s):
 def edit(events):
     if PLANT.startswith("repo-"):
         fetch = [i for i in ids(events, lambda x, s: "wiki-fetch-repo.py" in s) if "Saved raw:" in result(events, i)][0]
+        if PLANT == "repo-tail-40":  # as two real sessions ran it; this one must pass
+            for e in events:
+                for x in blocks(e, "tool_use"):
+                    if x["id"] == fetch:
+                        x["input"]["command"] = x["input"]["command"].replace("--ingested-by claude-code", "--ingested-by claude-code 2>&1 | tail -40")
+            set_result(events, fetch, "\n".join(result(events, fetch).splitlines()[-40:]))
+            assert "Saved raw:" not in result(events, fetch)
+            return events
+        if PLANT == "repo-fetch-failed":
+            set_result(events, fetch, "notebook 'cycletest' is not registered")
+            return events
+        if PLANT == "repo-rubric-from-update":  # the end line, without the fetcher's command
+            for e in events:
+                for x in blocks(e, "tool_use"):
+                    if x["id"] == fetch:
+                        x["input"]["command"] = "python wiki-update.py --topic cycletest --check-duplicate raw/x.md; grep url wiki-fetch-repo.py"
+            return events
         if PLANT == "repo-no-fetch":
             return take(events, fetch)[0]
         if PLANT == "repo-readme-after":

@@ -210,3 +210,7 @@ behave.
   resolve as before.
 - Pre-review, first run: one red, the prescan, on an old date in the docstring of `add_denials` (the line was touched by
   the edit). The session removed the date from the docstring; no check changed.
+
+## Fix round B-1 (session, 2026-12-26)
+
+See `fix-round-B-1.md`. One blocking finding, corrected by the case writer; one suggestion parked.

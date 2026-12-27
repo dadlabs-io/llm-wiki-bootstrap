@@ -1,0 +1,1 @@
+- for the task list: never-seen-live, tests/skills/wiki-cycle/check.py `_check_review_data`: a line of a staged entry counts as read when any earlier output of the main session holds it, another file's output included (review B-1, standards-3, a suggestion). No saved session passes wrongly this way: the long entry has 220 lines found nowhere else.
