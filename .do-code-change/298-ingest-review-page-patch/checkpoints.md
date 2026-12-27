@@ -58,3 +58,7 @@ Review round A-1, spec-1: the talk row (step 5) was planned at $1.80 with a stop
 ## Docs revisit, slice B — 2026-12-26
 
 Re-read against the build: `CHANGELOG.md`, `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `wiki-seed/user-guide.md`, `tests/skills/PENDING.md`, `tests/skills/README.md`. Differences: none that changes a confirmed behaviour. The README's list of what a check can read did not name `run["outputs"]`, which slice B added to the test runner; it does now. `PENDING.md`'s #298 wiki-cycle row said the five tightened checks were still to be scored; it now gives the result, re-scored offline and not rerun. No notebook page was touched, so no hash and no prior HEAD.
+
+## Docs revisit, slice C — 2026-12-26
+
+Re-read against the build: `CHANGELOG.md`, `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `wiki-seed/user-guide.md`, `tests/skills/PENDING.md`, `tests/skills/README.md`. Differences: none in behaviour. No mode's text changed, so the lines on `--report-only`, `--refresh-only` and `--claims-only` stay as they are. `PENDING.md`'s #298 wiki-cycle row now names the three modes' runs, their cost and item 12's offline score. No notebook page was touched, so no hash and no prior HEAD.
