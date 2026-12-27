@@ -241,3 +241,9 @@ See `fix-round-B-1.md`. One blocking finding, corrected by the case writer; one 
 ## Fix round C-1 — 2026-12-26
 
 See `fix-round-C-1.md`. Three blocking findings; the case writer corrected the checks (`case-writer-round-C-1.md`, nine of its eleven edits; `case-writer-round-C-1-edit-9.md` replaces its ninth; edits 4 and 5, one merged write detector of about 150 lines, were not taken). No model run. `handmade-slice-C.py.txt` is replaced by the kept test, and `detectors-slice-C.py.txt` no longer runs, since the function it compared is gone.
+
+## Slice D: the stand-in publishing tool — 2026-12-26
+
+- Steps 13 and 14 by a `developer` instance, read by the session before anything was paid. The stand-in is 206 lines (plan about 180), its test 251 (plan about 150): the extra is the client that talks to it over its pipes, and one test per planned outcome.
+- `rescore.py.txt` now looks for the runner's own folder name, `<sandbox>-artifacts`; the old search would have found the old copy's folder too.
+- Step 15, one Sonnet session through `run_case` (`smoke-slice-D.py.txt`), $0.09 against $0.50 estimated: 9 of 9 checks. Its start event lists one tool server, `skilltest-artifacts`, connected, and no real artifact tool. Its log holds a look, a publish (the file's exact bytes, a long dash in the title) and a declare of `db`; no call was refused. In order: `list_artifacts`, `describe_capabilities`, `publish_files`, `declare_capabilities`. Run total $18.92.

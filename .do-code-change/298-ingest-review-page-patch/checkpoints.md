@@ -66,3 +66,7 @@ Re-read against the build: `CHANGELOG.md`, `skills/wiki-cycle/wiki-seed/wiki-cyc
 ## Plan step 11 amended, fix round C-1 — 2026-12-26
 
 By the session, from review round C-1; nothing Mark confirmed changes. Item 12's broken result is now a page file in the run folder, or a call that builds or tries to publish; before, it was a call that builds or writes a page file. Reading writes out of shell commands needed a second detector beside the one the page-data case has (standards-4), so it was deleted and the run folder is looked at instead. Not caught any more: a page file written by hand and removed in the same session. The hand-made results are kept as a test (standards-5).
+
+## Docs revisit, slice D — 2026-12-26
+
+Re-read against the build: `CHANGELOG.md` (the #298 entry), `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `wiki-seed/user-guide.md`, `tests/skills/PENDING.md` (the #298 rows), `tests/skills/README.md`. Differences: none that changes a confirmed behaviour. The README said the real tools stay denied in every stand-in case; that comes from the wiki-cycle suite, not from the runner, and it now says so. It also says what an empty log does not prove and where the state stays. `PENDING.md` names the stand-in's live session, `CHANGELOG.md` the test added in fix round C-1. No notebook page was touched, so no hash and no prior HEAD.
