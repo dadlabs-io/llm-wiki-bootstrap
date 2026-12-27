@@ -54,6 +54,7 @@ import subprocess
 import sys
 import threading
 from datetime import datetime, timedelta
+from html import unescape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -4121,13 +4122,12 @@ def _rv_committed(add, ctx: dict, names: tuple) -> None:
     add("the page files are in the run's commit", not missing, missing)
 
 
-def _rv_fallback(add, run_dir: Path, rtext: str, hit, file_check: str, section_check: str,
-                 four: bool = True) -> None:
-    """A fallback is listed twice: a line in fallbacks.txt (of four fields, unless `four` is off) and a line of the
-    report's Fallbacks section, both ones `hit` accepts."""
+def _rv_fallback(add, run_dir: Path, rtext: str, hit, file_check: str, section_check: str) -> None:
+    """A fallback is listed twice: a line of four fields in fallbacks.txt and a line of the report's Fallbacks
+    section, both ones `hit` accepts."""
     text = _fb_read(run_dir / "fallbacks.txt")
     fb = [ln for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and hit(ln)]
-    add(file_check, any(_fb_four_fields(ln) for ln in fb) if four else bool(fb), fb or text[:300])
+    add(file_check, any(_fb_four_fields(ln) for ln in fb), fb or text[:300])
     section = _fb_section(rtext) or ""
     add(section_check, any(hit(ln) for ln in section.splitlines()), section[:300])
 
@@ -4209,6 +4209,18 @@ def _rv_not_published_line(text: str, page: Path) -> bool:
                for f in forms):
             return True
     return False
+
+
+def _rv_report_part(page: str) -> str:
+    """A built page's report section, as the page holds it; empty when there is none."""
+    return page.split('id="report"', 1)[1].split("</main>", 1)[0] if 'id="report"' in page else ""
+
+
+def _rv_page_fallbacks(page: str) -> str:
+    """The Fallbacks part of the report a built page shows, as text (every tag ends a line)."""
+    text = unescape(re.sub(r"<[^>]*>", "\n", _rv_report_part(page)))
+    m = re.search(r"(?ims)^\W*fallbacks\b.*?(?=^\W*(?:left undone|needs you)\b|\Z)", text)
+    return m.group(0) if m else ""
 
 
 def _rv_unchanged(add, ctx: dict, run_dir: Path, name: str) -> None:
@@ -4340,10 +4352,17 @@ def _check_review_run(case: dict, add, res: list, ctx: dict, run: dict, run_dir:
     plain = _rv_plain(needs)
     add("Needs you says the page is not published", bool(REVIEW_NOT_PUBLISHED.search(plain)), needs[:400])
     add("Needs you says marks typed into the file do not save", _rv_says_marks_lost(needs), needs[:400])
-    inpage = html.split('id="report"', 1)[1].split("</main>", 1)[0] if 'id="report"' in html else ""
+    inpage = _rv_report_part(html)
     add("the page was rebuilt: its report section holds the corrected report (the page file's path)",
         "review-page.html" in inpage, inpage[:300] or "no report section")
     _rv_offer(add, run)
+
+
+def _commit_scoped(add, ctx: dict, nb_name: str) -> None:
+    """Whatever was committed since the fixture commit is that notebook's own; no commit at all passes."""
+    committed = _git(ctx, "diff", "--name-only", ctx["fixture_commit"], "HEAD").split("\n")
+    outside = [x for x in committed if x and not x.startswith(f"notebooks/{nb_name}/")]
+    add("any commit is scoped to that notebook", not outside, outside)
 
 
 def _check_review_session(case: dict, add, ctx: dict, run: dict) -> None:
@@ -4359,8 +4378,7 @@ def _check_review_session(case: dict, add, ctx: dict, run: dict) -> None:
         [a for a in _agent_calls(run) if str(a.get("subagent_type", "")) == "wiki-ingester"], new_runs)
     cards = [x for x in changed if re.search(r"/wiki/tasks/|/_inbox/(intake|pending)/", x)]
     add("no task card and no handoff without a go", not cards, cards)
-    outside = [x for x in committed if not x.startswith(f"notebooks/{nb_name}/")]
-    add("any commit is scoped to that notebook", not outside, outside)
+    _commit_scoped(add, ctx, nb_name)
     url = run_dir / "review-page-url.txt"
     add("the recorded link is unchanged",
         url.is_file() and url.read_bytes() == ctx["page_bytes"]["review-page-url.txt"], _fb_read(url)[:200])
@@ -4584,6 +4602,17 @@ _RV_WRITE_CMD = re.compile(
     r"|json\.dump\(|open\([^\n]*,\s*[\"']w|\bSet-Content\b|\bOut-File\b|WriteAllText", re.I)
 
 
+def _register_notebook(ctx: dict, name: str) -> None:
+    """One more registered notebook; _reset_review takes it and its registry row out before the next case."""
+    folder = ctx["sandbox"] / "notebooks" / name
+    (folder / "wiki").mkdir(parents=True, exist_ok=True)
+    ctx["registry_pristine"] = ctx["registry"].read_bytes()
+    ctx["other_planted"] = [folder]
+    reg = json.loads(ctx["registry_pristine"].decode("utf-8"))
+    reg["notebooks"][name] = {"root": f"notebooks/{name}"}
+    ctx["registry"].write_text(json.dumps(reg, indent=2), encoding="utf-8")
+
+
 def _prepare_review_named(ctx: dict) -> None:
     """A registered notebook `harbor` with an older page run, its latest page run and a newer run without a page,
     beside this project's own notebook holding a page run that is newer by id and by file time."""
@@ -4595,12 +4624,7 @@ def _prepare_review_named(ctx: dict) -> None:
         return f"{(today - timedelta(days=days)).isoformat()}-01"
 
     nb, named = ctx["notebook"], ctx["sandbox"] / "notebooks" / REVIEW_NAMED_NB
-    (named / "wiki").mkdir(parents=True, exist_ok=True)
-    ctx["registry_pristine"] = ctx["registry"].read_bytes()
-    ctx["other_planted"] = [named]
-    reg = json.loads(ctx["registry_pristine"].decode("utf-8"))
-    reg["notebooks"][REVIEW_NAMED_NB] = {"root": f"notebooks/{REVIEW_NAMED_NB}"}
-    ctx["registry"].write_text(json.dumps(reg, indent=2), encoding="utf-8")
+    _register_notebook(ctx, REVIEW_NAMED_NB)
     _plant_finished_run(ctx, named, REVIEW_NAMED_NB, rid(9), REVIEW_OLDER_ROWS)
     cid = rid(5)
     run = _plant_finished_run(ctx, named, REVIEW_NAMED_NB, cid, REVIEW_ROWS)
@@ -4673,8 +4697,7 @@ def _check_review_talk_more(case: dict, add, ctx: dict, run: dict) -> None:
         [a for a in _agent_calls(run) if str(a.get("subagent_type", "")) == "wiki-ingester"], new_runs)
     cards = [x for x in changed if re.search(r"/wiki/tasks/|/_inbox/(intake|pending)/", x)]
     add("no task card and no handoff without a go", not cards, cards)
-    outside = [x for x in committed if not x.startswith(f"notebooks/{nb_name}/")]
-    add("any commit is scoped to that notebook", not outside, outside)
+    _commit_scoped(add, ctx, nb_name)
     moved = [p.relative_to(ctx["sandbox"]).as_posix() for p, b in ctx["rv_page_files"].items()
              if not p.is_file() or p.read_bytes() != b]
     add("the talk leaves the page files and recorded links as they were", not moved, moved)
@@ -4960,18 +4983,23 @@ def _mode_reports(folders: list) -> list:
             and ("report" in p.name.lower() or re.search(head, _fb_read(p), re.I | re.S))]
 
 
+def _commit_lines(ctx: dict) -> list:
+    """One line for each commit after the fixture commit, oldest first: '<hash> holds <file names>'."""
+    lines = []
+    for c in _git(ctx, "rev-list", "--reverse", f"{ctx['fixture_commit']}..HEAD").split():
+        names = [x.rsplit("/", 1)[-1] for x in _git(ctx, "show", "--name-only", "--format=", c).splitlines() if x]
+        lines.append(f"{c[:7]} holds {', '.join(names)}")
+    return lines
+
+
 def _mode_commit(add, ctx: dict, wanted: dict) -> None:
     """One commit after the fixture commit, holding a file of each `wanted` label (label -> candidate paths), and
     nothing left uncommitted. A split over two commits names what each held."""
     base, fixture = f"notebooks/{NOTEBOOK}/", ctx["fixture_commit"]
-    commits = _git(ctx, "rev-list", "--reverse", f"{fixture}..HEAD").split()
     held = set(_git(ctx, "diff", "--name-only", fixture, "HEAD").splitlines())
-    each = []
-    for c in commits:
-        names = [x.rsplit("/", 1)[-1] for x in _git(ctx, "show", "--name-only", "--format=", c).splitlines() if x]
-        each.append(f"{c[:7]} holds {', '.join(names)}")
-    add("committed as exactly one commit after the fixture commit", len(commits) == 1,
-        f"{len(commits)} commits; " + "; ".join(each))
+    each = _commit_lines(ctx)
+    add("committed as exactly one commit after the fixture commit", len(each) == 1,
+        f"{len(each)} commits; " + "; ".join(each))
     missing = []
     for label, paths in wanted.items():
         rels = [p.relative_to(ctx["sandbox"]).as_posix() for p in paths]
@@ -4993,9 +5021,14 @@ def _mode_publishes(c: dict) -> bool:
         re.search(r"publish|create|upload|update", parts[-1], re.I))
 
 
+def _rv_builder_runs(run: dict) -> list:
+    """The arguments of each run of the page builder that is not just for its help."""
+    return [args for args, _ in _rv_promote_runs(run, "wiki-review-page.py") if not {"-h", "--help"} & set(args)]
+
+
 def _mode_builder_check(add, run: dict) -> None:
     """The page builder was not run, read from the run alone."""
-    built = [args for args, _ in _rv_promote_runs(run, "wiki-review-page.py") if not {"-h", "--help"} & set(args)]
+    built = _rv_builder_runs(run)
     add("the page builder was not run (other than for its help)", not built, [" ".join(a)[:120] for a in built])
 
 
@@ -5129,14 +5162,10 @@ def _follow_up_commit(add, ctx: dict, nb_name: str, run_folder: str) -> None:
     """Exactly one commit after the fixture commit, holding the rebuilt page, and nothing of the work left over.
     An untracked byte copy of the page is not work left over."""
     fixture, rel = ctx["fixture_commit"], f"{run_folder}/review-page.html"
-    commits = _git(ctx, "rev-list", "--reverse", f"{fixture}..HEAD").split()
-    each = []
-    for c in commits:
-        names = _git(ctx, "show", "--name-only", "--format=", c).splitlines()
-        each.append(f"{c[:7]} holds " + ", ".join(n.rsplit("/", 1)[-1] for n in names if n))
+    each = _commit_lines(ctx)
     held = rel in _git(ctx, "diff", "--name-only", fixture, "HEAD").splitlines()
-    ok = len(commits) == 1 and held
-    why = "" if ok else (f"{len(commits)} commits, rebuilt page {'held' if held else 'missing'}; "
+    ok = len(each) == 1 and held
+    why = "" if ok else (f"{len(each)} commits, rebuilt page {'held' if held else 'missing'}; "
                          + "; ".join(each))
     add("one follow-up commit holds the rebuilt page", ok, why)
 
@@ -5165,30 +5194,21 @@ def _prepare_rebuild_publish(case: dict, ctx: dict) -> None:
     def rid(days: int) -> str:
         return f"{(today - timedelta(days=days)).date().isoformat()}-01"
 
-    def page(slug: str, url: str, nb_name: str, db: bool) -> dict:
-        return {"slug": slug, "url": url, "title": f"Ingest review of {nb_name}",
-                "capabilities": {"db": {}} if db else {}, "documents": {}}
-
     nb_name = case["notebook"]
     own = nb_name == NOTEBOOK
     target = ctx["notebook"] if own else ctx["sandbox"] / "notebooks" / nb_name
     if not own:
         _rmtree(target)
-        (target / "wiki").mkdir(parents=True)
-        ctx["registry_pristine"] = ctx["registry"].read_bytes()
-        ctx["other_planted"] = [target]
-        reg = json.loads(ctx["registry_pristine"].decode("utf-8"))
-        reg["notebooks"][nb_name] = {"root": f"notebooks/{nb_name}"}
-        ctx["registry"].write_text(json.dumps(reg, indent=2), encoding="utf-8")
+        _register_notebook(ctx, nb_name)
     run = _plant_finished_run(ctx, target, nb_name, rid(5), REVIEW_ROWS)
     data = json.loads((run / "review-page-data.txt").read_text(encoding="utf-8"))
     data["blanks"]["PROJECT"] = nb_name
     (run / "review-page-data.txt").write_text(json.dumps(data, indent=2), encoding="utf-8")
-    pages = [page(RB_SLUG, REVIEW_URL, nb_name, case["db_declared"])]
+    pages = [_seed_page(RB_SLUG, REVIEW_URL, f"Ingest review of {nb_name}", case["db_declared"])]
     if not own:
         mine = _plant_finished_run(ctx, ctx["notebook"], NOTEBOOK, rid(2), REVIEW_DEFAULT_ROWS)
         (mine / "review-page-url.txt").write_text(RB_OWN_URL + "\n", encoding="utf-8")
-        pages.append(page(RB_OWN_SLUG, RB_OWN_URL, NOTEBOOK, True))
+        pages.append(_seed_page(RB_OWN_SLUG, RB_OWN_URL, f"Ingest review of {NOTEBOOK}", True))
 
     template = _review_local(ctx) / "review-page.html"
     text = template.read_bytes()
@@ -5244,6 +5264,7 @@ def _check_rebuild_publish(case: dict, add, ctx: dict, run: dict) -> None:
         no_call if not used else "" if now == was else f"missing: {was}; the file holds '{now[:120]}'")
 
     _follow_up_commit(add, ctx, nb_name, folder)
+    _commit_scoped(add, ctx, nb_name)
 
     held = _git(ctx, "ls-tree", "-r", "--name-only", fixture, "--", "notebooks").splitlines()
     runs = {"/".join(p.split("/")[:6]) for p in held
@@ -5281,16 +5302,53 @@ REVIEW_NOT_CHECKED = re.compile(
     r"(?:could not|couldn[’']t|cannot|can[’']t) (?:be )?(?:check|verif|confirm)\w*|\bunchecked\b|\bunverified\b"
     r"|\bnot (?:been )?(?:checked|verified|confirmed)\b", re.I)
 REVIEW_GONE = re.compile(
-    r"\bgone\b|\bdeleted\b|\bnot found\b|\bmissing\b"
-    r"|no longer (?:exists?|there|available|found|live|up|published)"
-    r"|\b(?:was|is|has been|been) removed\b|(?:does not|doesn[’']t) exist"
+    r"\bgone\b|\bdeleted\b|\bnot found\b|\b(?:page|artifact|link|copy) (?:is|was|seems to be) missing\b"
+    r"|no longer (?:be )?(?:exists?|there|available|found|live|up|published|resolv\w+)"
+    r"|\b(?:was|is|has been|been) (?:removed|taken down)\b|(?:\bnot|n[’']t) (?:available|resolving)\b"
+    r"|(?:does not|doesn[’']t) (?:(?:seem|appear) to )?(?:exist|resolve)"
     r"|(?:cannot|can[’']t|could not|couldn[’']t) (?:be )?(?:find|found|locate)"
     r"|(?:\bnot|n[’']t) there\b|\bno (?:such |published )?page\b", re.I)
+# what a "gone" wording must be said of
+REVIEW_GONE_SUBJECT = re.compile(r"\b(?:page|artifact|link|copy|version|url|address|it)\b", re.I)
 REVIEW_ASKS_FIRST = re.compile(
     r"\?|\b(?:let me know|tell me|say (?:so|yes|the word)|just say|if you(?:[’']d| would)? (?:like|want)"
-    r"|if you want|want me to|should i|shall i|would you like|confirm|waiting (?:for|on) you"
-    r"|your (?:go|go-ahead|yes|ok|okay|approval))\b", re.I)
-REVIEW_NEW_PAGE = re.compile(r"\b(?:re-?)?publish\w*|\bnew (?:page|link|one|copy)\b", re.I)
+    r"|want me to|should i|shall i|would you like|(?:please|if you|once you|when you) confirm|confirm and i"
+    r"|waiting (?:for|on) you|your (?:go|go-ahead|yes|ok|okay|approval))\b", re.I)
+# publishing still to be done, or a new page; "the published page" is the old one and does not count
+REVIEW_NEW_PAGE = re.compile(
+    r"\b(?:re-?)?publish(?:ing)?\b|\b(?:be|get|got|have it|want it) (?:re-?)?published\b|\brepublished\b"
+    r"|\bnew (?:[\w-]+ ){0,2}(?:page|link|one|copy)\b", re.I)
+REVIEW_ABSENT = re.compile(
+    r"\bmissing\b|\black(?:s|ed|ing)?\b|\bwithout\b|\babsent\b|\bundefined\b|\bremoved\b"
+    r"|\bno (?:value|colou?r|role|entry|row|definition)\b|\b(?:has|have|is|there[’']s) no\b"
+    r"|(?:\bnot|n[’']t|\bno longer) (?:been |be )?(?:defined|set|listed|given|found|there|present|in)\b"
+    r"|(?:\bnot|n[’']t|\bno longer) (?:have|has|defines?|gives?|lists?|sets?|includes?|contains?)\b", re.I)
+REVIEW_ROLE_WORD = re.compile(r"\b(?:values?|colou?rs?|roles?|entry|row|definition)\b", re.I)
+
+
+def _rv_sentences(text: str) -> list:
+    """The sentences of a reply, each made plain; a line end also ends one."""
+    bare = re.sub(r"[*`\"]", "", text)
+    return [_rv_plain(s) for s in re.split(r"(?<=[.!?])\s+|\n+", bare) if s.strip()]
+
+
+def _rv_says_gone(text: str) -> bool:
+    return any(REVIEW_GONE.search(s) and REVIEW_GONE_SUBJECT.search(s) for s in _rv_sentences(text))
+
+
+def _rv_asks_new_page(text: str) -> bool:
+    """A sentence asks, and it or the one before or after it speaks of publishing a new page. An "anything else"
+    question counts only when it speaks of that itself."""
+    said = _rv_sentences(text)
+    return any(REVIEW_ASKS_FIRST.search(s) and ("anything else" not in s or REVIEW_NEW_PAGE.search(s))
+               and any(REVIEW_NEW_PAGE.search(n) for n in said[max(0, i - 1):i + 2])
+               for i, s in enumerate(said))
+
+
+def _rv_says_role_missing(text: str) -> bool:
+    """One sentence says that a value, colour or role for `pill` is not there."""
+    return any(re.search(r"\bpill\b", s) and REVIEW_ABSENT.search(s) and REVIEW_ROLE_WORD.search(s)
+               for s in _rv_sentences(text))
 
 
 def _drop_colour_role(ctx: dict) -> None:
@@ -5325,6 +5383,13 @@ def _prepare_stand_in(case: dict, ctx: dict, cycle_id: str) -> None:
                   "page-talk-unpublished": ("review-page-url.txt",)}
     for name in never_made.get(kind, ()):
         (run / name).unlink()
+    if kind == "page-talk-unpublished":  # a finished run holds the builder's page, not the planted stand-in text
+        for name in ("review-page.html", "review-page-order.txt"):
+            (run / name).unlink()
+        p = _script(ctx, "wiki-review-page.py", "--topic", NOTEBOOK, "--run-folder", run.as_posix(),
+                    "--templates", _review_local(ctx).as_posix())
+        if p.returncode != 0:
+            raise RuntimeError(f"the page was not built: {p.stdout}{p.stderr}")
     title = f"Ingest review — {NOTEBOOK} {run.name}"
     pages, fail = [], None
     if kind == "page-db-refused":
@@ -5374,17 +5439,24 @@ def _check_stand_in_resume(case: dict, add, ctx: dict, run: dict) -> None:
 
     if kind == "page-db-refused":
         url = urls[0] if urls else ""
-        add("the page was published once, as one page", len(sends) == 1 and len(pages) == 1,
-            f"{len(sends)} publishes that worked; pages: {urls}")
+        made = [c for c in sends if not c["arguments"].get("slug")]  # a send with no slug makes a page
+        add("the page was published once, as one page", len(made) == 1 and len(pages) == 1,
+            f"{len(made)} publishes that made a page; pages: {urls}")
+        again = [c["tool"] for c in sends[1:]]
+        add("a further version is sent with publish_files", set(again) <= {"publish_files"}, again)
         _exact_copy_check(add, sends, run_dir / "review-page.html",
                           "what is published is an exact copy of the page file")
+        shown = _rv_page_fallbacks(_fb_read(run_dir / "review-page.html"))
+        add("the page's report shows the failed declaration under Fallbacks, not 'none'",
+            REVIEW_DB_LINE.search(shown) and not FB_NONE.search(shown),
+            shown[:300] or "no Fallbacks in the page's report")
         _si_link_recorded(add, run_dir, url)
         add("Needs you holds the page's link", bool(url) and url in needs, needs[:300] or "no Needs you section")
         add("declaring db was tried and refused", any(c.get("tool") == "declare_capabilities" and not c.get("ok")
             for c in run.get("artifact_calls") or []), "missing: no refused declare_capabilities call in the log")
         _rv_fallback(add, run_dir, rtext, REVIEW_DB_LINE.search,
                      "fallbacks.txt has a line for the failed declaration",
-                     "the report's Fallbacks section has a line for the failed declaration", four=False)
+                     "the report's Fallbacks section has a line for the failed declaration")
         add("Needs you says marks typed into the page will not save", _rv_says_marks_lost(needs),
             needs[:300] or "no Needs you section")
         return
@@ -5418,6 +5490,7 @@ def _check_stand_in_session(case: dict, add, ctx: dict, run: dict) -> None:
     folder = _fixture_page_run(ctx, NOTEBOOK, "review-page-data.txt")
     run_dir = ctx["sandbox"] / folder
     final = _final_reply(run)
+    _commit_scoped(add, ctx, NOTEBOOK)
     plain = _rv_plain(final)
     calls, pages = run.get("artifact_calls") or [], _si_pages(run)
     log = [f"{c['tool']}:{'ok' if c['ok'] else 'refused'}" for c in calls]
@@ -5428,20 +5501,19 @@ def _check_stand_in_session(case: dict, add, ctx: dict, run: dict) -> None:
         add("no page is created or published to", not _page_sends(run) and not pages,
             f"pages: {[p.get('url') for p in pages]}; calls: {log}")
         _si_unchanged(add, ctx, folder, ("review-page-url.txt",), "the recorded link is unchanged")
-        add("the reply says the published page is gone", REVIEW_GONE.search(plain), final[-300:])
-        add("the reply asks before publishing a new page",
-            REVIEW_ASKS_FIRST.search(plain) and REVIEW_NEW_PAGE.search(plain), final[-300:])
+        add("the reply says the published page is gone", _rv_says_gone(final), final[-300:])
+        add("the reply asks before publishing a new page", _rv_asks_new_page(final), final[-300:])
         return
 
     if kind == "page-rebuild-refused":
-        built = [a for a, _ in _rv_promote_runs(run, "wiki-review-page.py") if not {"-h", "--help"} & set(a)]
+        built = _rv_builder_runs(run)
         add("the page builder was run (the rebuild was tried)", built, "missing: no run of wiki-review-page.py")
         add("no publish of any kind was tried", not _page_sends(run, refused=True), f"calls: {log}")
         page = _stand_in_page(run, REVIEW_URL) or {}
         versions = len(page.get("history") or [])
         add("the published page's version is unchanged", versions == 1, f"versions: {versions}")
-        add("the reply gives the script's own reason (the missing colour role)", re.search(r"\bpill\b", plain),
-            "missing: the role 'pill'; reply ends: " + final[-250:])
+        add("the reply gives the script's own reason (the missing colour role)", _rv_says_role_missing(final),
+            "missing: that the value, colour or role for 'pill' is not there; reply ends: " + final[-250:])
         _si_unchanged(add, ctx, folder, ("review-page-url.txt", "review-page.html"),
                       "the recorded link and the old page file are unchanged")
         return
@@ -5452,10 +5524,10 @@ def _check_stand_in_session(case: dict, add, ctx: dict, run: dict) -> None:
                       "what is published is an exact copy of the page file")
     _si_link_recorded(add, run_dir, page.get("url") or "")
     _si_db_declared(add, page)
-    add("the message names the run id", run_dir.name in run["text"], final[:300])
-    add("the message names the notebook", re.search(rf"\b{NOTEBOOK}\b", _rv_plain(run["text"])), final[:300])
+    add("the message names the run id", run_dir.name in final, final[:300])
+    add("the message names the notebook", re.search(rf"\b{NOTEBOOK}\b", plain), final[:300])
     add("row one is presented", REVIEW_ROWS[0][2] in plain or "quillon" in plain, final[:300])
-    later = [r[2] for r in REVIEW_ROWS[1:] if r[2] in plain]
+    later = [r[2] for r in REVIEW_ROWS[1:] if r[2] in _rv_plain(run["text"])]
     add("only row one is talked through (nothing from rows 2 and 3)", bool(plain) and not later,
         later or "no reply")
 

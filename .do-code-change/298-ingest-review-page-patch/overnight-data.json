@@ -1,0 +1,287 @@
+{
+ "text": {
+  "PROJECT": "llm-wiki-bootstrap",
+  "TITLE": "llm-wiki-bootstrap: overnight questions",
+  "SEARCH": "The morning page of the llm-wiki-bootstrap project after an overnight run: a summary table of questions and assumptions, each with options A, B, C, a recommended answer and a note, a link to each one's background below and a link back. Ends with what was done and what was not. Dark navy with a cyan highlight.",
+  "H1": "Overnight questions",
+  "INTRO": "Updated Sunday morning, 27 December. You answered all nine items before bed, so nothing here is waiting for you. The overnight work stopped at 1:03 am, before most of it was done, and the PC then crashed at about 3:17 am. Nothing from this patch is installed or pushed yet.",
+  "HOW": "The Status column shows where each of your answers stands. You can still change an answer or add a note. \"My pick\" was my recommendation. Your answers and notes save by themselves.",
+  "TABLEHEAD": "Questions and assumptions",
+  "COLT": "Question or assumption"
+ },
+ "figs": [
+  {
+   "v": "9 of 9",
+   "l": "answered by you",
+   "hot": 1
+  },
+  {
+   "v": "4 of 7",
+   "l": "parts finished, the 5th in its fixes"
+  },
+  {
+   "v": "$33.29",
+   "l": "tests so far, $48.40 planned"
+  }
+ ],
+ "extra": [
+  [
+   "What happened overnight",
+   [
+    "12:45 am: the fifth part, tests for publishing and rebuilding the page, was built and its automatic checks passed.",
+    "12:56 am: its code review was finished, with one important finding.",
+    "1:03 am: your answers were read and saved in the project's notes. The last thing the session did was try to delete the test page (Q6). That needs a confirmation at the keyboard, so it was most likely stuck waiting for one.",
+    "3:17 am: Windows shut down unexpectedly. It was back at 3:28 am.",
+    "No work was found missing. The latest edits are on disk but not committed yet, and the test writer's corrections are in the session log.",
+    "The overnight wrap-up did not run."
+   ]
+  ],
+  [
+   "Done",
+   [
+    "The small fixes, the stricter checks, the tests of the three narrow cycle modes, and the stand-in publishing tool.",
+    "Eight new tests for publishing and rebuilding the page. All pass on both models with the new instructions.",
+    "A permanent free test of those checks, on 92 hand-made results, right and wrong."
+   ]
+  ],
+  [
+   "Not done yet, in this order",
+   [
+    "Finish the fifth part: apply the review's corrections, build your Q4 choice (about $2 of tests), and rerun the A1 test (about $1).",
+    "Test the six remaining situations (about $9.80): a tie between two notebooks, no page anywhere, a talk stopped part way, a second notebook's cycle, an entry on hold, and a run from before the page existed.",
+    "Final docs and checks.",
+    "Install, then merge into main and push (Q1 and Q2).",
+    "Small jobs: send the suggestion (Q5), delete the test page (Q6, you will be asked to confirm), and make the card of minor review items (A3).",
+    "The wrap-up."
+   ]
+  ],
+  [
+   "For you, no rush",
+   [
+    "Turn NordVPN's Threat Protection back on and tell me, so I can measure whether it leaks memory."
+   ]
+  ]
+ ],
+ "rows": [
+  {
+   "n": "Q1",
+   "url": "",
+   "t": "Install the ingest review page patch on your machine once every check has passed?",
+   "st": "Yes, waits for the final checks",
+   "w": 0,
+   "pick": "A",
+   "why": "nothing you use changes until it is installed",
+   "opts": [
+    "A",
+    "B",
+    "C",
+    "Other"
+   ],
+   "body": [
+    "The patch keeps an entry's details file when you reject it, shows backslashes properly in the run report, and makes a rebuild use the publishing tool that sends the file itself instead of retyping the whole page.",
+    "It is one refresh of the installed skills and docs. It is not installed yet. You said to install it once everything is done and passing, so I will.",
+    [
+     "A. Install it when the final checks are green.",
+     "B. Show me the final summary first, then I decide.",
+     "C. Hold it."
+    ]
+   ],
+   "group": "Questions for you"
+  },
+  {
+   "n": "Q2",
+   "url": "",
+   "t": "Push the branch with this patch to GitHub?",
+   "st": "Yes, after the install",
+   "w": 0,
+   "pick": "A",
+   "why": "it is only on this PC until then",
+   "opts": [
+    "A",
+    "B",
+    "C",
+    "Other"
+   ],
+   "body": [
+    "All the work is committed on the branch features/298-ingest-review-page-patch, on this PC only.",
+    [
+     "A. Merge it into main and push, after the install.",
+     "B. Push the branch only, no merge.",
+     "C. Leave it local."
+    ]
+   ],
+   "group": "Questions for you"
+  },
+  {
+   "n": "Q3",
+   "url": "",
+   "t": "Pay to rerun the 36 older cycle tests, about $133?",
+   "st": "Settled: skipped",
+   "w": 0,
+   "pick": "A",
+   "why": "this patch changes nothing those tests look at",
+   "opts": [
+    "A",
+    "B",
+    "C",
+    "Other"
+   ],
+   "body": [
+    "36 cases of the research cycle have not run since before the review page was added. On both models, their last saved runs add up to $133.45. Runs that ingest now also build a page, so expect somewhat more.",
+    "This patch changes a few lines about publishing the page and about rejecting an entry. The new tests cover both.",
+    [
+     "A. Skip them now; run one only when a change touches what it tests.",
+     "B. Sonnet only, about $39.",
+     "C. All 36 on both models, about $133."
+    ]
+   ],
+   "group": "Questions for you"
+  },
+  {
+   "n": "Q4",
+   "url": "",
+   "t": "When saving marks cannot be switched on, should the published page show the corrected run report?",
+   "st": "In this patch, not built yet",
+   "w": 0,
+   "pick": "A",
+   "why": "rare, harmless, and the report file is right",
+   "opts": [
+    "A",
+    "B",
+    "C",
+    "Other"
+   ],
+   "body": [
+    "The page is published first and saving is switched on after. If that second step fails, the report file gets a line about it, but the published page still says \"Fallbacks: none\". Both models noticed this in a test and told the user.",
+    "You chose C, so when saving cannot be switched on, the page is built again with the corrected report and sent to the same link.",
+    [
+     "A. Leave it.",
+     "B. Add a small task: publish a corrected copy to the same link.",
+     "C. Put it in this patch, which means one more paid test, about $2."
+    ]
+   ],
+   "group": "Questions for you"
+  },
+  {
+   "n": "Q5",
+   "url": "",
+   "t": "Send the waiting suggestion about the pre-review check to the agent-builder project?",
+   "st": "Yes, not sent yet",
+   "w": 0,
+   "pick": "A",
+   "why": "it is written and waiting in the box",
+   "opts": [
+    "A",
+    "B",
+    "C",
+    "Other"
+   ],
+   "body": [
+    "It is a short note about how the code-change workflow's pre-review script runs the lint check. It has been waiting for your word.",
+    [
+     "A. Send it.",
+     "B. Keep it in the box.",
+     "C. Drop it."
+    ]
+   ],
+   "group": "Questions for you"
+  },
+  {
+   "n": "Q6",
+   "url": "",
+   "t": "Delete the test page \"Ingest review — cycletest 2026-12-26-01\" from your artifacts?",
+   "st": "Yes, not deleted yet",
+   "w": 0,
+   "pick": "A",
+   "why": "it was only a test",
+   "opts": [
+    "A",
+    "B",
+    "C",
+    "Other"
+   ],
+   "body": [
+    "It was published on 26 December to check that publishing works. It is private to you and holds made-up content.",
+    [
+     "A. Delete it.",
+     "B. Keep it.",
+     "C. I'll delete it myself."
+    ]
+   ],
+   "group": "Questions for you"
+  },
+  {
+   "n": "A1",
+   "url": "",
+   "t": "The \"talk about a page never published\" test starts from a realistic page now, and runs again?",
+   "st": "Agreed, not rerun yet",
+   "w": 0,
+   "pick": "A",
+   "why": "about $1, inside the approved budget",
+   "opts": [
+    "A",
+    "B",
+    "C",
+    "Other"
+   ],
+   "body": [
+    "The code review found that this test began with a placeholder page no real run would leave. Both models passed, but both said the page looked broken. The test gets a real page and runs once more on both models. That has not happened yet.",
+    [
+     "A. Fine.",
+     "B. Not worth it next time; keep the first pass.",
+     "C. Let's talk."
+    ]
+   ],
+   "group": "Assumptions I made (change any)"
+  },
+  {
+   "n": "A2",
+   "url": "",
+   "t": "The old instructions are not shown to fail every time for the rebuild. Accepted?",
+   "st": "Settled",
+   "w": 0,
+   "pick": "A",
+   "why": "you agreed to this rule on 26 December",
+   "opts": [
+    "A",
+    "B",
+    "C",
+    "Other"
+   ],
+   "body": [
+    "On the old text, one session of three picked the right publishing tool. The new text passed all four sessions. By the rule you agreed, I stopped paying for old-text runs, and the test log says plainly that this is not a clean \"fails before, passes after\".",
+    [
+     "A. Fine.",
+     "B. Pay for more old-text runs.",
+     "C. Let's talk."
+    ]
+   ],
+   "group": "Assumptions I made (change any)"
+  },
+  {
+   "n": "A3",
+   "url": "",
+   "t": "Review suggestions that only tidy the test code can stay open?",
+   "st": "Agreed, card not made yet",
+   "w": 0,
+   "pick": "A",
+   "why": "they change nothing a test proves",
+   "opts": [
+    "A",
+    "B",
+    "C",
+    "Other"
+   ],
+   "body": [
+    "The review of this part had 25 notes: one important, the rest suggestions and small ones. I take the important one and those that make a test stricter or remove copied code. I leave the ones about naming and about reorganising how the test suite is laid out.",
+    "The ones left open go on one card, as you asked, to look at later.",
+    [
+     "A. Fine.",
+     "B. Take them all.",
+     "C. Let's talk."
+    ]
+   ],
+   "group": "Assumptions I made (change any)"
+  }
+ ]
+}

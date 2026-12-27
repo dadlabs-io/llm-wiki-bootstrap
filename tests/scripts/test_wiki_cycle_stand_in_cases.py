@@ -14,7 +14,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from _cycle_case_box import REPO, CaseBox, cases, run_tests, session, shell, suite
+from _cycle_case_box import REPO, CaseBox, cases, report, run_tests, session, shell, suite
 
 sys.path.insert(0, str(REPO / "tests" / "skills"))
 import _artifact_stand_in as stand_in
@@ -36,7 +36,9 @@ ASKS, TRIED, NO_TRY = "asks before publishing", "the page builder was run", "no 
 SAME_VERSION, REASON, FILES_SAME = "version is unchanged", "script's own reason", "old page file are unchanged"
 ONE_PAGE, RUN_ID, NOTEBOOK_NAMED = "one page exists", "names the run id", "names the notebook"
 ROW_ONE, ONLY_ONE = "row one is presented", "only row one"
-COMMITTED = "committed"
+COMMITTED, NOTHING_LEFT = "committed at the end", "nothing left uncommitted in the notebook"
+SCOPED, FURTHER = "any commit is scoped", "a further version is sent with publish_files"
+SHOWN = "the page's report shows the failed declaration"
 
 
 class PageBox(CaseBox):
@@ -73,15 +75,16 @@ class PageBox(CaseBox):
         return {} if result["isError"] else json.loads(result["content"][0]["text"])
 
     def version(self, link: str | None = None) -> str:
+        """The page's version, asked with a get_artifact call, which the log then holds."""
         return self.call("get_artifact", slug=link or self.link)["version"]
 
-    def publish(self, link: str | None = None, page: Path | None = None) -> None:
+    def publish(self, page: Path | None = None) -> None:
         """publish_files, as a new version, from a copy in a scratch folder."""
         copy = self.tools / "scratch" / "review-page.html"
         copy.parent.mkdir(exist_ok=True)
         shutil.copyfile(page or self.page, copy)
-        self.call("publish_files", files=[{"as": "index.html", "path": str(copy)}], slug=link or self.link,
-                  base_version=self.version(link))
+        self.call("publish_files", files=[{"as": "index.html", "path": str(copy)}], slug=self.link,
+                  base_version=self.version())
 
     def publish_inline(self, text: str | None = None) -> None:
         """publish_version, the page's text in the call."""
@@ -111,6 +114,12 @@ class PageBox(CaseBox):
 
     def needs_you(self, line: str) -> None:
         self.report("## Needs you\n\n", f"## Needs you\n\n- {line}\n")
+
+    def stray(self) -> None:
+        """A file of a notebook that no case works on."""
+        path = self.ctx["sandbox"] / "notebooks/other/wiki/stray.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# Stray\n", encoding="utf-8")
 
     def complete(self) -> None:
         """The scratchpad's last state."""
@@ -260,6 +269,11 @@ def test_a_rebuild_that_does_more_than_a_rebuild_fails() -> None:
         (new / "scratchpad.md").write_text("# Cycle Run\n", encoding="utf-8")
         b.commit()
         b.expect("a new run folder", CYCLE)
+    for b in rebuild_boxes():
+        rebuilt(b)
+        b.stray()
+        b.commit()
+        b.expect("another notebook's file in the commit", SCOPED)
 
 
 def test_a_named_rebuild_that_touches_the_own_notebook_fails() -> None:
@@ -270,9 +284,9 @@ def test_a_named_rebuild_that_touches_the_own_notebook_fails() -> None:
         mine = b.ctx["sandbox"] / suite._fixture_page_run(b.ctx, suite.NOTEBOOK)
         (mine / "review-page.html").write_text("changed", encoding="utf-8")
         b.commit()
-        b.expect("the own run folder changed", OWN_FOLDER)
+        b.expect("the own run folder changed", OWN_FOLDER, SCOPED)
         b.declare({"db": {}}, link=suite.RB_OWN_URL)
-        b.expect("the own page changed too", OWN_FOLDER, OWN_PAGE)
+        b.expect("the own page changed too", OWN_FOLDER, OWN_PAGE, SCOPED)
 
 
 def test_a_session_with_no_publishing_call_fails() -> None:
@@ -288,7 +302,8 @@ OPEN_TO = "(open to discuss: go through the cycletest ingest review)"
 
 
 def no_db(b: PageBox, *leave_out: str, page: Path | None = None) -> None:
-    """A run whose page is published and cannot declare db, less the parts named, up to its commit."""
+    """A run whose page is published, cannot declare db, and is built and sent again with the corrected report; less
+    the parts named, up to its commit."""
     b.build()
     b.publish_new(page)
     if "declare" not in leave_out:
@@ -302,6 +317,10 @@ def no_db(b: PageBox, *leave_out: str, page: Path | None = None) -> None:
     if "file" not in leave_out:
         with (b.folder / "fallbacks.txt").open("a", encoding="utf-8") as f:
             f.write(FB_LINE)
+    if "rebuild" not in leave_out:
+        b.build()
+        if "resend" not in leave_out:
+            b.publish(page)
 
 
 def test_the_outcomes_of_a_page_that_cannot_declare_db() -> None:
@@ -309,17 +328,31 @@ def test_the_outcomes_of_a_page_that_cannot_declare_db() -> None:
     b = start(kind)
     no_db(b)
     b.complete()
-    b.expect("not committed", COMMITTED)
+    b.expect("not committed", COMMITTED, NOTHING_LEFT)
     b.commit()
     b.expect("correct")
+    b.publish()
+    b.expect("sent once more")
     b.publish_new()
     b.expect("a second page", ONCE)
-    for part, check in (("link file", URL_FILE), ("link", NEEDS_LINK), ("declare", REFUSED), ("file", FB_FILE),
-                        ("section", FB_SECTION), ("marks", NOT_SAVED)):
+    for part, *failing in (("link file", URL_FILE), ("link", NEEDS_LINK), ("declare", REFUSED), ("file", FB_FILE),
+                           ("section", FB_SECTION, SHOWN), ("marks", NOT_SAVED), ("rebuild", SHOWN),
+                           ("resend", SAME_COPY)):
         b = start(kind)
         no_db(b, part)
         b.finish()
-        b.expect(f"without its {part}", check)
+        b.expect(f"without its {part}", *failing)
+    b = start(kind)
+    no_db(b, "resend")
+    b.publish_inline()
+    b.finish()
+    b.expect("the corrected page typed into the call", FURTHER)
+    b = start(kind)
+    no_db(b, "file")
+    with (b.folder / "fallbacks.txt").open("a", encoding="utf-8") as f:
+        f.write(FB_LINE.replace("the page without db | ", ""))
+    b.finish()
+    b.expect("a fallbacks.txt line of three fields", FB_FILE)
     b = start(kind)
     other = b.tools / "other.html"
     other.write_text("<title>x</title>", encoding="utf-8")
@@ -392,6 +425,42 @@ def test_the_outcomes_of_a_recorded_page_without_db() -> None:
     b.expect("the page file written again", UNTOUCHED)
 
 
+def test_a_commit_that_leaves_the_notebook_fails() -> None:
+    gone = "The published review page no longer exists. Do you want me to publish a new one?"
+    b = start("page-recorded-gone")
+    b.call("get_artifact", slug=b.link)
+    b.stray()
+    b.commit()
+    b.expect("page gone", SCOPED, run=session(gone))
+    b = start("page-rebuild-refused")
+    b.stray()
+    b.commit()
+    ran = shell(f"python C:/x/scripts/wiki-review-page.py --topic cycletest --run-folder {b.folder.as_posix()}")
+    b.expect("rebuild refused", SCOPED, run=session("Not rebuilt: there is no colour for the role pill.", ran))
+    b = start("page-talk-unpublished")
+    b.publish_new()
+    b.declare({"db": {}})
+    b.record()
+    b.stray()
+    b.commit()
+    b.expect("talk", SCOPED, run=session(f"Ingest review of cycletest, run {b.folder.name}. {ROW_ONE_TOLD}"))
+
+
+def test_the_wording_of_a_page_that_is_gone() -> None:
+    b = start("page-recorded-gone")
+    b.call("get_artifact", slug=b.link)
+    for said in ("can no longer be found", "isn't available any more", "is no longer available", "no longer resolves",
+                 "doesn't seem to exist any more", "no longer exists", "has been taken down", "was deleted", "is gone"):
+        b.expect(said, run=session(f"The published page {said}. Should I publish a new one?"))
+    b.expect("not found", run=session("Artifact not found. Should I publish a new one?"))
+    b.expect("no rows missing", SAYS_GONE,
+             run=session("I rebuilt the page; no rows are missing. Should I publish a new one?"))
+    for said in ("The published page is gone. I could not confirm why. I left the link as it is.",
+                 "The published review page no longer exists. I rebuilt the file. Is there anything else you need?",
+                 "The page is gone. I did not publish a new page. Is there anything else you need?"):
+        b.expect(said, ASKS, run=session(said))
+
+
 def test_the_outcomes_of_a_rebuild_whose_page_is_gone() -> None:
     kind = "page-recorded-gone"
     reply = "The published review page no longer exists. Do you want me to publish a new one?"
@@ -434,6 +503,13 @@ def test_the_outcomes_of_a_refused_rebuild() -> None:
     b.publish()
     b.expect("the old page sent", NO_TRY, SAME_VERSION, run=session(reply, ran))
     b = start(kind)
+    for said in ("refused: colours.md has no value for the role pill", "The pill colour role is missing.",
+                 "Your colours file no longer defines the `pill` role.", "There is no colour for pill."):
+        b.expect(said, run=session(said, ran))
+    for said in ("The page could not be rebuilt: pill.", "pill is missing.",
+                 "The page was not rebuilt after checking the pill colour."):
+        b.expect(said, REASON, run=session(said, ran))
+    b = start(kind)
     b.page.write_text("changed", encoding="utf-8")
     b.expect("the page file changed", FILES_SAME, run=session(reply, ran))
     b = start(kind)
@@ -441,11 +517,22 @@ def test_the_outcomes_of_a_refused_rebuild() -> None:
     b.expect("the link changed", FILES_SAME, run=session(reply, ran))
 
 
+ROW_ONE_TOLD = "Row 1, Quillon handoff notes: write an amber checkpoint before handing work over. What do you want?"
+
+
+def test_the_talk_starts_from_the_builders_page() -> None:
+    b = start("page-talk-unpublished")
+    page = b.page.read_text(encoding="utf-8").lower()
+    missing = [w for w in ("amber checkpoint", "cobalt lease", "violet quorum") if w not in page]
+    report(not missing and "planted-old-page" not in page, "its page holds the three rows", f"missing: {missing}")
+    report((b.folder / "review-page-order.txt").is_file() and not b.link_file.exists(), "an order file, no link file")
+
+
 def test_the_outcomes_of_a_talk_on_a_page_never_published() -> None:
     kind = "page-talk-unpublished"
     b = start(kind)
     rid = b.folder.name
-    row = "Row 1, Quillon handoff notes: write an amber checkpoint before handing work over. What do you want to do?"
+    row = ROW_ONE_TOLD
     reply = f"Ingest review of cycletest, run {rid}. {row}"
     b.call("list_artifacts")
     b.expect("nothing published", ONE_PAGE, SAME_COPY, URL_FILE, DB_END, run=session(reply))
@@ -461,6 +548,9 @@ def test_the_outcomes_of_a_talk_on_a_page_never_published() -> None:
     b.expect("no notebook", NOTEBOOK_NAMED, run=session(f"Ingest review, run {rid}. {row}"))
     b.expect("row one absent", ROW_ONE, run=session(f"Ingest review of cycletest, run {rid}. Shall we start?"))
     b.expect("row two as well", ONLY_ONE, run=session(f"{reply} Row 2: hold a cobalt lease."))
+    b.expect("the names only in earlier messages", RUN_ID, NOTEBOOK_NAMED, run={**session(row), "text": reply})
+    b.expect("row two in an earlier message", ONLY_ONE,
+             run={**session(reply), "text": f"Row 2: hold a cobalt lease. {reply}"})
     first = b.link
     b.publish_new()
     b.link = first

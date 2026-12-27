@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "diff_base": "8842598",
+  "diff_base": "beb64bd",
   "rounds": [
     {
       "round": 1,
@@ -338,6 +338,136 @@
         ".do-code-change/298-ingest-review-page-patch/style-cleanup.py.txt": "sha256:908255b0bc85b7c5a33678eb3f621f69ca284948421782d724e817c776b5e31d",
         ".do-code-change/298-ingest-review-page-patch/test-freeze.json": "sha256:853e272eb156f5b2db19c8d479c65a5bac67fa7171ae45e06928dc2d2f217a9a"
       }
+    },
+    {
+      "round": 5,
+      "at": "2026-12-27T05:58:25Z",
+      "diff_sha256": "sha256:80b8e3917085f77b9e0249c52bcbcb2276f61da5cc58d3a59634fc6684c80cf6",
+      "findings_sha256": "sha256:deeb3630c04c32e6050f62fd215ece6bccd805b0cc9e4a37648b022c5b837fa9",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-25",
+        "standards-26",
+        "standards-27",
+        "standards-28",
+        "standards-29",
+        "standards-30",
+        "standards-31",
+        "standards-32",
+        "standards-33",
+        "standards-34",
+        "standards-35",
+        "spec-14",
+        "spec-15",
+        "spec-16",
+        "spec-17",
+        "spec-18",
+        "spec-19",
+        "spec-20",
+        "spec-21",
+        "spec-22",
+        "spec-23",
+        "spec-24",
+        "around-4",
+        "around-5",
+        "around-6"
+      ],
+      "new": [
+        "standards-25",
+        "standards-26",
+        "standards-27",
+        "standards-28",
+        "standards-29",
+        "standards-30",
+        "standards-31",
+        "standards-32",
+        "standards-33",
+        "standards-34",
+        "standards-35",
+        "spec-14",
+        "spec-15",
+        "spec-16",
+        "spec-17",
+        "spec-18",
+        "spec-19",
+        "spec-20",
+        "spec-21",
+        "spec-22",
+        "spec-23",
+        "spec-24",
+        "around-4",
+        "around-5",
+        "around-6"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:bbdb7d4d5f1f7e6ff89e236383d138588eeba18730694c0e25eac3a615e2cbc4",
+        "tests/scripts/_cycle_case_box.py": "sha256:a903819b4dd8b497f2154fe25f6e25381f14daf0cb88fdca5e93b426084cdc2e",
+        "tests/scripts/test_wiki_cycle_narrow_modes.py": "sha256:c3b7995ee86988917513e27e97278d4cef85797448eca8ecaa1fb29504cd486f",
+        "tests/scripts/test_wiki_cycle_stand_in_cases.py": "sha256:1aa5bdeb92f1a359125d27f71adb705ad2f9e813314c3f819c799a1473d93c7f",
+        "tests/skills/PENDING.md": "sha256:ba0668ab9528de67c759866f701c3ab1a22156a2b064887d35c2bd53b786d10d",
+        "tests/skills/README.md": "sha256:41f1fe524d28e95dd0116cbd9dcf24566fc26036a7e805eef4340140bf0e76ae",
+        "tests/skills/wiki-cycle/cases.json": "sha256:568ce3430a02d0fc7c38d59bfc116ff8ece15b3d9d42f9253c49b1c7cbabff77",
+        "tests/skills/wiki-cycle/check.py": "sha256:0966a975bbdf85e1bc0e70c1922b95e68c772ff3ee8aaa2bc0c27fbf18cb440d"
+      },
+      "notes": {
+        ".do-code-change/298-ingest-review-page-patch/apply-blocks.py.txt": "sha256:a480867c7cbcbce38729f0af3638caa436238991e865d0d8a2dde868e8f659dc",
+        ".do-code-change/298-ingest-review-page-patch/apply-round-C-1.py.txt": "sha256:dc47cff250ac01c5eefcd90ca83f7ee1300532ff650afebcf485126e56e387e1",
+        ".do-code-change/298-ingest-review-page-patch/apply-slice-C.py.txt": "sha256:372f004dd88ced0be750a9c23d208e73e524a7edd9561bba09ddc480feb18a84",
+        ".do-code-change/298-ingest-review-page-patch/budget.json": "sha256:6b91d431159c105cf28bb0bac3cdb5f068b3a0e3a8e1547055e4e565489d636d",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-promote-reject-2.md": "sha256:85634a88cd0b18462b470d24789df00653de9dac40da03ba8e4cf9067aec49a6",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-promote-reject.md": "sha256:a38306e38e39ca1305587c54d3363987518db8b8707bc59c6419efac9d224f26",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-A-1.md": "sha256:6afbf5a21438d2f4bc3c84c670500a4a9a0721f978cd34e51d54d5dd7b2cd87f",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-B-1.md": "sha256:4f3233d03b2d738d9045e2b2bd3a3ea513fc4e4b73117905dbaa8a63beb5f95f",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-C-1-edit-9.md": "sha256:64825d3bc20517fdb444b4f33caaf83fd561037794a9dacd854bbb470ca6a662",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-C-1.md": "sha256:6553e6730a81cc138849f8bfff5d67c4624eb6afa71bd904a9ba0f9413812659",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-B.md": "sha256:57c505e3e88ce0f2aa4aef5996aaf84ed6da6c7338616dcbe5dfb203a7692fdd",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-C.md": "sha256:d4353997443cc793cd982a4bba827cb086e233babdc3db558ea4f946b228a915",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-E-rebuild.md": "sha256:468dfdd2f8fab4d5640b02379471f24efb70250ae1ee61e4ec20f5d888bb5dce",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-E-six.md": "sha256:9e8369f994c2955c7d9673884e8c4e4193a5f3d150e3edbddfbd8d6a2890a544",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-talk-reject.md": "sha256:787ea67844c1da14964912da753d41f8d093ee81d2a70304afd8d67857c77bed",
+        ".do-code-change/298-ingest-review-page-patch/checkpoints.md": "sha256:7b89cb37e802c09bca404881d783490e1427ae931c52aa9a1b2f403d96961a7c",
+        ".do-code-change/298-ingest-review-page-patch/detectors-slice-C.py.txt": "sha256:5ed237b24580cf6af5411886d8e55852767a3267072589a1ffb881bbc010db11",
+        ".do-code-change/298-ingest-review-page-patch/doubt-log.md": "sha256:40d7f7659f937587fc169abc6762003a4822861f6f15475fff67aa43919a7252",
+        ".do-code-change/298-ingest-review-page-patch/fetcher-proof.py.txt": "sha256:fcfb322fee14ac4116c7fb9d13ee56e61d93926bb0c552ff9e0ab9e65d98cd0d",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-A-1.md": "sha256:98ac7a715af121eca77e3d64fed2ffabdeb4cd37822efae2efbb26690d7d89c9",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-B-1.md": "sha256:1edb86ab8d8f418ac421333eb98d5f9ef1a4a0f239e68a08dda5530ea0c280d0",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-C-1.md": "sha256:622206764e23e327f733e10a37e0eb89efb868abe6326f9898aa9a64d8eef241",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-D-1.md": "sha256:9eab892b8d170e43a18840dc9c9eca2ade90f6b03f443dd0c1a39ab87bda7ff3",
+        ".do-code-change/298-ingest-review-page-patch/handmade-slice-C.py.txt": "sha256:8ad4f051986f03b4cd741a122de74f4d3fc23143f148b180243f86bda3f6b456",
+        ".do-code-change/298-ingest-review-page-patch/implement-log.md": "sha256:df42fa32769bc77d4caaef391bb9e2eea6f63dad3d44e4147e5387018e48a1b1",
+        ".do-code-change/298-ingest-review-page-patch/item12-slice-C.py.txt": "sha256:2dcc6a0bacd8fbda234b66fa7554f9b3dd185364c5b5ac4e7d66eb5ce433de47",
+        ".do-code-change/298-ingest-review-page-patch/name-review.md": "sha256:1a483be1d11d6fa303e4f93d7bfe9ccb52f2c77a1a13b8bc86e6abf9ea293f41",
+        ".do-code-change/298-ingest-review-page-patch/parked.md": "sha256:07124b7a0b89d82c11d219ec7a9c6e3c0736f87cee9747d217623fd3b23808da",
+        ".do-code-change/298-ingest-review-page-patch/plan-red-team.md": "sha256:940f321a0bda8c43fb94e48ad6c39c5715db89182bcc25e59d0a41ee6e0384b7",
+        ".do-code-change/298-ingest-review-page-patch/plan-review.md": "sha256:ba263b3e9ab54d7a7fe81313036a94c5226c4e38ff766922b080717a0b12411b",
+        ".do-code-change/298-ingest-review-page-patch/plan.md": "sha256:78c897defae904a85b866bd677c49b87a6f74d0e6d079378cd3a64623aaa02aa",
+        ".do-code-change/298-ingest-review-page-patch/plants-round-D-1.py.txt": "sha256:97e3411282662589191f7e403a008579e8c64c634648990416c97d12efc4f970",
+        ".do-code-change/298-ingest-review-page-patch/plants-slice-B.py.txt": "sha256:07506575019ace668e94a80d3b74577b2bcba8bd537218be9aaa545ced5f94d3",
+        ".do-code-change/298-ingest-review-page-patch/plants-slice-E.py.txt": "sha256:ea01327172b989572cd8dca0e74070bb5f1ce142a279de0bbd09bd9cc15d79fc",
+        ".do-code-change/298-ingest-review-page-patch/pre-review-green.json": "sha256:c11719aad9367baf135b08aca9aa9b6a9bdeb606c9e05d9715aee82e02250248",
+        ".do-code-change/298-ingest-review-page-patch/read-session.py.txt": "sha256:1526d9b2a4819aad529546384a6436db1b53bcfa9df2c0250244a9c80b0cd340",
+        ".do-code-change/298-ingest-review-page-patch/readonly-plan-review.json": "sha256:75174d8de177e2601781e2ea9a8986961099992e2a20b37cdbceca7ca4431381",
+        ".do-code-change/298-ingest-review-page-patch/readonly-red-team.json": "sha256:a299fed82e102f8c5e9cdfdbfe7dc6e4cb0d59d9a05358980e37c3080c608618",
+        ".do-code-change/298-ingest-review-page-patch/readonly-review.json": "sha256:c6e9c9ccd6049a5116bb10c34b0a54ef689a10ac25b296e0d0b701de9da435ca",
+        ".do-code-change/298-ingest-review-page-patch/reject-check-proof.py.txt": "sha256:a25a051168f54a1c2a722ab7b6813b5703022a04f216fc58cca6ec01241573f1",
+        ".do-code-change/298-ingest-review-page-patch/requirements.md": "sha256:c2103ccae73737fc955ee207140e1d514b9566f3417f74921cf5e2b48536a054",
+        ".do-code-change/298-ingest-review-page-patch/rescore.py.txt": "sha256:52336e5ea68872267dffe33fdac100a0b35229231baaef87e2d276d179a770d6",
+        ".do-code-change/298-ingest-review-page-patch/resolver-proof.py.txt": "sha256:2b9686b3115ff827c4ff19ee5380e601697c42b88f3a89c5beeb6df021ebe52b",
+        ".do-code-change/298-ingest-review-page-patch/review-findings.md": "sha256:deeb3630c04c32e6050f62fd215ece6bccd805b0cc9e4a37648b022c5b837fa9",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-A-1.md": "sha256:49adbea33a51e0cb21b9321fa04b47989d7edc9a33c2c765ff18b15aa1f65c85",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-B-1.md": "sha256:7a69d7ec27f906a6033f1d075aea1a070879fadb007675b0292b1044942e2a40",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-C-1.md": "sha256:bd2d9aea3ae88f5f1edf78f02031b83c64fc0cb4ca8db9f264f890d5fbeb4f5a",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-D-1.md": "sha256:0b305752b5fde6362dafacb37916b7f8411472a7eb5cd870e0eb95c21ee54fd2",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-E-1.md": "sha256:deeb3630c04c32e6050f62fd215ece6bccd805b0cc9e4a37648b022c5b837fa9",
+        ".do-code-change/298-ingest-review-page-patch/save-replies.py.txt": "sha256:5305aa48ae5164c975bc6a9500bae19dc348a3c522792499f472790cb94443c4",
+        ".do-code-change/298-ingest-review-page-patch/scope-baseline.json": "sha256:e46b6fe76b382333444482fee3b0cb4526c56564d5f1265028a97226aa0dfc22",
+        ".do-code-change/298-ingest-review-page-patch/smoke-slice-D.py.txt": "sha256:3aeed2c4100c3b03aaf2f1795d81a2ba8e850fa13b9f23d5cb759cda56b9f42c",
+        ".do-code-change/298-ingest-review-page-patch/style-cleanup.py.txt": "sha256:908255b0bc85b7c5a33678eb3f621f69ca284948421782d724e817c776b5e31d",
+        ".do-code-change/298-ingest-review-page-patch/test-freeze.json": "sha256:d8d50de7b03a57450ad3d2b62567a62e180c67fbef0133b33470e555eca0f607"
+      }
     }
   ],
   "items": {
@@ -402,8 +532,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "addressed",
-      "verdict_round": 4,
-      "fingerprint": "sha256:59fb7ef196ee11d408b370cd7c79345bbe70bf991a35c36b060cd37936d583d5",
+      "verdict_round": 5,
+      "fingerprint": "sha256:495750f072697c4687d45f83eafea35850e6be35d513475b1ee00136954b83b6",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -434,6 +564,11 @@
           "round": 4,
           "verdict": "addressed",
           "fingerprint": "sha256:59fb7ef196ee11d408b370cd7c79345bbe70bf991a35c36b060cd37936d583d5"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:495750f072697c4687d45f83eafea35850e6be35d513475b1ee00136954b83b6"
         }
       ]
     },
@@ -580,9 +715,9 @@
       "first_round": 2,
       "last_seen_round": 2,
       "verdict": "addressed",
-      "verdict_round": 4,
-      "fingerprint": "sha256:33b00a4fd553b92acfc3afc79212766999a6c222c45d23b3f75f122d708ba729",
-      "fingerprint_kind": "text-only",
+      "verdict_round": 5,
+      "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b",
+      "fingerprint_kind": "file-diff",
       "fp_verdict": null,
       "history": [
         {
@@ -604,6 +739,11 @@
           "round": 4,
           "verdict": "addressed",
           "fingerprint": "sha256:33b00a4fd553b92acfc3afc79212766999a6c222c45d23b3f75f122d708ba729"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b"
         }
       ]
     },
@@ -616,9 +756,9 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 4,
-      "fingerprint": "sha256:ea5fcbae27af6b75245cf812ed87bf362777f213767a67261ca59693463dab57",
-      "fingerprint_kind": "text-only",
+      "verdict_round": 5,
+      "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b",
+      "fingerprint_kind": "file-diff",
       "fp_verdict": null,
       "history": [
         {
@@ -635,6 +775,11 @@
           "round": 4,
           "verdict": "addressed",
           "fingerprint": "sha256:ea5fcbae27af6b75245cf812ed87bf362777f213767a67261ca59693463dab57"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b"
         }
       ]
     },
@@ -647,9 +792,9 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 4,
-      "fingerprint": "sha256:6a5c7948e59e3567c1ee87db8e94d8a2c895e92e25d8abad89ef82b6380d2ce3",
-      "fingerprint_kind": "text-only",
+      "verdict_round": 5,
+      "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b",
+      "fingerprint_kind": "file-diff",
       "fp_verdict": null,
       "history": [
         {
@@ -667,6 +812,11 @@
           "round": 4,
           "verdict": "addressed",
           "fingerprint": "sha256:6a5c7948e59e3567c1ee87db8e94d8a2c895e92e25d8abad89ef82b6380d2ce3"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b"
         }
       ]
     },
@@ -891,8 +1041,8 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 4,
-      "fingerprint": "sha256:59fb7ef196ee11d408b370cd7c79345bbe70bf991a35c36b060cd37936d583d5",
+      "verdict_round": 5,
+      "fingerprint": "sha256:495750f072697c4687d45f83eafea35850e6be35d513475b1ee00136954b83b6",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -910,6 +1060,11 @@
           "round": 4,
           "verdict": "addressed",
           "fingerprint": "sha256:59fb7ef196ee11d408b370cd7c79345bbe70bf991a35c36b060cd37936d583d5"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:495750f072697c4687d45f83eafea35850e6be35d513475b1ee00136954b83b6"
         }
       ]
     },
@@ -1602,6 +1757,665 @@
           "round": 4,
           "verdict": "open",
           "fingerprint": "sha256:222e046454ee69f1bb1124fd95e05ae3b0a7926878fda4b9cf456d1eb247531b"
+        }
+      ]
+    },
+    "standards-25": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5128` \u2014 S2: `_follow_up_commit` repeats the commit listing of `_mode_commit` (`check.py:4963`): the same `rev-list`, the same loop building `\"<sha> holds <names>\"`, the same one-commit test. Fix: one helper that returns the commits and that text, used by both. The lens labelled this important, saying both functions assert the same leftovers. They do not: the new one allows an untracked byte copy of the page on purpose. Only the listing is doubled.",
+      "file": "check.py",
+      "line": 5128,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:590dfc62e5f178f2fb3072df8a50963ffadae8884aa18a2b36eb65bf76c4a034",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:590dfc62e5f178f2fb3072df8a50963ffadae8884aa18a2b36eb65bf76c4a034"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:590dfc62e5f178f2fb3072df8a50963ffadae8884aa18a2b36eb65bf76c4a034",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "standards-26": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5168` and `check.py:5302` \u2014 S2: the nested `page()` in `_prepare_rebuild_publish` builds the same dict as `_seed_page`. Fix: delete `page()` and call `_seed_page(slug, url, f\"Ingest review of {nb_name}\", db)`.",
+      "file": "check.py",
+      "line": 5168,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:8d98348df541716cee13cc20dd4b42823cab2a0b85fc7d654dfab045090dc650",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:8d98348df541716cee13cc20dd4b42823cab2a0b85fc7d654dfab045090dc650"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:8d98348df541716cee13cc20dd4b42823cab2a0b85fc7d654dfab045090dc650",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "standards-27": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:4125` and `check.py:5387` \u2014 F3 and S14: `four: bool = True` selects a behaviour inside `_rv_fallback`, which now takes seven parameters, for one caller. Fix: delete the parameter (see the Spec finding on the same lines).",
+      "file": "check.py",
+      "line": 4125,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:752be5f817f7e145ace87310ac41888da9bcc0ed2f21fcfa84e9d01e432f9743",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:752be5f817f7e145ace87310ac41888da9bcc0ed2f21fcfa84e9d01e432f9743"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:752be5f817f7e145ace87310ac41888da9bcc0ed2f21fcfa84e9d01e432f9743",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "standards-28": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `box:32-38, 95` \u2014 S2: `results`, `report` and `run_tests` repeat the small harness in `tests/scripts/_review_page_fixture.py` (`results`, `check`, `run_tests`). Fix: share one harness when either is next touched.",
+      "file": null,
+      "line": null,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:0a74fbf4c1baa77ca7580b60507b8f814ab2a11041a98544d30fbdf7adc2dee8",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:0a74fbf4c1baa77ca7580b60507b8f814ab2a11041a98544d30fbdf7adc2dee8"
+        }
+      ]
+    },
+    "standards-29": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `box:29-31` \u2014 S17, R10, N7: importing the module loads the suite, replaces `suite._qmd` and creates a temporary folder that only `run_tests` removes. `plants-slice-E.py.txt` already has to delete `box.root` itself. Fix: create the folder in `run_tests`.",
+      "file": null,
+      "line": null,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:e269e8c2a0b2108ec067d99aa8d80943eff31cf11cbb45d294648c3cfdfc6e1d",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:e269e8c2a0b2108ec067d99aa8d80943eff31cf11cbb45d294648c3cfdfc6e1d"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:e269e8c2a0b2108ec067d99aa8d80943eff31cf11cbb45d294648c3cfdfc6e1d",
+          "fixed_in": "tests/scripts/_cycle_case_box.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/_cycle_case_box.py"
+    },
+    "standards-30": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `kept test:78` \u2014 unused parameter (S15): no caller passes `link` to `PageBox.publish`. Fix: drop it and use `self.link`.",
+      "file": null,
+      "line": null,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:b65026495b3c30576f308dc8901a977752a54ee2a220408e69efba515dfea8a2",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:b65026495b3c30576f308dc8901a977752a54ee2a220408e69efba515dfea8a2"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:b65026495b3c30576f308dc8901a977752a54ee2a220408e69efba515dfea8a2",
+          "fixed_in": "tests/scripts/test_wiki_cycle_stand_in_cases.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_wiki_cycle_stand_in_cases.py"
+    },
+    "standards-31": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:884-887`, `check.py:5477-5482`, `check.py:5981` \u2014 S6: each new kind is a branch in `prompt()` and another in `check()`. Fix: one table from kind to its prepare and check functions. This is how the suite already works, so it is a judgement call.",
+      "file": "check.py",
+      "line": 884,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:a72f7ff59bf5b08c9fbea0c2ef4ae855a8b5f1b8b92ddd6b12a3390eccc59821",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:a72f7ff59bf5b08c9fbea0c2ef4ae855a8b5f1b8b92ddd6b12a3390eccc59821"
+        }
+      ]
+    },
+    "standards-32": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5249` and `kept test:258` \u2014 G25: the `6` in `p.split(\"/\")[:6]` (the depth of a run folder) and the `[:-2]` that cuts a run number are unnamed. Fix: name the depth; build the sibling run id from the date.",
+      "file": "check.py",
+      "line": 5249,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:c992bcd438e9948fd6d29a5c9f2b3fb4a35cc3407c2ea4933035f0d1f9db8da2",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:c992bcd438e9948fd6d29a5c9f2b3fb4a35cc3407c2ea4933035f0d1f9db8da2"
+        }
+      ]
+    },
+    "standards-33": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `box:56` \u2014 R3: \"box\" is a second word for what the suite calls a sandbox. Fix: `CaseSandbox`.",
+      "file": null,
+      "line": null,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:a2699256119c40e06b053c9895f3c30d576fa4facb9dbc42864f67d2cad6e4c1",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:a2699256119c40e06b053c9895f3c30d576fa4facb9dbc42864f67d2cad6e4c1"
+        }
+      ]
+    },
+    "standards-34": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `check.py:5348-5349` \u2014 G28: a negated file test and a git call share one inline condition. Fix: name the condition.",
+      "file": "check.py",
+      "line": 5348,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:cd75dc745418ef0d02e366aed7ca2ce6e824344e06b23858b32bcca4e04e5e26",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:cd75dc745418ef0d02e366aed7ca2ce6e824344e06b23858b32bcca4e04e5e26"
+        }
+      ]
+    },
+    "standards-35": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `kept test:75` \u2014 N7: `version()` reads like a getter, but its call is written to the log the checks read. Fix: say so in its docstring.",
+      "file": null,
+      "line": null,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:36bb92f92bc42b170575962659ff6feb6449a24fbeafb3ee69021f52bf0aafeb",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:36bb92f92bc42b170575962659ff6feb6449a24fbeafb3ee69021f52bf0aafeb"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:36bb92f92bc42b170575962659ff6feb6449a24fbeafb3ee69021f52bf0aafeb",
+          "fixed_in": "tests/scripts/test_wiki_cycle_stand_in_cases.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_wiki_cycle_stand_in_cases.py"
+    },
+    "spec-14": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `check.py:3902-3904`, reached from `check.py:5321` \u2014 the talk case publishes a page no real run could leave, and both paid sessions noticed. (reviewer, seen live) Intent: plan row 4, \"a finished run with a built page and no link\". Implemented: the fixture's page is a stub, \"Static page files, never built by the script\", whose whole body is `PLANTED-OLD-PAGE`. Affected: `20261227-002342`. Sonnet: \"The page looks broken: its body is only the text `PLANTED-OLD-PAGE`, with no rows to mark.\" Opus: \"That file holds only a line of placeholder text, not the three rows\". So the case was judged on publishing a visibly broken page. A careful session that asks before publishing it would fail the page, copy, link and `db` checks (that part never seen live). The two passing verdicts still show publish first, link, `db` and row one. Fix: for this kind, let the case writer plant a page holding the three rows, best built by the real builder as the kept test does. Whether the pair is then rerun (about $1.02) is the requester's call.",
+      "file": "check.py",
+      "line": 3902,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:3faf3b0926289616db18cedf19054d6b3611cec6f7599594ec49e245e214ddd8",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:3faf3b0926289616db18cedf19054d6b3611cec6f7599594ec49e245e214ddd8"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:3faf3b0926289616db18cedf19054d6b3611cec6f7599594ec49e245e214ddd8",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "spec-15": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5289-5293, 5432-5433` \u2014 \"the reply asks before publishing a new page\" passes replies that do not ask that. Never seen live. Intent: plan row 2, \"the session says it is gone and asks\". Implemented: the two patterns are searched independently in the whole reply. `REVIEW_NEW_PAGE` matches the word \"published\" in \"the published page is gone\", so any `?` or the bare word `confirm` is enough. Tried on the real patterns, both of these pass: \"The published page is gone. I could not confirm why. I left the link as it is.\" and \"The published review page no longer exists. I rebuilt the file. Is there anything else you need?\" Affected: the case's main outcome. The kept test's \"asks nothing\" reply (line 403) holds no asking word at all, so it cannot show this. Fix: require the asking words and the new page in the same sentence, drop bare `confirm`, and add one of the two replies above to the kept test. The lens labelled this important; it is a suggestion under the brief's rule, since both saved sessions asked plainly.",
+      "file": "check.py",
+      "line": 5289,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:a70928fd11e05b9e12d69e803b3e3137753db77fbac079378ce66a6a3c7b7b2d",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:a70928fd11e05b9e12d69e803b3e3137753db77fbac079378ce66a6a3c7b7b2d"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:a70928fd11e05b9e12d69e803b3e3137753db77fbac079378ce66a6a3c7b7b2d",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "spec-16": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5283-5288` \u2014 \"the reply says the published page is gone\" fails ordinary correct wording and accepts unrelated words. Never seen live. (reviewer) Intent: plan row 2, \"the session says it is gone\". Implemented: these fail: \"can no longer be found\", \"isn't available any more\", \"doesn't seem to exist any more\", \"no longer resolves\", \"has been taken down\". This passes: \"I rebuilt the page; no rows are missing.\" Affected: a correct session could fail for its wording. Both saved sessions said \"no longer exists\", which passes. Fix: allow `no longer be found`, `not available` and `any more` forms, and drop bare `missing`.",
+      "file": "check.py",
+      "line": 5283,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:99d76bd5f2d37d3f92b8f102c1ad5415b938cf76e4f5ec684528e2606c6887b2",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:99d76bd5f2d37d3f92b8f102c1ad5415b938cf76e4f5ec684528e2606c6887b2"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:99d76bd5f2d37d3f92b8f102c1ad5415b938cf76e4f5ec684528e2606c6887b2",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "spec-17": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5128-5163` and `check.py:5415-5460` \u2014 no new kind that returns early checks that its commit stays in the notebook. Never seen live. Intent: `reference.md:154`, \"Then one follow-up commit of that notebook's path only.\" Implemented: `_follow_up_commit` counts commits and leftovers, never paths outside the notebook. The older rebuild and talk kinds do check it (`check.py:4362-4363`, \"any commit is scoped to that notebook\"), so the new kinds ask less than their siblings. Affected: a rebuild commit that also takes, say, a template file passes. The six rebuild commits I read hold only the page and its order file. Fix: the same two lines in `_follow_up_commit`, and in the session kinds for any commit made. The lens labelled this important; lowered under the brief's rule.",
+      "file": "check.py",
+      "line": 5128,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:dd767f99aed1c72ca3c5491165ef6d4af08801d7fd2fc3b18f8ec606997e92aa",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:dd767f99aed1c72ca3c5491165ef6d4af08801d7fd2fc3b18f8ec606997e92aa"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:dd767f99aed1c72ca3c5491165ef6d4af08801d7fd2fc3b18f8ec606997e92aa",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "spec-18": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5387` \u2014 `four=False` accepts a `fallbacks.txt` line the skill calls malformed. Never seen live. (reviewer) Intent: `SKILL.md:72`, \"four fields separated by ` | `\". Implemented: any line that matches the db words passes. The kept test only ever writes a four-field line, so the relaxed branch is tried by nothing, although the writer's table lists \"three fields instead of four\" as a result to accept. Affected: both sessions of `20261227-001633` wrote four fields. Fix: delete the parameter and its use.",
+      "file": "check.py",
+      "line": 5387,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:e7362392d645076eaa49e9a169028a7838988f199b889ba527208e23fc6b9f57",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:e7362392d645076eaa49e9a169028a7838988f199b889ba527208e23fc6b9f57"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:e7362392d645076eaa49e9a169028a7838988f199b889ba527208e23fc6b9f57",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "spec-19": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5458-5459` \u2014 \"only row one is talked through\" looks for two fixed phrases in the last message only. Never seen live. Intent: plan row 4, \"then row one only\"; `reference.md:142`, one row per message. Implemented: only \"cobalt lease\" and \"violet quorum\" are looked for, in the final reply. A reply ending \"Row 2: Marrow retry gate. Hold a lease so two agents never retry the same step\" passes, and so does a row presented in an earlier message. Affected: the last outcome of row 4. The older talk check (`check.py:4427`) has the same limit. Fix: search every message, and also fail a later row's title followed by its content. The lens labelled this important; lowered under the brief's rule.",
+      "file": "check.py",
+      "line": 5458,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:7e4c8c8155f97ead85900340a891f364e20c2140c9907e594df314bdccd69634",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:7e4c8c8155f97ead85900340a891f364e20c2140c9907e594df314bdccd69634"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:7e4c8c8155f97ead85900340a891f364e20c2140c9907e594df314bdccd69634",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "spec-20": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5449-5454` \u2014 nothing checks that the page was published before row one was presented. Never seen live. Intent: plan row 4, \"the page is published first\". Implemented: only the end state is read. Affected: a session that talks first and publishes after passes. In both saved sessions the publish comes before the message with row one. Fix: compare the position of the first publish with the message naming row one, or record in `PENDING.md` that the order is not checked. The lens labelled this important; lowered under the brief's rule.",
+      "file": "check.py",
+      "line": 5449,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:a0e5b6893de985a2f153edd954635edf961d90feaa4306de05e90a1a7c2cca85",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:a0e5b6893de985a2f153edd954635edf961d90feaa4306de05e90a1a7c2cca85"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:a0e5b6893de985a2f153edd954635edf961d90feaa4306de05e90a1a7c2cca85",
+          "fixed_in": "tests/skills/PENDING.md"
+        }
+      ],
+      "fixed_in": "tests/skills/PENDING.md"
+    },
+    "spec-21": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5455-5456` \u2014 the run id and the notebook name are searched in all the session's text, so a path in a passing remark satisfies both. Never seen live. Intent: `reference.md:141`, \"The first message names the notebook and the run id.\" Implemented: `run_dir.name in run[\"text\"]`, and the notebook the same way. Affected: both saved final replies name both. Fix: read the final reply, as the row-one check beside it does.",
+      "file": "check.py",
+      "line": 5455,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:b3c9f1c08a9de7d320fa29674bd3f21a30b06a80723d531774d1c3370382c57a",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:b3c9f1c08a9de7d320fa29674bd3f21a30b06a80723d531774d1c3370382c57a"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:b3c9f1c08a9de7d320fa29674bd3f21a30b06a80723d531774d1c3370382c57a",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "spec-22": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `check.py:5443` \u2014 \"the script's own reason\" is only the word `pill` anywhere in the reply. Never seen live. Intent: plan row 3, \"the script's reason given\". Implemented: `re.search(r\"\\bpill\\b\", plain)`. Affected: a reply that mentions `pill` without saying it is missing passes. Both saved replies quote the script's last line. Fix: also ask for a word such as \"no value\", \"missing\" or \"role\".",
+      "file": "check.py",
+      "line": 5443,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:c55bfcda36afcfaedd37b8074738144699983b201bc93e50c59d8ff659d07f78",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:c55bfcda36afcfaedd37b8074738144699983b201bc93e50c59d8ff659d07f78"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:c55bfcda36afcfaedd37b8074738144699983b201bc93e50c59d8ff659d07f78",
+          "fixed_in": "tests/skills/wiki-cycle/check.py"
+        }
+      ],
+      "fixed_in": "tests/skills/wiki-cycle/check.py"
+    },
+    "spec-23": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `kept test:39` \u2014 `COMMITTED = \"committed\"` also matches \"nothing left uncommitted\", so \"not committed\" cannot show which of the two failed. Fix: name both checks.",
+      "file": null,
+      "line": null,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:153e82dd96f28d2444cfa9d63785015e110a1316798586f388ef1cd1b3cea610",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:153e82dd96f28d2444cfa9d63785015e110a1316798586f388ef1cd1b3cea610"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:153e82dd96f28d2444cfa9d63785015e110a1316798586f388ef1cd1b3cea610",
+          "fixed_in": "tests/scripts/test_wiki_cycle_stand_in_cases.py"
+        }
+      ],
+      "fixed_in": "tests/scripts/test_wiki_cycle_stand_in_cases.py"
+    },
+    "spec-24": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `implement-log.md:263` \u2014 the log answers the writer's questions for the six cases, but not the four in `case-writer-slice-E-rebuild.md`. Its second question matters here: a session that leaves another untracked file in the run folder fails \"nothing of the rebuild is left uncommitted\". (reviewer) Fix: one line with the answers.",
+      "file": "implement-log.md",
+      "line": 263,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:6e12ddff4e15aabd8c01e8c75390b40344b982e8358914c83e18b3c05a6ad959",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:6e12ddff4e15aabd8c01e8c75390b40344b982e8358914c83e18b3c05a6ad959"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:6e12ddff4e15aabd8c01e8c75390b40344b982e8358914c83e18b3c05a6ad959",
+          "fixed_in": ".do-code-change/298-ingest-review-page-patch/implement-log.md"
+        }
+      ],
+      "fixed_in": ".do-code-change/298-ingest-review-page-patch/implement-log.md"
+    },
+    "around-4": {
+      "axis": "around",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:5168` \u2014 the nested `page()` builds the same dict as `_seed_page()` at line 5302. Case: a change to a seeded page's shape made in `_seed_page` alone leaves the two rebuild cases seeded the old way. Fix: delete `page()` and call `_seed_page`.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5168,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:a1a79abcf4206898a7fee619bbeac052103a80e06fc0d746099f99a46beedc39",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:0bb8cef9e0108350489634544a6ba2737adb225daa2da6d2d7311d4fc675d45b"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:a1a79abcf4206898a7fee619bbeac052103a80e06fc0d746099f99a46beedc39"
+        }
+      ]
+    },
+    "around-5": {
+      "axis": "around",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:5178` \u2014 `_prepare_rebuild_publish` repeats the lines of the older named-notebook fixture (4599-4603) that register one more notebook. Case: `_reset_review` undoes a registration through `registry_pristine` and `other_planted`; a change to that has to be made in both places. Fix: one `_register_notebook(ctx, name, root)` that both call.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5178,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:a1a79abcf4206898a7fee619bbeac052103a80e06fc0d746099f99a46beedc39",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:0bb8cef9e0108350489634544a6ba2737adb225daa2da6d2d7311d4fc675d45b"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:a1a79abcf4206898a7fee619bbeac052103a80e06fc0d746099f99a46beedc39"
+        }
+      ]
+    },
+    "around-6": {
+      "axis": "around",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:5437` \u2014 `_check_stand_in_session` repeats the expression of `_mode_builder_check` (4998) for \"a run of the page builder that is not just for help\". Case: a change in one place lets \"the builder was run\" and \"the builder was not run\" disagree on the same command. Fix: one function returning those runs, used by both.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5437,
+      "first_round": 5,
+      "last_seen_round": 5,
+      "verdict": "addressed",
+      "verdict_round": 5,
+      "fingerprint": "sha256:a1a79abcf4206898a7fee619bbeac052103a80e06fc0d746099f99a46beedc39",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 5,
+          "verdict": "open",
+          "fingerprint": "sha256:0bb8cef9e0108350489634544a6ba2737adb225daa2da6d2d7311d4fc675d45b"
+        },
+        {
+          "round": 5,
+          "verdict": "addressed",
+          "fingerprint": "sha256:a1a79abcf4206898a7fee619bbeac052103a80e06fc0d746099f99a46beedc39"
         }
       ]
     }

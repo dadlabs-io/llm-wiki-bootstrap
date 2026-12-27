@@ -74,3 +74,12 @@ Re-read against the build: `CHANGELOG.md` (the #298 entry), `skills/wiki-cycle/w
 ## Docs revisit, slice E — 2026-12-27
 
 Re-read against the build: `CHANGELOG.md` (the #298 entry), `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `wiki-seed/user-guide.md`, `tests/skills/PENDING.md` (the #298 rows), `tests/skills/README.md` (the stand-in's section). Differences: none that changes a confirmed behaviour. `PENDING.md` names the eight cases' runs and cost, the rebuild that is not a clean red then green (Decision 5), and the page's own copy of the report after a failed `db` declaration. `CHANGELOG.md` and the README name the new kept test. No notebook page was touched, so no hash and no prior HEAD.
+
+## Morning page answers, 2026-12-27 (given before going to bed, on the page "llm-wiki-bootstrap: overnight questions")
+- Q1 install: **A**, install when the final checks are green. Note: "yes if its all done, please do thjat. We can patch and differences in the mroning"
+- Q2 push: **A**, merge into main and push, after the install.
+- Q3 the 36 older cases ($133.45 at their last saved costs): **A**, skip them; run one only when a change touches what it tests. This closes step 25.
+- Q4 the published page's report when `db` cannot be declared: **C**, in this patch, with one more paid test (about $2). A design change: the page is built again and sent to the same link after the report is corrected.
+- Q5 send the pre-review suggestion to agent-builder: **A**. Q6 delete the test page "Ingest review — cycletest 2026-12-26-01": **A**.
+- A1 (the talk fixture gets a real page and is rerun) and A2 (no clean red then green for the rebuild): accepted.
+- A3 suggestions that only tidy the test code stay open: **A**, and "make a list of the minor ones and make a card with those items on it. We should reimagine it later and see if any make sense to do or are they just backlog items for someday".

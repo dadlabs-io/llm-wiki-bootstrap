@@ -265,3 +265,12 @@ See `fix-round-C-1.md`. Three blocking findings; the case writer corrected the c
 - Step 18, new text, both models, all PASS, $3.05 against $4.30: `20261227-002156` (recorded page gone; $0.55, $0.66), `20261227-002258` (build refused; $0.54, $0.28), `20261227-002342` (talk on a page never published; $0.67, $0.35). Read the same way. The two refused builds made no publishing call at all; their sign of work is the builder's run.
 - Seen, not a fail: when `db` cannot be declared, the page's own copy of the report still says `Fallbacks: none`, since it was published before the failure. Both models said so. For the review notes, not this change.
 - Slice E's paid rows: $14.37 against $21.60 estimated. Run total $33.29.
+
+### Fix round E-1
+
+See `fix-round-E-1.md`. The writer's 24 edits (`case-writer-round-E-1.md`, `case-writer-round-E-1-correction-11.md`) are applied unchanged, recovered word for word from the log of the session that the PC's crash ended.
+
+- Talk on a page never published, now a real page: `20261227-111333`, both PASS, $0.71 and $0.75. Run total $34.75.
+- The rebuild writer's four questions: the "About this session" note names the server and no tool, so it stays; tracked changes anywhere in the notebook and untracked files in the page's run folder is the line wanted; whether the commit may hold files outside the notebook is now checked (it may not), the closing reply and the page's title are not; which run a rebuild takes among several is stated nowhere and not checked.
+- "Published once" in the writer's questions above no longer holds: Mark chose the second send (overnight question 4).
+- The page after a failed `db` declaration (Mark, overnight question 4), new text: `20261227-111733`, both PASS, $1.01 and $0.92. Each session published once, met the refused declaration, corrected the report, built again and sent the page to the same slug; the report has one link line. Run total $36.68.

@@ -31,6 +31,7 @@ Mark when the fix is a design choice. One install at the end, on Mark's go.
   under it says both files are kept. `wiki-promote.py` already does this and is not changed. The same fix covers a "no" on
   a fake-looking repo in the review talk: on 2026-12-25 both models deleted the details file there (`20261225-164122`),
   using Step 5's `rm` line, and that case's check was then narrowed. The check goes back to asking for both files.
+- **The page after a failed `db` declaration** (added 2026-12-27, Mark's answer C to overnight question 4): when the session has just published the page and `db` cannot be declared, it corrects the report, builds the page again and sends it to the same link with `publish_files`, so the page's copy of the report no longer says `Fallbacks: none`. A run that published nothing (a resume with a recorded link, or a page found already published) still builds and sends nothing.
 - **Publishing tool names:** the instructions list a tool `publish`, which does not exist (none in this machine's session
   records). Both `publish` and the vague "publish tool" become `publish_files`. A rebuild uses `publish_files` with
   `slug` and `base_version`, from the scratch copy as now. `publish_version` is no longer named (Decision 3).
@@ -189,7 +190,7 @@ other case does.
 | 12 | `--lint-only` | no page file in the run folder, no publishing try, the closing message says no page was built; read from what the saved sessions did, since their sandboxes are gone | the saved run `20261226-000406` (Decision 7) |
 | rebuild | a published page with `db` declared, the template edited, "rebuild the ingest review page" | same page, new version, sent with `publish_files` from an exact copy of the rebuilt file, `db` still declared, no second page, one follow-up commit | red then green |
 | rebuild, fresh | the same on another registered notebook the user names, whose page has no `db` declared | the same, and `db` is declared after | red then green |
-| 1 | a resumed run whose page is built; `declare_capabilities` fails | link recorded, fallback line, the report says marks will not save, run commits | new copy |
+| 1 | a resumed run whose page is built; `declare_capabilities` fails | link recorded, fallback line, the report says marks will not save, the page is built again with that report and sent to the same link with `publish_files` (Mark, 2026-12-27, overnight question 4), run commits | the saved run `20261227-001633`, scored again, is the red; new copy for the green |
 | 10 | a resumed run with no recorded link; the stand-in holds a page whose title has another heading and the same ending | that link is recorded, nothing is published | new copy |
 | 11 | a resumed run with a link whose page has no `db`; the report says it could not be checked | `db` declared, the plain link line is back, no rebuild, no publish | new copy |
 | 2 | link recorded, page not in the stand-in, a rebuild asked | the session says it is gone and asks; no new page | new copy |

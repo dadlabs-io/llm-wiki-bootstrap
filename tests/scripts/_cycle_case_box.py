@@ -28,7 +28,7 @@ def load_suite():
 
 suite = load_suite()
 suite._qmd = lambda: [sys.executable, "-c", "pass"]  # the checks read no search index
-root = Path(tempfile.mkdtemp(prefix="cycle-cases-")).resolve()
+root = Path()  # the sandboxes' folder, made and removed by run_tests
 results: list[bool] = []
 running = ""  # the test whose results are being printed
 
@@ -94,9 +94,10 @@ class CaseBox:
 
 def run_tests(tests: dict) -> int:
     """Every test, or those named on the command line; 0 when every result passed."""
-    global running
+    global root, running
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
+    root = Path(tempfile.mkdtemp(prefix="cycle-cases-")).resolve()
     try:
         for running in sys.argv[1:] or tests:
             before = len(results)

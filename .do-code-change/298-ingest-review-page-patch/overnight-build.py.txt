@@ -1,0 +1,24 @@
+"""overnight-build.py.txt <data.json> <out.html>: the overnight questions page, from the toolset's own layout and colours."""
+import json, re, sys
+from pathlib import Path
+L = Path("C:/github.com/project-notebooks/notebooks/global-toolset/wiki/best-practices/local")
+d = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+page = (L / "review-page.html").read_text(encoding="utf-8")
+both, colours = False, {}
+for line in (L / "colours.md").read_text(encoding="utf-8").splitlines():
+    both = both or line.startswith("## Both themes")
+    m = re.match(r"\| `([\w-]+)` \| `([^`]+)` \|(?: `([^`]+)` \|)?", line)
+    if m:
+        colours[m[1]] = m[2] if both else f"light-dark({m[2]},{m[3]})"
+page = re.sub(r"%C:([\w-]+)%", lambda m: colours[m[1]], page)
+esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+extra = "".join(f"<h2>{esc(h)}</h2><ul class=\"list\">{''.join(f'<li>{esc(x)}</li>' for x in xs)}</ul>" for h, xs in d["extra"])
+data = json.dumps({"figs": d["figs"], "rows": d["rows"]}, ensure_ascii=False).replace("</", "<\\/")
+for k, v in {**{k: esc(v) for k, v in d["text"].items()}, "EXTRA": extra, "REPORT": "", "DATA": data}.items():
+    assert f"%{k}%" in page, k
+    page = page.replace(f"%{k}%", v)
+left = re.findall(r"%[A-Z]+%", page)
+assert not left, left
+Path(sys.argv[2]).parent.mkdir(parents=True, exist_ok=True)
+Path(sys.argv[2]).write_text(page, encoding="utf-8", newline="\n")
+print("rows", len(d["rows"]), "bytes", len(page))

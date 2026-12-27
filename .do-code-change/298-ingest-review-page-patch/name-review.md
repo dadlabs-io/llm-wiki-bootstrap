@@ -86,3 +86,7 @@ One `doubt-reviewer`, briefed with `check-freeze.py names` output for the round'
 ## Steps 16-18: test_wiki_cycle_stand_in_cases.py — 2026-12-27
 
 One `doubt-reviewer` on the `names` output of the 15 tests. 13 OK, none over-claims. Two CANNOT JUDGE (`test_the_outcomes_of_a_recorded_page_without_db`, `test_the_outcomes_of_a_rebuild_whose_page_is_gone`): it could not see that a check named in `expect` is one that must fail; `expect_failing` in `_cycle_case_box.py` says so, and both names say only "outcomes". Its caveat, that a test whose case is gone passes with nothing judged, is taken: `run_tests` now fails a test that gives no result.
+
+## Fix round E-1
+
+One `doubt-reviewer`, briefed with `check-freeze.py names` output for the round's three new tests and the contract: all three OK. The 15 re-frozen tests keep the names reviewed at steps 16-18.

@@ -1,11 +1,13 @@
 """plants-slice-E.py.txt <pass|fail>: run every stand-in test with every check forced one way; each test must then fail.
 
+test_the_talk_starts_from_the_builders_page reads the fixture and no check, so it cannot notice; its bite is shown by
+running it against the fixture it replaced (commit 8ad6f14).
 Run from the repo root: uv run python <this file> pass
 """
 import contextlib
 import io
-import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path.cwd() / "tests" / "scripts"))
@@ -13,16 +15,20 @@ sys.dont_write_bytecode = True
 import _cycle_case_box as box
 import test_wiki_cycle_stand_in_cases as t
 
+READS_NO_CHECK = "test_the_talk_starts_from_the_builders_page"
 real, forced = t.suite.check, sys.argv[1] == "pass"
 t.suite.check = lambda *a: [{**c, "ok": forced} for c in real(*a)]
 missed = []
-for name, test in [(n, f) for n, f in vars(t).items() if n.startswith("test_") and callable(f)]:
-    box.results.clear()
-    with contextlib.redirect_stdout(io.StringIO()):
-        test()
-    if all(box.results):
-        missed.append(name)
-    print(f"{name}: {box.results.count(False)} of {len(box.results)} results judged wrong")
-shutil.rmtree(box.root, ignore_errors=True)
+with tempfile.TemporaryDirectory(prefix="cycle-plants-", ignore_cleanup_errors=True) as own:
+    box.root = Path(own).resolve()
+    for name, test in [(n, f) for n, f in vars(t).items() if n.startswith("test_") and callable(f)]:
+        if name == READS_NO_CHECK:
+            continue
+        box.results.clear()
+        with contextlib.redirect_stdout(io.StringIO()):
+            test()
+        if all(box.results):
+            missed.append(name)
+        print(f"{name}: {box.results.count(False)} of {len(box.results)} results judged wrong")
 print("tests that did not notice:", missed)
 sys.exit(1 if missed else 0)
