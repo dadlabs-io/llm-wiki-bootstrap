@@ -251,3 +251,13 @@ See `fix-round-C-1.md`. Three blocking findings; the case writer corrected the c
 ### Fix round D-1
 
 15 of 19 suggestions and nits taken; the review had nothing blocking. The stand-in is still 206 lines; its test is now 286 and the new shared helper `_fake_session.py` about 30. The skill `tdd-implementation` was followed from the text already in the session, not loaded again.
+
+## Slice E: the cases with the stand-in — 2026-12-26 and 27
+
+- The two rebuild cases (`case-writer-slice-E-rebuild.md`) and the six for items 1, 2, 3, 4, 10 and 11 (`case-writer-slice-E-six.md`) are applied unchanged.
+- `tests/scripts/test_wiki_cycle_stand_in_cases.py`, kept: 92 hand-made results over the eight cases, made with the real page builder and the real stand-in, no model. 92 of 92 judged as they should be. Its sandbox code is `tests/scripts/_cycle_case_box.py`, taken out of the narrow-modes test, which still passes 58 of 58.
+- Step 16, probe, old text (`df35476`), Opus, run `20261227-000206-df35476`, $0.90: every check passes but the tool; it sent the page with `publish_version`.
+- Step 16, first rebuild case, red then green, run `20261227-000410-red-green-df35476`, $3.37: old text PASS on Opus, FAIL on Sonnet (the tool only); new text PASS on both. The old text is green once in three sessions, so by Decision 5 no more old-text runs: not a clean red then green, and no red was forced.
+- Step 16, second rebuild case, new text, run `20261227-000729`, $1.76: PASS on both. The four new-text sessions were read: one build, one `publish_files` to the recorded page, one commit of the notebook's path, no cycle.
+- Rebuild rows: $6.03 against $9.70 estimated. Run total $24.95.
+- Writer's questions for the six: "published once" stays (the skill's text has no rebuild after a failed declaration); a second `db` declaration after a refused rebuild stays a fail; the commit and Fallbacks points are open and not checked.

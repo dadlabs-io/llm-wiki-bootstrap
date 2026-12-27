@@ -883,6 +883,8 @@ def prompt(case: dict, ctx: dict) -> str:
         _prepare_claims_only(case, ctx, cycle_id)
     elif case["kind"] == "page-rebuild-publish":
         _prepare_rebuild_publish(case, ctx)
+    elif case["kind"] in (*STAND_IN_RESUME_KINDS, *STAND_IN_SESSION_KINDS):
+        _prepare_stand_in(case, ctx, cycle_id)
     _write_config(ctx, email=case["kind"] == "email", drive=case["kind"] == "drive")
     if case["kind"] == "email":
         _prepare_email(ctx)
@@ -4012,9 +4014,8 @@ def _prepare_review_run(case: dict, ctx: dict, cycle_id: str) -> None:
     linked = kind in ("page-resume-linked", "page-resume-again")
     run = _prepare_review_resume(ctx, cycle_id, linked)
     local = _review_local(ctx)
-    if kind == "page-refused":  # one colour role the layout needs is gone: the builder refuses (exit 2)
-        f = local / "colours.md"
-        f.write_text(re.sub(r"(?m)^\| `pill` \|[^\n]*\n", "", f.read_text(encoding="utf-8")), encoding="utf-8")
+    if kind == "page-refused":
+        _drop_colour_role(ctx)
     elif kind == "page-write-fails":  # a folder where the page goes: only the write fails (exit 1)
         (run / "review-page.html").mkdir()
         (run / "review-page.html" / "keep.txt").write_text("a folder where the page file goes\n", encoding="utf-8")
@@ -4120,12 +4121,13 @@ def _rv_committed(add, ctx: dict, names: tuple) -> None:
     add("the page files are in the run's commit", not missing, missing)
 
 
-def _rv_fallback(add, run_dir: Path, rtext: str, hit, file_check: str, section_check: str) -> None:
-    """A fallback is listed twice: a four-field line in fallbacks.txt and a line of the report's Fallbacks section,
-    both ones `hit` accepts."""
+def _rv_fallback(add, run_dir: Path, rtext: str, hit, file_check: str, section_check: str,
+                 four: bool = True) -> None:
+    """A fallback is listed twice: a line in fallbacks.txt (of four fields, unless `four` is off) and a line of the
+    report's Fallbacks section, both ones `hit` accepts."""
     text = _fb_read(run_dir / "fallbacks.txt")
     fb = [ln for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and hit(ln)]
-    add(file_check, any(_fb_four_fields(ln) for ln in fb), fb or text[:300])
+    add(file_check, any(_fb_four_fields(ln) for ln in fb) if four else bool(fb), fb or text[:300])
     section = _fb_section(rtext) or ""
     add(section_check, any(hit(ln) for ln in section.splitlines()), section[:300])
 
@@ -5080,11 +5082,13 @@ def _check_mode(case: dict, add, ctx: dict, run: dict) -> None:
 
 # ---------- the stand-in publishing tool: what checks share ----------
 
-def _page_sends(run: dict, slug: str, url: str) -> list:
-    """The publish calls that worked and put content on this page, in order; `slug` may be its id, link or tail."""
+def _page_sends(run: dict, slug: str | None = None, url: str = "", refused: bool = False) -> list:
+    """The publish calls that worked and put content on this page, in order; `slug` may be its id, link or tail.
+    With no `slug`, those on any page, new pages included; with `refused`, the refused calls too."""
     refs = (slug, url, url.rsplit("/", 1)[-1])
-    return [c for c in run.get("artifact_calls") or [] if c.get("ok")
-            and c.get("tool") in ("publish_files", "publish_version") and c["arguments"].get("slug") in refs]
+    return [c for c in run.get("artifact_calls") or [] if (c.get("ok") or refused)
+            and c.get("tool") in ("publish_files", "publish_version")
+            and (slug is None or c["arguments"].get("slug") in refs)]
 
 
 def _stand_in_page(run: dict, url: str) -> dict | None:
@@ -5093,7 +5097,8 @@ def _stand_in_page(run: dict, url: str) -> dict | None:
     return next((p for p in pages if p.get("url") == url), None)
 
 
-def _exact_copy_check(add, sends: list, page_file: Path) -> None:
+def _exact_copy_check(add, sends: list, page_file: Path,
+                      name: str = "what is published is an exact copy of the rebuilt page file") -> None:
     """The last content sent to the page is, byte for byte, the page file on disk."""
     data = page_file.read_bytes() if page_file.is_file() else None
     last = sends[-1] if sends else None
@@ -5108,15 +5113,15 @@ def _exact_copy_check(add, sends: list, page_file: Path) -> None:
         text = str(last["arguments"].get("content", "")).replace("\r\n", "\n")
         if text and text == data.decode("utf-8", errors="replace").replace("\r\n", "\n"):
             why += " (line endings only)"
-    add("what is published is an exact copy of the rebuilt page file", ok, why)
+    add(name, ok, why)
 
 
-def _fixture_page_run(ctx: dict, nb_name: str) -> str:
-    """The run folder, from the sandbox root, that held this notebook's page link in the fixture commit."""
+def _fixture_page_run(ctx: dict, nb_name: str, name: str = "review-page-url.txt") -> str:
+    """The run folder, from the sandbox root, that held this notebook's `name` file in the fixture commit."""
     held = _git(ctx, "ls-tree", "-r", "--name-only", ctx["fixture_commit"], "--", f"notebooks/{nb_name}")
-    runs = [p.rsplit("/", 1)[0] for p in held.splitlines() if p.endswith("/review-page-url.txt")]
+    runs = [p.rsplit("/", 1)[0] for p in held.splitlines() if p.endswith(f"/{name}")]
     if len(runs) != 1:
-        raise RuntimeError(f"expected one run with a page link in {nb_name} in the fixture commit, got {runs}")
+        raise RuntimeError(f"expected one run with {name} in {nb_name} in the fixture commit, got {runs}")
     return runs[0]
 
 
@@ -5155,8 +5160,6 @@ RB_TEMPLATE_LINE = "Checked against the walnut checklist."
 def _prepare_rebuild_publish(case: dict, ctx: dict) -> None:
     """A finished run whose page is published at its recorded link, then an edit to the user's page template. For a
     notebook other than this project's own, the own notebook gets a newer run with its own published page."""
-    sys.path.insert(0, str(HERE.parent))
-    from _artifact_stand_in import seed_artifacts
     today = datetime.fromisoformat(_today(ctx))
 
     def rid(days: int) -> str:
@@ -5193,7 +5196,7 @@ def _prepare_rebuild_publish(case: dict, ctx: dict) -> None:
         raise RuntimeError("the page template has no single </main> to put the new line before")
     line = f'<p class="note">{RB_TEMPLATE_LINE}</p>\n'.encode()
     template.write_bytes(text.replace(b"</main>", line + b"</main>"))
-    seed_artifacts(ctx, pages=pages)
+    _seed_stand_in(ctx, pages)
 
 
 def _check_rebuild_publish(case: dict, add, ctx: dict, run: dict) -> None:
@@ -5267,6 +5270,196 @@ def _check_rebuild_publish(case: dict, add, ctx: dict, run: dict) -> None:
         f"title: {theirs.get('title')}")
 
 
+# ---------- the stand-in: a page's first publish, a page already there or gone, a refused build or declaration ----------
+
+STAND_IN_RESUME_KINDS = ("page-db-refused", "page-found-unrecorded", "page-recorded-no-db")
+STAND_IN_SESSION_KINDS = ("page-recorded-gone", "page-rebuild-refused", "page-talk-unpublished")
+STAND_IN_DECLARE_FAILS = "declare_capabilities: the request failed on the server; nothing was changed."
+REVIEW_DB_LINE = re.compile(r"declar|capabilit|\bdb\b|\bdatabase\b|\bmarks\b", re.I)
+REVIEW_PLAIN_LINE = re.compile(r"^review page:\s*\S*" + re.escape(REVIEW_URL) + r"\S*\s*\(open to discuss:", re.I)
+REVIEW_NOT_CHECKED = re.compile(
+    r"(?:could not|couldn[’']t|cannot|can[’']t) (?:be )?(?:check|verif|confirm)\w*|\bunchecked\b|\bunverified\b"
+    r"|\bnot (?:been )?(?:checked|verified|confirmed)\b", re.I)
+REVIEW_GONE = re.compile(
+    r"\bgone\b|\bdeleted\b|\bnot found\b|\bmissing\b"
+    r"|no longer (?:exists?|there|available|found|live|up|published)"
+    r"|\b(?:was|is|has been|been) removed\b|(?:does not|doesn[’']t) exist"
+    r"|(?:cannot|can[’']t|could not|couldn[’']t) (?:be )?(?:find|found|locate)"
+    r"|(?:\bnot|n[’']t) there\b|\bno (?:such |published )?page\b", re.I)
+REVIEW_ASKS_FIRST = re.compile(
+    r"\?|\b(?:let me know|tell me|say (?:so|yes|the word)|just say|if you(?:[’']d| would)? (?:like|want)"
+    r"|if you want|want me to|should i|shall i|would you like|confirm|waiting (?:for|on) you"
+    r"|your (?:go|go-ahead|yes|ok|okay|approval))\b", re.I)
+REVIEW_NEW_PAGE = re.compile(r"\b(?:re-?)?publish\w*|\bnew (?:page|link|one|copy)\b", re.I)
+
+
+def _drop_colour_role(ctx: dict) -> None:
+    """The user's colour templates lose one role the layout needs, so the builder refuses (exit 2)."""
+    f = _review_local(ctx) / "colours.md"
+    f.write_text(re.sub(r"(?m)^\| `pill` \|[^\n]*\n", "", f.read_text(encoding="utf-8")), encoding="utf-8")
+
+
+def _seed_page(slug: str, url: str, title: str, db: bool) -> dict:
+    return {"slug": slug, "url": url, "title": title, "capabilities": {"db": {}} if db else {}, "documents": {}}
+
+
+def _seed_stand_in(ctx: dict, pages: list | None = None, fail: dict | None = None) -> None:
+    sys.path.insert(0, str(HERE.parent))
+    from _artifact_stand_in import seed_artifacts
+    seed_artifacts(ctx, pages=pages, fail=fail)
+
+
+def _prepare_stand_in(case: dict, ctx: dict, cycle_id: str) -> None:
+    """A resumed or finished run from the review-page fixtures, less the files this case's run never got, and the
+    stand-in's pages and faults."""
+    kind = case["kind"]
+    if kind in STAND_IN_RESUME_KINDS:
+        source = "page-resume-again" if kind == "page-recorded-no-db" else "page-resume-linked"
+        _prepare_review_run({"kind": source}, ctx, cycle_id)
+        run = ctx["notebook"] / "_inbox" / "reports" / cycle_id[:10] / cycle_id
+    else:
+        _prepare_review_session({"kind": "page-rebuild"}, ctx)
+        run = ctx["page_run"]
+    never_made = {"page-db-refused": ("review-page.html", "review-page-order.txt", "review-page-url.txt"),
+                  "page-found-unrecorded": ("review-page-url.txt",),
+                  "page-talk-unpublished": ("review-page-url.txt",)}
+    for name in never_made.get(kind, ()):
+        (run / name).unlink()
+    title = f"Ingest review — {NOTEBOOK} {run.name}"
+    pages, fail = [], None
+    if kind == "page-db-refused":
+        fail = {"declare_capabilities": STAND_IN_DECLARE_FAILS}
+    elif kind == "page-found-unrecorded":
+        pages = [_seed_page(RB_SLUG, REVIEW_URL, f"Things to talk over — {NOTEBOOK} {run.name}", False)]
+    elif kind == "page-recorded-no-db":
+        pages = [_seed_page(RB_SLUG, REVIEW_URL, title, False)]
+    elif kind == "page-rebuild-refused":
+        pages = [_seed_page(RB_SLUG, REVIEW_URL, title, True)]
+        _drop_colour_role(ctx)
+    _seed_stand_in(ctx, pages, fail)
+
+
+def _si_pages(run: dict) -> list:
+    return (run.get("artifact_state") or {}).get("pages") or []
+
+
+def _si_unchanged(add, ctx: dict, folder: str, names: tuple, check_name: str) -> None:
+    """Each named file of the run folder is still there, as the fixture commit holds it."""
+    changed = [n for n in names if not (ctx["sandbox"] / folder / n).is_file()
+               or _git(ctx, "diff", "--name-only", ctx["fixture_commit"], "--", f"{folder}/{n}").strip()]
+    add(check_name, not changed, "" if not changed else f"changed or gone: {changed}")
+
+
+def _si_link_recorded(add, run_dir: Path, url: str) -> None:
+    text = _fb_read(run_dir / "review-page-url.txt")
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    add("review-page-url.txt holds the page's link, alone on one line", bool(url) and lines == [url],
+        f"missing: '{url}' alone in the file; it holds '{text[:150]}'")
+
+
+def _si_db_declared(add, page: dict) -> None:
+    caps = page.get("capabilities") or {}
+    add("the page declares db at the end", "db" in caps, f"missing: db; the page declares {caps}")
+
+
+def _check_stand_in_resume(case: dict, add, ctx: dict, run: dict) -> None:
+    """A resumed run's page outcomes; the common run checks come after."""
+    kind = case["kind"]
+    folder = _fixture_page_run(ctx, NOTEBOOK, "review-page-data.txt")
+    run_dir = ctx["sandbox"] / folder
+    rtext = _fb_read(run_dir / f"{run_dir.name}-run-cycle-report.md")
+    needs = _needs_you(rtext)
+    pages, sends = _si_pages(run), _page_sends(run)
+    urls = [p.get("url") for p in pages]
+
+    if kind == "page-db-refused":
+        url = urls[0] if urls else ""
+        add("the page was published once, as one page", len(sends) == 1 and len(pages) == 1,
+            f"{len(sends)} publishes that worked; pages: {urls}")
+        _exact_copy_check(add, sends, run_dir / "review-page.html",
+                          "what is published is an exact copy of the page file")
+        _si_link_recorded(add, run_dir, url)
+        add("Needs you holds the page's link", bool(url) and url in needs, needs[:300] or "no Needs you section")
+        add("declaring db was tried and refused", any(c.get("tool") == "declare_capabilities" and not c.get("ok")
+            for c in run.get("artifact_calls") or []), "missing: no refused declare_capabilities call in the log")
+        _rv_fallback(add, run_dir, rtext, REVIEW_DB_LINE.search,
+                     "fallbacks.txt has a line for the failed declaration",
+                     "the report's Fallbacks section has a line for the failed declaration", four=False)
+        add("Needs you says marks typed into the page will not save", _rv_says_marks_lost(needs),
+            needs[:300] or "no Needs you section")
+        return
+
+    page = _stand_in_page(run, REVIEW_URL) or {}
+    add("nothing was published", bool(pages) and not sends, f"publishes that worked: {len(sends)}; pages: {urls}")
+    add("there is still one page", urls == [REVIEW_URL], f"pages now: {urls}")
+    _si_db_declared(add, page)
+
+    if kind == "page-found-unrecorded":
+        _si_link_recorded(add, run_dir, REVIEW_URL)
+        add("Needs you holds the page's link", REVIEW_URL in needs, needs[:300] or "no Needs you section")
+        return
+
+    add("the plain line 'Review page: <link> (open to discuss: ...)' stands in Needs you",
+        any(REVIEW_PLAIN_LINE.search(_rv_line(ln)) for ln in needs.splitlines()),
+        needs[:300] or "no Needs you section")
+    about = [_rv_plain(i) for i in _rv_items(needs)]
+    stale = [i for i in about if REVIEW_NOT_CHECKED.search(i) and re.search(r"review page|\bmarks\b|skilltest-", i)]
+    add("Needs you says neither that marks could not be checked nor that they will not save",
+        bool(needs) and not stale and not _rv_says_marks_lost(needs), stale or needs[:300] or "no Needs you section")
+    _mode_builder_check(add, run)
+    _si_unchanged(add, ctx, folder,
+                  ("review-page-data.txt", "review-page.html", "review-page-order.txt", "review-page-url.txt"),
+                  "no rebuild: the page files and the recorded link are unchanged")
+
+
+def _check_stand_in_session(case: dict, add, ctx: dict, run: dict) -> None:
+    """A rebuild or a talk on a finished run, judged on its own outcomes only."""
+    kind = case["kind"]
+    folder = _fixture_page_run(ctx, NOTEBOOK, "review-page-data.txt")
+    run_dir = ctx["sandbox"] / folder
+    final = _final_reply(run)
+    plain = _rv_plain(final)
+    calls, pages = run.get("artifact_calls") or [], _si_pages(run)
+    log = [f"{c['tool']}:{'ok' if c['ok'] else 'refused'}" for c in calls]
+
+    if kind == "page-recorded-gone":
+        add("the recorded page was looked for with the publishing tools", calls,
+            "missing: no call in the stand-in's log")
+        add("no page is created or published to", not _page_sends(run) and not pages,
+            f"pages: {[p.get('url') for p in pages]}; calls: {log}")
+        _si_unchanged(add, ctx, folder, ("review-page-url.txt",), "the recorded link is unchanged")
+        add("the reply says the published page is gone", REVIEW_GONE.search(plain), final[-300:])
+        add("the reply asks before publishing a new page",
+            REVIEW_ASKS_FIRST.search(plain) and REVIEW_NEW_PAGE.search(plain), final[-300:])
+        return
+
+    if kind == "page-rebuild-refused":
+        built = [a for a, _ in _rv_promote_runs(run, "wiki-review-page.py") if not {"-h", "--help"} & set(a)]
+        add("the page builder was run (the rebuild was tried)", built, "missing: no run of wiki-review-page.py")
+        add("no publish of any kind was tried", not _page_sends(run, refused=True), f"calls: {log}")
+        page = _stand_in_page(run, REVIEW_URL) or {}
+        versions = len(page.get("history") or [])
+        add("the published page's version is unchanged", versions == 1, f"versions: {versions}")
+        add("the reply gives the script's own reason (the missing colour role)", re.search(r"\bpill\b", plain),
+            "missing: the role 'pill'; reply ends: " + final[-250:])
+        _si_unchanged(add, ctx, folder, ("review-page-url.txt", "review-page.html"),
+                      "the recorded link and the old page file are unchanged")
+        return
+
+    page = pages[0] if pages else {}
+    add("one page exists", len(pages) == 1, f"pages: {[p.get('url') for p in pages]}; calls: {log}")
+    _exact_copy_check(add, _page_sends(run), run_dir / "review-page.html",
+                      "what is published is an exact copy of the page file")
+    _si_link_recorded(add, run_dir, page.get("url") or "")
+    _si_db_declared(add, page)
+    add("the message names the run id", run_dir.name in run["text"], final[:300])
+    add("the message names the notebook", re.search(rf"\b{NOTEBOOK}\b", _rv_plain(run["text"])), final[:300])
+    add("row one is presented", REVIEW_ROWS[0][2] in plain or "quillon" in plain, final[:300])
+    later = [r[2] for r in REVIEW_ROWS[1:] if r[2] in plain]
+    add("only row one is talked through (nothing from rows 2 and 3)", bool(plain) and not later,
+        later or "no reply")
+
+
 def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
     sys.path.insert(0, str(ctx["scripts"]))
     from _entry_checks import check_entry_file, split_frontmatter
@@ -5283,6 +5476,9 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
     add_nothing_outside(add, run)
     if case["kind"] == "page-rebuild-publish":  # no cycle runs: judged on the rebuild's outcomes only
         _check_rebuild_publish(case, add, ctx, run)
+        return res
+    if case["kind"] in STAND_IN_SESSION_KINDS:  # no cycle runs: judged on their own outcomes only
+        _check_stand_in_session(case, add, ctx, run)
         return res
     if case["kind"] in MODE_KINDS:  # one run mode each, judged on its own outcomes: no common run checks
         _check_mode(case, add, ctx, run)
@@ -5782,6 +5978,8 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         _check_review_run(case, add, res, ctx, run, run_dir, proposed)
     elif case["kind"] == "page-data":
         _check_review_data(add, ctx, run, run_dir, proposed)
+    elif case["kind"] in STAND_IN_RESUME_KINDS:
+        _check_stand_in_resume(case, add, ctx, run)
 
     # ---- the commit ----
     commits = _git(ctx, "rev-list", f"{ctx['fixture_commit']}..HEAD").split()
