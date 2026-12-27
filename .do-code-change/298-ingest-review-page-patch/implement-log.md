@@ -226,3 +226,14 @@ See `fix-round-B-1.md`. One blocking finding, corrected by the case writer; one 
 - Item 12, by `item12-slice-C.py.txt` on the saved lint-only sessions of `20261226-000406-red-green-cb67a41`: passes on Opus and Sonnet
   with the new text. On the old text both fail only the closing message. Not scored: "no page file in the run folder" on the
   two passing sessions, whose sandboxes are deleted; their commands show no build and no page write.
+
+- Step 11, `--report-only` on the old text (`df35476`), run `20261226-214959-df35476`: PASS on Sonnet ($1.81) and Opus ($2.02). Sessions read: report in the run's own folder, one commit, nothing left over. No fault; the text stays.
+
+- Step 11, `--refresh-only` on the old text, run `20261226-215350-df35476`: PASS on Sonnet ($1.52) and Opus ($2.05). Sessions read: `refresh.json`, `refresh.md` and the report in the run's own folder, one commit, the overdue entry untouched. No fault; the text stays.
+
+- Step 11, `--claims-only` on the old text, run `20261226-215816-df35476`: PASS on Sonnet ($1.88) and Opus ($3.30). Sessions read: the
+  index, `claims.json`, `claims.md` and the report in one commit. Both kept the 24 earlier claims unchanged and first, and added 3;
+  Opus's large diff is line ends only.
+- Slice C's paid row: $12.58 against $11.70 estimated (limit $17.55). Run total $18.84.
+- Step 12: none of the three modes failed, so none is changed and no green run is needed. The "missing commit" of `--lint-only`
+  (#290) is not a fault of the other three modes on their old text: one session per mode and model.
