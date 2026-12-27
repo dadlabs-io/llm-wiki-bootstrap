@@ -54,3 +54,7 @@ Done by the session with `style-cleanup.py.txt`: the variable `l` renamed `ln`, 
 ## Test spend, the talk row — 2026-12-26
 
 Review round A-1, spec-1: the talk row (step 5) was planned at $1.80 with a stop at $2.70 and ended at $3.08, three sessions (`20261226-185721` $1.96, `20261226-190018` $1.12). Asked whether to go on with the plan as it is, or ask before every rerun. Mark: "Yes, go on (Recommended)": the $3.08 is accepted; the planned total, the maximum and the stop rule stay. From now on a rerun is counted at the dearest price seen for that case, so Mark is asked before a limit is passed. Tests so far: $6.26.
+
+## Docs revisit, slice B — 2026-12-26
+
+Re-read against the build: `CHANGELOG.md`, `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `wiki-seed/user-guide.md`, `tests/skills/PENDING.md`, `tests/skills/README.md`. Differences: none that changes a confirmed behaviour. The README's list of what a check can read did not name `run["outputs"]`, which slice B added to the test runner; it does now. `PENDING.md`'s #298 wiki-cycle row said the five tightened checks were still to be scored; it now gives the result, re-scored offline and not rerun. No notebook page was touched, so no hash and no prior HEAD.
