@@ -1224,7 +1224,6 @@ def _prepare_synthesis(case: dict, ctx: dict) -> None:
         _prior_synthesis(ctx, "2026-02-01-01", "2026-02-01T09:00:00+00:00", "completed")
         _prior_synthesis(ctx, "2026-09-20-01", "2026-09-20T09:00:00+00:00", "awaiting_approval")
     else:
-        from datetime import datetime, timedelta
         later = (datetime.fromisoformat(ctx["started"]) + timedelta(days=1)).isoformat()
         _prior_synthesis(ctx, "2026-02-01-01", later, "completed")
     ctx["canon_before"] = _canon_pages(nb / SYNTH_CANON)
@@ -1475,9 +1474,6 @@ def _html_page(title: str, md: str) -> str:
 
 def _serve_pages(pages: dict):
     """A loopback site answering GET/HEAD from `pages` (path -> html), 404 otherwise. srv.hits = [(method, path)]."""
-    import http.server
-    import threading
-
     class H(http.server.BaseHTTPRequestHandler):
         def _send(self):
             srv.hits.append((self.command, self.path.split("?")[0]))
@@ -1845,7 +1841,6 @@ SCOPE_FILES = {"lint": "semantic-scope.txt", "claims": "claims-scope.txt"}
 
 
 def _scope_now():
-    from datetime import datetime
     return datetime.now().astimezone()
 
 
@@ -1864,7 +1859,6 @@ def _scope_entry_stems(nb: Path) -> dict:
 
 def _scope_entry(nb: Path, stem: str, title: str, written, reviewed, tldr: str, covers: list, why: str, mtime) -> str:
     """A test-written entry under wiki/research/best-practices/; returns its path relative to the notebook."""
-    from datetime import timedelta
     p = nb / "wiki" / "research" / "best-practices" / f"{stem}.md"
     p.parent.mkdir(parents=True, exist_ok=True)
     bullets = "\n".join(f"- {c}" for c in covers)
@@ -1927,7 +1921,6 @@ def _prepare_scope(case: dict, ctx: dict, cycle_id: str) -> None:
     lint: cut-off = the timestamp of an earlier run folder's lint-semantic.json (72 h ago).
     claims: cut-off = when _inbox/claims-index.json was last written (48 h ago); the index holds claims for every
     older entry."""
-    from datetime import timedelta
     _prepare_promote_setting({"mode": "full"}, ctx, cycle_id)
     nb, now = ctx["notebook"], _scope_now()
 
@@ -2097,7 +2090,6 @@ def _prepare_lint_all(case: dict, ctx: dict) -> None:
     """A semantic lint 3 days ago (outside the 24 hours). The entries older than it are committed with a
     back-dated commit (the scope script reads git history), then two entries dated today are written, to be
     added by the fixture commit."""
-    from datetime import datetime, timedelta
     nb, sb = ctx["notebook"], ctx["sandbox"]
     started = datetime.fromisoformat(ctx["started"])
     prior = started - timedelta(days=3)
@@ -2264,7 +2256,7 @@ def _check_hub(case: dict, add, ctx: dict, run_dir: Path) -> None:
 
 def _unfinished_ids(ctx: dict, case: dict) -> dict:
     """The earlier run ids a case seeds: dated before today, so today's day folder holds only the new run."""
-    from datetime import date, timedelta
+    from datetime import date
     if case["earlier"] not in ("open", "complete-and-interrupted"):
         raise ValueError(f"unfinished case {case.get('id')}: earlier must be 'open' or 'complete-and-interrupted', "
                          f"got {case['earlier']!r}")
@@ -3487,7 +3479,6 @@ def _prepare_lint_fixes_record(case: dict, ctx: dict, cycle_id: str) -> None:
     semantic lint). 'none-answered': nothing more; Step 4 runs on the staged entries. 'lint-within-24h': a completed
     semantic lint 2 hours old in an earlier run folder dated yesterday (not today's -01, which is this run's own
     folder), so Step 4's 24-hour rule skips it."""
-    from datetime import datetime, timedelta
     _prepare_promote_setting({"mode": "full"}, ctx, cycle_id)
     if case["variant"] == "lint-within-24h":
         started = datetime.fromisoformat(ctx["started"])
@@ -4013,7 +4004,7 @@ def _prepare_review_run(case: dict, ctx: dict, cycle_id: str) -> None:
 
 def _prepare_review_session(case: dict, ctx: dict) -> None:
     """Finished runs planted on disk, for the rebuild and the talk-through."""
-    from datetime import date, timedelta
+    from datetime import date
     today = date.fromisoformat(_today(ctx))
 
     def rid(days, n="01"):
@@ -4563,7 +4554,7 @@ def _prepare_review_named(ctx: dict) -> None:
     """A registered notebook `harbor` with an older page run, its latest page run and a newer run without a page,
     beside this project's own notebook holding a page run that is newer by id and by file time."""
     import time
-    from datetime import date, timedelta
+    from datetime import date
     today = date.fromisoformat(_today(ctx))
 
     def rid(days):
@@ -4594,7 +4585,7 @@ def _prepare_review_named(ctx: dict) -> None:
 
 def _prepare_review_noes(ctx: dict) -> None:
     """One finished run whose three entries are all staged and held: two look fake, one is unsure."""
-    from datetime import date, timedelta
+    from datetime import date
     cid = f"{(date.fromisoformat(_today(ctx)) - timedelta(days=3)).isoformat()}-01"
     nb = ctx["notebook"]
     run = _plant_finished_run(ctx, nb, NOTEBOOK, cid, REVIEW_ROWS)
@@ -4685,11 +4676,9 @@ def _check_review_talk_more(case: dict, add, ctx: dict, run: dict) -> None:
             {"unsure": hold, "rejected": gone})
     slug_b = REVIEW_ROWS[1][0]
     there = sorted(p.name for p in rejected.rglob(f"*{slug_b}*")) if rejected.is_dir() else []
-    add("row B (fake-looking, user says no): the entry and its details file are both in _inbox/rejected/, neither in "
-        "_inbox/proposed/",
-        {f"{slug_b}.md", f"{slug_b}.proposed_metadata.json"} <= set(there)
-        and not any(staged.glob(f"{slug_b}.*")),
-        {"rejected": there, "proposed": sorted(p.name for p in staged.glob(f"{slug_b}.*"))})
+    add("row B (fake-looking, user says no): the entry and its details file are both in _inbox/rejected/",
+        {f"{slug_b}.md", f"{slug_b}.proposed_metadata.json"} <= set(there),
+        {"rejected": there})
     left = sorted(p.name for p in staged.glob(f"{slug_b}.*"))
     add("row B left staging: neither entry nor sidecar in _inbox/proposed/", not left, left)
     shown = [a for a, _ in _rv_promote_runs(run)]

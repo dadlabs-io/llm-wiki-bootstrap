@@ -199,7 +199,7 @@ def test_a_layout_without_the_report_shows_no_report_link() -> None:
             check("no report section is shown", not tab.locator("#report").is_visible())
 
 
-HOSTILE_REPORT = """# Report
+HOSTILE_REPORT = r"""# Report
 
 <script>window.pwned = 1</script>
 
@@ -216,6 +216,12 @@ Inline <img src=x onerror="window.pwned = 2"> and <b>bold</b>.
 
 ![picture](https://example.com/p.png) ![local](pic.png)
 
+\[escaped link](javascript:alert(3))
+
+\![escaped picture](https://example.com/e.png)
+
+\<b>escaped tag</b>
+
 [r]: http://example.com/ref
 """
 
@@ -227,6 +233,9 @@ def test_markup_in_the_report_is_shown_as_text() -> None:
             report = tab.locator("#report")
             made = report.evaluate("e => [...e.querySelectorAll('script,img,iframe,b')].map(x => x.tagName)")
             check("raw HTML and images make no element", made == [], made)
+            tags = report.evaluate("e => [...new Set([...e.querySelectorAll('*')].map(x => x.tagName))].sort()")
+            check("the report holds the converter's own elements alone",
+                  tags == ["A", "DIV", "H1", "P", "TABLE", "TBODY", "TD", "TH", "THEAD", "TR"], tags)
             check("nothing in the report ran", tab.evaluate("window.pwned") is None, tab.evaluate("window.pwned"))
             text = report.inner_text()
             check("raw HTML shows as text", all(x in text for x in ("<script>window.pwned = 1</script>", "<b>bold</b>",
@@ -234,7 +243,16 @@ def test_markup_in_the_report_is_shown_as_text() -> None:
                                                                     "<iframe src=x></iframe>")), text)
             hrefs = report.evaluate("e => [...e.querySelectorAll('a')].map(x => x.getAttribute('href'))")
             check("the anchors are the https links alone",
-                  hrefs == ["https://example.com/t", "https://example.com/p.png"], hrefs)
+                  hrefs == ["https://example.com/t", "https://example.com/p.png", "https://example.com/e.png"], hrefs)
+            # the backslash stays as written, so the markup after it is read: (text shown, elements made) of each
+            escaped = [(p.inner_text(), p.evaluate(
+                "e => [...e.querySelectorAll('*')].map(x => x.getAttribute('href') || x.tagName)"))
+                for p in report.locator("p").all()[-3:]]
+            check("a backslash before a javascript link leaves no anchor", escaped[0] == ("\\escaped link", []),
+                  escaped[0])
+            check("a backslash before a picture leaves no image, its https link alone",
+                  escaped[1] == ("\\!escaped picture", ["https://example.com/e.png"]), escaped[1])
+            check("a backslash before a tag makes no element", escaped[2] == ("\\<b>escaped tag</b>", []), escaped[2])
             check("a link title is text", report.locator("a").first.get_attribute("title") == "<b>title</b>")
             line = report.locator("p", has_text="relative").inner_text().split()
             check("any other link shows as its text",

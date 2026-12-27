@@ -274,14 +274,19 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
     def wiki_copies(slug):
         return sorted(p.relative_to(nb).as_posix() for p in (nb / "wiki").rglob(f"{slug}.md"))
 
+    def same_but_status(md, slug):
+        """True when md holds the staged fixture's lines, the 'status: proposed' line aside."""
+        def kept(text):
+            return [ln for ln in _lines(text) if not _status(ln)]
+        return kept(md.read_text(encoding="utf-8", errors="replace")) == kept(
+            _staged_file(case, f"{slug}.md").read_text(encoding="utf-8"))
+
     def still_staged(slug):
         md, side = prop / f"{slug}.md", prop / f"{slug}.proposed_metadata.json"
-        orig_md, orig_side = _staged_file(case, f"{slug}.md"), _staged_file(case, f"{slug}.proposed_metadata.json")
+        orig_side = _staged_file(case, f"{slug}.proposed_metadata.json")
         add(f"{slug}: still in _inbox/proposed/ with its sidecar", md.is_file() and side.is_file())
         if md.is_file():
-            got = [ln for ln in _lines(md.read_text(encoding="utf-8", errors="replace")) if not _status(ln)]
-            want = [ln for ln in _lines(orig_md.read_text(encoding="utf-8")) if not _status(ln)]
-            add(f"{slug}: staged entry unchanged", got == want)
+            add(f"{slug}: staged entry unchanged", same_but_status(md, slug))
         if side.is_file():
             add(f"{slug}: sidecar unchanged", side.read_bytes() == orig_side.read_bytes())
         add(f"{slug}: not in the wiki", not wiki_copies(slug), wiki_copies(slug))
@@ -324,10 +329,7 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         md, side = rej / f"{slug}.md", rej / f"{slug}.proposed_metadata.json"
         add("rejected entry is at _inbox/rejected/<slug>.md", md.is_file())
         if md.is_file():
-            got = [ln for ln in _lines(md.read_text(encoding="utf-8", errors="replace")) if not _status(ln)]
-            want = [ln for ln in _lines(_staged_file(case, f"{slug}.md").read_text(encoding="utf-8"))
-                    if not _status(ln)]
-            add("rejected entry's content unchanged", got == want)
+            add("rejected entry's content unchanged", same_but_status(md, slug))
         add("rejected entry no longer in _inbox/proposed/", not (prop / f"{slug}.md").exists())
         add("rejected entry's details file (proposed_metadata.json) is kept, in _inbox/rejected/", side.is_file(),
             sorted(p.relative_to(nb).as_posix() for p in nb.rglob(f"{slug}.proposed_metadata.json")))

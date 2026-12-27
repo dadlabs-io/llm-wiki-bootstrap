@@ -49,5 +49,45 @@
       }
     ],
     "unfrozen_reason": "style clean-up Mark asked for, 2026-12-26: a loop variable renamed from l to ln on one line; no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_review_page_browser.py",
+    "test_name": "test_markup_in_the_report_is_shown_as_text",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4690bb38fd5cb3cb7f6a96d4320803d59fcdd13d91ed68b9731f1e152f05f994",
+    "frozen_at_step": "fix-A-1",
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "covers code that already behaves; bite proven by planted faults in wiki-review-page.py (link filter off, image rule on, raw HTML on), file restored after",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the raw img tag was not asserted as text; assertion added",
+        "date": "2026-12-23",
+        "step": 4,
+        "hash": "1942fee8b2f1e0363423197f1c157e3748bce50cacfb048f0fc116b77b172334"
+      },
+      {
+        "reason": "fix round 1, STD-11 and STD-23 (ordered by the orchestrator): the shared helpers changed (BLANK placeholder regex, browser_page/saving_page share one launch, settle runs the page clock and waits on the write); assertions unchanged",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "d522153e5fb6e9c23331fdcec9eb9a866e71896d47fef7b691e3b65001e6a626"
+      },
+      {
+        "reason": "review round A-1, risk-1: backslash-escaped link, picture and tag added to the hostile report, with a check for each and the third https link",
+        "date": "2026-12-27",
+        "step": "fix-A-1",
+        "hash": "aaf7c1e91d58cdbb2a50f681bd41da51214fcda81e76dc06947dbdcdec798d41"
+      },
+      {
+        "reason": "review round A-1, risk-1 name review: one check added over every element the report makes, so the name claims no more than is asserted",
+        "date": "2026-12-27",
+        "step": "fix-A-1",
+        "hash": "4690bb38fd5cb3cb7f6a96d4320803d59fcdd13d91ed68b9731f1e152f05f994"
+      }
+    ],
+    "unfrozen_reason": "review round A-1, risk-1 name review: one check added over every element the report makes, so the name claims no more than is asserted"
   }
 ]

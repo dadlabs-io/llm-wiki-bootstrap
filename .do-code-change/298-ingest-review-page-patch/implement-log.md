@@ -90,3 +90,16 @@ Rerun, Sonnet alone: `20261226-190018`, pass on every check, $1.12. Step 5 is gr
 Cost: the two promote cases $3.18 (estimate $3.00). The talk row $3.08 (estimate $1.80, limit $2.70): the last command
 started at $1.96, under the limit, and passed it. The row is finished and nothing more runs in it; Mark is told. Tests so
 far: $6.26.
+
+## Fix round A-1
+
+Per finding, with searches and sites: `fix-round-A-1.md`. No paid run; `wiki-review-page.py` is unchanged.
+
+- standards-1: 12 local import lines in `wiki-cycle/check.py` (8 deleted, 4 narrowed to `date`).
+- standards-2, around-1: the case writer's three edits, already applied; read against its reply.
+- spec-2: the `PENDING.md` column header. risk-2: one sentence in `CHANGELOG.md`.
+- risk-1: `test_markup_in_the_report_is_shown_as_text`. Planted faults, one at a time, each restored:
+  - link filter off: `FAIL ... a backslash before a javascript link leaves no anchor  [('\\escaped link', ['javascript:alert(3)'])]`
+  - image rule on: `FAIL ... a backslash before a picture leaves no image, its https link alone  [('\\', ['IMG'])]`
+  - raw HTML on: `FAIL ... a backslash before a tag makes no element  [('\\escaped tag', ['B'])]`, and after the name
+    review `FAIL ... the report holds the converter's own elements alone` (`6/11 passed`)
