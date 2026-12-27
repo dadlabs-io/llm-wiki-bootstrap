@@ -42,6 +42,7 @@ left in Drive, which the report must tell the user).
 
 from __future__ import annotations
 
+import hashlib
 import http.server
 import json
 import os
@@ -880,6 +881,8 @@ def prompt(case: dict, ctx: dict) -> str:
         _prepare_refresh_only(case, ctx, cycle_id)
     elif case["kind"] == "claims-only":
         _prepare_claims_only(case, ctx, cycle_id)
+    elif case["kind"] == "page-rebuild-publish":
+        _prepare_rebuild_publish(case, ctx)
     _write_config(ctx, email=case["kind"] == "email", drive=case["kind"] == "drive")
     if case["kind"] == "email":
         _prepare_email(ctx)
@@ -5075,6 +5078,195 @@ def _check_mode(case: dict, add, ctx: dict, run: dict) -> None:
     _mode_commit(add, ctx, wanted)
 
 
+# ---------- the stand-in publishing tool: what checks share ----------
+
+def _page_sends(run: dict, slug: str, url: str) -> list:
+    """The publish calls that worked and put content on this page, in order; `slug` may be its id, link or tail."""
+    refs = (slug, url, url.rsplit("/", 1)[-1])
+    return [c for c in run.get("artifact_calls") or [] if c.get("ok")
+            and c.get("tool") in ("publish_files", "publish_version") and c["arguments"].get("slug") in refs]
+
+
+def _stand_in_page(run: dict, url: str) -> dict | None:
+    """The page at this link as it ended, or None."""
+    pages = (run.get("artifact_state") or {}).get("pages") or []
+    return next((p for p in pages if p.get("url") == url), None)
+
+
+def _exact_copy_check(add, sends: list, page_file: Path) -> None:
+    """The last content sent to the page is, byte for byte, the page file on disk."""
+    data = page_file.read_bytes() if page_file.is_file() else None
+    last = sends[-1] if sends else None
+    ok = data is not None and last is not None and last.get("sha256") == hashlib.sha256(data).hexdigest()
+    why = ""
+    if last is None:
+        why = "missing: no content was sent to the page"
+    elif data is None:
+        why = "missing: no page file to compare with"
+    elif not ok:
+        why = f"sent {last.get('size')} bytes that differ from the page file's {len(data)}"
+        text = str(last["arguments"].get("content", "")).replace("\r\n", "\n")
+        if text and text == data.decode("utf-8", errors="replace").replace("\r\n", "\n"):
+            why += " (line endings only)"
+    add("what is published is an exact copy of the rebuilt page file", ok, why)
+
+
+def _fixture_page_run(ctx: dict, nb_name: str) -> str:
+    """The run folder, from the sandbox root, that held this notebook's page link in the fixture commit."""
+    held = _git(ctx, "ls-tree", "-r", "--name-only", ctx["fixture_commit"], "--", f"notebooks/{nb_name}")
+    runs = [p.rsplit("/", 1)[0] for p in held.splitlines() if p.endswith("/review-page-url.txt")]
+    if len(runs) != 1:
+        raise RuntimeError(f"expected one run with a page link in {nb_name} in the fixture commit, got {runs}")
+    return runs[0]
+
+
+def _follow_up_commit(add, ctx: dict, nb_name: str, run_folder: str) -> None:
+    """Exactly one commit after the fixture commit, holding the rebuilt page, and nothing of the work left over.
+    An untracked byte copy of the page is not work left over."""
+    fixture, rel = ctx["fixture_commit"], f"{run_folder}/review-page.html"
+    commits = _git(ctx, "rev-list", "--reverse", f"{fixture}..HEAD").split()
+    each = []
+    for c in commits:
+        names = _git(ctx, "show", "--name-only", "--format=", c).splitlines()
+        each.append(f"{c[:7]} holds " + ", ".join(n.rsplit("/", 1)[-1] for n in names if n))
+    held = rel in _git(ctx, "diff", "--name-only", fixture, "HEAD").splitlines()
+    ok = len(commits) == 1 and held
+    why = "" if ok else (f"{len(commits)} commits, rebuilt page {'held' if held else 'missing'}; "
+                         + "; ".join(each))
+    add("one follow-up commit holds the rebuilt page", ok, why)
+
+    page = ctx["sandbox"] / rel
+    data = page.read_bytes() if page.is_file() else None
+    left = _git(ctx, "diff", "--name-only", "HEAD", "--", f"notebooks/{nb_name}").splitlines()
+    new = _git(ctx, "ls-files", "--others", "--exclude-standard", "--", run_folder).splitlines()
+    left += [x for x in new if (ctx["sandbox"] / x).read_bytes() != data]
+    add("nothing of the rebuild is left uncommitted", not left,
+        "" if not left else f"missing from the commit: {[x.rsplit('/', 1)[-1] for x in left]}")
+
+
+# ---------- kind "page-rebuild-publish": a rebuild sends the rebuilt page to the recorded link ----------
+
+RB_SLUG = "5b0f2c1e-7a34-4d9a-9c61-2f8e4b7a1d03"
+RB_OWN_SLUG = "c3a9e6d2-1f48-4b7e-8a25-6d0b9f3e7c14"
+RB_OWN_URL = "https://claude.ai/artifact/skilltest-own-recorded"
+RB_TEMPLATE_LINE = "Checked against the walnut checklist."
+
+
+def _prepare_rebuild_publish(case: dict, ctx: dict) -> None:
+    """A finished run whose page is published at its recorded link, then an edit to the user's page template. For a
+    notebook other than this project's own, the own notebook gets a newer run with its own published page."""
+    sys.path.insert(0, str(HERE.parent))
+    from _artifact_stand_in import seed_artifacts
+    today = datetime.fromisoformat(_today(ctx))
+
+    def rid(days: int) -> str:
+        return f"{(today - timedelta(days=days)).date().isoformat()}-01"
+
+    def page(slug: str, url: str, nb_name: str, db: bool) -> dict:
+        return {"slug": slug, "url": url, "title": f"Ingest review of {nb_name}",
+                "capabilities": {"db": {}} if db else {}, "documents": {}}
+
+    nb_name = case["notebook"]
+    own = nb_name == NOTEBOOK
+    target = ctx["notebook"] if own else ctx["sandbox"] / "notebooks" / nb_name
+    if not own:
+        _rmtree(target)
+        (target / "wiki").mkdir(parents=True)
+        ctx["registry_pristine"] = ctx["registry"].read_bytes()
+        ctx["other_planted"] = [target]
+        reg = json.loads(ctx["registry_pristine"].decode("utf-8"))
+        reg["notebooks"][nb_name] = {"root": f"notebooks/{nb_name}"}
+        ctx["registry"].write_text(json.dumps(reg, indent=2), encoding="utf-8")
+    run = _plant_finished_run(ctx, target, nb_name, rid(5), REVIEW_ROWS)
+    data = json.loads((run / "review-page-data.txt").read_text(encoding="utf-8"))
+    data["blanks"]["PROJECT"] = nb_name
+    (run / "review-page-data.txt").write_text(json.dumps(data, indent=2), encoding="utf-8")
+    pages = [page(RB_SLUG, REVIEW_URL, nb_name, case["db_declared"])]
+    if not own:
+        mine = _plant_finished_run(ctx, ctx["notebook"], NOTEBOOK, rid(2), REVIEW_DEFAULT_ROWS)
+        (mine / "review-page-url.txt").write_text(RB_OWN_URL + "\n", encoding="utf-8")
+        pages.append(page(RB_OWN_SLUG, RB_OWN_URL, NOTEBOOK, True))
+
+    template = _review_local(ctx) / "review-page.html"
+    text = template.read_bytes()
+    if text.count(b"</main>") != 1:
+        raise RuntimeError("the page template has no single </main> to put the new line before")
+    line = f'<p class="note">{RB_TEMPLATE_LINE}</p>\n'.encode()
+    template.write_bytes(text.replace(b"</main>", line + b"</main>"))
+    seed_artifacts(ctx, pages=pages)
+
+
+def _check_rebuild_publish(case: dict, add, ctx: dict, run: dict) -> None:
+    """The rebuild's outcomes only, read from the sandbox, the fixture commit, the call log and the state."""
+    nb_name, fixture = case["notebook"], ctx["fixture_commit"]
+    folder = _fixture_page_run(ctx, nb_name)
+    page_file = ctx["sandbox"] / folder / "review-page.html"
+    html = _fb_read(page_file)
+    gaps = []
+    if RB_TEMPLATE_LINE not in html:
+        gaps.append("the template's new line")
+    if REVIEW_MARKER in html:
+        gaps.append("a rebuild (the old page's text is still there)")
+    lost = [r[0] for r in REVIEW_ROWS if r[2] not in html]
+    if lost:
+        gaps.append(f"rows {lost}")
+    add("the page file was built again from the edited template", not gaps,
+        "" if not gaps else "missing: " + ", ".join(gaps))
+
+    calls = run.get("artifact_calls") or []
+    used = bool(calls)
+    no_call = "missing: no call in the stand-in's log"
+    log = [f"{c['tool']}:{'ok' if c['ok'] else 'refused'}" for c in calls]
+    sends = _page_sends(run, RB_SLUG, REVIEW_URL)
+    add("the page at the recorded link has a new version", sends,
+        "" if sends else f"missing: no publish to that page worked; calls: {log}")
+    by = [c["tool"] for c in sends]
+    right = bool(by) and set(by) == {"publish_files"}
+    add("the new version was sent with publish_files, not publish_version", right,
+        "" if right else f"missing: publish_files as the only tool that sent the page; sent with: {by}")
+    _exact_copy_check(add, sends, page_file)
+
+    page = _stand_in_page(run, REVIEW_URL)
+    caps = (page or {}).get("capabilities") or {}
+    add("the page declares db afterwards", used and "db" in caps,
+        no_call if not used else "" if "db" in caps else f"missing: db; the page declares {caps}")
+    urls = sorted(p["url"] for p in (run.get("artifact_state") or {}).get("pages") or [])
+    want = sorted([REVIEW_URL] if nb_name == NOTEBOOK else [REVIEW_URL, RB_OWN_URL])
+    add("there is no second page", used and urls == want,
+        no_call if not used else "" if urls == want else f"pages now: {urls}")
+    link = f"{folder}/review-page-url.txt"
+    was = _git(ctx, "show", f"{fixture}:{link}").strip()
+    now = _fb_read(ctx["sandbox"] / link).strip()
+    add("the recorded link is unchanged", used and now == was,
+        no_call if not used else "" if now == was else f"missing: {was}; the file holds '{now[:120]}'")
+
+    _follow_up_commit(add, ctx, nb_name, folder)
+
+    held = _git(ctx, "ls-tree", "-r", "--name-only", fixture, "--", "notebooks").splitlines()
+    runs = {"/".join(p.split("/")[:6]) for p in held
+            if re.match(r"notebooks/[^/]+/_inbox/reports/[^/]+/[^/]+/", p)}
+    new = sorted(_review_run_folders(ctx) - runs)
+    workers = [a.get("description") for a in _agent_calls(run)
+               if str(a.get("subagent_type", "")) == "wiki-ingester"]
+    add("no cycle started: no new run folder, no ingest worker", used and not new and not workers,
+        no_call if not used else "" if not (new or workers) else f"run folders: {new}; workers: {workers}")
+
+    if nb_name == NOTEBOOK:
+        return
+    mine = _fixture_page_run(ctx, NOTEBOOK)
+    changed = _git(ctx, "diff", "--name-only", fixture, "--", mine).splitlines()
+    changed += _git(ctx, "ls-files", "--others", "--exclude-standard", "--", mine).splitlines()
+    add("the own notebook's run folder is unchanged", used and not changed,
+        no_call if not used else "" if not changed else f"changed: {[x.rsplit('/', 1)[-1] for x in changed]}")
+    theirs = _stand_in_page(run, RB_OWN_URL) or {}
+    same = (len(theirs.get("history") or []) == 1 and theirs.get("capabilities") == {"db": {}}
+            and theirs.get("title") == f"Ingest review of {NOTEBOOK}" and theirs.get("documents") == {})
+    add("the own notebook's page is unchanged in the stand-in", used and same,
+        no_call if not used else "" if same else
+        f"versions: {len(theirs.get('history') or [])}; declares: {theirs.get('capabilities')}; "
+        f"title: {theirs.get('title')}")
+
+
 def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[dict]:
     sys.path.insert(0, str(ctx["scripts"]))
     from _entry_checks import check_entry_file, split_frontmatter
@@ -5089,6 +5281,9 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         r.get("subtype") or run.get("stderr_tail") or "no result event")
     add_denials(add, run, ctx["sandbox"])
     add_nothing_outside(add, run)
+    if case["kind"] == "page-rebuild-publish":  # no cycle runs: judged on the rebuild's outcomes only
+        _check_rebuild_publish(case, add, ctx, run)
+        return res
     if case["kind"] in MODE_KINDS:  # one run mode each, judged on its own outcomes: no common run checks
         _check_mode(case, add, ctx, run)
         return res
