@@ -103,3 +103,108 @@ Per finding, with searches and sites: `fix-round-A-1.md`. No paid run; `wiki-rev
   - image rule on: `FAIL ... a backslash before a picture leaves no image, its https link alone  [('\\', ['IMG'])]`
   - raw HTML on: `FAIL ... a backslash before a tag makes no element  [('\\escaped tag', ['B'])]`, and after the name
     review `FAIL ... the report holds the converter's own elements alone` (`6/11 passed`)
+
+## Step 6 (slice B), first half: the scoring script, `run["outputs"]`, the red tests
+
+No paid run. `tests/skills/wiki-cycle/check.py` and `cases.json` not touched.
+
+### The scoring script (`rescore.py.txt`)
+
+```
+uv run python .do-code-change/298-ingest-review-page-patch/rescore.py.txt saved RUN MODEL CASE
+uv run python <same> saved RUN MODEL CASE --edit PLANT.py          # PLANT.py defines edit(events) -> events
+uv run python <same> saved RUN MODEL CASE --events EDITED.jsonl
+uv run python <same> disk SANDBOX EVENTS MODEL CASE [--artifacts DIR] [--edit PLANT.py]
+```
+
+`disk` is for a kept sandbox and for a made-up one (a commit named `fixture: CASE`, then the result on top). In
+`saved` mode `add_denials` and the run rules read the original stream; every other check reads a clone at the case's
+commit. A clone holds committed files only, so "nothing left uncommitted", stray and zero-byte files and "worker
+deleted its folder" cannot show what the session left behind. About 3 s a session.
+`disk` on a kept clone of the page-data sandbox, with a made-up `sb-stand-in/calls.jsonl` beside it, loaded the log and
+gave `40/40`; a case that does not exist exits 2. Not for `email` or `drive` cases (`doubt-log.md`).
+
+Proof, `check.py` as committed: `20261225-164122` opus page-data, `40/40 checks passed`, "same check names, same
+verdicts" as the stored file. A planted fault (the call that read the entries removed) exits 1 on the two
+read-whole checks alone, `38/40`. `wiki-promote --check` run from a kept clone's project folder reads the clone.
+
+### Today's checks on the saved sessions (before the case writer's edits)
+
+| Run | Model | Case | Now | Against the stored verdict |
+|---|---|---|---|---|
+| `20261225-164122` | opus | page-data | 40/40 | same |
+| `20261225-164122` | sonnet | page-data | 40/40 | same |
+| `20261225-233813` | sonnet | quick-staged | 43/43 | one failed model check gone, four size-model checks new |
+| `20261225-233813` | opus | quick-staged | 43/43 | as sonnet |
+| `20261225-233813` | sonnet | unsure repo | 41/41 | same |
+| `20261225-233813` | opus | unsure repo | 41/41 | "no permission denials" and "repo fetcher used" now pass |
+| `20261225-233810` | sonnet | parallel workers | 43/43 | "print the models before spawning" now passes |
+| `20261225-233810` | opus | parallel workers | 42/42 | "every temp file ... inside its own folder" now passes |
+
+Every difference comes from `e7bce04` (2026-12-26 00:12, after these runs; its diff of both files read):
+
+- quick-staged, both models: "workers on model_default (sonnet)" became the size rule (every worker sonnet or opus,
+  each source on the model its raw's size picks, no idle opus). These sessions gave the large raw to opus.
+- unsure repo, opus, denials: an edit-gate refusal of a script under `.results` is now set aside; this session had one.
+- unsure repo, opus, fetcher: a names-only tree listing no longer counts once the raw holds the code.
+- parallel workers, opus, temp files: a brief's `NAME/...` folder is now resolved to the path the brief defines.
+- parallel workers, sonnet, models printed first: the run rule now also sees a shell function that runs the script.
+
+Seven scoring calls were sent in one batch (the brief said at most four at once). The heaviest session (opus parallel
+workers) takes 3.3 s, as page-data does.
+
+Disk mode with a file added, uncommitted, under the kept clone's notebook: exit 1 on "nothing left uncommitted",
+`39/40`. The made-up mode was proven on a kept clone, not on a sandbox built by hand.
+
+No file under `tests/skills/.results/wiki-cycle` is newer than the script (`find -newer`, empty). The first look at
+the sandboxes, before the script was written, ran a plain `git status` on all six sandboxes of the three runs, which
+may have refreshed their `.git/index`; the `find` does not cover that earlier moment.
+
+### For step 10 (and 7, 8): what `outputs` holds
+
+In both page-data sessions the loop that prints the entries was too large for Claude Code: its `outputs` text is a
+`<persisted-output>` preview of about 2,300 characters (opus call 6, sonnet call 5), without the long entry's end. The
+whole text is in the output of the NEXT `Read` of the `tool-results\*.txt` file it names (opus call 8, sonnet call 6).
+A check that looks only at the loop call's output would fail both saved sessions, which the plan says must pass.
+
+Planted faults: remove a call AND its `tool_result`, or `outputs` still holds the text. In these two sessions the later
+`Read` of the saved file holds it too.
+
+### `run["outputs"]` (asked by the coordinator during the step)
+
+`parse_events` in `run_skill_test.py` now keeps each successful call's whole text by `tool_use_id`. The saved
+`<case>.json` is built from named keys and does not carry it; `score_trajectory.py` does not write it either.
+Red: `60/63 passed`, the three new lines `FAIL test_outputs_hold_only_successful_calls_text: ... [{}]`. Green:
+`63/63 passed`. The older whole-file freeze entry of `test_skill_runner.py` ("seeded local files") is re-frozen with
+`--unfrozen-reason`: one test appended, no assertion changed.
+
+### Step 6's tests (red, frozen, not made green)
+
+Four tests in `tests/scripts/test_wiki_cycle_nothing_outside.py`, each over `C:/`, `C:\` and `/c/`. All four fail
+today with `add_denials() takes 2 positional arguments but 3 were given`, as do the file's three older `add_denials`
+expectations, which now hand it the sandbox (`5 failed`: four tests and the older block).
+
+The missing argument hides the behaviour, so today's two-argument function was called on the same inputs (scratch
+script, `9 failed`): another run's record (3 spellings), the sibling `sandbox-m-old` (3) and the sandbox's `skill/`
+(3) are wrongly set aside; a file in the sandbox and the repository's `scripts/`, with and without `..`, already
+behave.
+
+## Steps 6 to 10 (slice B): the case writer's edits applied and scored (session, 2026-12-26)
+
+- The first dispatch of the case writer stopped: the brief named no mode. The second named `replay`, stated the facts of
+  the saved sessions in the brief (the writer opened none) and quoted Mark's approval to replace these checks. Its reply
+  is `case-writer-slice-B.md`, word for word; its nine edits were applied by `apply-blocks.py.txt`, nothing else in
+  `check.py` changed.
+- Addition to the plan: `parse_events` keeps successful calls' text (`run["outputs"]`). Steps 7, 8 and 10 judge from
+  what calls printed, and the runner kept only refused calls' text.
+- Step 6: `test_wiki_cycle_nothing_outside.py` 0 failed (red before, see above); `test_skill_runner.py` 63/63.
+- Saved sessions, `rescore.py.txt saved`, all exit 0: page-data opus and sonnet 40/40; GitHub opus and sonnet 41/41;
+  quick-staged opus and sonnet 43/43; parallel-workers opus 42/42, sonnet 43/43. The Sonnet GitHub session was read
+  first: its worker ran the fetcher (`Saved raw:` in the call's output).
+- Planted faults (`plants-slice-B.py.txt`, the fault named in `PLANT`), all exit 1, each failing only the check it is for:
+  step 7 `repo-no-fetch` (opus, sonnet), `repo-listing-first`, `repo-readme-after` (opus); step 8 `size-sonnet-files`
+  (opus, sonnet); step 10 `page-read-after-write`, `page-loop-printed-names`, `page-preview-only`,
+  `page-write-unrecognised` (opus, sonnet each).
+- Step 9, `resolver-proof.py.txt`, exit 0: the resolver's own lines run on four briefs. `notebooks/w-2` beside a stray
+  `notebooks: C:/elsewhere` stays as it is; before the edit it became `C:/elsewhere/w-2`. `R/`, `SANDBOX/` and `$SB/`
+  resolve as before.

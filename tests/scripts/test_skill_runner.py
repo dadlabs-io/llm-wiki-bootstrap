@@ -246,6 +246,25 @@ p = subprocess.run([sys.executable, str(ROOT / "tests" / "skills" / "run_skill_t
                     "--red-green", "HEAD"], capture_output=True, text=True, cwd=ROOT)
 check("--ablation with --red-green is refused (exit 2)", p.returncode == 2 and "--ablation" in p.stderr, (p.returncode, p.stderr[-200:]))
 
+
+# ── what successful calls printed (#298) ─────────────────────────────────────
+def test_outputs_hold_only_successful_calls_text():
+    import json
+    long_text = "first line\n" + "x" * 600
+    answers = [{"type": "tool_result", "tool_use_id": "call-1", "content": long_text, "is_error": False},
+               {"type": "tool_result", "tool_use_id": "call-2",
+                "content": [{"type": "text", "text": "part one"}, {"type": "text", "text": "part two"}]},
+               {"type": "tool_result", "tool_use_id": "call-3", "content": "refused: no", "is_error": True}]
+    run = rst.parse_events([json.dumps({"type": "user", "message": {"content": answers}})])
+    got = run.get("outputs") or {}
+    check("test_outputs_hold_only_successful_calls_text: a successful string result is kept whole", got.get("call-1") == long_text, got)
+    check("test_outputs_hold_only_successful_calls_text: a successful list result is its text blocks joined by newline",
+          got.get("call-2") == "part one\npart two", got)
+    check("test_outputs_hold_only_successful_calls_text: a refused call is not among them", "outputs" in run and "call-3" not in got, got)
+
+
+test_outputs_hold_only_successful_calls_text()
+
 failed = [n for ok, n in results if not ok]
 for ok, n in results:
     print(("PASS " if ok else "FAIL ") + n)

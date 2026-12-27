@@ -267,7 +267,8 @@ def red_green(old: dict, new: dict) -> dict:
 def parse_events(lines: list[str]) -> dict:
     # error_texts: tool_use_id -> the refused call's error text, so a suite can tell who
     # refused it (the global read-guard hook, a blocked tool, the auto-mode classifier)
-    run = {"tool_calls": [], "texts": [], "tool_errors": 0, "error_texts": {}, "result": {}}
+    # outputs: tool_use_id -> all a successful call printed, uncut
+    run = {"tool_calls": [], "texts": [], "tool_errors": 0, "error_texts": {}, "outputs": {}, "result": {}}
     for line in lines:
         try:
             e = json.loads(line)
@@ -295,6 +296,12 @@ def parse_events(lines: list[str]) -> dict:
                     if isinstance(body, list):
                         body = " ".join(str(b.get("text", "")) for b in body if isinstance(b, dict))
                     run["error_texts"][c.get("tool_use_id")] = str(body or "")[:500]
+                elif isinstance(c, dict) and c.get("type") == "tool_result":
+                    body = c.get("content")
+                    if isinstance(body, list):
+                        body = "\n".join(str(b.get("text", "")) for b in body
+                                         if isinstance(b, dict) and b.get("type") == "text")
+                    run["outputs"][c.get("tool_use_id")] = str(body or "")
         elif kind == "result":
             run["result"] = {k: e.get(k) for k in ("subtype", "is_error", "num_turns", "duration_ms",
                                                    "total_cost_usd", "permission_denials", "result")}

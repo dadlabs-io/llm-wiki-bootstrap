@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""rescore_298.py: score a wiki-cycle skill-test session again, with no model run (#298, throwaway).
+
+Run from the repo root:
+
+  uv run python .do-code-change/298-ingest-review-page-patch/rescore.py.txt saved RUN MODEL CASE
+      A session saved under tests/skills/.results/wiki-cycle/RUN whose sandbox later cases used too: the sandbox is
+      cloned at the case's own commit, the folders git ignores are copied in, and a copy of the event stream gets the
+      clone's path.
+  uv run python .do-code-change/298-ingest-review-page-patch/rescore.py.txt disk SANDBOX EVENTS MODEL CASE
+      A sandbox scored from disk as it stands: a kept one, or a made-up one built by hand (it needs a commit named
+      `fixture: CASE` with the starting state, and the event stream says what the made-up session did).
+
+Both take:
+  --edit FILE       plant a fault: FILE defines `edit(events) -> events`, over the parsed events on original paths
+  --events FILE     (saved only) read this stream instead of the saved one
+  --artifacts DIR   (disk only) the stand-in's folder, with state.json and calls.jsonl; by default the one folder
+                    beside SANDBOX, named after it, that holds either
+  --work DIR        where the clones go; --keep leaves them there
+
+Exit 0: every check passed. 1: a check failed. 2: the session could not be scored.
+It never writes into tests/skills/.results/.
+"""
+from __future__ import annotations
+
+import argparse
+import inspect
+import json
+import os
+import re
+import runpy
+import shutil
+import subprocess
+import sys
+import tempfile
+import traceback
+from datetime import datetime
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+os.environ["GIT_OPTIONAL_LOCKS"] = "0"  # a plain `git status` rewrites a sandbox's index
+
+REPO = Path.cwd()
+SKILL_TESTS = REPO / "tests" / "skills"
+RESULTS = SKILL_TESTS / ".results" / "wiki-cycle"
+WORK = Path("C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/claude/s/403134208087/scratchpad/r")
+IGNORED = ("project", "agents", "skill", ".claude", "mail", "drive")  # the sandbox's .gitignore, top level
+
+
+class CannotScore(Exception):
+    pass
+
+
+def git(folder: Path, *args: str) -> str:
+    done = subprocess.run(["git", "-C", str(folder), *args], capture_output=True, text=True, encoding="utf-8",
+                          errors="replace")
+    if done.returncode != 0:
+        raise CannotScore(f"git {' '.join(args)} in {folder}: {done.stderr.strip()}")
+    return done.stdout
+
+
+def git_bytes(folder: Path, commit: str, path: str) -> bytes:
+    return subprocess.run(["git", "-C", str(folder), "show", f"{commit}:{path}"], capture_output=True,
+                          check=True).stdout
+
+
+def commits_of(sandbox: Path, case_id: str, from_disk: bool) -> tuple[str, str]:
+    """(the case's fixture commit, the last commit its session made after it)."""
+    log = git(sandbox, "log", "HEAD" if from_disk else "--all", "--format=%H%x09%P%x09%s").splitlines()
+    rows = [line.split("\t", 2) for line in log]
+    wanted = [h for h, _, subject in rows if subject == f"fixture: {case_id}"]
+    if not wanted or (not from_disk and len(wanted) != 1):
+        raise CannotScore(f"{len(wanted)} commits named 'fixture: {case_id}' in {sandbox}")
+    fixture = wanted[0]  # git log lists the newest first
+    if from_disk:
+        later = git(sandbox, "log", f"{fixture}..HEAD", "--format=%s").splitlines()
+        if any(s.startswith("fixture: ") for s in later):
+            raise CannotScore(f"a later case's fixture follows {case_id}'s in {sandbox}: its files are not this case's")
+        return fixture, "HEAD"
+    tip = fixture
+    while True:
+        children = [h for h, parents, subject in rows if tip in parents.split() and not subject.startswith("fixture: ")]
+        if not children:
+            break
+        if len(children) > 1:
+            raise CannotScore(f"commit {tip} has {len(children)} children in {sandbox}")
+        tip = children[0]
+    if tip == fixture:
+        raise CannotScore(f"the session of {case_id} made no commit, so its end state is not in {sandbox}")
+    return fixture, tip
+
+
+def clone_at(original: Path, tip: str, dest: Path) -> None:
+    done = subprocess.run(["git", "clone", "-q", "--no-hardlinks", "--no-checkout", "-c", "core.autocrlf=false",
+                           "-c", "core.longpaths=true", str(original), str(dest)], capture_output=True, text=True)
+    if done.returncode != 0:
+        raise CannotScore(f"git clone {original}: {done.stderr.strip()}")
+    git(dest, "checkout", "-q", tip)
+    for name in IGNORED:
+        if (original / name).is_dir():
+            shutil.copytree(original / name, dest / name)
+    if (original / "mail-resolve.json").is_file():
+        shutil.copy2(original / "mail-resolve.json", dest / "mail-resolve.json")
+
+
+def moved_events(events: list, old: Path, new: Path) -> list:
+    """The events with every spelling of the old sandbox path (C:/, C:\\, /c/) turned into the new one."""
+    drive, rest = old.as_posix().split(":", 1)
+    body = r"[\\/]+".join(re.escape(part) for part in rest.split("/") if part)
+    pattern = re.compile(rf"(?:(?<![A-Za-z]){drive}:|(?<![\w.])/{drive}(?=[\\/]))(?P<sep>[\\/]+){body}(?![\w-])", re.I)
+    new_drive, new_rest = new.as_posix().split(":", 1)
+
+    def spelled(found: re.Match[str]) -> str:
+        base = f"/{new_drive.lower()}{new_rest}" if found[0].startswith("/") else f"{new_drive}:{new_rest}"
+        return base.replace("/", found["sep"])
+
+    def walk(value: object) -> object:
+        if isinstance(value, str):
+            return pattern.sub(spelled, value)
+        if isinstance(value, list):
+            return [walk(item) for item in value]
+        if isinstance(value, dict):
+            return {key: walk(item) for key, item in value.items()}
+        return value
+
+    return [walk(event) for event in events]
+
+
+def rebuild_ctx(suite, case: dict, sandbox: Path, fixture: str, work: Path) -> dict:
+    """What setup() and prompt() keep in memory, from the sandbox and the case's fixture commit."""
+    notebook = sandbox / "notebooks" / suite.NOTEBOOK
+    prefix = f"notebooks/{suite.NOTEBOOK}/"
+    tracked = [p for p in git(sandbox, "ls-tree", "-r", "-z", "--name-only", fixture).split("\0") if p]
+    files = {p[len(prefix):]: None for p in tracked if p.startswith(prefix)}
+    # .gitignore's `project/` also hides the seed's wiki/project/*/.gitkeep: on disk from the start, in no commit
+    files.update({p.relative_to(notebook).as_posix(): None for p in notebook.rglob(".gitkeep")})
+    started, day = git(sandbox, "log", "-1", "--date=format-local:%Y-%m-%d", "--format=%cI%x09%cd", fixture).split()
+    env = {"WIKI_QMD_INDEX": "rescore-none", "WIKI_QMD_CALLER": "rescore", "PYTHONIOENCODING": "utf-8",
+           "WIKI_GMAIL_FROM_DIR": str(sandbox / "mail"), "WIKI_DRIVE_FROM_DIR": str(sandbox / "drive"),
+           "WIKI_GMAIL_RESOLVE_MAP": str(sandbox / "mail-resolve.json")}
+    ctx = {"sandbox": sandbox, "project": sandbox / "project", "notebook": notebook, "repo": REPO,
+           "repo_root": REPO, "scripts": REPO / "scripts", "skill_dir": sandbox / "skill" / "wiki-cycle",
+           "registry": sandbox / "linked-notebooks.json", "toolset": sandbox / "global-toolset", "env": env,
+           "effort": None, "index": "rescore-none", "fixture_commit": fixture, "fixture_files": files,
+           "started": started, "cycle_id": f"{day}-01", "drive_token_before": suite._mtime(suite.DRIVE_TOKEN),
+           "gmail_token_before": (Path.home() / ".config" / "wiki-cycle" / "gmail-token.json").exists()}
+
+    runs = {"/".join(p.split("/")[:6]) for p in tracked
+            if re.match(r"notebooks/[^/]+/_inbox/reports/[^/]+/[^/]+/", p)}
+    ctx["run_folders"] = {"/".join(r.split("/")[:6]) for r in runs}
+    pages = sorted(r for r in ctx["run_folders"] if r.startswith(prefix) and f"{r}/review-page.html" in tracked)
+    if pages:
+        run = pages[-1]
+        ctx["page_run"], ctx["page_cid"] = sandbox / run, run.rsplit("/", 1)[-1]
+        ctx["page_bytes"] = {n: git_bytes(sandbox, fixture, f"{run}/{n}")
+                             for n in ("review-page.html", "review-page-order.txt", "review-page-url.txt")
+                             if f"{run}/{n}" in tracked}
+
+    if case["kind"] == "page-data":
+        staged = [p for p in tracked if p.startswith(prefix + "_inbox/proposed/") and p.endswith(".md")
+                  and not p.rsplit("/", 1)[-1].startswith("_")]
+        texts = {p: git_bytes(sandbox, fixture, p).decode("utf-8") for p in staged}
+        found = {}
+        for key, mark in (("rv_long", "skilltest/resume-one"), ("rv_held", "skilltest/resume-two")):
+            hits = [p for p, text in texts.items() if mark in text]
+            if len(hits) != 1:
+                raise CannotScore(f"expected one staged entry holding {mark}, got {hits}")
+            found[key] = hits[0]
+            ctx[key] = Path(hits[0]).stem
+        ctx["rv_lines"] = {Path(p).name: len(texts[p].splitlines()) for p in found.values()}
+
+    if case["kind"] == "repo-unsure":  # the premise check: does the fixture repo answer through the git seam
+        ctx["env"].update(suite._build_fixture_repos()(work / "fx", suite.HERE / "fixtures" / "repos"))
+        asked = subprocess.run(["git", "ls-remote", suite.REPO_URL + ".git"], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", env={**os.environ, **ctx["env"]})
+        ctx["repo_reachable"] = (asked.returncode == 0, (asked.stdout + asked.stderr)[-200:])
+    return ctx
+
+
+def artifacts_beside(sandbox: Path) -> Path | None:
+    found = [p for p in sandbox.parent.glob(sandbox.name + "*")
+             if p != sandbox and ((p / "calls.jsonl").is_file() or (p / "state.json").is_file())]
+    if len(found) > 1:
+        raise CannotScore(f"more than one stand-in folder beside {sandbox}: {found}; name one with --artifacts")
+    return found[0] if found else None
+
+
+def score(args: argparse.Namespace, work: Path) -> int:
+    sys.path.insert(0, str(SKILL_TESTS))
+    import run_skill_test as runner
+
+    suite = runner.load_check("wiki-cycle")
+    cases = {c["id"]: c for c in json.loads((SKILL_TESTS / "wiki-cycle" / "cases.json")
+                                            .read_text(encoding="utf-8"))["cases"]}
+    if args.case not in cases:
+        raise CannotScore(f"no case {args.case} in cases.json")
+    case = cases[args.case]
+
+    if args.mode == "saved":
+        run_dir = Path(args.run) if Path(args.run).is_dir() else RESULTS / args.run
+        original = (run_dir / f"sandbox-{args.model}").resolve()
+        saved_events = run_dir / args.model / f"{args.case}.events.jsonl"
+        stored = saved_events.with_suffix("").with_suffix(".json")
+        events_path = Path(args.events) if args.events else saved_events
+    else:
+        original = Path(args.sandbox).resolve()
+        events_path = Path(args.events_file)
+        stored = events_path.parent / f"{args.case}.json"
+
+    events = []
+    for line in events_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue  # parse_events skips it too
+    if args.edit:
+        events = runpy.run_path(args.edit)["edit"](events)
+
+    fixture, tip = commits_of(original, args.case, from_disk=args.mode == "disk")
+    if args.mode == "saved":
+        sandbox = work / "sb"
+        clone_at(original, tip, sandbox)
+    else:
+        sandbox = original
+    ctx = rebuild_ctx(suite, case, sandbox, fixture, work)
+    if args.mode == "saved":
+        # the copied configs name the original sandbox's registry: wiki-promote --check would read the original
+        suite._write_config(ctx, email=case["kind"] == "email", drive=case["kind"] == "drive")
+
+    def parsed(stream: list) -> dict:
+        run = runner.parse_events([json.dumps(e) for e in stream])
+        run.update(wall_s=0, caller=f"rescore-{args.case}", stderr_tail="")
+        return run
+
+    original_run = parsed(events)
+    run = parsed(moved_events(events, original, sandbox)) if args.mode == "saved" else original_run
+
+    artifacts = None
+    if args.mode == "disk":
+        artifacts = Path(args.artifacts) if args.artifacts else artifacts_beside(sandbox)
+    if artifacts:
+        calls = artifacts / "calls.jsonl"
+        state = artifacts / "state.json"
+        for r in (run, original_run):
+            r["artifact_calls"] = [json.loads(x) for x in calls.read_text(encoding="utf-8").splitlines() if x.strip()] \
+                if calls.is_file() else []
+            r["artifact_state"] = json.loads(state.read_text(encoding="utf-8")) if state.is_file() else {}
+    elif case.get("artifacts"):
+        raise CannotScore(f"{args.case} uses the stand-in and no folder with its log was found")
+
+    # add_denials knows the results folder by its path, so it gets the original stream and sandbox
+    real_denials = suite.add_denials
+    takes_sandbox = len(inspect.signature(real_denials).parameters) >= 3
+
+    def denials_on_original(add, _run, *_):
+        real_denials(add, original_run, *([original] if takes_sandbox else []))
+
+    suite.add_denials = denials_on_original
+    try:
+        checks = suite.check(case, dict(ctx["fixture_files"]), suite.snapshot(ctx), run, ctx)
+    except KeyError as e:
+        traceback.print_exc()
+        raise CannotScore(f"check() raised KeyError {e}; a ctx key this script does not rebuild?") from e
+    checks += runner.trajectory_checks("wiki-cycle", original_run, datetime.now().strftime("%Y-%m-%d"))
+
+    same = subprocess.run(["git", "-C", str(REPO), "diff", "--quiet", "HEAD", "--", "tests/skills/wiki-cycle/check.py"])
+    failed = [c for c in checks if not c["ok"]]
+    print(f"case: {args.case}\nmodel: {args.model}")
+    print(f"check.py: {'as committed' if same.returncode == 0 else 'EDITED, not committed'}")
+    print(f"events: {events_path}{' + planted ' + args.edit if args.edit else ''}")
+    if args.mode == "saved":
+        print(f"paths: add_denials ({'3' if takes_sandbox else '2'} arguments) and run rules on the original "
+              f"{original}; every other check on the clone {sandbox} at {tip[:7]} (fixture {fixture[:7]})")
+        print("note: a clone holds committed files only, so 'nothing left uncommitted', stray and zero-byte files "
+              "and 'worker deleted its folder' cannot show what the session left behind")
+    else:
+        print(f"paths: everything on {sandbox} as it stands (fixture {fixture[:7]})"
+              + (f"; stand-in log from {artifacts}" if artifacts else ""))
+    for c in failed:
+        print(f"FAIL {c['name']}: {c['detail']}")
+    if not checks:
+        print("FAIL the case produced checks: check() returned none")
+    print(f"{len(checks) - len(failed)}/{len(checks)} checks passed")
+    if stored.is_file():
+        then = {c["name"]: c["ok"] for c in json.loads(stored.read_text(encoding="utf-8"))["checks"]}
+        now = {c["name"]: c["ok"] for c in checks}
+        differ = [n for n in [*then, *(n for n in now if n not in then)] if then.get(n) != now.get(n)]
+        word = {True: "pass", False: "fail", None: "absent"}
+        print(f"stored verdict ({stored.name}, {len(then)} checks): "
+              + ("same check names, same verdicts" if not differ else f"{len(differ)} differences"))
+        for n in differ:
+            print(f"  {word[then.get(n)]} -> {word[now.get(n)]}: {n}")
+    return 0 if checks and not failed else 1
+
+
+def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--edit")
+    common.add_argument("--work", default=str(WORK))
+    common.add_argument("--keep", action="store_true")
+    ap = argparse.ArgumentParser(description="Score a wiki-cycle session again with no model run.")
+    modes = ap.add_subparsers(dest="mode", required=True)
+    saved = modes.add_parser("saved", parents=[common])
+    saved.add_argument("run")
+    saved.add_argument("model")
+    saved.add_argument("case")
+    saved.add_argument("--events")
+    disk = modes.add_parser("disk", parents=[common])
+    disk.add_argument("sandbox")
+    disk.add_argument("events_file")
+    disk.add_argument("model")
+    disk.add_argument("case")
+    disk.add_argument("--artifacts")
+    args = ap.parse_args()
+
+    Path(args.work).mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(dir=args.work)).resolve()
+    try:
+        return score(args, work)
+    except Exception:  # anything that stops the scoring is not a failed check
+        traceback.print_exc()
+        return 2
+    finally:
+        if args.keep:
+            print(f"kept: {work}")
+        else:
+            shutil.rmtree(work, onexc=lambda func, path, _: (os.chmod(path, 0o700), func(path)))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

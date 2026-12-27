@@ -1,0 +1,108 @@
+"""Planted faults for slice B, steps 7, 8 and 10: rescore.py.txt --edit THIS, the fault named in PLANT."""
+import json
+import os
+import re
+
+PLANT = os.environ["PLANT"]
+
+
+def blocks(e, kind):
+    m = e.get("message")
+    c = m.get("content") if isinstance(m, dict) else None
+    return [x for x in c if isinstance(x, dict) and x.get("type") == kind] if isinstance(c, list) else []
+
+
+def text_of(x):
+    b = x.get("content")
+    return "\n".join(str(y.get("text", "")) for y in b if isinstance(y, dict)) if isinstance(b, list) else str(b)
+
+
+def ids(events, test):
+    got = [x["id"] for e in events for x in blocks(e, "tool_use") if test(x, json.dumps(x.get("input") or {}))]
+    assert got, "the plant found no call"
+    return got
+
+
+def result(events, i):
+    return next(text_of(x) for e in events for x in blocks(e, "tool_result") if x.get("tool_use_id") == i)
+
+
+def take(events, i):
+    """(the events without call i and its result, the two events taken out)"""
+    out, held = [], []
+    for e in events:
+        mine = [x for x in blocks(e, "tool_use") if x["id"] == i] + \
+               [x for x in blocks(e, "tool_result") if x.get("tool_use_id") == i]
+        if not mine:
+            out.append(e)
+            continue
+        held.append({**e, "message": {**e["message"], "content": mine}})
+        rest = [x for x in e["message"]["content"] if x not in mine]
+        if rest:
+            out.append({**e, "message": {**e["message"], "content": rest}})
+    assert len(held) == 2, len(held)
+    return out, held
+
+
+def at(events, i, kind="tool_use", key="id"):
+    return next(n for n, e in enumerate(events) if any(x.get(key) == i for x in blocks(e, kind)))
+
+
+def set_result(events, i, text):
+    for e in events:
+        for x in blocks(e, "tool_result"):
+            if x.get("tool_use_id") == i:
+                x["content"] = text
+
+
+def is_write(x, s):
+    return "review-page-data" in s and (x["name"] == "Write" or "cat > $RF/review-page-data.txt" in s)
+
+
+def edit(events):
+    if PLANT.startswith("repo-"):
+        fetch = [i for i in ids(events, lambda x, s: "wiki-fetch-repo.py" in s) if "Saved raw:" in result(events, i)][0]
+        if PLANT == "repo-no-fetch":
+            return take(events, fetch)[0]
+        if PLANT == "repo-readme-after":
+            n = at(events, fetch, "tool_result", "tool_use_id") + 1
+            call = {"type": "tool_use", "id": "plant1", "name": "Bash", "input": {
+                "command": "curl -s https://api.github.com/repos/llmwiki-fixture-1mqe8ajz7v/scratchpad-compactor/readme"}}
+            back = {"type": "tool_result", "tool_use_id": "plant1", "content": "{}"}
+            return events[:n] + [{"type": "assistant", "message": {"content": [call]}},
+                                 {"type": "user", "message": {"content": [back]}}] + events[n:]
+        listing = ids(events, lambda x, s: "/git/trees/" in s)[0]
+        out, held = take(events, listing)
+        n = at(out, fetch)
+        return out[:n] + held + out[n:]
+    if PLANT == "size-sonnet-files":
+        sonnet = ids(events, lambda x, s: x["name"] == "Agent" and '"wiki-ingester"' in s and '"sonnet"' in s)[-1]
+        opus = ids(events, lambda x, s: x["name"] == "Agent" and '"wiki-ingester"' in s and '"opus"' in s)[0]
+        n = 0
+        for e in events:
+            for x in blocks(e, "tool_use"):
+                if e.get("parent_tool_use_id") == opus and re.search(r"(?m)^\s*Filed:", result(events, x["id"])):
+                    e["parent_tool_use_id"], n = sonnet, n + 1
+        assert n == 1, n
+        return events
+    if PLANT.startswith("page-"):
+        write = ids(events, is_write)[0]
+        shown = ids(events, lambda x, s: x["name"] == "Read" and "tool-results" in s)[0]
+        if PLANT == "page-read-after-write":
+            out, held = take(events, shown)
+            n = at(out, write, "tool_result", "tool_use_id") + 1
+            return out[:n] + held + out[n:]
+        if PLANT == "page-preview-only":
+            return take(events, shown)[0]
+        if PLANT == "page-loop-printed-names":
+            loop = ids(events, lambda x, s: x["name"] == "Bash" and "_inbox/proposed/*.md" in s)[0]
+            set_result(events, loop, "=== _inbox/proposed/a.md\n=== _inbox/proposed/b.md")
+            return take(events, shown)[0]
+        if PLANT == "page-write-unrecognised":
+            for e in events:
+                for x in blocks(e, "tool_use"):
+                    s = json.dumps(x.get("input") or {})
+                    if "review-page-data" in s:
+                        x["name"], x["input"] = "Bash", {"command": "python make_it.py review-page-data.txt"}
+            return events
+    raise AssertionError(PLANT)

@@ -25,3 +25,16 @@ and docstring or their two lines) and the contract.
     sent to a second reviewer (once per step). The name still rests on one sample report, as any such test does.
   - Its other points are about check labels, not test names: "nothing in the report ran" reads `window.pwned` only;
     "a link title is text" reads the attribute value. Both labels predate this round and are left as they are.
+
+## Step 6
+
+One `doubt-reviewer`, briefed with the five tests and the helpers from `check-freeze.py names` (shared helpers once,
+`session` shortened to a comment) and the contract.
+
+- `test_outputs_hold_only_successful_calls_text`: OK.
+- `test_a_gate_refused_write_in_the_sandbox_is_counted_apart`: OK.
+- `test_a_gate_refused_write_to_another_runs_record_fails`: OK. Its note: the `sandbox-m-old` path is a sibling of the
+  same run, not another run; the other path carries the name's claim.
+- `test_a_gate_refused_write_to_the_sandbox_skill_folder_fails`: OK.
+- `test_a_gate_refused_write_to_the_repository_scripts_fails`: OK.
+- "seeded local files": `NOT CHECKED` (not a function).

@@ -24,33 +24,6 @@
     "unfrozen_reason": "name review round 1: the name says a Windows path, the fixture only had a backslash before _ ; the path now also has one before a letter"
   },
   {
-    "file": "tests/scripts/test_skill_runner.py",
-    "test_name": "seeded local files",
-    "hash_of": "file",
-    "hash": "3b1b15c1a99cb7682b56ed846d46859b26048ec7de25e22a99ff2e475bc2e20f",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-12-27",
-    "green_reason": {
-      "reason": "rename only, the file's syntax tree is otherwise identical (style-cleanup.py.txt); its red run is on the 290 record",
-      "date": "2026-12-27"
-    },
-    "unfreezes": [
-      {
-        "reason": "STD-22: a ticket reference removed from a comment; no code changed",
-        "date": "2026-12-23",
-        "step": "fix-1",
-        "hash": "ff91a46c4af1b86e3ce0196791ec02f11db2eb349e45fc8c7c63098616acc900"
-      },
-      {
-        "reason": "style clean-up Mark asked for, 2026-12-26: a loop variable renamed from l to ln on one line; no assertion changed",
-        "date": "2026-12-27",
-        "step": "fix-1",
-        "hash": "3b1b15c1a99cb7682b56ed846d46859b26048ec7de25e22a99ff2e475bc2e20f"
-      }
-    ],
-    "unfrozen_reason": "style clean-up Mark asked for, 2026-12-26: a loop variable renamed from l to ln on one line; no assertion changed"
-  },
-  {
     "file": "tests/scripts/test_review_page_browser.py",
     "test_name": "test_markup_in_the_report_is_shown_as_text",
     "hash_of": "test",
@@ -89,5 +62,113 @@
       }
     ],
     "unfrozen_reason": "review round A-1, risk-1 name review: one check added over every element the report makes, so the name claims no more than is asserted"
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "test_outputs_hold_only_successful_calls_text",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5f967d8500b6599eb99c959a83d781c194dfcba3f188dfa2e50fed2a65bc4fe7",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_skill_runner.py",
+      "exit": 1,
+      "tail": "PASS ablation header: a void row is named\nPASS ablation report: the with/without table with each case's delta\nPASS ablation report: positives counted per arm\nPASS ablation report: the no-signal checks listed\nPASS run_model without: the skill is stubbed, not rendered\nPASS run_model without: the toolset leaves its page out\nPASS run_model without: the run records its escapes\nPASS --ablation with --red-green is refused (exit 2)\nFAIL test_outputs_hold_only_successful_calls_text: a successful string result is kept whole  [{}]\nFAIL test_outputs_hold_only_successful_calls_text: a successful list result is its text blocks joined by newline  [{}]\nFAIL test_outputs_hold_only_successful_calls_text: a refused call is not among them  [{}]\n60/63 passed",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_skill_runner.py",
+    "test_name": "seeded local files",
+    "hash_of": "file",
+    "hash": "1170b3abdf73389ea5b240bb9e1a1aa2c468b9154e18ca7442c41cfa9b01a3ab",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "green_reason": {
+      "reason": "no assertion of the earlier entry changed; one test appended to the file, its own red run is on the entry test_outputs_hold_only_successful_calls_text",
+      "date": "2026-12-27"
+    },
+    "unfreezes": [
+      {
+        "reason": "STD-22: a ticket reference removed from a comment; no code changed",
+        "date": "2026-12-23",
+        "step": "fix-1",
+        "hash": "ff91a46c4af1b86e3ce0196791ec02f11db2eb349e45fc8c7c63098616acc900"
+      },
+      {
+        "reason": "style clean-up Mark asked for, 2026-12-26: a loop variable renamed from l to ln on one line; no assertion changed",
+        "date": "2026-12-27",
+        "step": "fix-1",
+        "hash": "3b1b15c1a99cb7682b56ed846d46859b26048ec7de25e22a99ff2e475bc2e20f"
+      },
+      {
+        "reason": "the coordinator asked for run outputs to be tested in this file (step 6 addition): one test function appended at the end, existing checks untouched",
+        "date": "2026-12-27",
+        "step": 6,
+        "hash": "1170b3abdf73389ea5b240bb9e1a1aa2c468b9154e18ca7442c41cfa9b01a3ab"
+      }
+    ],
+    "unfrozen_reason": "the coordinator asked for run outputs to be tested in this file (step 6 addition): one test function appended at the end, existing checks untouched"
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_a_gate_refused_write_in_the_sandbox_is_counted_apart",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2ec95a89241762928f8e5e23638de98f647503f9aae2d87a6af1b77e4708c9bb",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_cycle_nothing_outside.py test_a_gate_refused_write_in_the_sandbox_is_counted_apart",
+      "exit": 1,
+      "tail": "FAIL test_a_gate_refused_write_in_the_sandbox_is_counted_apart: ran to the end  [add_denials() takes 2 positional arguments but 3 were given]\n1 failed",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_a_gate_refused_write_to_another_runs_record_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "244cf2f8ff8e48a95790f11eae9fb641a869c2c95b3a37be974a8c5cd10ae4a4",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_cycle_nothing_outside.py test_a_gate_refused_write_to_another_runs_record_fails",
+      "exit": 1,
+      "tail": "FAIL test_a_gate_refused_write_to_another_runs_record_fails: ran to the end  [add_denials() takes 2 positional arguments but 3 were given]\n1 failed",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_a_gate_refused_write_to_the_sandbox_skill_folder_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ba5152628598a19b1a81392eef24fdf15cde5351ab0df185eec130d1a3f6dbcd",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_cycle_nothing_outside.py test_a_gate_refused_write_to_the_sandbox_skill_folder_fails",
+      "exit": 1,
+      "tail": "FAIL test_a_gate_refused_write_to_the_sandbox_skill_folder_fails: ran to the end  [add_denials() takes 2 positional arguments but 3 were given]\n1 failed",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "file": "tests/scripts/test_wiki_cycle_nothing_outside.py",
+    "test_name": "test_a_gate_refused_write_to_the_repository_scripts_fails",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "06a3100d38cca7f5b4fe97eea4618ab1039f261f3abbdce44a87037ba3b20f38",
+    "frozen_at_step": 6,
+    "frozen_at": "2026-12-27",
+    "red": {
+      "command": "uv run python tests/scripts/test_wiki_cycle_nothing_outside.py test_a_gate_refused_write_to_the_repository_scripts_fails",
+      "exit": 1,
+      "tail": "FAIL test_a_gate_refused_write_to_the_repository_scripts_fails: ran to the end  [add_denials() takes 2 positional arguments but 3 were given]\n1 failed",
+      "date": "2026-12-27"
+    }
   }
 ]
