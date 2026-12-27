@@ -9,6 +9,14 @@
 
 ---
 
+## 2026-12-27
+
+### A "Next item" link, and titles that open the source, in the review page's details
+- **Why**: going through a long review meant returning to the table after each row (Mark, 2026-12-27, asked for it).
+- **What**: `review-page.html` puts a `Next item` link at the right of each row's `Back to the table`, in the same blue; it goes to the next row's details. The last row has none. Each row's title opens the original source in a new tab, as the number in the table does. The overnight page uses the same layout, so it has the links too.
+- **Tests**: `test_each_detail_leads_to_the_next` and `test_the_title_in_the_details_opens_the_source` in `test_review_page_browser.py`, red then green.
+- **Migration**: re-run the refresh. A `review-page.html` you edited is kept as it is; a published page gets the links when it is rebuilt.
+
 ## 2026-12-26
 
 ### The ingest review page: small faults fixed, and a test for each of the 13 untested situations (task #298)

@@ -88,6 +88,42 @@ def test_the_table_shows_each_row_under_its_folder() -> None:
                   and tab.locator("section#i1 a.top").get_attribute("href") == "#top")
 
 
+def test_each_detail_leads_to_the_next() -> None:
+    with site() as s:
+        write_data(s, data([row("beta-tool"), row("alpha-agent"), row("gamma-filed")]))
+        with browser_page(built(s), reduced_motion="reduce") as tab:
+            links = tab.locator("#dets a.next")
+            check("every row but the last offers the next item",
+                  [(a.inner_text(), a.get_attribute("href")) for a in links.all()]
+                  == [("Next item", "#i2"), ("Next item", "#i3")], tab.locator("#dets").inner_text()[-300:])
+            check("the last row has no such link", tab.locator("#dets section:last-child a.next").count() == 0)
+            if links.count() != 2:
+                return
+            back, following = tab.locator("section#i1 a.top"), links.first
+            style = "e => { const c = getComputedStyle(e); return [c.color, c.fontWeight, c.fontSize] }"
+            check("it looks like the link back to the table", following.evaluate(style) == back.evaluate(style),
+                  (following.evaluate(style), back.evaluate(style)))
+            left, right, card = back.bounding_box(), following.bounding_box(), tab.locator("section#i1").bounding_box()
+            check("it sits on the same line, at the right edge", abs(left["y"] - right["y"]) < 1
+                  and 0 <= card["x"] + card["width"] - right["x"] - right["width"] < 25, (left, right, card))
+            following.click()
+            check("a click goes to the next item's details", tab.url.endswith("#i2")
+                  and 0 <= tab.locator("section#i2").bounding_box()["y"] < 40, tab.locator("section#i2").bounding_box())
+
+
+def test_the_title_in_the_details_opens_the_source() -> None:
+    with site() as s:
+        write_data(s, data([row("beta-tool"), row("alpha-agent"), row("gamma-filed")]))
+        with browser_page(built(s)) as tab:
+            links = tab.locator("#dets h3 a")
+            shown = links.evaluate_all("a => a.map(x => [x.closest('h3').innerText, x.innerText, x.getAttribute('href'), "
+                                       "x.target, x.rel])")
+            titles = [text.split(" ", 1)[1] for text in tab.locator("#dets h3").all_inner_texts()]
+            check("the title is the link to an https source, in a new tab; for any other source it is plain text",
+                  shown == [["1 " + titles[0], titles[0], "https://example.com/alpha", "_blank", "noopener"],
+                            ["3 " + titles[2], titles[2], "https://example.com/gamma", "_blank", "noopener"]], shown)
+
+
 def test_a_row_with_no_status_or_pick_shows_nothing_in_their_place() -> None:
     with site() as s:
         bare = row("beta-tool")
@@ -581,7 +617,9 @@ test_the_warning_goes_once_the_retry_saves, test_a_write_that_throws_is_reported
          test_a_later_snapshot_leaves_an_unsaved_mark_alone,test_one_write_per_row_is_under_way_at_a_time,
          test_an_overnight_page_saves_under_the_row_number, test_a_page_that_cannot_save_says_so,
          test_documents_that_do_not_load_stop_every_write, test_a_rejected_write_is_reported,
-         test_the_table_shows_each_row_under_its_folder, test_sections_are_headed_lists_after_the_table,
+         test_the_table_shows_each_row_under_its_folder, test_each_detail_leads_to_the_next,
+         test_the_title_in_the_details_opens_the_source,
+         test_sections_are_headed_lists_after_the_table,
          test_the_run_report_is_at_the_bottom_of_the_page, test_a_layout_without_the_report_shows_no_report_link,
          test_markup_in_the_report_is_shown_as_text, test_a_bare_https_url_is_a_link,
          test_a_wide_report_can_be_read_on_a_phone, test_a_note_typed_alone_is_saved)
