@@ -1,0 +1,23 @@
+"""Apply a saved writer reply whose code blocks are old,new pairs: apply_blocks.py <reply.md> <target file> [first-last pair]"""
+import re
+import sys
+from pathlib import Path
+
+reply, target = Path(sys.argv[1]), Path(sys.argv[2])
+found = [m[1] for m in re.finditer(r"^```\w+\n(.*?)\n```$", reply.read_text(encoding="utf-8"), re.S | re.M)]
+if len(sys.argv) > 3:  # which pairs, counted from 1: "1-2" or "3-3"
+    first, last = map(int, sys.argv[3].split("-"))
+    found = found[2 * first - 2:2 * last]
+if not found or len(found) % 2:
+    sys.exit(f"expected old,new pairs, got {len(found)} blocks")
+raw = target.read_bytes().decode("utf-8")
+crlf = "\r\n" in raw
+text = raw.replace("\r\n", "\n")
+for old, new in zip(found[::2], found[1::2]):
+    if text.count(old) != 1:
+        sys.exit(f"old text found {text.count(old)} times: {old[:80]!r}")
+    text = text.replace(old, new)
+if target.suffix == ".py":
+    compile(text, str(target), "exec")
+target.write_bytes((text.replace("\n", "\r\n") if crlf else text).encode("utf-8"))
+print("applied", len(found) // 2, "to", target.name)

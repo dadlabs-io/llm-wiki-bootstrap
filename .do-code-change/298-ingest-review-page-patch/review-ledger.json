@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "diff_base": "df35476",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-27T01:09:21Z",
+      "diff_sha256": "sha256:1927aa73baf40f5bbded3ed12cc95579ada3a36338f2c5facc9a4c74375fb744",
+      "findings_sha256": "sha256:d7af36fc41ed06b17739bb32ac5ccc96d1b5a2cbe888cb63d23dd0b9e330d852",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "spec-1",
+        "spec-2",
+        "risk-1",
+        "risk-2",
+        "around-1"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "spec-1",
+        "spec-2",
+        "risk-1",
+        "risk-2",
+        "around-1"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:0c9cc399dea45936bb8d80d59b7537aab2a54cedc98ae8991db7e117a8a82a79",
+        "scripts/wiki-review-page.py": "sha256:7b54abf01f2988830669644c4961c1b44b5c031e069de6ee35486bdeb61ded73",
+        "skills/wiki-cycle/reference.md": "sha256:0f92c9ece29095508d88b157e12c7b2b70e5dfb57d20326f6f0d34f680c9ad48",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "sha256:debfaae2c9c7b70461bcfe7e6faced3e50325cb38afe2c3c053e1a0e47c8137c",
+        "skills/wiki-promote/SKILL.md": "sha256:0438214f9828611ffa85996434baf7dcb3ecac0e5f3c2ab07536da06fd733087",
+        "skills/wiki-promote/wiki-seed/wiki-promote.md": "sha256:25771c2a3e3305d305cb3a787557844a8ede27154c4e7300d4944f4c7a400c63",
+        "tests/scripts/test_review_page.py": "sha256:c008be117199505bc19e57f7a1dedf3767e6cccd12b3e479ecd1ad3846e401be",
+        "tests/scripts/test_skill_runner.py": "sha256:6eedd43049e81a7e0a98a3839d190d8856975b059d5f96a97e57182ccfb73467",
+        "tests/skills/PENDING.md": "sha256:79e2493fb31326abacfe1cdb905e18a591fbaaa5fbe2c1845f058af9b3629985",
+        "tests/skills/README.md": "sha256:df56050aeefd6a94c6f060c786f935111c546e056e0d33e5af620fa1df1fd212",
+        "tests/skills/wiki-cycle/check.py": "sha256:d57cf3532e0c62dc70ef6c1b106549344d39d2f44d86250af0d112e8ef0e106b",
+        "tests/skills/wiki-promote/cases.json": "sha256:3fc487f34a90f5aab744899113ab7323e7609f947136c8be33cf75677be3183d",
+        "tests/skills/wiki-promote/check.py": "sha256:9600991899313855de4d1617e76be0f92b7b83e3f3e1e2b31af37d1c4251b84e",
+        "wiki-seed/user-guide.md": "sha256:5aa599a60a2febbf8d9cf234de89ed8a8171eabf9cb9046925f51acbbbdeba12"
+      },
+      "notes": {
+        ".do-code-change/298-ingest-review-page-patch/budget.json": "sha256:9bbea97e09ee0dc609afeadc17538dafd90cd73d433ee272d73384a17ab0108e",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-promote-reject-2.md": "sha256:85634a88cd0b18462b470d24789df00653de9dac40da03ba8e4cf9067aec49a6",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-promote-reject.md": "sha256:a38306e38e39ca1305587c54d3363987518db8b8707bc59c6419efac9d224f26",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-talk-reject.md": "sha256:787ea67844c1da14964912da753d41f8d093ee81d2a70304afd8d67857c77bed",
+        ".do-code-change/298-ingest-review-page-patch/checkpoints.md": "sha256:e9534ae2a109b1fac363b5626d2d61e75408abdd1084384844dfc2efca4ec784",
+        ".do-code-change/298-ingest-review-page-patch/doubt-log.md": "sha256:74a301ef39bc4d218cdcaa12d9d6465858d0358b45fb77bd9a1070b8ffe523ad",
+        ".do-code-change/298-ingest-review-page-patch/implement-log.md": "sha256:a9cb522a17451f632b616003718d79a999291ee7985d5d98730afc0ed8207cd8",
+        ".do-code-change/298-ingest-review-page-patch/name-review.md": "sha256:b8be3a9272e8b3aa0ad7a285d7298ec5c04d014ff2dbcaee24749f10cb0e8d38",
+        ".do-code-change/298-ingest-review-page-patch/plan-red-team.md": "sha256:940f321a0bda8c43fb94e48ad6c39c5715db89182bcc25e59d0a41ee6e0384b7",
+        ".do-code-change/298-ingest-review-page-patch/plan-review.md": "sha256:ba263b3e9ab54d7a7fe81313036a94c5226c4e38ff766922b080717a0b12411b",
+        ".do-code-change/298-ingest-review-page-patch/plan.md": "sha256:a0eb7b3202d93102279b2bb3610072488dd61f8decad533b7a08204fb900c818",
+        ".do-code-change/298-ingest-review-page-patch/pre-review-green.json": "sha256:fab08ab0a71a3ac3c640ecf331ec29fdf425fd259f9101803913bdd502695d59",
+        ".do-code-change/298-ingest-review-page-patch/readonly-plan-review.json": "sha256:75174d8de177e2601781e2ea9a8986961099992e2a20b37cdbceca7ca4431381",
+        ".do-code-change/298-ingest-review-page-patch/readonly-red-team.json": "sha256:a299fed82e102f8c5e9cdfdbfe7dc6e4cb0d59d9a05358980e37c3080c608618",
+        ".do-code-change/298-ingest-review-page-patch/readonly-review.json": "sha256:6e626033017db4b94f14309d5460f70b8f625aff0a20c796471cbd7754b13c37",
+        ".do-code-change/298-ingest-review-page-patch/reject-check-proof.py.txt": "sha256:a25a051168f54a1c2a722ab7b6813b5703022a04f216fc58cca6ec01241573f1",
+        ".do-code-change/298-ingest-review-page-patch/requirements.md": "sha256:c2103ccae73737fc955ee207140e1d514b9566f3417f74921cf5e2b48536a054",
+        ".do-code-change/298-ingest-review-page-patch/review-findings.md": "sha256:d7af36fc41ed06b17739bb32ac5ccc96d1b5a2cbe888cb63d23dd0b9e330d852",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-A-1.md": "sha256:49adbea33a51e0cb21b9321fa04b47989d7edc9a33c2c765ff18b15aa1f65c85",
+        ".do-code-change/298-ingest-review-page-patch/scope-baseline.json": "sha256:e46b6fe76b382333444482fee3b0cb4526c56564d5f1265028a97226aa0dfc22",
+        ".do-code-change/298-ingest-review-page-patch/style-cleanup.py.txt": "sha256:908255b0bc85b7c5a33678eb3f621f69ca284948421782d724e817c776b5e31d",
+        ".do-code-change/298-ingest-review-page-patch/test-freeze.json": "sha256:01c29e7335cf86ffbd6193723ca52b37ff2e2cda21004141cbd905b33ce6b6d2"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] R24 / S15 `tests/skills/wiki-cycle/check.py:1930` \u2014 the clean-up moved `from datetime import datetime, timedelta` to the module top (line 55), so the function-local copies are now redundant, one of them in `_prepare_scope`, which the diff edits. The same holds at 1227, 1848, 1867, 2100 and 3490, and for `import http.server` / `import threading` at 1478-1479 against lines 45 and 54. Fix: delete the local imports the top block already covers. Keep `date` where a line imports it, since the top block does not.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 1930,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:d57cf3532e0c62dc70ef6c1b106549344d39d2f44d86250af0d112e8ef0e106b",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:d57cf3532e0c62dc70ef6c1b106549344d39d2f44d86250af0d112e8ef0e106b"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] S2 `tests/skills/wiki-promote/check.py:327-329` \u2014 the new `rejected()` repeats the \"content unchanged but for the status line\" comparison that `still_staged()` already makes at 282-283. Quote, the same on both lines: `got = [ln for ln in _lines(md.read_text(encoding=\"utf-8\", errors=\"replace\")) if not _status(ln)]` Fix: one helper, for example `same_but_status(md, orig)`, used by both. This is the case writer's code, so it goes back to that writer.",
+      "file": "tests/skills/wiki-promote/check.py",
+      "line": 327,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:37d7efe3df2bf0185975f6c7c59f7b64c192f8c5c806d372d62e692fd9279b99",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:37d7efe3df2bf0185975f6c7c59f7b64c192f8c5c806d372d62e692fd9279b99"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `tests/skills/PENDING.md:28` \u2014 the talk row's paid runs ended past the plan's stop line, and no question to Mark or answer from him is on record. Intent: `plan.md:231` \"**Stop rule: a row that passes its estimate by half stops, and Mark is asked.**\"; `plan.md:238` prices the row at $1.80 for 2 sessions, so the limit is $2.70. `requirements.md:38`: \"I stop and ask if a run passes its estimate by half\". Implemented: `PENDING.md:28` records `20261226-185721` and `20261226-190018` at $3.08, three sessions. `checkpoints.md` has no entry on the overrun; `implement-log.md:90-92` says \"Mark is told\". Checked against the saved `summary.json` files: the first command cost $1.97 and the second $1.12. The second therefore started under the limit, which `plan.md:231-233` allows (\"A command that has started finishes\"). What is missing is the ask, not a stop between commands. Affected: Mark's control of the spend. Fix: tell Mark about the $3.08 and the third session, and record his answer in `checkpoints.md` before the next paid command.",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:7cf77f7dc1bdaa05ac5d26336ba78abaf3cf750515f80281b36ca8869b222b43",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:7cf77f7dc1bdaa05ac5d26336ba78abaf3cf750515f80281b36ca8869b222b43"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] (reviewer's label: minor) `tests/skills/PENDING.md:26` \u2014 the column header \"Why it was not run\" does not fit the three rows this diff writes (28 to 30), which open with what did run. Quotes: \"**Runs:** the talk's \"no\" on a fake-looking row\"; \"**Red then green on both models**\"; \"**Ran, both models:** the 17 review-page and review-talk cases\". Affected: a reader of the record who takes the header at its word. Older rows already mix the two. Fix: rename the header, for example \"Runs, and what is not covered\".",
+      "file": "tests/skills/PENDING.md",
+      "line": 26,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:79e2493fb31326abacfe1cdb905e18a591fbaaa5fbe2c1845f058af9b3629985",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:79e2493fb31326abacfe1cdb905e18a591fbaaa5fbe2c1845f058af9b3629985"
+        }
+      ]
+    },
+    "risk-1": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] (reviewer's label: minor) `scripts/wiki-review-page.py:73` \u2014 turning off `escape` lets backslash-escaped markup in the run report reach the link, code and emphasis rules, and no test covers that in the filter of a page that gets published. Evidence: `md.disable([\"image\", \"escape\"])`. The hostile report at `test_review_page_browser.py:202-220` holds no backslash, and the new test covers only paths and `a\\|b`. Attacker path traced: a web page ingested by the cycle puts `\\[x](javascript:alert(1))` into text the session copies to the report. The backslash stays as text, the link is parsed, and `https_links_only` (lines 50-66) drops its open and close tokens, which leaves `\\x` with no anchor. No bypass was found; the gap is the missing test. Fix: add `\\[x](javascript:...)`, `\\![x](https://...)` and `\\<b>` to the hostile report, asserting that only https anchors appear and no image or raw element is made.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 73,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:a0b271eb3e2002c83dc1716d766e485e17ea61bbd5734753314237aa6a5b731a",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:a0b271eb3e2002c83dc1716d766e485e17ea61bbd5734753314237aa6a5b731a"
+        }
+      ]
+    },
+    "risk-2": {
+      "axis": "risk",
+      "severity": "suggestion",
+      "text": "[suggestion] (reviewer's label: minor) `scripts/wiki-review-page.py:73` \u2014 a report line ending in a backslash no longer makes a line break, and neither a test nor the CHANGELOG says so. Evidence: markdown-it's `escape.py:25-27` is what pushed the `hardbreak`, and that rule is now off. The new result agrees with `requirements.md:23`, \"every backslash in the run report is shown as written\". Fix: a few words in `CHANGELOG.md:18`, or one test line.",
+      "file": "scripts/wiki-review-page.py",
+      "line": 73,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:a0b271eb3e2002c83dc1716d766e485e17ea61bbd5734753314237aa6a5b731a",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:a0b271eb3e2002c83dc1716d766e485e17ea61bbd5734753314237aa6a5b731a"
+        }
+      ]
+    },
+    "around-1": {
+      "axis": "around",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:4688-4694` \u2014 the rewritten row B check also tests that nothing of row B is left in `_inbox/proposed/`, which the unchanged next check already tests. Case: a session that leaves the sidecar in `proposed/` fails two checks for one fault. Fix: delete lines 4693-4694, or the `proposed/` half of the new check. The writer noted this overlap and kept it (`case-writer-talk-reject.md`), so it goes back to that writer.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4688,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e1ca17bf42ce159466f20cd93020b577342c3c136810445789ce20e05645da36",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:e1ca17bf42ce159466f20cd93020b577342c3c136810445789ce20e05645da36"
+        }
+      ]
+    }
+  }
+}

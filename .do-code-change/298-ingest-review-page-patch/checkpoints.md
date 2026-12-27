@@ -50,3 +50,7 @@ Re-read against the build: `CHANGELOG.md`, `skills/wiki-cycle/wiki-seed/wiki-cyc
 Pre-review's ruff check was red on 75 findings in `tests/skills/wiki-cycle/check.py` (63) and `tests/skills/wiki-promote/check.py` (12), the same 75 as at df35476. Asked: allow the old ones for this patch, or clean up first. Mark: "Clean up all 75 first", then: "I think itszs a good use of time now to cleam this up.. it will pay off in the long term".
 
 Done by the session with `style-cleanup.py.txt`: the variable `l` renamed `ln`, 15 lambdas made functions, four late imports moved up, two unused names removed; one more `l` in `tests/scripts/test_skill_runner.py`, which slice D edits. Each file's syntax tree equals the old one with those edits made to it; eight lines over 120 wrapped, tree unchanged. ruff: 0 findings. `test_skill_runner.py` 60/60, `test_wiki_cycle_nothing_outside.py` 0 failed, `test_left_undone_fixture.py` every check passed, `reject-check-proof.py.txt` 4 of 4. No check's rule or name changed.
+
+## Test spend, the talk row — 2026-12-26
+
+Review round A-1, spec-1: the talk row (step 5) was planned at $1.80 with a stop at $2.70 and ended at $3.08, three sessions (`20261226-185721` $1.96, `20261226-190018` $1.12). Asked whether to go on with the plan as it is, or ask before every rerun. Mark: "Yes, go on (Recommended)": the $3.08 is accepted; the planned total, the maximum and the stop rule stay. From now on a rerun is counted at the dearest price seen for that case, so Mark is asked before a limit is passed. Tests so far: $6.26.
