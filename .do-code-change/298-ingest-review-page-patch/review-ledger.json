@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "diff_base": "0249882",
+  "diff_base": "f385ea0",
   "rounds": [
     {
       "round": 1,
@@ -123,6 +123,104 @@
         ".do-code-change/298-ingest-review-page-patch/review-findings.md": "sha256:7a69d7ec27f906a6033f1d075aea1a070879fadb007675b0292b1044942e2a40",
         ".do-code-change/298-ingest-review-page-patch/review-report-round-A-1.md": "sha256:49adbea33a51e0cb21b9321fa04b47989d7edc9a33c2c765ff18b15aa1f65c85",
         ".do-code-change/298-ingest-review-page-patch/review-report-round-B-1.md": "sha256:7a69d7ec27f906a6033f1d075aea1a070879fadb007675b0292b1044942e2a40",
+        ".do-code-change/298-ingest-review-page-patch/save-replies.py.txt": "sha256:5305aa48ae5164c975bc6a9500bae19dc348a3c522792499f472790cb94443c4",
+        ".do-code-change/298-ingest-review-page-patch/scope-baseline.json": "sha256:e46b6fe76b382333444482fee3b0cb4526c56564d5f1265028a97226aa0dfc22",
+        ".do-code-change/298-ingest-review-page-patch/style-cleanup.py.txt": "sha256:908255b0bc85b7c5a33678eb3f621f69ca284948421782d724e817c776b5e31d",
+        ".do-code-change/298-ingest-review-page-patch/test-freeze.json": "sha256:c2ad53f01fd1295a64ee63f6b06b375a525ccc9206e3f004b1664a726687f344"
+      }
+    },
+    {
+      "round": 3,
+      "at": "2026-12-27T03:28:25Z",
+      "diff_sha256": "sha256:5046fb71e528b75a7b3f50b61c8da15aca088454e3d75f8745f96c9fa2416568",
+      "findings_sha256": "sha256:bd2d9aea3ae88f5f1edf78f02031b83c64fc0cb4ca8db9f264f890d5fbeb4f5a",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "standards-12",
+        "standards-13",
+        "spec-3",
+        "spec-4",
+        "spec-5",
+        "spec-6",
+        "spec-7",
+        "spec-8",
+        "spec-9",
+        "around-3"
+      ],
+      "new": [
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "standards-12",
+        "standards-13",
+        "spec-3",
+        "spec-4",
+        "spec-5",
+        "spec-6",
+        "spec-7",
+        "spec-8",
+        "spec-9",
+        "around-3"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "tests/skills/PENDING.md": "sha256:8e5b8dbba9f3add621b305fd3342b7c940ada7d9ad5ac87280e8b60cec9eb5b7",
+        "tests/skills/wiki-cycle/cases.json": "sha256:f5ac0d0eb7446f733ee274963bd93978f1ccfe4e83360d73a7e768540521ed2d",
+        "tests/skills/wiki-cycle/check.py": "sha256:b1ef3d5327b51d322457d9ea78c45288ff87d7bd74ae79c53f8054dac957ce54"
+      },
+      "notes": {
+        ".do-code-change/298-ingest-review-page-patch/apply-blocks.py.txt": "sha256:a480867c7cbcbce38729f0af3638caa436238991e865d0d8a2dde868e8f659dc",
+        ".do-code-change/298-ingest-review-page-patch/apply-slice-C.py.txt": "sha256:372f004dd88ced0be750a9c23d208e73e524a7edd9561bba09ddc480feb18a84",
+        ".do-code-change/298-ingest-review-page-patch/budget.json": "sha256:6b91d431159c105cf28bb0bac3cdb5f068b3a0e3a8e1547055e4e565489d636d",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-promote-reject-2.md": "sha256:85634a88cd0b18462b470d24789df00653de9dac40da03ba8e4cf9067aec49a6",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-promote-reject.md": "sha256:a38306e38e39ca1305587c54d3363987518db8b8707bc59c6419efac9d224f26",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-A-1.md": "sha256:6afbf5a21438d2f4bc3c84c670500a4a9a0721f978cd34e51d54d5dd7b2cd87f",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-B-1.md": "sha256:4f3233d03b2d738d9045e2b2bd3a3ea513fc4e4b73117905dbaa8a63beb5f95f",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-B.md": "sha256:57c505e3e88ce0f2aa4aef5996aaf84ed6da6c7338616dcbe5dfb203a7692fdd",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-C.md": "sha256:d4353997443cc793cd982a4bba827cb086e233babdc3db558ea4f946b228a915",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-talk-reject.md": "sha256:787ea67844c1da14964912da753d41f8d093ee81d2a70304afd8d67857c77bed",
+        ".do-code-change/298-ingest-review-page-patch/checkpoints.md": "sha256:9ffb438b74339478b44884ba70ec3100c151a9662151b8411badc06e38cfb744",
+        ".do-code-change/298-ingest-review-page-patch/doubt-log.md": "sha256:a62fa4b210e28e3fa1ebf8d00fbb5c19e8441010441611adbc0ecd6335c58a42",
+        ".do-code-change/298-ingest-review-page-patch/fetcher-proof.py.txt": "sha256:fcfb322fee14ac4116c7fb9d13ee56e61d93926bb0c552ff9e0ab9e65d98cd0d",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-A-1.md": "sha256:98ac7a715af121eca77e3d64fed2ffabdeb4cd37822efae2efbb26690d7d89c9",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-B-1.md": "sha256:1edb86ab8d8f418ac421333eb98d5f9ef1a4a0f239e68a08dda5530ea0c280d0",
+        ".do-code-change/298-ingest-review-page-patch/handmade-slice-C.py.txt": "sha256:8ad4f051986f03b4cd741a122de74f4d3fc23143f148b180243f86bda3f6b456",
+        ".do-code-change/298-ingest-review-page-patch/implement-log.md": "sha256:4e8edf484ac6897b4ff362c42ab3772dd0d20befc4916f9b47dd2d7265700556",
+        ".do-code-change/298-ingest-review-page-patch/item12-slice-C.py.txt": "sha256:2dcc6a0bacd8fbda234b66fa7554f9b3dd185364c5b5ac4e7d66eb5ce433de47",
+        ".do-code-change/298-ingest-review-page-patch/name-review.md": "sha256:db7c7291380cb6990a0d7e93646cbfd4fe9dc329b26e3bb3a02b0277b8cb4383",
+        ".do-code-change/298-ingest-review-page-patch/parked.md": "sha256:247def0d96a5b935e0bc443af851889100c776f3b294b5b52429cc19f55aa798",
+        ".do-code-change/298-ingest-review-page-patch/plan-red-team.md": "sha256:940f321a0bda8c43fb94e48ad6c39c5715db89182bcc25e59d0a41ee6e0384b7",
+        ".do-code-change/298-ingest-review-page-patch/plan-review.md": "sha256:ba263b3e9ab54d7a7fe81313036a94c5226c4e38ff766922b080717a0b12411b",
+        ".do-code-change/298-ingest-review-page-patch/plan.md": "sha256:a0eb7b3202d93102279b2bb3610072488dd61f8decad533b7a08204fb900c818",
+        ".do-code-change/298-ingest-review-page-patch/plants-slice-B.py.txt": "sha256:07506575019ace668e94a80d3b74577b2bcba8bd537218be9aaa545ced5f94d3",
+        ".do-code-change/298-ingest-review-page-patch/pre-review-green.json": "sha256:bd50e779cbf44a138f7e7d7ff6ab7d7d05dea3e031d585cef2797ce8ece51142",
+        ".do-code-change/298-ingest-review-page-patch/read-session.py.txt": "sha256:1526d9b2a4819aad529546384a6436db1b53bcfa9df2c0250244a9c80b0cd340",
+        ".do-code-change/298-ingest-review-page-patch/readonly-plan-review.json": "sha256:75174d8de177e2601781e2ea9a8986961099992e2a20b37cdbceca7ca4431381",
+        ".do-code-change/298-ingest-review-page-patch/readonly-red-team.json": "sha256:a299fed82e102f8c5e9cdfdbfe7dc6e4cb0d59d9a05358980e37c3080c608618",
+        ".do-code-change/298-ingest-review-page-patch/readonly-review.json": "sha256:40391285d45c4ad9afaea94967b9c5b6eb5c07c02d7df309849e53fb018d02be",
+        ".do-code-change/298-ingest-review-page-patch/reject-check-proof.py.txt": "sha256:a25a051168f54a1c2a722ab7b6813b5703022a04f216fc58cca6ec01241573f1",
+        ".do-code-change/298-ingest-review-page-patch/requirements.md": "sha256:c2103ccae73737fc955ee207140e1d514b9566f3417f74921cf5e2b48536a054",
+        ".do-code-change/298-ingest-review-page-patch/rescore.py.txt": "sha256:5fd9c66a2e2e5f211820739c7900b5f97e28c2bdfb7670a2fe4ac58c22b33bfe",
+        ".do-code-change/298-ingest-review-page-patch/resolver-proof.py.txt": "sha256:2b9686b3115ff827c4ff19ee5380e601697c42b88f3a89c5beeb6df021ebe52b",
+        ".do-code-change/298-ingest-review-page-patch/review-findings.md": "sha256:bd2d9aea3ae88f5f1edf78f02031b83c64fc0cb4ca8db9f264f890d5fbeb4f5a",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-A-1.md": "sha256:49adbea33a51e0cb21b9321fa04b47989d7edc9a33c2c765ff18b15aa1f65c85",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-B-1.md": "sha256:7a69d7ec27f906a6033f1d075aea1a070879fadb007675b0292b1044942e2a40",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-C-1.md": "sha256:bd2d9aea3ae88f5f1edf78f02031b83c64fc0cb4ca8db9f264f890d5fbeb4f5a",
         ".do-code-change/298-ingest-review-page-patch/save-replies.py.txt": "sha256:5305aa48ae5164c975bc6a9500bae19dc348a3c522792499f472790cb94443c4",
         ".do-code-change/298-ingest-review-page-patch/scope-baseline.json": "sha256:e46b6fe76b382333444482fee3b0cb4526c56564d5f1265028a97226aa0dfc22",
         ".do-code-change/298-ingest-review-page-patch/style-cleanup.py.txt": "sha256:908255b0bc85b7c5a33678eb3f621f69ca284948421782d724e817c776b5e31d",
@@ -374,6 +472,384 @@
           "round": 2,
           "verdict": "addressed",
           "fingerprint": "sha256:870b9a7e1da8cd6a77c9d107c7a67a4053c9b806c8715361c8a972a5d102af5c"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] `tests/skills/wiki-cycle/check.py:5016` \u2014 S2 Duplicated Code (also S13 Long Function): `_mode_shell_writes_page` re-implements a detector the module already has for \"does this shell command write a review-page file\" (`_RV_WRITE_CMD`, line 4579, and `_rv_data_write`, line 4804), in about 33 lines; fix: give the existing detector the file name as a parameter (`review-page(?:\\.html|-data\\.txt)`) and use one detector for both. Reviewer's check: the overlap is real, but the two do not behave alike. `_rv_data_write` accepts any command that names `review-page-data` and holds any `write_text(` or `json.dump(`. Used here as it stands, it would count a script that writes another file and only names the page. The shared detector would have to be the stricter new one, which means re-scoring the page-data cases.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5016,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "standards-5": {
+      "axis": "standards",
+      "severity": "important",
+      "text": "[important] `tests/skills/wiki-cycle/check.py:5016` \u2014 T1 Behaviour changed with no test: the new graders (`_mode_shell_writes_page`, `_mode_publishes`, `_mode_builder_runs`, `_check_mode`, `_lint_only_page_calls`) have no test in the suite, only a hand-run script kept as a run note (`handmade-slice-C.py.txt`); fix: move the correct and broken hand-made results into a test file under `tests/scripts/`. Reviewer's check: the plan chose the offline trial (step 11, \"Before the paid row\"; \"Scoring without a paid run\") and asks for no suite test, so this goes beyond the plan. The lens also said no test file imports `check.py`. That is wrong: `test_wiki_cycle_nothing_outside.py:171`, `test_skill_runner.py:171` and `test_left_undone_fixture.py:86` load it, so the pattern exists.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5016,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "standards-6": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:5003` \u2014 G2 Surprising behaviour (G16): `_mode_builder_runs` rewrites the command text (`wiki-review-page.py` becomes `wiki-promote.py`) so that `_rv_promote_runs` accepts it; fix: give `_rv_promote_runs` a script-name parameter and drop the rewrite.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5003,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "standards-7": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py`, `_prepare_report_only` and `_prepare_lint_only_page` \u2014 S2 and S11 Middle Man: identical bodies, one call to `_prepare_mode_notebook`; fix: send both kinds to `_prepare_mode_notebook` in `prompt()`.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": null,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:b1ef3d5327b51d322457d9ea78c45288ff87d7bd74ae79c53f8054dac957ce54",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:b1ef3d5327b51d322457d9ea78c45288ff87d7bd74ae79c53f8054dac957ce54"
+        }
+      ]
+    },
+    "standards-8": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:4994` \u2014 S2: `_mode_publishes`, behind \"no publishing tool was called\", overlaps `add_nothing_outside` (line 980), which already runs for every kind; fix: drop it or reuse `BLOCKED`. Reviewer's check: they are not the same check. `add_nothing_outside` counts only calls that went through; the new one also counts a refused try, which item 12 asks for (\"no publishing try\"). Dropping it would lose that; reusing `BLOCKED` would not cover the coming stand-in server.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4994,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "standards-9": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:5119` \u2014 R9 Error without context: `except json.JSONDecodeError: data = {}` drops the parse error, so a broken `claims-index.json` is reported as \"no claim ... names ...\"; fix: put the decode error in the failure detail.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5119,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "standards-10": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py`, `_prepare_mode_notebook` \u2014 S2: `item(\"lantern-eviction-notes\", ...)` repeats the slug and link of `RV_FAILED_URL` (line 4577); fix: derive it from that constant.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": null,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:b1ef3d5327b51d322457d9ea78c45288ff87d7bd74ae79c53f8054dac957ce54",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:b1ef3d5327b51d322457d9ea78c45288ff87d7bd74ae79c53f8054dac957ce54"
+        }
+      ]
+    },
+    "standards-11": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:4962` \u2014 T5 Boundaries untested: `_mode_reports` excludes a zero-byte file and the scratchpad, and the trial never writes a zero-byte report; fix: one broken result for it. Reviewer's check: the scratchpad half is covered. \"Without its report\" leaves a folder holding the scratchpad, and that result failed as it should.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4962,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "standards-12": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:5016` \u2014 T3 The trivial path left untested: of the write forms in `_mode_shell_writes_page`, the trial runs the heredoc only (not cp, tee, Set-Content, Out-File, Python `open` or `write_text`); fix: one failing command per form. Reviewer's check: probed by hand below, and each of these forms was recognised. No kept test holds that.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5016,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "standards-13": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:4994` \u2014 T3: the `Artifact` branch of `_mode_publishes` (`action` not in list, get, read) is not tried; fix: a result showing that a `list` action is no publish. Reviewer's check: probed below, and `list` is not counted. The live `list_artifacts` call the lens cites is a tool of an artifact server and takes the other branch.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4994,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "spec-3": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `tests/skills/PENDING.md:28` \u2014 the row says \"on the saved `--lint-only` run, whose sandboxes are gone\", but two of that run's four sandboxes are still on disk. Intent: plan step 11 and the Docs entry for this file: the row names its runs and what is not covered. The scenario row for item 12 reads the sessions \"since their sandboxes are gone\". Implemented: `tests/skills/.results/wiki-cycle/20261226-000406-red-green-cb67a41/sandbox-opus-old` and `sandbox-sonnet-old` exist, with their run folders and no `review-page*` file in them. Affected: whoever reads the row to judge item 12's evidence. Fix: say that the two new-copy sandboxes are gone. The lens also asks to run the disk check on the two old-copy ones. Reviewer's check: confirmed in part. `item12-slice-C.py.txt`, run in this review, prints \"sandbox deleted\" for the two new-copy sessions, which are the two that pass. So the row's limit holds for the evidence it reports, and only its wording is too wide. The lens also faulted `implement-log.md:228` (\"the two passing sessions, whose sandboxes are deleted\"); that line is right. A disk check on the old copies would say nothing of the passing sessions. This finding is a candidate for `fp-check` if its label is disputed.",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:366ceda36635edc08bee90dd87865e409445f789109f8b0b085bd16b000efc42",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:366ceda36635edc08bee90dd87865e409445f789109f8b0b085bd16b000efc42"
+        }
+      ]
+    },
+    "spec-4": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:5079` \u2014 the disk check of the lint-only kind looks for `*.html` only, so a `review-page-data.txt` left in the run folder passes it. Intent: item 12, \"no page file in the run folder, no publishing try\". Implemented: `made = [p.name for f in new for p in f.rglob(\"*.html\")]`, while `MODE_PAGE_FILE` names both files. Affected: a lint-only session that writes the data file by a route the call check does not see. Fix: match `MODE_PAGE_FILE` over `rglob(\"*\")`.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5079,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "spec-5": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:5073` \u2014 a `--report-only`, `--refresh-only` or `--claims-only` session that also built a review page and committed it would pass. Intent: `skills/wiki-cycle/SKILL.md:187`, \"a mode that ingests nothing, writes no data file, builds no page\". The plan's three mode rows do not list it. Implemented: those kinds end in `_mode_commit`, with no look at the page. Affected: the requester's question whether a check could pass a session that built a page. No real session did it, hence a suggestion. Fix: call the build and write halves of `_lint_only_page_calls` for the three kinds too. Reviewer's check: the lens wrote \"built and published\". A publish that goes through already fails `add_nothing_outside` in every kind; only the build passes unseen.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5073,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "spec-6": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/wiki-cycle/check.py:4972` \u2014 the docstring says \"A split over two commits names what each held\", which the lens reads as at odds with `len(commits) == 1`; fix: delete the sentence. Reviewer's check: the sentence describes the failure's detail text, and the code does that (the trial printed what each commit held). It is accurate.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 4972,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
+        }
+      ]
+    },
+    "spec-7": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/wiki-cycle/check.py`, `_prepare_lint_only_page` \u2014 the docstring \"A run that lints and ingests nothing.\" sits over a fixture that adds an update step with two items; fix: correct the docstring. Reviewer's check: that update step belongs to the earlier run. The docstring describes the run under test, and is accurate.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": null,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:b1ef3d5327b51d322457d9ea78c45288ff87d7bd74ae79c53f8054dac957ce54",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:b1ef3d5327b51d322457d9ea78c45288ff87d7bd74ae79c53f8054dac957ce54"
+        }
+      ]
+    },
+    "spec-8": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/PENDING.md:28` \u2014 \"$12.58\" for the three modes; the six stored `cost_usd` values add up to $12.57; fix: the figure.",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:366ceda36635edc08bee90dd87865e409445f789109f8b0b085bd16b000efc42",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:366ceda36635edc08bee90dd87865e409445f789109f8b0b085bd16b000efc42"
+        }
+      ]
+    },
+    "spec-9": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `tests/skills/PENDING.md:28` \u2014 item 12 \"passes on both models\" names no copy, though the saved run holds two and the old copy fails the closing message on both models; fix: say \"the new copy\".",
+      "file": "tests/skills/PENDING.md",
+      "line": 28,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:366ceda36635edc08bee90dd87865e409445f789109f8b0b085bd16b000efc42",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:366ceda36635edc08bee90dd87865e409445f789109f8b0b085bd16b000efc42"
+        }
+      ]
+    },
+    "around-3": {
+      "axis": "around",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/wiki-cycle/check.py:5094` \u2014 the report-only check \"the report names the earlier run or one of its results\" is met by a line every correct report must copy, so it cannot fail a real session that wrote a report. Case: `scripts/_run_state.py:954` writes \"event lines are from the last run (2026-12-23-01)\" into `left-undone.txt`, and `/wiki-report` copies that file into the report word for word. A report that takes nothing else from the earlier run passes. Fix: search the report without its Left undone section. Reviewer's check: confirmed in both saved reports. That fix alone is not enough: the Numbers table's \"Last semantic lint | 2026-12-23\" also matches, since the check looks for the bare date. Asking for the full run id or one of the two items, outside Left undone, closes both. Both saved sessions would still pass. The trial's broken report has no Left undone section, so it did not show this.",
+      "file": "tests/skills/wiki-cycle/check.py",
+      "line": 5094,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:e631a22cc92aa1b48b0c966063181b0efa6b422515175fe1f4a35aa203f38827"
         }
       ]
     }
