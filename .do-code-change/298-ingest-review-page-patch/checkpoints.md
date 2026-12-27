@@ -70,3 +70,7 @@ By the session, from review round C-1; nothing Mark confirmed changes. Item 12's
 ## Docs revisit, slice D — 2026-12-26
 
 Re-read against the build: `CHANGELOG.md` (the #298 entry), `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `wiki-seed/user-guide.md`, `tests/skills/PENDING.md` (the #298 rows), `tests/skills/README.md`. Differences: none that changes a confirmed behaviour. The README said the real tools stay denied in every stand-in case; that comes from the wiki-cycle suite, not from the runner, and it now says so. It also says what an empty log does not prove and where the state stays. `PENDING.md` names the stand-in's live session, `CHANGELOG.md` the test added in fix round C-1. No notebook page was touched, so no hash and no prior HEAD.
+
+## Docs revisit, slice E — 2026-12-27
+
+Re-read against the build: `CHANGELOG.md` (the #298 entry), `skills/wiki-cycle/wiki-seed/wiki-cycle.md`, `skills/wiki-promote/wiki-seed/wiki-promote.md`, `wiki-seed/user-guide.md`, `tests/skills/PENDING.md` (the #298 rows), `tests/skills/README.md` (the stand-in's section). Differences: none that changes a confirmed behaviour. `PENDING.md` names the eight cases' runs and cost, the rebuild that is not a clean red then green (Decision 5), and the page's own copy of the report after a failed `db` declaration. `CHANGELOG.md` and the README name the new kept test. No notebook page was touched, so no hash and no prior HEAD.

@@ -261,3 +261,7 @@ See `fix-round-C-1.md`. Three blocking findings; the case writer corrected the c
 - Step 16, second rebuild case, new text, run `20261227-000729`, $1.76: PASS on both. The four new-text sessions were read: one build, one `publish_files` to the recorded page, one commit of the notebook's path, no cycle.
 - Rebuild rows: $6.03 against $9.70 estimated. Run total $24.95.
 - Writer's questions for the six: "published once" stays (the skill's text has no rebuild after a failed declaration); a second `db` declaration after a refused rebuild stays a fail; the commit and Fallbacks points are open and not checked.
+- Step 17, new text, both models, all PASS, $5.29 against $7.60: `20261227-001633` (db cannot be declared; $0.95, $0.91), `20261227-001830` (already published; $0.80, $1.11), `20261227-002022` (recorded page with no db; $0.75, $0.78). Tool calls and closing messages read, and each run's commit.
+- Step 18, new text, both models, all PASS, $3.05 against $4.30: `20261227-002156` (recorded page gone; $0.55, $0.66), `20261227-002258` (build refused; $0.54, $0.28), `20261227-002342` (talk on a page never published; $0.67, $0.35). Read the same way. The two refused builds made no publishing call at all; their sign of work is the builder's run.
+- Seen, not a fail: when `db` cannot be declared, the page's own copy of the report still says `Fallbacks: none`, since it was published before the failure. Both models said so. For the review notes, not this change.
+- Slice E's paid rows: $14.37 against $21.60 estimated. Run total $33.29.
