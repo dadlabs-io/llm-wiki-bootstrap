@@ -99,3 +99,7 @@ One `doubt-reviewer`, briefed with `check-freeze.py names` output for eleven of 
 - `test_the_checker_hold_is_the_one_the_script_records`: **over-claims** (a verdict written by hand would pass). Renamed `test_the_held_entry_has_an_open_fix_verdict`; the old name retired.
 - `test_registered_notebooks_are_gone_before_the_next_case`: **over-claims** (it calls the reset itself). Renamed `test_a_reset_removes_the_registered_notebooks`; the old name retired.
 - Bodies unchanged. Not seen by it: `test_a_stopped_talk_must_leave_one_commit_of_its_own_notebook` and `test_a_stopped_talk_must_leave_its_entries_staged`, split from one test whose name held "and".
+
+## After verify, round 1 — 2026-12-27
+
+One `doubt-reviewer`, with the test's source, its helpers and the contract. `test_the_whole_check_judges_a_refused_write_by_the_cases_own_sandbox`: OK.

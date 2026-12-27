@@ -338,3 +338,7 @@ See `fix-round-F-1.md`. No paid run.
 **Step 24, the docs.** Each `## Docs` entry of this repository was read against `git diff df35476`: the two usage lines on `--lint-only`, the reject line, the page that cannot save marks, the README's stand-in section and the changelog entry say what was built. None was changed; `PENDING.md` gained the baselines.
 
 **Step 25, the 36 older cases.** Closed by Mark's answer of 2026-12-27: skip them (`checkpoints.md`, morning page answers).
+
+## After verify, round 1
+
+Verify found step 6's wiring untested: no test noticed another folder handed to `add_denials` by `check()`. One test added to `test_wiki_cycle_narrow_modes.py` (60/60 now), two results through the whole `check()`: a write the edit gate refused inside the case's sandbox passes, one beside it fails that check alone. The code was already right, so the test is frozen green; in an export of HEAD it fails with each of three folders planted at that line (another folder, the sandbox's parent, the project folder). `check.py` is unchanged. No model run.

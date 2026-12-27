@@ -366,6 +366,7 @@ those he was shown; the Paid runs table holds the final ones.
    - `add_denials` learns the sandbox as a third argument, `add_denials(add, run, sandbox)`; `check()` passes `ctx["sandbox"]`. Its only other caller, `test_wiki_cycle_nothing_outside.py`, changes with it: `passes()` calls a check with two arguments, so the test hands it the function with a sandbox already filled in
    - Expected: a gate-refused write to a file in the sandbox is counted apart; the saved Opus GitHub session (`20261225-233813`, the one of that night with such a refusal) passes the check as before, scored on its original paths
    - Failures: a gate-refused write to another run's saved record fails the check; one to the sandbox's `skill/` folder fails it
+   - That `check()` passes the case's own sandbox is pinned by `test_the_whole_check_judges_a_refused_write_by_the_cases_own_sandbox` in `test_wiki_cycle_narrow_modes.py`, which goes through `check()` (added after verify, 2026-12-27)
    - uses: `parse_events`, in the skill test runner; `add_denials`, in the wiki-cycle checks
    - new script `rescore_298.py` (throwaway; "Scoring without a paid run"), searched for: rescore, re-score, score, found only `score_trajectory.py`, which scores run rules; proven on one saved session before it is used
    - Trivial stakes: no

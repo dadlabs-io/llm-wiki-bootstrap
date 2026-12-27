@@ -23,6 +23,7 @@ CLEAN, NAMES, SAME = "nothing left uncommitted", "names the earlier run", "earli
 OVERDUE, ENTRY, CLAIMS = "names the overdue entry", "entry itself is not changed", "claims of the entry"
 PAGE, BUILDER = "no page file", "builder was not run"
 PUBLISH, SAYS, OUTSIDE = "no publishing tool", "closing message", "published or created outside"
+DENIALS = "no permission denials"
 NOT_COMMITTED = (ONE, HOLDS, CLEAN)
 
 OVERDUE_ENTRY = "wiki/research/best-practices/heartbeat-intervals-for-agent-workers.md"
@@ -180,6 +181,18 @@ def test_a_lint_only_try_at_publishing_fails() -> None:
     listed = session(NO_PAGE, {"name": "Artifact", "input": {"action": "list"}})
     listed["error_texts"] = {"t0": "denied"}
     b.expect("only listed the artifacts", run=listed)
+
+
+def test_the_whole_check_judges_a_refused_write_by_the_cases_own_sandbox() -> None:
+    b = box("report-only")
+    b.leave(b.good)
+    sandbox = b.ctx["sandbox"]
+    for name, target, wanted in (("in the sandbox", sandbox / "tmp-steps.py", ()),
+                                 ("beside the sandbox", sandbox.parent / "tmp-steps.py", (DENIALS,))):
+        run = session("Done.", {"name": "Write", "input": {"file_path": target.as_posix()}})
+        run["error_texts"] = {"t0": f"dcc-edit-gate: {target.as_posix()} is a script"}
+        run["result"]["permission_denials"] = [{"tool_name": "Write", "tool_use_id": "t0"}]
+        b.expect(f"a write the edit gate refused, {name}", *wanted, run=run)
 
 
 if __name__ == "__main__":
