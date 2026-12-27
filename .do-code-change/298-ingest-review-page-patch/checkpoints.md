@@ -113,3 +113,7 @@ The wiki pages `50-quality-and-promotion.md` (a "no" rejects only a repo that lo
 ## Fix round G-2 — 2026-12-27
 
 The reject fix on `50-quality-and-promotion.md` carries its own date, not an install date; one sentence on `30-the-research-cycle.md` reworded: notebook commit 5d10c085 (HEAD before: 343eb5c3). Wording only, eight findings closed; no third round, so the final-text wording of these sentences is read by verify, not by a reviewer.
+
+## Docs reader, before verify — 2026-12-27
+
+`95-testing-the-skills.md` gave an old check count for `test_skill_runner.py` (57, now 78): corrected, notebook commit `6a8ccaa5` (HEAD before: `5d10c085`). `docs-check.py` exits 1 on six lines holding the ordinary word "hits", because a nested helper of that name left `tests/skills/wiki-cycle/check.py`; none of the six means the helper. Not argued past: a named FAIL, put to Mark after verify.

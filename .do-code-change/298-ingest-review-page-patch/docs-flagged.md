@@ -1,0 +1,63 @@
+# docs-flagged
+Pages naming a name whose behaviour changed (the name kept), for the reader:
+- CHANGELOG.md: session, wiki-review-page.py, test_review_page.py, test_review_page_browser.py, expect, run_skill_test.py, test_skill_runner.py, brief, prompt
+- README.md: session
+- agents/wiki-ingester/wiki-seed/wiki-ingester.md: session, brief
+- skills/dream/wiki-seed/dream.md: session
+- skills/improving-skills-from-suggestions/wiki-seed/improving-skills-from-suggestions.md: session
+- skills/new-wiki/wiki-seed/new-wiki.md: session
+- skills/task-list/wiki-seed/task-list.md: session
+- skills/wiki-cycle/wiki-seed/wiki-cycle.md: session
+- skills/wiki-lint/wiki-seed/wiki-lint.md: prompt, session
+- skills/wiki-search/wiki-seed/wiki-search.md: expect, session
+- skills/wiki-triage/wiki-seed/wiki-triage.md: session, brief
+- skills/wiki-update/wiki-seed/wiki-update.md: session
+- skills/wrap-up/wiki-seed/wrap-up.md: session, expect
+- skills/writing-skill-suggestions/wiki-seed/writing-skill-suggestions.md: session
+- tests/skills/PENDING.md: session, test_review_page.py, test_wiki_cycle_nothing_outside.py, wiki-review-page.py, prompt, brief, run_skill_test.py
+- tests/skills/README.md: session, run_skill_test.py, prompt
+- tests/skills/wiki-update/fixtures/repos/llmwiki-fixture-1mqe8ajz7v__agent-prompting-guide/README.md: prompt
+- tests/skills/wrap-up/fixtures/seed-notebook/wiki/README.md: session
+- wiki-seed/commands.md: session
+- wiki-seed/drive-setup.md: session
+- wiki-seed/getting-started.md: session
+- wiki-seed/install.md: session
+- wiki-seed/llm-wiki.md: session
+- wiki-seed/migrating-from-claude-to-cursor.md: session, run_skill_test.py
+- wiki-seed/skill-suggestions.md: session
+- wiki-seed/user-guide.md: session
+- wiki:project/architecture/00-system-overview.md: session, wiki-review-page.py, run_skill_test.py
+- wiki:project/architecture/10-install-and-setup.md: session, wiki-review-page.py
+- wiki:project/architecture/20-ingesting-a-source.md: session
+- wiki:project/architecture/30-the-research-cycle.md: session, brief, prompt, wiki-review-page.py
+- wiki:project/architecture/40-search-and-indexing.md: session
+- wiki:project/architecture/50-quality-and-promotion.md: session
+- wiki:project/architecture/60-session-memory-and-wrap-up.md: session
+- wiki:project/architecture/70-skill-suggestion-loop.md: session
+- wiki:project/architecture/80-working-with-other-projects.md: session
+- wiki:project/architecture/90-safety-guards-and-hooks.md: prompt, session, run_skill_test.py
+- wiki:project/architecture/95-testing-the-skills.md: run_skill_test.py, session, brief, prompt, expect, test_skill_runner.py, test_wiki_cycle_nothing_outside.py
+- wiki:project/architecture/_INDEX.md: session
+- wiki:project/architecture/discord-bot-to-bot-posts-dropped-session-messages-work-2026-09-12.md: session
+- wiki:project/architecture/flat-notebook-vault-install-layout-2026-09-01.md: session
+- wiki:project/architecture/inbox-folder-conventions-2026-09-01.md: session
+- wiki:project/architecture/persona-only-picks-the-sessions-folder-role-agents-write-their-own-2026-09-15.md: session
+- wiki:project/architecture/three-project-bots-share-two-claude-md-sections-one-source-each-2026-09-13.md: session, prompt
+- wiki:project/components/_INDEX.md: run_skill_test.py
+- wiki:project/components/a-tasks-details-are-never-overwritten-by-accident-2026-10-12.md: session
+- wiki:project/components/discovery-reads-trusted-sources-by-feed-2026-10-11.md: session
+- wiki:project/components/global-tooling-status-and-taxonomy-for-helpers-2026-09-09.md: session
+- wiki:project/components/new-wiki-phase-docs-check-and-all-notebooks-2026-09-08.md: session
+- wiki:project/components/one-source-key-for-every-duplicate-check-2026-10-11.md: session
+- wiki:project/components/partial-raws-are-marked-and-never-filed-as-whole-2026-10-11.md: session
+- wiki:project/components/rank-usefulness-blind-judged-rank-test-2026-09-22.md: session, prompt
+- wiki:project/components/raw-splitter-and-split-reading-for-oversized-raws.md: session
+- wiki:project/components/read-guard-hook-2026-09-18.md: session
+- wiki:project/components/skill-test-runner-ablation-runs-each-case-with-and-without-the-skill-2026-10-30.md: session, run_skill_test.py, test_skill_runner.py
+- wiki:project/components/tests-skills-per-skill-suite-layout-2026-09-17.md: session, prompt, run_skill_test.py
+- wiki:project/components/the-gmail-step-in-wiki-cycle-every-newsletter-link-a-candidate-the-session-recom.md: session
+- wiki:project/components/the-save-as-pdf-list-2026-10-11.md: session
+- wiki:project/components/wiki-claims-corroborate-py-independent-source-scoring-2026-10-13.md: session
+- wiki:project/components/wiki-fetch-repo-whole-github-repo-as-one-raw-2026-10-12.md: session
+- wiki:project/components/wiki-link-gaps-py-link-gap-pass-2026-10-23.md: session
+- wiki:project/components/wiki-qmd-query-full-search-helper-2026-09-13.md: session
