@@ -91,3 +91,7 @@ Re-read against the build: `CHANGELOG.md` (the #298 entry), `tests/skills/PENDIN
 ## Plan scenario row 8 amended, fix round F-1 — 2026-12-27
 
 By the session, from review round F-1; nothing Mark confirmed changes. The project's own page has the newer folder time when the session starts; the resumed cycle then writes into its own run folder, which becomes the newest. What the row asks for, the second notebook's run taken and named, is checked as before.
+
+## Slice F closed after review round F-2 — 2026-12-27
+
+By the session. The ledger halts because it counts the rounds of all slices together (8); slice F had two of its own. Round F-2 left one important finding, a gap in the record, and two nits, all three fixed in the notes and docstrings with no code changed, so no third round was run: a script compared the edited passages in every kept sandbox with the final file, and slice G's review is asked to read the result. The five older verdicts the ledger called stale were re-verified in round F-2.

@@ -1,8 +1,7 @@
 """A wiki-cycle case's sandbox without a model run, for the tests of that suite's checks. Never shipped.
 
 The sandbox comes from the suite's own `setup()` and `prompt()` (the search index left out); a test then writes by hand
-what a session would leave, correct or broken, and the suite's own `check()` judges it. The cases and the checks are the
-eval-case-writer's and are only read here.
+what a session would leave, correct or broken, and the suite's own `check()` judges it.
 """
 from __future__ import annotations
 

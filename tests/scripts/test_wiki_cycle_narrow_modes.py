@@ -6,7 +6,7 @@
 For `--report-only`, `--refresh-only`, `--claims-only` and `--lint-only` it builds the case's sandbox with the suite's
 own `setup()` and `prompt()` (the search index left out), writes by hand what a session would leave, correct or broken,
 and runs the suite's own `check()`. A correct result must pass every check; a broken one must fail the checks named
-beside it and no other. No model runs. The cases and checks are the eval-case-writer's and are only read here.
+beside it and no other. No model runs.
 """
 from __future__ import annotations
 

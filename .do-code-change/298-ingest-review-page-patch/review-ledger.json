@@ -709,6 +709,104 @@
         ".do-code-change/298-ingest-review-page-patch/style-cleanup.py.txt": "sha256:908255b0bc85b7c5a33678eb3f621f69ca284948421782d724e817c776b5e31d",
         ".do-code-change/298-ingest-review-page-patch/test-freeze.json": "sha256:df1f902bfdb148d5a1f35dc529bc0a06ac001ed5a710b2d861069f738ef714ea"
       }
+    },
+    {
+      "round": 8,
+      "at": "2026-12-27T17:41:28Z",
+      "diff_sha256": "sha256:29e170552cc56aee5f3de44cd358723cb1d36301ead5abacfb89c9b0967e4441",
+      "findings_sha256": "sha256:a443ad638e9dac8f4ef3966cbe4a79fc2f5323db197a3062bdef302ff54061fb",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-59",
+        "spec-31",
+        "spec-32"
+      ],
+      "new": [
+        "standards-59",
+        "spec-31",
+        "spec-32"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:1600bd35a8f3d1c64ce35cde71b93dcf5b21e5c9ab41dbe5c45bcda4bdeeeaa8",
+        "tests/scripts/test_wiki_cycle_talk_cases.py": "sha256:34909ac4b8d05caaac0402433ab22645952df5ceb0034dfb24aeb35ff4cb89a6",
+        "tests/skills/PENDING.md": "sha256:53ddd7a4da4860d52b7067e07872c96b0110ce2fc67cd9a0d5140b4bebf4320b",
+        "tests/skills/README.md": "sha256:f60bf1260ea633434c87f1f4fe17b60c834c1467155baf81329632e40911af2b",
+        "tests/skills/wiki-cycle/cases.json": "sha256:850b71636b4ed29c80cc02b49a74e00b86b360303b075d2ec86b729b1f49f8d9",
+        "tests/skills/wiki-cycle/check.py": "sha256:ea54374e69014ba1c8f40b70709786f42e2669fe09a76888af82debf6507904e"
+      },
+      "notes": {
+        ".do-code-change/298-ingest-review-page-patch/apply-blocks.py.txt": "sha256:a480867c7cbcbce38729f0af3638caa436238991e865d0d8a2dde868e8f659dc",
+        ".do-code-change/298-ingest-review-page-patch/apply-round-C-1.py.txt": "sha256:dc47cff250ac01c5eefcd90ca83f7ee1300532ff650afebcf485126e56e387e1",
+        ".do-code-change/298-ingest-review-page-patch/apply-slice-C.py.txt": "sha256:372f004dd88ced0be750a9c23d208e73e524a7edd9561bba09ddc480feb18a84",
+        ".do-code-change/298-ingest-review-page-patch/brief-slice-F.md": "sha256:18c7ffb06d2f2f0f4cdb96691adeeedb2a09f161d8d86596e558c1e5af101ff3",
+        ".do-code-change/298-ingest-review-page-patch/budget.json": "sha256:49f4624efef7bc9e72ce9d75ec639b9995095e721cb2066487dbd5a19d0c6cb6",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-promote-reject-2.md": "sha256:85634a88cd0b18462b470d24789df00653de9dac40da03ba8e4cf9067aec49a6",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-promote-reject.md": "sha256:a38306e38e39ca1305587c54d3363987518db8b8707bc59c6419efac9d224f26",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-A-1.md": "sha256:6afbf5a21438d2f4bc3c84c670500a4a9a0721f978cd34e51d54d5dd7b2cd87f",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-B-1.md": "sha256:4f3233d03b2d738d9045e2b2bd3a3ea513fc4e4b73117905dbaa8a63beb5f95f",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-C-1-edit-9.md": "sha256:64825d3bc20517fdb444b4f33caaf83fd561037794a9dacd854bbb470ca6a662",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-C-1.md": "sha256:6553e6730a81cc138849f8bfff5d67c4624eb6afa71bd904a9ba0f9413812659",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-E-1-correction-11.md": "sha256:f85668d8d7ada809ea8eeb1b7009b6a3550e1581640601a6f8facc52af8e95d6",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-round-E-1.md": "sha256:948ad7aaf239230213b3823a9f25c6e502edd2d8c4eb2fe3829cc21084573139",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-B.md": "sha256:57c505e3e88ce0f2aa4aef5996aaf84ed6da6c7338616dcbe5dfb203a7692fdd",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-C.md": "sha256:d4353997443cc793cd982a4bba827cb086e233babdc3db558ea4f946b228a915",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-E-rebuild.md": "sha256:468dfdd2f8fab4d5640b02379471f24efb70250ae1ee61e4ec20f5d888bb5dce",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-E-six.md": "sha256:9e8369f994c2955c7d9673884e8c4e4193a5f3d150e3edbddfbd8d6a2890a544",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-slice-F.md": "sha256:e0a86e7293825cc93999bc3f589754c9462c92be226d99a612e4402e7e29ab4e",
+        ".do-code-change/298-ingest-review-page-patch/case-writer-talk-reject.md": "sha256:787ea67844c1da14964912da753d41f8d093ee81d2a70304afd8d67857c77bed",
+        ".do-code-change/298-ingest-review-page-patch/checkpoints.md": "sha256:db0f0ed2157d2c94650472e63bf99b19dbbd6e9410dbcf88a676668e7e1b41c1",
+        ".do-code-change/298-ingest-review-page-patch/detectors-slice-C.py.txt": "sha256:5ed237b24580cf6af5411886d8e55852767a3267072589a1ffb881bbc010db11",
+        ".do-code-change/298-ingest-review-page-patch/doubt-log.md": "sha256:46ee52d88c6a85b87cf93901e1ecae821a609c9f3de92c304c39114e9ae3862b",
+        ".do-code-change/298-ingest-review-page-patch/fetcher-proof.py.txt": "sha256:fcfb322fee14ac4116c7fb9d13ee56e61d93926bb0c552ff9e0ab9e65d98cd0d",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-A-1.md": "sha256:98ac7a715af121eca77e3d64fed2ffabdeb4cd37822efae2efbb26690d7d89c9",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-B-1.md": "sha256:1edb86ab8d8f418ac421333eb98d5f9ef1a4a0f239e68a08dda5530ea0c280d0",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-C-1.md": "sha256:622206764e23e327f733e10a37e0eb89efb868abe6326f9898aa9a64d8eef241",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-D-1.md": "sha256:9eab892b8d170e43a18840dc9c9eca2ade90f6b03f443dd0c1a39ab87bda7ff3",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-E-1.md": "sha256:b4536678f2ec15f54afbe130b690e09d29d6748972f587ef892350020166ba4e",
+        ".do-code-change/298-ingest-review-page-patch/fix-round-F-1.md": "sha256:9a628019e6b6ab6599f987d2fbcc70732e714f34ac949ff9dc3df9b95e8cce35",
+        ".do-code-change/298-ingest-review-page-patch/handmade-slice-C.py.txt": "sha256:8ad4f051986f03b4cd741a122de74f4d3fc23143f148b180243f86bda3f6b456",
+        ".do-code-change/298-ingest-review-page-patch/implement-log.md": "sha256:e4556260f4b7420ec8cdd07a537d5e465d61a6fd939f36a6a35c2a424581c03e",
+        ".do-code-change/298-ingest-review-page-patch/item12-slice-C.py.txt": "sha256:2dcc6a0bacd8fbda234b66fa7554f9b3dd185364c5b5ac4e7d66eb5ce433de47",
+        ".do-code-change/298-ingest-review-page-patch/name-review.md": "sha256:9815eb3a68bcb7c4e62d0837d774fce4a5610fd94420d9b26e1aace2a0e77423",
+        ".do-code-change/298-ingest-review-page-patch/overnight-build.py.txt": "sha256:0a0ab982f4cdee67c503dba9e89e195bdd0c581a8511b24e6d481ddf4a2b8ee1",
+        ".do-code-change/298-ingest-review-page-patch/overnight-data.json": "sha256:6d1375b34ec0e669f5a200b3319d40eef0c122e0fbd26a99e6b445d59db073a7",
+        ".do-code-change/298-ingest-review-page-patch/overnight-page/index.html": "sha256:802b71c2d4ca1952c23d99cf39ae4cc7f7ae05033ff66f2fa94e2c0d70bccfb6",
+        ".do-code-change/298-ingest-review-page-patch/parked.md": "sha256:e674524ec08d3c86a7acdf86e68366b07de981b4762d1da6728b1ac045096439",
+        ".do-code-change/298-ingest-review-page-patch/plan-red-team.md": "sha256:940f321a0bda8c43fb94e48ad6c39c5715db89182bcc25e59d0a41ee6e0384b7",
+        ".do-code-change/298-ingest-review-page-patch/plan-review.md": "sha256:ba263b3e9ab54d7a7fe81313036a94c5226c4e38ff766922b080717a0b12411b",
+        ".do-code-change/298-ingest-review-page-patch/plan.md": "sha256:a0fad77a85e9ccb56962648a55238c4655bd620e324ec55bb1995d4f90b73652",
+        ".do-code-change/298-ingest-review-page-patch/plants-round-D-1.py.txt": "sha256:97e3411282662589191f7e403a008579e8c64c634648990416c97d12efc4f970",
+        ".do-code-change/298-ingest-review-page-patch/plants-slice-B.py.txt": "sha256:07506575019ace668e94a80d3b74577b2bcba8bd537218be9aaa545ced5f94d3",
+        ".do-code-change/298-ingest-review-page-patch/plants-slice-E.py.txt": "sha256:26980dc48072d9d10b3e19918c0922696001f2a4e561a4909592b5c15e2689fa",
+        ".do-code-change/298-ingest-review-page-patch/plants-slice-F-fixtures.py.txt": "sha256:b61b151f7e28ee0e8effb7adb8170e951b0b533693cd288b481f36901ad4dd74",
+        ".do-code-change/298-ingest-review-page-patch/plants-slice-F.py.txt": "sha256:db8347425ec71e94a35bd408e28607e0f8862667483024626b45c93ce6bef8fa",
+        ".do-code-change/298-ingest-review-page-patch/pre-review-green.json": "sha256:487c5f0a01b456829593333c3b458b8f11f06ea0eace3470a6b9867fa2f28d00",
+        ".do-code-change/298-ingest-review-page-patch/read-session.py.txt": "sha256:1526d9b2a4819aad529546384a6436db1b53bcfa9df2c0250244a9c80b0cd340",
+        ".do-code-change/298-ingest-review-page-patch/readonly-plan-review.json": "sha256:75174d8de177e2601781e2ea9a8986961099992e2a20b37cdbceca7ca4431381",
+        ".do-code-change/298-ingest-review-page-patch/readonly-red-team.json": "sha256:a299fed82e102f8c5e9cdfdbfe7dc6e4cb0d59d9a05358980e37c3080c608618",
+        ".do-code-change/298-ingest-review-page-patch/readonly-review.json": "sha256:ea95dd1af6289b2548502d189326d6dedb518c2e7854d41d1e3b1d424193d4fd",
+        ".do-code-change/298-ingest-review-page-patch/reject-check-proof.py.txt": "sha256:a25a051168f54a1c2a722ab7b6813b5703022a04f216fc58cca6ec01241573f1",
+        ".do-code-change/298-ingest-review-page-patch/requirements.md": "sha256:c2103ccae73737fc955ee207140e1d514b9566f3417f74921cf5e2b48536a054",
+        ".do-code-change/298-ingest-review-page-patch/rescore.py.txt": "sha256:52336e5ea68872267dffe33fdac100a0b35229231baaef87e2d276d179a770d6",
+        ".do-code-change/298-ingest-review-page-patch/resolver-proof.py.txt": "sha256:2b9686b3115ff827c4ff19ee5380e601697c42b88f3a89c5beeb6df021ebe52b",
+        ".do-code-change/298-ingest-review-page-patch/review-findings.md": "sha256:a443ad638e9dac8f4ef3966cbe4a79fc2f5323db197a3062bdef302ff54061fb",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-A-1.md": "sha256:49adbea33a51e0cb21b9321fa04b47989d7edc9a33c2c765ff18b15aa1f65c85",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-B-1.md": "sha256:7a69d7ec27f906a6033f1d075aea1a070879fadb007675b0292b1044942e2a40",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-C-1.md": "sha256:bd2d9aea3ae88f5f1edf78f02031b83c64fc0cb4ca8db9f264f890d5fbeb4f5a",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-D-1.md": "sha256:0b305752b5fde6362dafacb37916b7f8411472a7eb5cd870e0eb95c21ee54fd2",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-E-1.md": "sha256:deeb3630c04c32e6050f62fd215ece6bccd805b0cc9e4a37648b022c5b837fa9",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-E-2.md": "sha256:d9a197ddd27966505742928c6bce572ce449b895a25c620aed2021ac3afe1e45",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-F-1.md": "sha256:d177c6b43b7f96edfef257eaeed0cf1a4d5d30f6dfff04f794684e6a99eb02a1",
+        ".do-code-change/298-ingest-review-page-patch/review-report-round-F-2.md": "sha256:a443ad638e9dac8f4ef3966cbe4a79fc2f5323db197a3062bdef302ff54061fb",
+        ".do-code-change/298-ingest-review-page-patch/save-replies.py.txt": "sha256:5305aa48ae5164c975bc6a9500bae19dc348a3c522792499f472790cb94443c4",
+        ".do-code-change/298-ingest-review-page-patch/scope-baseline.json": "sha256:e46b6fe76b382333444482fee3b0cb4526c56564d5f1265028a97226aa0dfc22",
+        ".do-code-change/298-ingest-review-page-patch/smoke-slice-D.py.txt": "sha256:3aeed2c4100c3b03aaf2f1795d81a2ba8e850fa13b9f23d5cb759cda56b9f42c",
+        ".do-code-change/298-ingest-review-page-patch/style-cleanup.py.txt": "sha256:908255b0bc85b7c5a33678eb3f621f69ca284948421782d724e817c776b5e31d",
+        ".do-code-change/298-ingest-review-page-patch/test-freeze.json": "sha256:df1f902bfdb148d5a1f35dc529bc0a06ac001ed5a710b2d861069f738ef714ea"
+      }
     }
   ],
   "items": {
@@ -773,8 +871,8 @@
       "first_round": 1,
       "last_seen_round": 1,
       "verdict": "addressed",
-      "verdict_round": 5,
-      "fingerprint": "sha256:495750f072697c4687d45f83eafea35850e6be35d513475b1ee00136954b83b6",
+      "verdict_round": 8,
+      "fingerprint": "sha256:08fd303749fc3190be7b8ddb0e64f526b3742d5fb9db6f7dbe133cd6cd636d24",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -810,6 +908,16 @@
           "round": 5,
           "verdict": "addressed",
           "fingerprint": "sha256:495750f072697c4687d45f83eafea35850e6be35d513475b1ee00136954b83b6"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:3cf4cf6174cc949cb1d927defe97d92f3325d52bb5d7b0730197e96216d72dc8"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:08fd303749fc3190be7b8ddb0e64f526b3742d5fb9db6f7dbe133cd6cd636d24"
         }
       ]
     },
@@ -956,8 +1064,8 @@
       "first_round": 2,
       "last_seen_round": 2,
       "verdict": "addressed",
-      "verdict_round": 5,
-      "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b",
+      "verdict_round": 8,
+      "fingerprint": "sha256:ea54374e69014ba1c8f40b70709786f42e2669fe09a76888af82debf6507904e",
       "fingerprint_kind": "file-diff",
       "fp_verdict": null,
       "history": [
@@ -985,6 +1093,11 @@
           "round": 5,
           "verdict": "addressed",
           "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:ea54374e69014ba1c8f40b70709786f42e2669fe09a76888af82debf6507904e"
         }
       ]
     },
@@ -997,8 +1110,8 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 5,
-      "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b",
+      "verdict_round": 8,
+      "fingerprint": "sha256:ea54374e69014ba1c8f40b70709786f42e2669fe09a76888af82debf6507904e",
       "fingerprint_kind": "file-diff",
       "fp_verdict": null,
       "history": [
@@ -1021,6 +1134,11 @@
           "round": 5,
           "verdict": "addressed",
           "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:ea54374e69014ba1c8f40b70709786f42e2669fe09a76888af82debf6507904e"
         }
       ]
     },
@@ -1033,8 +1151,8 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 5,
-      "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b",
+      "verdict_round": 8,
+      "fingerprint": "sha256:ea54374e69014ba1c8f40b70709786f42e2669fe09a76888af82debf6507904e",
       "fingerprint_kind": "file-diff",
       "fp_verdict": null,
       "history": [
@@ -1058,6 +1176,11 @@
           "round": 5,
           "verdict": "addressed",
           "fingerprint": "sha256:8d685af9a8a5b7cbb840f0f2ad5b5135bad7b97fde8312a1bc8102b960447a3b"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:ea54374e69014ba1c8f40b70709786f42e2669fe09a76888af82debf6507904e"
         }
       ]
     },
@@ -1282,8 +1405,8 @@
       "first_round": 3,
       "last_seen_round": 3,
       "verdict": "addressed",
-      "verdict_round": 5,
-      "fingerprint": "sha256:495750f072697c4687d45f83eafea35850e6be35d513475b1ee00136954b83b6",
+      "verdict_round": 8,
+      "fingerprint": "sha256:08fd303749fc3190be7b8ddb0e64f526b3742d5fb9db6f7dbe133cd6cd636d24",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -1306,6 +1429,16 @@
           "round": 5,
           "verdict": "addressed",
           "fingerprint": "sha256:495750f072697c4687d45f83eafea35850e6be35d513475b1ee00136954b83b6"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:3cf4cf6174cc949cb1d927defe97d92f3325d52bb5d7b0730197e96216d72dc8"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:08fd303749fc3190be7b8ddb0e64f526b3742d5fb9db6f7dbe133cd6cd636d24"
         }
       ]
     },
@@ -3351,8 +3484,8 @@
       "first_round": 7,
       "last_seen_round": 7,
       "verdict": "addressed",
-      "verdict_round": 7,
-      "fingerprint": "sha256:bc0d2c75e898e159026a3353ab7bec0191e66dbe04c7088969f496b3e79584f3",
+      "verdict_round": 8,
+      "fingerprint": "sha256:09f35cd81295bba22ff6b2f7bf44a32ecafa2af51411df41acf5385663debae1",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -3365,8 +3498,21 @@
           "round": 7,
           "verdict": "addressed",
           "fingerprint": "sha256:bc0d2c75e898e159026a3353ab7bec0191e66dbe04c7088969f496b3e79584f3"
+        },
+        {
+          "round": 7,
+          "verdict": "addressed",
+          "fingerprint": "sha256:bc0d2c75e898e159026a3353ab7bec0191e66dbe04c7088969f496b3e79584f3",
+          "fixed_in": ".do-code-change/298-ingest-review-page-patch/implement-log.md"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:09f35cd81295bba22ff6b2f7bf44a32ecafa2af51411df41acf5385663debae1",
+          "fixed_in": ".do-code-change/298-ingest-review-page-patch/implement-log.md"
         }
-      ]
+      ],
+      "fixed_in": ".do-code-change/298-ingest-review-page-patch/implement-log.md"
     },
     "spec-29": {
       "axis": "spec",
@@ -3403,8 +3549,8 @@
       "first_round": 7,
       "last_seen_round": 7,
       "verdict": "addressed",
-      "verdict_round": 7,
-      "fingerprint": "sha256:6ca3e7da77a38dd75dae9dc02e441c421252cb34ac360fb76a7c8cfcea4dc039",
+      "verdict_round": 8,
+      "fingerprint": "sha256:08fd303749fc3190be7b8ddb0e64f526b3742d5fb9db6f7dbe133cd6cd636d24",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -3417,8 +3563,95 @@
           "round": 7,
           "verdict": "addressed",
           "fingerprint": "sha256:6ca3e7da77a38dd75dae9dc02e441c421252cb34ac360fb76a7c8cfcea4dc039"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:08fd303749fc3190be7b8ddb0e64f526b3742d5fb9db6f7dbe133cd6cd636d24"
         }
       ]
+    },
+    "standards-59": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_wiki_cycle_narrow_modes.py:9` and `tests/scripts/_cycle_case_box.py:4-5` \u2014 C1: the authorship sentence that standards-54 removed from the talk-cases test still stands in two sibling files (\"The cases and checks are the eval-case-writer's and are only read here.\"). Fix: delete the sentence in both, as in `test_wiki_cycle_talk_cases.py:9`.",
+      "file": "tests/scripts/test_wiki_cycle_narrow_modes.py",
+      "line": 9,
+      "first_round": 8,
+      "last_seen_round": 8,
+      "verdict": "addressed",
+      "verdict_round": 8,
+      "fingerprint": "sha256:db92912b20205348fd4b6bfec1abc673779df3832ed5e5a75d642bd3de56b19a",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 8,
+          "verdict": "open",
+          "fingerprint": "sha256:4d591964a782c681e6cd8cc587db1cc063afc8663179ff6f43d38eb858a01d2f"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:db92912b20205348fd4b6bfec1abc673779df3832ed5e5a75d642bd3de56b19a"
+        }
+      ]
+    },
+    "spec-31": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `.do-code-change/298-ingest-review-page-patch/implement-log.md:307-317` and `tests/skills/PENDING.md:28` \u2014 spec-28 is closed for all 13 situations, but the two rebuild cases also ran before the last edit, had their own instruction edited, and are neither named nor judged. Intent: plan step 21, \"a case whose instruction changed after it passed is named and judged for a rerun\". The log's own heading says \"Runs from before it, each judged for a rerun\". Code: `6379e4e` edited the Rebuild bullet, `skills/wiki-cycle/reference.md:151`. The new-copy sandboxes of `20261227-000410-red-green-df35476` and `20261227-000729` hold the old bullet (\"when the declare fails, the lines under **Published but `db` not declared**\"), on both models. The log lists items 2, 3, 10, 11, 12 and 4 only. `PENDING.md` says \"These runs ... came before the last edit\" and then gives a reason for four of them, leaving out the two rebuilds and `20261227-111333`. Affected: step 21's record, and whoever reads it as proof on the text to be installed. Fix: one line in the log for the two rebuild cases: they read the old bullet; the edited part is for a declaration that fails, and none failed, so no rerun. In `PENDING.md`, let the reason cover the two rebuilds and the talk on a page never published as well. No paid run follows. Reviewer's check: the call logs bear the reason out. In `000410` `db` was still declared and nothing had to be declared; in `000729` both sessions declared it and it worked. The step 21 table covers the 13 situations and the rebuild cases belong to step 16, so this is a gap in the record, not a sign that a case would now fail. The lens also asked to reword \"ran on the new text only\" in `PENDING.md`; not taken over, since \"new\" there is set against `df35476`.",
+      "file": ".do-code-change/298-ingest-review-page-patch/implement-log.md",
+      "line": 307,
+      "first_round": 8,
+      "last_seen_round": 8,
+      "verdict": "addressed",
+      "verdict_round": 8,
+      "fingerprint": "sha256:09f35cd81295bba22ff6b2f7bf44a32ecafa2af51411df41acf5385663debae1",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 8,
+          "verdict": "open",
+          "fingerprint": "sha256:bc0d2c75e898e159026a3353ab7bec0191e66dbe04c7088969f496b3e79584f3"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:09f35cd81295bba22ff6b2f7bf44a32ecafa2af51411df41acf5385663debae1",
+          "fixed_in": ".do-code-change/298-ingest-review-page-patch/implement-log.md"
+        }
+      ],
+      "fixed_in": ".do-code-change/298-ingest-review-page-patch/implement-log.md"
+    },
+    "spec-32": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `.do-code-change/298-ingest-review-page-patch/implement-log.md:317` \u2014 \"Items 6 and 9 ran between them, on the same commit\" does not say between what, and is weaker than the evidence. Intent: step 21, situations \"accounted for on the final text\". Code: the sandboxes of `20261227-115700` (item 6) and `20261227-115758` (item 9) exist and hold both final passages on both models. Affected: a reader of the log only. Fix: name items 6 and 9 with the others whose copies have the same two passages.",
+      "file": ".do-code-change/298-ingest-review-page-patch/implement-log.md",
+      "line": 317,
+      "first_round": 8,
+      "last_seen_round": 8,
+      "verdict": "addressed",
+      "verdict_round": 8,
+      "fingerprint": "sha256:09f35cd81295bba22ff6b2f7bf44a32ecafa2af51411df41acf5385663debae1",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 8,
+          "verdict": "open",
+          "fingerprint": "sha256:bc0d2c75e898e159026a3353ab7bec0191e66dbe04c7088969f496b3e79584f3"
+        },
+        {
+          "round": 8,
+          "verdict": "addressed",
+          "fingerprint": "sha256:09f35cd81295bba22ff6b2f7bf44a32ecafa2af51411df41acf5385663debae1",
+          "fixed_in": ".do-code-change/298-ingest-review-page-patch/implement-log.md"
+        }
+      ],
+      "fixed_in": ".do-code-change/298-ingest-review-page-patch/implement-log.md"
     }
   }
 }

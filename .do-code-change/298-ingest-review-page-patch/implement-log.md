@@ -314,7 +314,10 @@ Each passes on both models, one session per model.
 
 - 4, a talk on a page never published: `20261227-111333` read a draft of the edited paragraph; its declaration works, so it does not reach it. No rerun.
 
-Item 1 (`20261227-111733`) read the final text: the copy in its sandbox has the same two passages, as have those of the runs for items 7, 5, 8 and 13. Items 6 and 9 ran between them, on the same commit.
+- The two rebuild cases of step 16 (`20261227-000410`, `20261227-000729`) read the old Rebuild bullet, which the edit changed. The changed part is for a declaration that fails: in the first `db` was already declared, in the second the declaration works. No rerun.
+- The three narrow modes (`20261226-214959`, `-215350`, `-215816`) and the talk with a "no" on a fake row (`20261226-185721`, `-190018`) publish and declare nothing. No rerun.
+
+A script compared the two edited passages in every kept sandbox of this change with the final file: the runs above are all those that read an older wording, item 12 aside, whose new-copy sandboxes are gone. The runs for items 1, 5, 6, 7, 8, 9 and 13 have the final wording, on both models.
 
 ### Fix round F-1
 
