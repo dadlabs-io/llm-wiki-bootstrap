@@ -23,3 +23,9 @@ Load-bearing: question 1 mattered (it decides what can go unchecked); the rest w
 
 - All seven `## Docs` entries written, by the session (the code goes to a `developer` instance).
 - docs: notebook commit cb8a2665442a9d2552f4ed1a3de718a04e462792 (HEAD before: deb34f13a3343259d89d6276c741aa3d7aed37a0), holding `wiki/project/architecture/30-the-research-cycle.md` only.
+
+## Docs revisit — 2026-12-29
+
+- Each `## Docs` entry's change re-read against the built script (its diff and `checker --help`): wiki-cycle.md, wiki-checker.md, cycle-step-return-format.md, INSTALL-INVENTORY.md, CHANGELOG.md, PENDING.md and the notebook's 30-the-research-cycle.md.
+- Differences found: none. No page changed, so no notebook commit this pass (notebook HEAD 704e9c9e35e09eddd65a7166632dd4d31f890be9).
+- Implement step: `test_cycle_scope.py` 337/337 and `test_checker_hold.py` 12/12, run by the session. The Python pack's format gate is red on both files (the repo has no ruff config); left as is.
