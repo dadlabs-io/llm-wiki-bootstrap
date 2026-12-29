@@ -53,6 +53,53 @@
         ".do-code-change/311-checker-skips-checked/style-cleanup.py.txt": "sha256:b0b7061522611e3764655302d251649175c2d26e00f8fd7ce17d93b813fee71d",
         ".do-code-change/311-checker-skips-checked/test-freeze.json": "sha256:721137f87ff2accf37da158bf29db210e25f3a1efd8e974d3770969827ddaea0"
       }
+    },
+    {
+      "round": 2,
+      "at": "2026-12-29T20:44:40Z",
+      "diff_sha256": "sha256:9d5a907632d2db44eb7142a290a39592b32c71911cff901f6f1076e9f0b0b881",
+      "findings_sha256": "sha256:1bc365a3eb3f1d4642e8bf362786da94b37bdc9cce27923b653e3b6e94eda933",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "spec-4"
+      ],
+      "new": [
+        "spec-4"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:2dafe08f6e9a5e0b44b3963dfb352bf7e534156e6cc6e8fcba3004021e444d63",
+        "INSTALL-INVENTORY.md": "sha256:50c3e68a186eab70bf221154e6c99216d6d2075a8719e1a20c4d05df99bc52b0",
+        "agents/wiki-checker/wiki-seed/wiki-checker.md": "sha256:33f5d64c0c11436ef0b23b02fe97f9468c634ea43fe1d73cc371e09c60805c4b",
+        "framework-docs/cycle-step-return-format.md": "sha256:0e5fadbe9461e9b79fb4d071917f882d0334c414b3d86934e80159d3112e3966",
+        "scripts/wiki-cycle-scope.py": "sha256:53a7f06d868125a0c2f4a04000584608dc9fad5caa540c025cf4da3d151583ec",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "sha256:92a2404b16f28823db99edb6ae321a6fe747716c476da5acef569f569bddc547",
+        "tests/scripts/test_cycle_scope.py": "sha256:3685f95730a8c32b7e19f4b666ea8e02d03b2fad48ac9339fa520c25289d7596",
+        "tests/skills/PENDING.md": "sha256:04503d2995887880d4b03b0344ae6c915d81dc08acfeb4d37d8ed356693396e3"
+      },
+      "notes": {
+        ".do-code-change/311-checker-skips-checked/budget.json": "sha256:3c0de104ae8cab3dd7fdffb5a5b939473aa17081fcad68a10a1bca726c65e70a",
+        ".do-code-change/311-checker-skips-checked/checkpoints.md": "sha256:a102a7b0e900717c0af855f0188bd5b21e2afcbda15a76659fb84ff81b9b039f",
+        ".do-code-change/311-checker-skips-checked/doubt-log.md": "sha256:998ceb0390e0f594a630fcafe540061f57e1823f9c8dd289700d26e688281a20",
+        ".do-code-change/311-checker-skips-checked/fix-round-1.md": "sha256:ddf751c2d8b6911e01ee8be47382ada145709556826020da10314c3a34af788e",
+        ".do-code-change/311-checker-skips-checked/implement-log.md": "sha256:37fd84f7c9923c314b999063f0ff152552c2cdd57936122e025a882ed6eb7f76",
+        ".do-code-change/311-checker-skips-checked/name-review.md": "sha256:2edc99bc6dc36bffe5a11090977f2ef5b097c951dd1747dd8757aee08c8cf40e",
+        ".do-code-change/311-checker-skips-checked/parked.md": "sha256:bb4cdce56ff7bc5652bc84ac4906ea9054e64b0dae2c5e748b8ac0fd123abc38",
+        ".do-code-change/311-checker-skips-checked/plan-review.md": "sha256:d1737d7b36b845e09d4ccbe4ca21a1393197100e2b456f15a7d6199e363ffc23",
+        ".do-code-change/311-checker-skips-checked/plan.md": "sha256:f4b07445dbe6475258f05f0b99948300b650f9b297c327b891fa4895392d8270",
+        ".do-code-change/311-checker-skips-checked/pre-review-green.json": "sha256:4b10751302814b074244cef6302512f1e46a989c9152f3150d06ad14fa84cfae",
+        ".do-code-change/311-checker-skips-checked/readonly-plan-review.json": "sha256:7565146cf91e51aa5af2bb830fec17d73cfc2f1f2221183a845d1e11658b9b69",
+        ".do-code-change/311-checker-skips-checked/readonly-review.json": "sha256:2f2be5ab826dae6b65bb4506d14cb870f496961053f8661207bd6b6bce8cf194",
+        ".do-code-change/311-checker-skips-checked/requirements.md": "sha256:ad0ffabab1f2358262220e39fdc41c39177b07cbe1e0fc5885d40585957708ef",
+        ".do-code-change/311-checker-skips-checked/review-findings.md": "sha256:1bc365a3eb3f1d4642e8bf362786da94b37bdc9cce27923b653e3b6e94eda933",
+        ".do-code-change/311-checker-skips-checked/review-report-round-1.md": "sha256:5da16b72da8323b6d0ecd2d3d34b2c65660d600642cf7d363836b39ed370b580",
+        ".do-code-change/311-checker-skips-checked/review-report-round-2.md": "sha256:1bc365a3eb3f1d4642e8bf362786da94b37bdc9cce27923b653e3b6e94eda933",
+        ".do-code-change/311-checker-skips-checked/scope-baseline.json": "sha256:3b0d5d26135126d54e0a0e35e1970cc13643bce105a74f586955e3debf0be23c",
+        ".do-code-change/311-checker-skips-checked/style-cleanup.py.txt": "sha256:b0b7061522611e3764655302d251649175c2d26e00f8fd7ce17d93b813fee71d",
+        ".do-code-change/311-checker-skips-checked/test-freeze.json": "sha256:99999918bb0b4416787573514d8fe6c55454c703a2ef3fa5519674034095f6ce"
+      }
     }
   ],
   "items": {
@@ -187,6 +234,27 @@
         }
       ],
       "fixed_in": "skills/wiki-cycle/wiki-seed/wiki-cycle.md"
+    },
+    "spec-4": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `scripts/wiki-cycle-scope.py:51` and `CHANGELOG.md:16` \u2014 the new `--recheck` exception says \"reads none\" and leaves what is not read to the reader. Intent: requirements.md's decision that a sidecar that cannot be read \"stops the command with an error naming the file\"; the exception is about reading sidecars. Implemented: \"but not under --recheck, which reads none.\" and \"(not under `--recheck`, which reads none)\", where the notebook page (`30-the-research-cycle.md:83`) says \"which reads no sidecar\". Affected: a reader could take \"none\" for entries or files. Fix: write \"reads no sidecar\" in both places.",
+      "file": "scripts/wiki-cycle-scope.py",
+      "line": 51,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:78aa82d0f1ce2fd33bdfccef9acf3ff4760ef6a0d0709be44eb25a8b6f1bbff6",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "sha256:78aa82d0f1ce2fd33bdfccef9acf3ff4760ef6a0d0709be44eb25a8b6f1bbff6"
+        }
+      ]
     }
   }
 }
