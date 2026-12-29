@@ -18,3 +18,8 @@ Asked in Mark's Discord DM (message 1587522490450710641), four numbered question
 Size: small
 
 Load-bearing: question 1 mattered (it decides what can go unchecked); the rest were not.
+
+## Docs step — 2026-12-29
+
+- All seven `## Docs` entries written, by the session (the code goes to a `developer` instance).
+- docs: notebook commit cb8a2665442a9d2552f4ed1a3de718a04e462792 (HEAD before: deb34f13a3343259d89d6276c741aa3d7aed37a0), holding `wiki/project/architecture/30-the-research-cycle.md` only.

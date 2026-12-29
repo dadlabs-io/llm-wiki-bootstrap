@@ -6,8 +6,8 @@ ingested_by: claude-code
 tier: self
 confidence: high
 framework-contract: true
-framework-version: 10
-last_reviewed: 2026-11-14
+framework-version: 11
+last_reviewed: 2026-12-29
 review_after: 2027-02-08
 tags: [best-practice, architecture, orchestrator, wiki-cycle, schema, contract]
 ---
@@ -60,7 +60,7 @@ _inbox/reports/
         ├── triage.md
         ├── update.json                            ← Step 2
         ├── update.md
-        ├── checker-scope.txt                      ← Step 2.6: the staged entries to check (wiki-checker-config.json)
+        ├── checker-scope.txt                      ← Step 2.6: the staged entries to check, those already checked left out (wiki-checker-config.json)
         ├── checker/<slug>.json                    ← Step 2.6: one checker report per entry
         ├── reciprocate-backlinks.json             ← Step 3 (integration scripts, first)
         ├── reciprocate-backlinks.md
@@ -160,7 +160,7 @@ The iteration number (`01`, `02`, ...) increments for same-day re-runs. The orch
 
 ### Checker (Step 2.6)
 
-- One `checker/<slug>.json` report per staged entry in scope, written by the `wiki-checker` agent. The scope is `checker-scope.txt`: entries whose raw is a long transcript or a big raw (a long PDF, a whole repo), plus 1 in `sample_every` of the rest (by default all of them), per `wiki-checker-config.json`
+- One `checker/<slug>.json` report per staged entry in scope, written by the `wiki-checker` agent. The scope is `checker-scope.txt`: entries whose raw is a long transcript or a big raw (a long PDF, a whole repo), plus 1 in `sample_every` of the rest (by default all of them), per `wiki-checker-config.json`. An entry whose sidecar already holds a `pass`, or a `fix` marked corrected, is left out and counted on the script's summary line; `wiki-cycle-scope.py checker --recheck` lists it again
 - No step JSON of its own: each report is logged to `_inbox/reports/checker-log.jsonl` (`wiki-cycle-scope.py checker-log`), the scratchpad's Phase 2.6 line counts checked / pass / fix / held, and the report lists any entry held for an uncorrected `fix` verdict
 - A skipped step (an empty scope) is recorded in the scratchpad as `skipped (<why>)`
 

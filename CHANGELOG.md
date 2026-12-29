@@ -9,6 +9,14 @@
 
 ---
 
+## 2026-12-29
+
+### The cycle's checker list leaves out entries already checked (task #311)
+- **Why**: entries wait in staging across cycles, and every cycle listed them all for the checker again. One agentic-design cycle listed 88, of which 50 were already checked, and the 38 new ones were picked by hand.
+- **What**: `wiki-cycle-scope.py checker` leaves out a staged entry whose sidecar holds a `pass`, or a `fix` marked corrected, and says how many on its summary line. An entry with no verdict, or a `fix` nobody corrected, stays listed. `--recheck` lists them all. A sidecar that cannot be read stops the command with an error naming the file. An entry ingested again gets a new sidecar, so it is checked again. The cycle step contract is version 11.
+- **Tests**: new checks in `tests/scripts/test_cycle_scope.py`.
+- **Migration**: re-run the refresh.
+
 ## 2026-12-27
 
 ### A "Next item" link, and titles that open the source, in the review page's details
