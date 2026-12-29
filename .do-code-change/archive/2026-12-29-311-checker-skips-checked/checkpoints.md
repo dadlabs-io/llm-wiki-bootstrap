@@ -66,3 +66,15 @@ Size: full — second fix round
 
 - All four fixes hold; two suggestions on Standards, one suggestion and two nits on Spec, none blocking. Not fixed; the wording ones are in `parked.md`. The other (the same rule written in four places) is accepted: each page is read on its own.
 - Docs reader at content commit dab20ae: 15 of 15 pages `yes` (`docs-reader.md`).
+
+## Finish steps — 2026-12-29
+
+- finish: step 2 — met. The global install ran (`new-wiki.py --mode tooling`, the Python behind `install-wiki.ps1 -RefreshOnly`); `--mode status` then says installed and current, the global toolset included; the installed `wiki-cycle-scope.py` is byte-identical to the repository's (`cmp`). The three toolset pages are committed in project-notebooks as 6f479751.
+
+## Finishing decision — 2026-12-29
+
+keep — verify VERDICT: PASS (verification-result.md), on the branch the run started on
+
+- Tags, picked by the session (Mark, 2026-12-20: pick them, file, then tell him): `code-change`, `skills`, `wiki-cycle`. No new tag row.
+- Revises no earlier recorded change.
+- Not pushed: pushing is asked for by name.

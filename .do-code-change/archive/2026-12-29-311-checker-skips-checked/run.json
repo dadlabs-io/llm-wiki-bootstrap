@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slug": "311-checker-skips-checked",
+  "branch": "main",
+  "fixed_point": "65949f2",
+  "head_at_finish": "3f0ed09",
+  "outcome": "success",
+  "size": "full",
+  "size_moved_to_full": "started small; moved at the second fix round (checkpoints.md, 'Size: full')",
+  "finishing_decision": {
+    "option": "keep",
+    "recorded_in": "checkpoints.md, 'Finishing decision — 2026-12-29'",
+    "tags": ["code-change", "skills", "wiki-cycle"],
+    "revises": null
+  },
+  "stages": [
+    {"step": "requirements, plan and plan review", "end": "2026-12-29T12:27:18-05:00", "commit": "fb1d03b"},
+    {"step": "plan wording for the docs check", "end": "2026-12-29T12:27:30-05:00", "commit": "c152b40"},
+    {"step": "change confirmation", "end": "2026-12-29T14:24:36-05:00", "commit": "be5a577"},
+    {"step": "docs", "end": "2026-12-29T14:25:31-05:00", "commit": "78f9ecd"},
+    {"step": "implement", "end": "2026-12-29T15:15:18-05:00", "commit": "7440e79"},
+    {"step": "docs revisit", "end": "2026-12-29T15:15:33-05:00", "commit": "b995175"},
+    {"step": "implement, lint and date cleaned for pre-review", "end": "2026-12-29T15:19:58-05:00", "commit": "51106bc"},
+    {"step": "pre-review green", "end": "2026-12-29T15:22:59-05:00", "commit": "700658f"},
+    {"step": "review round 1 and fix round 1", "end": "2026-12-29T15:39:30-05:00", "commit": "8b6bb10"},
+    {"step": "review round 2", "end": "2026-12-29T15:45:08-05:00", "commit": "940602b"},
+    {"step": "fix round 2, docs", "end": "2026-12-29T15:47:52-05:00", "commit": "1ed8bca"},
+    {"step": "fix round 3", "end": "2026-12-29T15:54:13-05:00", "commit": "bfb9b41"},
+    {"step": "review round 3 and fix round 4", "end": "2026-12-29T16:03:26-05:00", "commit": "dab20ae"},
+    {"step": "review round 4 and the docs reader", "end": "2026-12-29T16:11:23-05:00", "commit": "e824ab5"},
+    {"step": "verify", "end": "2026-12-29T16:19:13-05:00", "commit": "3f0ed09"}
+  ],
+  "retries": {
+    "review_rounds": 4,
+    "fix_rounds": 4,
+    "verify_passes": 1,
+    "verify_fail_causes": {}
+  },
+  "gates": {
+    "pre_verify": "met: no open blocking item, every verdict current (2 closed, 13 non-blocking), 4 rounds",
+    "pre_finish": "eight layers PASS; tests-bite off by the project's on-demand setting (Mark, 2026-11-20)"
+  },
+  "run_budget_status": [
+    "minutes: 121 of 720 active minutes used, 599 left (238 on the wall clock)",
+    "turns: 320 of 2200 used (main session 95, sub-agents 225), 1880 left",
+    "cost: $0.34 of $120.00 used; leaves out 180 calls on claude-opus-5-6 and 51 on claude-sonnet-5-6, which are not in model-prices.json"
+  ],
+  "parked": "parked.md"
+}
