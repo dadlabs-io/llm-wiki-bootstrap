@@ -156,6 +156,66 @@
         ".do-code-change/311-checker-skips-checked/style-cleanup.py.txt": "sha256:b0b7061522611e3764655302d251649175c2d26e00f8fd7ce17d93b813fee71d",
         ".do-code-change/311-checker-skips-checked/test-freeze.json": "sha256:99999918bb0b4416787573514d8fe6c55454c703a2ef3fa5519674034095f6ce"
       }
+    },
+    {
+      "round": 4,
+      "at": "2026-12-29T21:11:15Z",
+      "diff_sha256": "sha256:ef46c198211b79e7c34c83372c2f55b67ce231c6b275c92281c1fffbbd86a8c4",
+      "findings_sha256": "sha256:a0ffe730bb3c8427dbb67f79b253ca59cb6de48f4ec0b66e3679199e66b98b34",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-3",
+        "standards-4",
+        "spec-8",
+        "spec-9",
+        "spec-10"
+      ],
+      "new": [
+        "standards-3",
+        "standards-4",
+        "spec-8",
+        "spec-9",
+        "spec-10"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:afe04b82e7c103c4f430c88a62a345a9a924ae93d8c1e53f2d70cbe44c6c5690",
+        "INSTALL-INVENTORY.md": "sha256:0e82fac7070b64a70d53ce20e9c55a3e5a7462cbeb7cb851d2321cb6e17677f4",
+        "agents/wiki-checker/wiki-seed/wiki-checker.md": "sha256:33f5d64c0c11436ef0b23b02fe97f9468c634ea43fe1d73cc371e09c60805c4b",
+        "framework-docs/cycle-step-return-format.md": "sha256:0e5fadbe9461e9b79fb4d071917f882d0334c414b3d86934e80159d3112e3966",
+        "scripts/wiki-cycle-scope.py": "sha256:ad021c8ec859096215d3f20f7c81c523a27372ba4184f20084600988c7d7c33d",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "sha256:92a2404b16f28823db99edb6ae321a6fe747716c476da5acef569f569bddc547",
+        "tests/scripts/test_cycle_scope.py": "sha256:3685f95730a8c32b7e19f4b666ea8e02d03b2fad48ac9339fa520c25289d7596",
+        "tests/skills/PENDING.md": "sha256:04503d2995887880d4b03b0344ae6c915d81dc08acfeb4d37d8ed356693396e3"
+      },
+      "notes": {
+        ".do-code-change/311-checker-skips-checked/budget.json": "sha256:3c0de104ae8cab3dd7fdffb5a5b939473aa17081fcad68a10a1bca726c65e70a",
+        ".do-code-change/311-checker-skips-checked/checkpoints.md": "sha256:f99f95a65dc2f6a5425f4fbdafbbfa7e3096108765474bb53f2b7ae4afb9746c",
+        ".do-code-change/311-checker-skips-checked/docs-flagged.md": "sha256:05a23c42d96657ad5ff5510627d0d82b4e7b62b3e28b13057d6b7c8117bde3cd",
+        ".do-code-change/311-checker-skips-checked/doubt-log.md": "sha256:998ceb0390e0f594a630fcafe540061f57e1823f9c8dd289700d26e688281a20",
+        ".do-code-change/311-checker-skips-checked/fix-round-1.md": "sha256:ddf751c2d8b6911e01ee8be47382ada145709556826020da10314c3a34af788e",
+        ".do-code-change/311-checker-skips-checked/fix-round-3.md": "sha256:83540e7223603561406618c8d18f1c95e2b6f52fbe4eb0d019687f845f43ff73",
+        ".do-code-change/311-checker-skips-checked/fix-round-4.md": "sha256:e1ee911b682f7fc524c22711b725607f3ebd0a695c3383ae65ac50982d117c47",
+        ".do-code-change/311-checker-skips-checked/implement-log.md": "sha256:37fd84f7c9923c314b999063f0ff152552c2cdd57936122e025a882ed6eb7f76",
+        ".do-code-change/311-checker-skips-checked/name-review.md": "sha256:2edc99bc6dc36bffe5a11090977f2ef5b097c951dd1747dd8757aee08c8cf40e",
+        ".do-code-change/311-checker-skips-checked/parked.md": "sha256:021f0cf1bad9337d003426d5b48361f5148ad1d275b987d9e24e6b31d0c7d4f9",
+        ".do-code-change/311-checker-skips-checked/plan-review.md": "sha256:d1737d7b36b845e09d4ccbe4ca21a1393197100e2b456f15a7d6199e363ffc23",
+        ".do-code-change/311-checker-skips-checked/plan.md": "sha256:b9394fe8b40320b6fd14a5e2326f36fd712f74740b994547df752fb798eedfef",
+        ".do-code-change/311-checker-skips-checked/pre-review-green.json": "sha256:4b22c16ef64ff4a51d205c5dd7d119fcf37bf966bcb4f77447196252682a8e89",
+        ".do-code-change/311-checker-skips-checked/readonly-plan-review.json": "sha256:7565146cf91e51aa5af2bb830fec17d73cfc2f1f2221183a845d1e11658b9b69",
+        ".do-code-change/311-checker-skips-checked/readonly-review.json": "sha256:c3105eda7b798de900621b32126d88585a8b4121d4412a4ac5b80d5d27fc9efe",
+        ".do-code-change/311-checker-skips-checked/requirements.md": "sha256:ad0ffabab1f2358262220e39fdc41c39177b07cbe1e0fc5885d40585957708ef",
+        ".do-code-change/311-checker-skips-checked/review-findings.md": "sha256:a0ffe730bb3c8427dbb67f79b253ca59cb6de48f4ec0b66e3679199e66b98b34",
+        ".do-code-change/311-checker-skips-checked/review-report-round-1.md": "sha256:5da16b72da8323b6d0ecd2d3d34b2c65660d600642cf7d363836b39ed370b580",
+        ".do-code-change/311-checker-skips-checked/review-report-round-2.md": "sha256:1bc365a3eb3f1d4642e8bf362786da94b37bdc9cce27923b653e3b6e94eda933",
+        ".do-code-change/311-checker-skips-checked/review-report-round-3.md": "sha256:0bacce4e303301bd04cf39c5faff5cd6d0e4c92494313b6742f389156cab756e",
+        ".do-code-change/311-checker-skips-checked/review-report-round-4.md": "sha256:a0ffe730bb3c8427dbb67f79b253ca59cb6de48f4ec0b66e3679199e66b98b34",
+        ".do-code-change/311-checker-skips-checked/scope-baseline.json": "sha256:3b0d5d26135126d54e0a0e35e1970cc13643bce105a74f586955e3debf0be23c",
+        ".do-code-change/311-checker-skips-checked/style-cleanup.py.txt": "sha256:b0b7061522611e3764655302d251649175c2d26e00f8fd7ce17d93b813fee71d",
+        ".do-code-change/311-checker-skips-checked/test-freeze.json": "sha256:99999918bb0b4416787573514d8fe6c55454c703a2ef3fa5519674034095f6ce"
+      }
     }
   ],
   "items": {
@@ -428,6 +488,111 @@
           "round": 3,
           "verdict": "open",
           "fingerprint": "sha256:fee705e285f545613826c8ce617f1bb5bef03099ba8bca58879d5c1903a75d64"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `INSTALL-INVENTORY.md:58` \u2014 the selection rules now follow the exception, so \"whose raw is a transcript\" can be read as describing the `fix` entries and not the spawn rule. Quote: \"except one already passed, or a `fix` marked corrected (2026-12-29, task #311), whose raw is a transcript of `min_transcript_minutes`+ (default 15)\" Fix, as the lens gave it: put the exception back at the end of the sentence, after \"of the rest\". Reviewer's note: that order is the one spec-5 was raised against. Wording that meets both: \"`/wiki-cycle` leaves out an entry already passed, or a `fix` marked corrected (2026-12-29, task #311), and spawns one for each other staged entry whose raw is a transcript of ..., or a raw of ..., and for 1 in `sample_every` ... of the rest\".",
+      "file": "INSTALL-INVENTORY.md",
+      "line": 58,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:b650e8d90d1e7c30fbc81046088f4d40313319ddc287c7bcaa057a31843bb45b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:b650e8d90d1e7c30fbc81046088f4d40313319ddc287c7bcaa057a31843bb45b"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `INSTALL-INVENTORY.md:58`, `00-system-overview.md:124`, `30-the-research-cycle.md:22` and `:83` \u2014 S2 Duplicated Code / S7 Shotgun Surgery, a judgement call: the same skip rule is written out in four places the diff touched, and must be kept the same in each. Quote: `30-the-research-cycle.md:83`, \"An entry whose sidecar already holds a `pass`, or a `fix` marked corrected, is left out before those rules\" Fix: keep the full rule in the inventory row and the Step 2.6 section and have the two summaries point to it, or accept the repetition as house style. Reviewer's note: the four places are in three files; the lens wrote \"four files\".",
+      "file": "INSTALL-INVENTORY.md",
+      "line": 58,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:b650e8d90d1e7c30fbc81046088f4d40313319ddc287c7bcaa057a31843bb45b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:b650e8d90d1e7c30fbc81046088f4d40313319ddc287c7bcaa057a31843bb45b"
+        }
+      ]
+    },
+    "spec-8": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `50-quality-and-promotion.md:270` \u2014 a missed sibling of spec-7: the page still says the checker reads every entry, with no exception. Intent: requirements.md's decision, \"an entry is skipped only when its sidecar shows `pass`, or `fix` with `corrected` true\". Implemented: the page says \"It reads every entry with a raw since 2026-10-31 (task #236)\"; the code skips first, `if not args.recheck and already_checked(nb, e):` (`scripts/wiki-cycle-scope.py:216`), before the pick rules (229-233). Affected: a reader who expects each cycle to read every staged entry again. Fix: \"It reads every entry with a raw since 2026-10-31 (task #236), until it passes or its `fix` is marked corrected\". (The lens's own wording added \"once\", which its spec-7 check shows to be untrue of an uncorrected `fix`; left out here.)",
+      "file": "50-quality-and-promotion.md",
+      "line": 270,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:d2bbc904712398ca568e224712caede7c56ee45cc605d6733f231bb7366b169a",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:d2bbc904712398ca568e224712caede7c56ee45cc605d6733f231bb7366b169a"
+        }
+      ]
+    },
+    "spec-9": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `00-system-overview.md:60` \u2014 a second place on this page says every entry is checked, with no exception beside it. Intent: the same decision. Implemented: \"ingest with `wiki-ingester` workers, check every entry with `wiki-checker`\", against `scripts/wiki-cycle-scope.py:216`. Affected: a reader of the Cycle summary who does not reach line 124. Fix: \"check every staged entry not yet passed or corrected with `wiki-checker`\".",
+      "file": "00-system-overview.md",
+      "line": 60,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:9c981c92a71cabcd4b734c00337a06f7923af8cd9845d53cbe84f19a2856be16",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:9c981c92a71cabcd4b734c00337a06f7923af8cd9845d53cbe84f19a2856be16"
+        }
+      ]
+    },
+    "spec-10": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `INSTALL-INVENTORY.md:58` \u2014 the exception now stands before every rule, but \"whose raw is a transcript of ...\" follows \"a `fix` marked corrected\" and can be attached to it. Intent: plan.md's Solution, \"Before the existing rules, `checker` reads each staged entry's sidecar and leaves out one whose verdict is `pass`, or `fix` with `corrected` true.\" Implemented: the skip at `scripts/wiki-cycle-scope.py:216`, then the rules at 229, 231 and 233. Affected: a maintainer reading the row as the rule for what the checker is sent. Fix, as the lens gave it: move the exception to after \"of the rest\". Reviewer's note: that is spec-5's old place again; the wording in the first Standards finding meets both.",
+      "file": "INSTALL-INVENTORY.md",
+      "line": 58,
+      "first_round": 4,
+      "last_seen_round": 4,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:b650e8d90d1e7c30fbc81046088f4d40313319ddc287c7bcaa057a31843bb45b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 4,
+          "verdict": "open",
+          "fingerprint": "sha256:b650e8d90d1e7c30fbc81046088f4d40313319ddc287c7bcaa057a31843bb45b"
         }
       ]
     }

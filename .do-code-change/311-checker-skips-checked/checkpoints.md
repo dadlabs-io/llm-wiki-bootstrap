@@ -61,3 +61,8 @@ Size: full — second fix round
 - Round 3: one blocking finding, spec-5 (the inventory row's exception stood in the wrong place), three smaller ones. All four fixed, and one sentence the docs reader named (`fix-round-4.md`). No design-question file: 2 blocking findings over all rounds, the rule needs 6 in one file.
 - spec-7 and standards-2 are sited only in the notebook and fixed in its commit cb2e2d05. `review-ledger.py fixed` looks only at this repository, so it cannot see them move; both are non-blocking and left `open` in the ledger for that reason alone.
 - docs: notebook commit cb2e2d054da08f0c5618706eeaf674fb084331c9 (HEAD before: 92b4e7e53d1d9bed65b8c4524c148b29e1c291fe, another session's commit), holding `00-system-overview.md` and `30-the-research-cycle.md` only.
+
+## Review round 4 — 2026-12-29
+
+- All four fixes hold; two suggestions on Standards, one suggestion and two nits on Spec, none blocking. Not fixed; the wording ones are in `parked.md`. The other (the same rule written in four places) is accepted: each page is read on its own.
+- Docs reader at content commit dab20ae: 15 of 15 pages `yes` (`docs-reader.md`).
