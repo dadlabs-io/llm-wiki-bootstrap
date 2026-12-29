@@ -90,7 +90,7 @@ with tempfile.TemporaryDirectory() as td:
 
     def scope(name):
         f = run_folder / name
-        return [l for l in f.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")] if f.is_file() else None
+        return [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln and not ln.startswith("#")] if f.is_file() else None
 
     # ── semantic ──
     p = run("semantic", "--run-folder", str(run_folder))
@@ -151,15 +151,15 @@ with tempfile.TemporaryDirectory() as td:
     k = scope("checker-scope.txt") or []
     check("checker: exit 0", p.returncode == 0, p.stderr[-300:])
     check("checker: only the 20-minute YouTube and the 30-minute Whisper transcript at 15",
-          sorted(l.split("\t")[0] for l in k) == ["_inbox/proposed/staged-e.md", "_inbox/proposed/whisper-i.md"], k)
-    rows = {l.split("\t")[0]: l.split("\t")[1:] for l in k}
+          sorted(ln.split("\t")[0] for ln in k) == ["_inbox/proposed/staged-e.md", "_inbox/proposed/whisper-i.md"], k)
+    rows = {ln.split("\t")[0]: ln.split("\t")[1:] for ln in k}
     check("checker: its raw and minutes recorded", rows.get("_inbox/proposed/staged-e.md") == ["raw/long.md", "20"], k)
     check("checker #105: a Whisper transcript's raw and minutes recorded",
           rows.get("_inbox/proposed/whisper-i.md") == ["raw/whisper.md", "30"], k)
     p = run("checker", "--run-folder", str(run_folder), "--min-minutes", "5", "--sample-every", "0", "--min-raw-kb", "0")
     k = scope("checker-scope.txt") or []
     check("checker at 5 minutes: every transcript, never the article (a page, Mark 2026-10-12) or a raw-less entry",
-          sorted(l.split("\t")[0] for l in k) == ["_inbox/proposed/short-f.md", "_inbox/proposed/staged-e.md",
+          sorted(ln.split("\t")[0] for ln in k) == ["_inbox/proposed/short-f.md", "_inbox/proposed/staged-e.md",
                                                    "_inbox/proposed/whisper-i.md"], k)
 
     p = run("checker", "--run-folder", str(run_folder), "--min-minutes", "999", "--sample-every", "0", "--min-raw-kb", "0")
@@ -173,20 +173,20 @@ with tempfile.TemporaryDirectory() as td:
     (nb / "_inbox" / "proposed" / "big-j.md").write_text(entry("big-j", "2026-09-24", raw="raw/big.md"), encoding="utf-8")
     p = run("checker", "--run-folder", str(run_folder), "--min-minutes", "15", "--min-raw-kb", "60", "--sample-every", "0")
     k = scope("checker-scope.txt") or []
-    rows = {l.split(chr(9))[0]: l.split(chr(9))[1:] for l in k}
+    rows = {ln.split(chr(9))[0]: ln.split(chr(9))[1:] for ln in k}
     check("checker #202: a raw of 60+ KB is checked, its minutes '-', its size printed as the reason",
           rows.get("_inbox/proposed/big-j.md") == ["raw/big.md", "-"]
-          and any("big-j.md" in l and "KB)" in l for l in p.stdout.splitlines()), (k, p.stdout))
+          and any("big-j.md" in ln and "KB)" in ln for ln in p.stdout.splitlines()), (k, p.stdout))
     check("checker #202: a transcript keeps its columns and the printed reason says transcript",
           rows.get("_inbox/proposed/staged-e.md") == ["raw/long.md", "20"]
-          and any("staged-e.md" in l and "(transcript of 20 minutes)" in l for l in p.stdout.splitlines()), p.stdout)
+          and any("staged-e.md" in ln and "(transcript of 20 minutes)" in ln for ln in p.stdout.splitlines()), p.stdout)
     check("checker #202: a small article is not picked without the spot check", "_inbox/proposed/article-g.md" not in rows, k)
     p = run("checker", "--run-folder", str(run_folder), "--min-minutes", "15", "--min-raw-kb", "60", "--sample-every", "1")
     k = scope("checker-scope.txt") or []
-    rows = {l.split(chr(9))[0]: l.split(chr(9))[1:] for l in k}
+    rows = {ln.split(chr(9))[0]: ln.split(chr(9))[1:] for ln in k}
     check("checker #202: the spot check (1 in 1) takes every other entry with a raw, printed as a spot check",
           "_inbox/proposed/article-g.md" in rows and "_inbox/proposed/short-f.md" in rows
-          and any("article-g.md" in l and "spot check, 1 in 1" in l for l in p.stdout.splitlines()), (k, p.stdout))
+          and any("article-g.md" in ln and "spot check, 1 in 1" in ln for ln in p.stdout.splitlines()), (k, p.stdout))
     check("checker #202: an entry with no raw is never picked", "_inbox/proposed/noraw-h.md" not in rows, k)
     first = sorted(k)
     run("checker", "--run-folder", str(run_folder), "--min-minutes", "15", "--min-raw-kb", "60", "--sample-every", "3")
@@ -204,20 +204,20 @@ with tempfile.TemporaryDirectory() as td:
                                "skipped_sections": [{"x": 1}], "misquotes": []}), encoding="utf-8")
     p = run("checker-log", "--run-folder", str(run_folder), "--entry", "staged-e", "--report", str(rep))
     log = nb / "_inbox" / "reports" / "checker-log.jsonl"
-    rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines()] if log.is_file() else []
+    rows = [json.loads(ln) for ln in log.read_text(encoding="utf-8").splitlines()] if log.is_file() else []
     check("checker-log: one row with counts, minutes, model and a fix verdict",
           len(rows) == 1 and rows[0]["unsupported_claims"] == 2 and rows[0]["skipped_sections"] == 1
           and rows[0]["misquotes"] == 0 and rows[0]["source_minutes"] == 20 and rows[0]["model"] == "opus"
           and rows[0]["verdict"] == "fix" and rows[0]["cycle"] == "2026-09-24-01", rows)
     rep.write_text(json.dumps({"source_minutes": 30, "model": "opus"}), encoding="utf-8")
     run("checker-log", "--run-folder", str(run_folder), "--entry", "clean", "--report", str(rep))
-    rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines()]
+    rows = [json.loads(ln) for ln in log.read_text(encoding="utf-8").splitlines()]
     check("checker-log: a report with no findings is a pass, appended", len(rows) == 2 and rows[1]["verdict"] == "pass", rows)
     # 2026-10-15, task #151: the fourth list, vague passages, is counted and alone makes a fix
     rep.write_text(json.dumps({"source_minutes": 25, "model": "opus", "vague_passages": [{"x": 1}, {"x": 2}, {"x": 3}]}),
                    encoding="utf-8")
     run("checker-log", "--run-folder", str(run_folder), "--entry", "vague", "--report", str(rep))
-    rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines()]
+    rows = [json.loads(ln) for ln in log.read_text(encoding="utf-8").splitlines()]
     check("checker-log: vague passages counted, and with no other finding the verdict is fix",
           len(rows) == 3 and rows[2].get("vague_passages") == 3 and rows[2]["verdict"] == "fix", rows[-1:])
 
@@ -272,7 +272,7 @@ with tempfile.TemporaryDirectory() as td:
     (nb / "raw" / "edge.md").write_text("x" * (10 * 1024), encoding="utf-8")
     p = run("writer", "--ingester", str(cfg / "ing-size.json"), str(nb / "raw" / "small.md"), str(nb / "raw" / "edge.md"),
             str(nb / "raw" / "missing.md"))
-    rows = {Path(l.split("\t")[0]).name: l.split("\t")[1:] for l in p.stdout.splitlines() if "\t" in l}
+    rows = {Path(ln.split("\t")[0]).name: ln.split("\t")[1:] for ln in p.stdout.splitlines() if "\t" in ln}
     check("writer #239: a 9 KB raw goes to the default model", rows.get("small.md") == ["9", "sonnet"], p.stdout)
     check("writer #239: a raw of exactly 10 KB goes to opus", rows.get("edge.md") == ["10", "opus"], p.stdout)
     check("writer #239: a missing raw is named and the exit is 1",
@@ -352,8 +352,8 @@ with tempfile.TemporaryDirectory() as td:
 
     def unfinished_names_runs_without_report():
         p = run("unfinished", "--run-folder", str(cur))
-        lines = [l for l in p.stdout.splitlines() if l.startswith("unfinished: ")]
-        ids = [l.split()[1] for l in lines]
+        lines = [ln for ln in p.stdout.splitlines() if ln.startswith("unfinished: ")]
+        ids = [ln.split()[1] for ln in lines]
         by = dict(zip(ids, lines))
         # the first two are the lint run and the run folder the sections above used: no report either
         check("unfinished_names_runs_without_report: exit 0, exactly the four unfinished folders, oldest first",
@@ -370,7 +370,7 @@ with tempfile.TemporaryDirectory() as td:
         check("unfinished_names_runs_without_report: resume is offered for the in_progress folder only",
               bool(ids) and all((f"/wiki-cycle t --resume {i}" in by[i]) == (i == "2026-10-02-01") for i in ids), by)
         f = cur / "unfinished-runs.txt"
-        rows = ([l.split("\t") for l in f.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+        rows = ([ln.split("\t") for ln in f.read_text(encoding="utf-8").splitlines() if ln and not ln.startswith("#")]
                 if f.is_file() else None)
         check("unfinished_names_runs_without_report: unfinished-runs.txt lists each folder and its why",
               rows is not None and [r[0] for r in rows] == ids
@@ -439,7 +439,7 @@ with tempfile.TemporaryDirectory() as td:
         check("mark_interrupted_closes_a_scratchpad_run: the Status line says interrupted, in_progress is gone",
               "**Status**: interrupted" in head and "in_progress" not in pad, pad)
         check("mark_interrupted_closes_a_scratchpad_run: the reason is appended under the Decisions log, the old line kept",
-              any(l.startswith("- ") and l.endswith("— marked interrupted: died at ingest") for l in log.splitlines())
+              any(ln.startswith("- ") and ln.endswith("— marked interrupted: died at ingest") for ln in log.splitlines())
               and "- 2026-10-01T10:00:00-04:00 — started" in log, pad)
         check("mark_interrupted_closes_a_scratchpad_run: the next unfinished run leaves it out",
               "2026-10-06-01" not in after.stdout, after.stdout)
@@ -453,7 +453,7 @@ with tempfile.TemporaryDirectory() as td:
                        encoding="utf-8")
         p = run("unfinished", "--mark-interrupted", "2026-10-07-02", "--reason", "laptop closed")
         lines = pad.read_text(encoding="utf-8").splitlines()
-        at = next((i for i, l in enumerate(lines) if l.endswith("marked interrupted: laptop closed")), -1)
+        at = next((i for i, ln in enumerate(lines) if ln.endswith("marked interrupted: laptop closed")), -1)
         log = lines.index("## Decisions log")
         nxt = lines.index("## Unresolved for next run")
         check("mark_interrupted_puts_the_reason_inside_the_log_section: the line sits between the log heading and the next section",
@@ -563,7 +563,7 @@ with tempfile.TemporaryDirectory() as td:
     def unfinished_offers_resume_or_close_as_one_choice():
         mkrun("2026-10-18-01", scratch="in_progress")
         p = run("unfinished", "--run-folder", str(cur))
-        line = next((l for l in p.stdout.splitlines() if l.startswith("unfinished: 2026-10-18-01 ")), "")
+        line = next((ln for ln in p.stdout.splitlines() if ln.startswith("unfinished: 2026-10-18-01 ")), "")
         check("unfinished_offers_resume_or_close_as_one_choice: the printed line offers the resume or else the close-out",
               line == "unfinished: 2026-10-18-01 (scratchpad says in_progress) — resume: /wiki-cycle t --resume "
                       '2026-10-18-01; or close it: wiki-cycle-scope.py --topic t unfinished --mark-interrupted '
@@ -581,7 +581,7 @@ with tempfile.TemporaryDirectory() as td:
     def unfinished_offers_only_the_close_out_without_a_scratchpad():
         mkrun("2026-10-19-01")
         p = run("unfinished", "--run-folder", str(cur))
-        line = next((l for l in p.stdout.splitlines() if l.startswith("unfinished: 2026-10-19-01 ")), "")
+        line = next((ln for ln in p.stdout.splitlines() if ln.startswith("unfinished: 2026-10-19-01 ")), "")
         check("unfinished_offers_only_the_close_out_without_a_scratchpad: the printed line is the close-out alone",
               line == "unfinished: 2026-10-19-01 (no scratchpad) — close it: wiki-cycle-scope.py --topic t unfinished "
                       '--mark-interrupted 2026-10-19-01 --reason "<why>"', p.stdout)
@@ -595,7 +595,7 @@ with tempfile.TemporaryDirectory() as td:
                        encoding="utf-8")
         p = run("unfinished", "--mark-interrupted", "2026-10-20-01", "--reason", "two status lines")
         lines = pad.read_text(encoding="utf-8").splitlines()
-        status = [l for l in lines if l.startswith("**Status**:")]
+        status = [ln for ln in lines if ln.startswith("**Status**:")]
         check("mark_interrupted_rewrites_the_first_status_line_only: the later Status line is kept as written",
               p.returncode == 0 and status == ["**Status**: interrupted",
                                                "**Status**: completed (copied from an old run)"],
@@ -676,7 +676,7 @@ with tempfile.TemporaryDirectory() as td:
               "- review_after not a date: 1 — refresh cannot read it; correct the date "
               "(the lint lists them under Dates not in ISO form)" in lines, lines)
         check("left_undone_counts_review_dates: exactly six queue lines, the last of them a queue line",
-              len([l for l in lines if l.startswith("- ")]) == 6 and lines[-1].startswith("- "), lines)
+              len([ln for ln in lines if ln.startswith("- ")]) == 6 and lines[-1].startswith("- "), lines)
         rel = "_inbox/reports/2026-06-15/2026-06-15-01/left-undone.txt"
         check("left_undone_counts_review_dates: only left-undone.txt and its events file are new, nothing else changed, no scope file",
               set(after) - set(before) == {rel, rel.replace("left-undone.txt", "left-undone-events.txt")}
@@ -751,7 +751,7 @@ with tempfile.TemporaryDirectory() as td:
         _, p, lines = unclear_run("lu3", cycle="--full")
         check("left_undone_names_what_it_cannot_check: --full with no refresh.json keeps the count and says so",
               "- Past review_after: 2, not checked (refresh left no refresh.json)" in lines
-              and not [l for l in lines if l.startswith("- Past review_after: 2 —")], (p.stderr[-200:], lines))
+              and not [ln for ln in lines if ln.startswith("- Past review_after: 2 —")], (p.stderr[-200:], lines))
         _, p, lines = unclear_run("lu3", cycle="--full", files=[("refresh.json", "partial")])
         check("left_undone_names_what_it_cannot_check: a partial refresh.json keeps the count and says it ended partial",
               "- Past review_after: 2, not checked (the refresh ended partial)" in lines, lines)
@@ -782,7 +782,7 @@ with tempfile.TemporaryDirectory() as td:
         _, p, lines = unclear_run("lu3", cycle="--quick", files=[(n, "completed") for n in (
             "models.json", "cost.json", "email-review.json")])
         check("left_undone_names_what_it_cannot_check: models.json, cost.json and email-review.json are not steps",
-              not [l for l in lines if l.startswith("- Mode:")]
+              not [ln for ln in lines if ln.startswith("- Mode:")]
               and "- Past review_after: 2 — this mode does not run refresh; /wiki-cycle --refresh-only lists them" in lines, lines)
         # the cross-check covers each named step file
         every = ["refresh.json", "lint-semantic.json", "claims.json", "synthesis.json", "update.json", "triage.json",
@@ -793,8 +793,8 @@ with tempfile.TemporaryDirectory() as td:
                            ("ingest-only", "discover.json"), ("discover-only", "lint-mechanical.json")):
             _, p, lines = unclear_run("lu3", cycle=f"--{mode}", files=[(name, "completed")])
             check(f"left_undone_names_what_it_cannot_check: --{mode} with {name} is a contradiction",
-                  any(l.startswith(f"- Mode: not checked (the mode in scratchpad.md is {mode} but the run folder "
-                                   f"holds {name})") for l in lines), lines)
+                  any(ln.startswith(f"- Mode: not checked (the mode in scratchpad.md is {mode} but the run folder "
+                                   f"holds {name})") for ln in lines), lines)
         for mode, names in (("full", every), ("lint-only", ["lint-mechanical.json"]),
                             ("lint-only-semantic", ["lint-semantic.json", "lint-mechanical.json"]),
                             ("prompt-for-urls", ["update.json", "synthesis.json", "lint-mechanical.json"]),
@@ -802,7 +802,7 @@ with tempfile.TemporaryDirectory() as td:
             cyc = "--lint-only --semantic" if mode == "lint-only-semantic" else f"--{mode}"
             _, p, lines = unclear_run("lu3", cycle=cyc, files=[(n, "completed") for n in names])
             check(f"left_undone_names_what_it_cannot_check: --{mode} with the steps it runs is no contradiction",
-                  not [l for l in lines if l.startswith("- Mode:")], lines)
+                  not [ln for ln in lines if ln.startswith("- Mode:")], lines)
         # --report-only: the second line names the last run, which is never a report-only run or an unreported one
         for cid, cyc, report in (("2026-06-14-01", "--full", True), ("2026-06-14-02", "--report-only", True),
                                  ("2026-06-14-03", "--full", False), ("2026-06-16-01", "--full", True)):
@@ -821,7 +821,7 @@ with tempfile.TemporaryDirectory() as td:
                              "(none: no earlier run with a report)"], lines)
         _, p, lines = unclear_run("lu3", cycle="--full", files=[("refresh.json", "completed")])
         check("left_undone_names_what_it_cannot_check: a run that is not --report-only has no such line",
-              not [l for l in lines if l.startswith("Disk-state queues")], lines)
+              not [ln for ln in lines if ln.startswith("Disk-state queues")], lines)
     left_undone_names_what_it_cannot_check()
 
     def left_undone_refuses_bad_input():
@@ -861,14 +861,14 @@ with tempfile.TemporaryDirectory() as td:
 
         def skill_runs(text):
             lines = text.splitlines()
-            start = next((i for i, l in enumerate(lines) if l.startswith("| Step | quick |")), None)
+            start = next((i for i, ln in enumerate(lines) if ln.startswith("| Step | quick |")), None)
             if start is None:
                 return [], {}
             table = []
-            for l in lines[start:]:
-                if not l.startswith("|"):
+            for ln in lines[start:]:
+                if not ln.startswith("|"):
                     break
-                table.append([c.strip() for c in l.strip().strip("|").split("|")])
+                table.append([c.strip() for c in ln.strip().strip("|").split("|")])
             modes = [c.removeprefix("--") for c in table[0][1:]]
             runs = {}
             for prefix, steps in rows:
@@ -1224,7 +1224,7 @@ with tempfile.TemporaryDirectory() as td:
         return p, lines, ([k for k in after if k not in before], [k for k, v in before.items() if after.get(k) != v])
 
     def s4_line(lines, prefix):
-        return next((l for l in lines if l.startswith(prefix)), None)
+        return next((ln for ln in lines if ln.startswith(prefix)), None)
 
     def s4_sem_history(name):
         """old-a and old-b committed D0, a completed lint on D1 that read both, then new-d added (untracked) and
@@ -1474,7 +1474,7 @@ with tempfile.TemporaryDirectory() as td:
         return s5_file("lint-semantic.json", s5_sem_rec(n, status, not_checked, stamp))
 
     def left_undone_names_lint_findings():
-        s5a = mknb("s5a")
+        mknb("s5a")
         p, lines, (new, edited) = s4_lu("s5a", "--lint-only", [s5_lint()])
         check("left_undone_names_lint_findings: a lint of 2 broken links and 1 unquoted yaml gives those two lines and "
               "none for files_scanned, standalone, backlink_blocks_out_of_step or the zero kind, in a mode with no fix step",
@@ -1494,7 +1494,7 @@ with tempfile.TemporaryDirectory() as td:
         p, lines, _ = s4_lu("s5a", "--full", [s5_lint(), s5_fixes(at=S5_LATE)])
         check("left_undone_names_lint_findings: a fixes record with zero ids and a lint stamped before it gives one guard "
               "line and no counts",
-              GUARD in lines and not [l for l in lines if l.startswith("- Lint broken") or l.startswith("- Lint unquoted")],
+              GUARD in lines and not [ln for ln in lines if ln.startswith("- Lint broken") or ln.startswith("- Lint unquoted")],
               lines)
         p, lines, _ = s4_lu("s5a", "--full", [s5_lint(), s5_fixes(at="not a time")])
         check("left_undone_names_lint_findings: a fixes record whose at: cannot be read cannot prove the lint is later, so the guard fires",
@@ -1506,7 +1506,7 @@ with tempfile.TemporaryDirectory() as td:
                                                            not_checked=["no entries", "qmd is not on PATH"])])
         check("left_undone_names_lint_findings: a partial lint gives one not-checked line per part, no counts, never nothing",
               "- Lint: not checked — no entries" in lines and "- Lint: not checked — qmd is not on PATH" in lines
-              and not [l for l in lines if l.startswith("- Lint broken")] and lines[:1] == ["Left undone: 2 queue(s)"], lines)
+              and not [ln for ln in lines if ln.startswith("- Lint broken")] and lines[:1] == ["Left undone: 2 queue(s)"], lines)
         p, lines, _ = s4_lu("s5a", "--lint-only", [s5_lint({"files_scanned": 4, "broken_links": 0}, status="partial",
                                                            not_checked=["no entries"])])
         check("left_undone_names_lint_findings: a partial lint with all-zero counts still names what it did not check",
@@ -1519,13 +1519,13 @@ with tempfile.TemporaryDirectory() as td:
               "- Lint findings: not checked (no lint ran this cycle; /wiki-cycle --lint-only)" in lines, lines)
         p, lines, _ = s4_lu("s5a", None)
         check("left_undone_names_lint_findings: an unknown mode with no lint adds no lint line (the Mode line covers it)",
-              not [l for l in lines if l.startswith("- Lint")] and lines[:1] == ["Left undone: 1 queue(s)"], lines)
+              not [ln for ln in lines if ln.startswith("- Lint")] and lines[:1] == ["Left undone: 1 queue(s)"], lines)
         p, lines, _ = s4_lu("s5a", None, [s5_lint()])
         check("left_undone_names_lint_findings: an unknown mode with a lint keeps the counts and says not checked",
               "- Lint broken links: 2, not checked (cannot read the mode from scratchpad.md)" in lines, lines)
         p, lines, _ = s4_lu("s5a", "--lint-only", [s5_lint({"files_scanned": 9, "broken_links": 0, "standalone": 3})])
         check("left_undone_names_lint_findings: a completed lint of all zeros adds no lint line",
-              not [l for l in lines if l.startswith("- Lint")], lines)
+              not [ln for ln in lines if ln.startswith("- Lint")], lines)
         p, lines, _ = s4_lu("s5a", "--lint-only", [s5_file("lint-mechanical.json", "{not json")])
         check("left_undone_names_lint_findings: a lint-mechanical.json that does not parse is not checked, no crash",
               p.returncode == 0 and "- Lint findings: not checked (lint-mechanical.json unreadable)" in lines,
@@ -1643,11 +1643,11 @@ with tempfile.TemporaryDirectory() as td:
               f"{SEMF}5, not checked (the fix step left no lint-fixes.txt: applied and declined were not recorded)" in lines,
               lines)
         p, lines, _ = s4_lu("s5c", "--full", [s5_sem(0), s5_fixes()])
-        none_empty = not [l for l in lines if l.startswith(SEMF)]
+        none_empty = not [ln for ln in lines if ln.startswith(SEMF)]
         p, lines, _ = s4_lu("s5c", "--full", [s5_sem(5), s5_fixes("1,2,3", "4,5,9")])
         check("left_undone_counts_semantic_findings: 0 findings, or a record covering every finding (one id beyond the "
               "list too), gives no line and never a negative count",
-              none_empty and not [l for l in lines if l.startswith(SEMF)], lines)
+              none_empty and not [ln for ln in lines if ln.startswith(SEMF)], lines)
         p, lines, _ = s4_lu("s5c", "--full", [s5_sem(5, status="partial"), s5_fixes("1", "")])
         check("left_undone_counts_semantic_findings: a partial semantic lint with a usable list prints the figure the "
               "complete line would print, with not checked",
@@ -1671,7 +1671,7 @@ with tempfile.TemporaryDirectory() as td:
         check("left_undone_counts_semantic_findings: a mode that runs the lint and left no lint-semantic.json says so; one "
               "that does not run it adds no line",
               f"{SEMF}not checked (the semantic lint left no lint-semantic.json)" in lines
-              and not [l for l in lines2 if l.startswith(SEMF)], (lines, lines2))
+              and not [ln for ln in lines2 if ln.startswith(SEMF)], (lines, lines2))
         p, lines, _ = s4_lu("s5c", "--full", [s5_sem(5), s5_file("lint-fixes.txt", "garbage\n")])
         check("left_undone_counts_semantic_findings: a lint-fixes.txt with no applied and declined lines is unreadable",
               f"{SEMF}5, not checked (lint-fixes.txt unreadable)" in lines, lines)
@@ -1698,20 +1698,20 @@ with tempfile.TemporaryDirectory() as td:
         l0 = s5_hist(root, "2026-09-20", 1, 0, note=("", ""))
         l1 = s5_hist(root, "2026-09-21", 1, 5, note=("1,2", "3"))
         part = s5_hist(root, "2026-09-22", 1, 5, status="partial")
-        l2 = s5_hist(root, "2026-09-22", 2, 3)
-        l3 = s5_hist(root, "2026-09-23", 1, 2)
+        s5_hist(root, "2026-09-22", 2, 3)
+        s5_hist(root, "2026-09-23", 1, 2)
         l4 = s5_hist(root, "2026-09-24", 1, 0, note=("", ""))
         SUP = (f"- Semantic findings from {l1}: 2, superseded by a newer lint; no longer shown in full; the findings are "
                f"in lint-semantic.md (run {l1}); no later cycle step shows them again")
         COLL = "- 2 earlier lints recorded no applied or declined findings; no longer shown in full"
 
         def old_lines(lines):
-            return [l for l in lines if l.startswith("- Semantic findings from ") or "earlier lint" in l]
+            return [ln for ln in lines if ln.startswith("- Semantic findings from ") or "earlier lint" in ln]
         p, lines, _ = s4_lu("s5d", "--ingest-only")
         check("left_undone_names_semantic_findings_from_earlier_runs: an older lint with unresolved findings gets a "
               "superseded line though the newest lint found nothing, the two older ones with no fixes record collapse into "
               "one line, and an empty list, the newest and a partial lint add nothing",
-              old_lines(lines) == [SUP, COLL] and not [l for l in lines if part in l or l0 in l or l4 in l],
+              old_lines(lines) == [SUP, COLL] and not [ln for ln in lines if part in ln or l0 in ln or l4 in ln],
               old_lines(lines))
         check("left_undone_names_semantic_findings_from_earlier_runs: the header counts those lines",
               lines[:1] == ["Left undone: 4 queue(s)"], lines[:1])
@@ -1794,33 +1794,33 @@ with tempfile.TemporaryDirectory() as td:
                 "- Source https://x.test/noreason: skipped — (no reason recorded)",
                 "- Source https://x.test/def: deferred — 429", "- Source https://x.test/plain: deferred — 429",
                 "- Source https://x.test/err: failed — boom", "- Source https://x.test/low: skipped — LOW relevance"]
-        got = [l for l in lines if l.startswith("- Source")]
+        got = [ln for ln in lines if ln.startswith("- Source")]
         check("left_undone_names_each_source_the_run_left: each skipped, deferred and failed source is a line "
               "with its reason as the file holds it, the discovery drop 'already covered' and the two sources whose ticket "
               "carries retry: or save_as_pdf: left out", sorted(got) == sorted(want), got)
-        n = len([l for l in lines if l.startswith("- ")])
+        n = len([ln for ln in lines if ln.startswith("- ")])
         check("left_undone_names_each_source_the_run_left: the header counts them",
               lines[:1] == ["Left undone: 9 queue(s)"] and n == 9, (lines[:1], n))
         ev = rf / "left-undone-events.txt"
         events = ev.read_text(encoding="utf-8").splitlines() if ev.is_file() else []
         check("left_undone_names_each_source_the_run_left: the events file holds the same source lines under a # header",
-              events[:1] and events[0].startswith("#") and [l for l in events if l.startswith("- Source")] == got, events)
+              events[:1] and events[0].startswith("#") and [ln for ln in events if ln.startswith("- Source")] == got, events)
         _, p, lines = s6_run("s6a", "--ingest-only")
         check("left_undone_names_each_source_the_run_left: a mode that ingests and left no update.json is not checked",
               "- Sources: not checked (ingest left no update.json)" in lines, lines)
         _, p, lines = s6_run("s6a", "--quick", [("update.json", s6_update())])
         check("left_undone_names_each_source_the_run_left: a mode that discovers and left no discover.json is not checked",
               "- Sources: not checked (discovery left no discover.json)" in lines
-              and not [l for l in lines if "update.json" in l], lines)
+              and not [ln for ln in lines if "update.json" in ln], lines)
         _, p, lines = s6_run("s6a", "--lint-only")
         check("left_undone_names_each_source_the_run_left: a mode that neither ingests nor discovers adds no source line",
-              not [l for l in lines if l.startswith(("- Source", "- Tier-4"))], lines)
+              not [ln for ln in lines if ln.startswith(("- Source", "- Tier-4"))], lines)
         _, p, lines = s6_run("s6a", "--quick", [("update.json", "{not json"), ("discover.json", s6_update())])
         check("left_undone_names_each_source_the_run_left: an update.json that does not parse is not checked, no crash",
               p.returncode == 0 and "- Sources: not checked (update.json unreadable)" in lines, (p.stderr[-300:], lines))
         _, p, lines = s6_run("s6a", None, [("update.json", upd)])
         check("left_undone_names_each_source_the_run_left: an unknown mode with no discover.json adds no 'left no' line (the Mode line says it)",
-              not [l for l in lines if l.startswith("- Sources")] and "- Source https://x.test/skip: skipped — thin content" in lines,
+              not [ln for ln in lines if ln.startswith("- Sources")] and "- Source https://x.test/skip: skipped — thin content" in lines,
               lines)
     left_undone_names_each_source_the_run_left()
 
@@ -1844,20 +1844,20 @@ with tempfile.TemporaryDirectory() as td:
         dis = [("discover.json", s6_update()), ("update.json", s6_update())]
         s6_tier_nb("s6b")
         _, p, lines = s6_run("s6b", "--quick, --no-confirm-discovery", dis)
-        got = [l for l in lines if l.startswith(("- Source", "- Tier-4"))]
+        got = [ln for ln in lines if ln.startswith(("- Source", "- Tier-4"))]
         check("left_undone_names_deferred_tier_4_sources: with discover.json and the flag, a checklist in _inbox/done/ gives "
               "one line for the unticked tier-4 candidate not held anywhere, none for tier 3, a ticked one or a held one",
               got == [T4], (p.stderr[-300:], got))
         s6_tier_nb("s6c", where="discovered")
         _, p, lines = s6_run("s6c", "--quick, --no-confirm-discovery", dis)
         check("left_undone_names_deferred_tier_4_sources: the same checklist in _inbox/discovered/ gives the same line",
-              [l for l in lines if l.startswith(("- Source", "- Tier-4"))] == [T4], lines)
+              [ln for ln in lines if ln.startswith(("- Source", "- Tier-4"))] == [T4], lines)
         _, p, lines = s6_run("s6c", "--quick", dis)
         check("left_undone_names_deferred_tier_4_sources: no --no-confirm-discovery in the scratchpad adds no tier-4 line (the stated silent miss)",
-              not [l for l in lines if l.startswith(("- Source", "- Tier-4"))], lines)
+              not [ln for ln in lines if ln.startswith(("- Source", "- Tier-4"))], lines)
         _, p, lines = s6_run("s6c", "--ingest-only, --no-confirm-discovery", [("update.json", s6_update())])
         check("left_undone_names_deferred_tier_4_sources: a run with no discover.json adds no tier-4 line, whatever an earlier run left",
-              not [l for l in lines if l.startswith(("- Source", "- Tier-4"))], lines)
+              not [ln for ln in lines if ln.startswith(("- Source", "- Tier-4"))], lines)
         s6_tier_nb("s6d", where=None)
         _, p, lines = s6_run("s6d", "--quick, --no-confirm-discovery", dis)
         check("left_undone_names_deferred_tier_4_sources: no checklist in either folder is not checked, with the date",
@@ -1865,7 +1865,7 @@ with tempfile.TemporaryDirectory() as td:
         s6_tier_nb("s6e2", text="- [ ] **1.** [T](https://x.test/t2) — tier 2 — **Why**: z\n")
         _, p, lines = s6_run("s6e2", "--quick, --no-confirm-discovery", dis)
         check("left_undone_names_deferred_tier_4_sources: a checklist with no tier-4 candidate adds no line",
-              not [l for l in lines if l.startswith(("- Source", "- Tier-4"))], lines)
+              not [ln for ln in lines if ln.startswith(("- Source", "- Tier-4"))], lines)
     left_undone_names_deferred_tier_4_sources()
 
     def left_undone_repeats_the_last_runs_events_when_only_reporting():
@@ -1890,8 +1890,8 @@ with tempfile.TemporaryDirectory() as td:
               and lines_b[:1] == ["Left undone: 5 queue(s)"], lines_b)
         check("left_undone_repeats_the_last_runs_events_when_only_reporting: its own run says no lint ran and counts "
               "the disk-state queues fresh",
-              not [l for l in lines_b if l.startswith("- Lint findings: not checked (no lint ran")]
-              and any(l.startswith("- No review_after: 1 —") for l in lines_b), lines_b)
+              not [ln for ln in lines_b if ln.startswith("- Lint findings: not checked (no lint ran")]
+              and any(ln.startswith("- No review_after: 1 —") for ln in lines_b), lines_b)
         check("left_undone_repeats_the_last_runs_events_when_only_reporting: a --report-only run writes no events file, "
               "and another report-only run after it still cites the last full run",
               not (b / "left-undone-events.txt").exists() and not (c / "left-undone-events.txt").exists()
@@ -1919,7 +1919,7 @@ with tempfile.TemporaryDirectory() as td:
         check("left_undone_drops_the_interim_form: with queues the header counts them and no Not counted yet line or "
               "disk-state header is written",
               lines[:1] == ["Left undone: 4 queue(s)"] and lines[-1].startswith("- ")
-              and not [l for l in lines if l.startswith(("Not counted yet", "Left undone (disk-state"))], lines)
+              and not [ln for ln in lines if ln.startswith(("Not counted yet", "Left undone (disk-state"))], lines)
     left_undone_drops_the_interim_form()
 
     def left_undone_reads_nothing_after_a_fully_answered_full_run():
@@ -1986,7 +1986,7 @@ with tempfile.TemporaryDirectory() as td:
         check("left_undone_reads_a_step_result_with_no_status_as_unknown: a lint result with no status field reads "
               "ended unknown, never completed",
               "- Lint findings: not checked (the mechanical lint ended unknown)" in lines
-              and not [l for l in lines if l.startswith("- Lint broken")], (p.stderr[-200:], lines))
+              and not [ln for ln in lines if ln.startswith("- Lint broken")], (p.stderr[-200:], lines))
     left_undone_reads_a_step_result_with_no_status_as_unknown()
 
     def left_undone_bridges_a_promoted_stem_only_from_inbox_proposed():
@@ -2047,8 +2047,8 @@ with tempfile.TemporaryDirectory() as td:
 
     def wiki_cycle_skill_says_to_leave_out_a_flag_with_no_ids():
         skill = Path(__file__).resolve().parents[2] / "skills" / "wiki-cycle" / "SKILL.md"
-        item = next((l for l in skill.read_text(encoding="utf-8").splitlines()
-                     if l.startswith("3. **Record** the answer")), "")
+        item = next((ln for ln in skill.read_text(encoding="utf-8").splitlines()
+                     if ln.startswith("3. **Record** the answer")), "")
         check("wiki_cycle_skill_says_to_leave_out_a_flag_with_no_ids: cycle Step 5 item 3, the one that records the answer, "
               "says to leave out a flag that has no ids",
               "instead of `--show`" in item and "leaving out a flag that has no ids" in item, item)
@@ -2152,9 +2152,9 @@ with tempfile.TemporaryDirectory() as td:
         p = run_on(topic, "checker", "--run-folder", str(rf), "--min-minutes", "15", "--min-raw-kb", "0",
                    "--sample-every", "0", *extra)
         f = rf / "checker-scope.txt"
-        rows = ([l.split("\t")[0] for l in f.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+        rows = ([ln.split("\t")[0] for ln in f.read_text(encoding="utf-8").splitlines() if ln and not ln.startswith("#")]
                 if f.is_file() else None)
-        return p, rows, next((l for l in p.stdout.splitlines() if l.startswith("checker scope: ")), "")
+        return p, rows, next((ln for ln in p.stdout.splitlines() if ln.startswith("checker scope: ")), "")
 
     def checker_leaves_out_entries_already_checked():
         _, rf = checked_nb("ck1")

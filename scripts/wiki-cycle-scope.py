@@ -45,7 +45,7 @@ machine edits (backlink blocks, lint fixes, promotions).
 (default: wiki-checker-config.json's min_transcript_minutes, else 15), from the raw's
 `duration_seconds`: YouTube captions (wiki-fetch-youtube.py) and Whisper transcripts
 (wiki-transcribe.py), the TRANSCRIPT_TYPES. A page that carries a transcript is not
-counted (Mark, 2026-10-12). Writes <rf>/checker-scope.txt. An entry already checked (its
+counted. Writes <rf>/checker-scope.txt. An entry already checked (its
 sidecar's verdict is `pass`, or `fix` marked corrected) is left out and counted on the
 summary line; --recheck lists it again (task #311). A sidecar that cannot be read stops
 the command (exit 1).

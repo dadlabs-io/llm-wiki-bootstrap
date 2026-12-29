@@ -1,0 +1,58 @@
+"""Clear the old ruff findings in tests/scripts/test_cycle_scope.py and prove nothing else moved.
+
+uv run python style-cleanup.py.txt <file> [--write]
+
+Two edits: the name `l` becomes `ln` (E741); three assigned names nobody reads go, their calls kept (F841). The proof:
+the old file's syntax tree with the same edits made to the tree equals the new file's tree.
+"""
+import ast
+import io
+import sys
+import tokenize
+from pathlib import Path
+
+UNUSED = {"s5a", "l2", "l3"}
+
+
+def is_unused(node) -> bool:
+    return (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id in UNUSED)
+
+
+class Expected(ast.NodeTransformer):
+    def visit_Name(self, n):
+        n.id = "ln" if n.id == "l" else n.id
+        return n
+
+    def visit_arg(self, n):
+        n.arg = "ln" if n.arg == "l" else n.arg
+        return n
+
+    def visit_Assign(self, n):
+        self.generic_visit(n)
+        return ast.Expr(value=n.value) if is_unused(n) else n
+
+
+path = Path(sys.argv[1])
+raw = path.read_bytes().decode("utf-8")
+old = raw.replace("\r\n", "\n")
+tokens = [t for t in tokenize.generate_tokens(io.StringIO(old).readline) if t.type == tokenize.NAME]
+if any(t.string == "ln" for t in tokens):
+    sys.exit("the file already uses the name ln")
+reads = [n.id for n in ast.walk(ast.parse(old)) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id in UNUSED]
+if reads:
+    sys.exit(f"read somewhere, not unused: {reads}")
+lines = old.split("\n")
+drops = [n for n in ast.walk(ast.parse(old)) if is_unused(n)]
+for n in drops:
+    lines[n.lineno - 1] = lines[n.lineno - 1].replace(f"{n.targets[0].id} = ", "", 1)
+for row, col in sorted((t.start for t in tokens if t.string == "l"), reverse=True):
+    lines[row - 1] = lines[row - 1][:col] + "ln" + lines[row - 1][col + 1:]
+new = "\n".join(lines)
+if ast.dump(Expected().visit(ast.parse(old))) != ast.dump(ast.parse(new)):
+    sys.exit("NOT the same tree")
+wide = [i for i, x in enumerate(new.split("\n"), 1) if len(x) > 120 and x not in set(old.split("\n"))]
+print(f"same tree but for the edits; {len(drops)} unused names dropped; lines now over 120: {wide}")
+if "--write" in sys.argv:
+    path.write_bytes((new.replace("\n", "\r\n") if "\r\n" in raw else new).encode("utf-8"))
+    print("written")

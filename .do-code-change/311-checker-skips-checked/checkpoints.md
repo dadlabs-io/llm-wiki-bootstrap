@@ -29,3 +29,9 @@ Load-bearing: question 1 mattered (it decides what can go unchecked); the rest w
 - Each `## Docs` entry's change re-read against the built script (its diff and `checker --help`): wiki-cycle.md, wiki-checker.md, cycle-step-return-format.md, INSTALL-INVENTORY.md, CHANGELOG.md, PENDING.md and the notebook's 30-the-research-cycle.md.
 - Differences found: none. No page changed, so no notebook commit this pass (notebook HEAD 704e9c9e35e09eddd65a7166632dd4d31f890be9).
 - Implement step: `test_cycle_scope.py` 337/337 and `test_checker_hold.py` 12/12, run by the session. The Python pack's format gate is red on both files (the repo has no ruff config); left as is.
+
+## Pre-review, first run red — 2026-12-29
+
+- Red: review-prescan (a date in the help text, on a line this change edited) and ruff (60 findings in `tests/scripts/test_cycle_scope.py`: 57 E741, 3 F841; 58 of them older than this change). Both test files green in the same run.
+- Fixed by the session. The date is dropped. The old findings are cleaned as Mark chose for the same case on #298 ("Clean up all 75 first ... it will pay off in the long term"); not asked again. `style-cleanup.py.txt`: `l` renamed `ln`, three unused names dropped with their calls kept, the syntax tree otherwise equal. No check's rule or name changed.
+- 18 tests frozen by earlier changes re-frozen with that reason. Lines over 120 characters left as they are: the file has many and the repo sets no width.
