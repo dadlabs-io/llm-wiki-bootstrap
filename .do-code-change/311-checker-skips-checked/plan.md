@@ -37,7 +37,8 @@ Before the existing rules, `checker` reads each staged entry's sidecar and leave
 - INSTALL-INVENTORY.md: the `checker` command's description
 - CHANGELOG.md: the change
 - tests/skills/PENDING.md: the script test is the proof, no suite run
-- wiki:project/architecture/30-the-research-cycle.md: Step 2.6's rule for what is listed
+- wiki:project/architecture/30-the-research-cycle.md: Step 2.6's rule for what is listed, and the same in its summary
+- wiki:project/architecture/00-system-overview.md: the Cycle line, which entries go to the checker
 
 ## Invariants
 - An entry with no verdict is listed by the same length, size and spot-check rules as today: pinned by the existing checker tests in `tests/scripts/test_cycle_scope.py`.

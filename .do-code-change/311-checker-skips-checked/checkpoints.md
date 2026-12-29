@@ -42,3 +42,12 @@ Load-bearing: question 1 mattered (it decides what can go unchecked); the rest w
 - The curly-quotes test, new in this run, is retired and replaced by one with an em dash, on the review's evidence (standards-1, spec-3); not asked of Mark.
 - `test_cycle_scope.py` 340/340 on the script, 336/340 on a copy with four planted bugs.
 - docs: notebook commit 12b363f2298dc7bbb4fb6e76da880f1d6fb6394a (HEAD before: 704e9c9e35e09eddd65a7166632dd4d31f890be9), holding `wiki/project/architecture/30-the-research-cycle.md` only.
+
+## Review round 2 and fix round 2 (docs only) — 2026-12-29
+
+- Round 2: all five fixes hold, one nit (spec-4, "reads none" against "reads no sidecar"), left as it is. Ledger: met.
+- The docs reader, first pass, answered `no` on two notebook pages: `00-system-overview.md` line 124 and `30-the-research-cycle.md` line 22 both said every staged entry with a raw goes to the checker. Both corrected by the session; no code, test or repository doc changed. `plan.md`'s `## Docs` amended in place: the overview page added, the cycle page's entry now names its summary too.
+- That pass did not read every passage; a second, fresh reader gets them all in one file.
+- docs: notebook commit 113face4633be376e5a19a8bf4a6868f4a0c9901 (HEAD before: 12b363f2298dc7bbb4fb6e76da880f1d6fb6394a), holding those two pages only.
+
+Size: full — second fix round
