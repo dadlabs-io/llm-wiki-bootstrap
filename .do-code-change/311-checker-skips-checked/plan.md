@@ -31,9 +31,9 @@ Before the existing rules, `checker` reads each staged entry's sidecar and leave
 - tests/skills/PENDING.md
 
 ## Docs
-- skills/wiki-cycle/wiki-seed/wiki-cycle.md: an entry already checked in an earlier run is not read again, also in its section on when steps skip themselves; the script command with `--recheck` in full, said to be the script's option and not a `/wiki-cycle` one
+- skills/wiki-cycle/wiki-seed/wiki-cycle.md: an entry already checked in an earlier run is not read again, also in its section on when steps skip themselves; the script command with `--recheck` in full, said to be an option of the script, not of the wiki-cycle command
 - agents/wiki-checker/wiki-seed/wiki-checker.md: the same rule, in when it runs and in when it skips itself
-- framework-docs/cycle-step-return-format.md: what `checker-scope.txt` holds; framework-version 10 to 11
+- framework-docs/cycle-step-return-format.md: what the checker scope file holds; framework-version 10 to 11
 - INSTALL-INVENTORY.md: the `checker` command's description
 - CHANGELOG.md: the change
 - tests/skills/PENDING.md: the script test is the proof, no suite run
