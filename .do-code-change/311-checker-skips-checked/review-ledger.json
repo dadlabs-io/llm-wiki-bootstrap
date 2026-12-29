@@ -243,9 +243,9 @@
       "line": 51,
       "first_round": 2,
       "last_seen_round": 2,
-      "verdict": "open",
-      "verdict_round": null,
-      "fingerprint": "sha256:78aa82d0f1ce2fd33bdfccef9acf3ff4760ef6a0d0709be44eb25a8b6f1bbff6",
+      "verdict": "addressed",
+      "verdict_round": 2,
+      "fingerprint": "sha256:137c4020a1657a608df6c56aa2bb980a3c463a67a62b8c3c7abc8174c1343b98",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
@@ -253,6 +253,11 @@
           "round": 2,
           "verdict": "open",
           "fingerprint": "sha256:78aa82d0f1ce2fd33bdfccef9acf3ff4760ef6a0d0709be44eb25a8b6f1bbff6"
+        },
+        {
+          "round": 2,
+          "verdict": "addressed",
+          "fingerprint": "sha256:137c4020a1657a608df6c56aa2bb980a3c463a67a62b8c3c7abc8174c1343b98"
         }
       ]
     }

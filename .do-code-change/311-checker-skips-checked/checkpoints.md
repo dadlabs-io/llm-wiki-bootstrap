@@ -51,3 +51,7 @@ Load-bearing: question 1 mattered (it decides what can go unchecked); the rest w
 - docs: notebook commit 113face4633be376e5a19a8bf4a6868f4a0c9901 (HEAD before: 12b363f2298dc7bbb4fb6e76da880f1d6fb6394a), holding those two pages only.
 
 Size: full — second fix round
+
+## Fix round 3 (wording only) — 2026-12-29
+
+- The second docs reader read every passage: 14 pages `yes`, one `no`, INSTALL-INVENTORY.md's `wiki-checker` row. Corrected, with spec-4's wording in the same round (`fix-round-3.md`).
