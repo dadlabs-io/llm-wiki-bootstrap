@@ -1,0 +1,77 @@
+[
+  {
+    "file": "tests/scripts/test_cycle_scope.py",
+    "test_name": "checker_leaves_out_entries_already_checked",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "256028d828054a68019d9a53bbee18b9f04a7a917142837e9b2f59a71f9ed332",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-29",
+    "red": {
+      "command": "uv run python tests/scripts/test_cycle_scope.py",
+      "exit": 1,
+      "tail": "PASS left_undone_claims_count_with_an_index_but_no_claims_json_is_the_unindexed_plus_revised: an index naming all but one entry and nothing revised since counts that one, not every entry\nPASS left_undone_claims_count_with_an_index_but_no_claims_json_is_the_unindexed_plus_revised: an indexed entry re-reviewed after the index was written is counted too\nPASS left_undone_claims_cutoff_is_the_index_time_whatever_claims_json_says: an entry re-reviewed after the index was written and before a later claims.json is still counted\nPASS left_undone_claims_cutoff_is_the_index_time_whatever_claims_json_says: the same with a claims.json stamped before the index\nFAIL checker_leaves_out_entries_already_checked: a pass and a corrected fix are not in the scope file, the uncorrected fix and the unchecked entry are  [('', ['_inbox/proposed/a-passed.md', '_inbox/proposed/b-corrected.md', '_inbox/proposed/c-flagged.md', '_inbox/proposed/d-unchecked.md'])]\nFAIL checker_leaves_out_entries_already_checked: the summary line counts 2 of 4, says 2 were left out and names --recheck  [checker scope: 4 of 4 staged entries (transcripts of 15+ minutes) -> C:\\Users\\mark\\AppData\\Local\\Temp\\2025-05-10_Temp\\tmp31yiaym8\\notebooks\\ck1\\_inbox\\reports\\2026-12-29\\2026-12-29-01\\checker-scope.txt\n  _inbox/proposed/a-passed.md  raw/long.md  20  (transcript of 20 minutes)\n  _inbox/proposed/b-corrected.md  raw/long.md  20  (transcript of 20 minutes)\n  _inbox/proposed/c-flagged.md  raw/long.md  20  (transcript of 20 minutes)\n  _inbox/proposed/d-unchecked.md  raw/long.md  20  (transcript of 20 minutes)\n]\n330/332 passed",
+      "date": "2026-12-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_cycle_scope.py",
+    "test_name": "checker_recheck_lists_checked_entries",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "233703bd512d7bee4b54411e7a6daf26381cc8a1cc1390197c70b2e165ee099d",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-29",
+    "red": {
+      "command": "uv run python tests/scripts/test_cycle_scope.py",
+      "exit": 1,
+      "tail": "PASS left_undone_claims_count_with_no_index_uses_the_claims_run_as_cutoff: no index, a completed claims.json: an entry re-reviewed after that run's day is counted, one re-reviewed on that day is not\nPASS left_undone_claims_count_with_no_index_uses_the_claims_run_as_cutoff: no index, nothing re-reviewed since: no claims line\nPASS left_undone_claims_count_with_no_index_uses_the_claims_run_as_cutoff: no index, a partial claims.json: every entry counted, not checked\nPASS left_undone_claims_count_with_an_index_but_no_claims_json_is_the_unindexed_plus_revised: an index naming all but one entry and nothing revised since counts that one, not every entry\nPASS left_undone_claims_count_with_an_index_but_no_claims_json_is_the_unindexed_plus_revised: an indexed entry re-reviewed after the index was written is counted too\nPASS left_undone_claims_cutoff_is_the_index_time_whatever_claims_json_says: an entry re-reviewed after the index was written and before a later claims.json is still counted\nPASS left_undone_claims_cutoff_is_the_index_time_whatever_claims_json_says: the same with a claims.json stamped before the index\nPASS checker_leaves_out_entries_already_checked: a pass and a corrected fix are not in the scope file, the uncorrected fix and the unchecked entry are\nPASS checker_leaves_out_entries_already_checked: the summary line counts 2 of 4, says 2 were left out and names --recheck\nFAIL checker_recheck_lists_checked_entries: all four staged entries are in the scope file  [('usage: wiki-cycle-scope.py [-h] [--topic TOPIC]\\n                           {semantic,claims,synthesis,checker,checker-log,checker-corrected,models,cost,session-cost,promote,unfinished,writer,left-undone,lint-fixes} ...\\nwiki-cycle-scope.py: error: unrecognized arguments: --recheck\\n', None)]\nFAIL checker_recheck_lists_checked_entries: the summary line says nothing about already checked entries\n332/334 passed",
+      "date": "2026-12-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_cycle_scope.py",
+    "test_name": "checker_stops_on_an_unreadable_sidecar",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "56313b864afc7020e6cecfc3ae35dfc1036534d364645bea152096289277354c",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-29",
+    "red": {
+      "command": "uv run python tests/scripts/test_cycle_scope.py",
+      "exit": 1,
+      "tail": "PASS left_undone_claims_count_with_no_index_uses_the_claims_run_as_cutoff: no index, a partial claims.json: every entry counted, not checked\nPASS left_undone_claims_count_with_an_index_but_no_claims_json_is_the_unindexed_plus_revised: an index naming all but one entry and nothing revised since counts that one, not every entry\nPASS left_undone_claims_count_with_an_index_but_no_claims_json_is_the_unindexed_plus_revised: an indexed entry re-reviewed after the index was written is counted too\nPASS left_undone_claims_cutoff_is_the_index_time_whatever_claims_json_says: an entry re-reviewed after the index was written and before a later claims.json is still counted\nPASS left_undone_claims_cutoff_is_the_index_time_whatever_claims_json_says: the same with a claims.json stamped before the index\nPASS checker_leaves_out_entries_already_checked: a pass and a corrected fix are not in the scope file, the uncorrected fix and the unchecked entry are\nPASS checker_leaves_out_entries_already_checked: the summary line counts 2 of 4, says 2 were left out and names --recheck\nPASS checker_recheck_lists_checked_entries: all four staged entries are in the scope file\nPASS checker_recheck_lists_checked_entries: the summary line says nothing about already checked entries\nFAIL checker_stops_on_an_unreadable_sidecar: exit 1 and one error line naming the file  [(1, '\", line 346, in loads\\n    return _default_decoder.decode(s)\\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^\\n  File \"C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib\\\\json\\\\decoder.py\", line 345, in decode\\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib\\\\json\\\\decoder.py\", line 361, in raw_decode\\n    obj, end = self.scan_once(s, idx)\\n               ~~~~~~~~~~~~~~^^^^^^^^\\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\\n')]\nPASS checker_stops_on_an_unreadable_sidecar: no scope file is written\n335/336 passed",
+      "date": "2026-12-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_cycle_scope.py",
+    "test_name": "checker_reads_a_utf8_sidecar",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "0d5e16ce69163d93a65ec3b59571ee111ec2685456c49fffcee57c038af1c72a",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-29",
+    "green_reason": {
+      "reason": "coverage test over code already written: it is there to kill the mutant that reads the sidecar as ascii (hand mutation M5); bite shown by that pass",
+      "date": "2026-12-29"
+    },
+    "retired": {
+      "reason": "name review round 1: the name claimed a utf-8 read the assertion does not pin; renamed to checker_leaves_out_a_passed_entry_whose_sidecar_holds_curly_quotes, same body and assertion",
+      "date": "2026-12-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_cycle_scope.py",
+    "test_name": "checker_leaves_out_a_passed_entry_whose_sidecar_holds_curly_quotes",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "99bc20c2aee19afad5ba717e7b505c202f9dcf2570bd212cc43ebd0382a0efc7",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-29",
+    "green_reason": {
+      "reason": "coverage test over code already written (renamed from checker_reads_a_utf8_sidecar in name review): kills the mutant that reads the sidecar as ascii (hand mutation M5)",
+      "date": "2026-12-29"
+    }
+  }
+]

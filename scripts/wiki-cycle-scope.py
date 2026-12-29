@@ -5,7 +5,7 @@ What a /wiki-cycle step reads, decided by a script instead of by the model.
     wiki-cycle-scope.py --topic N semantic --run-folder <rf> [--all]
     wiki-cycle-scope.py --topic N claims   --run-folder <rf> [--all]
     wiki-cycle-scope.py --topic N synthesis --run-folder <rf> [--all]
-    wiki-cycle-scope.py --topic N checker  --run-folder <rf> [--min-minutes 15]
+    wiki-cycle-scope.py --topic N checker  --run-folder <rf> [--min-minutes 15] [--recheck]
     wiki-cycle-scope.py --topic N checker-log --run-folder <rf> --entry <slug> --report <file.json>
     wiki-cycle-scope.py --topic N checker-corrected --entry <slug>
     wiki-cycle-scope.py --topic N cost --run-folder <rf> --mark start|end [--session-id <id>]
@@ -45,7 +45,10 @@ machine edits (backlink blocks, lint fixes, promotions).
 (default: wiki-checker-config.json's min_transcript_minutes, else 15), from the raw's
 `duration_seconds`: YouTube captions (wiki-fetch-youtube.py) and Whisper transcripts
 (wiki-transcribe.py), the TRANSCRIPT_TYPES. A page that carries a transcript is not
-counted (Mark, 2026-10-12). Writes <rf>/checker-scope.txt.
+counted (Mark, 2026-10-12). Writes <rf>/checker-scope.txt. An entry already checked (its
+sidecar's verdict is `pass`, or `fix` marked corrected) is left out and counted on the
+summary line; --recheck lists it again (task #311). A sidecar that cannot be read stops
+the command (exit 1).
 
 `checker-log`: appends one line to _inbox/reports/checker-log.jsonl from a checker's
 report (entry, source minutes, finding counts by kind, verdict, model), so the pass
@@ -189,15 +192,30 @@ def spot_checked(entry: str, every: int) -> bool:
     return every > 0 and int(hashlib.sha1(Path(entry).stem.encode("utf-8")).hexdigest(), 16) % every == 0
 
 
+def already_checked(nb: Path, entry: str) -> bool:
+    """The entry's sidecar holds a `pass`, or a `fix` marked corrected; no sidecar or no verdict is False."""
+    sc = _sidecar(nb, Path(entry).stem)
+    if sc is None:
+        return False
+    try:
+        chk = json.loads(sc.read_text(encoding="utf-8")).get("checker") or {}
+        return chk.get("verdict") == "pass" or (chk.get("verdict") == "fix" and bool(chk.get("corrected")))
+    except (OSError, ValueError, AttributeError) as err:     # the one catch-all: stop, never guess
+        raise SystemExit(f"error: cannot read {sc}: {err}") from err
+
+
 def cmd_checker(nb: Path, args) -> int:
     """Staged entries the checker reads: a transcript of --min-minutes+, a raw of --min-raw-kb+ (a long PDF, a whole
     repo), and 1 in --sample-every of the rest as a spot check (task #202, Mark 2026-10-23). An entry with no raw
-    is never in scope."""
+    is never in scope, nor is one already checked unless --recheck."""
     rf, floor = Path(args.run_folder), min_minutes(args)
     min_kb = checker_setting(args, "min_raw_kb", "min_raw_kb", DEFAULT_MIN_RAW_KB)
     every = checker_setting(args, "sample_every", "sample_every", DEFAULT_SAMPLE_EVERY)
-    picked, skipped = [], []
+    picked, skipped, done = [], [], []
     for e in staged(nb):
+        if not args.recheck and already_checked(nb, e):
+            done.append(e)
+            continue
         rp = _front((nb / e).read_text(encoding="utf-8", errors="replace")).get("raw_path", "")
         raw = nb / rp if rp and not rp.startswith("(") else None
         if not (raw and raw.is_file()):
@@ -220,7 +238,9 @@ def cmd_checker(nb: Path, args) -> int:
         + ([f"1 in {every} of the rest"] if every > 0 else [])
     out = write_scope(rf, "checker-scope.txt", [line for line, _ in picked],
                       f"staged entries: {', '.join(rules)}; entry, raw, minutes ('-' when not a transcript)")
-    print(f"checker scope: {len(picked)} of {len(picked) + len(skipped)} staged entries ({', '.join(rules)}) -> {out}")
+    left = f"; {len(done)} already checked, left out: --recheck lists them" if done else ""
+    print(f"checker scope: {len(picked)} of {len(picked) + len(skipped) + len(done)} staged entries "
+          f"({', '.join(rules)}{left}) -> {out}")
     for line, why in picked:
         print("  " + line.replace("\t", "  ") + f"  ({why})")
     return 0
@@ -472,6 +492,7 @@ def main() -> int:
     c.add_argument("--min-minutes", type=float, default=None)
     c.add_argument("--min-raw-kb", type=float, default=None, help="a raw this big is checked too (0: off)")
     c.add_argument("--sample-every", type=int, default=None, help="spot-check 1 in N other entries (0: off)")
+    c.add_argument("--recheck", action="store_true", help="list entries already checked too")
     lg = sub.add_parser("checker-log")
     lg.add_argument("--run-folder", required=True)
     lg.add_argument("--entry", required=True)

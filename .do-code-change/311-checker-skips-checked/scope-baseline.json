@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-29T19:27:53Z",
+  "repo_root": "C:/github.com/llm-wiki-bootstrap",
+  "baseline_sha": "78f9ecd013acb1b5b63ab39e759fb19a48e60f0a",
+  "head_at_capture": "78f9ecd013acb1b5b63ab39e759fb19a48e60f0a",
+  "tree_was_clean": true,
+  "untracked_at_baseline": {},
+  "untracked_capped": false,
+  "artifact_dir": ".do-code-change/311-checker-skips-checked"
+}

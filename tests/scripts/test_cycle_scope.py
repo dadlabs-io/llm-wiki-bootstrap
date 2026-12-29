@@ -2125,6 +2125,84 @@ with tempfile.TemporaryDirectory() as td:
               f"{CLM}1 — {CLM_RAN}" in lines, (p.stderr[-200:], lines))
     left_undone_claims_cutoff_is_the_index_time_whatever_claims_json_says()
 
+    # ── checker leaves out entries already checked (task #311) ──
+    def checked_nb(name):
+        """Four staged entries on a 20-minute transcript, their verdicts written by the script itself: pass, fix
+        corrected, fix uncorrected, none."""
+        root = mknb(name)
+        (root / "raw").mkdir()
+        (root / "raw" / "long.md").write_text("---\ntype: youtube-transcript\nduration_seconds: 1200\n---\n\ntext\n",
+                                              encoding="utf-8")
+        prop = root / "_inbox" / "proposed"
+        prop.mkdir(parents=True)
+        rf = root / "_inbox" / "reports" / "2026-12-29" / "2026-12-29-01"
+        rf.mkdir(parents=True)
+        for slug in ("a-passed", "b-corrected", "c-flagged", "d-unchecked"):
+            (prop / f"{slug}.md").write_text(entry(slug, "2026-12-29", raw="raw/long.md"), encoding="utf-8")
+            (prop / f"{slug}.proposed_metadata.json").write_text("{}", encoding="utf-8")
+        for slug, found in (("a-passed", []), ("b-corrected", [{"x": 1}]), ("c-flagged", [{"x": 1}])):
+            rep = tmp / f"{name}-{slug}.json"
+            rep.write_text(json.dumps({"unsupported_claims": found}), encoding="utf-8")
+            run_on(name, "checker-log", "--run-folder", str(rf), "--entry", slug, "--report", str(rep))
+        run_on(name, "checker-corrected", "--entry", "b-corrected")
+        return root, rf
+
+    def checker_run(topic, rf, *extra):
+        """(process, entries in checker-scope.txt or None with no file, the summary line)."""
+        p = run_on(topic, "checker", "--run-folder", str(rf), "--min-minutes", "15", "--min-raw-kb", "0",
+                   "--sample-every", "0", *extra)
+        f = rf / "checker-scope.txt"
+        rows = ([l.split("\t")[0] for l in f.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+                if f.is_file() else None)
+        return p, rows, next((l for l in p.stdout.splitlines() if l.startswith("checker scope: ")), "")
+
+    def checker_leaves_out_entries_already_checked():
+        _, rf = checked_nb("ck1")
+        p, rows, summary = checker_run("ck1", rf)
+        check("checker_leaves_out_entries_already_checked: a pass and a corrected fix are not in the scope file, the "
+              "uncorrected fix and the unchecked entry are",
+              p.returncode == 0 and rows == ["_inbox/proposed/c-flagged.md", "_inbox/proposed/d-unchecked.md"],
+              (p.stderr[-300:], rows))
+        check("checker_leaves_out_entries_already_checked: the summary line counts 2 of 4, says 2 were left out and "
+              "names --recheck",
+              summary == "checker scope: 2 of 4 staged entries (transcripts of 15+ minutes; 2 already checked, left "
+                         f"out: --recheck lists them) -> {rf / 'checker-scope.txt'}", p.stdout)
+    checker_leaves_out_entries_already_checked()
+
+    def checker_recheck_lists_checked_entries():
+        _, rf = checked_nb("ck2")
+        p, rows, summary = checker_run("ck2", rf, "--recheck")
+        check("checker_recheck_lists_checked_entries: all four staged entries are in the scope file",
+              p.returncode == 0 and rows == [f"_inbox/proposed/{s}.md" for s in
+                                             ("a-passed", "b-corrected", "c-flagged", "d-unchecked")],
+              (p.stderr[-300:], rows))
+        check("checker_recheck_lists_checked_entries: the summary line says nothing about already checked entries",
+              summary == f"checker scope: 4 of 4 staged entries (transcripts of 15+ minutes) -> {rf / 'checker-scope.txt'}",
+              p.stdout)
+    checker_recheck_lists_checked_entries()
+
+    def checker_stops_on_an_unreadable_sidecar():
+        root, rf = checked_nb("ck3")
+        sc = root / "_inbox" / "proposed" / "c-flagged.proposed_metadata.json"
+        sc.write_text("{not json", encoding="utf-8")
+        p, rows, _ = checker_run("ck3", rf)
+        err = p.stderr.splitlines()
+        check("checker_stops_on_an_unreadable_sidecar: exit 1 and one error line naming the file",
+              p.returncode == 1 and len(err) == 1 and sc.name in err[0], (p.returncode, p.stderr[-600:]))
+        check("checker_stops_on_an_unreadable_sidecar: no scope file is written", rows is None, rows)
+    checker_stops_on_an_unreadable_sidecar()
+
+    def checker_leaves_out_a_passed_entry_whose_sidecar_holds_curly_quotes():
+        root, rf = checked_nb("ck4")
+        sc = root / "_inbox" / "proposed" / "a-passed.proposed_metadata.json"
+        sc.write_text(json.dumps({"title": "\u201cquoted\u201d", "checker": {"verdict": "pass"}}, ensure_ascii=False),
+                      encoding="utf-8")
+        p, rows, _ = checker_run("ck4", rf)
+        check("checker_leaves_out_a_passed_entry_whose_sidecar_holds_curly_quotes",
+              p.returncode == 0 and rows == ["_inbox/proposed/c-flagged.md", "_inbox/proposed/d-unchecked.md"],
+              (p.returncode, p.stderr[-300:], rows))
+    checker_leaves_out_a_passed_entry_whose_sidecar_holds_curly_quotes()
+
 failed =[n for ok, n in results if not ok]
 for ok, n in results:
     print(("PASS " if ok else "FAIL ") + n)
