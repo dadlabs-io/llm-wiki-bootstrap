@@ -72,6 +72,10 @@
     "green_reason": {
       "reason": "coverage test over code already written (renamed from checker_reads_a_utf8_sidecar in name review): kills the mutant that reads the sidecar as ascii (hand mutation M5)",
       "date": "2026-12-29"
+    },
+    "retired": {
+      "reason": "review round 1, standards-1 and spec-3: no real sidecar holds curly quotes; replaced by the em-dash test, a case real sidecars show",
+      "date": "2026-12-29"
     }
   },
   {
@@ -601,5 +605,31 @@
       }
     ],
     "unfrozen_reason": "style only: the variable l renamed ln and unused names dropped; same syntax tree otherwise, proven by style-cleanup.py.txt"
+  },
+  {
+    "file": "tests/scripts/test_cycle_scope.py",
+    "test_name": "checker_leaves_out_a_passed_entry_whose_sidecar_holds_an_em_dash",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "18d77607aeded3ca0f25ebda645596ce632a566d4f932f082bb6fd9cc321e452",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-29",
+    "green_reason": {
+      "reason": "coverage of code already written; fails on a planted copy that reads the sidecar as ascii (336/340, four planted bugs, four failures)",
+      "date": "2026-12-29"
+    }
+  },
+  {
+    "file": "tests/scripts/test_cycle_scope.py",
+    "test_name": "checker_docstrings_name_recheck_beside_already_checked_entries",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e8c14d7eb326d8ea5ce7cd3427ea877fee3d1e23dfa9435815947e5dc8f41469",
+    "frozen_at_step": "fix-1",
+    "frozen_at": "2026-12-29",
+    "green_reason": {
+      "reason": "the help text already existed; each of its three checks fails on a planted copy without the words (336/340, four planted bugs, four failures)",
+      "date": "2026-12-29"
+    }
   }
 ]

@@ -48,7 +48,7 @@ machine edits (backlink blocks, lint fixes, promotions).
 counted. Writes <rf>/checker-scope.txt. An entry already checked (its
 sidecar's verdict is `pass`, or `fix` marked corrected) is left out and counted on the
 summary line; --recheck lists it again (task #311). A sidecar that cannot be read stops
-the command (exit 1).
+the command (exit 1), but not under --recheck, which reads none.
 
 `checker-log`: appends one line to _inbox/reports/checker-log.jsonl from a checker's
 report (entry, source minutes, finding counts by kind, verdict, model), so the pass

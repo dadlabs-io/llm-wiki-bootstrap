@@ -35,3 +35,10 @@ Load-bearing: question 1 mattered (it decides what can go unchecked); the rest w
 - Red: review-prescan (a date in the help text, on a line this change edited) and ruff (60 findings in `tests/scripts/test_cycle_scope.py`: 57 E741, 3 F841; 58 of them older than this change). Both test files green in the same run.
 - Fixed by the session. The date is dropped. The old findings are cleaned as Mark chose for the same case on #298 ("Clean up all 75 first ... it will pay off in the long term"); not asked again. `style-cleanup.py.txt`: `l` renamed `ln`, three unused names dropped with their calls kept, the syntax tree otherwise equal. No check's rule or name changed.
 - 18 tests frozen by earlier changes re-frozen with that reason. Lines over 120 characters left as they are: the file has many and the repo sets no width.
+
+## Review round 1 and fix round 1 — 2026-12-29
+
+- Round 1: one blocking finding (spec-1, no test reads the help text), four suggestions; no high-risk file, coverage and the nearby section both pass. All five fixed by the session (`fix-round-1.md`); two nearby items in `parked.md`.
+- The curly-quotes test, new in this run, is retired and replaced by one with an em dash, on the review's evidence (standards-1, spec-3); not asked of Mark.
+- `test_cycle_scope.py` 340/340 on the script, 336/340 on a copy with four planted bugs.
+- docs: notebook commit 12b363f2298dc7bbb4fb6e76da880f1d6fb6394a (HEAD before: 704e9c9e35e09eddd65a7166632dd4d31f890be9), holding `wiki/project/architecture/30-the-research-cycle.md` only.

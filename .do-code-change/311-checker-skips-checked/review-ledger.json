@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "diff_base": "65949f2",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-29T20:31:58Z",
+      "diff_sha256": "sha256:89a13de4ff70325ce608fdad1e69e459283efc7aee761cfc444b9b81898eb4b8",
+      "findings_sha256": "sha256:5da16b72da8323b6d0ecd2d3d34b2c65660d600642cf7d363836b39ed370b580",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "spec-1",
+        "spec-2",
+        "spec-3",
+        "around-1"
+      ],
+      "new": [
+        "standards-1",
+        "spec-1",
+        "spec-2",
+        "spec-3",
+        "around-1"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:2a0a2f2af481a7d4529bfa594a39253b2bf084ff144a61a43c2eaf59a7e3af2c",
+        "INSTALL-INVENTORY.md": "sha256:50c3e68a186eab70bf221154e6c99216d6d2075a8719e1a20c4d05df99bc52b0",
+        "agents/wiki-checker/wiki-seed/wiki-checker.md": "sha256:33f5d64c0c11436ef0b23b02fe97f9468c634ea43fe1d73cc371e09c60805c4b",
+        "framework-docs/cycle-step-return-format.md": "sha256:0e5fadbe9461e9b79fb4d071917f882d0334c414b3d86934e80159d3112e3966",
+        "scripts/wiki-cycle-scope.py": "sha256:f8a13c61755a8a1d1a832dcab3eb54787b1ef01fbdbe209afbf9144dc87163e1",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "sha256:fc70bd6f7b483bc803d2aa352779cf5b46faca22695ad0f6412defaff68778ac",
+        "tests/scripts/test_cycle_scope.py": "sha256:c6abf50a1f7e7a37e7f4f063dde6d1b8fda1885fcb7c230761dfd63eee5d7876",
+        "tests/skills/PENDING.md": "sha256:04503d2995887880d4b03b0344ae6c915d81dc08acfeb4d37d8ed356693396e3"
+      },
+      "notes": {
+        ".do-code-change/311-checker-skips-checked/budget.json": "sha256:3c0de104ae8cab3dd7fdffb5a5b939473aa17081fcad68a10a1bca726c65e70a",
+        ".do-code-change/311-checker-skips-checked/checkpoints.md": "sha256:a4b41d62e57bd8702dd59787c638e61d13c2d7831de5320e5cfad2cd66e8af55",
+        ".do-code-change/311-checker-skips-checked/doubt-log.md": "sha256:998ceb0390e0f594a630fcafe540061f57e1823f9c8dd289700d26e688281a20",
+        ".do-code-change/311-checker-skips-checked/implement-log.md": "sha256:37fd84f7c9923c314b999063f0ff152552c2cdd57936122e025a882ed6eb7f76",
+        ".do-code-change/311-checker-skips-checked/name-review.md": "sha256:2edc99bc6dc36bffe5a11090977f2ef5b097c951dd1747dd8757aee08c8cf40e",
+        ".do-code-change/311-checker-skips-checked/plan-review.md": "sha256:d1737d7b36b845e09d4ccbe4ca21a1393197100e2b456f15a7d6199e363ffc23",
+        ".do-code-change/311-checker-skips-checked/plan.md": "sha256:f4b07445dbe6475258f05f0b99948300b650f9b297c327b891fa4895392d8270",
+        ".do-code-change/311-checker-skips-checked/pre-review-green.json": "sha256:cf4de0555dd00bdc88a0bb27556a38712de44c720af1ae166c82dceb3885a921",
+        ".do-code-change/311-checker-skips-checked/readonly-plan-review.json": "sha256:7565146cf91e51aa5af2bb830fec17d73cfc2f1f2221183a845d1e11658b9b69",
+        ".do-code-change/311-checker-skips-checked/readonly-review.json": "sha256:dc4223c73b377efff8878276893dc0995ed5822317cdd1b1191dc3b2fd424e9f",
+        ".do-code-change/311-checker-skips-checked/requirements.md": "sha256:ad0ffabab1f2358262220e39fdc41c39177b07cbe1e0fc5885d40585957708ef",
+        ".do-code-change/311-checker-skips-checked/review-findings.md": "sha256:5da16b72da8323b6d0ecd2d3d34b2c65660d600642cf7d363836b39ed370b580",
+        ".do-code-change/311-checker-skips-checked/review-report-round-1.md": "sha256:5da16b72da8323b6d0ecd2d3d34b2c65660d600642cf7d363836b39ed370b580",
+        ".do-code-change/311-checker-skips-checked/scope-baseline.json": "sha256:3b0d5d26135126d54e0a0e35e1970cc13643bce105a74f586955e3debf0be23c",
+        ".do-code-change/311-checker-skips-checked/style-cleanup.py.txt": "sha256:b0b7061522611e3764655302d251649175c2d26e00f8fd7ce17d93b813fee71d",
+        ".do-code-change/311-checker-skips-checked/test-freeze.json": "sha256:721137f87ff2accf37da158bf29db210e25f3a1efd8e974d3770969827ddaea0"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_cycle_scope.py:2195` \u2014 Never-seen-live: a test for a case nobody has seen happen, `def checker_leaves_out_a_passed_entry_whose_sidecar_holds_curly_quotes():` (sidecar line 2198: `{\"title\": \"\\u201cquoted\\u201d\", \"checker\": {\"verdict\": \"pass\"}}`). The brief and the diff give no evidence of a real sidecar with curly quotes, and the verdict branch is already covered by `checker_leaves_out_entries_already_checked`. Fix: delete lines 2195-2204.",
+      "file": "tests/scripts/test_cycle_scope.py",
+      "line": 2195,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:95a35de3a9122fd5bd28304174f8a91c6fefdf7fed6d78b04f3be21a143df032",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:fc0e124eb03068df024dfb8c7a6aa5a2bb26670b3e7ed8a3b4f02ad08a0365f3"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:95a35de3a9122fd5bd28304174f8a91c6fefdf7fed6d78b04f3be21a143df032"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `tests/scripts/test_cycle_scope.py` (the new checks, 2128-2205) \u2014 no check covers the script's help text, which plan step 1 lists among its new checks. Intent: plan step 1 is \"done when `python tests/scripts/test_cycle_scope.py` passes with new checks for:\", its fourth bullet \"The script's own help text says the same: the usage line, the `checker` paragraph and `cmd_checker`'s docstring\". Implemented: the text itself is updated in all three places (`scripts/wiki-cycle-scope.py:8`, `:48-51`, `:208-210`), but nothing in the test file reads `--help` or a docstring. Affected: step 1's done criterion; the help text can drift with no failing check. Fix: add a check that the script's help or docstring holds `--recheck` and \"already checked\", or have the plan's bullet reworded to a manual check.",
+      "file": "tests/scripts/test_cycle_scope.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:3685f95730a8c32b7e19f4b666ea8e02d03b2fad48ac9339fa520c25289d7596",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:c6abf50a1f7e7a37e7f4f063dde6d1b8fda1885fcb7c230761dfd63eee5d7876"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:3685f95730a8c32b7e19f4b666ea8e02d03b2fad48ac9339fa520c25289d7596"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/wiki-cycle-scope.py:50`, `CHANGELOG.md:16` and `30-the-research-cycle.md:83` (notebook) \u2014 the unreadable-sidecar rule is stated with no exception for `--recheck`. Intent: \"A sidecar that cannot be read stops the command (exit 1)\" (the docstring; the other two say the same). Implemented: `scripts/wiki-cycle-scope.py:216`, `if not args.recheck and already_checked(nb, e):`, so under `--recheck` no sidecar is read and the command does not stop. The doubt log settled that behaviour; the wording is what is raised here. Affected: someone who runs `--recheck` with a corrupt sidecar expects a stop that does not come. Fix: add \"(not with `--recheck`, which reads no sidecar)\" in the three places.",
+      "file": "scripts/wiki-cycle-scope.py",
+      "line": 50,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:78aa82d0f1ce2fd33bdfccef9acf3ff4760ef6a0d0709be44eb25a8b6f1bbff6",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:e544afa91feb14f4732be5b1041d7cef2c3854049e0107c772caac8ae2d14aef"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:78aa82d0f1ce2fd33bdfccef9acf3ff4760ef6a0d0709be44eb25a8b6f1bbff6"
+        }
+      ]
+    },
+    "spec-3": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_cycle_scope.py:2195` \u2014 the curly-quotes test guards an input that no fact in the requirements shows. Intent: requirements.md's facts and decisions cite no such case. Implemented: `checker_leaves_out_a_passed_entry_whose_sidecar_holds_curly_quotes`. `wiki-update.py:1309` writes sidecars with `ensure_ascii=False`, so smart quotes are plausible input, though none is shown. Affected: nobody at run time; one extra test to keep. Fix: delete it, or keep it as the requester's choice.",
+      "file": "tests/scripts/test_cycle_scope.py",
+      "line": 2195,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:95a35de3a9122fd5bd28304174f8a91c6fefdf7fed6d78b04f3be21a143df032",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:fc0e124eb03068df024dfb8c7a6aa5a2bb26670b3e7ed8a3b4f02ad08a0365f3"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:95a35de3a9122fd5bd28304174f8a91c6fefdf7fed6d78b04f3be21a143df032"
+        }
+      ]
+    },
+    "around-1": {
+      "axis": "around",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/wiki-cycle-scope.py:216` \u2014 a `pass` now outlives edits the cycle itself makes later to the staged entry. Non-blocking: no recorded instance was seen. Case: Step 2.6 logs `pass`; Step 4 lints staged entries too (`skills/wiki-cycle/SKILL.md:153`) and Step 5 applies approved fixes. With `confirm_before_promote: true` the entry stays staged, so the next cycle leaves it out and the edited text is never compared with its raw. `requirements.md` excludes only an entry \"edited by hand\". Fix: at `skills/wiki-cycle/wiki-seed/wiki-cycle.md:47`, widen \"after editing a staged entry by hand, say\" to cover Step 5's lint fixes.",
+      "file": "scripts/wiki-cycle-scope.py",
+      "line": 216,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:b1164b24039df0b9601f02d36178ce062a583280ec97dc0088ec080905b9564a",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:b1164b24039df0b9601f02d36178ce062a583280ec97dc0088ec080905b9564a"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:b1164b24039df0b9601f02d36178ce062a583280ec97dc0088ec080905b9564a",
+          "fixed_in": "skills/wiki-cycle/wiki-seed/wiki-cycle.md"
+        }
+      ],
+      "fixed_in": "skills/wiki-cycle/wiki-seed/wiki-cycle.md"
+    }
+  }
+}

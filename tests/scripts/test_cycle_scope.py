@@ -2192,16 +2192,30 @@ with tempfile.TemporaryDirectory() as td:
         check("checker_stops_on_an_unreadable_sidecar: no scope file is written", rows is None, rows)
     checker_stops_on_an_unreadable_sidecar()
 
-    def checker_leaves_out_a_passed_entry_whose_sidecar_holds_curly_quotes():
+    def checker_leaves_out_a_passed_entry_whose_sidecar_holds_an_em_dash():
         root, rf = checked_nb("ck4")
         sc = root / "_inbox" / "proposed" / "a-passed.proposed_metadata.json"
-        sc.write_text(json.dumps({"title": "\u201cquoted\u201d", "checker": {"verdict": "pass"}}, ensure_ascii=False),
+        sc.write_text(json.dumps({"title": "one \u2014 two", "checker": {"verdict": "pass"}}, ensure_ascii=False),
                       encoding="utf-8")
         p, rows, _ = checker_run("ck4", rf)
-        check("checker_leaves_out_a_passed_entry_whose_sidecar_holds_curly_quotes",
+        check("checker_leaves_out_a_passed_entry_whose_sidecar_holds_an_em_dash",
               p.returncode == 0 and rows == ["_inbox/proposed/c-flagged.md", "_inbox/proposed/d-unchecked.md"],
               (p.returncode, p.stderr[-300:], rows))
-    checker_leaves_out_a_passed_entry_whose_sidecar_holds_curly_quotes()
+    checker_leaves_out_a_passed_entry_whose_sidecar_holds_an_em_dash()
+
+    def checker_docstrings_name_recheck_beside_already_checked_entries():
+        import ast
+        tree = ast.parse(SCRIPT.read_text(encoding="utf-8"))
+        doc = ast.get_docstring(tree)
+        usage = next(ln for ln in doc.splitlines() if "--topic N checker " in ln)
+        para = next(p for p in doc.split("\n\n") if p.startswith("`checker`:"))
+        cmd = next(ast.get_docstring(n) for n in tree.body if getattr(n, "name", "") == "cmd_checker")
+        check("checker_docstrings_name_recheck_beside_already_checked_entries: the usage line shows [--recheck]",
+              "[--recheck]" in usage, usage)
+        for what, text in (("the `checker` paragraph", para), ("cmd_checker's docstring", cmd)):
+            check(f"checker_docstrings_name_recheck_beside_already_checked_entries: {what} names both",
+                  "already checked" in " ".join(text.split()) and "--recheck" in text, text)
+    checker_docstrings_name_recheck_beside_already_checked_entries()
 
 failed =[n for ok, n in results if not ok]
 for ok, n in results:
