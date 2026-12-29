@@ -100,6 +100,62 @@
         ".do-code-change/311-checker-skips-checked/style-cleanup.py.txt": "sha256:b0b7061522611e3764655302d251649175c2d26e00f8fd7ce17d93b813fee71d",
         ".do-code-change/311-checker-skips-checked/test-freeze.json": "sha256:99999918bb0b4416787573514d8fe6c55454c703a2ef3fa5519674034095f6ce"
       }
+    },
+    {
+      "round": 3,
+      "at": "2026-12-29T20:58:37Z",
+      "diff_sha256": "sha256:cc7f476a697154e7e5ae651e188a98caad132e00ea7d70ad28303fe8c8b04e06",
+      "findings_sha256": "sha256:0bacce4e303301bd04cf39c5faff5cd6d0e4c92494313b6742f389156cab756e",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-2",
+        "spec-5",
+        "spec-6",
+        "spec-7"
+      ],
+      "new": [
+        "standards-2",
+        "spec-5",
+        "spec-6",
+        "spec-7"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:afe04b82e7c103c4f430c88a62a345a9a924ae93d8c1e53f2d70cbe44c6c5690",
+        "INSTALL-INVENTORY.md": "sha256:cf3d656d2d44fa74e118cc2016529f704ad9c492158632fa3083935fec72074e",
+        "agents/wiki-checker/wiki-seed/wiki-checker.md": "sha256:33f5d64c0c11436ef0b23b02fe97f9468c634ea43fe1d73cc371e09c60805c4b",
+        "framework-docs/cycle-step-return-format.md": "sha256:0e5fadbe9461e9b79fb4d071917f882d0334c414b3d86934e80159d3112e3966",
+        "scripts/wiki-cycle-scope.py": "sha256:ad021c8ec859096215d3f20f7c81c523a27372ba4184f20084600988c7d7c33d",
+        "skills/wiki-cycle/wiki-seed/wiki-cycle.md": "sha256:92a2404b16f28823db99edb6ae321a6fe747716c476da5acef569f569bddc547",
+        "tests/scripts/test_cycle_scope.py": "sha256:3685f95730a8c32b7e19f4b666ea8e02d03b2fad48ac9339fa520c25289d7596",
+        "tests/skills/PENDING.md": "sha256:04503d2995887880d4b03b0344ae6c915d81dc08acfeb4d37d8ed356693396e3"
+      },
+      "notes": {
+        ".do-code-change/311-checker-skips-checked/budget.json": "sha256:3c0de104ae8cab3dd7fdffb5a5b939473aa17081fcad68a10a1bca726c65e70a",
+        ".do-code-change/311-checker-skips-checked/checkpoints.md": "sha256:cbd12bb41937893595b38f0c88cfa921bd0bd6d91def44174aa8310c54beb6b6",
+        ".do-code-change/311-checker-skips-checked/docs-flagged.md": "sha256:05a23c42d96657ad5ff5510627d0d82b4e7b62b3e28b13057d6b7c8117bde3cd",
+        ".do-code-change/311-checker-skips-checked/doubt-log.md": "sha256:998ceb0390e0f594a630fcafe540061f57e1823f9c8dd289700d26e688281a20",
+        ".do-code-change/311-checker-skips-checked/fix-round-1.md": "sha256:ddf751c2d8b6911e01ee8be47382ada145709556826020da10314c3a34af788e",
+        ".do-code-change/311-checker-skips-checked/fix-round-3.md": "sha256:83540e7223603561406618c8d18f1c95e2b6f52fbe4eb0d019687f845f43ff73",
+        ".do-code-change/311-checker-skips-checked/implement-log.md": "sha256:37fd84f7c9923c314b999063f0ff152552c2cdd57936122e025a882ed6eb7f76",
+        ".do-code-change/311-checker-skips-checked/name-review.md": "sha256:2edc99bc6dc36bffe5a11090977f2ef5b097c951dd1747dd8757aee08c8cf40e",
+        ".do-code-change/311-checker-skips-checked/parked.md": "sha256:021f0cf1bad9337d003426d5b48361f5148ad1d275b987d9e24e6b31d0c7d4f9",
+        ".do-code-change/311-checker-skips-checked/plan-review.md": "sha256:d1737d7b36b845e09d4ccbe4ca21a1393197100e2b456f15a7d6199e363ffc23",
+        ".do-code-change/311-checker-skips-checked/plan.md": "sha256:b9394fe8b40320b6fd14a5e2326f36fd712f74740b994547df752fb798eedfef",
+        ".do-code-change/311-checker-skips-checked/pre-review-green.json": "sha256:c022f1f1e3b7ea2cd275dd9db93fd487871b1fc137cad32551c4a7b37cbebb70",
+        ".do-code-change/311-checker-skips-checked/readonly-plan-review.json": "sha256:7565146cf91e51aa5af2bb830fec17d73cfc2f1f2221183a845d1e11658b9b69",
+        ".do-code-change/311-checker-skips-checked/readonly-review.json": "sha256:f9bccc9e920ce8b9b201a9b55b641c2d81568634bb616ed53586a0efe1050e95",
+        ".do-code-change/311-checker-skips-checked/requirements.md": "sha256:ad0ffabab1f2358262220e39fdc41c39177b07cbe1e0fc5885d40585957708ef",
+        ".do-code-change/311-checker-skips-checked/review-findings.md": "sha256:0bacce4e303301bd04cf39c5faff5cd6d0e4c92494313b6742f389156cab756e",
+        ".do-code-change/311-checker-skips-checked/review-report-round-1.md": "sha256:5da16b72da8323b6d0ecd2d3d34b2c65660d600642cf7d363836b39ed370b580",
+        ".do-code-change/311-checker-skips-checked/review-report-round-2.md": "sha256:1bc365a3eb3f1d4642e8bf362786da94b37bdc9cce27923b653e3b6e94eda933",
+        ".do-code-change/311-checker-skips-checked/review-report-round-3.md": "sha256:0bacce4e303301bd04cf39c5faff5cd6d0e4c92494313b6742f389156cab756e",
+        ".do-code-change/311-checker-skips-checked/scope-baseline.json": "sha256:3b0d5d26135126d54e0a0e35e1970cc13643bce105a74f586955e3debf0be23c",
+        ".do-code-change/311-checker-skips-checked/style-cleanup.py.txt": "sha256:b0b7061522611e3764655302d251649175c2d26e00f8fd7ce17d93b813fee71d",
+        ".do-code-change/311-checker-skips-checked/test-freeze.json": "sha256:99999918bb0b4416787573514d8fe6c55454c703a2ef3fa5519674034095f6ce"
+      }
     }
   ],
   "items": {
@@ -258,6 +314,120 @@
           "round": 2,
           "verdict": "addressed",
           "fingerprint": "sha256:137c4020a1657a608df6c56aa2bb980a3c463a67a62b8c3c7abc8174c1343b98"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `00-system-overview.md:124` (project-notebooks, `notebooks/llm-wiki-bootstrap/wiki/project/architecture/`) \u2014 the edited list item runs to about 134 columns while its neighbours wrap near 120. Quote: \"5. **Cycle** sends every staged entry with a raw, except one already passed or corrected, to a `wiki-checker` agent; an entry with an\" Fix: rewrap the item at the page's usual width.",
+      "file": "00-system-overview.md",
+      "line": 124,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": 3,
+      "fingerprint": "sha256:b1d171615a5f74784a3bc66235af7f5980ae26726dd3de6e3b42aac7805b53ba",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:b1d171615a5f74784a3bc66235af7f5980ae26726dd3de6e3b42aac7805b53ba"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "sha256:b1d171615a5f74784a3bc66235af7f5980ae26726dd3de6e3b42aac7805b53ba"
+        },
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:b1d171615a5f74784a3bc66235af7f5980ae26726dd3de6e3b42aac7805b53ba"
+        }
+      ]
+    },
+    "spec-5": {
+      "axis": "spec",
+      "severity": "important",
+      "text": "[important] `INSTALL-INVENTORY.md:58` \u2014 the new exception attaches to the spot-check clause, not to the whole spawn rule, so the row can be read as still sending an already passed long transcript or big raw to a checker. Intent: requirements.md's decision, \"an entry is skipped only when its sidecar shows `pass`, or `fix` with `corrected` true\", for any staged entry; plan.md's Solution, \"Before the existing rules, `checker` reads each staged entry's sidecar and leaves out one whose verdict is `pass`, or `fix` with `corrected` true.\" Implemented: the row says \"and for 1 in `sample_every` (default 1, so all) of the rest (2026-10-23, task #202), except an entry already passed or corrected (2026-12-29, task #311)\". The code excludes before every rule: `if not args.recheck and already_checked(nb, e):` (`scripts/wiki-cycle-scope.py:216`) runs before the transcript test (229) and the size test (231). Affected: a maintainer who reads the inventory row as the rule for what the checker is sent. Fix: move the exception to the front: \"`/wiki-cycle` spawns one per staged entry, except one already passed or a `fix` marked corrected (2026-12-29, task #311), whose raw is a transcript of ...\".",
+      "file": "INSTALL-INVENTORY.md",
+      "line": 58,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "sha256:b650e8d90d1e7c30fbc81046088f4d40313319ddc287c7bcaa057a31843bb45b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:497bb03d56fc1b921e4660bbd14f38bf83294257367e2db993b9eae32787b279"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "sha256:b650e8d90d1e7c30fbc81046088f4d40313319ddc287c7bcaa057a31843bb45b"
+        }
+      ]
+    },
+    "spec-6": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `INSTALL-INVENTORY.md:58`, `00-system-overview.md:124`, `30-the-research-cycle.md:22` \u2014 a bare \"corrected\" does not say it belongs to a `fix` verdict. Intent: requirements.md, \"`fix` with `corrected` true\". Implemented: \"except one already passed or corrected\" on the two notebook pages, \"except an entry already passed or corrected\" in the row; the code asks for `chk.get(\"verdict\") == \"fix\" and bool(chk.get(\"corrected\"))` (`scripts/wiki-cycle-scope.py:202`), and `30-the-research-cycle.md:83` says \"a `fix` marked corrected\". Affected: a reader could take \"corrected\" for any edited entry. Fix: \"except one already passed, or a `fix` marked corrected\" in all three places.",
+      "file": "INSTALL-INVENTORY.md",
+      "line": 58,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "addressed",
+      "verdict_round": 3,
+      "fingerprint": "sha256:b650e8d90d1e7c30fbc81046088f4d40313319ddc287c7bcaa057a31843bb45b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:497bb03d56fc1b921e4660bbd14f38bf83294257367e2db993b9eae32787b279"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "sha256:b650e8d90d1e7c30fbc81046088f4d40313319ddc287c7bcaa057a31843bb45b"
+        }
+      ]
+    },
+    "spec-7": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `00-system-overview.md:234` and `30-the-research-cycle.md:179` \u2014 both pages still say the checker reads \"now on every entry\", which, read across cycles, sits badly with the new exception. Intent: requirements.md's decision above. Implemented: \"Only the checker reads prose against the raw, now on every entry.\" (`30-the-research-cycle.md:179`), against the skip at `scripts/wiki-cycle-scope.py:216`. The lens calls this arguable, since each entry is still read once. Affected: a reader comparing the two sentences on one page. Fix: \"now on every entry, once each\".",
+      "file": "00-system-overview.md",
+      "line": 234,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": 3,
+      "fingerprint": "sha256:fee705e285f545613826c8ce617f1bb5bef03099ba8bca58879d5c1903a75d64",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:fee705e285f545613826c8ce617f1bb5bef03099ba8bca58879d5c1903a75d64"
+        },
+        {
+          "round": 3,
+          "verdict": "addressed",
+          "fingerprint": "sha256:fee705e285f545613826c8ce617f1bb5bef03099ba8bca58879d5c1903a75d64"
+        },
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:fee705e285f545613826c8ce617f1bb5bef03099ba8bca58879d5c1903a75d64"
         }
       ]
     }

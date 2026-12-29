@@ -55,3 +55,9 @@ Size: full — second fix round
 ## Fix round 3 (wording only) — 2026-12-29
 
 - The second docs reader read every passage: 14 pages `yes`, one `no`, INSTALL-INVENTORY.md's `wiki-checker` row. Corrected, with spec-4's wording in the same round (`fix-round-3.md`).
+
+## Review round 3 and fix round 4 (wording only) — 2026-12-29
+
+- Round 3: one blocking finding, spec-5 (the inventory row's exception stood in the wrong place), three smaller ones. All four fixed, and one sentence the docs reader named (`fix-round-4.md`). No design-question file: 2 blocking findings over all rounds, the rule needs 6 in one file.
+- spec-7 and standards-2 are sited only in the notebook and fixed in its commit cb2e2d05. `review-ledger.py fixed` looks only at this repository, so it cannot see them move; both are non-blocking and left `open` in the ledger for that reason alone.
+- docs: notebook commit cb2e2d054da08f0c5618706eeaf674fb084331c9 (HEAD before: 92b4e7e53d1d9bed65b8c4524c148b29e1c291fe, another session's commit), holding `00-system-overview.md` and `30-the-research-cycle.md` only.

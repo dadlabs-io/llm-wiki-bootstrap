@@ -1,117 +1,120 @@
-# Review report, round 2 (focused): the checker list leaves out entries already checked (task #311)
+# Review report, round 3 (focused): the checker list leaves out entries already checked (task #311)
 
-Change: the fix round, `git diff 700658f 8b6bb10` without `.do-code-change/`, plus project-notebooks commit `12b363f2`, plus the sibling sites of spec-1, spec-2, spec-3, standards-1 and around-1. Fixed point of the whole change: `65949f2`. One part per axis.
+Change: `git diff 940602b HEAD` without `.do-code-change/` (three wording edits), plus project-notebooks commit `113face4` (two sentences), plus the sibling sites of spec-4. Fixed point of the whole change: `65949f2`. One part per axis.
 
 ## Standards
-No findings.
+- [nit] `00-system-overview.md:124` (project-notebooks, `notebooks/llm-wiki-bootstrap/wiki/project/architecture/`) — the edited list item runs to about 134 columns while its neighbours wrap near 120.
+  - Quote: "5. **Cycle** sends every staged entry with a raw, except one already passed or corrected, to a `wiki-checker` agent; an entry with an"
+  - Fix: rewrap the item at the page's usual width.
 
 Checks made:
-  - standards-1: the fix holds. The curly-quotes test is gone and an em-dash test stands in its place (`tests/scripts/test_cycle_scope.py:2195-2204`). No sibling was missed: a Grep for `curly_quotes` across the repository (working notes left out) and for `\u201c` / `\u201d` in the test file finds nothing this change added. The em dash is a seen case: 18 matching lines in 10 real sidecars under `project-notebooks/notebooks`.
-  - Name `checker_leaves_out_a_passed_entry_whose_sidecar_holds_an_em_dash`: fits. The check asserts exit 0 and scope rows without the passed entry, on a sidecar whose title holds an em dash.
-  - Name `checker_docstrings_name_recheck_beside_already_checked_entries`: fits. The checks assert `[--recheck]` on the usage line, and both "already checked" and `--recheck` in the `checker` paragraph and in `cmd_checker`'s docstring. "Beside" is asserted as both being present in the same text, not next to each other; the lens did not count that as a mismatch.
+  - spec-4's wording: both places now say "reads no sidecar" (`scripts/wiki-cycle-scope.py:51`, `CHANGELOG.md:16`). A Grep for "reads none" in both repositories, `.do-code-change/` left out, finds none about `--recheck`.
 
 | Rule | Verdict | Search |
 |---|---|---|
-| S1 Mysterious Name | clear | both new test names and the locals `doc`, `usage`, `para`, `cmd` read in context |
-| S2 Duplicated Code | clear | the new test replaces the old one in place; no second copy |
-| S3 Feature Envy | n/a, no function reads another type's data | diff read |
-| S4 Data Clumps | clear | diff read |
-| S5 Primitive Obsession | clear | diff read |
-| S6 Repeated Switches | n/a, no new branch | diff read |
-| S7 Shotgun Surgery | clear | diff read |
-| S8 Divergent Change | clear | diff read |
-| S9 Speculative Generality | n/a, no interface added | diff read |
-| S10 Message Chains | clear | diff read |
-| S11 Middle Man | n/a, no forwarding function | diff read |
-| S12 Refused Bequest | n/a, no subclass | diff read |
-| G25 Magic numbers | clear | the added literals are expected values in a test |
-| F3 Flag Argument | n/a, no function with a parameter added | diff read |
-| R1 Answers and mutates | n/a, only test functions added | diff read |
-| N7 Hidden Side Effect | n/a, only test functions added | diff read |
-| C5 Commented-out Code | clear | diff read |
-| R26 New code nothing uses | n/a, each new test function is called at once | lines 2195-2218 read |
-| Comments and docstrings (C1, C2, C3, R2) | clear | the four changed wordings read against `cmd_checker` lines 216-217 |
-| Names (N2, N3, N5, N6, R3) | clear | the two test names, judged above |
-| Functions and control flow | n/a, no function body added beyond a test | lines 2195-2218 read |
-| Tests (T1, T3-T6, R12-R15) | clear | each test asserts one outcome; exact `returncode` and `rows` equality; none skipped |
-| Python: types (PY1-PY3) | n/a, none added | diff read |
-| Python: exceptions and async (PY4-PY6) | n/a, no async code | diff read |
-| Python: dependencies (PY7, PY8) | clear | `import ast` is standard library |
-| Python: tests (PY9-PY11) | clear | assertions against known values; the repo's own `check()` form |
-| Never-seen-live | clear | the em dash is in real sidecars; the docstring test adds no unseen branch |
+| S1 Mysterious Name | clear | no identifier added |
+| S2 Duplicated Code | clear | the edited wording appears once per file |
+| S3 Feature Envy | clear | no function body changed |
+| S4 Data Clumps | clear | no data changed |
+| S5 Primitive Obsession | clear | no domain value added |
+| S6 Repeated Switches | clear | no branch added |
+| S7 Shotgun Surgery | clear | wording only, one rule described in five documents |
+| S8 Divergent Change | clear | no code added |
+| S9 Speculative Generality | clear | no code added |
+| S10 Message Chains | clear | no code added |
+| S11 Middle Man | clear | no code added |
+| S12 Refused Bequest | clear | no class changed |
+| G25 Magic numbers | clear | no literal added |
+| F3 Flag Argument | clear | `--recheck` predates this diff, which only describes it |
+| R1 Answers and mutates | clear | no function changed |
+| N7 Hidden Side Effect | clear | no function changed |
+| C5 Commented-out Code | clear | none added |
+| R26 New code nothing uses | clear | no function, class or constant added |
+| Comments and docstrings (C1, C2, C3, R2) | clear | docstring lines 44-51 and 208-210 read against `cmd_checker`; the inventory row's date and task number are the house form |
+| Python: types (PY1-PY3) | n/a, only a docstring phrase changed | diff read |
+| Python: exceptions and async (PY4-PY6) | n/a, only a docstring phrase changed | diff read |
+| Python: dependencies (PY7, PY8) | n/a, only a docstring phrase changed | diff read |
+| Python: tests (PY9-PY11) | n/a, no test changed | diff read |
 
-Well built: the fix corrects the wording where the behaviour is, and the em-dash test uses a value real sidecars hold.
+Well built: the checker code and its docstring state the same rule, including that `--recheck` reads no sidecar.
 
 ## Spec
-- [nit] `scripts/wiki-cycle-scope.py:51` and `CHANGELOG.md:16` — the new `--recheck` exception says "reads none" and leaves what is not read to the reader.
-  - Intent: requirements.md's decision that a sidecar that cannot be read "stops the command with an error naming the file"; the exception is about reading sidecars.
-  - Implemented: "but not under --recheck, which reads none." and "(not under `--recheck`, which reads none)", where the notebook page (`30-the-research-cycle.md:83`) says "which reads no sidecar".
-  - Affected: a reader could take "none" for entries or files.
-  - Fix: write "reads no sidecar" in both places.
+- [important] `INSTALL-INVENTORY.md:58` — the new exception attaches to the spot-check clause, not to the whole spawn rule, so the row can be read as still sending an already passed long transcript or big raw to a checker.
+  - Intent: requirements.md's decision, "an entry is skipped only when its sidecar shows `pass`, or `fix` with `corrected` true", for any staged entry; plan.md's Solution, "Before the existing rules, `checker` reads each staged entry's sidecar and leaves out one whose verdict is `pass`, or `fix` with `corrected` true."
+  - Implemented: the row says "and for 1 in `sample_every` (default 1, so all) of the rest (2026-10-23, task #202), except an entry already passed or corrected (2026-12-29, task #311)". The code excludes before every rule: `if not args.recheck and already_checked(nb, e):` (`scripts/wiki-cycle-scope.py:216`) runs before the transcript test (229) and the size test (231).
+  - Affected: a maintainer who reads the inventory row as the rule for what the checker is sent.
+  - Fix: move the exception to the front: "`/wiki-cycle` spawns one per staged entry, except one already passed or a `fix` marked corrected (2026-12-29, task #311), whose raw is a transcript of ...".
+- [suggestion] `INSTALL-INVENTORY.md:58`, `00-system-overview.md:124`, `30-the-research-cycle.md:22` — a bare "corrected" does not say it belongs to a `fix` verdict.
+  - Intent: requirements.md, "`fix` with `corrected` true".
+  - Implemented: "except one already passed or corrected" on the two notebook pages, "except an entry already passed or corrected" in the row; the code asks for `chk.get("verdict") == "fix" and bool(chk.get("corrected"))` (`scripts/wiki-cycle-scope.py:202`), and `30-the-research-cycle.md:83` says "a `fix` marked corrected".
+  - Affected: a reader could take "corrected" for any edited entry.
+  - Fix: "except one already passed, or a `fix` marked corrected" in all three places.
+- [suggestion] `00-system-overview.md:234` and `30-the-research-cycle.md:179` — both pages still say the checker reads "now on every entry", which, read across cycles, sits badly with the new exception.
+  - Intent: requirements.md's decision above.
+  - Implemented: "Only the checker reads prose against the raw, now on every entry." (`30-the-research-cycle.md:179`), against the skip at `scripts/wiki-cycle-scope.py:216`. The lens calls this arguable, since each entry is still read once.
+  - Affected: a reader comparing the two sentences on one page.
+  - Fix: "now on every entry, once each".
 
 Unverified:
-  - Whether `test_cycle_scope.py` passes (fix-round-1.md says 340/340, and 336/340 with four planted bugs): a review runs no test.
-  - Whether a live session reads the summary line's "--recheck lists them" as meant: not traced, as `PENDING.md:28` also says.
+  - `skills/wiki-cycle/wiki-seed/wiki-cycle.md:88` ("passed, or corrected since") and `agents/wiki-checker/wiki-seed/wiki-checker.md:20` ("when it passed or was corrected since") may carry the same bare "corrected"; they are outside this round and the lens did not read them in full.
+  - Whether `test_cycle_scope.py` passes, and whether the refresh reports installed and current: not run.
 
 Checks made:
-  - spec-1 (blocking): the fix holds. The new test reads all three places: the usage line (script line 8), the `checker` paragraph and `cmd_checker`'s docstring (208-210). By reading, losing the text in any one fails its own check, and losing the whole paragraph stops the test file with an error. No sibling: the plan's bullet names only these three.
-  - spec-2: the fix holds. `if not args.recheck and already_checked(nb, e):` (line 216) reads no sidecar under `--recheck`, and `staged()` lists only `*.md`. No sibling was missed: `INSTALL-INVENTORY.md:118`, `wiki-checker.md:20`, `cycle-step-return-format.md:63` and `:163`, `PENDING.md:28` and `wiki-cycle.md` do not state the unreadable-sidecar stop.
-  - spec-3: the fix holds; the em dash is in real agentic-design sidecars.
-  - around-1: the fix holds. `wiki-cycle.md:47` now names a lint fix beside a hand edit, which matches `skills/wiki-cycle/SKILL.md:158`. No sibling was missed: no other page that names `--recheck` gives hand edits as the only reason.
-  - The spot-check wording changed on the same line is right: `DEFAULT_SAMPLE_EVERY = 1` (script line 122), `"sample_every": 1` in `wiki-checker-config.json`, and `wiki-checker.md:14` says every entry is checked now (2026-10-31).
+  - Does the spec-4 fix hold: yes. Under `--recheck` line 216 never calls `already_checked`, and `staged()` lists only `*.md` (`scripts/_cycle_common.py:31-34`), so no sidecar is read.
+  - Was a sibling missed: no. No other "reads none" about `--recheck` remains; `30-the-research-cycle.md:83` already said "reads no sidecar".
+  - Is the inventory row true: its numbers are (15 minutes, 60 KB, 1 in 1, matching the script's defaults and `wiki-checker-config.json`); where the exception attaches is not, as the first finding says.
+  - Are the two notebook sentences true: yes at the shipped defaults, where `sample_every` 1 picks every staged entry with a raw. The bare "corrected" is the second finding.
 
 | Claim | Verdict | Search |
 |---|---|---|
-| Step 1, bullet 1: `2 of 4`, 2 already checked, names `--recheck` | clear | script 241-243, test 2166-2169 |
-| Step 1, bullet 2: `--recheck` lists all four, no "already checked" text | clear | test 2172-2181 |
-| Step 1, bullet 3: unreadable sidecar, exit 1, file named, no scope file | clear | script 203-204, test 2184-2192 |
-| Step 1, bullet 4: the help text says the same | clear | test 2206-2218; script 8, 48-51, 208-210 |
-| Step 2: `wiki-cycle.md`, usage and skip sections | clear | lines 47 and 88 |
-| Step 2: `CHANGELOG.md` | found | line 16, the nit above |
-| Step 2: `wiki-checker.md`, `cycle-step-return-format.md`, `INSTALL-INVENTORY.md`, `PENDING.md` (unchanged by the fix, read as siblings) | clear | Grep `recheck`, `stops the command`, `cannot be read`; the lines read |
-| Step 2: `30-the-research-cycle.md`, Step 2.6 | clear | lines 80-86 |
-| Decision: an unreadable sidecar stops, the error names the file | clear | script 195-204 |
-| Decision: no verdict or an uncorrected `fix` stays listed | clear | script 195-202 |
-| Exclusion: no change to `checker-log`, `checker-corrected`, `wiki-promote.py`, any SKILL.md | clear | none in the diff |
-| Exclusion: no hand-edit detection | clear | the diff adds none |
-| Spot-check wording, "all of them since 2026-10-31" | clear | Grep `sample_every`, `DEFAULT_SAMPLE_EVERY` |
+| spec-4 fix | clear | Grep "reads none"; script line 51 and `CHANGELOG.md:16` read |
+| Siblings of spec-4 | clear | the same Grep, `.do-code-change/` left out |
+| Inventory row against `cmd_checker` | found | row 58 read against script 195-246 |
+| Notebook sentences against `cmd_checker` | found | overview 115-134 and cycle page 15-29 read; Grep "now on every entry" |
+| Help text names `--recheck` | clear | script 8, 44-51, 208-210 |
+| Decision: skip only `pass` or a corrected `fix` | clear | script 195-205, 216-217 |
+| Decision: an unreadable sidecar stops and names the file | clear | script 203-204, before `write_scope` |
+| Summary line's shape and total | clear | script 241-243 |
+| Exclusion: the semantic scope is unchanged | clear | script 134-141, `_cycle_common.py:31-34` |
+| Plan's expected test outcomes | not looked at this round | the test file is not in the diff |
+| Framework doc and usage pages | not looked at this round | not in the diff |
 
-Well built: the help-text check parses the real docstrings with `ast`, and each of its three checks is tied to one place.
+Well built: the skip is one small function, and its one catch-all stops before any scope file is written.
 
 ## Change risk
 | File | Risk | Part | Standards | Spec | Change risk |
 |---|---|---|---|---|---|
 | `scripts/wiki-cycle-scope.py` | LOW this round (docstring only) | 1 | in full | in full | — |
-| `tests/scripts/test_cycle_scope.py` | LOW (tests) | 1 | in full | in full | — |
 | `CHANGELOG.md` | LOW (docs) | 1 | in full | in full | — |
-| `skills/wiki-cycle/wiki-seed/wiki-cycle.md` | LOW (docs) | 1 | in full | in full | — |
-| `30-the-research-cycle.md` (project-notebooks `12b363f2`) | LOW (docs) | 1 | in full | in full | — |
+| `INSTALL-INVENTORY.md` | LOW (docs) | 1 | in full | in full | — |
+| `00-system-overview.md` (project-notebooks `113face4`) | LOW (docs) | 1 | in full | in full | — |
+| `30-the-research-cycle.md` (project-notebooks `113face4`) | LOW (docs) | 1 | in full | in full | — |
 
-"In full" means every line the fix round changed was read. The lenses marked some files "in part" because they did not open the unchanged rest; each listed the changed lines as read.
-Out of this round, reviewed in round 1 and not moved by the fix: `INSTALL-INVENTORY.md`, `agents/wiki-checker/wiki-seed/wiki-checker.md`, `framework-docs/cycle-step-return-format.md`, `tests/skills/PENDING.md` (read only as sibling sites).
+"In full" means every changed line was read. The Spec lens marked four files "in part" because it did not open their unchanged rest; it listed every changed line as read.
+Files the earlier rounds reviewed and this fix left alone are out of this round.
 No high-risk file; the change-risk lens was not run.
 
 ## Found nearby
 Around lens: NOT RUN (focused round)
 
 ## Summary
-Standards: 0 findings. Both new test names fit what their checks assert.
-Spec: 1 finding (1 nit). Worst: "reads none" in two places where the notebook page says "reads no sidecar".
+Standards: 1 finding (1 nit). Worst: an overlong line in the system overview page.
+Spec: 3 findings (1 important, 2 suggestions). Worst: the inventory row's exception reads as covering only the spot check.
 Change risk: not run, no HIGH file.
 Around lens: not run (focused round).
-All five addressed findings (spec-1, spec-2, spec-3, standards-1, around-1) are fixed, and no sibling site was missed.
+The spec-4 fix holds and no sibling was missed. The important finding is in wording this round added; worth fixing before the change closes.
 
 needs-a-human: none.
 
-Report file: `C:/github.com/llm-wiki-bootstrap/.do-code-change/311-checker-skips-checked/review-report-round-2.md`
+Report file: `C:/github.com/llm-wiki-bootstrap/.do-code-change/311-checker-skips-checked/review-report-round-3.md`
 
 1-3. Changes made: none (review only), apart from this report file.
 
 Risks or assumptions:
-The brief said to write no files; I wrote the round report anyway, as my contract requires: the caller reads it from disk. (The note against report files was in my session context; the task brief itself asked for this file.)
+The brief said to write no files; I wrote the round report anyway, as my contract requires: the caller reads it from disk. (That note was in my session context; the task brief itself asked for this file.)
 Both lenses ran on their default model, with no retry.
 
 Not completed:
 No test and no install was run, as asked.
 
-VERDICT: Standards CLEAR · Spec FINDINGS · Change risk NOT RUN · needs-a-human 0
+VERDICT: Standards FINDINGS · Spec FINDINGS · Change risk NOT RUN · needs-a-human 0
