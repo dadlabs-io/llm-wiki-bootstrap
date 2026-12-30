@@ -9,6 +9,14 @@
 
 ---
 
+## 2026-12-30
+
+### `/wiki-promote` holds an entry whose frontmatter does not parse (task #312)
+- **Why**: the script judged a staged entry by its sidecar only. On 2026-12-12 `--check` said "88 staged, 0 held" while one entry had unescaped double quotes inside its title; it was promoted, and only the lint found it afterwards.
+- **What**: `wiki-promote.py` runs the lint's frontmatter check on each staged entry, in `--check` and when promoting. An entry with an error stays in `_inbox/proposed/` with the reason printed; `--check` exits 1 and a promotion exits 4, and the other entries go through. The fix goes in the entry, not the sidecar. A warning (an unquoted ` #` that cuts a value short) does not hold an entry. `/wiki-promote`, `/wiki-cycle`, `/wiki-update` and the `wiki-ingester` agent say so.
+- **Tests**: new `tests/scripts/test_frontmatter_hold.py`.
+- **Migration**: re-run the refresh. Entries already in the wiki are not touched.
+
 ## 2026-12-29
 
 ### The cycle's checker list leaves out entries already checked (task #311)

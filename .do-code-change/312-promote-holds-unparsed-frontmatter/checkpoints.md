@@ -15,3 +15,8 @@ Size: small
 Plan errors fixed before this checkpoint (plan review findings 2, 3, 4 and 6) were listed to him as fixed.
 Requirements shown: the behaviour, the warning rule and the effect on the 11 staged entries.
 Load-bearing: yes, mildly; question 1 widened the scope by three files.
+
+## Docs — 2026-12-30
+
+docs: notebook commit 1f22b728fc3d1980e734cabb6785bb208f96354f (HEAD before: c9e8f4958fde0326ca6c72d2906b3a7c8e27708c), in C:/github.com/project-notebooks.
+Pages in it: 30-the-research-cycle.md, 50-quality-and-promotion.md, decision-frontmatter-loadability-gate-2026-09-08.md.
