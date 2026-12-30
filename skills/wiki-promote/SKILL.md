@@ -114,9 +114,10 @@ Create `_inbox/rejected/` if it doesn't exist. The entry and its sidecar are bot
 
 ## If the metadata file is missing, broken, or names no folder
 
-`wiki-promote.py` holds such an entry back instead of promoting it: it stays in `_inbox/proposed/`, the reason is printed (`HELD … no sidecar` / `sidecar is not valid JSON (…)` / `sidecar names no target_folder`), and the run exits 4. Promoting it would drop it at the wiki root with no backlinks — which, until 2026-09-14, is what happened after a one-line warning. `--check` finds these without moving anything; `/wiki-cycle` runs it after ingest so a bad hand-edited sidecar is caught before review.
+`wiki-promote.py` holds such an entry back instead of promoting it: it stays in `_inbox/proposed/`, the reason is printed (`HELD … no sidecar` / `sidecar is not valid JSON (…)` / `sidecar names no target_folder`), and the run exits 4. Promoting it would drop it at the wiki root with no backlinks — which, until 2026-09-14, is what happened after a one-line warning. `--check` finds these without moving anything; `/wiki-cycle` runs it after ingest so a bad hand-edited sidecar is caught before review. An entry whose own frontmatter does not parse is held the same way (`the entry's frontmatter does not parse (…)`).
 
 To release a held entry:
+- `the entry's frontmatter does not parse`: correct the entry's frontmatter, not the sidecar, and re-run. The usual cause is a double quote inside a double-quoted title (`while parsing a block mapping`): write it `\"`.
 - Broken JSON: fix the file (a trailing comma after the last list item is the usual cause) and re-run.
 - Missing sidecar or no folder: ask the user which folder it belongs in, run a quick qmd search for backlink candidates, write or complete `<slug>.proposed_metadata.json` per the sidecar contract in `wiki-update/SKILL.md`, then re-run.
 - `the checker found problems not yet corrected (report: …)`: the `wiki-checker` read the entry against its transcript and asked for fixes (the sidecar's `checker` field; `--review` prints it). Correct the entry from that report as `/wiki-cycle` Step 2.6 says, then `wiki-cycle-scope.py --topic <topic> checker-corrected --entry <slug>` and re-run. An entry the checker flagged is never promoted as flagged (task #178, 2026-10-22: until then only the cycle's choice of slugs held it).
@@ -134,4 +135,4 @@ To release a held entry:
 - Don't promote without user approval, unless `all` was explicitly passed or the caller promotes under the notebook's `confirm_before_promote: false` (`/wrap-up` Step 6, `/wiki-cycle` Step 5.5)
 - Don't delete rejected entries — move to `_inbox/rejected/`
 - Don't skip backlinks — that's the whole point of the two-phase flow
-- Don't modify the entry content during promotion (only remove `status: proposed` from frontmatter)
+- Don't modify the entry content during promotion (only remove `status: proposed` from frontmatter), except to release a held entry, as above

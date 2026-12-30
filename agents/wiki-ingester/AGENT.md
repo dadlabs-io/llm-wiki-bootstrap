@@ -264,7 +264,8 @@ stated reason** or **handed back** — and the reconciliation counts balance (as
 Before finishing, run the pre-exit checklist **against the assignment you were given, not against
 what you produced**: (1) does the receipt cover every item the caller listed? (2) does
 `uv run --project ~/.claude/wiki-scripts python ~/.claude/wiki-scripts/wiki-promote.py --topic <target notebook> --check --slug <slug>` exit 0
-for each staged slug? It proves the sidecar exists, parses, and names a full-path `target_folder` —
+for each staged slug? It proves the sidecar exists, parses, and names a full-path `target_folder`
+(a fault it names in the entry's frontmatter is corrected in the entry, not the sidecar) —
 run it, especially after hand-editing a sidecar; do not assert it (2026-09-14: a hand edit left a
 trailing comma and the receipt still said every sidecar conformed). (3) did every staged
 entry pass the eval gate with recorded scores? (4) were all sources read in full per the depth

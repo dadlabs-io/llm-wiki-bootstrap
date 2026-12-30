@@ -92,7 +92,7 @@ When you write or edit a sidecar by hand (parallel workers do), follow this exac
 - `target_folder`: the full path under `wiki/` (`research/long-term`), never a bare leaf.
 - `suggested_backlinks`: objects, never strings, `{"file": "<path under wiki/>", "link_text": "<anchor>", "link_target": "<this entry's bare file name>"}`. At most about eight, each an entry you would cite under Related; never `_MAP.md`, `_INDEX.md`, `HOME.md` or a hub page the entry does not extend.
 - Body links by bare file name; the scripts compute the paths.
-- Check it: `uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-promote.py --topic <topic> --check --slug <slug>`. Exit 0 means it parses and names a folder; promotion holds back an entry that fails. A trailing comma is the usual cause.
+- Check it: `uv run --project {{WIKI_SCRIPTS_DIR}} python {{WIKI_SCRIPTS_DIR}}/wiki-promote.py --topic <topic> --check --slug <slug>`. Exit 0 means it parses and names a folder; promotion holds back an entry that fails. A trailing comma is the usual cause. A fault it names in the entry's frontmatter is corrected in the entry, not the sidecar.
 
 ```json
 {

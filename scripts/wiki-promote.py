@@ -17,7 +17,8 @@ Modes:
                 Promote everything without prompting.
   --reject-all  Move everything to _inbox/rejected/.
   --check       Validate the staging area without moving anything: every entry
-                needs a sidecar that parses and names a target_folder.
+                needs a sidecar that parses and names a target_folder, and
+                frontmatter that parses.
 
 Optional filters:
   --slug <slug>      Only consider this entry; repeat it for several, promoted in one
@@ -28,12 +29,14 @@ Optional filters:
 An entry whose sidecar is missing, is not valid JSON, or names no
 target_folder is never promoted: it stays in _inbox/proposed/ with the reason
 printed, because promoting it would drop it at the wiki root with no backlinks.
+An entry whose own frontmatter does not parse (an ERROR of the lint's check; a
+warning holds nothing) stays there too: correct the entry and re-run.
 
 Exit codes:
   0  success
   1  unrecoverable error; with --check, at least one entry would be held back
   3  user cancelled
-  4  some entries held back (bad or missing sidecar) — fix the sidecar, re-run
+  4  some entries held back (the HELD lines say why and what to correct), re-run
 
 Usage:
   python wiki-promote.py --vault llm-wiki/wiki --review
@@ -55,7 +58,7 @@ from pathlib import Path
 # Atomic-write helper (icarus §8).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text  # noqa: E402
-from _entry_checks import add_related_link, split_frontmatter  # noqa: E402
+from _entry_checks import add_related_link, check_frontmatter_loadable, split_frontmatter  # noqa: E402
 from _repo_raw import is_github_repo_raw, trim_repo_raw  # noqa: E402
 from _source_identity import github_repo_link  # noqa: E402
 
@@ -398,6 +401,14 @@ def _load_sidecar(sidecar: Path | None) -> tuple[dict, str | None, str | None]:
     return meta, None, unsure
 
 
+def _frontmatter_problem(md_path: Path) -> str | None:
+    """The reason to hold an entry whose own frontmatter the lint's loadability check gives an ERROR (task #312), else
+    None; a WARNING holds nothing. A file that cannot be read raises."""
+    errors = [f"{code}: {detail}"
+              for sev, code, detail in check_frontmatter_loadable(md_path.read_text(encoding="utf-8")) if sev == "ERROR"]
+    return f"the entry's frontmatter does not parse ({'; '.join(errors)})" if errors else None
+
+
 def _write_unsure_yes(sidecar: Path | None, meta: dict) -> None:
     """Record the user's yes: `unsure.yes_at` in the sidecar."""
     from _wiki_config import now_stamp
@@ -673,8 +684,8 @@ def main():
     mode.add_argument("--reject-all", action="store_true",
                       help="Move everything in _inbox/proposed/ to _inbox/rejected/")
     mode.add_argument("--check", action="store_true",
-                      help="Validate staged entries (sidecar present, valid JSON, target_folder) "
-                           "without moving anything; exit 1 if any would be held back")
+                      help="Validate staged entries (sidecar present, valid JSON, target_folder; the entry's "
+                           "frontmatter parses) without moving anything; exit 1 if any would be held back")
     parser.add_argument("--slug", action="append", default=None,
                         help="Only operate on this slug; repeat for several (one rebuild for all)")
     parser.add_argument("--max", type=int, default=None, help="Stop after N promotions")
@@ -745,6 +756,7 @@ def main():
         problems = 0
         for md_path, sidecar in items:
             meta, problem, unsure = _load_sidecar(sidecar)
+            problem = problem or _frontmatter_problem(md_path)
             if problem:
                 problems += 1
                 _err(f"{md_path.name}: {problem}")
@@ -778,8 +790,12 @@ def main():
             continue
 
         if problem:
-            held.append({"slug": md_path.stem, "problem": problem})
             fix = "" if "checker" in problem else "; fix the sidecar and re-run"
+        else:
+            problem = _frontmatter_problem(md_path)
+            fix = "; correct the entry's frontmatter and re-run"
+        if problem:
+            held.append({"slug": md_path.stem, "problem": problem})
             _err(f"HELD      {md_path.name}: {problem} — not promoted{fix}")
             continue
 

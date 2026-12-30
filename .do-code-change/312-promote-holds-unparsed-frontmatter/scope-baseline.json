@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-30T15:26:39Z",
+  "repo_root": "C:/github.com/llm-wiki-bootstrap",
+  "baseline_sha": "75eb06d5a2292b04bada62643d0b30ba7ee26e3c",
+  "head_at_capture": "75eb06d5a2292b04bada62643d0b30ba7ee26e3c",
+  "tree_was_clean": true,
+  "untracked_at_baseline": {},
+  "untracked_capped": false,
+  "artifact_dir": ".do-code-change/312-promote-holds-unparsed-frontmatter"
+}
