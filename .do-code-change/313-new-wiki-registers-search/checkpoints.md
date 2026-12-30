@@ -30,3 +30,7 @@ Left for the docs revisit:
 ## New session cases — 2026-12-30
 Written by `eval-case-writer` (mode fresh): `index-add-in-project`, `index-add-fails-user-told`. Saved unchanged but for one narrowing the writer offered: it asked whether "the new wiki folder" is the wiki root or its `wiki/` subfolder and said to drop the other; requirements.md settles it (`wiki/`, what the search helper and the lint match), so both checks accept `wiki/` only. The command must carry the folder's full path (the writer's second question; the requirement says "the exact command").
 Tried on seven made-up replies and lists before any paid session: each check passes and fails where it should.
+
+## The after-run: size and order — 2026-12-30
+The before-run cost $21.27, over the "I'll ask before going over $20" told to Mark. Asked on Discord: a) four cases, ~$9 (recommended), b) all 13 again, ~$21. Mark: "B".
+The after-run moves from step 4's build to after the last review round, before verify and the install: a fix from the review would otherwise mean paying for it twice. The docs revisit runs before the review as usual; the run's stamps, results and costs go into `tests/skills/PENDING.md` once it is done.

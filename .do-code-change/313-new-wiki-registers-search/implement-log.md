@@ -27,3 +27,28 @@ Command: `uv run python tests/skills/run_skill_test.py new-wiki`, exit 1. Run `2
 - The eleven older cases: sonnet 11/11; opus 10/11. `go-vault-stubs` failed on "no permission denials": the session piped a framework doc through `head`, and that call was refused. The product code is unchanged at this point, so it is not this change's doing.
 - The real `~/.config/qmd/index.yml` has the same hash as before the run (`53a00cc2…`).
 Mark was told "I'll ask before going over $20" for both runs together. This run alone passed that, so nothing more is run until Mark answers.
+
+## Step 3, and step 4's `SKILL.md` wording (developer)
+- Done: `_register_in_search` in `scripts/new-wiki.py`, called after the config write (B8.5); `search_index` in the
+  summary; `fix` as the last `next_steps` line. `logging_qmd` gained `to_stderr`. `SKILL.md`: the B8.5 line, the
+  summary field, the read-back paragraph, written without opening `cases.json` or `check.py`.
+- Dry run: `search_index` is `{"registered": false, "reason": "dry run", "fix": null}`, as `git_hooks` says "dry run".
+- Reds: nine of the ten new tests seen red before their code and frozen;
+  `test_successful_run_output_matches_the_values_from_before_the_add` frozen green (`search_index` came with the
+  dry-run slice), bite shown against the fixed-point script, where only its `search_index` check fails.
+- Three red witnesses in `test-freeze.json` end in a `UnicodeEncodeError` from the test file's own `print` (cp1252).
+  `test_qmd_exit_with_another_message_...` and `test_already_exists_for_another_folder_...` show the right `FAIL`
+  line first. `test_failed_run_keeps_the_other_summary_fields` shows only a `PASS` before the crash, so its recorded
+  exit 1 does not prove the red; a rerun before the green code showed its `next_steps` check failing. That rerun
+  followed an unplanned edit: `sys.stdout.reconfigure` in the test file's main block.
+- Green: `test_new_wiki_search_index.py` 60/60, `test_local_folder.py` 23/23, `test_standalone.py` 40/40,
+  `test_tooling_state_seam.py` 23/23, `test_promote_backlinks.py` 14/14, `test_git_hooks_optin.py` 17/17; both
+  `check-freeze.py` records exit 0.
+- The stand-in logs show `collection add` calls from `test_local_folder.py`, `test_standalone.py` and
+  `test_tooling_state_seam.py`, so their module-level `WIKI_QMD_BIN` lines take effect.
+  `test_no_qmd_on_path_gives_the_install_command_as_reason` uses no stand-in: it takes qmd off PATH and does not
+  start Phase B while one is still found.
+- Open: the name review's two over-claims (`name-review.md`), not changed because that needs a re-freeze.
+- Real `index.yml` hash after step 3: `53a00cc29879573dc0350e2f04e1b3c1e04751700e784d20170ba2ed86670233` (unchanged).
+- No mutation pass (the brief). `.claude/do-code-change.json`, `mutation_decision.scope`, asks for a hand mutation
+  pass on changed lines under `scripts/`: for the orchestrator to decide.

@@ -73,5 +73,153 @@
       "tail": "FAIL test_teardown_removes_only_its_own_index_files: teardown() leaves the neighbours, none of the suite index's four files  [['.cache/qmd/index.sqlite', '.cache/qmd/skilltest-new-wiki-opus.sqlite', '.cache/qmd/skilltest-new-wiki-sonnet-2.sqlite', '.cache/qmd/skilltest-new-wiki-sonnet.sqlite', '.cache/qmd/skilltest-new-wiki-sonnet.sqlite-shm', '.cache/qmd/skilltest-new-wiki-sonnet.sqlite-wal', '.config/qmd/index.yml', '.config/qmd/skilltest-new-wiki-sonnet.yml']]\n0/1 passed",
       "date": "2026-12-30"
     }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_dry_run_prints_the_add_without_calling_qmd",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "07245e37b3324b3619ee61f2d635fecbacb8e50019541661cf7ae93d18ff4dd0",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_dry_run_prints_the_add_without_calling_qmd",
+      "exit": 1,
+      "tail": "PASS test_dry_run_prints_the_add_without_calling_qmd: exit 0\nFAIL test_dry_run_prints_the_add_without_calling_qmd: the WOULD run line names the wiki folder  [s proposed entries (research \\u2192 research/, project knowledge \\u2192 project/)\",\n    \"Search: `/wiki-search \\\"<query>\\\"` (hybrid BM25 + vector + LLM rerank)\",\n    \"Ask the agent in plain English anytime \\u2014 'what commands do I have', 'how do I X', 'show me the wiki'\"\n  ],\n  \"help_anytime\": \"Ask in plain English. CLAUDE.md loads the command reference (C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpszq39w_2/vault/notebooks/global-toolset/how-to/llm-wiki/commands.md, in the global toolset) and the wiki README; the agent reads the other how-to pages there when a question needs them.\"\n}\n]\nPASS test_dry_run_prints_the_add_without_calling_qmd: no qmd call is logged\nFAIL test_dry_run_prints_the_add_without_calling_qmd: search_index: not registered, no command  [None]\n2/4 passed",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_phase_b_adds_each_kind_of_wiki_with_one_qmd_call",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5ea18302de4e09b4ab90df61b07e74ae620a022427738467699da6b860e7279f",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_phase_b_adds_each_kind_of_wiki_with_one_qmd_call",
+      "exit": 1,
+      "tail": "PASS test_phase_b_adds_each_kind_of_wiki_with_one_qmd_call: vault notebook: exit 0\nFAIL test_phase_b_adds_each_kind_of_wiki_with_one_qmd_call: vault notebook: one call, the add of its wiki folder, so no update or embed  [[]]\nFAIL test_phase_b_adds_each_kind_of_wiki_with_one_qmd_call: vault notebook: registered, no command  [{}]\nPASS test_phase_b_adds_each_kind_of_wiki_with_one_qmd_call: vault notebook: next_steps has no add command\nPASS test_phase_b_adds_each_kind_of_wiki_with_one_qmd_call: in-project wiki: exit 0\nFAIL test_phase_b_adds_each_kind_of_wiki_with_one_qmd_call: in-project wiki: one call, the add of its wiki folder, so no update or embed  [[]]\nFAIL test_phase_b_adds_each_kind_of_wiki_with_one_qmd_call: in-project wiki: registered, no command  [{}]\nPASS test_phase_b_adds_each_kind_of_wiki_with_one_qmd_call: in-project wiki: next_steps has no add command\n4/8 passed",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_successful_run_output_matches_the_values_from_before_the_add",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e5ea5fa427c791e4060d7dc33b82ef05d87e18879619021e25196508084233a8",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "pins values from before step 3; search_index arrived with the dry-run slice. Bite proven: run against the fixed-point new-wiki.py, only its search_index check fails and the four value checks pass",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_qmd_exit_with_another_message_leaves_the_scaffold_done",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "2bd3b0ddbf9089c5a89cb1cde8703b8fa5482570c67b162ada810179a190109c",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_qmd_exit_with_another_message_leaves_the_scaffold_done",
+      "exit": 1,
+      "tail": "PASS test_qmd_exit_with_another_message_leaves_the_scaffold_done: on stderr: exit 0\nPASS test_qmd_exit_with_another_message_leaves_the_scaffold_done: on stderr: the config and the registry entry are written\nFAIL test_qmd_exit_with_another_message_leaves_the_scaffold_done: on stderr: not registered, the command in fix  [{'registered': False, 'reason': 'added', 'fix': None}]\nTraceback (most recent call last):\n  File \"C:\\github.com\\llm-wiki-bootstrap\\tests\\scripts\\test_new_wiki_search_index.py\", line 339, in <module>\n    print((\"PASS \" if ok else \"FAIL \") + n)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\mark\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2713' in position 125: character maps to <undefined>",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_no_qmd_on_path_gives_the_install_command_as_reason",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d3eaeba140faff965c6c3c52e4f92fe6aa1cdb61fb72007a968546c7113903b7",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_no_qmd_on_path_gives_the_install_command_as_reason",
+      "exit": 1,
+      "tail": "FAIL test_no_qmd_on_path_gives_the_install_command_as_reason: no qmd: exit 0  [ search_index = _register_in_search(paths[\"llm_wiki_wiki\"], args.dry_run)\n  File \"C:\\github.com\\llm-wiki-bootstrap\\scripts\\new-wiki.py\", line 937, in _register_in_search\n    p = subprocess.run([*qmd_command(), \"collection\", \"add\", folder], capture_output=True, text=True,\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Value after * must be an iterable, not NoneType\n]\nPASS test_no_qmd_on_path_gives_the_install_command_as_reason: no qmd: the config and the registry entry are written\nFAIL test_no_qmd_on_path_gives_the_install_command_as_reason: no qmd: not registered, the command in fix  [{}]\nFAIL test_no_qmd_on_path_gives_the_install_command_as_reason: no qmd: a warning gives the reason  [('', '~~^^\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\new-wiki.py\", line 1646, in main\\n    return phase_b(args)\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\new-wiki.py\", line 1398, in phase_b\\n    search_index = _register_in_search(paths[\"llm_wiki_wiki\"], args.dry_run)\\n  File \"C:\\\\github.com\\\\llm-wiki-bootstrap\\\\scripts\\\\new-wiki.py\", line 937, in _register_in_search\\n    p = subprocess.run([*qmd_command(), \"collection\", \"add\", folder], capture_output=True, text=True,\\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nTypeError: Value after * must be an iterable, not NoneType\\n')]\nFAIL test_no_qmd_on_path_gives_the_install_command_as_reason: no qmd: the command is the last line of next_steps  [None]\nFAIL test_no_qmd_on_path_gives_the_install_command_as_reason: the reason names the install command\n1/6 passed",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_missing_qmd_program_is_named_in_the_reason",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e8b4e9e7f6880f0a3d6e72bd847d306e61fb7da7f373f3619c3a7c12773bfab5",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_missing_qmd_program_is_named_in_the_reason",
+      "exit": 1,
+      "tail": "                             cwd,\n                             ^^^^\n                             startupinfo)\n                             ^^^^^^^^^^^^\nFileNotFoundError: [WinError 2] The system cannot find the file specified\n]\nPASS test_missing_qmd_program_is_named_in_the_reason: missing file: the config and the registry entry are written\nFAIL test_missing_qmd_program_is_named_in_the_reason: missing file: not registered, the command in fix  [{}]\nFAIL test_missing_qmd_program_is_named_in_the_reason: missing file: a warning gives the reason  [('', '^^^^^^^^^^^^^^\\n  File \"C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Lib\\\\subprocess.py\", line 1551, in _execute_child\\n    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,\\n                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\\n                             # no special security\\n                             ^^^^^^^^^^^^^^^^^^^^^\\n    ...<4 lines>...\\n                             cwd,\\n                             ^^^^\\n                             startupinfo)\\n                             ^^^^^^^^^^^^\\nFileNotFoundError: [WinError 2] The system cannot find the file specified\\n')]\nFAIL test_missing_qmd_program_is_named_in_the_reason: missing file: the command is the last line of next_steps  [None]\nFAIL test_missing_qmd_program_is_named_in_the_reason: the reason names the program\n1/6 passed",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_already_exists_for_another_folder_is_not_registered",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "70014395dbb1993486a88dc3b6647e7e0e387d66861fb636ae75a8b4f8ac13f4",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_already_exists_for_another_folder_is_not_registered",
+      "exit": 1,
+      "tail": "PASS test_already_exists_for_another_folder_is_not_registered: another folder: exit 0\nPASS test_already_exists_for_another_folder_is_not_registered: another folder: the config and the registry entry are written\nFAIL test_already_exists_for_another_folder_is_not_registered: another folder: not registered, the command in fix  [{'registered': False, 'reason': 'added', 'fix': None}]\nTraceback (most recent call last):\n  File \"C:\\github.com\\llm-wiki-bootstrap\\tests\\scripts\\test_new_wiki_search_index.py\", line 339, in <module>\n    print((\"PASS \" if ok else \"FAIL \") + n)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\mark\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2713' in position 127: character maps to <undefined>",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_failed_run_keeps_the_other_summary_fields",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9a8c9ba101ec4553d84720d8420f17885e4fd9b90e4b511bf6b5a2f0486d938c",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_failed_run_keeps_the_other_summary_fields",
+      "exit": 1,
+      "tail": "PASS test_failed_run_keeps_the_other_summary_fields: the same fields and values\nTraceback (most recent call last):\n  File \"C:\\github.com\\llm-wiki-bootstrap\\tests\\scripts\\test_new_wiki_search_index.py\", line 339, in <module>\n    print((\"PASS \" if ok else \"FAIL \") + n)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\mark\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 691: character maps to <undefined>",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_the_index_name_is_passed_to_qmd",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "5661f627813a0f51d6461b0880e67557283ca42d200caaa5887e02f0dc0ed860",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_the_index_name_is_passed_to_qmd",
+      "exit": 1,
+      "tail": "PASS test_the_index_name_is_passed_to_qmd: exit 0\nFAIL test_the_index_name_is_passed_to_qmd: the logged call carries the index  [['collection add C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp5rv7otf8\\\\vault\\\\notebooks\\\\notes-app\\\\wiki']]\nFAIL test_the_index_name_is_passed_to_qmd: the command from next_steps carries the same index and folder  [['cd C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp5rv7otf8\\\\work\\\\notes-app', 'Start Claude Code: `claude`', 'Read `C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp5rv7otf8\\\\vault\\\\notebooks\\\\notes-app\\\\README.md` (wiki overview) + `C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp5rv7otf8/vault/notebooks/global-toolset/how-to/llm-wiki/commands.md` (command reference, in the global toolset)', 'TRUSTED SOURCES: list the blogs, channels and repos you trust in `C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp5rv7otf8\\\\vault\\\\notebooks\\\\notes-app\\\\_config\\\\feeds.md` (or ask the agent to add them); `/wiki-discover` searches them for new material', 'INGEST research: `/wiki-update <url>` ad-hoc, OR drop links into Drive (__FOR CLAUDE/<project-slug>/) and run `/wiki-cycle` to discover \u2192 ingest \u2192 lint \u2192 promote', 'Source tiers (research): T1 peer-reviewed/primary, T2 vendor/official, T3 expert, T4 community. Both-sides-stay: never delete contradictory entries, cross-link them', 'CAPTURE project knowledge: as you code/decide/debug, the agent files durable items (decisions, components, patterns, gotchas) to `_inbox/proposed/` (beside `wiki/`) inline; run `/wrap-up` at session-end to catch the rest', 'Promote: `/wiki-promote --review` accepts/rejects proposed entries (research \u2192 research/, project knowledge \u2192 project/)', 'Search: `/wiki-search \"<query>\"` (hybrid BM25 + vector + LLM rerank)', \"Ask the agent in plain English anytime \u2014 'what commands do I have', 'how do I X', 'show me the wiki'\", 'qmd collection add \"C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp5rv7otf8\\\\vault\\\\notebooks\\\\notes-app\\\\wiki\"']]\n1/3 passed",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_already_exists_for_this_wiki_folder_counts_as_registered",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "de47cdb09c063ce9179ed964cc2cc35eeac51c32f6b6fc5fb864d7330ed67994",
+    "frozen_at_step": 3,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_already_exists_for_this_wiki_folder_counts_as_registered",
+      "exit": 1,
+      "tail": "PASS test_already_exists_for_this_wiki_folder_counts_as_registered: exit 0\nFAIL test_already_exists_for_this_wiki_folder_counts_as_registered: registered, no command  [{'registered': False, 'reason': \"Collection 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\vault\\\\notebooks\\\\notes-app\\\\wiki' already exists.\\nUse a different name with --name <name>\", 'fix': 'qmd collection add \"C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\vault\\\\notebooks\\\\notes-app\\\\wiki\"'}]\nFAIL test_already_exists_for_this_wiki_folder_counts_as_registered: next_steps has no add command  [['cd C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\work\\\\notes-app', 'Start Claude Code: `claude`', 'Read `C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\vault\\\\notebooks\\\\notes-app\\\\README.md` (wiki overview) + `C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp48gu6ch7/vault/notebooks/global-toolset/how-to/llm-wiki/commands.md` (command reference, in the global toolset)', 'TRUSTED SOURCES: list the blogs, channels and repos you trust in `C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\vault\\\\notebooks\\\\notes-app\\\\_config\\\\feeds.md` (or ask the agent to add them); `/wiki-discover` searches them for new material', 'INGEST research: `/wiki-update <url>` ad-hoc, OR drop links into Drive (__FOR CLAUDE/<project-slug>/) and run `/wiki-cycle` to discover \u2192 ingest \u2192 lint \u2192 promote', 'Source tiers (research): T1 peer-reviewed/primary, T2 vendor/official, T3 expert, T4 community. Both-sides-stay: never delete contradictory entries, cross-link them', 'CAPTURE project knowledge: as you code/decide/debug, the agent files durable items (decisions, components, patterns, gotchas) to `_inbox/proposed/` (beside `wiki/`) inline; run `/wrap-up` at session-end to catch the rest', 'Promote: `/wiki-promote --review` accepts/rejects proposed entries (research \u2192 research/, project knowledge \u2192 project/)', 'Search: `/wiki-search \"<query>\"` (hybrid BM25 + vector + LLM rerank)', \"Ask the agent in plain English anytime \u2014 'what commands do I have', 'how do I X', 'show me the wiki'\", 'qmd collection add \"C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\vault\\\\notebooks\\\\notes-app\\\\wiki\"']]\n1/3 passed",
+      "date": "2026-12-30"
+    }
   }
 ]

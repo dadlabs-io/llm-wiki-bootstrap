@@ -35,7 +35,7 @@ from pathlib import Path
 # Atomic-write helper (icarus §8).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text  # noqa: E402
-from _wiki_config import taxonomy_for, FOLDER_CHOICES, PROJECT_TAXONOMY, RESEARCH_TAXONOMY  # noqa: E402 — single canonical taxonomy
+from _wiki_config import taxonomy_for, FOLDER_CHOICES, PROJECT_TAXONOMY, RESEARCH_TAXONOMY, qmd_command  # noqa: E402 — single canonical taxonomy
 # Tooling-install manifests + loop live in _install_tooling (shared with
 # wiki-upgrade.py — the standalone upgrade command). Single source of truth.
 from _install_tooling import (  # noqa: E402
@@ -928,6 +928,38 @@ def phase_docs(args):
     return 0
 
 
+SEARCH_ADD_TIMEOUT = 120  # seconds for `qmd collection add`, which indexes the folder's starter pages
+
+
+def _register_in_search(wiki: Path, dry_run: bool) -> dict:
+    """Add the wiki folder to qmd's search index (task #313). Never fails the scaffold: whatever stops the add is
+    warned and returned with the command to run by hand, in ``fix``."""
+    folder = str(wiki.resolve())
+    if dry_run:
+        print(f"WOULD run: qmd collection add {folder}")
+        return {"registered": False, "reason": "dry run", "fix": None}
+    index = os.environ.get("WIKI_QMD_INDEX")
+    cmd = qmd_command(index)
+    if cmd is None:
+        reason = "qmd not found on PATH (npm i -g @tobilu/qmd)"
+    else:
+        try:
+            p = subprocess.run([*cmd, "collection", "add", folder], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=SEARCH_ADD_TIMEOUT)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            reason = f"{cmd[0]}: {e}"
+        else:
+            if p.returncode == 0:
+                return {"registered": True, "reason": "added", "fix": None}
+            # qmd quotes the collection's name, which for a folder added without --name is its path on Windows
+            if f"'{folder}' already exists" in p.stdout + p.stderr:
+                return {"registered": True, "reason": "already in the index", "fix": None}
+            reason = (p.stderr.strip() or p.stdout.strip())[:200]
+    fix = " ".join(["qmd", *(["--index", index] if index else []), "collection", "add", f'"{folder}"'])
+    _warn(f"not added to the search index: {reason} — to add it: {fix}")
+    return {"registered": False, "reason": reason, "fix": fix}
+
+
 def phase_b(args):
     """Per-project scaffold."""
     target = Path(args.target_folder).resolve() if args.target_folder else None
@@ -1383,6 +1415,9 @@ def phase_b(args):
     else:
         _save_config(project_cfg, paths["config"])
 
+    # B8.5 — add the wiki to qmd's search index (task #313); before B9, which can wait on the user
+    search_index = _register_in_search(paths["llm_wiki_wiki"], args.dry_run)
+
     # B9 — Drive OAuth walkthrough (if enabled and global token isn't cached yet)
     if drive_enabled_global:
         if args.dry_run:
@@ -1438,6 +1473,8 @@ def phase_b(args):
         "Search: `/wiki-search \"<query>\"` (hybrid BM25 + vector + LLM rerank)",
         "Ask the agent in plain English anytime — 'what commands do I have', 'how do I X', 'show me the wiki'",
     ]
+    if search_index["fix"]:
+        next_steps.append(search_index["fix"])
 
     print(json.dumps({
         "status": "ok",
@@ -1457,6 +1494,7 @@ def phase_b(args):
         "drive_enabled": bool(drive_enabled_global),
         "drive_subfolder": drive_subfolder if drive_enabled_global else None,
         "git_hooks": git_hooks,
+        "search_index": search_index,
         "needs_restart": needs_restart,
         "next_steps": next_steps,
         "help_anytime": f"Ask in plain English. CLAUDE.md loads the command reference ({toolset_dir}/how-to/llm-wiki/commands.md, in the global toolset) and the wiki README; the agent reads the other how-to pages there when a question needs them.",

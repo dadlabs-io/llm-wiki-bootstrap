@@ -11,18 +11,20 @@ import stat
 from pathlib import Path
 
 
-def logging_qmd(folder: Path, *, output: str = "", code: int = 0) -> tuple[Path, Path]:
-    """A stand-in `qmd` in ``folder`` that logs the arguments of each call, then prints ``output`` and exits
-    ``code``; point ``$WIKI_QMD_BIN`` at it. Returns (the program, its log)."""
+def logging_qmd(folder: Path, *, output: str = "", code: int = 0, to_stderr: bool = False) -> tuple[Path, Path]:
+    """A stand-in `qmd` in ``folder`` that logs the arguments of each call, then prints ``output`` (on stdout, or on
+    stderr with ``to_stderr``) and exits ``code``; point ``$WIKI_QMD_BIN`` at it. Returns (the program, its log)."""
     log, out = folder / "qmd-calls.log", folder / "qmd-output.txt"
     out.write_text(output, encoding="utf-8")
+    redirect = " 1>&2" if to_stderr else ""
     if os.name == "nt":
         exe = folder / "fake-qmd.cmd"
         # the redirect comes first: after `%*`, a last argument that is one digit would read as a file handle
-        exe.write_text(f'@echo off\r\n>>"{log}" echo %*\r\ntype "{out}"\r\nexit /b {code}\r\n', encoding="utf-8")
+        exe.write_text(f'@echo off\r\n>>"{log}" echo %*\r\ntype "{out}"{redirect}\r\nexit /b {code}\r\n',
+                       encoding="utf-8")
     else:
         exe = folder / "fake-qmd"
-        exe.write_text(f'#!/bin/sh\necho "$@" >> "{log}"\ncat "{out}"\nexit {code}\n', encoding="utf-8")
+        exe.write_text(f'#!/bin/sh\necho "$@" >> "{log}"\ncat "{out}"{redirect}\nexit {code}\n', encoding="utf-8")
         exe.chmod(0o755)
     return exe, log
 

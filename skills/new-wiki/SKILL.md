@@ -77,6 +77,7 @@ Phase B — new-wiki.py --phase B ...   (Phase A already done by install-wiki.ps
    B7.  Render CLAUDE.md / README.md / .gitignore (never overwrites an existing one)
    B7.6 Create the empty trusted-sources page _config/feeds.md (when research/ exists; never overwrites)
    B8.  Write .claude/wiki-config.json (+ the registry entry for a vault notebook, with project_root = the project folder unless the target is the notebook itself)
+   B8.5 Add the wiki folder to the search index: qmd collection add (a failed add never stops the scaffold)
    B9.  Drive OAuth walkthrough (only if Drive is on)
    B10. The git hooks (only on a yes at Q10): gitleaks, installed if missing, then the pre-commit hook
    B11. JSON summary + next steps
@@ -214,7 +215,7 @@ uv run --project "<bootstrap_source>" python "<bootstrap_source>/scripts/new-wik
 
 **If Phase B stops with "unexpected entries"** (the target folder already has files), stop and ask the user: name the files, say that `--force` keeps an existing `CLAUDE.md` / `README.md` / `.gitignore` and writes everything else into that folder, and re-run with `--force` only on their yes. The "go" on the plan summary is not that yes — the plan did not mention the existing files. Never add `--force` on your own.
 
-Phase B in global mode checks the tooling itself: it refuses (exit 1, with the fix named) when the global set is partial or missing and `--install-global-if-missing` was not passed; it warns and continues when the set is merely stale; it never re-copies an installed set. The script returns a JSON summary on stdout (`wiki_folders`, `global_tooling`, `global_tooling_installed_now`, `needs_restart`, `next_steps`).
+Phase B in global mode checks the tooling itself: it refuses (exit 1, with the fix named) when the global set is partial or missing and `--install-global-if-missing` was not passed; it warns and continues when the set is merely stale; it never re-copies an installed set. The script returns a JSON summary on stdout (`wiki_folders`, `global_tooling`, `global_tooling_installed_now`, `search_index`, `needs_restart`, `next_steps`).
 
 ### Step 1.5 — Add the sources named at Q9 (only when Q9 named some)
 
@@ -223,6 +224,8 @@ Phase B's JSON gives the page's path as `feeds_file`. Add one row per named sour
 ### Step 2 — Read back the summary + post-install reminders
 
 `git_hooks` in the summary (only after a yes at Q10): `installed: true` → say the hook is on for every repo on this machine and that the words never to commit go in `~/.git-hooks/private-words.txt`, one per line. `installed: false` → say plainly it is NOT on, give `reason`, and give `fix` as the command to run; the scaffold itself is done.
+
+`search_index` in the summary: `registered: false` → say plainly the new wiki is NOT in the search index, give `reason`, and give `fix` as the command to run; the scaffold itself is done.
 
 `needs_restart: true` means the global tooling was installed during this run — tell the user to restart Claude Code before the other `/wiki-*` skills will appear.
 
