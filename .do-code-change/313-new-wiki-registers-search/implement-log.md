@@ -52,3 +52,8 @@ Mark was told "I'll ask before going over $20" for both runs together. This run 
 - Real `index.yml` hash after step 3: `53a00cc29879573dc0350e2f04e1b3c1e04751700e784d20170ba2ed86670233` (unchanged).
 - No mutation pass (the brief). `.claude/do-code-change.json`, `mutation_decision.scope`, asks for a hand mutation
   pass on changed lines under `scripts/`: for the orchestrator to decide.
+
+## Hand mutation pass (orchestrating session, 2026-12-30)
+Rule: `.claude/do-code-change.json`, `mutation_decision.scope`. Script: `hand-mutation.py.txt` here; bugs planted in scratch copies of HEAD, never in the repo. Unmutated copy green; 31 of 33 killed, the canary included.
+Survivors, both `scripts/new-wiki.py` lines 948-949: the 120 s limit removed, and `TimeoutExpired` not caught. Only a test that waits out the limit, or a new knob to shorten it, would kill them. Nobody has seen `qmd collection add` hang; not tested, on purpose.
+The orchestrating session also ran `test_global_toolset.py` (91/91) and `test_seeded_local_files.py` (exit 0), which the builder had not.

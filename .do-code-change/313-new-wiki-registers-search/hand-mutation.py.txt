@@ -1,0 +1,96 @@
+"""Hand mutation pass for change 313 (prove_tests_bite.py cannot see scripts/).
+
+Usage: python hand-mutation.py.txt <scratch folder> <result.json>
+The repo's HEAD is unpacked once per worker under <scratch folder>; one bug at a time is planted in a copy's
+scripts/new-wiki.py, never in the repo, and the change's test file is run from that copy. Killed = the test file exits
+non-zero. qmd is always the tests' stand-in, under a temporary home.
+"""
+import io
+import json
+import os
+import queue
+import subprocess
+import sys
+import tarfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+REPO = Path(r"C:\github.com\llm-wiki-bootstrap")
+PY = str(REPO / ".venv" / "Scripts" / "python.exe")
+SCRATCH, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+WORKERS = 6
+TEST = "tests/scripts/test_new_wiki_search_index.py"
+CALL = 'search_index = _register_in_search(paths["llm_wiki_wiki"], args.dry_run)'
+RUN = '[*cmd, "collection", "add", folder]'
+M = [
+    ("canary: the next_steps search line dropped", '        "Search: `/wiki-search \\"<query>\\"` (hybrid BM25 + vector + LLM rerank)",\n', ""),
+    ("the wiki root is added, not wiki/", CALL, CALL.replace('paths["llm_wiki_wiki"]', 'paths["llm_wiki_wiki"].parent')),
+    ("a dry run really adds", CALL, CALL.replace("args.dry_run", "False")),
+    ("dry run prints nothing", '        print(f"WOULD run: qmd collection add {folder}")\n', ""),
+    ("dry run reports registered", '{"registered": False, "reason": "dry run"', '{"registered": True, "reason": "dry run"'),
+    ("index name ignored", 'index = os.environ.get("WIKI_QMD_INDEX")', "index = None"),
+    ("no-qmd reason empty", 'reason = "qmd not found on PATH (npm i -g @tobilu/qmd)"', 'reason = ""'),
+    ("no-qmd not caught", "    if cmd is None:\n        reason = \"qmd not", "    if False:\n        reason = \"qmd not"),
+    ("collection remove", RUN, RUN.replace('"add"', '"remove"')),
+    ("another folder", RUN, RUN.replace("folder", "folder + 'x'")),
+    ("a missing program is not caught", "except (OSError, subprocess.TimeoutExpired) as e:", "except subprocess.TimeoutExpired as e:"),
+    ("a timeout is not caught", "except (OSError, subprocess.TimeoutExpired) as e:", "except OSError as e:"),
+    ("no time limit", ", timeout=SEARCH_ADD_TIMEOUT)", ")"),
+    ("program not named in the reason", 'reason = f"{cmd[0]}: {e}"', 'reason = f"{e}"'),
+    ("every exit counts as added", "            if p.returncode == 0:\n                return {\"registered\": True, \"reason\": \"added\"", "            if True:\n                return {\"registered\": True, \"reason\": \"added\""),
+    ("exit 0 is a failure", "            if p.returncode == 0:\n                return {\"registered\": True, \"reason\": \"added\"", "            if p.returncode != 0:\n                return {\"registered\": True, \"reason\": \"added\""),
+    ("already exists: any folder", "if f\"'{folder}' already exists\" in", 'if "already exists" in'),
+    ("already exists: folder unquoted", "if f\"'{folder}' already exists\" in", 'if "already exists" in p.stderr and folder in'),
+    ("already exists: never", "if f\"'{folder}' already exists\" in p.stdout + p.stderr:", "if False:"),
+    ("already exists: stdout only", "in p.stdout + p.stderr:", "in p.stdout:"),
+    ("already exists: not registered", '{"registered": True, "reason": "already in the index"', '{"registered": False, "reason": "already in the index"'),
+    ("reason: stderr only", "(p.stderr.strip() or p.stdout.strip())[:200]", "p.stderr.strip()[:200]"),
+    ("reason: stdout only", "(p.stderr.strip() or p.stdout.strip())[:200]", "p.stdout.strip()[:200]"),
+    ("reason: not cut", "(p.stderr.strip() or p.stdout.strip())[:200]", "(p.stderr.strip() or p.stdout.strip())"),
+    ("fix without the index", '*(["--index", index] if index else [])', "*[]"),
+    ("fix without quotes", "f'\"{folder}\"'])", "folder])"),
+    ("no warning", '    _warn(f"not added to the search index: {reason} — to add it: {fix}")\n', ""),
+    ("warning without the reason", "not added to the search index: {reason} —", "not added to the search index —"),
+    ("a failure reports registered", '{"registered": False, "reason": reason', '{"registered": True, "reason": reason'),
+    ("fix not returned", '"reason": reason, "fix": fix}', '"reason": reason, "fix": None}'),
+    ("fix not in next_steps", '        next_steps.append(search_index["fix"])\n', "        pass\n"),
+    ("fix first in next_steps", 'next_steps.append(search_index["fix"])', 'next_steps.insert(0, search_index["fix"])'),
+    ("no search_index in the summary", '        "search_index": search_index,\n', ""),
+]
+src = (REPO / "scripts" / "new-wiki.py").read_text(encoding="utf-8")
+for name, old, _ in M:
+    assert src.count(old) == 1, f"{name}: the old text occurs {src.count(old)} times"
+tar = subprocess.run(["git", "-C", str(REPO), "archive", "HEAD"], capture_output=True, check=True).stdout
+copies: queue.Queue = queue.Queue()
+for i in range(WORKERS):
+    d = SCRATCH / f"copy{i}"
+    d.mkdir(parents=True, exist_ok=True)
+    tarfile.open(fileobj=io.BytesIO(tar)).extractall(d, filter="data")
+    copies.put(d)
+
+
+def one(mutant):
+    name, old, new = mutant
+    d = copies.get()
+    try:
+        (d / "scripts" / "new-wiki.py").write_text(src.replace(old, new), encoding="utf-8", newline="\n")
+        t0 = time.time()
+        p = subprocess.run([PY, TEST], cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env=dict(os.environ, PYTHONIOENCODING="utf-8"), timeout=600)
+        fails = [ln[5:160] for ln in p.stdout.splitlines() if ln.startswith("FAIL ")]
+        return {"name": name, "line": src[: src.index(old)].count("\n") + 1 if old else 0,
+                "killed": p.returncode != 0, "first_fail": fails[:1], "secs": round(time.time() - t0)}
+    finally:
+        copies.put(d)
+
+
+clean = one(("unmutated", src[:60], src[:60]))
+assert not clean["killed"], f"unmutated copy is not green: {clean}"
+print("unmutated: green", clean["secs"], "s", flush=True)
+with ThreadPoolExecutor(WORKERS) as ex:
+    res = list(ex.map(one, M))
+OUT.write_text(json.dumps(res, indent=1), encoding="utf-8")
+for r in res:
+    print("killed  " if r["killed"] else "SURVIVED", f"{r['line']:>5}", r["name"], "|", "".join(r["first_fail"])[:110])
+print(f"{sum(r['killed'] for r in res)}/{len(res)} killed")
