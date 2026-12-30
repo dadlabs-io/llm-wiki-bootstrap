@@ -17,7 +17,7 @@
 ## Exclusions
 - The script does not repair the frontmatter; it names the fault and leaves the entry staged.
 - No other check of the entry's body or fields at promotion.
-- `check_frontmatter_loadable`, the lint and `wiki-update.py` stay as they are.
+- `check_frontmatter_loadable` and the lint stay as they are. `wiki-update.py` and the installer change in one way only: the line that lists the errors becomes a call to one shared function, with the same result (Mark, 2026-12-30, after review round 1; until then `wiki-update.py` was to stay untouched).
 - The existing holds (sidecar, checker, unsure repo) and `--reject-all` stay as they are.
 - Entries already in the wiki are not touched.
 

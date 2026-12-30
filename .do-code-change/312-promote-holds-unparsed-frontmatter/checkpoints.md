@@ -25,3 +25,10 @@ Pages in it: 30-the-research-cycle.md, 50-quality-and-promotion.md, decision-fro
 
 Each of the seven `## Docs` entries re-read against the build by the orchestrating session (the changed passages): no difference, no correction, so no notebook commit.
 Re-frozen test: the developer appended three checks to test_frontmatter_hold.py after the mutation pass, without asking; none was changed or removed.
+
+## Review round 1, design question — 2026-12-30
+
+Round 1: `met`, 0 blocking, 6 non-blocking. Asked of Mark: merge the repeated error-list expression (around-1) now, though the requirements said `wiki-update.py` stays as it is, with three small points in the same round, or leave it for a card. Answer, verbatim: "a -- so we are taking out the 2 spots and making it a shared function they both use?" Confirmed back to him: four spots in three files, one shared function.
+In the round: around-1, spec-1, standards-3, standards-1 (named in the CHANGELOG).
+Not done, told to him: standards-2 (the unreadable-file test pins his answer 3) and standards-4 (the plan asks for the docstring check).
+Size re-checked: still small. Every function edited is called only inside its own file; no refusal changes.
