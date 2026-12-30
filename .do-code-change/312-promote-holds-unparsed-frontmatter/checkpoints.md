@@ -20,3 +20,8 @@ Load-bearing: yes, mildly; question 1 widened the scope by three files.
 
 docs: notebook commit 1f22b728fc3d1980e734cabb6785bb208f96354f (HEAD before: c9e8f4958fde0326ca6c72d2906b3a7c8e27708c), in C:/github.com/project-notebooks.
 Pages in it: 30-the-research-cycle.md, 50-quality-and-promotion.md, decision-frontmatter-loadability-gate-2026-09-08.md.
+
+## Docs revisit — 2026-12-30
+
+Each of the seven `## Docs` entries re-read against the build by the orchestrating session (the changed passages): no difference, no correction, so no notebook commit.
+Re-frozen test: the developer appended three checks to test_frontmatter_hold.py after the mutation pass, without asking; none was changed or removed.
