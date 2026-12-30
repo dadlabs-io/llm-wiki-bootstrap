@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "diff_base": "ad2a6312d2b326050a092d7fab269a11a534b58a",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-30T15:53:08Z",
+      "diff_sha256": "sha256:242f2208f344716a9caa9a502a588970d55fe06ab779171eb12cf09378993457",
+      "findings_sha256": "sha256:fa30e84d548fac967d1811c10f07fcc0864a3137bfb964d6d67199f4bcab4786",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "spec-1",
+        "around-1"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "spec-1",
+        "around-1"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:51c0d3d18169a310fe331cdee7835690cbb420d8dcfec0b982644e4a21101e24",
+        "INSTALL-INVENTORY.md": "sha256:d69cd3587455eab7f44da1329eaca714f78a61591435fce31b162f87e76ad84c",
+        "agents/wiki-ingester/AGENT.md": "sha256:0d982313d282ff3282de8d9d43ea9f47801e56c3b2e603660d4ae9bd63425313",
+        "scripts/wiki-promote.py": "sha256:d0c90df961935c732168fd3da9ab8eb6f8173f3f5f195ff96d042938260d8458",
+        "skills/wiki-cycle/SKILL.md": "sha256:8f47ee424f39b32add14d7112c8128dce8a0899408d2b809b6642ae7a6c294c3",
+        "skills/wiki-promote/SKILL.md": "sha256:49fd00ca3deacb398972bbafc00b7cb57bf9c486214764a99844e4697d6be5ca",
+        "skills/wiki-promote/wiki-seed/wiki-promote.md": "sha256:53f5217a987172dbf142cc4a3ae54515ab3659deaf7eb39ad5a60ed25993f52c",
+        "skills/wiki-update/SKILL.md": "sha256:f87667a0dcc292cbf52788fcc17c616fb87924393334307c46435edfdf38fceb",
+        "tests/scripts/test_frontmatter_hold.py": "sha256:a3b0b7aede27dbce314be1bd037d647313b98c7cd8c1f95e5233af5c9d59cb42",
+        "tests/skills/PENDING.md": "sha256:8b8d75d0fd3f96c398f2069357f5d7f641b16ae8d251410481547bbc519bd8f7"
+      },
+      "notes": {
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/budget.json": "sha256:5e39a2889d6dce126ef790ad9d5a554c2ce97dc9fdb25d90928ff6c9091490fb",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/checkpoints.md": "sha256:9e94c1969e87f304094edfd3d0454f6ffe577a639dba40d6b668c5e154ba9a07",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/doubt-log.md": "sha256:2c10ed297006957a05b34ee56c2a706c5f5174e5ef3d6a7ad4d014e2efabe21c",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/implement-log.md": "sha256:75dc285f52d71bef2a3e4e31ac77524f8c95554feb00f62cca6e0a563500b655",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/name-review.md": "sha256:0342f6c55cf8e74339bcc9531593b32e9b07dbc5dce80028b0f185b9ff8ee90c",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/plan-review.md": "sha256:17f07bade39a5ea83609c77b172fe38ef48b26b5636cabf9159bc1fb5edbdd21",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/plan.md": "sha256:0d51de4c8ab0ce26ff237a554f6a1e6d7982ce8c2cd9ceec34e25ff26536918d",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/pre-review-green.json": "sha256:5d0006d992463c7aed82abf470378b51bdc1c22bd4cd3fefa9077e28188ef014",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/readonly-plan-review.json": "sha256:6eea8e477efca86f73219f6b3b64541d306dcd009b65dd75a32030166d948bdb",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/readonly-review.json": "sha256:4190d034ebb595e723958a7848696bd87cb1d7d2d1380bc14315505fbab3a939",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/requirements.md": "sha256:efc915aba6e4c6cf2fb9a1036bdf4b743b3518e0513c451bda57b010597c5b3b",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/review-findings.md": "sha256:fa30e84d548fac967d1811c10f07fcc0864a3137bfb964d6d67199f4bcab4786",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/review-report-round-1.md": "sha256:fa30e84d548fac967d1811c10f07fcc0864a3137bfb964d6d67199f4bcab4786",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/scope-baseline.json": "sha256:03bd1583c73dda5de23caaccfd1e62ae84146b66f23d19f7e4d5c187a0cc1ccc",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/test-freeze.json": "sha256:991663a598b71d6c70af9d7746ad558a758fbebbe84f174ca6352a933e44c595"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/wiki-promote.py:55-73, 823` \u2014 R25 Cleanup past the task: edits unrelated to the frontmatter hold ride along with it (the unused `timezone` and `_default_vault` imports removed, `# noqa: E402` dropped from four imports, `print(f\"  Backlinks to add:\")` made a plain string). Fix: keep only what the new `check_frontmatter_loadable` import needs and restore the rest, or name the cleanup in the CHANGELOG entry.",
+      "file": "scripts/wiki-promote.py",
+      "line": 55,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:1959e1019c5c5df127f8950122043fc5611b5dab8ccc1c9ee0c5fc7f9b0d4d7f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:1959e1019c5c5df127f8950122043fc5611b5dab8ccc1c9ee0c5fc7f9b0d4d7f"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_frontmatter_hold.py:158-162` \u2014 Never-seen-live rule, applied to a test: check 6 stages a non-UTF-8 entry (`write_bytes(b\"\\xff\\xfe not text\")`), a case with no evidence of having happened, and the code adds no branch for it. Fix: delete check 6, or keep it as the requester's choice.",
+      "file": "tests/scripts/test_frontmatter_hold.py",
+      "line": 158,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:8fa042573a8d2d9aa485a30010d41645301592dba333b8d14643ed1b999af9f6",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:8fa042573a8d2d9aa485a30010d41645301592dba333b8d14643ed1b999af9f6"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_frontmatter_hold.py:70` \u2014 the fixture sidecar breaks the documented sidecar contract: it carries `\"suggested_backlinks\": [\"research/tooling/old-a.md\"]`, while `skills/wiki-update/SKILL.md:93` says \"objects, never strings\". Fix: `{\"file\": \"research/tooling/old-a.md\", \"link_text\": \"Old A\", \"link_target\": \"<slug>.md\"}`.",
+      "file": "tests/scripts/test_frontmatter_hold.py",
+      "line": 70,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:8fa042573a8d2d9aa485a30010d41645301592dba333b8d14643ed1b999af9f6",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:8fa042573a8d2d9aa485a30010d41645301592dba333b8d14643ed1b999af9f6"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_frontmatter_hold.py:167-168` \u2014 R13 Test coupled to the implementation: it asserts wording inside the script's docstring (`\"frontmatter does not parse\" in \" \".join(doc.split())`), so a correct rewording fails it. Fix: drop the docstring assertion; the `--help` and HELD-line checks cover what a user sees.",
+      "file": "tests/scripts/test_frontmatter_hold.py",
+      "line": 167,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:8fa042573a8d2d9aa485a30010d41645301592dba333b8d14643ed1b999af9f6",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:8fa042573a8d2d9aa485a30010d41645301592dba333b8d14643ed1b999af9f6"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `skills/wiki-update/SKILL.md:95` and `agents/wiki-ingester/AGENT.md:267` \u2014 the planned clause was added, but the sentence before it still understates what `--check` exiting 0 proves. Intent: plan.md step 2, the three texts on `--check` \"each gain one clause: the fault it names may be in the entry's frontmatter\". Implemented: \"Exit 0 means it parses and names a folder\" and \"It proves the sidecar exists, parses, and names a full-path `target_folder`\". Exit 0 now also means the entry's frontmatter parses (`scripts/wiki-promote.py:758`). Affected: a session or ingest worker that takes the sentence as the full meaning of exit 0. The added clause limits the effect. Fix: add \"and the entry's frontmatter parses\" to each sentence, or keep the one-clause limit Mark chose.",
+      "file": "skills/wiki-update/SKILL.md",
+      "line": 95,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:24ea4dd776ea7a8cd50078273d65530924779786fd5378144c72405dad2701d2",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:24ea4dd776ea7a8cd50078273d65530924779786fd5378144c72405dad2701d2"
+        }
+      ]
+    },
+    "around-1": {
+      "axis": "around",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/wiki-promote.py:406-407` \u2014 `_frontmatter_problem()` adds another copy of the \"ERROR findings as `code: detail`\" expression that `scripts/wiki-update.py:829` and `:1387` already hold. Case: a change to which findings block an entry has to be made in every copy, or filing and promotion disagree. plan.md's \"each formats its own message around the shared check\" holds for the surrounding message, not for this list. Fix: one `frontmatter_errors(text)` helper in `_entry_checks.py`, used by all of them. requirements.md says `wiki-update.py` stays as it is, so widening the change is the requester's choice. Reviewer's addition: `scripts/_install_tooling.py:890` holds the same expression, so the new one is the fourth copy.",
+      "file": "scripts/wiki-promote.py",
+      "line": 406,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:7fc53e209f0fa13a78938333f10c10395dc0742ce11818f46dc0bafcba1edcc9",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:7fc53e209f0fa13a78938333f10c10395dc0742ce11818f46dc0bafcba1edcc9"
+        }
+      ]
+    }
+  }
+}
