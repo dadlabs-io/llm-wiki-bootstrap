@@ -76,7 +76,7 @@ with tempfile.TemporaryDirectory() as td:
     out = p.stdout + p.stderr
     check("--auto exits 0", p.returncode == 0, out[-400:])
     check("the entry moved to its target folder", (dec / "new-c.md").exists(), out[-300:])
-    qmd_calls = [l.strip() for l in qmd_log.read_text(encoding="utf-8").splitlines()] if qmd_log.exists() else []
+    qmd_calls = [ln.strip() for ln in qmd_log.read_text(encoding="utf-8").splitlines()] if qmd_log.exists() else []
     check("the promotion re-indexes the search: qmd update, then qmd embed",
           [c.split()[0] for c in qmd_calls if c] == ["update", "embed"], (qmd_calls, out[-300:]))
 
@@ -91,7 +91,7 @@ with tempfile.TemporaryDirectory() as td:
                           capture_output=True, text=True, encoding="utf-8",
                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     lout = lint.stdout + lint.stderr
-    orphan_line = next((l for l in lout.splitlines() if l.startswith("**Orphan pages**")), "")
+    orphan_line = next((ln for ln in lout.splitlines() if ln.startswith("**Orphan pages**")), "")
     check("the lint finds 0 orphans after the promotion", orphan_line.endswith(": 0"), orphan_line or lout[-300:])
 
     # a dry run moves nothing and so rewrites no backlinks (promotion removed the empty proposed/)
@@ -103,7 +103,7 @@ with tempfile.TemporaryDirectory() as td:
     p = run(["--topic", "t", "--auto", "--dry-run"], proj)
     check("--dry-run leaves the backlinks untouched", (dec / "old-a.md").read_text(encoding="utf-8") == before,
           (p.stdout + p.stderr)[-300:])
-    after = [l for l in qmd_log.read_text(encoding="utf-8").splitlines() if l.strip()] if qmd_log.exists() else []
+    after = [ln for ln in qmd_log.read_text(encoding="utf-8").splitlines() if ln.strip()] if qmd_log.exists() else []
     check("--dry-run does not re-index", len(after) == len(qmd_calls), after)
 
     # several --slug in one run: exactly those promoted, the rest stay staged, one rebuild (task #112;
@@ -118,7 +118,7 @@ with tempfile.TemporaryDirectory() as td:
     check("two --slug: both named entries promoted",
           (dec / "new-d.md").exists() and (dec / "new-e.md").exists(), out[-300:])
     check("two --slug: the entry not named stays staged", (prop / "new-f.md").exists(), out[-300:])
-    now = [l.split()[0] for l in qmd_log.read_text(encoding="utf-8").splitlines() if l.strip()]
+    now = [ln.split()[0] for ln in qmd_log.read_text(encoding="utf-8").splitlines() if ln.strip()]
     check("two --slug: one rebuild (one qmd update + embed)", now[len(after):] == ["update", "embed"], now[len(after):])
 
 failed = [n for ok, n in results if not ok]

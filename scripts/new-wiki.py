@@ -28,14 +28,13 @@ import os
 import shutil
 import subprocess
 import sys
-import time
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 # Atomic-write helper (icarus §8).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text  # noqa: E402
-from _wiki_config import taxonomy_for, FOLDER_CHOICES, PROJECT_TAXONOMY, RESEARCH_TAXONOMY, qmd_command  # noqa: E402 — single canonical taxonomy
+from _wiki_config import taxonomy_for, FOLDER_CHOICES, PROJECT_TAXONOMY, RESEARCH_TAXONOMY, qmd_command  # single canonical taxonomy
 # Tooling-install manifests + loop live in _install_tooling (shared with
 # wiki-upgrade.py — the standalone upgrade command). Single source of truth.
 from _install_tooling import (  # noqa: E402
@@ -50,7 +49,6 @@ from _install_tooling import (  # noqa: E402
     git_hooks_status, install_git_hooks, remove_git_hooks,
 )
 from _wiki_config import toolset_location  # noqa: E402
-from urllib.parse import urlparse
 
 # Force UTF-8 on Windows so emoji / unicode in templates don't crash printing
 if hasattr(sys.stdout, "reconfigure"):
@@ -385,7 +383,7 @@ def _phase_tooling_cursor(args):
     dry = args.dry_run
 
     _info(f"bootstrap source: {bootstrap}")
-    _info(f"mode: tooling (global, cursor)")
+    _info("mode: tooling (global, cursor)")
     _info(f"rules   → {rules_dir}")
     _info(f"scripts → {scripts_dest}")
     print()
@@ -610,7 +608,7 @@ def phase_a(args):
         if ok:
             _ok(f"/new-wiki rule: {new_wiki_mdc_dst}")
         else:
-            _warn(f"could not generate /new-wiki.mdc (SKILL.md missing?)")
+            _warn("could not generate /new-wiki.mdc (SKILL.md missing?)")
     else:
         # Claude Code: install /new-wiki skill folder → ~/.claude/skills/new-wiki/, through the same
         # primitive as the full install, so its {{TOOLSET_DIR}} / {{WIKI_SCRIPTS_DIR}} are filled in
@@ -1234,7 +1232,7 @@ def phase_b(args):
             _render_template(wiki_seed / tmpl_name, wiki_root / out_name,
                              wiki_scaffold_vars, args.dry_run)
     else:
-        _warn(f"seed/wiki/ not found in bootstrap; wiki scaffold files skipped")
+        _warn("seed/wiki/ not found in bootstrap; wiki scaffold files skipped")
     # The user-changes README for the framework docs (a framework file: the shipped text, rendered like the rest).
     _render_template(local_readme_src, wiki_root / "best-practices" / "local" / "README.md",
                      wiki_scaffold_vars, args.dry_run)

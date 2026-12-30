@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _fake_qmd import fake_qmd_env  # noqa: E402  the lint needs an indexed wiki (task #133)
-from _fake_qmd import logging_qmd  # noqa: E402
+from _fake_qmd import logging_qmd
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
@@ -50,7 +50,7 @@ def frontmatter(text: str) -> dict:
         return yaml.safe_load(m.group(1)) or {}
     except ImportError:
         return {k.strip(): v.strip().strip("\"'") for k, _, v in
-                (l.partition(":") for l in m.group(1).splitlines() if ":" in l)}
+                (ln.partition(":") for ln in m.group(1).splitlines() if ":" in ln)}
 
 
 def version(path: Path) -> int:
@@ -123,7 +123,7 @@ csf = FRAMEWORK / "cycle-step-return-format.md"
 ctext = csf.read_text(encoding="utf-8")
 check("the cycle contract drops the `orphans <= 1` allowance", "orphans <= 1" not in ctext)
 check("the cycle contract: a clean run has no orphans",
-      "summary.orphans == 0" in ctext, [l for l in ctext.splitlines() if "clean run" in l])
+      "summary.orphans == 0" in ctext, [ln for ln in ctext.splitlines() if "clean run" in ln])
 check("the cycle contract names the standalone array", "standalone: [{file, reason}]" in ctext)
 check("cycle-step-return-format framework-version bumped to 10 or later", version(csf) >= 10, version(csf))
 
@@ -191,7 +191,7 @@ PRACTICE_LINK = re.compile(r"^Practice page: \[[^\]\n]+\]\((\.\./[^)\s]+\.md)\)$
 def lines_after_frontmatter(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
     m = re.match(r"^---\s*\n.*?\n---\s*\n", text, re.DOTALL)
-    return [l for l in (text[m.end():] if m else text).splitlines() if l.strip()]
+    return [ln for ln in (text[m.end():] if m else text).splitlines() if ln.strip()]
 
 
 def test_each_doc_opens_with_a_local_changes_line_naming_its_own_file():
@@ -238,7 +238,7 @@ def test_the_where_we_stand_link_in_wiki_authoring_normalises_to_its_notebook_pa
     import posixpath
     text = (FRAMEWORK / "wiki-authoring-best-practices.md").read_text(encoding="utf-8")
     links = re.findall(r"\]\((\.\./[^)\s#]*llm-wiki-bootstrap/[^)\s#]+)\)", text)
-    landed = [posixpath.normpath(posixpath.join(TOOLSET_FRAMEWORK_FOLDER, l)) for l in links]
+    landed = [posixpath.normpath(posixpath.join(TOOLSET_FRAMEWORK_FOLDER, ln)) for ln in links]
     check("test_the_where_we_stand_link_in_wiki_authoring_normalises_to_its_notebook_path: the one link into "
           "llm-wiki-bootstrap lands on notebooks/llm-wiki-bootstrap/wiki/project/best-practices/"
           "wiki-authoring-where-we-stand.md",
@@ -297,7 +297,7 @@ def rubric_span() -> str:
 
 
 def field_row(field: str) -> str:
-    rows = [l for l in ftext.splitlines() if l.startswith(f"| `{field}` |")]
+    rows = [ln for ln in ftext.splitlines() if ln.startswith(f"| `{field}` |")]
     return rows[0] if len(rows) == 1 else ""
 
 
@@ -403,7 +403,7 @@ def rendered_claude_md() -> str:
 
 
 def precedence_framework_entry() -> str:
-    lines = [l for l in rendered_claude_md().splitlines() if l.startswith("1. **Framework-contract docs**")]
+    lines = [ln for ln in rendered_claude_md().splitlines() if ln.startswith("1. **Framework-contract docs**")]
     return lines[0] if len(lines) == 1 else ""
 
 

@@ -221,5 +221,357 @@
       "tail": "PASS test_already_exists_for_this_wiki_folder_counts_as_registered: exit 0\nFAIL test_already_exists_for_this_wiki_folder_counts_as_registered: registered, no command  [{'registered': False, 'reason': \"Collection 'C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\vault\\\\notebooks\\\\notes-app\\\\wiki' already exists.\\nUse a different name with --name <name>\", 'fix': 'qmd collection add \"C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\vault\\\\notebooks\\\\notes-app\\\\wiki\"'}]\nFAIL test_already_exists_for_this_wiki_folder_counts_as_registered: next_steps has no add command  [['cd C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\work\\\\notes-app', 'Start Claude Code: `claude`', 'Read `C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\vault\\\\notebooks\\\\notes-app\\\\README.md` (wiki overview) + `C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmp48gu6ch7/vault/notebooks/global-toolset/how-to/llm-wiki/commands.md` (command reference, in the global toolset)', 'TRUSTED SOURCES: list the blogs, channels and repos you trust in `C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\vault\\\\notebooks\\\\notes-app\\\\_config\\\\feeds.md` (or ask the agent to add them); `/wiki-discover` searches them for new material', 'INGEST research: `/wiki-update <url>` ad-hoc, OR drop links into Drive (__FOR CLAUDE/<project-slug>/) and run `/wiki-cycle` to discover \u2192 ingest \u2192 lint \u2192 promote', 'Source tiers (research): T1 peer-reviewed/primary, T2 vendor/official, T3 expert, T4 community. Both-sides-stay: never delete contradictory entries, cross-link them', 'CAPTURE project knowledge: as you code/decide/debug, the agent files durable items (decisions, components, patterns, gotchas) to `_inbox/proposed/` (beside `wiki/`) inline; run `/wrap-up` at session-end to catch the rest', 'Promote: `/wiki-promote --review` accepts/rejects proposed entries (research \u2192 research/, project knowledge \u2192 project/)', 'Search: `/wiki-search \"<query>\"` (hybrid BM25 + vector + LLM rerank)', \"Ask the agent in plain English anytime \u2014 'what commands do I have', 'how do I X', 'show me the wiki'\", 'qmd collection add \"C:\\\\Users\\\\mark\\\\AppData\\\\Local\\\\Temp\\\\2025-05-10_Temp\\\\tmp48gu6ch7\\\\vault\\\\notebooks\\\\notes-app\\\\wiki\"']]\n1/3 passed",
       "date": "2026-12-30"
     }
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_each_doc_opens_with_a_local_changes_line_naming_its_own_file",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "c6deb7e003421ff1d6970550e827c329056afb29195d0f0773b5626b754cbf67",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_standalone.py",
+      "exit": 1,
+      "tail": "PASS the cycle contract names the standalone array\nFAIL cycle-step-return-format framework-version bumped to 10 or later  [9]\nPASS the frontmatter spec has a `standalone` optional-field row\nFAIL wiki-frontmatter-best-practices framework-version bumped to 20 or later  [19]\nPASS seed/wiki/HOME.md.tmpl declares itself standalone with a reason\nPASS test_no_shipped_file_names_the_old_toolset_framework_path: no shipped file names project/best-practices/framework, spelled out or built from its parts\nFAIL test_each_doc_opens_with_a_local_changes_line_naming_its_own_file: the first line under the frontmatter is the Local changes line with the doc's own file name  [{'cycle-step-return-format.md': '# Cycle Step Return Format', 'memory-signals-sidecar-vs-frontmatter-pattern.md': '# Memory Signals \ufffd Sidecar vs Frontmatter Pattern', 'tiered-context-loading.md': '# Tiered Context Loading', 'wiki-authoring-best-practices.md': '# LLM Wiki Authoring \ufffd Best Practices', 'wiki-frontmatter-best-practices.md': '# Wiki Frontmatter \ufffd Best Practices & Canonical Field Reference', 'wiki-search-bucket-rerank-spec.md': '# Wiki Search \ufffd Bucket-Aware Retrieval Sort Spec'}]\nFAIL test_each_doc_has_a_practice_page_line_right_after_the_local_changes_line: a link line, or exactly `Practice page: none` for the rerank spec  [{'cycle-step-return-format.md': 'The contract between `/wiki-cycle` (orchestrator) and every step-skill it invokes \ufffd `/wiki-discover`, `/wiki-update`, `/', 'memory-signals-sidecar-vs-frontmatter-pattern.md': 'Our canonical position on **where** access-frequency signals (recall_count, last_accessed) should live in a markdown-fir', 'tiered-context-loading.md': \"The convention any agent follows when pulling context from this wiki. Implements Chappy Asel's L3 (Context Engineering) \", 'wiki-authoring-best-practices.md': 'Our canonical position on running a research wiki (like this one), synthesized from 7 external source entries + 3 self-a', 'wiki-frontmatter-best-practices.md': \"Single source of truth for what every entry's YAML frontmatter must contain. Enforces principle 9 (dependency tracking) \", 'wiki-search-bucket-rerank-spec.md': 'Implementation contract for \ufffd3 of icarus-integration-plan.md *(llm-wiki-bootstrap :: wiki/project/decisions/icarus-integ'}]\nFAIL test_each_practice_link_reaches_its_page_from_the_toolset_folder: joined onto notebooks/global-toolset/wiki/best-practices/framework, each link lands on its agentic-design page  [{'cycle-step-return-format.md': None, 'memory-signals-sidecar-vs-frontmatter-pattern.md': None, 'tiered-context-loading.md': None, 'wiki-authoring-best-practices.md': None, 'wiki-frontmatter-best-practices.md': None}]\nFAIL test_the_where_we_stand_link_in_wiki_authoring_reaches_the_llm_wiki_notebook: the one link into llm-wiki-bootstrap lands on notebooks/llm-wiki-bootstrap/wiki/project/best-practices/wiki-authoring-where-we-stand.md  [['llm-wiki-bootstrap/wiki/project/best-practices/wiki-authoring-where-we-stand.md']]\nFAIL test_each_doc_version_is_at_least_its_bumped_number: framework-version is 10, 4, 4, 17, 20 and 3 or later for the six docs  [{'cycle-step-return-format.md': 9, 'memory-signals-sidecar-vs-frontmatter-pattern.md': 3, 'tiered-context-loading.md': 3, 'wiki-authoring-best-practices.md': 16, 'wiki-frontmatter-best-practices.md': 19, 'wiki-search-bucket-rerank-spec.md': 2}]\n20/27 passed",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "c6deb7e003421ff1d6970550e827c329056afb29195d0f0773b5626b754cbf67"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_each_practice_link_normalises_to_its_page_path_from_the_toolset_folder",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "e326bf2e3f299ecc17bb853bbdf4e44d171b6eed58544321eaa987155f432ac1",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "rename only of a test frozen red at step 9 (7 FAIL lines incl. this check, None landed on every doc before the edits); body unchanged",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "e326bf2e3f299ecc17bb853bbdf4e44d171b6eed58544321eaa987155f432ac1"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_the_where_we_stand_link_in_wiki_authoring_normalises_to_its_notebook_path",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "d55d646c2abdca859d6470c262f1a45ee9421a309624c72f6f7cbfca2494ded0",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "rename only of a test frozen red at step 9 (landed on llm-wiki-bootstrap/... without notebooks/ at five ../); body unchanged",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "d55d646c2abdca859d6470c262f1a45ee9421a309624c72f6f7cbfca2494ded0"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_each_doc_version_is_at_least_the_planned_number",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "cdb4e6a6f6594900fdf16999ddee0bf33b691034ef10883f7629714ce3ca1323",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "rename only of a test frozen red at step 9 (versions 9,3,3,16,19,2 failed); body unchanged",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "cdb4e6a6f6594900fdf16999ddee0bf33b691034ef10883f7629714ce3ca1323"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_each_doc_has_a_practice_page_line_right_after_the_local_changes_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a327d75315a288614dc3a51633dbc6dce3c9fc03accebae3de91548cf7015e37",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "strengthened after name review; first frozen red at step 9 (all six docs failed)",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the test never checked the local line it claims to follow; added body[0] == the local line",
+        "date": "2026-11-19",
+        "step": 9,
+        "hash": "0028544ead9e55cddb388e728798645a7460aa1c1bc9a6c95faa41e62fcad336"
+      },
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "a327d75315a288614dc3a51633dbc6dce3c9fc03accebae3de91548cf7015e37"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_origin_row_says_no_script_writes_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "57f5c5dfdc9cc6dac6293878c90384bd339b868fadacd4b8a2b3e867071b11c6",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_standalone.py",
+      "exit": 1,
+      "tail": "FAIL test_the_rubric_span_holds_the_repository_sentence: the span `tier_rubric_text()` returns carries the new repository reading sentence  [### tier rubric From [wiki-authoring-best-practices.md principle 7](./wiki-authoring-best-practices.md): | Tier | Value | Source type | |---|---|---| | 1 | `1` | Peer-reviewed / primary \u2014 papers, arXi]\nFAIL test_the_rubric_span_lacks_the_old_repository_cell_text: the span is non-empty and no longer says 'code read beyond the README'  [### tier rubric\nFrom [wiki-authoring-best-practices.md principle 7](./wiki-authoring-best-practices.md):\n| Tier | Value | Source type |\n|---|---|---|\n| 1 | `1` | Peer-reviewed / primary \u2014 papers, ar]\nFAIL test_status_row_says_wiki_promote_strips_proposed: a `status` row names `proposed` and says `wiki-promote` strips it\nFAIL test_origin_row_says_the_agent_stamps_it_per_the_claude_md_template: the `origin` row says the agent stamps it, following the CLAUDE.md template  [| `origin` | enum | One of: `inline`, `wrap-up`, `wiki-update`, `wiki-cycle`. Which skill/path filed this entry. Useful at `/wiki-promote --review` time to spot whether the agent filed it during the session (inline) or batched at session end (wrap-up). Default if omitted: `wiki-update`. |]\nFAIL test_origin_row_says_no_script_writes_it: the `origin` row says no script writes it  [| `origin` | enum | One of: `inline`, `wrap-up`, `wiki-update`, `wiki-cycle`. Which skill/path filed this entry. Useful at `/wiki-promote --review` time to spot whether the agent filed it during the session (inline) or batched at session end (wrap-up). Default if omitted: `wiki-update`. |]\nPASS test_origin_row_keeps_its_four_values: the `origin` row still lists inline, wrap-up, wiki-update, wiki-cycle\nFAIL test_cycle_id_row_says_nothing_in_the_install_writes_it: a `cycle_id` row says no script, skill, template or agent writes it into an entry\n28/35 passed",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "57f5c5dfdc9cc6dac6293878c90384bd339b868fadacd4b8a2b3e867071b11c6"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_cycle_id_row_says_nothing_in_the_install_writes_it",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a40006256e6e6dc547bebe2b8d0f1421c9a86dbac7c3f7861c05e24322d25876",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_standalone.py",
+      "exit": 1,
+      "tail": "FAIL test_the_rubric_span_holds_the_repository_sentence: the span `tier_rubric_text()` returns carries the new repository reading sentence  [### tier rubric From [wiki-authoring-best-practices.md principle 7](./wiki-authoring-best-practices.md): | Tier | Value | Source type | |---|---|---| | 1 | `1` | Peer-reviewed / primary \u2014 papers, arXi]\nFAIL test_the_rubric_span_lacks_the_old_repository_cell_text: the span is non-empty and no longer says 'code read beyond the README'  [### tier rubric\nFrom [wiki-authoring-best-practices.md principle 7](./wiki-authoring-best-practices.md):\n| Tier | Value | Source type |\n|---|---|---|\n| 1 | `1` | Peer-reviewed / primary \u2014 papers, ar]\nFAIL test_status_row_says_wiki_promote_strips_proposed: a `status` row names `proposed` and says `wiki-promote` strips it\nFAIL test_origin_row_says_the_agent_stamps_it_per_the_claude_md_template: the `origin` row says the agent stamps it, following the CLAUDE.md template  [| `origin` | enum | One of: `inline`, `wrap-up`, `wiki-update`, `wiki-cycle`. Which skill/path filed this entry. Useful at `/wiki-promote --review` time to spot whether the agent filed it during the session (inline) or batched at session end (wrap-up). Default if omitted: `wiki-update`. |]\nFAIL test_origin_row_says_no_script_writes_it: the `origin` row says no script writes it  [| `origin` | enum | One of: `inline`, `wrap-up`, `wiki-update`, `wiki-cycle`. Which skill/path filed this entry. Useful at `/wiki-promote --review` time to spot whether the agent filed it during the session (inline) or batched at session end (wrap-up). Default if omitted: `wiki-update`. |]\nPASS test_origin_row_keeps_its_four_values: the `origin` row still lists inline, wrap-up, wiki-update, wiki-cycle\nFAIL test_cycle_id_row_says_nothing_in_the_install_writes_it: a `cycle_id` row says no script, skill, template or agent writes it into an entry\n28/35 passed",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "a40006256e6e6dc547bebe2b8d0f1421c9a86dbac7c3f7861c05e24322d25876"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_origin_row_says_the_agent_stamps_it_per_the_claude_md_template",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6fdb30cacccc8b5b212ef0bf99c60e2e6951f8d4d75fcda2badd98ed5f264372",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "doc row already carries the clause; strengthened assertion met by the existing text",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the stamp and the template asserted as one contiguous clause",
+        "date": "2026-11-19",
+        "step": 10,
+        "hash": "a9009e8fd8af1ff446abcad88d8697d60f57dd418ea9f64db650bb7e6984e5fb"
+      },
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "6fdb30cacccc8b5b212ef0bf99c60e2e6951f8d4d75fcda2badd98ed5f264372"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_origin_row_still_lists_its_four_values",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "64c140e86f64f527af8ff241159dad0a596e4660e2c16049e67528e80a68dfe0",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "rename of test_origin_row_keeps_its_four_values after name review round 1 (presence, not exactness); bite shown by deleting wiki-cycle from the row: the test failed, then reverted",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "64c140e86f64f527af8ff241159dad0a596e4660e2c16049e67528e80a68dfe0"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_status_row_says_wiki_promote_strips_proposed",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "16253a1392efe2711c9d01c48f70b20d7d331f8da6b8cff8364315cc084b12c6",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "assertion strengthened after the doc row passed the weaker form; the strengthened form was met by editing the doc row in the same round",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: assertion tied to the strip object, the proposed line",
+        "date": "2026-11-19",
+        "step": 10,
+        "hash": "222e863f559d7b255d5aa814b9cb164f0344182beb9567c830209929f685c858"
+      },
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "16253a1392efe2711c9d01c48f70b20d7d331f8da6b8cff8364315cc084b12c6"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_precedence_entry_names_the_local_folder_path_for_a_doc",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "ec368f93b5ac44e643b37b3c0c16c46ac5a54478bffadaad5ebfbb145dfe8d35",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_standalone.py",
+      "exit": 1,
+      "tail": "PASS test_the_rubric_span_lacks_the_old_repository_cell_text: the span is non-empty and no longer says 'code read beyond the README'\nPASS test_status_row_says_wiki_promote_strips_proposed: a `status` row names `proposed` and says `wiki-promote` strips it\nPASS test_origin_row_says_the_agent_stamps_it_per_the_claude_md_template: the `origin` row says the agent stamps it, following the CLAUDE.md template\nPASS test_origin_row_says_no_script_writes_it: the `origin` row says no script writes it\nPASS test_origin_row_still_lists_its_four_values: the `origin` row still lists inline, wrap-up, wiki-update, wiki-cycle\nPASS test_cycle_id_row_says_nothing_in_the_install_writes_it: a `cycle_id` row says no script, skill, template or agent writes it into an entry\nFAIL test_precedence_entry_names_the_local_folder_path_for_a_doc: the rendered precedence entry for the framework-contract docs names `wiki/best-practices/local/<doc name>`  [1. **Framework-contract docs** \u2014 the docs under `C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpna_vrhoq/vault/notebooks/global-toolset/wiki/best-practices/framework/` (the global toolset) carrying `framework-contract: true` (the frontmatter spec, the authoring principles, the cycle step contra]\nFAIL test_precedence_entry_says_to_read_the_local_file_after_the_framework_doc: the entry says to read the local file after the framework doc  [1. **Framework-contract docs** \u2014 the docs under `C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpna_vrhoq/vault/notebooks/global-toolset/wiki/best-practices/framework/` (the global toolset) carrying `framework-contract: true` (the frontmatter spec, the authoring principles, the cycle step contra]\nFAIL test_precedence_entry_points_to_the_local_changes_line: the entry points to the doc's \"Local changes\" line for the order  [1. **Framework-contract docs** \u2014 the docs under `C:/Users/mark/AppData/Local/Temp/2025-05-10_Temp/tmpna_vrhoq/vault/notebooks/global-toolset/wiki/best-practices/framework/` (the global toolset) carrying `framework-contract: true` (the frontmatter spec, the authoring principles, the cycle step contra]\nPASS test_rendered_template_lacks_the_old_toolset_framework_path: the rendered CLAUDE.md is non-empty and has no `project/best-practices/framework`\nPASS test_precedence_entry_does_not_copy_the_local_changes_sentence: the entry exists and carries neither 'where they differ' nor 'local file wins' from the doc line\n37/40 passed",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "ec368f93b5ac44e643b37b3c0c16c46ac5a54478bffadaad5ebfbb145dfe8d35"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_precedence_entry_says_to_read_the_local_file_after_the_framework_doc",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "91323cd7e83157751f0bef36f7d9ae39ef93e6ca5217e933f3e5f2f40f6f192a",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "re-frozen after strengthening; first red witnessed at the original freeze (exit 1); green with the template line",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the assertion did not tie 'it' to the local path; now checks the local path and the read-after clause as one phrase",
+        "date": "2026-11-19",
+        "step": 12,
+        "hash": "1d25a599c0e27fad90cc41530fc83199414b671f3d06fac4938a2352b8ddda2d"
+      },
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "91323cd7e83157751f0bef36f7d9ae39ef93e6ca5217e933f3e5f2f40f6f192a"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_precedence_entry_points_to_the_local_changes_line",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "6427e2ab1cf08f596091601e2ff2c88b27027a1b57c7be1cb5f5b753d3020eea",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "re-frozen after strengthening; first red witnessed at the original freeze (exit 1); green with the template line",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: 'for the order' unchecked; now checks the parenthesis that says the line gives the order",
+        "date": "2026-11-19",
+        "step": 12,
+        "hash": "ae5fe28a81eebfbee1abc614d816e3c25efd2a7a299914c7378ee0632035e481"
+      },
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "6427e2ab1cf08f596091601e2ff2c88b27027a1b57c7be1cb5f5b753d3020eea"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
+  },
+  {
+    "file": "tests/scripts/test_standalone.py",
+    "test_name": "test_precedence_entry_does_not_copy_the_local_changes_sentence",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "9ccaf98728860c24d87ada32d4525c572966bd183f6216b9c82d13fd19d92cb5",
+    "frozen_at_step": 4,
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "guard, passes today; bite of the 'where they differ' arm shown by a transient mutant, reverted; the added fragments were not mutated",
+      "date": "2026-11-19"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: only two fragments of the sentence were checked; now four distinctive fragments",
+        "date": "2026-11-19",
+        "step": 12,
+        "hash": "db594932104ad3a7838b86e06126bdf256a8c6f08d9fccf72d8b6476a3688455"
+      },
+      {
+        "reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed",
+        "date": "2026-12-30",
+        "step": 4,
+        "hash": "9ccaf98728860c24d87ada32d4525c572966bd183f6216b9c82d13fd19d92cb5"
+      }
+    ],
+    "unfrozen_reason": "lint clean-up of a file this change edits: the variable l renamed ln in shared helpers (syntax tree equal but for the name); no assertion changed"
   }
 ]

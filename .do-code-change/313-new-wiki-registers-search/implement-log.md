@@ -57,3 +57,6 @@ Mark was told "I'll ask before going over $20" for both runs together. This run 
 Rule: `.claude/do-code-change.json`, `mutation_decision.scope`. Script: `hand-mutation.py.txt` here; bugs planted in scratch copies of HEAD, never in the repo. Unmutated copy green; 31 of 33 killed, the canary included.
 Survivors, both `scripts/new-wiki.py` lines 948-949: the 120 s limit removed, and `TimeoutExpired` not caught. Only a test that waits out the limit, or a new knob to shorten it, would kill them. Nobody has seen `qmd collection add` hang; not tested, on purpose.
 The orchestrating session also ran `test_global_toolset.py` (91/91) and `test_seeded_local_files.py` (exit 0), which the builder had not.
+
+## Pre-review clean-up (orchestrating session, 2026-12-30)
+The first Pre-review run was red on ruff (18 findings, all in lines older than this change) and floor-guard (the `noqa: E402` on four import lines this change wrote or edited). Cleaned rather than excepted, as Mark chose on 2026-12-27 (change 298): unused imports and empty f-strings removed, `l` renamed `ln` (syntax trees equal but for the name), the four markers gone by moving the imports. 14 older frozen tests of `test_standalone.py` re-frozen with that reason: they share the renamed helpers, no assertion changed. Second run: every check green.

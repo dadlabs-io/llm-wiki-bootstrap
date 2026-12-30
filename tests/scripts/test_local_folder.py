@@ -12,18 +12,18 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import _wiki_config as wc
+from _fake_qmd import logging_qmd
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-sys.path.insert(0, str(ROOT / "scripts"))
-import _wiki_config as wc
-from _fake_qmd import logging_qmd  # noqa: E402
 
 # every Phase B run here gets a stand-in qmd, never the machine's (task #313)
 STAND_IN = tempfile.TemporaryDirectory()

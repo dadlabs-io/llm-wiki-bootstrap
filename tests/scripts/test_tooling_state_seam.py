@@ -16,6 +16,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from _fake_qmd import logging_qmd
+
 ROOT = Path(__file__).resolve().parents[2]
 td = tempfile.TemporaryDirectory()
 HOME = Path(td.name) / "home"
@@ -26,7 +28,6 @@ for k in ("WIKI_TOOLING_STATE", "WIKI_TOOLING_DRY_RUN"):
     os.environ.pop(k, None)
 sys.path.insert(0, str(ROOT / "scripts"))
 import _install_tooling as it  # noqa: E402  (imported after the home is moved, so its ~ is the temporary one)
-from _fake_qmd import logging_qmd  # noqa: E402
 
 # the Phase B run below gets a stand-in qmd, never the machine's (task #313)
 STAND_IN = tempfile.TemporaryDirectory()
