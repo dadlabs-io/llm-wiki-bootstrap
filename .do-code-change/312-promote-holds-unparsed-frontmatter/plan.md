@@ -1,0 +1,64 @@
+# Plan: wiki-promote holds an entry whose frontmatter does not parse (task #312)
+
+Classification: vertical slice, one step of code and one of wording. Size: small.
+
+## Problem Statement
+`wiki-promote.py` judges a staged entry by its sidecar only. An entry whose own frontmatter does not parse is promoted, and only the lint finds it afterwards.
+
+## Solution
+Both places that judge a staged entry, `--check` and the promote loop, also run the lint's frontmatter check on the entry. An entry with an error is held the way a bad sidecar is: it stays staged, the reason is printed, `--check` exits 1 and a promotion exits 4.
+
+## Implementation Decisions
+- One small function in the promote script: `_frontmatter_problem(md_path) -> str | None`. It returns None when the check gives no ERROR, else one string: `the entry's frontmatter does not parse (<code>: <detail>)`, the findings joined by `; ` when there are several.
+- It is asked only when the sidecar gives no problem, so an entry with both faults shows the sidecar's first, as today.
+- The held line for this reason ends `correct the entry's frontmatter and re-run`, never "fix the sidecar". The existing hints for the other reasons are unchanged.
+- The hold comes before the unsure question, the `--review` prompt and any write, like the other problems. `--reject-all` still rejects such an entry.
+- A file that cannot be read raises, as it does today at promotion: that is the catch-all.
+
+## Testing Decisions
+- Seam: `wiki-promote.py` run as a command on a throwaway notebook with a stand-in qmd, read from its exit code, its output and the files on disk (the seam `tests/scripts/test_checker_hold.py` uses).
+- manual: step 2 — each changed line read against step 1's tests, and the install status
+
+## Out of Scope
+- Repairing the frontmatter, other entry checks at promotion, and entries already in the wiki.
+- The lint, `wiki-update.py` and `check_frontmatter_loadable` itself.
+
+## Scope
+- scripts/wiki-promote.py
+- tests/scripts/test_frontmatter_hold.py
+- skills/wiki-promote/SKILL.md
+- skills/wiki-promote/wiki-seed/wiki-promote.md
+- INSTALL-INVENTORY.md
+- CHANGELOG.md
+- tests/skills/PENDING.md
+
+## Docs
+- skills/wiki-promote/wiki-seed/wiki-promote.md: an entry whose frontmatter does not parse is held too, and how to release it
+- INSTALL-INVENTORY.md: the promote script's description, what it holds
+- CHANGELOG.md: the change
+- tests/skills/PENDING.md: the script test is the proof, no suite run
+- wiki:project/architecture/30-the-research-cycle.md: Step 2.5, what `--check` names
+- wiki:project/architecture/50-quality-and-promotion.md: what the promote script never promotes
+- wiki:project/decisions/decision-frontmatter-loadability-gate-2026-09-08.md: a dated line, the same check now also holds a staged entry
+
+## Invariants
+- An entry with a bad sidecar or an uncorrected checker `fix` is still held, with its present hint: pinned by step 1's sidecar check and `tests/scripts/test_checker_hold.py`.
+- An unsure repo entry is still held until the user's yes: pinned by `tests/scripts/test_unsure_hold.py`.
+
+## Decisions needed
+none
+
+## Steps
+1. An entry whose frontmatter does not parse is held, and the others go through — done when `uv run python tests/scripts/test_frontmatter_hold.py` passes with checks for:
+   - Expected: of two staged entries, one titled with unescaped inner double quotes, `--auto` promotes the good one
+   - Expected: an entry whose frontmatter gives only a WARNING (an unquoted ` #` in a value) is promoted
+   - Failures: the badly titled entry → `--check` exits 1 and names it with `frontmatter-yaml-parse`; `--auto` exits 4, its held line says to correct the entry's frontmatter and does not say "fix the sidecar", the entry and its sidecar are still staged, and nothing of it is in the wiki
+   - Failures: `--review` holds it without asking about it
+   - Expected: once its title is corrected, `--check` exits 0 and `--auto` promotes it
+   - Invariant: an entry with a sidecar that is not valid JSON is still held and its line still says "fix the sidecar"
+   - The script's own help text and docstring name the new reason
+   - uses: check_frontmatter_loadable, in the shared entry checks. New function `_frontmatter_problem`, searched for: frontmatter, loadable, "does not parse", found the same call in wiki-update's filing gate, the lint and the installer; each formats its own message around the shared check, so nothing is shared or migrated
+   - Loop over live data: one parse per staged entry, 113 at the most seen; no nested loop
+   Trivial stakes: no
+2. `/wiki-promote`'s section on held entries names the new reason and how to release it — done when the section and each `## Docs` entry are read against step 1's tests and, after `install-wiki.ps1 -RefreshOnly`, `uv run python scripts/new-wiki.py --mode status` says installed and current.
+   Trivial stakes: yes — wording only; no behaviour changes
