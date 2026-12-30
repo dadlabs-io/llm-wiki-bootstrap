@@ -19,3 +19,10 @@ Load-bearing: yes; question 4 reversed the recommendation and added the paid run
 ## Second plan review — 2026-12-30
 On the plan revised for answer 4: five findings, all plan errors, applied by the session; no choice and no dispute, so nothing more to ask Mark. `--red-green` is replaced by the before-run and the after-run, because every session runs the live clone's script. Two new cases, not one (tests/skills/README.md asks for two): to be told to Mark. Expected $12-20 for both runs, told to him on Discord; asked again before any run that would pass $20.
 "Step 3's Trivial stakes" in answer 4 is now step 4.
+
+## Docs step — 2026-12-30
+docs: notebook commit 476d52a22a291dbbe66e2d60641a5b4607432fb9 (HEAD before: 6215dd41801ad19231b13ea4401cea3eae57cee6); pages 00, 10, 40 and 95 of `wiki/project/architecture/`.
+Left for the docs revisit:
+- `tests/skills/PENDING.md`, new-wiki row: the two case ids, both runs' stamps, results and cost, and what no case shows. The row's method and 26-session count are the plan's.
+- Page 95: 90 script tests and 265 cases count one new test file and two new cases that did not exist when it was written.
+- Page 40, known gaps: the Mac/Linux line rests on qmd's source, not on a run.

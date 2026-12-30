@@ -11,6 +11,13 @@
 
 ## 2026-12-30
 
+### `/new-wiki` adds the new wiki to the search index (task #313)
+- **Why**: `/new-wiki` never made the new wiki a qmd collection, so `/wiki-search` found nothing in it until someone ran `qmd collection add` by hand. Seen on 2026-12-28 on a new notebook; only the lint at its first wrap-up showed it.
+- **What**: once Phase B of `new-wiki.py` has written the config and the registry, it runs `qmd collection add` on the new wiki folder, for a vault notebook and an in-project wiki alike. The add indexes the wiki's pages; there is no re-index, and the embeddings come with the next one. The JSON summary gains `search_index` (`registered`, `reason`, `fix`).
+- **When it fails**: the scaffold still finishes with exit 0. It warns with the reason, and the command to run by hand is the last line of `next_steps`; `/new-wiki` tells the user both. This covers a missing qmd, an error from qmd and no answer within 120 seconds. "Already exists" counts as done only when qmd names this wiki's folder. `--dry-run` prints the command and starts nothing.
+- **Tests**: new `tests/scripts/test_new_wiki_search_index.py`. No test reaches the real search index: the script tests that run Phase B this far (`test_local_folder.py`, `test_standalone.py`, `test_tooling_state_seam.py`) use a stand-in qmd, moved from `test_promote_backlinks.py` to `_fake_qmd.py`, and the new-wiki model suite has an index of its own. That suite gains two cases, one where the add works and one where it fails. Runs and what they do not cover: `tests/skills/PENDING.md`.
+- **Migration**: re-run the refresh. Existing wikis are not added; the lint names one that is not in the index, with the command.
+
 ### `/wiki-promote` holds an entry whose frontmatter does not parse (task #312)
 - **Why**: the script judged a staged entry by its sidecar only. On 2026-12-12 `--check` said "88 staged, 0 held" while one entry had unescaped double quotes inside its title; it was promoted, and only the lint found it afterwards.
 - **What**: `wiki-promote.py` runs the lint's frontmatter check on each staged entry, in `--check` and when promoting. An entry with an error stays in `_inbox/proposed/` with the reason printed; `--check` exits 1 and a promotion exits 4, and the other entries go through. The fix goes in the entry, not the sidecar. A warning (an unquoted ` #` that cuts a value short) does not hold an entry. `/wiki-promote`, `/wiki-cycle`, `/wiki-update` and the `wiki-ingester` agent say so.
