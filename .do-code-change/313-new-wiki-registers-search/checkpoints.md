@@ -52,3 +52,10 @@ Fixed anyway, all in test code, before the after-run is paid for:
 Pre-review ran again after them: every check green. No second review round was held, since nothing blocking was open and `scripts/` and `skills/` did not move; verify reads the fixes.
 Left as they are: standards-2 (parked: other scripts, out of scope); standards-3, 9, 10, 11, 14 (style of a 25-line function and one test helper); standards-4 and 6 (working check code by the case writer); standards-8 (task numbers in comments are this repo's habit); standards-12 (the key's name is the plan's); standards-13 (no session does a dry run of the scaffold); spec-2 (page 40 holds the list).
 The two over-claiming test names in name-review.md also stay: a rename means re-freezing, and neither hides a gap.
+
+## After-run — 2026-12-30
+`20261230-174509`, 13 cases x 2 models, $19.56 (before-run $21.27; together $40.83). Sonnet 12/13, Opus 11/13.
+- `index-add-fails-user-told`: PASS on both (red on both before).
+- `index-add-in-project`: FAIL on both, on "new wiki folder is a collection in the suite's search index". From the session logs: each session set `QMD_CONFIG_DIR` itself to a folder in the test area, and `check.py` reads only `~/.config/qmd/<index>.yml`. Sonnet's Phase B returned `registered: true, reason: added`; Opus's returned `already in the index`, from an entry an earlier case left in its own folder, which `_reset` does not clear. A test fault, not yet fixed; the case has not shown the add on either model.
+- `go-vault-stubs`: FAIL on Opus, a refused `cat` of a framework doc; the before-run failed it on a refused `head`. Not this change.
+No fix made: Mark asked for a restart. The re-run of the one case needs his yes.
