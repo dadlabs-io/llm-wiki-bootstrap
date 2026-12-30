@@ -27,6 +27,9 @@ Both places that judge a staged entry, `--check` and the promote loop, also run 
 - scripts/wiki-promote.py
 - tests/scripts/test_frontmatter_hold.py
 - skills/wiki-promote/SKILL.md
+- skills/wiki-cycle/SKILL.md
+- skills/wiki-update/SKILL.md
+- agents/wiki-ingester/AGENT.md
 - skills/wiki-promote/wiki-seed/wiki-promote.md
 - INSTALL-INVENTORY.md
 - CHANGELOG.md
@@ -36,7 +39,7 @@ Both places that judge a staged entry, `--check` and the promote loop, also run 
 - skills/wiki-promote/wiki-seed/wiki-promote.md: an entry whose frontmatter does not parse is held too, and how to release it
 - INSTALL-INVENTORY.md: the promote script's description, what it holds
 - CHANGELOG.md: the change
-- tests/skills/PENDING.md: the script test is the proof, no suite run
+- tests/skills/PENDING.md: a row for each skill or agent whose wording changes; the script test is the proof, no suite run
 - wiki:project/architecture/30-the-research-cycle.md: Step 2.5, what `--check` names
 - wiki:project/architecture/50-quality-and-promotion.md: three places: who uses the frontmatter check (Loadability), what `--check` and the promote loop judge (the `_load_sidecar()` item), and what the promote script never promotes
 - wiki:project/decisions/decision-frontmatter-loadability-gate-2026-09-08.md: a dated line, the same check now also holds a staged entry
@@ -60,7 +63,8 @@ none
    - uses: check_frontmatter_loadable, in the shared entry checks. New function `_frontmatter_problem`, searched for: frontmatter, loadable, "does not parse", found the same call in wiki-update's filing gate, the lint and the installer; each formats its own message around the shared check, so nothing is shared or migrated
    - Loop over live data: one parse per staged entry, 113 at the most seen; no nested loop
    Trivial stakes: no
-2. `/wiki-promote`'s section on held entries names the new reason and how to release it — done when the section and each `## Docs` entry are read against step 1's tests; after `install-wiki.ps1 -RefreshOnly`, `uv run python scripts/new-wiki.py --mode status` says installed and current; and the refreshed `notebooks/global-toolset` is committed in project-notebooks, by path.
+2. `/wiki-promote`'s section on held entries names the new reason and how to release it — done when the section, the three other texts below and each `## Docs` entry are read against step 1's tests; after `install-wiki.ps1 -RefreshOnly`, `uv run python scripts/new-wiki.py --mode status` says installed and current; and the refreshed `notebooks/global-toolset` is committed in project-notebooks, by path.
    - The release bullet names the usual cause, since the parser's text for it ("while parsing a block mapping") names no field: a double quote inside a double-quoted title, to be written `\"`
+   - `/wiki-cycle`'s, `/wiki-update`'s and the `wiki-ingester` agent's text on `--check` each gain one clause: the fault it names may be in the entry's frontmatter, to be corrected there, not in the sidecar
    - The skill's Don't line on modifying an entry during promotion gains the exception "except to release a held entry, as above"
    Trivial stakes: yes — wording only; no behaviour changes
