@@ -52,15 +52,15 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 # Atomic-write helper (icarus §8).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _atomic_io import atomic_write_text  # noqa: E402
-from _entry_checks import add_related_link, check_frontmatter_loadable, split_frontmatter  # noqa: E402
-from _repo_raw import is_github_repo_raw, trim_repo_raw  # noqa: E402
-from _source_identity import github_repo_link  # noqa: E402
+from _atomic_io import atomic_write_text
+from _entry_checks import add_related_link, check_frontmatter_loadable, split_frontmatter
+from _repo_raw import is_github_repo_raw, trim_repo_raw
+from _source_identity import github_repo_link
 
 
 # Path-resolution helpers live in the shared _wiki_config module (single
@@ -69,7 +69,6 @@ from _source_identity import github_repo_link  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _wiki_config import (  # noqa: E402
     resolve_vault_topic as _resolve_vault_topic,
-    default_vault as _default_vault,
     default_topic as _default_topic,
     MERGED_TAXONOMY,
 )
@@ -821,7 +820,7 @@ def main():
                 state = ", corrected" if chk.get("corrected") else ""
                 print(f"  Checker: {chk.get('verdict')}{state} (report: {chk.get('report') or 'not named'})")
             if meta.get("suggested_backlinks"):
-                print(f"  Backlinks to add:")
+                print("  Backlinks to add:")
                 _bls = _normalize_backlinks(meta, meta.get("title") or md_path.stem, md_path.stem)
                 for bl in _bls[:5]:
                     print(f"    - {bl['file']}")

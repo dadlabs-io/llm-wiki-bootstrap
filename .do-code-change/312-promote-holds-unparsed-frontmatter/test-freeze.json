@@ -3,11 +3,11 @@
     "file": "tests/scripts/test_frontmatter_hold.py",
     "test_name": "test_frontmatter_hold",
     "hash_of": "file",
-    "hash": "083ff4f7a62dbf19064d7b45223701f55a2d8796b2e79bdc178fe5963409784f",
-    "frozen_at_step": 1,
+    "hash": "423450105939f069c1362f62cf6ed945d6ff7e9429df9f639e3dfc3c808cdcd8",
+    "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-30",
     "green_reason": {
-      "reason": "the code already does this; bite proven by the surviving mutants M10, M15, M16 re-run against these checks",
+      "reason": "docstring-only edit of a passing test, so it cannot fail first; the checks are unchanged, red 8/20 before the change and bite shown by the hand mutation pass in implement-log.md",
       "date": "2026-12-30"
     },
     "unfreezes": [
@@ -16,8 +16,14 @@
         "date": "2026-12-30",
         "step": 1,
         "hash": "083ff4f7a62dbf19064d7b45223701f55a2d8796b2e79bdc178fe5963409784f"
+      },
+      {
+        "reason": "docstring date removed for the prescan; no check changed",
+        "date": "2026-12-30",
+        "step": "fix-1",
+        "hash": "423450105939f069c1362f62cf6ed945d6ff7e9429df9f639e3dfc3c808cdcd8"
       }
     ],
-    "unfrozen_reason": "three checks added after the hand mutation pass: sidecar-first in --check, hold before the unsure question, --reject-all still rejects (plan Implementation Decisions); no earlier check changed"
+    "unfrozen_reason": "docstring date removed for the prescan; no check changed"
   }
 ]

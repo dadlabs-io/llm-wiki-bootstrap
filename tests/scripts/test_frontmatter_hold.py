@@ -4,7 +4,7 @@ shipped.
 
     uv run python tests/scripts/test_frontmatter_hold.py    # exit 0 = every check passed
 
-On 2026-12-12 `wiki-promote --check` said "88 staged, 0 held" while one entry had a title with unescaped inner double
+Once `wiki-promote --check` said "88 staged, 0 held" while one entry had a title with unescaped inner double
 quotes: the script judged an entry by its sidecar only, so the entry was promoted and only the lint caught it. Now both
 places that judge a staged entry run the lint's `check_frontmatter_loadable` too, and an ERROR holds the entry like a
 bad sidecar (HELD, exit 4; `--check` exit 1). A WARNING holds nothing. No network: qmd is a stand-in.

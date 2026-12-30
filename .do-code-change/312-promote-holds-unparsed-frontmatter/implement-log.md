@@ -41,3 +41,6 @@ Second pass, final test (23 checks; baselines 23/23, 12/12, 36/36). Every kill i
 
 M19 and M20 change docstring prose only, no behaviour. The plan's "docstring names the new reason" is pinned by M18's paragraph. No check was added for them.
 The unchanged `fix = "" if "checker" in problem` line (re-placed by the edit, not changed) and the import got no mutant.
+
+## Pre-review fix (no logic change, mutation pass not rerun)
+Date removed from the test's docstring (re-frozen with its reason); the four `# noqa: E402` markers in the first import block, the unused `timezone` and `default_vault` imports and one placeholder-less f-string removed from scripts/wiki-promote.py.
