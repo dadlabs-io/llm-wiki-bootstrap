@@ -16,7 +16,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from _fake_qmd import logging_qmd
+from _fake_qmd import use_logging_qmd
 
 ROOT = Path(__file__).resolve().parents[2]
 td = tempfile.TemporaryDirectory()
@@ -30,8 +30,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import _install_tooling as it  # noqa: E402  (imported after the home is moved, so its ~ is the temporary one)
 
 # the Phase B run below gets a stand-in qmd, never the machine's (task #313)
-STAND_IN = tempfile.TemporaryDirectory()
-os.environ["WIKI_QMD_BIN"] = str(logging_qmd(Path(STAND_IN.name))[0])
+use_logging_qmd()
 
 results: list[tuple[bool, str]] = []
 

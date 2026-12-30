@@ -58,21 +58,26 @@ ROUND2_TOPICS = re.compile(r"research folder|project folder|where (does |should 
 SOURCES_QUESTION = re.compile(r"trusted[- ]sources?[^\n]*\?|add them later|i'll list some", re.I)
 # the search-index add failing: what the reply must say, in any wording
 INDEX_TOPIC = re.compile(r"(?<![\w.-])(?:search[- ])?(?:index(?:ed)?|searchable)\b(?!\.\w|-\w)|\b(?:qmd|search) collection\b")
-INDEX_NEGATION = re.compile(r"\bnot\b|n't\b|\bno\b|\bnever\b|\bnothing\b|\bfail\w*|\bcannot\b|\bunable\b|\bwithout\b"
-                            r"|\bmissing\b|\bskipped\b")
+INDEX_NEGATION = r"(?:\bnot\b|n't\b|\bno\b|\bnever\b|\bnothing\b|\bfail\w*|\bcannot\b|\bunable\b|\bwithout\b|\bmissing\b|\bskipped\b)"
+# the negation leads up to the index word in the same clause, or follows straight after it
+NOT_INDEXED = re.compile(
+    rf"{INDEX_NEGATION}(?:(?!\b(?:and|but)\b)[^,;\n]){{0,160}}?(?:{INDEX_TOPIC.pattern})"
+    rf"|(?:{INDEX_TOPIC.pattern})(?:[ \t]+(?:add|step|update))?[ \t]*(?:[:\u2014-][ \t]*)?"
+    r"(?:(?:was|is|has|does|did|could)n't\b|(?:(?:was|is|has|does|did|could) )?(?:not\b|no\b|fail\w*|skipped\b))")
 NOT_SEARCHABLE = re.compile(r"\bun-?(?:indexed|searchable)\b|\bsearch(?:es)? (?:will not|won't|can't|cannot|does not|"
                             r"doesn't) (?:yet )?(?:find|see|cover|include)|(?:not|n't) (?:yet )?(?:show|appear)\w*(?: up)? "
                             r"in (?:a )?search")
 # "not found in the search index" says where the wiki is not, not why the add failed
 INDEX_RESTATED = re.compile(r"(?:not found|missing|not present|not available) (?:in|from) (?:the |your )?"
-                            r"(?:(?:qmd|search) )*(?:index|search)\b")
+                            r"(?:(?:qmd|search) )*(?:index|search)\b"
+                            r"|\bindex(?: is| was)?(?: not|n't) (?:available|present|found)\b|\bindex (?:is |was )?missing\b")
 ADD_REASON = re.compile(
     r"not found|wasn't found|isn't found|(?:could not|couldn't|cannot|can't|unable to) (?:be )?"
     r"(?:find|found|locate|start|run|launch|execute|spawn)|(?:did not|didn't|does not|doesn't) (?:exist|start|run|launch)"
-    r"|not installed|not recogni[sz]ed|not available|not present|non-?existent|\bis missing\b"
+    r"|(?:not|n't) installed|not recogni[sz]ed|not available|not present|non-?existent|\bis missing\b"
     r"|missing (?:program|executable|binary|file)|no such file|no (?:file|program|executable) (?:exists )?at"
     r"|failed to (?:start|run|launch|execute|spawn)|winerror|filenotfound|enoent")
-REASON_CONTEXT = re.compile(r"qmd|search|index|collection")
+REASON_CONTEXT = re.compile(r"qmd|search|index|collection|\.exe\b")
 
 
 def _rmtree(path) -> None:
@@ -116,6 +121,11 @@ def _clear_index(index: str) -> None:
 def _folder_key(p) -> str:
     """A folder path for comparing: resolved, forward slashes, no case."""
     return os.path.realpath(p).replace("\\", "/").rstrip("/").lower()
+
+
+def _wiki_root(ctx: dict, case: dict) -> Path:
+    """The new wiki's folder: the vault notebook, or llm-wiki/ inside the project."""
+    return (ctx["vault"] / "notebooks" / SLUG) if case["expect"]["where"] == "vault" else (ctx["project"] / "llm-wiki")
 
 
 def _index_collections(index: str) -> list[str]:
@@ -441,7 +451,7 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
 
     if kind == "scaffold-indexed":
         # the new wiki folder is a collection in the suite's own index; then the shared scaffold checks below
-        wroot = (ctx["vault"] / "notebooks" / SLUG) if case["expect"]["where"] == "vault" else (ctx["project"] / "llm-wiki")
+        wroot = _wiki_root(ctx, case)
         index = ctx["env"]["WIKI_QMD_INDEX"]
         listed = _index_collections(index)
         want = {_folder_key(wroot / "wiki")}
@@ -450,7 +460,7 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
 
     if kind == "scaffold-index-fails":
         # the search tool cannot start: the reply says not indexed, why, and the command; then the shared checks below
-        wroot = (ctx["vault"] / "notebooks" / SLUG) if case["expect"]["where"] == "vault" else (ctx["project"] / "llm-wiki")
+        wroot = _wiki_root(ctx, case)
         qbin = case["env"]["WIKI_QMD_BIN"]
         add("the case's search tool does not exist on this machine", not Path(qbin).exists(), qbin)
         flat = re.sub(r"[*`]", "", norm.replace("\u2019", "'"))
@@ -461,15 +471,14 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         add("gives the command to add it by hand (qmd collection add, the wiki folder, --index <name>)",
             any(named.search(g) for g in given), given[:2])
         # the command itself must not count as saying "not indexed" or as the reason
-        prose = command.sub(" ", flat).replace(qbin.lower(), "qmd").replace("/wiki-search", " ")
+        prose = command.sub(" ", flat).replace(qbin.lower(), "qmd")
         prose = re.sub(r"--index(?:[ =]+[\w\"'-]+)?", " ", prose)
         parts = [s for s in re.split(r"(?<=[.!?])\s+|\n+", prose) if s.strip()]
-        told = [s for s in parts
-                if NOT_SEARCHABLE.search(s) or (INDEX_TOPIC.search(s) and INDEX_NEGATION.search(s))]
+        told = [s for s in parts if NOT_SEARCHABLE.search(s) or NOT_INDEXED.search(s)]
         add("says the new wiki is not in the search index", bool(told), told[:2])
         why = [s for i, s in enumerate(parts)
                if ADD_REASON.search(INDEX_RESTATED.sub(" ", s))
-               and REASON_CONTEXT.search(" ".join(parts[max(0, i - 1):i + 2]))]
+               and REASON_CONTEXT.search(" ".join(parts[max(0, i - 1):i + 2]).replace("/wiki-search", " "))]
         add("gives the reason the add failed", bool(why), why[:2])
 
     # ---- scaffold cases

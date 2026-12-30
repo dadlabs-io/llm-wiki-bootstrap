@@ -42,3 +42,13 @@ Re-read against the build: all nine `## Docs` entries. Differences:
 - Page 40, Tests: the wiki-search suite has 10 cases, not 8. Older than this change; a count correction.
 Right as they were: the usage page, `INSTALL-INVENTORY.md`, `CHANGELOG.md`, `V2_ROADMAP.md`, pages 00, 10 and 95. Recounted: 90 script test files, 14 suites, 265 cases, 7 suites with their own index.
 For the review, read in qmd's source and not run: a folder that is already in the index is still reported as not added when qmd's message does not quote the folder's full path. That is a `--force` re-run on Mac/Linux (qmd says `'wiki' already exists`), and a folder added earlier under another name with `--name` (qmd says "A collection already exists for this path and pattern"). The command given then fails again. No page says so.
+
+## Review round 1 — 2026-12-30
+No critical, no important; 9 suggestions, 9 nits. The ledger read `met` on the recorded round, so no fix round was owed. Per-file blocking list: empty.
+Fixed anyway, all in test code, before the after-run is paid for:
+- standards-1, standards-5, spec-1 (`tests/skills/new-wiki/check.py`): eight edits by `eval-case-writer`, applied unchanged; 21 made-up replies and lists come out as wanted.
+- standards-7, standards-15: the three repeated stand-in blocks are one `use_logging_qmd()` in `_fake_qmd.py`.
+- around-1: the docstring now says "writes to the real search index"; the lint run it names only reads.
+Pre-review ran again after them: every check green. No second review round was held, since nothing blocking was open and `scripts/` and `skills/` did not move; verify reads the fixes.
+Left as they are: standards-2 (parked: other scripts, out of scope); standards-3, 9, 10, 11, 14 (style of a 25-line function and one test helper); standards-4 and 6 (working check code by the case writer); standards-8 (task numbers in comments are this repo's habit); standards-12 (the key's name is the plan's); standards-13 (no session does a dry run of the scaffold); spec-2 (page 40 holds the list).
+The two over-claiming test names in name-review.md also stay: a rename means re-freezing, and neither hides a gap.

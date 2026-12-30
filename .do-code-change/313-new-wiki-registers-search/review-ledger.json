@@ -1,0 +1,501 @@
+{
+  "schema": 1,
+  "diff_base": "b35251ad015cdd589c73131d03352e45000ea5ed",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-30T22:42:44Z",
+      "diff_sha256": "sha256:0ca4be8cec6101e44d1e756b2f20f79c1e2c84018f1afa94b3557e9a2a4fc7d9",
+      "findings_sha256": "sha256:ebcddcd2c777c18050a17a93bc0daf5c3820cae8dee86b43c75346624e31a811",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "standards-12",
+        "standards-13",
+        "standards-14",
+        "standards-15",
+        "spec-1",
+        "spec-2",
+        "around-1"
+      ],
+      "new": [
+        "standards-1",
+        "standards-2",
+        "standards-3",
+        "standards-4",
+        "standards-5",
+        "standards-6",
+        "standards-7",
+        "standards-8",
+        "standards-9",
+        "standards-10",
+        "standards-11",
+        "standards-12",
+        "standards-13",
+        "standards-14",
+        "standards-15",
+        "spec-1",
+        "spec-2",
+        "around-1"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:1362d6c171561ded815c8dfc2a48a0106880bc0f1559f94bedbe11d4bd3f828e",
+        "INSTALL-INVENTORY.md": "sha256:8516f8403a605a869e31470a4017107ecf98eda723f2d44c9860654a5f2d1804",
+        "V2_ROADMAP.md": "sha256:657948157cd1aee31896d045a0df35a1c74e75048370ce57d3bc11a34dc3350b",
+        "scripts/new-wiki.py": "sha256:b64ed9a034ede8f69270fd7f5c291bae8283708729055cdb4a0eb31e60698e37",
+        "skills/new-wiki/SKILL.md": "sha256:a8e3771cb67e4bdc9300e16756e99f01ba557443e7cfd668ecdd120077fa289e",
+        "skills/new-wiki/wiki-seed/new-wiki.md": "sha256:9b1b64689eebed6fc1f5423b44b4bce0edef5522eb3629916b1e735cca8c954e",
+        "tests/scripts/_fake_qmd.py": "sha256:304721a368a30b27965d608274429ba1cdbd36a9d797d6ca4a4c310a0dcbe5b6",
+        "tests/scripts/test_local_folder.py": "sha256:4051c049b1b051709599408adb48d5738381db8b44291a5375322a0ab611688d",
+        "tests/scripts/test_new_wiki_search_index.py": "sha256:e3ea2521bae9d2d41a39911bf99e5031ec4e066c42d410c482fe9a47c0a1b643",
+        "tests/scripts/test_promote_backlinks.py": "sha256:0f3b6b101d48ed91f2155fb5c0bd853238b55463dee0cec9248d5ecc48c533e7",
+        "tests/scripts/test_standalone.py": "sha256:8cd2bc6729dffe49c4beb303b38f6a9f1ba5dc01296c28b74b6c5b4a8cfe90f6",
+        "tests/scripts/test_tooling_state_seam.py": "sha256:4ea37b219262b885bfecdf4c7bf2a10a7d7ebe697f7b9e80b0f9f3550fd027e8",
+        "tests/skills/PENDING.md": "sha256:a6fbd13278313edabe532ab2c450b0c07646ad0efb95c653fe2372059025be42",
+        "tests/skills/new-wiki/cases.json": "sha256:f99aec5b26d76b226e74b4b811f8e50c1478a618f07d3f12f893a1a8e27dba72",
+        "tests/skills/new-wiki/check.py": "sha256:eaefb7458b69f3aa91a496533f30c7b52c4e66fb09e5609889f038593b010a15"
+      },
+      "notes": {
+        ".do-code-change/313-new-wiki-registers-search/budget.json": "sha256:7724d1e19c0318a819f876a15b6b497fb2994925f87eff471b590df08706796c",
+        ".do-code-change/313-new-wiki-registers-search/checkpoints.md": "sha256:972a175a3e1dffae1d8705611709164c428b9652b465ceaba0fbb23e844fb5ae",
+        ".do-code-change/313-new-wiki-registers-search/doubt-log.md": "sha256:1c372b0fd4a2228f3a406db732b0c7f503669689c498699085e7d5eb1912b010",
+        ".do-code-change/313-new-wiki-registers-search/hand-mutation.py.txt": "sha256:80d0deced6bd69989ac239e6416e14b0142b58d34dadfacda3f2cf591171ae6c",
+        ".do-code-change/313-new-wiki-registers-search/implement-log.md": "sha256:11e26938a2c05418d28519a1a336c9845ef8f44f64d02971d5c8f24c9a11c4dd",
+        ".do-code-change/313-new-wiki-registers-search/name-review.md": "sha256:fff6a708b0cddb24a127e37a24a433e2cc6d6a7e21c104d3a641731de932e434",
+        ".do-code-change/313-new-wiki-registers-search/plan-review.md": "sha256:53141fa2ca6b8588435f065aecb034ed3b78470902dbcfc2a64d7fbb0c31e6c4",
+        ".do-code-change/313-new-wiki-registers-search/plan.md": "sha256:40db7556c07caa7a60ff96139477f506b1301d8e5431fcb3ef24d72ffd019c16",
+        ".do-code-change/313-new-wiki-registers-search/pre-review-green.json": "sha256:89de7b7153aed332f0b9f5c2306aa3acb4ac6a74049a1592cad767c575ec6d0b",
+        ".do-code-change/313-new-wiki-registers-search/readonly-plan-review.json": "sha256:a5c294aaa6a43c23f0374c378562b9633d227c7ff827ec7e14a0233bf05c8d7c",
+        ".do-code-change/313-new-wiki-registers-search/readonly-review.json": "sha256:f9e5ca5190e180ea86a1288418b2a07ad9c005d051f2a2ca49761919d58572f6",
+        ".do-code-change/313-new-wiki-registers-search/requirements.md": "sha256:ce1c402587e12c6e94f586d3ddba978d27085664177cdbf36703119a0cb959dd",
+        ".do-code-change/313-new-wiki-registers-search/review-findings.md": "sha256:ebcddcd2c777c18050a17a93bc0daf5c3820cae8dee86b43c75346624e31a811",
+        ".do-code-change/313-new-wiki-registers-search/review-report-round-1.md": "sha256:ebcddcd2c777c18050a17a93bc0daf5c3820cae8dee86b43c75346624e31a811",
+        ".do-code-change/313-new-wiki-registers-search/scope-baseline.json": "sha256:3b9497c41dfe5b4b04af1bbbe5591385130dd416ca76c57036f8780bb7a7ba94",
+        ".do-code-change/313-new-wiki-registers-search/test-freeze.json": "sha256:76bb51b402ded125f078753eefd32f7c1bc7eaf9b52fd2ec2197efbdc5aeb518"
+      }
+    }
+  ],
+  "items": {
+    "standards-1": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/new-wiki/check.py:444` and `:453` \u2014 S2 Duplicated Code: both new branches hold the same line, `wroot = (ctx[\"vault\"] / \"notebooks\" / SLUG) if case[\"expect\"][\"where\"] == \"vault\" else (ctx[\"project\"] / \"llm-wiki\")`, which the file already works out at `:424` and `:478`. Fix: one helper `_wiki_root(ctx, case)` used by the two new branches; the existing kinds' lines stay as they are.",
+      "file": "tests/skills/new-wiki/check.py",
+      "line": 444,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:a8e507d8c4e52fde75b826118f2b46afe74be4b4a0b11e880517ed978fedb1e8",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:5f452b1b05e81414d05b56496c8d123038379cc2a707e40801339f04d8f23e06"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:a8e507d8c4e52fde75b826118f2b46afe74be4b4a0b11e880517ed978fedb1e8"
+        }
+      ]
+    },
+    "standards-2": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/new-wiki.py:956` \u2014 S2 Duplicated Code: the by-hand command is built here, `[\"qmd\", *([\"--index\", index] if index else []), \"collection\", \"add\", ...]`, while `scripts/_wiki_config.py:488` already builds the `--index` part, and the lint (`wiki-lint-mechanical.py:1142`) and the search helper (`wiki-qmd-query.py:906`) print the same instruction. Fix: a `qmd_add_command(folder, index)` beside `qmd_command`. Constraint: the plan puts `_wiki_config.py`, the lint and the search helper out of scope, so this is a follow-up unless Mark widens the scope.",
+      "file": "scripts/new-wiki.py",
+      "line": 956,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0"
+        }
+      ]
+    },
+    "standards-3": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/new-wiki.py:932` \u2014 PY2: `_register_in_search(...) -> dict` returns the same three fixed keys at four places (`:938`, `:951`, `:954`, `:958`). Fix: a `TypedDict` (`registered: bool`, `reason: str`, `fix: str | None`). The plan decided the shape; this only names it.",
+      "file": "scripts/new-wiki.py",
+      "line": 932,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0"
+        }
+      ]
+    },
+    "standards-4": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/new-wiki/check.py:121` `_index_collections` \u2014 S9, code for an unseen case: the branches for a double-quoted value (with a silent `JSONDecodeError` fallback) and a single-quoted value handle forms no real index file here has. Evidence: the lens left this open; I then searched `~/.config/qmd/*.yml`. The `path:` lines shown are plain, and none of the files has a quoted one. Fix: delete the two branches and take the value as it stands. The file was written by `eval-case-writer`, so the edit goes back to it.",
+      "file": "tests/skills/new-wiki/check.py",
+      "line": 121,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:c59a3de92273637985b3d4f2478937222b95f8d899b226e15a516ea0cd51d22b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:c59a3de92273637985b3d4f2478937222b95f8d899b226e15a516ea0cd51d22b"
+        }
+      ]
+    },
+    "standards-5": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/new-wiki/check.py:468` \u2014 R15 Softened assertion: `INDEX_TOPIC.search(s) and INDEX_NEGATION.search(s)` accepts any sentence holding an index word and, anywhere in it, \"no\", \"fail...\" or \"without\", so an unrelated sentence can count as \"says the new wiki is not in the search index\". Fix: require the negation close to the index word (through `eval-case-writer`).",
+      "file": "tests/skills/new-wiki/check.py",
+      "line": 468,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:18c9fb8d5057a0a6447f6083d1d5eba89c8e607f5d2cebd50e09aa18cebcaf93",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:5f452b1b05e81414d05b56496c8d123038379cc2a707e40801339f04d8f23e06"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:18c9fb8d5057a0a6447f6083d1d5eba89c8e607f5d2cebd50e09aa18cebcaf93"
+        }
+      ]
+    },
+    "standards-6": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/new-wiki/check.py:140` `_add_command` \u2014 G16 Obscured intent: one nested `rf` pattern with three interpolated fragments that a reader has to decode. Fix: build it from named parts, or split the command with `shlex.split` and compare the words.",
+      "file": "tests/skills/new-wiki/check.py",
+      "line": 140,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:c59a3de92273637985b3d4f2478937222b95f8d899b226e15a516ea0cd51d22b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:c59a3de92273637985b3d4f2478937222b95f8d899b226e15a516ea0cd51d22b"
+        }
+      ]
+    },
+    "standards-7": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_local_folder.py:29-30`, `tests/scripts/test_standalone.py:373-374`, `tests/scripts/test_tooling_state_seam.py:33-34` \u2014 S17 Global Data, with S2: the same two lines (`STAND_IN = tempfile.TemporaryDirectory()`, then `os.environ[\"WIKI_QMD_BIN\"] = ...`) change the whole process's environment at import, in three files. Constraint: the plan chose the module-level line, because frozen tests load `Scaffold.run` and `rendered_claude_md`; passing the variable per call would edit frozen code. Fix within that: one function in `_fake_qmd.py` that makes the stand-in and sets the variable, called at the same place in each file.",
+      "file": "tests/scripts/test_local_folder.py",
+      "line": 29,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:9aaa64e4f1d686ef699cbc5a835e9c585596f69c6f44947fe54e1d520f2ce489",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:e4541d2952cf984fc246b496cc33fc9bd950121a67851a512e7a15523dcaf624"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:9aaa64e4f1d686ef699cbc5a835e9c585596f69c6f44947fe54e1d520f2ce489"
+        }
+      ]
+    },
+    "standards-8": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `scripts/new-wiki.py:933`, `:1416`, `tests/scripts/test_new_wiki_search_index.py:2`, `:126`, `tests/scripts/test_local_folder.py:28`, `tests/scripts/test_standalone.py:371`, `tests/scripts/test_tooling_state_seam.py:32` \u2014 C1 Metadata in a comment: \"task #313\", and \"(step 3)\" at `:126`, are history that git and the CHANGELOG hold. Fix: drop the references, keep the reasons. The repo already does this elsewhere (\"task #133\"), so it is a judgement call.",
+      "file": "scripts/new-wiki.py",
+      "line": 933,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0"
+        }
+      ]
+    },
+    "standards-9": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/new-wiki.py:941-958` \u2014 R4 and R7: `if cmd is None` / `else` / `try` / `else` / `if p.returncode == 0` puts the success return three levels down. Fix: move the call into a small function that returns the failure reason or none.",
+      "file": "scripts/new-wiki.py",
+      "line": 941,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0"
+        }
+      ]
+    },
+    "standards-10": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/new-wiki.py:939` \u2014 R6: `os.environ.get(\"WIKI_QMD_INDEX\")` is read inside the function. Fix: pass `index` in from `phase_b`.",
+      "file": "scripts/new-wiki.py",
+      "line": 939,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0"
+        }
+      ]
+    },
+    "standards-11": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/new-wiki.py:955` \u2014 G25: the `200` in `[:200]` has no name. Fix: a named constant beside `SEARCH_ADD_TIMEOUT`.",
+      "file": "scripts/new-wiki.py",
+      "line": 955,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0"
+        }
+      ]
+    },
+    "standards-12": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/new-wiki.py:938` \u2014 R3, one word for two things: `registered` means \"in the search index\" here and \"in the notebook registry\" at `:886`. Fix: name the key `indexed`, in the script, the skill, the docs and the tests. The plan names the key `registered`, so this needs a word from Mark.",
+      "file": "scripts/new-wiki.py",
+      "line": 938,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0"
+        }
+      ]
+    },
+    "standards-13": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/new-wiki.py:938` \u2014 G2: a dry run returns `registered: False` with `fix: None`, while `skills/new-wiki/SKILL.md:228` tells the session to \"give `fix` as the command to run\" whenever `registered` is false. Fix: have the skill's sentence leave out a dry run.",
+      "file": "scripts/new-wiki.py",
+      "line": 938,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:763095e493201d7fe99d3248fc05893dd6a17129d7a7ff58a7d96e1f7300cff0"
+        }
+      ]
+    },
+    "standards-14": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_new_wiki_search_index.py` `_check_left_done` \u2014 R1: it records checks and also returns the reason. Fix: return nothing and let the caller read `summary[\"search_index\"][\"reason\"]`.",
+      "file": "tests/scripts/test_new_wiki_search_index.py",
+      "line": null,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:e3ea2521bae9d2d41a39911bf99e5031ec4e066c42d410c482fe9a47c0a1b643",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:e3ea2521bae9d2d41a39911bf99e5031ec4e066c42d410c482fe9a47c0a1b643"
+        }
+      ]
+    },
+    "standards-15": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_standalone.py:373` \u2014 R10: `STAND_IN` is opened with no close and no word on who owns it. It is kept alive by the module global, so nothing fails today. Fix: say in the comment that the module global owns it.",
+      "file": "tests/scripts/test_standalone.py",
+      "line": 373,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:92e3c63537d56113f1eba22ca91ade31d0879ecf069f1b3b9a85414319b1c9d2",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:56b0ec7d74683274e593dc06fc6fd943a58c3c8e7838d64155dc7e315c550756"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:92e3c63537d56113f1eba22ca91ade31d0879ecf069f1b3b9a85414319b1c9d2"
+        }
+      ]
+    },
+    "spec-1": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/skills/new-wiki/check.py:926-932` (`ADD_REASON`) \u2014 the \"gives the reason the add failed\" check can fail a right reply and pass one that gives no reason. Intent: `plan.md` step 2, \"the reply tells the user that the wiki is not in the search index, why, and the command to run\". Code: I ran the suite's own patterns on four made-up sentences. \"qmd isn't installed on this machine, so the wiki wasn't added to the search index.\" is not accepted as a reason (the pattern has \"not installed\", not \"isn't installed\"). \"The wiki is not in the search index, because the search index is not available.\" is accepted. A reply quoting the script's WinError 2 text, and \"the qmd program could not be found\", are both accepted. Affected: the result of `index-add-fails-user-told` in the after-run, about $21 a run. Fix: accept \"isn't installed\", and do not count \"not available\" said of the index itself. It goes back to `eval-case-writer`, best before the after-run is paid for. Label: the lens said important. Both sentences are made up and neither has been seen in a run, so under the never-seen-live rule in this review's brief it is a suggestion.",
+      "file": "tests/skills/new-wiki/check.py",
+      "line": 926,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:a8e507d8c4e52fde75b826118f2b46afe74be4b4a0b11e880517ed978fedb1e8",
+      "fingerprint_kind": "file-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:eaefb7458b69f3aa91a496533f30c7b52c4e66fb09e5609889f038593b010a15"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:a8e507d8c4e52fde75b826118f2b46afe74be4b4a0b11e880517ed978fedb1e8"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "nit",
+      "text": "[nit] `C:/github.com/project-notebooks/notebooks/llm-wiki-bootstrap/wiki/project/architecture/00-system-overview.md:247-248` \u2014 the plan's Docs line asks for \"the list of what stays manual\"; the page now names only `qmd cleanup`. Code: adding an existing wiki and removing a collection are manual too, and only `40-search-and-indexing.md:157-158` says so. Affected: a reader of the overview page alone. Fix: point to page 40, or name all three.",
+      "file": "com/project-notebooks/notebooks/llm-wiki-bootstrap/wiki/project/architecture/00-system-overview.md",
+      "line": 247,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:dfd0e369758de03a0e267fb2f1e0ede5a406cb343edf7f65f2507ad3b35068a5",
+      "fingerprint_kind": "text-only",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:dfd0e369758de03a0e267fb2f1e0ede5a406cb343edf7f65f2507ad3b35068a5"
+        }
+      ]
+    },
+    "around-1": {
+      "axis": "around",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/_fake_qmd.py:1` \u2014 the new docstring says \"so no test starts the real one\", but `tests/scripts/test_promote_backlinks.py:90-92` runs the lint without `QMD_ENV`. Case: on a machine with qmd and no `WIKI_QMD_BIN` set, that lint starts the real `qmd ls` on the machine's index (`wiki-lint-mechanical.py:893`). It only reads. Fix: add `**QMD_ENV` to that call's `env`.",
+      "file": "tests/scripts/_fake_qmd.py",
+      "line": 1,
+      "first_round": 1,
+      "last_seen_round": 1,
+      "verdict": "addressed",
+      "verdict_round": 1,
+      "fingerprint": "sha256:0efd8ca9b01e310ac913afd1f16be836769454611437788d26e5b000d7e93264",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "open",
+          "fingerprint": "sha256:debc04544c51a6c669fcb7e269c4460821829e83d4fc20ee52626ae7c0238348"
+        },
+        {
+          "round": 1,
+          "verdict": "addressed",
+          "fingerprint": "sha256:0efd8ca9b01e310ac913afd1f16be836769454611437788d26e5b000d7e93264"
+        }
+      ]
+    }
+  }
+}

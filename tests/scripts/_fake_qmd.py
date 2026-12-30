@@ -1,4 +1,4 @@
-"""Stand-in `qmd` programs for script tests, so no test starts the real one. Never shipped.
+"""Stand-in `qmd` programs for script tests, so no test writes to the real search index. Never shipped.
 
 `logging_qmd` logs what it was called with. `fake_qmd_env` is for tests that run the mechanical lint: the lint asks `qmd ls` how many files the search index holds for the wiki, and since task #133 a wiki
 that is not indexed makes the run "not fully checked" (exit 3). Tests about something else put this
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import stat
+import tempfile
 from pathlib import Path
 
 
@@ -27,6 +28,17 @@ def logging_qmd(folder: Path, *, output: str = "", code: int = 0, to_stderr: boo
         exe.write_text(f'#!/bin/sh\necho "$@" >> "{log}"\ncat "{out}"{redirect}\nexit {code}\n', encoding="utf-8")
         exe.chmod(0o755)
     return exe, log
+
+
+_STAND_INS: list[tempfile.TemporaryDirectory] = []  # kept until the test process ends, which removes the folders
+
+
+def use_logging_qmd() -> None:
+    """Point this process and every program it starts at a `logging_qmd`, for a test file whose Phase B runs would
+    otherwise add their wiki to the machine's search index."""
+    folder = tempfile.TemporaryDirectory()
+    _STAND_INS.append(folder)
+    os.environ["WIKI_QMD_BIN"] = str(logging_qmd(Path(folder.name))[0])
 
 
 def fake_qmd_env(bin_dir: Path, wiki_root: Path, n: int | None = None, env: dict | None = None) -> dict:
