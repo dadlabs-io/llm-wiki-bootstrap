@@ -19,3 +19,11 @@
   so it needs a keyword option for that. Nothing in step 1 proves the three `WIKI_QMD_BIN` lines take effect (no
   code calls qmd there yet): confirm from a stand-in's log. Step 1's frozen tests hash the new test file's helpers
   (`check`, `results`, `ROOT`, `SUITE`, `PRELUDE`, `_drive`), so step 3 adds its own rather than editing those.
+
+## Step 2 — the before-run (orchestrating session, 2026-12-30)
+Command: `uv run python tests/skills/run_skill_test.py new-wiki`, exit 1. Run `20261230-165329`: 13 cases x 2 models, one session each, $21.27, 32 min of sessions (the plan's estimate was $6-10).
+- `index-add-in-project`: FAIL on both models, on its one new check (no collection in the suite's index); every other check passed. The right red.
+- `index-add-fails-user-told`: FAIL on both models, on its three new checks (no command, not said, no reason); every other check passed. The right red.
+- The eleven older cases: sonnet 11/11; opus 10/11. `go-vault-stubs` failed on "no permission denials": the session piped a framework doc through `head`, and that call was refused. The product code is unchanged at this point, so it is not this change's doing.
+- The real `~/.config/qmd/index.yml` has the same hash as before the run (`53a00cc2…`).
+Mark was told "I'll ask before going over $20" for both runs together. This run alone passed that, so nothing more is run until Mark answers.
