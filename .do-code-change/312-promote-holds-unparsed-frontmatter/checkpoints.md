@@ -56,3 +56,6 @@ In this round too, page wording the docs readers found incomplete: the ingest ag
 The agent refusal has its test (33/33; the mutant on `_install_tooling.py:929` fails three checks). `pre-review.py handback` exits 2 on fix-round-2.md, not checked: its fixes are verify rows and name no review id.
 docs: notebook commit c3c4f15d46f9f8e78a6a001f56afe21ff09aad5c (HEAD before: 73f03e8443701d1f861a5ac6f30abbcb39328d0b): pages 00, 20 and 95.
 Ledger: standards-5 and spec-2 left `open` on purpose (non-blocking).
+
+## Review round 3 (focused) — 2026-12-30
+`met`: 0 blocking. standards-6 (suggestion: the agent's checks repeat the skill's block in the test) and standards-7 (nit: two short import names in the test) left open: test-only, and another round would re-run review and verify for no change in behaviour. The usage-page point parked earlier was fixed in round 2 and is off parked.md.

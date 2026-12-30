@@ -111,6 +111,67 @@
         ".do-code-change/312-promote-holds-unparsed-frontmatter/scope-baseline.json": "sha256:03bd1583c73dda5de23caaccfd1e62ae84146b66f23d19f7e4d5c187a0cc1ccc",
         ".do-code-change/312-promote-holds-unparsed-frontmatter/test-freeze.json": "sha256:7944d2174fd48202a58757e1a00610d19ccb2997b44fd69d79521fc6e9ec7432"
       }
+    },
+    {
+      "round": 3,
+      "at": "2026-12-30T17:43:25Z",
+      "diff_sha256": "sha256:aa272fa57eeb3cd4761c4cdde9a0392d1a179cb3c0435a9bdf9e35afd4ff5591",
+      "findings_sha256": "sha256:8067b08e30c3cd4ec87c2b65069501dd0299068f5d9b2576f4bc4d7655d56049",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-6",
+        "standards-7"
+      ],
+      "new": [
+        "standards-6",
+        "standards-7"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:f6f837c8547b776dd743ade303dcb97794d9b26d3858fcc3088d521cd29aa5a7",
+        "INSTALL-INVENTORY.md": "sha256:86ebb1a479fb5bf347cd3a0ff0c297c48448c69adc1e2cd374b9c66bb8369406",
+        "agents/wiki-ingester/AGENT.md": "sha256:e89d3e41608b539d8422e0e527bec6294005501d1c57115aeab5ed180bf01020",
+        "agents/wiki-ingester/wiki-seed/wiki-ingester.md": "sha256:4d9156de20d9a86b11751729e62bfcd1f5a5b72c1bcd2848ce782795c7acda4d",
+        "scripts/_entry_checks.py": "sha256:cbb91e2a65e90c98166b7b9cde83641f74878b1cfc777b0c4590172ac8bd9f5d",
+        "scripts/_install_tooling.py": "sha256:b1d38d7721262e7a8aec07a1b7be5bad1a03e3d7ad16b73c9267dca77bc6f730",
+        "scripts/wiki-promote.py": "sha256:15413d17ca086e64643534efc46d2f78d1aee7765622a0054f33b3bebead89a6",
+        "scripts/wiki-update.py": "sha256:defb8a2d09c477e41132958909a5b7dc76e3084d745d940d8b7ceb16c2efc740",
+        "skills/wiki-cycle/SKILL.md": "sha256:8f47ee424f39b32add14d7112c8128dce8a0899408d2b809b6642ae7a6c294c3",
+        "skills/wiki-promote/SKILL.md": "sha256:49fd00ca3deacb398972bbafc00b7cb57bf9c486214764a99844e4697d6be5ca",
+        "skills/wiki-promote/wiki-seed/wiki-promote.md": "sha256:53f5217a987172dbf142cc4a3ae54515ab3659deaf7eb39ad5a60ed25993f52c",
+        "skills/wiki-update/SKILL.md": "sha256:ab06b463f04ec7aee41f0e424ddc7dfee76aea20fbddcf57bcf2860e7a20d867",
+        "tests/scripts/test_frontmatter_hold.py": "sha256:dfbe91ec10d8faf9f84c1d6def3b39d31931b72ecff124c7e9776585285b15cf",
+        "tests/scripts/test_refresh_prunes.py": "sha256:7771e32a68c546ec6b0f22e5146bc1fa402880bb2e2d5fd7f7101fb721de1b21",
+        "tests/scripts/test_search_mode.py": "sha256:5482d90ca8bdcff09651f689242629b00ea04ec12a14d837c50f366fe6f373c6",
+        "tests/skills/PENDING.md": "sha256:a1e1c7f835a6fac1e4a0e96ef6f209644f8593f9e4f7195fca802355e04f9219"
+      },
+      "notes": {
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/budget.json": "sha256:5e39a2889d6dce126ef790ad9d5a554c2ce97dc9fdb25d90928ff6c9091490fb",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/checkpoints.md": "sha256:19910a07490881ddd1339f41f9ff94290932a004d6ba69a5f3aa39cdc03d7f8d",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/docs-flagged.md": "sha256:60a5c1d3a911cd2cc267ca0d07ad36b35165c5e54cc64c1682519471c1258786",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/docs-reader.md": "sha256:faf3be5e114b657f1a836acd3cb14d2ea3fb1f916c2baef4d36853e66dd05512",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/doubt-log.md": "sha256:e3fbd7918455c65bb9503e984bd2e6c5988ed62a8105bee4a6f22a8fff2eff36",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/fix-round-1.md": "sha256:49fb34c1d483fded6ddbe370eaa9b529159f4b2c8cdf025aaf5d5e37ba6780c3",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/fix-round-2.md": "sha256:0e0e1bb2cba611b349d98eed2e5d0491b6cbcf3311f8efe50039955e38a76693",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/implement-log.md": "sha256:6b5e4e3e80e61391d89d405eaf4b11ff08099708f90216e4542ddaeaedabe34d",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/name-review.md": "sha256:b97caaea2e3ae8db0fd7f27596f5aff2f254da3fe8de6d858d4b9fab4db603ee",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/parked.md": "sha256:b6f41bd18f9e3a9d10f4a91008f4686ff0e10ba952d54e064f1cdbfd9a17e1c9",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/plan-review.md": "sha256:17f07bade39a5ea83609c77b172fe38ef48b26b5636cabf9159bc1fb5edbdd21",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/plan.md": "sha256:d1ac4a784ba117f178a1236923ccd881d08d71042403f55dfaf0410bb221c57f",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/pre-review-green.json": "sha256:35ce9593ec628206b8fe83a0f8c0b60d1aff173e8bc732fb6443b3f060e30fc1",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/readonly-plan-review.json": "sha256:6eea8e477efca86f73219f6b3b64541d306dcd009b65dd75a32030166d948bdb",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/readonly-review.json": "sha256:eefe1ab616a308eaf0acdfbec616e4abe030030de760dd27ef785bec7c54cff9",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/requirements.md": "sha256:46f65c5bc0ef87fba2b2b314490dab869423f85b9abecbbcaeac6df22008bb31",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/review-findings.md": "sha256:8067b08e30c3cd4ec87c2b65069501dd0299068f5d9b2576f4bc4d7655d56049",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/review-report-round-1.md": "sha256:fa30e84d548fac967d1811c10f07fcc0864a3137bfb964d6d67199f4bcab4786",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/review-report-round-2.md": "sha256:9af3b5bae02aa92a75a2a7d937d3801545559395635f120eebda1fbe8a89e5cd",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/review-report-round-3.md": "sha256:8067b08e30c3cd4ec87c2b65069501dd0299068f5d9b2576f4bc4d7655d56049",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/scope-baseline.json": "sha256:03bd1583c73dda5de23caaccfd1e62ae84146b66f23d19f7e4d5c187a0cc1ccc",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/test-freeze.json": "sha256:81c93d978bc7e4df535c701c64ec803b226ac02f5b50c7d400156bcfaa35dff6",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/verification-result.md": "sha256:6113a6689d1dba22c7505f5709f25ee1cbdfed3442ed01df2d11abffe1f0f0b1"
+      }
     }
   ],
   "items": {
@@ -321,6 +382,48 @@
           "round": 2,
           "verdict": "open",
           "fingerprint": "sha256:a4cd187ac4cbc3b6cba4052e3f508a9078a28dda34949f95ae9196930a98d670"
+        }
+      ]
+    },
+    "standards-6": {
+      "axis": "standards",
+      "severity": "suggestion",
+      "text": "[suggestion] `tests/scripts/test_frontmatter_hold.py:224-231` \u2014 S2 Duplicated Code, a judgement call: the skill and agent refusal-line checks are one block with only the label changed, and the entry check at `:227-228` repeats the agent half of the full-list equality already asserted at `:221-223`. Fix: loop over `((\"skill\", broken), (\"agent\", broken_agent))` for the refusal-line check, and delete `:227-228`. The repeat, quoted: `(f\"agent {broken_agent}\", errors) in summary[\"frontmatter_failed\"]`, after `summary[\"frontmatter_failed\"] == [(f\"skill {broken}\", errors), (f\"agent {broken_agent}\", errors)]`. The lens adds that Mark's 2026-12-21 note asks for S2 duplicates to be fixed now, not deferred.",
+      "file": "tests/scripts/test_frontmatter_hold.py",
+      "line": 224,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:c6dc8853c09348f1cb3c44ed5334e76aa16639c4c3e38a054993bf6568023f1f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:c6dc8853c09348f1cb3c44ed5334e76aa16639c4c3e38a054993bf6568023f1f"
+        }
+      ]
+    },
+    "standards-7": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `tests/scripts/test_frontmatter_hold.py:203` and `:234` \u2014 N5 Length out of step with scope, a judgement call: `import _install_tooling as it` and `import _entry_checks as ec` are two-letter names at module scope. Fix: `as installer` and `as entry_checks`. Reviewer's note: this fix round did not add either import; the file is in scope because the round moved it.",
+      "file": "tests/scripts/test_frontmatter_hold.py",
+      "line": 203,
+      "first_round": 3,
+      "last_seen_round": 3,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:c6dc8853c09348f1cb3c44ed5334e76aa16639c4c3e38a054993bf6568023f1f",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 3,
+          "verdict": "open",
+          "fingerprint": "sha256:c6dc8853c09348f1cb3c44ed5334e76aa16639c4c3e38a054993bf6568023f1f"
         }
       ]
     }
