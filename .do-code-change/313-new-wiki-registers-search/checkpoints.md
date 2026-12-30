@@ -34,3 +34,11 @@ Tried on seven made-up replies and lists before any paid session: each check pas
 ## The after-run: size and order — 2026-12-30
 The before-run cost $21.27, over the "I'll ask before going over $20" told to Mark. Asked on Discord: a) four cases, ~$9 (recommended), b) all 13 again, ~$21. Mark: "B".
 The after-run moves from step 4's build to after the last review round, before verify and the install: a fix from the review would otherwise mean paying for it twice. The docs revisit runs before the review as usual; the run's stamps, results and costs go into `tests/skills/PENDING.md` once it is done.
+
+## Docs revisit, final pass — 2026-12-30
+docs revisit: notebook commit 035286bce57d3246169de35c604ab98b2868f904 (HEAD before: c6e8b34d85daae2ab57a883f0d987746e9bb58d3); one page, `40-search-and-indexing.md`.
+Re-read against the build: all nine `## Docs` entries. Differences:
+- `tests/skills/PENDING.md`, new-wiki row: the two case ids and the before-run added. The row says the after-run is not done; its stamp, result and cost are still to be filled in, and the sentence that the baselines do not hold the new cases then changes too.
+- Page 40, Tests: the wiki-search suite has 10 cases, not 8. Older than this change; a count correction.
+Right as they were: the usage page, `INSTALL-INVENTORY.md`, `CHANGELOG.md`, `V2_ROADMAP.md`, pages 00, 10 and 95. Recounted: 90 script test files, 14 suites, 265 cases, 7 suites with their own index.
+For the review, read in qmd's source and not run: a folder that is already in the index is still reported as not added when qmd's message does not quote the folder's full path. That is a `--force` re-run on Mac/Linux (qmd says `'wiki' already exists`), and a folder added earlier under another name with `--name` (qmd says "A collection already exists for this path and pattern"). The command given then fails again. No page says so.
