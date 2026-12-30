@@ -15,5 +15,12 @@
  },
  "notice": [
   "cost"
+ ],
+ "joined": [
+  {
+   "session_id": "e013e6ad-fc75-4dfc-a551-fd662a580c51",
+   "transcript": "C:/Users/mark/.claude/projects/C--github-com-llm-wiki-bootstrap/e013e6ad-fc75-4dfc-a551-fd662a580c51.jsonl",
+   "at": "2026-12-30T15:20:04Z"
+  }
  ]
 }
