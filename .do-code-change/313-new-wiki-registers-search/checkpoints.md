@@ -15,3 +15,7 @@ Size: small
 
 The seven plan-review corrections were told to him as fixed, the "already exists" one by name.
 Load-bearing: yes; question 4 reversed the recommendation and added the paid runs and a test case.
+
+## Second plan review — 2026-12-30
+On the plan revised for answer 4: five findings, all plan errors, applied by the session; no choice and no dispute, so nothing more to ask Mark. `--red-green` is replaced by the before-run and the after-run, because every session runs the live clone's script. Two new cases, not one (tests/skills/README.md asks for two): to be told to Mark. Expected $12-20 for both runs, told to him on Discord; asked again before any run that would pass $20.
+"Step 3's Trivial stakes" in answer 4 is now step 4.

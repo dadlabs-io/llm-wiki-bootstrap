@@ -9,14 +9,13 @@ Classification: vertical slice: the tests' guards, the new session cases, one fu
 Once Phase B has written the config and the registry, it runs `qmd collection add` on the new wiki folder. If that cannot be done, the scaffold still finishes with exit 0, says why, and puts the command to run by hand in `next_steps`.
 
 ## Implementation Decisions
-- One new function in the scaffold script: `_register_in_search(wiki, dry_run) -> dict`, giving `{"registered": bool, "reason": str, "fix": [commands]}`. The JSON summary carries it as `search_index`, as `git_hooks` is carried.
+- One new function in the scaffold script: `_register_in_search(wiki, dry_run) -> dict`, giving `{"registered": bool, "reason": str, "fix": str | None}`. The JSON summary carries it as `search_index`, as `git_hooks` is carried.
 - It is called right after B8 and before the Drive sign-in, which can wait on the user.
 - The command is `[*qmd_command(os.environ.get("WIKI_QMD_INDEX")), "collection", "add", <resolved wiki folder>]`. Its output is captured (UTF-8, errors replaced), so the summary stays the only JSON on stdout. Time limit: 120 s, one constant.
 - Exit 0 is registered. So is a non-zero exit whose output says "already exists" and names this wiki folder (requirements decision 3).
-- Everything else is one catch-all: no qmd, another non-zero exit, an `OSError`, a timeout. It warns with the reason (for an exit, the first 200 characters of stderr, or of stdout when stderr is empty; for no qmd, the search helper's own words, which name the install command) and gives one command in `fix`: `qmd collection add "<wiki folder>"`, with `--index <name>` when the call had it.
-- `next_steps` gains the `fix` lines at its end, and only when there are any.
+- Everything else is one catch-all: no qmd, another non-zero exit, an `OSError`, a timeout. It warns with the reason (for an exit, the first 200 characters of stderr, or of stdout when stderr is empty; for no qmd, the search helper's own words, which name the install command; for an `OSError` or a timeout, the program it tried to run and what happened) and gives one command in `fix`: `qmd collection add "<wiki folder>"`, with `--index <name>` when the call had it.
+- `next_steps` gains `fix` as its last line, and only when there is one.
 - `--dry-run` prints `WOULD run: qmd collection add <wiki folder>`, starts no process and gives no `fix`.
-- Decision 1 (add only): to flip it, the function also runs the search helper's `--reindex` after a successful add, and `fix` gains that command. Decision 2 (every wiki): to flip it, the call goes under the registry-mode condition.
 
 ## Testing Decisions
 - Seam: `new-wiki.py --phase B` run as a command under a temporary home, vault and target, with a stand-in qmd that logs its arguments; read from the exit code, the JSON summary, the files on disk and the log.
@@ -68,7 +67,7 @@ Once Phase B has written the config and the registry, it runs `qmd collection ad
 - wiki:project/architecture/95-testing-the-skills.md: the number of script tests, the number of suites with their own index (two places), and what it says of the new-wiki suite
 
 ## Invariants
-- Phase B's exit code, its existing summary fields, the order and text of the existing `next_steps` lines, and the registry and config content stay as they are: pinned by step 3's failure and success checks, and by `tests/scripts/test_local_folder.py`.
+- Phase B's exit code, its existing summary fields, the order and text of the existing `next_steps` lines, and the registry and config content stay as they are: pinned by step 3's success check against typed-out values, and its failure check against the successful run.
 - No test or model session writes to the real search index: pinned by step 1's check on the suite, the index hash after step 4's run, and the stand-in in every script test that runs Phase B past B8.
 - The promotion's re-index is still seen by its test: pinned by `tests/scripts/test_promote_backlinks.py`.
 
@@ -78,12 +77,11 @@ none
 ## Steps
 1. No test can reach the real index, before any code could — done when `uv run python tests/scripts/test_new_wiki_search_index.py` passes with the checks below; `test_promote_backlinks.py`, `test_local_folder.py`, `test_standalone.py` and `test_tooling_state_seam.py` pass with no check changed; and `check-freeze.py` on the project's freeze record exits 0 with nothing re-frozen.
    - Expected: the new-wiki suite's `setup()` puts `WIKI_QMD_INDEX` in the session's environment, named `skilltest-new-wiki-<model>`. The name has no run stamp, so the next run can clear what a failed one left (red today: no such variable)
-   - Expected: the reset before each case (in `prompt()`) and `teardown()` each remove that index's `.sqlite` and `.yml`, planted by the test under the temporary home. Each case needs it: they all scaffold the same folder, so an earlier case's collection would hide a failed add
+   - Expected: the reset before each case (in `prompt()`) and `teardown()` each remove that index's `.sqlite`, `.sqlite-wal`, `.sqlite-shm` and `.yml`, planted by the test under the temporary home. Each case needs it: they all scaffold the same folder, so an earlier case's collection would hide a failed add
    - Expected: the shared stand-in logs the arguments it was called with, and gives the output and exit code it was told to
    - Invariant: an index file with another name beside them is left alone
    - Before anything else, the hash of `~/.config/qmd/index.yml` is recorded, for steps 3 and 4's manual checks
-   - The three Phase B tests set `WIKI_QMD_BIN` by a module-level `os.environ` line, with the stand-in in a temp folder of its own. `Scaffold.run` and `rendered_claude_md` are not edited: frozen tests load them, and both already copy `os.environ`
-   - `fake_qmd_env` also drops `WIKI_QMD_BIN`, which would otherwise win over its PATH stand-in and turn `test_standalone.py`'s lint check red
+   - The three Phase B tests set `WIKI_QMD_BIN` by a module-level `os.environ` line, with the stand-in in a temp folder of its own. `Scaffold.run` and `rendered_claude_md` are not edited: frozen tests load them, and both already copy `os.environ`. In `test_standalone.py` the line goes just above `rendered_claude_md`, below the lint check, whose own stand-in it would otherwise override
    - uses: fake_qmd, in the promote-backlinks test, moved to the shared helper as `logging_qmd`; the index clean-up pattern, in the wiki-search suite's `setup()` and `teardown()`
    Trivial stakes: no
 2. Two new session cases exist, and both fail before the change — done when the before-run's report shows both new cases failing on both models, each on its own new check and not on a refused call, with every other case's result recorded in `implement-log.md`. The orchestrating session does this step, not the developer; step 1 is committed and step 3 is not started.
@@ -101,9 +99,10 @@ none
    - Expected: with `WIKI_QMD_INDEX` set, the call carries `--index <name>`
    - Expected: qmd exits 1 with "already exists", naming this wiki folder → registered, no `fix`; naming another folder → not registered, with the reason and the command
    - Expected: `--dry-run` prints the `WOULD run` line and the log stays empty
-   - Failures: qmd exits 1 with another message; no qmd on PATH; `WIKI_QMD_BIN` naming a file that does not exist → each exits 0 with the config and the registry entry written, a warning with the reason, `registered` false, and the command as the last line of `next_steps`; for no qmd, the reason names the install command
+   - Failures: qmd exits 1 with another message; no qmd on PATH; `WIKI_QMD_BIN` naming a file that does not exist → each exits 0 with the config and the registry entry written, a warning with the reason, `registered` false, and the command as the last line of `next_steps`; for no qmd, the reason names the install command; for the missing file, the reason names that file
    - Expected: the command from a failed run's `next_steps`, with `WIKI_QMD_INDEX` set, carries the same `--index <name>` and folder as the logged call
    - The stand-in prints its "already exists" and failure messages on stderr, where qmd prints them
+   - Invariant: the successful run's summary field names (plus `search_index`), its `next_steps` lines, and its registry entry and config keys and values equal values typed out in the test from the code before this step; date stamps are left out
    - Invariant: apart from `search_index` and the added line, the failed run's summary has the same fields and the same `next_steps` as the successful run's
    - The no-qmd test takes only the folders holding a `qmd` off PATH, since Phase B still needs git
    - uses: qmd_command, in the shared wiki config module. New function `_register_in_search`, searched for: `collection add`, `qmd`, "register" in `scripts/`; found only the lint and the search helper printing the command, none running it
@@ -113,5 +112,5 @@ none
    - After-run, by the orchestrating session, on the finished skill and before the install: `uv run python tests/skills/run_skill_test.py new-wiki`
    - A check that passed before and fails now is run once more by itself (`--cases <id>`) before it counts
    - The two new cases' results are merged into both baseline files by hand. `--save-baseline` is not used: it replaces the whole file and would drop the `complex` cases
-   - If a run ends with a failure, the suite skips its teardown: the two index files it left are then removed by name
+   - If a run ends with a failure, the suite skips its teardown: the index files it left are then removed by name
    Trivial stakes: no

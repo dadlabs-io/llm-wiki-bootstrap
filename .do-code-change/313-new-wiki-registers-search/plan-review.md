@@ -1,52 +1,44 @@
-## Plan review: Phase B of new-wiki adds the new wiki folder to the search index
+## Plan review: Phase B of new-wiki adds the new wiki folder to the search index (second review, of the plan revised for decision 4)
 
 Plan review: FINDINGS
 
+The first review, of the plan before that revision, is this file at commit "plan review": seven plan errors, all applied.
+
 ### Findings
-1. **Any "already exists" from qmd counts as registered, even for another folder** (ponytail + regular)
-   - **Plan section:** Implementation Decisions, "Exit 0 is registered"; step 2, the "already exists" check
-   - **Code:** `scripts/new-wiki.py:1384` (where the call goes); qmd's `dist/cli/qmd.js:1561-1573`
-   - **Case:** on Mac/Linux qmd names every notebook's collection `wiki`, so a second notebook gets "already exists" for a different folder and the scaffold says it is searchable when it is not. Read from the source; nobody has reported it.
-   - **Fix class:** plan error — "already exists" counts as registered only when qmd's output also names this wiki folder; anything else falls to the catch-all. No Mac branch. Decision 3 in requirements.md is reworded to match, and is put to the requester as reworded.
-2. **The by-hand commands include the re-index that decision 1 rejects** (ponytail)
-   - **Plan section:** Implementation Decisions, `fix` command 2; step 2, the check that runs both commands
-   - **Code:** `scripts/wiki-qmd-query.py:275`
-   - **Case:** a user whose add failed once is told to refresh every notebook on the machine, though the add alone is enough when it works.
-   - **Fix class:** plan error — `fix` holds the add command only; the re-index comes back in both paths if the requester flips decision 1.
-3. **Step 3 is called "wording only", but the read-back line is an instruction no script test covers** (regular)
-   - **Plan section:** step 3's stakes line; Docs, the `tests/skills/PENDING.md` row
-   - **Code:** `skills/new-wiki/SKILL.md:223-235`
-   - **Case:** the add fails, and the session's closing message leaves the command out; every planned test still passes.
-   - **Fix class:** plan error — the stakes line and the PENDING row say the read-back is unproven until the next new-wiki run. Whether to run the sessions now is requirements decision 4, already a question for the requester.
-4. **The printed command drops the index name the real call used** (regular)
-   - **Plan section:** Implementation Decisions, `fix` command 1
-   - **Code:** `scripts/_wiki_config.py:480`
-   - **Case:** in a new-wiki test session (`WIKI_QMD_INDEX` set) the add fails, the session runs the printed command, and it writes to the real index.
-   - **Fix class:** plan error — the printed command carries the same `--index` as the call.
-5. **"What qmd printed" does not say which stream** (regular; contract gap)
-   - **Plan section:** Implementation Decisions, the catch-all
-   - **Code:** `scripts/wiki-lint-mechanical.py:238`; qmd prints the folder path twice on stdout before indexing
-   - **Case:** a failure while indexing shows progress lines in the 200 characters and hides the error.
-   - **Fix class:** plan error — stderr, or stdout when stderr is empty, as the lint does; read as UTF-8 with errors replaced, as the repo's other qmd calls do.
-6. **With no qmd, the reason does not say how to get it** (ponytail; contract gap)
-   - **Plan section:** Implementation Decisions, "no qmd"
-   - **Code:** `scripts/wiki-qmd-query.py:252`
-   - **Case:** the user runs the printed command and gets "command not found".
-   - **Fix class:** plan error — the reason uses the search helper's own words, which name the install command.
-7. **The timeout has a test and a seam of its own, for a case nobody has seen** (ponytail)
-   - **Plan section:** Testing Decisions, "Seam (timeout only)"; step 2, the timeout check
-   - **Code:** none yet
-   - **Case:** no evidence that the add ever hangs; it ends in the same catch-all the missing-program check tests.
-   - **Fix class:** plan error — the time limit stays in the catch-all; its seam and test go, and the plan says it is untested.
+1. **Nothing pins the existing `next_steps` lines and summary fields** (ponytail + regular)
+   - **Plan section:** Invariants, first bullet; step 3's last Invariant
+   - **Code:** `scripts/new-wiki.py:1417-1463`; `tests/scripts/test_local_folder.py:150-159`
+   - **Case:** the edit rewords or drops the "Search:" line; the failed and the successful run are both made by the new code, so they still match, and no other test reads `next_steps`.
+   - **Fix class:** plan error — step 3's success check compares the summary's field names, the `next_steps` lines, and the registry entry and config keys and values (date stamps left out) with values typed out from today's code.
+2. **No reason text is defined for a qmd that cannot be started** (regular; contract gap)
+   - **Plan section:** Implementation Decisions, the catch-all; step 3, Failures
+   - **Code:** `scripts/_wiki_config.py:489-491`
+   - **Case:** `WIKI_QMD_BIN` names a missing file, as in the paid failed-add case; the bare exception text does not tell the user which program is missing.
+   - **Fix class:** plan error — for an `OSError` or a timeout the reason names the program it tried to run and what happened; the missing-file check looks for the name.
+3. **Parts kept only for choices already turned down** (ponytail)
+   - **Plan section:** Implementation Decisions, first and last bullets
+   - **Code:** `scripts/new-wiki.py:1404-1405`
+   - **Case:** decisions 1 and 2 are confirmed, so `fix` never holds more than one command, while `git_hooks` beside it carries its `fix` as text.
+   - **Fix class:** plan error — the "to flip it" bullet goes, and `fix` is one string, or none.
+4. **The shared `fake_qmd_env` need not change** (ponytail)
+   - **Plan section:** step 1, the `fake_qmd_env` bullet
+   - **Code:** `tests/scripts/_fake_qmd.py:27-30`; `tests/scripts/test_standalone.py:84-87`, `:371-393`
+   - **Case:** the clash exists only if the variable is set above that file's lint check; eight other test files use the helper.
+   - **Fix class:** plan error — in `test_standalone.py` the line goes just above `rendered_claude_md`; the bullet goes.
+5. **Clearing the suite's index leaves SQLite's side files** (raised as unverified by both)
+   - **Plan section:** step 1, the reset and teardown; step 4, the clean-up by name
+   - **Code:** `C:/Users/mark/.cache/qmd/skilltest-sonnet-20261012-164034.sqlite-wal` and `-shm`, left with no `.sqlite`
+   - **Case:** the index name is reused by every run, so a leftover sits beside the next run's fresh index. No wrong result was shown; the stray files are real.
+   - **Fix class:** plan error — clear `<index>.sqlite`, `-wal` and `-shm`, and the `.yml`.
 
 ### Disputed
 none
 
 ### What holds up
-Both reviewers found step 1's guards sound: the suite's settings reach the session, both test helpers copy the environment, and the other Phase B tests stop before the new call.
+Both reviewers confirmed the order (guards, red run, code, wording), that only the three listed tests reach the new call, the frozen-test claim, and why `--red-green` cannot be used here.
 
 ### Not checked
 - The four `wiki:` pages under `## Docs`.
-- Whether a killed or failed add leaves a half-filled collection (qmd saves the entry before it indexes): read from the source, not run.
-- Whether `--name <full path>` would fix the Mac/Linux naming: needs a run there.
-- That the freeze check stays clean after step 1's edits: the plan's own done line runs it.
+- Whether the failed-add session runs the printed command itself and succeeds: the after-run shows it.
+- Mac and Linux: a first add there exits 0 under the name `wiki`, which the search helper does not match. Already in the requirements; nobody has reported it.
+- The cost estimate and `eval-case-writer`'s own instructions.
