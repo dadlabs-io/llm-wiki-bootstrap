@@ -23,6 +23,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(ROOT / "scripts"))
 import _wiki_config as wc
+from _fake_qmd import logging_qmd  # noqa: E402
+
+# every Phase B run here gets a stand-in qmd, never the machine's (task #313)
+STAND_IN = tempfile.TemporaryDirectory()
+os.environ["WIKI_QMD_BIN"] = str(logging_qmd(Path(STAND_IN.name))[0])
 
 SHIPPED_README = ROOT / "seed" / "best-practices-local" / "README.md"
 LOCAL = "best-practices/local"

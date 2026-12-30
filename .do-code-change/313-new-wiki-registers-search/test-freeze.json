@@ -1,0 +1,77 @@
+[
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_logging_qmd_logs_the_arguments_it_was_called_with",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "021fb6f76796df3c5aef5311fef530ea8b04b8d0f3eeefa363f14c7279b7f8dc",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_logging_qmd_logs_the_arguments_it_was_called_with",
+      "exit": 1,
+      "tail": "FAIL test_logging_qmd_logs_the_arguments_it_was_called_with: raised NotImplementedError:\n0/1 passed",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_logging_qmd_answers_as_it_was_told",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "4a7ebbb228be56d4dad860a6ce1424c379743f5b58de6b8fc46903e985a6362d",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_logging_qmd_answers_as_it_was_told",
+      "exit": 1,
+      "tail": "FAIL test_logging_qmd_answers_as_it_was_told: raised NotImplementedError:\n0/1 passed",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_setup_names_one_search_index_per_model",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "a2649caab11a25faa2270fddc0aad539e893379e31a0e123cb98237791e2d68a",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_setup_names_one_search_index_per_model",
+      "exit": 1,
+      "tail": "FAIL test_setup_names_one_search_index_per_model: WIKI_QMD_INDEX in the session's environment, named by model with no run stamp  [[None, None]]\n0/1 passed",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_case_reset_removes_only_its_own_index_files",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "52175f33ef17e8e0406a7cb6fc3ad429e3ea9f98b114a4fbe30eea1bd8b54b7e",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_case_reset_removes_only_its_own_index_files",
+      "exit": 1,
+      "tail": "FAIL test_case_reset_removes_only_its_own_index_files: prompt() leaves the neighbours, none of the suite index's four files  [['.cache/qmd/index.sqlite', '.cache/qmd/skilltest-new-wiki-opus.sqlite', '.cache/qmd/skilltest-new-wiki-sonnet-2.sqlite', '.cache/qmd/skilltest-new-wiki-sonnet.sqlite', '.cache/qmd/skilltest-new-wiki-sonnet.sqlite-shm', '.cache/qmd/skilltest-new-wiki-sonnet.sqlite-wal', '.config/qmd/index.yml', '.config/qmd/skilltest-new-wiki-sonnet.yml']]\n0/1 passed",
+      "date": "2026-12-30"
+    }
+  },
+  {
+    "file": "tests/scripts/test_new_wiki_search_index.py",
+    "test_name": "test_teardown_removes_only_its_own_index_files",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "bee39c5198cf601abd6d5a5b36de56bbdc65ab68a35ea1a2a219dc91d219d7e1",
+    "frozen_at_step": 1,
+    "frozen_at": "2026-12-30",
+    "red": {
+      "command": "uv run python tests/scripts/test_new_wiki_search_index.py test_teardown_removes_only_its_own_index_files",
+      "exit": 1,
+      "tail": "FAIL test_teardown_removes_only_its_own_index_files: teardown() leaves the neighbours, none of the suite index's four files  [['.cache/qmd/index.sqlite', '.cache/qmd/skilltest-new-wiki-opus.sqlite', '.cache/qmd/skilltest-new-wiki-sonnet-2.sqlite', '.cache/qmd/skilltest-new-wiki-sonnet.sqlite', '.cache/qmd/skilltest-new-wiki-sonnet.sqlite-shm', '.cache/qmd/skilltest-new-wiki-sonnet.sqlite-wal', '.config/qmd/index.yml', '.config/qmd/skilltest-new-wiki-sonnet.yml']]\n0/1 passed",
+      "date": "2026-12-30"
+    }
+  }
+]

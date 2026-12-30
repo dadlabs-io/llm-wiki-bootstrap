@@ -88,6 +88,14 @@ def _digest(p: Path) -> str | None:
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
 
 
+def _clear_index(index: str) -> None:
+    """Remove the suite's own search index, its four files by exact name. Every case scaffolds the same folder, so
+    a collection left by an earlier one would hide a failed add."""
+    qmd_files = [Path.home() / ".cache" / "qmd" / f"{index}{end}" for end in (".sqlite", ".sqlite-wal", ".sqlite-shm")]
+    for f in [*qmd_files, Path.home() / ".config" / "qmd" / f"{index}.yml"]:
+        f.unlink(missing_ok=True)
+
+
 def prepare_fixtures(repo: Path, refresh: bool = False) -> list[dict]:
     return []  # nothing third-party: the sandbox is generated
 
@@ -111,7 +119,9 @@ def setup(model: str, sandbox: Path, repo: Path) -> dict:
             "registry": vault / "linked-notebooks.json",
             "skill_dir": box / "skill" / "new-wiki", "repo": repo,
             "scripts": repo / "scripts", "real": _real_paths(),
-            "env": {"PYTHONIOENCODING": "utf-8"}}
+            # the session's Phase B adds its wiki to the search index: the suite's own, never the real one. No run
+            # stamp, so the next run clears what a failed one left
+            "env": {"PYTHONIOENCODING": "utf-8", "WIKI_QMD_INDEX": f"skilltest-new-wiki-{model}"}}
 
 
 def teardown(ctx: dict) -> None:
@@ -119,6 +129,7 @@ def teardown(ctx: dict) -> None:
         _rmtree(ctx["sandbox"])
     except OSError:
         pass
+    _clear_index(ctx["env"]["WIKI_QMD_INDEX"])
 
 
 def snapshot(ctx: dict) -> dict:
@@ -137,6 +148,7 @@ def snapshot(ctx: dict) -> dict:
 
 
 def _reset(case: dict, ctx: dict) -> None:
+    _clear_index(ctx["env"]["WIKI_QMD_INDEX"])
     _rmtree(ctx["sandbox"] / "work")
     _rmtree(ctx["vault"] / "notebooks")
     (ctx["vault"] / "notebooks").mkdir(parents=True)

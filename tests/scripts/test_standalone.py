@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _fake_qmd import fake_qmd_env  # noqa: E402  the lint needs an indexed wiki (task #133)
+from _fake_qmd import logging_qmd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
@@ -366,6 +367,11 @@ test_cycle_id_row_says_nothing_in_the_install_writes_it()
 # temporary home so the machine's own config, registry and toolset are never read or written. Expected texts are
 # typed out here, never read back from the template they check.
 _RENDERED: list[str] = []
+
+# the render's Phase B gets a stand-in qmd, never the machine's (task #313); set here, below the lint check, whose
+# own stand-in on PATH this would otherwise override
+STAND_IN = tempfile.TemporaryDirectory()
+os.environ["WIKI_QMD_BIN"] = str(logging_qmd(Path(STAND_IN.name))[0])
 
 
 def rendered_claude_md() -> str:

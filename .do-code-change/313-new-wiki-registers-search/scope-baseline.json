@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-30T21:43:55Z",
+  "repo_root": "C:/github.com/llm-wiki-bootstrap",
+  "baseline_sha": "34941516fb123d10af05d787beab516bfbee1a9b",
+  "head_at_capture": "34941516fb123d10af05d787beab516bfbee1a9b",
+  "tree_was_clean": true,
+  "untracked_at_baseline": {},
+  "untracked_capped": false,
+  "artifact_dir": ".do-code-change/313-new-wiki-registers-search"
+}

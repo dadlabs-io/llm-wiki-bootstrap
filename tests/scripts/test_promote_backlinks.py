@@ -20,6 +20,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from _fake_qmd import logging_qmd
+
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
 
@@ -45,23 +47,10 @@ def run(args, cwd):
                           env={**os.environ, "PYTHONIOENCODING": "utf-8", **QMD_ENV})
 
 
-def fake_qmd(folder: Path) -> tuple[Path, Path]:
-    """A stand-in for qmd that only logs its arguments, so the promotion's re-index (task #81 P1)
-    is seen without touching the real index or loading a model."""
-    log = folder / "qmd-calls.log"
-    if os.name == "nt":
-        exe = folder / "fake-qmd.cmd"
-        exe.write_text(f'@echo off\r\necho %*>>"{log}"\r\necho Done! Embedded 0 chunks\r\n', encoding="utf-8")
-    else:
-        exe = folder / "fake-qmd"
-        exe.write_text(f'#!/bin/sh\necho "$@" >> "{log}"\necho "Done! Embedded 0 chunks"\n', encoding="utf-8")
-        exe.chmod(0o755)
-    return exe, log
-
-
 with tempfile.TemporaryDirectory() as td:
     tmp = Path(td)
-    qmd_exe, qmd_log = fake_qmd(tmp)
+    # a stand-in qmd, so the promotion's re-index (task #81 P1) is seen without touching the real index
+    qmd_exe, qmd_log = logging_qmd(tmp, output="Done! Embedded 0 chunks\n")
     QMD_ENV.update({"WIKI_QMD_BIN": str(qmd_exe), "WIKI_SEARCH_MODE": "full",
                     "WIKI_QMD_SLOT_DIR": str(tmp / "slots")})
     nb = tmp / "notebooks" / "t"
