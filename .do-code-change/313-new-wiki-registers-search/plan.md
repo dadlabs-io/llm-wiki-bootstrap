@@ -6,23 +6,21 @@ Classification: vertical slice: the tests' guards, one function with its call, t
 `/new-wiki` creates a notebook but never adds it to the search index, so `/wiki-search` finds nothing in it until someone runs `qmd collection add` by hand. Seen live 2026-12-28 on the assistant project.
 
 ## Solution
-Once Phase B has written the config and the registry, it runs `qmd collection add` on the new wiki folder. If that cannot be done, the scaffold still finishes with exit 0, says why, and puts the commands to run by hand in `next_steps`.
+Once Phase B has written the config and the registry, it runs `qmd collection add` on the new wiki folder. If that cannot be done, the scaffold still finishes with exit 0, says why, and puts the command to run by hand in `next_steps`.
 
 ## Implementation Decisions
-- One new function in the scaffold script: `_register_in_search(wiki, scripts_dir, dry_run) -> dict`, giving `{"registered": bool, "reason": str, "fix": [commands]}`. The JSON summary carries it as `search_index`, as `git_hooks` is carried.
+- One new function in the scaffold script: `_register_in_search(wiki, dry_run) -> dict`, giving `{"registered": bool, "reason": str, "fix": [commands]}`. The JSON summary carries it as `search_index`, as `git_hooks` is carried.
 - It is called right after B8 and before the Drive sign-in, which can wait on the user.
-- The command is `[*qmd_command(os.environ.get("WIKI_QMD_INDEX")), "collection", "add", <resolved wiki folder>]`. Its output is captured, so the summary stays the only JSON on stdout. Time limit: 120 s, one constant.
-- Exit 0 is registered. So is a non-zero exit whose output says "already exists" (requirements decision 3).
-- Everything else is one catch-all: no qmd, another non-zero exit, an `OSError`, a timeout. It warns with the reason (for an exit, the first 200 characters of what qmd printed) and gives two commands in `fix`, in the order to run them:
-  1. `qmd collection add "<wiki folder>"`
-  2. `uv run --project <scripts folder> python <scripts folder>/wiki-qmd-query.py --reindex`, built by the installer module's `run_command`. The scripts folder is the one the new project's config records.
+- The command is `[*qmd_command(os.environ.get("WIKI_QMD_INDEX")), "collection", "add", <resolved wiki folder>]`. Its output is captured (UTF-8, errors replaced), so the summary stays the only JSON on stdout. Time limit: 120 s, one constant.
+- Exit 0 is registered. So is a non-zero exit whose output says "already exists" and names this wiki folder (requirements decision 3).
+- Everything else is one catch-all: no qmd, another non-zero exit, an `OSError`, a timeout. It warns with the reason (for an exit, the first 200 characters of stderr, or of stdout when stderr is empty; for no qmd, the search helper's own words, which name the install command) and gives one command in `fix`: `qmd collection add "<wiki folder>"`, with `--index <name>` when the call had it.
 - `next_steps` gains the `fix` lines at its end, and only when there are any.
 - `--dry-run` prints `WOULD run: qmd collection add <wiki folder>`, starts no process and gives no `fix`.
-- Decision 1 (add only): to flip it, the function also runs the second command after a successful add. Decision 2 (every wiki): to flip it, the call goes under the registry-mode condition.
+- Decision 1 (add only): to flip it, the function also runs the search helper's `--reindex` after a successful add, and `fix` gains that command. Decision 2 (every wiki): to flip it, the call goes under the registry-mode condition.
 
 ## Testing Decisions
 - Seam: `new-wiki.py --phase B` run as a command under a temporary home, vault and target, with a stand-in qmd that logs its arguments; read from the exit code, the JSON summary, the files on disk and the log.
-- Seam (timeout only): `_register_in_search` called directly with `subprocess.run` replaced by one that raises `TimeoutExpired`.
+- The time limit has no test: nobody has seen the add hang, and a timeout ends in the same catch-all as the missing program, which is tested.
 - Seam (step 1): the new-wiki suite's `setup()` and `teardown()`, called in a subprocess with a temporary home and temp folder, because the file reads the home folder at import.
 - The stand-in is a `.cmd` on Windows and a shell script elsewhere. It is `test_promote_backlinks.py`'s, moved into the shared helper with a settable output and exit code.
 - manual: step 2 — the hash of `~/.config/qmd/index.yml` is the same before step 1 and after step 2's test runs
@@ -51,11 +49,11 @@ Once Phase B has written the config and the registry, it runs `qmd collection ad
 - tests/skills/PENDING.md
 
 ## Docs
-- skills/new-wiki/wiki-seed/new-wiki.md: a new wiki is added to the search index; without qmd the scaffold still finishes and lists the commands
+- skills/new-wiki/wiki-seed/new-wiki.md: a new wiki is added to the search index; without qmd the scaffold still finishes and gives the command
 - INSTALL-INVENTORY.md: the new-wiki skill's and script's rows, and qmd's row among the dependencies (what uses it)
 - CHANGELOG.md: the change, and the tests' guards
 - V2_ROADMAP.md: the 2026-09-08 bullet on this idea is removed, both halves being done
-- tests/skills/PENDING.md: a new-wiki row: the script tests are the proof, no model run; the suite now has its own index
+- tests/skills/PENDING.md: a new-wiki row: the script tests prove the add, no model run; the read-back of a failed add is unproven, for the next new-wiki run to check; the suite now has its own index
 - wiki:project/architecture/00-system-overview.md: the sentence that no code runs `qmd collection add`; the list of what stays manual
 - wiki:project/architecture/40-search-and-indexing.md: both places that say the add is by hand or only printed
 - wiki:project/architecture/10-install-and-setup.md: Phase B's list of steps and the summary's fields
@@ -84,16 +82,15 @@ none
    - Expected: a vault notebook → the log holds one call, `collection add <resolved wiki folder>`, and no `update` or `embed`; `search_index.registered` is true and `next_steps` has no search command
    - Expected: an in-project wiki → the same, with its own folder
    - Expected: with `WIKI_QMD_INDEX` set, the call carries `--index <name>`
-   - Expected: qmd exits 1 with "already exists" → registered, no `fix`
+   - Expected: qmd exits 1 with "already exists", naming this wiki folder → registered, no `fix`; naming another folder → not registered, with the reason and the command
    - Expected: `--dry-run` prints the `WOULD run` line and the log stays empty
-   - Failures: qmd exits 1 with another message; no qmd on PATH; `WIKI_QMD_BIN` naming a file that does not exist → each exits 0 with the config and the registry entry written, a warning with the reason, `registered` false, and the two commands as the last lines of `next_steps`
-   - Failures: a timeout → `registered` false, with a reason and the same two commands
-   - Expected: the two commands from a failed run's `next_steps`, run in printed order with the stand-in as qmd → the log shows `collection add`, `update`, `embed`. The test puts the stand-in on PATH as `qmd` for the first, and this repo's `scripts/` in place of the not-installed global folder in the second. It sets `WIKI_SEARCH_MODE=full` and a temporary `WIKI_QMD_SLOT_DIR`, so it never waits for this machine's GPU slots
+   - Failures: qmd exits 1 with another message; no qmd on PATH; `WIKI_QMD_BIN` naming a file that does not exist → each exits 0 with the config and the registry entry written, a warning with the reason, `registered` false, and the command as the last line of `next_steps`; for no qmd, the reason names the install command
+   - Expected: the command from a failed run's `next_steps`, with `WIKI_QMD_INDEX` set, carries the same `--index <name>` and folder as the logged call
    - The stand-in prints its "already exists" and failure messages on stderr, where qmd prints them
-   - Invariant: apart from `search_index` and the added lines, the failed run's summary has the same fields and the same `next_steps` as the successful run's
+   - Invariant: apart from `search_index` and the added line, the failed run's summary has the same fields and the same `next_steps` as the successful run's
    - The no-qmd test takes only the folders holding a `qmd` off PATH, since Phase B still needs git
-   - uses: qmd_command, in the shared wiki config module; run_command, in the installer module. New function `_register_in_search`, searched for: `collection add`, `qmd`, "register" in `scripts/`; found only the lint and the search helper printing the command, none running it
+   - uses: qmd_command, in the shared wiki config module. New function `_register_in_search`, searched for: `collection add`, `qmd`, "register" in `scripts/`; found only the lint and the search helper printing the command, none running it
    Trivial stakes: no
 3. `/new-wiki`'s text and the docs say what the scaffold now does — done when the skill's three places below and each `## Docs` entry are read against step 2's tests; after `.\install-wiki.ps1 -RefreshOnly`, `uv run python scripts/new-wiki.py --mode status` says installed and current; and the refreshed `notebooks/global-toolset` is committed in project-notebooks, by path.
-   - The skill's Phase B list gains the step, its list of summary fields gains `search_index`, and its read-back step says to tell the user the reason and the commands when `registered` is false
-   Trivial stakes: yes — wording only; no behaviour changes
+   - The skill's Phase B list gains the step, its list of summary fields gains `search_index`, and its read-back step says to tell the user the reason and the command when `registered` is false
+   Trivial stakes: yes — text only, no script changes; the read-back line is an instruction no script test covers, named in PENDING.md
