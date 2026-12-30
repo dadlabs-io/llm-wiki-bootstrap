@@ -59,3 +59,14 @@ Ledger: standards-5 and spec-2 left `open` on purpose (non-blocking).
 
 ## Review round 3 (focused) — 2026-12-30
 `met`: 0 blocking. standards-6 (suggestion: the agent's checks repeat the skill's block in the test) and standards-7 (nit: two short import names in the test) left open: test-only, and another round would re-run review and verify for no change in behaviour. The usage-page point parked earlier was fixed in round 2 and is off parked.md.
+
+## Verify, second run — 2026-12-30
+VERDICT: PASS (verification-result.md). The first run failed on coverage; fix round 2 answered it. Plan step 3's `manual:` line was added by the session after that failure; Mark is told in the closing message.
+
+## Install — 2026-12-30
+Before it, `--mode status` listed as stale only files this change touches. Installed with `new-wiki.py --mode tooling` (what `-RefreshOnly` runs); `--mode status` after: installed, current, toolset current; `cmp` clean on `wiki-promote.py` and `_entry_checks.py`. The installed `--check` on agentic-design: 11 staged, 0 would be held back.
+toolset: project-notebooks commit 13f0aa5e7f68cead440d5418f9bcd8a9e1307081.
+
+## Finishing decision — 2026-12-30
+keep — verify VERDICT: PASS (verification-result.md), on the branch the run started on
+Tags, picked by the session (Mark's standing rule, 2026-12-20): code-change, skills, wiki-promote. Revises no earlier record.

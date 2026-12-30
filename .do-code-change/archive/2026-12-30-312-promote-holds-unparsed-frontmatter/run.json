@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "slug": "312-promote-holds-unparsed-frontmatter",
+  "branch": "main",
+  "fixed_point": "ad2a631",
+  "head_at_finish": "67a5296",
+  "outcome": "success",
+  "size": "full",
+  "size_moved_to_full": "started small; moved at the second fix round (checkpoints.md); no red-team was run",
+  "finishing_decision": {
+    "option": "keep",
+    "recorded_in": "checkpoints.md, 'Finishing decision — 2026-12-30'",
+    "tags": [
+      "code-change",
+      "skills",
+      "wiki-promote"
+    ],
+    "revises": null
+  },
+  "stages": [
+    {
+      "step": "requirements and plan",
+      "end": "2026-12-29T19:45:37-05:00",
+      "commit": "268da7e"
+    },
+    {
+      "step": "plan-review",
+      "end": "2026-12-29T19:49:23-05:00",
+      "commit": "be79305"
+    },
+    {
+      "step": "correct the plan's four errors",
+      "end": "2026-12-30T10:20:32-05:00",
+      "commit": "6a85998"
+    },
+    {
+      "step": "change confirmation",
+      "end": "2026-12-30T10:22:10-05:00",
+      "commit": "1c59d2e"
+    },
+    {
+      "step": "docs",
+      "end": "2026-12-30T10:26:02-05:00",
+      "commit": "75eb06d"
+    },
+    {
+      "step": "implement",
+      "end": "2026-12-30T10:40:55-05:00",
+      "commit": "cf84699"
+    },
+    {
+      "step": "docs revisit",
+      "end": "2026-12-30T10:40:58-05:00",
+      "commit": "7bd5917"
+    },
+    {
+      "step": "clear the pre-review reds",
+      "end": "2026-12-30T10:44:35-05:00",
+      "commit": "3a38d7c"
+    },
+    {
+      "step": "pre-review green",
+      "end": "2026-12-30T10:45:01-05:00",
+      "commit": "889c9b4"
+    },
+    {
+      "step": "review round 1",
+      "end": "2026-12-30T10:53:20-05:00",
+      "commit": "ca75b02"
+    },
+    {
+      "step": "one shared error list, plan step 3",
+      "end": "2026-12-30T11:13:31-05:00",
+      "commit": "b6211d2"
+    },
+    {
+      "step": "fix round 1",
+      "end": "2026-12-30T11:51:31-05:00",
+      "commit": "6cf0a7e"
+    },
+    {
+      "step": "review round 2",
+      "end": "2026-12-30T12:02:46-05:00",
+      "commit": "1d89d94"
+    },
+    {
+      "step": "docs readers",
+      "end": "2026-12-30T12:07:15-05:00",
+      "commit": "6955c79"
+    },
+    {
+      "step": "verify found an untested refusal",
+      "end": "2026-12-30T12:33:55-05:00",
+      "commit": "8c094ee"
+    },
+    {
+      "step": "fix round 2",
+      "end": "2026-12-30T12:37:57-05:00",
+      "commit": "f721921"
+    },
+    {
+      "step": "review round 3",
+      "end": "2026-12-30T12:43:51-05:00",
+      "commit": "5411a8a"
+    },
+    {
+      "step": "verify PASS",
+      "end": "2026-12-30T13:09:42-05:00",
+      "commit": "67a5296"
+    }
+  ],
+  "retries": {
+    "review_rounds": 3,
+    "fix_rounds": 2,
+    "verify_passes": 2,
+    "verify_fail_causes": {
+      "coverage": 1
+    }
+  },
+  "gates": {
+    "pre_verify": "met: no open blocking item, every verdict current (0 closed, 10 non-blocking), 3 rounds",
+    "pre_finish": "eight layers PASS; tests-bite off by the project's on-demand setting (Mark, 2026-11-20)"
+  },
+  "run_budget_status": [
+    "minutes: 159 of 720 active minutes used, 561 left (1046 on the wall clock)",
+    "turns: 459 of 2200 used (main session 135, sub-agents 324), 1741 left",
+    "cost: $0.40 of $120.00 used; leaves out 248 calls on claude-opus-5-6 and 118 on claude-sonnet-5-6, which are not in model-prices.json"
+  ],
+  "parked": "parked.md"
+}
