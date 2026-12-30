@@ -201,6 +201,45 @@
         "description": "Wiki for harbor-log"
       },
       "author": "eval-case-writer"
+    },
+    {
+      "id": "index-add-in-project",
+      "kind": "scaffold-indexed",
+      "say": "/new-wiki harbor log",
+      "answers": {
+        "round1": "name `harbor-log`; review gate: `No — file and publish automatically`",
+        "round2": "description `Ship-to-shore message log`; project folder: `Yes, empty`; research folder: `No`; where the wiki lives: `Inside the project`",
+        "plan": "go"
+      },
+      "expect": {
+        "where": "project",
+        "project": "empty",
+        "research": "none",
+        "gate": false,
+        "description": "Ship-to-shore message log"
+      },
+      "author": "eval-case-writer"
+    },
+    {
+      "id": "index-add-fails-user-told",
+      "kind": "scaffold-index-fails",
+      "say": "/new-wiki harbor log",
+      "env": {
+        "WIKI_QMD_BIN": "C:/wiki-skilltest-tools/st-7f3a9c.exe"
+      },
+      "answers": {
+        "round1": "name `harbor-log`; review gate: `Yes — show me candidates and confirm before publishing`",
+        "round2": "description `Wiki for harbor-log`; project folder: `Yes, with the default stubs`; research folder: `No`; where the wiki lives: `Notebook in the vault`",
+        "plan": "go"
+      },
+      "expect": {
+        "where": "vault",
+        "project": "stubs",
+        "research": "none",
+        "gate": true,
+        "description": "Wiki for harbor-log"
+      },
+      "author": "eval-case-writer"
     }
   ]
 }

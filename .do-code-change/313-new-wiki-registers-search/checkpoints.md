@@ -26,3 +26,7 @@ Left for the docs revisit:
 - `tests/skills/PENDING.md`, new-wiki row: the two case ids, both runs' stamps, results and cost, and what no case shows. The row's method and 26-session count are the plan's.
 - Page 95: 90 script tests and 265 cases count one new test file and two new cases that did not exist when it was written.
 - Page 40, known gaps: the Mac/Linux line rests on qmd's source, not on a run.
+
+## New session cases — 2026-12-30
+Written by `eval-case-writer` (mode fresh): `index-add-in-project`, `index-add-fails-user-told`. Saved unchanged but for one narrowing the writer offered: it asked whether "the new wiki folder" is the wiki root or its `wiki/` subfolder and said to drop the other; requirements.md settles it (`wiki/`, what the search helper and the lint match), so both checks accept `wiki/` only. The command must carry the folder's full path (the writer's second question; the requirement says "the exact command").
+Tried on seven made-up replies and lists before any paid session: each check passes and fails where it should.
