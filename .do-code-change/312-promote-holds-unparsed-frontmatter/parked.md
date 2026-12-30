@@ -10,3 +10,7 @@ From review round 1, `Nearby:` (older than this change, advisory; as the reviewe
 From review round 2:
 
 - for the task list: `agents/wiki-ingester/AGENT.md:267` says `--check` exit 0 proves the sidecar names a full-path `target_folder`; the script only warns about a bare folder name and still exits 0. Older than this change (ledger spec-2, suggestion, left open).
+
+From the docs readers:
+
+- for the task list: `agents/wiki-ingester/wiki-seed/wiki-ingester.md:59` says the promote script's check catches "a broken sidecar"; it now also catches frontmatter that does not parse. True but incomplete; a few words.
