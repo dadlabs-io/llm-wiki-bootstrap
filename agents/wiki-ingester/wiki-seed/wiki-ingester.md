@@ -57,7 +57,8 @@ saved copy without fetching again.
 - A source that still falls short of those scores after one fix is not staged: its draft and a
   review note quoting why stay in `_inbox/temp/`, so you can finish it, file it anyway or drop it.
 - Before reporting done, it runs the promote script's check on every staged entry, so a broken
-  sidecar is caught by the script rather than reported as conforming.
+  sidecar, or frontmatter that does not parse, is caught by the script rather than reported as
+  conforming.
 - A receipt: per source, staged / skipped / failed / handed back, with the reason for anything not
   staged, and a line reconciling the counts (assigned = staged + failed + skipped + handed back). Queue items it processed move
   from `_inbox/pending/` to `_inbox/done/`, which is what lets an interrupted batch resume.

@@ -73,3 +73,11 @@ No failure, so nothing was compared at b6211d2.
 
 ## Pre-review fix (no logic change, mutation pass not rerun)
 Date removed from the test's docstring (re-frozen with its reason); the four `# noqa: E402` markers in the first import block, the unused `timezone` and `default_vault` imports and one placeholder-less f-string removed from scripts/wiki-promote.py.
+
+## Fix round 2 (verify row 17)
+- The installer section of test_frontmatter_hold also breaks one shipped agent's AGENT.md (`TRAVEL_AGENTS[0]`): 33/33 on the unchanged code, so it was frozen green.
+- One hand mutant on a copy in the session scratchpad (baseline 33/33):
+
+| id | mutant | result |
+|---|---|---|
+| R2-M1 | agent's call `if not _frontmatter_ok(f"agent {agent}", agent_md):` replaced by `if not True:` | killed: 30/33, the list check and both agent checks FAIL; the skill's refusal-line check passes |

@@ -51,3 +51,8 @@ A second fix round, so by the Completion oracle:
 Size: full — second fix round
 One round of the full ceiling's three was already spent. The move raises the ceiling only: the plan was reviewed and confirmed on the small path, so no red-team was run on it and it has no slices. Told to Mark, not asked.
 In this round too, page wording the docs readers found incomplete: the ingest agent's usage page, notebook pages 00 and 20, and page 95's test count.
+
+## Fix round 2 — 2026-12-30
+The agent refusal has its test (33/33; the mutant on `_install_tooling.py:929` fails three checks). `pre-review.py handback` exits 2 on fix-round-2.md, not checked: its fixes are verify rows and name no review id.
+docs: notebook commit c3c4f15d46f9f8e78a6a001f56afe21ff09aad5c (HEAD before: 73f03e8443701d1f861a5ac6f30abbcb39328d0b): pages 00, 20 and 95.
+Ledger: standards-5 and spec-2 left `open` on purpose (non-blocking).

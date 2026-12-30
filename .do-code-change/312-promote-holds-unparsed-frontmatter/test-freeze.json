@@ -1,13 +1,35 @@
 [
   {
-    "file": "tests/scripts/test_frontmatter_hold.py",
-    "test_name": "test_frontmatter_hold",
-    "hash_of": "file",
-    "hash": "1f15134efb5abb4a5438c57af5a706cc0e2b287435456fdb505d28e808aff847",
+    "file": "tests/scripts/test_search_mode.py",
+    "test_name": "test_gpu_check_that_cannot_be_imported_reports_no_gpu",
+    "hash_of": "test",
+    "hash_scope": "test+module",
+    "hash": "82fa862b3d16107bd20ff3c9571ea796389e4d53b26872a18260c4f56a61ee07",
     "frozen_at_step": "fix-1",
     "frozen_at": "2026-12-30",
     "green_reason": {
-      "reason": "comment-only edit of a passing file, so it cannot fail first",
+      "reason": "a stricter form of a check already seen red; its bite shown by the GPU mutants in implement-log.md",
+      "date": "2026-12-30"
+    },
+    "unfreezes": [
+      {
+        "reason": "name review round 1: the assertion now checks that the failure was the missing file, not only that the message names it",
+        "date": "2026-12-30",
+        "step": "fix-1",
+        "hash": "82fa862b3d16107bd20ff3c9571ea796389e4d53b26872a18260c4f56a61ee07"
+      }
+    ],
+    "unfrozen_reason": "name review round 1: the assertion now checks that the failure was the missing file, not only that the message names it"
+  },
+  {
+    "file": "tests/scripts/test_frontmatter_hold.py",
+    "test_name": "test_frontmatter_hold",
+    "hash_of": "file",
+    "hash": "138a53160bfd29d992dd7bdc60303c2d62f3d366eec898b03d8e8ac8b78fb524",
+    "frozen_at_step": "fix-2",
+    "frozen_at": "2026-12-30",
+    "green_reason": {
+      "reason": "the installer already refuses a broken agent, so it cannot fail first; bite shown on a copy: the agent's _frontmatter_ok call replaced by 'if not True:' gives 30/33 (the list check and both agent checks FAIL), unmutated copy 33/33",
       "date": "2026-12-30"
     },
     "unfreezes": [
@@ -40,30 +62,14 @@
         "date": "2026-12-30",
         "step": "fix-1",
         "hash": "1f15134efb5abb4a5438c57af5a706cc0e2b287435456fdb505d28e808aff847"
-      }
-    ],
-    "unfrozen_reason": "a lint marker on a comment removed for the floor guard; no check changed"
-  },
-  {
-    "file": "tests/scripts/test_search_mode.py",
-    "test_name": "test_gpu_check_that_cannot_be_imported_reports_no_gpu",
-    "hash_of": "test",
-    "hash_scope": "test+module",
-    "hash": "82fa862b3d16107bd20ff3c9571ea796389e4d53b26872a18260c4f56a61ee07",
-    "frozen_at_step": "fix-1",
-    "frozen_at": "2026-12-30",
-    "green_reason": {
-      "reason": "a stricter form of a check already seen red; its bite shown by the GPU mutants in implement-log.md",
-      "date": "2026-12-30"
-    },
-    "unfreezes": [
+      },
       {
-        "reason": "name review round 1: the assertion now checks that the failure was the missing file, not only that the message names it",
+        "reason": "verify row 17: the installer section now also breaks one shipped agent's AGENT.md; the whole-list check is extended to the skill and agent entries (still ==), and two agent checks added; no check removed or loosened",
         "date": "2026-12-30",
-        "step": "fix-1",
-        "hash": "82fa862b3d16107bd20ff3c9571ea796389e4d53b26872a18260c4f56a61ee07"
+        "step": "fix-2",
+        "hash": "138a53160bfd29d992dd7bdc60303c2d62f3d366eec898b03d8e8ac8b78fb524"
       }
     ],
-    "unfrozen_reason": "name review round 1: the assertion now checks that the failure was the missing file, not only that the message names it"
+    "unfrozen_reason": "verify row 17: the installer section now also breaks one shipped agent's AGENT.md; the whole-list check is extended to the skill and agent entries (still ==), and two agent checks added; no check removed or loosened"
   }
 ]

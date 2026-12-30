@@ -197,7 +197,7 @@ with tempfile.TemporaryDirectory() as td:
           p.returncode == 1 and f"  ERROR    frontmatter-unquoted-scalar: `source:` {unquoted}\n" in p.stdout
           and "regate_errors=1\n" in p.stdout, (p.returncode, p.stdout[-600:]))
 
-    # the installer: a package copy with one broken skill, installed dry under a temporary home
+    # the installer: a package copy with one broken skill and one broken agent, installed dry under a temporary home
     os.environ.update({"HOME": str(tmp / "home"), "USERPROFILE": str(tmp / "home")})
     sys.path.insert(0, str(SCRIPTS))
     import _install_tooling as it  # imported after the home is moved, so its ~ is the temporary one
@@ -208,8 +208,9 @@ with tempfile.TemporaryDirectory() as td:
     for name in it.ENV_FILES:
         shutil.copy2(SCRIPTS.parent / name, pkg / name)
     broken = it.TRAVEL_SKILLS[0]
-    (pkg / "skills" / broken / "SKILL.md").write_text(
-        "---\nname: x\ndescription: a: b\nmodel: @x\n---\n\nbody\n", encoding="utf-8")
+    broken_agent = it.TRAVEL_AGENTS[0]
+    for md in (pkg / "skills" / broken / "SKILL.md", pkg / "agents" / broken_agent / "AGENT.md"):
+        md.write_text("---\nname: x\ndescription: a: b\nmodel: @x\n---\n\nbody\n", encoding="utf-8")
     it.build_tooling_env = lambda *a, **k: "stand-in environment"
     it.install_page_browser = lambda *a, **k: "skipped"
     log = io.StringIO()
@@ -217,11 +218,17 @@ with tempfile.TemporaryDirectory() as td:
         summary = it.install_tooling(pkg, dry_run=True, skills_dest=tmp / "skills", scripts_dest=tmp / "scripts")
     errors = [f"frontmatter-unquoted-scalar: `description:` {unquoted}",
               "frontmatter-reserved-indicator: `model:` starts with `@` — quote the value"]
-    check("installer: the broken skill is refused with today's errors",
-          summary["frontmatter_failed"] == [(f"skill {broken}", errors)], summary["frontmatter_failed"])
+    check("installer: the broken skill and agent are refused with today's errors",
+          summary["frontmatter_failed"] == [(f"skill {broken}", errors), (f"agent {broken_agent}", errors)],
+          summary["frontmatter_failed"])
     check("installer: the refusal line is today's",
           f"ERROR: skill {broken} — frontmatter does not parse; NOT installed. {'; '.join(errors)}" in log.getvalue(),
           [ln for ln in log.getvalue().splitlines() if "ERROR" in ln])
+    check("installer: the broken agent has its own refusal entry",
+          (f"agent {broken_agent}", errors) in summary["frontmatter_failed"], summary["frontmatter_failed"])
+    check("installer: the agent's refusal line is today's",
+          f"ERROR: agent {broken_agent} — frontmatter does not parse; NOT installed. {'; '.join(errors)}"
+          in log.getvalue(), [ln for ln in log.getvalue().splitlines() if "ERROR" in ln])
 
     # 9. the one list of errors those callers and wiki-promote share
     import _entry_checks as ec

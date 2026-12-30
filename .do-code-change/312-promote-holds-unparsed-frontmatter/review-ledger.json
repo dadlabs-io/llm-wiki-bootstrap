@@ -281,11 +281,16 @@
       "first_round": 2,
       "last_seen_round": 2,
       "verdict": "open",
-      "verdict_round": null,
+      "verdict_round": 2,
       "fingerprint": "sha256:4b54b2e5305d28d97b4795424f3a47cc86a5e1766118f148ba24bf178a47ad2b",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "sha256:4b54b2e5305d28d97b4795424f3a47cc86a5e1766118f148ba24bf178a47ad2b"
+        },
         {
           "round": 2,
           "verdict": "open",
@@ -302,11 +307,16 @@
       "first_round": 2,
       "last_seen_round": 2,
       "verdict": "open",
-      "verdict_round": null,
+      "verdict_round": 2,
       "fingerprint": "sha256:a4cd187ac4cbc3b6cba4052e3f508a9078a28dda34949f95ae9196930a98d670",
       "fingerprint_kind": "hunk-diff",
       "fp_verdict": null,
       "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "sha256:a4cd187ac4cbc3b6cba4052e3f508a9078a28dda34949f95ae9196930a98d670"
+        },
         {
           "round": 2,
           "verdict": "open",
