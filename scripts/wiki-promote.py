@@ -58,7 +58,7 @@ from pathlib import Path
 # Atomic-write helper (icarus §8).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic_io import atomic_write_text
-from _entry_checks import add_related_link, check_frontmatter_loadable, split_frontmatter
+from _entry_checks import add_related_link, frontmatter_errors, split_frontmatter
 from _repo_raw import is_github_repo_raw, trim_repo_raw
 from _source_identity import github_repo_link
 
@@ -403,8 +403,7 @@ def _load_sidecar(sidecar: Path | None) -> tuple[dict, str | None, str | None]:
 def _frontmatter_problem(md_path: Path) -> str | None:
     """The reason to hold an entry whose own frontmatter the lint's loadability check gives an ERROR (task #312), else
     None; a WARNING holds nothing. A file that cannot be read raises."""
-    errors = [f"{code}: {detail}"
-              for sev, code, detail in check_frontmatter_loadable(md_path.read_text(encoding="utf-8")) if sev == "ERROR"]
+    errors = frontmatter_errors(md_path.read_text(encoding="utf-8"))
     return f"the entry's frontmatter does not parse ({'; '.join(errors)})" if errors else None
 
 

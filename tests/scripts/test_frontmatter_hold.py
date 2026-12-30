@@ -12,11 +12,14 @@ bad sidecar (HELD, exit 4; `--check` exit 1). A WARNING holds nothing. No networ
 from __future__ import annotations
 
 import ast
+import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # a failed check's detail quotes the script's output
@@ -67,7 +70,8 @@ with tempfile.TemporaryDirectory() as td:
         prop.mkdir(parents=True, exist_ok=True)
         (prop / f"{slug}.md").write_text(text, encoding="utf-8")
         meta = {"target_folder": "research/tooling", "title": slug, "tier": "3",
-                "suggested_backlinks": ["research/tooling/old-a.md"]}
+                "suggested_backlinks": [{"file": "research/tooling/old-a.md", "link_text": "Old A",
+                                         "link_target": f"{slug}.md"}]}
         (prop / f"{slug}.proposed_metadata.json").write_text(sidecar or json.dumps(meta), encoding="utf-8")
 
     def promote(*a, stdin=None):
@@ -166,6 +170,76 @@ with tempfile.TemporaryDirectory() as td:
     check("--help names the frontmatter", "frontmatter parses" in help_text, help_text[-600:])
     doc = ast.get_docstring(ast.parse((SCRIPTS / "wiki-promote.py").read_text(encoding="utf-8"))) or ""
     check("the docstring names the new reason", "frontmatter does not parse" in " ".join(doc.split()), doc[-900:])
+
+    # 8. the other three callers of the error list keep their refusal texts
+    unquoted = "contains `: ` unquoted — quote the value (every field is dropped otherwise)"
+    body = "## TL;DR\n\nAn entry.\n\n## Related\n\n- [a](a.md)\n- [b](b.md)\n"
+
+    def update(*a):
+        return subprocess.run([sys.executable, str(SCRIPTS / "wiki-update.py"), "--vault", str(tmp / "notebooks"),
+                               "--topic", "t", *a], cwd=proj, capture_output=True, text=True, encoding="utf-8",
+                              env=env, timeout=120)
+
+    draft = tmp / "draft.md"
+    draft.write_text(body, encoding="utf-8")
+    p = update("--folder", "research/tooling", "--source", str(draft), "--source-url", "https://example.com/filed",
+               "--title", "Refused entry", "--tags", "a,b,c", "--tier", "3", "--confidence", "medium",
+               "--ingested-by", "a: b", "--no-index", "--skip-integration", "--direct")
+    check("filing: unparseable frontmatter is refused with today's text",
+          p.returncode == 1 and "  Refusing to file: the frontmatter would not parse (frontmatter-unquoted-scalar: "
+          f"`ingested_by:` {unquoted}). Nothing was written.\n" in p.stderr, (p.returncode, p.stderr[-600:]))
+    check("filing: nothing of the refused entry is written", not list(wiki.rglob("refused-entry*.md")))
+
+    again = tmp / "again.md"
+    again.write_text(f"---\ntitle: Again\ntags: [a, b, c]\nsource: a: b\n---\n\n{body}", encoding="utf-8")
+    p = update("--regate", str(again))
+    check("re-gate: the frontmatter error is listed with today's text",
+          p.returncode == 1 and f"  ERROR    frontmatter-unquoted-scalar: `source:` {unquoted}\n" in p.stdout
+          and "regate_errors=1\n" in p.stdout, (p.returncode, p.stdout[-600:]))
+
+    # the installer: a package copy with one broken skill, installed dry under a temporary home
+    os.environ.update({"HOME": str(tmp / "home"), "USERPROFILE": str(tmp / "home")})
+    sys.path.insert(0, str(SCRIPTS))
+    import _install_tooling as it  # imported after the home is moved, so its ~ is the temporary one
+
+    pkg = tmp / "pkg"
+    for folder in ("scripts", "skills", "agents"):
+        shutil.copytree(SCRIPTS.parent / folder, pkg / folder, ignore=shutil.ignore_patterns("__pycache__"))
+    for name in it.ENV_FILES:
+        shutil.copy2(SCRIPTS.parent / name, pkg / name)
+    broken = it.TRAVEL_SKILLS[0]
+    (pkg / "skills" / broken / "SKILL.md").write_text(
+        "---\nname: x\ndescription: a: b\nmodel: @x\n---\n\nbody\n", encoding="utf-8")
+    it.build_tooling_env = lambda *a, **k: "stand-in environment"
+    it.install_page_browser = lambda *a, **k: "skipped"
+    log = io.StringIO()
+    with redirect_stdout(log), redirect_stderr(log):
+        summary = it.install_tooling(pkg, dry_run=True, skills_dest=tmp / "skills", scripts_dest=tmp / "scripts")
+    errors = [f"frontmatter-unquoted-scalar: `description:` {unquoted}",
+              "frontmatter-reserved-indicator: `model:` starts with `@` — quote the value"]
+    check("installer: the broken skill is refused with today's errors",
+          summary["frontmatter_failed"] == [(f"skill {broken}", errors)], summary["frontmatter_failed"])
+    check("installer: the refusal line is today's",
+          f"ERROR: skill {broken} — frontmatter does not parse; NOT installed. {'; '.join(errors)}" in log.getvalue(),
+          [ln for ln in log.getvalue().splitlines() if "ERROR" in ln])
+
+    # 9. the one list of errors those callers and wiki-promote share
+    import _entry_checks as ec
+
+    def listed(text):
+        try:
+            return ec.frontmatter_errors(text)
+        except Exception as e:  # a crash is a failed check, not the end of the file
+            return f"raised {type(e).__name__}: {e}"
+
+    got = listed("---\nsource: @x\n---\n")
+    check("frontmatter_errors: an ERROR gives '<code>: <detail>'",
+          got == ["frontmatter-reserved-indicator: `source:` starts with `@` — quote the value",
+                  "frontmatter-yaml-parse: while scanning for the next token"], got)
+    got = listed("---\nsource: a page #2\n---\n")
+    check("frontmatter_errors: a WARNING gives nothing", got == [], got)
+    got = listed("---\ntitle: Fine\n---\n\nbody\n")
+    check("frontmatter_errors: clean text gives an empty list", got == [], got)
 
 failed = [n for ok, n in results if not ok]
 print("test_frontmatter_hold")  # the freeze's red witness looks for the test's name

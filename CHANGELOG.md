@@ -14,7 +14,10 @@
 ### `/wiki-promote` holds an entry whose frontmatter does not parse (task #312)
 - **Why**: the script judged a staged entry by its sidecar only. On 2026-12-12 `--check` said "88 staged, 0 held" while one entry had unescaped double quotes inside its title; it was promoted, and only the lint found it afterwards.
 - **What**: `wiki-promote.py` runs the lint's frontmatter check on each staged entry, in `--check` and when promoting. An entry with an error stays in `_inbox/proposed/` with the reason printed; `--check` exits 1 and a promotion exits 4, and the other entries go through. The fix goes in the entry, not the sidecar. A warning (an unquoted ` #` that cuts a value short) does not hold an entry. `/wiki-promote`, `/wiki-cycle`, `/wiki-update` and the `wiki-ingester` agent say so.
-- **Tests**: new `tests/scripts/test_frontmatter_hold.py`.
+- **One list of errors**: `frontmatter_errors()` in `_entry_checks.py` now builds it for `wiki-promote.py`, `wiki-update.py` (filing and `--regate`) and the installer's frontmatter gate. No refusal text changes.
+- **Installer fix**: when the GPU check could not be imported, the stand-in crashed with `NameError` instead of reporting no GPU and why.
+- **Lint cleanup in the files touched**, no behaviour change: unused imports removed from `wiki-promote.py` and `wiki-update.py`, their `# noqa: E402` markers on the edited import lines dropped, f-strings without placeholders made plain strings (those two and `_install_tooling.py`), and one-letter `l` variables renamed (`_entry_checks.py`, `test_search_mode.py`).
+- **Tests**: new `tests/scripts/test_frontmatter_hold.py`; one check added to `test_search_mode.py`; the stand-in in `test_refresh_prunes.py` returns the new function's strings.
 - **Migration**: re-run the refresh. Entries already in the wiki are not touched.
 
 ## 2026-12-29

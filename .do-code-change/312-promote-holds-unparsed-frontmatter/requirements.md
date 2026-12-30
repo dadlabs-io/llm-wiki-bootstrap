@@ -17,7 +17,7 @@
 ## Exclusions
 - The script does not repair the frontmatter; it names the fault and leaves the entry staged.
 - No other check of the entry's body or fields at promotion.
-- `check_frontmatter_loadable` and the lint stay as they are. `wiki-update.py` and the installer change in one way only: the line that lists the errors becomes a call to one shared function, with the same result (Mark, 2026-12-30, after review round 1; until then `wiki-update.py` was to stay untouched).
+- `check_frontmatter_loadable` and the lint stay as they are. `wiki-update.py` and the installer change behaviour in no way but one, below. The line that lists the errors becomes a call to one shared function, with the same result (Mark, 2026-12-30, after review round 1; until then `wiki-update.py` was to stay untouched). The Pre-review lint reads whole changed files, so their older lint errors are cleared too, with no behaviour change; one of them was a real fault, fixed: the installer's GPU-check fallback crashed with a NameError instead of reporting no GPU (told to Mark, 2026-12-30, before the fix round finished; not asked).
 - The existing holds (sidecar, checker, unsure repo) and `--reject-all` stay as they are.
 - Entries already in the wiki are not touched.
 

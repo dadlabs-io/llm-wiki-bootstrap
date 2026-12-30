@@ -32,3 +32,12 @@ Round 1: `met`, 0 blocking, 6 non-blocking. Asked of Mark: merge the repeated er
 In the round: around-1, spec-1, standards-3, standards-1 (named in the CHANGELOG).
 Not done, told to him: standards-2 (the unreadable-file test pins his answer 3) and standards-4 (the plan asks for the docstring check).
 Size re-checked: still small. Every function edited is called only inside its own file; no refusal changes.
+
+## Fix round 1, scope — 2026-12-30
+Added to plan.md `## Scope` by the developer (not asked of Mark): `tests/scripts/test_refresh_prunes.py`, whose stand-in for the installer's loader must return the new function's strings (its checks are unchanged; step 3 said "pass unchanged", amended in place); `tests/scripts/test_search_mode.py`, for the check on the GPU-check fallback the lint found broken.
+
+## Fix round 1, orchestrator's part — 2026-12-30
+Whole diff of the round read; test_frontmatter_hold 31/31, test_search_mode 83/83, test_refresh_prunes 11/11 re-run by the session.
+docs: notebook commit 0e60c09f647e8b416adf82dcb3b80f6052e5aaa3 (HEAD before: a1063fdb833e12c6129627cf1c3eabe199523318), in C:/github.com/project-notebooks: 50-quality-and-promotion.md and decision-frontmatter-loadability-gate-2026-09-08.md name `frontmatter_errors()`.
+Ledger: around-1, spec-1, standards-3, standards-1 addressed; standards-2 and standards-4 left `open` on purpose (non-blocking; reasons above).
+requirements.md's exclusion amended to what was built: the lint cleanup and the GPU-check fallback fix, told to Mark, not asked.

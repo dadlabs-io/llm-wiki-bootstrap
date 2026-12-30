@@ -248,16 +248,16 @@ check("--set-mode keyword needs no GPU check", rc == 0 and read_cfg().get("searc
 write_cfg({"search_mode": "full"})
 calls.clear()
 rc, out, err = run_main(["--all-notebooks", "tiered context loading", "--compact"])
-lines = [l for l in out.splitlines() if l.strip()]
+lines = [ln for ln in out.splitlines() if ln.strip()]
 check("compact, full: exits 0", rc == 0, err.strip()[-200:])
 check("compact, full: qmd is asked for JSON", bool(calls) and "--json" in calls[0], calls[:1])
 check("compact, full: no qmd text layout (no Title:/Score: lines)",
-      not any(l.startswith(("Title:", "Score:")) for l in lines), lines[:4])
+      not any(ln.startswith(("Title:", "Score:")) for ln in lines), lines[:4])
 check("compact, full: each full result is a score + title + path line",
-      any(l.startswith("50%") and "full-1" in l and "full-1.md" in l for l in lines), lines[:4])
+      any(ln.startswith("50%") and "full-1" in ln and "full-1.md" in ln for ln in lines), lines[:4])
 check("compact, full: then its snippet on the next line, indented",
-      any(l.startswith("50%") and "full-1" in l for l in lines)
-      and lines[[i for i, l in enumerate(lines) if "full-1.md" in l][0] + 1].startswith("      about full-1"), lines[:6])
+      any(ln.startswith("50%") and "full-1" in ln for ln in lines)
+      and lines[[i for i, ln in enumerate(lines) if "full-1.md" in ln][0] + 1].startswith("      about full-1"), lines[:6])
 check("compact, full: the keyword finds follow under their own heading",
       "## Also found by keyword search" in out and out.index("full-2") < out.index("## Also found by keyword search"),
       out[-300:])
@@ -271,7 +271,7 @@ write_cfg({"search_mode": "keyword"})
 calls.clear()
 rc, out, err = run_main(["--all-notebooks", "tiered context loading", "--compact"])
 check("compact, keyword: exits 0 with one result line per row",
-      rc == 0 and sum(1 for l in out.splitlines() if l[:1].isdigit() and "%" in l[:5]) > 0
+      rc == 0 and sum(1 for ln in out.splitlines() if ln[:1].isdigit() and "%" in ln[:5]) > 0
       and "Title:" not in out, out[:200])
 write_cfg({"search_mode": "full"})
 
@@ -417,6 +417,15 @@ def test_drop_machine_files_still_drops_a_task_card():
           names == ["my-notes.md"] and dropped == 1, (names, dropped))
 
 
+def test_gpu_check_that_cannot_be_imported_reports_no_gpu():
+    with tempfile.TemporaryDirectory() as t:  # no wiki-qmd-query.py in it, so the import fails
+        check_gpu = it._load_gpu_check(Path(t))
+    got = check_gpu()
+    check("_load_gpu_check: the fallback reports no GPU and why",
+          got[0] is None and got[1].startswith("GPU check unavailable: [Errno 2] No such file or directory: ")
+          and "wiki-qmd-query.py" in got[1], got)
+
+
 def _run(fn):
     """Run one test function; every check it records is named after it, and a crash is a failed check."""
     first = len(results)
@@ -430,7 +439,8 @@ def _run(fn):
 for _test in (test_sample_titles_includes_best_practices_entries,
               test_drop_machine_files_keeps_a_note_in_best_practices_local,
               test_drop_machine_files_still_drops_an_index_in_best_practices_local,
-              test_drop_machine_files_still_drops_a_task_card):
+              test_drop_machine_files_still_drops_a_task_card,
+              test_gpu_check_that_cannot_be_imported_reports_no_gpu):
     _run(_test)
 
 failed = [n for ok, n in results if not ok]

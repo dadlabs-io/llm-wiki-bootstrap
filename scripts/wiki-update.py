@@ -35,7 +35,7 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 
 # Atomic-write helper (icarus §8).
@@ -47,10 +47,10 @@ from _atomic_io import atomic_write_text  # noqa: E402
 # source of truth for the multi-wiki config schema). Re-exported under the
 # historical private names so the rest of this script is unchanged.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _wiki_config import default_vault as _default_vault, default_topic as _default_topic, MERGED_TAXONOMY, future_label as _future_label, resolve_vault_topic as _resolve_vault_topic, confirm_before_promote  # noqa: E402
+from _wiki_config import default_vault as _default_vault, MERGED_TAXONOMY, future_label as _future_label, resolve_vault_topic as _resolve_vault_topic, confirm_before_promote
 # Mechanical half of the eval rubric — shared with wiki-lint-mechanical.py so
 # the pre-write gate and the lint backlog view enforce ONE set of rules.
-from _entry_checks import (PARTIAL_COMPLETENESS, check_entry_body, check_frontmatter_loadable, format_result,  # noqa: E402
+from _entry_checks import (PARTIAL_COMPLETENESS, check_entry_body, format_result, frontmatter_errors,
                            raw_completeness, read_raw_text, split_frontmatter)
 from _markdown import html_to_markdown  # noqa: E402 — HTML pages saved as Markdown (task #71)
 from _raw_dedup import check_raw, citing_entries, report  # noqa: E402 — content dedup (task #81 P5)
@@ -826,7 +826,7 @@ def write_curated(wiki_dir, folder, slug, title, body, source_url, tags,
     fm_lines.append("---")
     fm = "\n".join(fm_lines)
     # Never write frontmatter the loader cannot read: every field would be lost.
-    problems = [f"{code}: {detail}" for sev, code, detail in check_frontmatter_loadable(fm + "\n") if sev == "ERROR"]
+    problems = frontmatter_errors(fm + "\n")
     if problems:
         raise FrontmatterError("; ".join(problems))
 
@@ -990,7 +990,7 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
     topic_root = Path(vault_root) / topic
     if not topic_root.exists():
         print(f"Error: topic '{topic}' not found at {topic_root}", file=sys.stderr)
-        print(f"Hint: create the topic dir first with README.md and wiki/ subfolder", file=sys.stderr)
+        print("Hint: create the topic dir first with README.md and wiki/ subfolder", file=sys.stderr)
         return 1
 
     raw_dir = topic_root / "raw"
@@ -1050,7 +1050,7 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
             existing = find_existing_by_url(wiki_dir, dedup_url, also=[topic_root / "_inbox" / "proposed"])
             if existing:
                 print(f"Skip (dedup): URL already in wiki at {existing}")
-                print(f"Use --force to re-ingest anyway, or --revises <slug> for a later snapshot of the same source.")
+                print("Use --force to re-ingest anyway, or --revises <slug> for a later snapshot of the same source.")
                 print(f"duplicate_of={existing}")
                 return 0
 
@@ -1257,7 +1257,7 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
             if len(inbound) > 15:
                 print(f"    ... and {len(inbound) - 15} more (truncated)")
             if staged:
-                print(f"  → backlinks deferred to /wiki-promote (saved to metadata sidecar)")
+                print("  → backlinks deferred to /wiki-promote (saved to metadata sidecar)")
             else:
                 print(f"  → consider adding backlinks to {curated_path.name} from these files")
 
@@ -1318,7 +1318,7 @@ def add_to_wiki(vault_root, topic, folder, source, title, tags, no_index,
     if not no_index:
         index_script = Path(__file__).parent / "wiki-index.py"
         if index_script.exists():
-            print(f"  Regenerating _INDEX.md...")
+            print("  Regenerating _INDEX.md...")
             result = subprocess.run(
                 [sys.executable, str(index_script), "--topic", topic, "--vault", str(vault_root)],
                 capture_output=True, text=True,
@@ -1384,8 +1384,7 @@ def regate_entry(vault_root, topic, target):
         path = matches[0]
 
     text = path.read_text(encoding="utf-8")
-    fm_errors = [f"{code}: {detail}" for sev, code, detail in check_frontmatter_loadable(text)
-                 if sev == "ERROR"]
+    fm_errors = frontmatter_errors(text)
     fm, body = split_frontmatter(text)
     tags = fm.get("tags")
     if isinstance(tags, str):

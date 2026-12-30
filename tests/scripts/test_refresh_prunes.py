@@ -86,7 +86,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
         def gate(scripts_src):
             fn = check_real(scripts_src)
-            return lambda text: (fn(text) + [("ERROR", "test", "forced")]) if "name: wiki-lint" in text else fn(text)
+            return lambda text: (fn(text) + ["test: forced"]) if "name: wiki-lint" in text else fn(text)
 
         it._load_frontmatter_checker = gate
         out = install()

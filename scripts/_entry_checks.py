@@ -49,9 +49,10 @@ System pages (HOME.md, README.md, _MAP.md, _INDEX.md, index.md) and
 framework-contract docs are skipped by `is_exempt()`.
 
 Also here (2026-09-08): `check_frontmatter_loadable()` — does the YAML block
-parse at all? Used by `_install_tooling.py` (refuses to install a skill/agent
-whose frontmatter the loader would drop) and by the lint (entries + installed
-skills/agents). Loadability is checked on the RAW block, not on the parsed
+parse at all? Used by the lint (entries + installed skills/agents), and through
+`frontmatter_errors()`, its ERRORs as lines, by `_install_tooling.py` (refuses to
+install a skill/agent whose frontmatter the loader would drop), `wiki-update.py`
+and `wiki-promote.py`. Loadability is checked on the RAW block, not on the parsed
 dict — `split_frontmatter()` strips quotes, so a parsed value can't tell you
 whether it was quoted.
 """
@@ -211,6 +212,11 @@ def check_frontmatter_loadable(text: str) -> list[tuple[str, str, str]]:
     except ImportError:
         pass
     return findings
+
+
+def frontmatter_errors(text: str) -> list[str]:
+    """The ERROR findings of check_frontmatter_loadable() as "<code>: <detail>", warnings left out."""
+    return [f"{code}: {detail}" for sev, code, detail in check_frontmatter_loadable(text) if sev == "ERROR"]
 
 
 def is_exempt(path, fm: dict | None = None, wiki_root=None) -> bool:
@@ -413,7 +419,7 @@ def _raw_file_text(path: Path) -> str | None:
         except (ValueError, AttributeError):
             return text
     if suffix in {".vtt", ".srt"}:
-        text = "\n".join(l for l in text.splitlines() if "-->" not in l and not l.strip().isdigit())
+        text = "\n".join(ln for ln in text.splitlines() if "-->" not in ln and not ln.strip().isdigit())
     if suffix in {".vtt", ".srt", ".html", ".htm"}:
         text = _TAG_RE.sub(" ", text)
     return text
@@ -450,7 +456,7 @@ def raw_completeness(path) -> str | None:
     mark = str(fm.get("completeness") or "").strip().strip("\"'").lower()
     if mark and mark != "full":
         return mark
-    if not mark and (fm.get("paywall") or any(l.startswith(_LONG_POST_NOTE) for l in body.splitlines())):
+    if not mark and (fm.get("paywall") or any(ln.startswith(_LONG_POST_NOTE) for ln in body.splitlines())):
         return "preview"
     return None
 
@@ -648,7 +654,7 @@ def check_entry_body(body: str, *, tags=None, tier=None, raw_text=None, kind=Non
 
     # structure → stub marking. Both thresholds must trip: a dense entry with
     # long paragraphs has few lines but plenty of words and is not a stub.
-    nonblank = [l for l in body.splitlines() if l.strip()]
+    nonblank = [ln for ln in body.splitlines() if ln.strip()]
     word_count = len(body.split())
     if (len(nonblank) < STUB_LINE_THRESHOLD and word_count < STUB_WORD_THRESHOLD
             and tags is not None and "stub" not in tags):

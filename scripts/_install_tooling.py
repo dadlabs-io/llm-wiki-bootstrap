@@ -602,7 +602,7 @@ def derive_bootstrap_source(explicit=None):
 
 
 def _load_frontmatter_checker(scripts_src: Path):
-    """Import check_frontmatter_loadable() from the PACKAGE's _entry_checks.py
+    """Import frontmatter_errors() from the PACKAGE's _entry_checks.py
     (not whatever older copy may already sit in ~/.claude/wiki-scripts). Falls
     back to a permissive no-op with a warning if the import fails — the gate
     must never make the install impossible."""
@@ -613,11 +613,11 @@ def _load_frontmatter_checker(scripts_src: Path):
             mod = importlib.util.module_from_spec(spec)
             try:
                 spec.loader.exec_module(mod)
-                fn = getattr(mod, "check_frontmatter_loadable", None)
+                fn = getattr(mod, "frontmatter_errors", None)
                 if fn:
                     return fn
             except Exception as e:  # noqa: BLE001
-                _log(f"WARN: could not import check_frontmatter_loadable() ({e}); frontmatter gate disabled")
+                _log(f"WARN: could not import frontmatter_errors() ({e}); frontmatter gate disabled")
     else:
         _log("WARN: _entry_checks.py missing from package; frontmatter gate disabled")
     return lambda text: []
@@ -634,7 +634,8 @@ def _load_gpu_check(scripts_src: Path):
         spec.loader.exec_module(mod)
         return mod.gpu_backend
     except Exception as e:  # noqa: BLE001 - the search mode must never make the install impossible
-        return lambda: (None, f"GPU check unavailable: {e}")
+        detail = f"GPU check unavailable: {e}"  # bound now: Python unbinds `e` when this block ends
+        return lambda: (None, detail)
 
 
 def load_install_skill_fn(scripts_src: Path):
@@ -878,7 +879,7 @@ def _install_tooling_steps(bootstrap_source, dry_run, skills_dest, scripts_dest,
     #    unparseable block, so the artifact would install with no description
     #    and never trigger by description. Installing it silently is worse
     #    than not installing it; the previous copy stays in place.
-    check_loadable = _load_frontmatter_checker(scripts_src)
+    list_errors = _load_frontmatter_checker(scripts_src)
     frontmatter_failed = []  # (artifact, [detail, ...])
 
     def _frontmatter_ok(label: str, md_path: Path) -> bool:
@@ -887,7 +888,7 @@ def _install_tooling_steps(bootstrap_source, dry_run, skills_dest, scripts_dest,
         except OSError as e:
             frontmatter_failed.append((label, [f"unreadable: {e}"]))
             return False
-        errors = [f"{code}: {detail}" for sev, code, detail in check_loadable(text) if sev == "ERROR"]
+        errors = list_errors(text)
         if errors:
             frontmatter_failed.append((label, errors))
             _log(f"ERROR: {label} — frontmatter does not parse; NOT installed. " + "; ".join(errors))
@@ -1317,7 +1318,7 @@ def remove_git_hooks(pkg: Path, dry_run: bool = False) -> str:
     if dry_run:
         return f"git hooks: would run sh {script.as_posix()} --remove"
     if not (script.is_file() and sh):
-        return f"git hooks: LEFT ON (no install.sh or sh); run git config --global --unset core.hooksPath"
+        return "git hooks: LEFT ON (no install.sh or sh); run git config --global --unset core.hooksPath"
     p = subprocess.run([sh, str(script), "--remove"], capture_output=True, text=True)
     return "git hooks: " + ((p.stdout or p.stderr).strip() or f"exit {p.returncode}")
 
