@@ -44,3 +44,10 @@ requirements.md's exclusion amended to what was built: the lint cleanup and the 
 
 ## Review round 2 (focused) — 2026-12-30
 `met`: 0 blocking; standards-5 (nit, a renamed local the CHANGELOG does not name) and spec-2 (suggestion, a phrase older than this change, parked) left open. No second fix round.
+
+## Verify, first run — 2026-12-30
+`VERDICT: FAIL — coverage`; the other layers PASS, tests-bite off by the project's setting. No code fault found. Missing: a test that the installer refuses a broken agent (row 17); the "expression stands once" search was not marked manual (row 13; plan amended).
+A second fix round, so by the Completion oracle:
+Size: full — second fix round
+One round of the full ceiling's three was already spent. The move raises the ceiling only: the plan was reviewed and confirmed on the small path, so no red-team was run on it and it has no slices. Told to Mark, not asked.
+In this round too, page wording the docs readers found incomplete: the ingest agent's usage page, notebook pages 00 and 20, and page 95's test count.

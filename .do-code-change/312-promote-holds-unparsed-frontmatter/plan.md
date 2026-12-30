@@ -18,7 +18,8 @@ Both places that judge a staged entry, `--check` and the promote loop, also run 
 
 ## Testing Decisions
 - Seam: `wiki-promote.py` run as a command on a throwaway notebook with a stand-in qmd, read from its exit code, its output and the files on disk (the seam `tests/scripts/test_checker_hold.py` uses).
-- Seam (step 3): `frontmatter_errors` called directly; `wiki-update.py` run as a command (filing and `--regate`); `install_tooling`, dry, on a copy of the package with one broken skill, under a temporary home; `_load_gpu_check` on a folder without the GPU script.
+- Seam (step 3): `frontmatter_errors` called directly; `wiki-update.py` run as a command (filing and `--regate`); `install_tooling`, dry, on a copy of the package with one broken skill and one broken agent, under a temporary home; `_load_gpu_check` on a folder without the GPU script.
+- manual: step 3 — a search of `scripts/` for the error-list expression finds it once, in `_entry_checks.py`; a test that reads the source for its wording would fail a correct rewrite
 - manual: step 2 — each changed line read against step 1's tests, and the install status
 
 ## Out of Scope
@@ -38,6 +39,7 @@ Both places that judge a staged entry, `--check` and the promote loop, also run 
 - skills/wiki-update/SKILL.md
 - agents/wiki-ingester/AGENT.md
 - skills/wiki-promote/wiki-seed/wiki-promote.md
+- agents/wiki-ingester/wiki-seed/wiki-ingester.md
 - INSTALL-INVENTORY.md
 - CHANGELOG.md
 - tests/skills/PENDING.md
@@ -47,6 +49,10 @@ Both places that judge a staged entry, `--check` and the promote loop, also run 
 - INSTALL-INVENTORY.md: the promote script's description, what it holds; the shared checks' description, `frontmatter_errors`
 - CHANGELOG.md: the change, the shared function, and the unused imports and lint markers removed from the promote script
 - tests/skills/PENDING.md: a row for each skill or agent whose wording changes; the script test is the proof, no suite run
+- agents/wiki-ingester/wiki-seed/wiki-ingester.md: what the promote script's check catches before the worker reports done, frontmatter included
+- wiki:project/architecture/00-system-overview.md: who calls the shared rule module, the promote script included
+- wiki:project/architecture/20-ingesting-a-source.md: the real problems that win over an unsure mark
+- wiki:project/architecture/95-testing-the-skills.md: the number of script tests
 - wiki:project/architecture/30-the-research-cycle.md: Step 2.5, what `--check` names
 - wiki:project/architecture/50-quality-and-promotion.md: three places: who uses the frontmatter check (Loadability), what `--check` and the promote loop judge (the `_load_sidecar()` item), and what the promote script never promotes
 - wiki:project/decisions/decision-frontmatter-loadability-gate-2026-09-08.md: a dated line, the same check now also holds a staged entry
@@ -77,5 +83,5 @@ none
    - The sentences in `/wiki-update` and the `wiki-ingester` agent on what exit 0 proves also name the entry's frontmatter
    Trivial stakes: yes — wording only; no behaviour changes
 3. The list of frontmatter errors is built in one place, `frontmatter_errors`, and its four look-alikes call it — done when `uv run python tests/scripts/test_frontmatter_hold.py` passes with a check on the function (an ERROR gives `<code>: <detail>`, a WARNING gives nothing, clean text gives an empty list), a search of `scripts/` finds the expression once, and the existing tests that run wiki-update's filing gate, its re-gate and the installer's frontmatter gate pass with no check changed. One stand-in does change: `tests/scripts/test_refresh_prunes.py` fakes the installer's loader, so its forced finding becomes the string the new function returns (in `## Scope` for that). `tests/scripts/test_search_mode.py` is in `## Scope` for the check on the installer's GPU-check fallback, a fault in `_install_tooling.py` that the lint of the changed files reported.
-   - Failures: an entry wiki-update refuses today is still refused with the same text; a skill or agent the installer refuses today is still refused with the same text
+   - Failures: an entry wiki-update refuses today is still refused with the same text; a skill the installer refuses today is still refused with the same text; an agent the installer refuses today is still refused with the same text (its own call, its own check)
    Trivial stakes: no
