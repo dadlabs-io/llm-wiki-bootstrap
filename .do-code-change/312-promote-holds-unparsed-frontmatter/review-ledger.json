@@ -56,6 +56,61 @@
         ".do-code-change/312-promote-holds-unparsed-frontmatter/scope-baseline.json": "sha256:03bd1583c73dda5de23caaccfd1e62ae84146b66f23d19f7e4d5c187a0cc1ccc",
         ".do-code-change/312-promote-holds-unparsed-frontmatter/test-freeze.json": "sha256:991663a598b71d6c70af9d7746ad558a758fbebbe84f174ca6352a933e44c595"
       }
+    },
+    {
+      "round": 2,
+      "at": "2026-12-30T17:02:14Z",
+      "diff_sha256": "sha256:b3a21bce9809677930f20aac9f79f3fe06a6803b465da5e892bb1ac34dac3173",
+      "findings_sha256": "sha256:9af3b5bae02aa92a75a2a7d937d3801545559395635f120eebda1fbe8a89e5cd",
+      "review_only": false,
+      "confirming": false,
+      "seen": [
+        "standards-5",
+        "spec-2"
+      ],
+      "new": [
+        "standards-5",
+        "spec-2"
+      ],
+      "reopened": [],
+      "reverted": [],
+      "files": {
+        "CHANGELOG.md": "sha256:f6f837c8547b776dd743ade303dcb97794d9b26d3858fcc3088d521cd29aa5a7",
+        "INSTALL-INVENTORY.md": "sha256:86ebb1a479fb5bf347cd3a0ff0c297c48448c69adc1e2cd374b9c66bb8369406",
+        "agents/wiki-ingester/AGENT.md": "sha256:e89d3e41608b539d8422e0e527bec6294005501d1c57115aeab5ed180bf01020",
+        "scripts/_entry_checks.py": "sha256:cbb91e2a65e90c98166b7b9cde83641f74878b1cfc777b0c4590172ac8bd9f5d",
+        "scripts/_install_tooling.py": "sha256:b1d38d7721262e7a8aec07a1b7be5bad1a03e3d7ad16b73c9267dca77bc6f730",
+        "scripts/wiki-promote.py": "sha256:15413d17ca086e64643534efc46d2f78d1aee7765622a0054f33b3bebead89a6",
+        "scripts/wiki-update.py": "sha256:defb8a2d09c477e41132958909a5b7dc76e3084d745d940d8b7ceb16c2efc740",
+        "skills/wiki-cycle/SKILL.md": "sha256:8f47ee424f39b32add14d7112c8128dce8a0899408d2b809b6642ae7a6c294c3",
+        "skills/wiki-promote/SKILL.md": "sha256:49fd00ca3deacb398972bbafc00b7cb57bf9c486214764a99844e4697d6be5ca",
+        "skills/wiki-promote/wiki-seed/wiki-promote.md": "sha256:53f5217a987172dbf142cc4a3ae54515ab3659deaf7eb39ad5a60ed25993f52c",
+        "skills/wiki-update/SKILL.md": "sha256:ab06b463f04ec7aee41f0e424ddc7dfee76aea20fbddcf57bcf2860e7a20d867",
+        "tests/scripts/test_frontmatter_hold.py": "sha256:c5089359c8b6d23bc89fdb679a6c6276e8645facbc74576ce395067cde8069ec",
+        "tests/scripts/test_refresh_prunes.py": "sha256:7771e32a68c546ec6b0f22e5146bc1fa402880bb2e2d5fd7f7101fb721de1b21",
+        "tests/scripts/test_search_mode.py": "sha256:5482d90ca8bdcff09651f689242629b00ea04ec12a14d837c50f366fe6f373c6",
+        "tests/skills/PENDING.md": "sha256:a1e1c7f835a6fac1e4a0e96ef6f209644f8593f9e4f7195fca802355e04f9219"
+      },
+      "notes": {
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/budget.json": "sha256:5e39a2889d6dce126ef790ad9d5a554c2ce97dc9fdb25d90928ff6c9091490fb",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/checkpoints.md": "sha256:4257ab3b878d6ce2265f74d555033cdd079e44bd1b59e09c4dbe327c45ee1b13",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/doubt-log.md": "sha256:e3fbd7918455c65bb9503e984bd2e6c5988ed62a8105bee4a6f22a8fff2eff36",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/fix-round-1.md": "sha256:49fb34c1d483fded6ddbe370eaa9b529159f4b2c8cdf025aaf5d5e37ba6780c3",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/implement-log.md": "sha256:03bc6a8d2fba8e04fee6579c130e7d0ea9a42b8157f71933c2e49a4c0be356fb",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/name-review.md": "sha256:b97caaea2e3ae8db0fd7f27596f5aff2f254da3fe8de6d858d4b9fab4db603ee",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/parked.md": "sha256:27ac6e6b86299a219b81716171db169cc631e8e4fe4a9d89204a3f475ae755e9",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/plan-review.md": "sha256:17f07bade39a5ea83609c77b172fe38ef48b26b5636cabf9159bc1fb5edbdd21",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/plan.md": "sha256:01eaa704c7ea9f453e673e667a7e1c79c27235e632524efef28e3b33a581bad6",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/pre-review-green.json": "sha256:a50f237fda03ed8b90b24fb33a603b8d17d592f0c44b97f3aa2786167c2e839a",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/readonly-plan-review.json": "sha256:6eea8e477efca86f73219f6b3b64541d306dcd009b65dd75a32030166d948bdb",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/readonly-review.json": "sha256:6f919579ad3011781a1ae59e2a70c7f2fb1104c5c3b98f661d7d5e3582bc638e",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/requirements.md": "sha256:46f65c5bc0ef87fba2b2b314490dab869423f85b9abecbbcaeac6df22008bb31",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/review-findings.md": "sha256:9af3b5bae02aa92a75a2a7d937d3801545559395635f120eebda1fbe8a89e5cd",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/review-report-round-1.md": "sha256:fa30e84d548fac967d1811c10f07fcc0864a3137bfb964d6d67199f4bcab4786",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/review-report-round-2.md": "sha256:9af3b5bae02aa92a75a2a7d937d3801545559395635f120eebda1fbe8a89e5cd",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/scope-baseline.json": "sha256:03bd1583c73dda5de23caaccfd1e62ae84146b66f23d19f7e4d5c187a0cc1ccc",
+        ".do-code-change/312-promote-holds-unparsed-frontmatter/test-freeze.json": "sha256:7944d2174fd48202a58757e1a00610d19ccb2997b44fd69d79521fc6e9ec7432"
+      }
     }
   ],
   "items": {
@@ -214,6 +269,48 @@
           "round": 1,
           "verdict": "addressed",
           "fingerprint": "sha256:60e4f0e2e0e43453a5e91b11d5c429781107c0be61db35e141e193a2448a286d"
+        }
+      ]
+    },
+    "standards-5": {
+      "axis": "standards",
+      "severity": "nit",
+      "text": "[nit] `scripts/_install_tooling.py:882` \u2014 R25 Cleanup past the task: the local `check_loadable` is renamed to `list_errors` (`list_errors = _load_frontmatter_checker(scripts_src)`), and no CHANGELOG line names it, while the \"Lint cleanup\" bullet lists the other renames. The rename follows the function change, so it is not unrelated work. Fix: name it in the \"One list of errors\" bullet (`CHANGELOG.md:17`), or leave it as it is.",
+      "file": "scripts/_install_tooling.py",
+      "line": 882,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:4b54b2e5305d28d97b4795424f3a47cc86a5e1766118f148ba24bf178a47ad2b",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "sha256:4b54b2e5305d28d97b4795424f3a47cc86a5e1766118f148ba24bf178a47ad2b"
+        }
+      ]
+    },
+    "spec-2": {
+      "axis": "spec",
+      "severity": "suggestion",
+      "text": "[suggestion] `agents/wiki-ingester/AGENT.md:267` \u2014 the edited sentence says `--check` exit 0 proves the sidecar \"names a full-path `target_folder`\", which the script does not enforce. Intent: the script's own contract is that an entry whose sidecar \"names no target_folder is never promoted\" (`scripts/wiki-promote.py:29-30`). Implemented: `scripts/wiki-promote.py:390-391` fails only an empty value; `:764-766` only warns about a bare leaf or an unknown folder and counts no problem. Affected: an ingest worker that reads exit 0 as proof of a full path. The effect is small: `_normalize_target_folder` (`:98-130`) prefixes a bare leaf that matches one known folder, and warns otherwise. Fix: say \"names a non-empty `target_folder`\". Reviewer's note: the phrase is older than this change. The diff re-adds the line only to add the frontmatter clause after it, and the plan asks for nothing on this phrase. The first Spec lens listed it as unverified; its retry raised it as a finding.",
+      "file": "agents/wiki-ingester/AGENT.md",
+      "line": 267,
+      "first_round": 2,
+      "last_seen_round": 2,
+      "verdict": "open",
+      "verdict_round": null,
+      "fingerprint": "sha256:a4cd187ac4cbc3b6cba4052e3f508a9078a28dda34949f95ae9196930a98d670",
+      "fingerprint_kind": "hunk-diff",
+      "fp_verdict": null,
+      "history": [
+        {
+          "round": 2,
+          "verdict": "open",
+          "fingerprint": "sha256:a4cd187ac4cbc3b6cba4052e3f508a9078a28dda34949f95ae9196930a98d670"
         }
       ]
     }

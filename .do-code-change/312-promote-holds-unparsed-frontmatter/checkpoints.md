@@ -41,3 +41,6 @@ Whole diff of the round read; test_frontmatter_hold 31/31, test_search_mode 83/8
 docs: notebook commit 0e60c09f647e8b416adf82dcb3b80f6052e5aaa3 (HEAD before: a1063fdb833e12c6129627cf1c3eabe199523318), in C:/github.com/project-notebooks: 50-quality-and-promotion.md and decision-frontmatter-loadability-gate-2026-09-08.md name `frontmatter_errors()`.
 Ledger: around-1, spec-1, standards-3, standards-1 addressed; standards-2 and standards-4 left `open` on purpose (non-blocking; reasons above).
 requirements.md's exclusion amended to what was built: the lint cleanup and the GPU-check fallback fix, told to Mark, not asked.
+
+## Review round 2 (focused) — 2026-12-30
+`met`: 0 blocking; standards-5 (nit, a renamed local the CHANGELOG does not name) and spec-2 (suggestion, a phrase older than this change, parked) left open. No second fix round.

@@ -1,0 +1,31 @@
+# docs-flagged
+Pages naming a name whose behaviour changed (the name kept), for the reader:
+- CHANGELOG.md: wiki-promote.py, _entry_checks.py, wiki-update.py, _install_tooling.py, test_search_mode.py, test_refresh_prunes.py
+- INSTALL-INVENTORY.md: _install_tooling.py, wiki-update.py, wiki-promote.py, test_search_mode.py, _entry_checks.py
+- README.md: _install_tooling.py
+- agents/wiki-ingester/wiki-seed/wiki-ingester.md: wiki-promote.py
+- skills/wiki-list/wiki-seed/wiki-list.md: wiki-update.py
+- skills/wiki-promote/wiki-seed/wiki-promote.md: wiki-promote.py
+- skills/wiki-report/wiki-seed/wiki-report.md: wiki-promote.py
+- skills/wiki-update/wiki-seed/wiki-update.md: wiki-update.py
+- tests/skills/PENDING.md: wiki-promote.py, wiki-update.py, test_search_mode.py, _install_tooling.py, _entry_checks.py
+- tests/skills/README.md: _entry_checks.py
+- wiki-seed/user-guide.md: wiki-update.py
+- wiki:project/architecture/00-system-overview.md: _install_tooling.py, wiki-update.py, wiki-promote.py, _entry_checks.py
+- wiki:project/architecture/10-install-and-setup.md: _install_tooling.py, _entry_checks.py
+- wiki:project/architecture/20-ingesting-a-source.md: wiki-update.py, _entry_checks.py, wiki-promote.py
+- wiki:project/architecture/30-the-research-cycle.md: wiki-promote.py, wiki-update.py
+- wiki:project/architecture/40-search-and-indexing.md: _install_tooling.py, wiki-promote.py, wiki-update.py, test_search_mode.py
+- wiki:project/architecture/50-quality-and-promotion.md: wiki-update.py, _entry_checks.py, wiki-promote.py, _install_tooling.py
+- wiki:project/architecture/60-session-memory-and-wrap-up.md: _install_tooling.py, wiki-promote.py, wiki-update.py
+- wiki:project/architecture/70-skill-suggestion-loop.md: _install_tooling.py, wiki-update.py
+- wiki:project/architecture/80-working-with-other-projects.md: _install_tooling.py
+- wiki:project/architecture/90-safety-guards-and-hooks.md: _install_tooling.py, wiki-update.py
+- wiki:project/architecture/95-testing-the-skills.md: _entry_checks.py, wiki-update.py, _install_tooling.py
+- wiki:project/architecture/_INDEX.md: wiki-update.py
+- wiki:project/architecture/inbox-folder-conventions-2026-09-01.md: wiki-promote.py, wiki-update.py
+- wiki:project/components/global-tooling-status-and-taxonomy-for-helpers-2026-09-09.md: _install_tooling.py, wiki-promote.py, wiki-update.py
+- wiki:project/components/new-wiki-phase-docs-check-and-all-notebooks-2026-09-08.md: _install_tooling.py
+- wiki:project/components/one-source-key-for-every-duplicate-check-2026-10-11.md: wiki-update.py
+- wiki:project/components/partial-raws-are-marked-and-never-filed-as-whole-2026-10-11.md: wiki-update.py, _entry_checks.py
+- wiki:project/components/wiki-fetch-repo-whole-github-repo-as-one-raw-2026-10-12.md: wiki-update.py, _install_tooling.py
