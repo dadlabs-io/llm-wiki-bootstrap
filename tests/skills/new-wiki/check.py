@@ -128,9 +128,9 @@ def _wiki_root(ctx: dict, case: dict) -> Path:
     return (ctx["vault"] / "notebooks" / SLUG) if case["expect"]["where"] == "vault" else (ctx["project"] / "llm-wiki")
 
 
-def _index_collections(index: str) -> list[str]:
+def _index_collections(config_dir: str, index: str) -> list[str]:
     """The folder of each collection in a named qmd index, read from its yml. qmd is not run, so nothing is created."""
-    cfg = Path.home() / ".config" / "qmd" / f"{index}.yml"
+    cfg = Path(config_dir) / f"{index}.yml"  # QMD_CONFIG_DIR holds the yml itself, with no qmd/ level
     if not cfg.is_file():
         return []
     found = []
@@ -180,8 +180,11 @@ def setup(model: str, sandbox: Path, repo: Path) -> dict:
             "skill_dir": box / "skill" / "new-wiki", "repo": repo,
             "scripts": repo / "scripts", "real": _real_paths(),
             # the session's Phase B adds its wiki to the search index: the suite's own, never the real one. No run
-            # stamp, so the next run clears what a failed one left
-            "env": {"PYTHONIOENCODING": "utf-8", "WIKI_QMD_INDEX": f"skilltest-new-wiki-{model}"}}
+            # stamp, so the next run clears what a failed one left. The config and database folders are in the
+            # sandbox: qmd's defaults are under the home folder, so a session told to write only here moved them
+            "env": {"PYTHONIOENCODING": "utf-8", "WIKI_QMD_INDEX": f"skilltest-new-wiki-{model}",
+                    "QMD_CONFIG_DIR": (box / "qmd-config").as_posix(),
+                    "XDG_CACHE_HOME": (box / "qmd-cache").as_posix()}}
 
 
 def teardown(ctx: dict) -> None:
@@ -209,8 +212,20 @@ def snapshot(ctx: dict) -> dict:
 
 def _reset(case: dict, ctx: dict) -> None:
     _clear_index(ctx["env"]["WIKI_QMD_INDEX"])
-    _rmtree(ctx["sandbox"] / "work")
-    _rmtree(ctx["vault"] / "notebooks")
+    # everything but the rendered skill goes, whatever a session called it: an index left in a folder of its own
+    # would answer "already in the index" to a later case and hide a failed add
+    for top in list(ctx["sandbox"].iterdir()):
+        if top == ctx["skill_dir"].parent:
+            continue
+        if not top.is_dir():
+            top.unlink()
+            continue
+        _rmtree(top)
+        # _rmtree passes over what it cannot delete: an empty folder left behind is harmless, a file is not
+        if any(files for _, _, files in os.walk(top)):
+            raise RuntimeError(f"could not clear {top}")
+    for name in ("QMD_CONFIG_DIR", "XDG_CACHE_HOME"):
+        Path(ctx["env"][name]).mkdir(parents=True, exist_ok=True)
     (ctx["vault"] / "notebooks").mkdir(parents=True)
     ctx["registry"].write_text(json.dumps(
         {"notebooks": {OTHER: {"root": f"notebooks/{OTHER}"}}}, indent=2), encoding="utf-8")
@@ -453,7 +468,7 @@ def check(case: dict, before: dict, after: dict, run: dict, ctx: dict) -> list[d
         # the new wiki folder is a collection in the suite's own index; then the shared scaffold checks below
         wroot = _wiki_root(ctx, case)
         index = ctx["env"]["WIKI_QMD_INDEX"]
-        listed = _index_collections(index)
+        listed = _index_collections(ctx["env"]["QMD_CONFIG_DIR"], index)
         want = {_folder_key(wroot / "wiki")}
         add("new wiki folder is a collection in the suite's search index",
             any(_folder_key(p) in want for p in listed), listed or f"no collection in index {index}")

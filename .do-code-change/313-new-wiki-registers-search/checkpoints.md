@@ -59,3 +59,12 @@ The two over-claiming test names in name-review.md also stay: a rename means re-
 - `index-add-in-project`: FAIL on both, on "new wiki folder is a collection in the suite's search index". From the session logs: each session set `QMD_CONFIG_DIR` itself to a folder in the test area, and `check.py` reads only `~/.config/qmd/<index>.yml`. Sonnet's Phase B returned `registered: true, reason: added`; Opus's returned `already in the index`, from an entry an earlier case left in its own folder, which `_reset` does not clear. A test fault, not yet fixed; the case has not shown the add on either model.
 - `go-vault-stubs`: FAIL on Opus, a refused `cat` of a framework doc; the before-run failed it on a refused `head`. Not this change.
 No fix made: Mark asked for a restart. The re-run of the one case needs his yes.
+
+## Test case fix — 2026-12-30
+`index-add-in-project`, by `eval-case-writer` (mode replay): four edits to `tests/skills/new-wiki/check.py`, applied unchanged; `cases.json` not touched.
+- Cause: the prompt says to write only inside the sandbox and qmd's default folders are under the home folder, so each session moved them itself. `setup()` now sets `QMD_CONFIG_DIR` and `XDG_CACHE_HOME` to folders in the sandbox, and the check reads the first.
+- `_reset()` now empties the whole sandbox but the rendered skill before each case, and stops the run when a file cannot be deleted. This reaches every case of the suite; no other kind's check changed.
+- Free trial under a temporary home, real qmd included: 16 of 16. The check fails on an empty index, on the wiki root, on another folder and when qmd is missing; it passes on the wiki folder; a second add after a reset is a fresh "added"; nothing is written under the home folder.
+- Script tests 60/60, Pre-review green, real `index.yml` hash unchanged (`53a00cc2…`).
+Not reviewed by a second reviewer: test code only, one small round, as for the round 1 fixes; verify is to be told. Not handled: a session that still moves the folders itself fails the check even if its add worked.
+The paid re-run of this one case waits for Mark.
