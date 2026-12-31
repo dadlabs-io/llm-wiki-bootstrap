@@ -1,0 +1,25 @@
+# docs-flagged
+Pages naming a name whose behaviour changed (the name kept), for the reader:
+- CHANGELOG.md: new-wiki.py, _fake_qmd.py, test_local_folder.py, test_promote_backlinks.py, test_standalone.py, test_tooling_state_seam.py
+- INSTALL-INVENTORY.md: new-wiki.py
+- README.md: new-wiki.py
+- V2_ROADMAP.md: new-wiki.py
+- seed/best-practices-local/README.md: new-wiki.py
+- skills/new-wiki/wiki-seed/new-wiki.md: new-wiki.py
+- tests/skills/PENDING.md: new-wiki.py, test_standalone.py, test_local_folder.py, test_tooling_state_seam.py, test_promote_backlinks.py
+- tools/git-hooks/README.md: new-wiki.py
+- wiki-seed/commands.md: new-wiki.py
+- wiki-seed/install.md: new-wiki.py
+- wiki:project/architecture/00-system-overview.md: new-wiki.py
+- wiki:project/architecture/10-install-and-setup.md: new-wiki.py, test_tooling_state_seam.py
+- wiki:project/architecture/30-the-research-cycle.md: new-wiki.py
+- wiki:project/architecture/40-search-and-indexing.md: new-wiki.py
+- wiki:project/architecture/50-quality-and-promotion.md: new-wiki.py
+- wiki:project/architecture/60-session-memory-and-wrap-up.md: new-wiki.py
+- wiki:project/architecture/90-safety-guards-and-hooks.md: new-wiki.py
+- wiki:project/architecture/95-testing-the-skills.md: _fake_qmd.py, new-wiki.py
+- wiki:project/architecture/flat-notebook-vault-install-layout-2026-09-01.md: new-wiki.py
+- wiki:project/architecture/inbox-folder-conventions-2026-09-01.md: new-wiki.py
+- wiki:project/components/global-tooling-status-and-taxonomy-for-helpers-2026-09-09.md: new-wiki.py
+- wiki:project/components/new-wiki-phase-docs-check-and-all-notebooks-2026-09-08.md: new-wiki.py
+- wiki:project/components/read-guard-hook-2026-09-18.md: new-wiki.py

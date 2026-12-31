@@ -68,3 +68,9 @@ No fix made: Mark asked for a restart. The re-run of the one case needs his yes.
 - Script tests 60/60, Pre-review green, real `index.yml` hash unchanged (`53a00cc2…`).
 Not reviewed by a second reviewer: test code only, one small round, as for the round 1 fixes; verify is to be told. Not handled: a session that still moves the folders itself fails the check even if its add worked.
 The paid re-run of this one case waits for Mark.
+Asked in the terminal and on Discord, 2026-12-30: one re-run of this case on both models, about $2.25. Mark, on Discord: "Rerun".
+
+## Docs revisit after the test case fix — 2026-12-30
+docs revisit: notebook commit 8d8bbb84f (HEAD before: d8de0499f6230bbc5587a3b1fad340e193335ec4); one page, `95-testing-the-skills.md`.
+Difference: the page said the suite's index files are removed before each case and at teardown; it now says the index is kept inside the sandbox and the sandbox is emptied before each case. Test suite only, no behaviour the requirements name.
+Still to fill in: the new-wiki row of `tests/skills/PENDING.md`, once the re-run is in.

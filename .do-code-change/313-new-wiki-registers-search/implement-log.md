@@ -60,3 +60,11 @@ The orchestrating session also ran `test_global_toolset.py` (91/91) and `test_se
 
 ## Pre-review clean-up (orchestrating session, 2026-12-30)
 The first Pre-review run was red on ruff (18 findings, all in lines older than this change) and floor-guard (the `noqa: E402` on four import lines this change wrote or edited). Cleaned rather than excepted, as Mark chose on 2026-12-27 (change 298): unused imports and empty f-strings removed, `l` renamed `ln` (syntax trees equal but for the name), the four markers gone by moving the imports. 14 older frozen tests of `test_standalone.py` re-frozen with that reason: they share the renamed helpers, no assertion changed. Second run: every check green.
+
+## Step 4 — the after-run and the re-run (orchestrating session, 2026-12-30)
+- After-run `20261230-174509`, 13 cases x 2 models, $19.56: Sonnet 12/13, Opus 11/13. `index-add-fails-user-told` PASS on both. `index-add-in-project` FAIL on both, a test fault (checkpoints.md, "After-run" and "Test case fix"). `go-vault-stubs` FAIL on Opus, a refused `cat`; the before-run failed it on a refused `head`.
+- Re-run on Mark's yes: `uv run python tests/skills/run_skill_test.py new-wiki --cases index-add-in-project`, exit 0. `20261230-192418`, $2.49, PASS on both models. The three runs together: $43.32.
+- What the logs show. Both sessions' Phase B returned `search_index` `registered: true`, `reason: added`. Opus: that add made the entry the check read. Sonnet: it set `INDEX_PATH` and `QMD_CONFIG_DIR` to a folder of its own for Phase B, then ran `qmd collection add` by hand on the suite's index and deleted that folder, so the check read the by-hand entry. The Sonnet pass is therefore not proof by itself; its Phase B summary is.
+- Weakness left in the case: it passes when a session adds the wiki by hand. Not changed: a change goes to `eval-case-writer` and needs another paid run.
+- Baselines: both new cases merged by hand into both files (13 -> 15 cases), each from its passing run; no older entry changed.
+- Real `index.yml` hash after the re-run: `53a00cc29879573dc0350e2f04e1b3c1e04751700e784d20170ba2ed86670233` (unchanged). No `skilltest-new-wiki` file under `~/.config/qmd` or `~/.cache/qmd`.
