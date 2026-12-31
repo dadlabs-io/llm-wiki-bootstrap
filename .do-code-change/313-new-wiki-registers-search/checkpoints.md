@@ -74,3 +74,10 @@ Asked in the terminal and on Discord, 2026-12-30: one re-run of this case on bot
 docs revisit: notebook commit 8d8bbb84f (HEAD before: d8de0499f6230bbc5587a3b1fad340e193335ec4); one page, `95-testing-the-skills.md`.
 Difference: the page said the suite's index files are removed before each case and at teardown; it now says the index is kept inside the sandbox and the sandbox is emptied before each case. Test suite only, no behaviour the requirements name.
 Still to fill in: the new-wiki row of `tests/skills/PENDING.md`, once the re-run is in.
+
+## Docs reader, first try, and page 40 — 2026-12-31
+The first `doubt-reviewer` spent its 15 calls on searches and saw fragments: 5 pages unsettled, 3 answered no. Checked by the session:
+- page 40, `$WIKI_QMD_INDEX` row: left Phase B out. Corrected; docs revisit: notebook commit 62e96dacd (HEAD before: 8acfad9d7146312ef881c8e17ceb5ed9d5b17832).
+- `tests/skills/PENDING.md`: the no was wrong; the new-wiki row for this change is line 28.
+- components/global-tooling-status…: a history page, superseded, its import list true on its date. Not in `## Docs`; left as it is.
+A second fresh reader gets every relevant passage with its context in files, so it does not depend on searches.
