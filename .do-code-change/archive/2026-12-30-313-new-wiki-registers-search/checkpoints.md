@@ -81,3 +81,10 @@ The first `doubt-reviewer` spent its 15 calls on searches and saw fragments: 5 p
 - `tests/skills/PENDING.md`: the no was wrong; the new-wiki row for this change is line 28.
 - components/global-tooling-status…: a history page, superseded, its import list true on its date. Not in `## Docs`; left as it is.
 A second fresh reader gets every relevant passage with its context in files, so it does not depend on searches.
+
+## Install — 2026-12-31
+Verify: PASS on every layer, tests-bite off by the project's setting (commit 8ecd1c6). Before the install only this change's three files differed from the installed copies.
+Installed with `uv run python scripts/new-wiki.py --mode tooling --tool claude-code --bootstrap-source <this repo>`, the documented equal of `install-wiki.ps1 -RefreshOnly`. Then `--mode status`: "Global tooling: installed - 20/20 skills, 52/52 scripts, 2/2 agents", toolset current. The global toolset's page committed in project-notebooks as e20e723d2. Real `index.yml` hash unchanged.
+
+## Finishing decision — 2026-12-31
+keep — verify VERDICT: PASS (verification-result.md), on the branch the run started on
